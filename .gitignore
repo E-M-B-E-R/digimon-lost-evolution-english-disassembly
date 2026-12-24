@@ -1,0 +1,5 @@
+*.nds
+/build/
+/extracted/
+__pycache__/
+.venv/
