@@ -28,3 +28,8 @@ Script op 142 `scan_rate_set(species, pct)` calls `dex_set_scan_rate`. Script op
 `party_create_digimon`, which calls `digimon_init_record`. The new uid goes to the script result registers.
 Scripts use 0x64 (100%) before granting. Farm Island friends are in script 0006; partner recruits (Agumon, Gabumon) in 0019/0021.
 Randomising a starter would mean changing the species operand of op 143 in those scripts (script data, not code).
+
+## Editing species stats
+`data/species.txt` lists every 0x38-byte stat record as 28 u16 words (base stats in decimal), and `make build`
+writes it back. Words 3-7 are the base stats; word 1's low byte is the evolution stage. Several script ids may
+share one record. The remaining words are not yet understood.

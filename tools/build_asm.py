@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a ROM from the asm/ sources.
 
-Also applies the code hooks in src/ (hooks.py), data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py).
+Also applies the code hooks in src/ (hooks.py), data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py) and data/species.txt (species_data.py).
 
 Usage: build_asm.py <base.nds> <out.nds> [asm_dir]
 
@@ -27,6 +27,7 @@ import keystone as ks  # noqa: E402
 from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
+import species_data  # noqa: E402
 
 INSN = re.compile(r"^\s+(\S+)(?:\s+(.*?))?\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
 LABEL = re.compile(r"^(\.?[A-Za-z_][\w.]*)::?$")
@@ -130,6 +131,8 @@ def main(rom_path, out_path, asm_dir="asm"):
         changed.append("data/encounters.txt")
     if gifts.apply(rom):
         changed.append("data/gifts.txt")
+    if species_data.apply(rom):
+        changed.append("data/species.txt")
     rom.finish(out_path)
     print("built %s (modules changed: %s)" % (out_path, ", ".join(changed) or "none"))
 
