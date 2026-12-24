@@ -14,14 +14,14 @@ script op 96 -> encounter_build_wild_party        stores enemy ids at battle_str
 ```
 The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array, stride 0x114).
 
-## Record layout (u16 words; species, Bits and EXP boot-verified in-game, rest inferred)
+## Record layout (u16 words; species, level, skill word 13, Bits and EXP boot-verified in-game; HP and stats likely, rest inferred)
 | word | meaning |
 |---|---|
 | 0 | species id (script ids, `docs/digimon_data.md`) |
-| 1 | low byte: flags (bits 1-7 are copied to unit+0x6F); high byte: level (?) |
+| 1 | low byte: flags (bits 1-7 are copied to unit+0x6F); high byte: level (verified: 0x32 showed Lv 50) |
 | 2-3 | HP (u32, copied to unit+0x34/+0x38) |
 | 4-6 | three base stats (scaled by `Sub_02023CB0`) |
-| 13-16 | skill ids (0xFFFF = none) |
+| 13-16 | skill ids (0xFFFF = none); word 13 verified: id 1 gave the enemy "Frothy Spit" |
 | 22 | Bits reward (`battle_calc_reward` sums unit+0x24) |
 | 24 | EXP reward (unit+0x20) |
 
