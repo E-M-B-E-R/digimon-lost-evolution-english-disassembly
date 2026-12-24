@@ -3,11 +3,11 @@
     .text
 
 @ ======================================================================
-@ sub_02264100  [arm]  addr=0x02264100 size=0x60  category=unknown
+@ ov5_all_flags_clear  [arm]  addr=0x02264100 size=0x60  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 0 known site(s)
 @ ======================================================================
-sub_02264100:
+ov5_all_flags_clear:
     .arm
     push     {r4, lr}                 @ 02264100 10402de9
     ldr      r0, [pc, #0x3c]          @ 02264104 3c009fe5
