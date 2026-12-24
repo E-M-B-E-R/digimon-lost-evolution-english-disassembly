@@ -2756,7 +2756,7 @@ sub_02399F84:
 @ ======================================================================
 @ wifi_hw_02399FBC  [arm]  addr=0x02399FBC size=0xA8  category=wifi_hw
 @   - Accesses hardware: WiFi hardware
-@   - Calls: thunk_0239A064, sub_0239BB20
+@   - Calls: thunk_0239A064, wifi_ram_write8
 @   - Called from 4 known site(s)
 @ ======================================================================
 wifi_hw_02399FBC:
@@ -2789,20 +2789,20 @@ wifi_hw_02399FBC:
     bne      loc_0239A044             @ 0239A020 0700001a
     add      r0, r5, #6               @ 0239A024 060085e2
     and      r1, r4, #0xff            @ 0239A028 ff1004e2
-    bl       sub_0239BB20             @ 0239A02C bb0600eb
+    bl       wifi_ram_write8          @ 0239A02C bb0600eb
     asr      r1, r4, #8               @ 0239A030 4414a0e1
     add      r0, r5, #7               @ 0239A034 070085e2
     and      r1, r1, #0xff            @ 0239A038 ff1001e2
-    bl       sub_0239BB20             @ 0239A03C b70600eb
+    bl       wifi_ram_write8          @ 0239A03C b70600eb
     b        loc_0239A060             @ 0239A040 060000ea
 loc_0239A044:
     mov      r4, #0xff                @ 0239A044 ff40a0e3
     mov      r1, r4                   @ 0239A048 0410a0e1
     add      r0, r5, #6               @ 0239A04C 060085e2
-    bl       sub_0239BB20             @ 0239A050 b20600eb
+    bl       wifi_ram_write8          @ 0239A050 b20600eb
     mov      r1, r4                   @ 0239A054 0410a0e1
     add      r0, r5, #7               @ 0239A058 070085e2
-    bl       sub_0239BB20             @ 0239A05C af0600eb
+    bl       wifi_ram_write8          @ 0239A05C af0600eb
 loc_0239A060:
     mov      r0, #0                   @ 0239A060 0000a0e3
 
@@ -3198,16 +3198,16 @@ loc_0239A498:
 @ ======================================================================
 @ sub_0239A4A4  [arm]  addr=0x0239A4A4 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0239BB4C, sub_0239BB20, sub_0239A4A4
+@   - Calls: wifi_ram_read8, wifi_ram_write8, sub_0239A4A4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0239A4A4:
     .arm
     mov      r0, r7                   @ 0239A4A4 0700a0e1
-    bl       sub_0239BB4C             @ 0239A4A8 a70500eb
+    bl       wifi_ram_read8           @ 0239A4A8 a70500eb
     mov      r1, r0                   @ 0239A4AC 0010a0e1
     add      r0, sl, r5               @ 0239A4B0 05008ae0
-    bl       sub_0239BB20             @ 0239A4B4 990500eb
+    bl       wifi_ram_write8          @ 0239A4B4 990500eb
     add      r7, r7, #1               @ 0239A4B8 017087e2
     add      r5, r5, #1               @ 0239A4BC 015085e2
 loc_0239A4C0:
@@ -3219,14 +3219,14 @@ loc_0239A4C0:
 @ ======================================================================
 @ sub_0239A4D0  [arm]  addr=0x0239A4D0 size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0239BB20, sub_0239A4D0
+@   - Calls: wifi_ram_write8, sub_0239A4D0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0239A4D0:
     .arm
     mov      r1, sb                   @ 0239A4D0 0910a0e1
     add      r0, r7, r5               @ 0239A4D4 050087e0
-    bl       sub_0239BB20             @ 0239A4D8 900500eb
+    bl       wifi_ram_write8          @ 0239A4D8 900500eb
     add      r5, r5, #1               @ 0239A4DC 015085e2
 loc_0239A4E0:
     cmp      r5, #0x20                @ 0239A4E0 200055e3
@@ -3247,16 +3247,16 @@ loc_0239A4E0:
 @ ======================================================================
 @ sub_0239A518  [arm]  addr=0x0239A518 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0239BB4C, sub_0239BB20, sub_0239A518
+@   - Calls: wifi_ram_read8, wifi_ram_write8, sub_0239A518
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0239A518:
     .arm
     add      r0, r4, r5               @ 0239A518 050084e0
-    bl       sub_0239BB4C             @ 0239A51C 8a0500eb
+    bl       wifi_ram_read8           @ 0239A51C 8a0500eb
     mov      r1, r0                   @ 0239A520 0010a0e1
     add      r0, r6, r5               @ 0239A524 050086e0
-    bl       sub_0239BB20             @ 0239A528 7c0500eb
+    bl       wifi_ram_write8          @ 0239A528 7c0500eb
     add      r5, r5, #1               @ 0239A52C 015085e2
 loc_0239A530:
     cmp      r5, r8                   @ 0239A530 080055e1

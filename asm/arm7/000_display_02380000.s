@@ -66,7 +66,7 @@ loc_02380080:
 @ ======================================================================
 @ sub_023800A4  [arm]  addr=0x023800A4 size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_023800A4, sub_0238015C
+@   - Calls: sub_023800A4, os_detect_memory_config
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_023800A4:
@@ -74,14 +74,14 @@ sub_023800A4:
     cmp      r1, r2                   @ 023800A4 020051e1
     strlo    r0, [r1], #4             @ 023800A8 04008134
     blo      sub_023800A4             @ 023800AC fcffff3a
-    bl       sub_0238015C             @ 023800B0 290000eb
+    bl       os_detect_memory_config  @ 023800B0 290000eb
     ldr      r1, [pc, #0x34]          @ 023800B4 34109fe5
     ldr      r0, [pc, #0x34]          @ 023800B8 34009fe5
     str      r0, [r1]                 @ 023800BC 000081e5
     ldr      r1, [pc, #0x30]          @ 023800C0 30109fe5
     ldr      lr, [pc, #0x30]          @ 023800C4 30e09fe5
     bx       r1                       @ 023800C8 11ff2fe1
-    .word    0x023802E4          @ 023800CC | func pointer -> spi_023802E4
+    .word    0x023802E4          @ 023800CC | func pointer -> arm7_main
     .word    0x0380FF00          @ 023800D0
     .word    0x0380FFC0          @ 023800D4
     .word    0x0380FF80          @ 023800D8
@@ -142,12 +142,12 @@ loc_02380158:
     bx       lr                       @ 02380158 1eff2fe1
 
 @ ======================================================================
-@ sub_0238015C  [arm]  addr=0x0238015C size=0x188  category=unknown
+@ os_detect_memory_config  [arm]  addr=0x0238015C size=0x188  category=unknown
 @   - Leaf function (calls nothing)
 @   - Contains a loop
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_0238015C:
+os_detect_memory_config:
     .arm
     stmdb    sp!, {lr}                @ 0238015C 00402de9
     ldr      r2, [pc, #0x11c]         @ 02380160 1c219fe5
@@ -243,9 +243,9 @@ loc_0238025C:
     .word    0xE12FFF1E          @ 023802A8
     .word    0x023A6358          @ 023802AC
     .word    0x023A6370          @ 023802B0
-    .word    0x023802E4          @ 023802B4 | func pointer -> spi_023802E4
-    .word    0x023802E4          @ 023802B8 | func pointer -> spi_023802E4
-    .word    0x023802E4          @ 023802BC | func pointer -> spi_023802E4
+    .word    0x023802E4          @ 023802B4 | func pointer -> arm7_main
+    .word    0x023802E4          @ 023802B8 | func pointer -> arm7_main
+    .word    0x023802E4          @ 023802BC | func pointer -> arm7_main
     .word    0x00000000          @ 023802C0
     .word    0x00000000          @ 023802C4
     .word    0x00000000          @ 023802C8
@@ -257,12 +257,12 @@ loc_0238025C:
     .word    0x00000000          @ 023802E0
 
 @ ======================================================================
-@ spi_023802E4  [arm]  addr=0x023802E4 size=0xBC  category=spi (inferred)
+@ arm7_main  [arm]  addr=0x023802E4 size=0xBC  category=spi (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02385344, sub_02384778, spi_0238C220
+@   - Calls: thunk_02385344, sub_02384778, firmware_read
 @   - Called from 0 known site(s)
 @ ======================================================================
-spi_023802E4:
+arm7_main:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 023802E4 f84f2de9
     sub      sp, sp, #0x210           @ 023802E8 21de4de2
@@ -275,24 +275,24 @@ spi_023802E4:
     add      r2, sp, #4               @ 02380304 04208de2
     mov      r0, #0x20                @ 02380308 2000a0e3
     mov      r1, #2                   @ 0238030C 0210a0e3
-    bl       spi_0238C220             @ 02380310 c22f00eb
+    bl       firmware_read            @ 02380310 c22f00eb
     ldr      r0, [sp, #4]             @ 02380314 04009de5
     mov      r4, #0x100               @ 02380318 014ca0e3
     lsl      r0, r0, #3               @ 0238031C 8001a0e1
     str      r0, [sp, #4]             @ 02380320 04008de5
     mov      r1, r4                   @ 02380324 0410a0e1
     add      r2, sp, #0x10            @ 02380328 10208de2
-    bl       spi_0238C220             @ 0238032C bb2f00eb
+    bl       firmware_read            @ 0238032C bb2f00eb
     ldr      r0, [sp, #4]             @ 02380330 04009de5
     mov      r1, r4                   @ 02380334 0410a0e1
     add      r2, sp, #0x110           @ 02380338 112e8de2
     add      r0, r0, #0x100           @ 0238033C 010c80e2
-    bl       spi_0238C220             @ 02380340 b62f00eb
+    bl       firmware_read            @ 02380340 b62f00eb
     mov      r0, #0x1d                @ 02380344 1d00a0e3
     mov      r1, r5                   @ 02380348 0510a0e1
     add      r2, sp, #0               @ 0238034C 00208de2
     mov      r7, r5                   @ 02380350 0570a0e1
-    bl       spi_0238C220             @ 02380354 b12f00eb
+    bl       firmware_read            @ 02380354 b12f00eb
     ldrb     r0, [sp]                 @ 02380358 0000dde5
     cmp      r0, #0xff                @ 0238035C ff0050e3
     moveq    r7, r8                   @ 02380360 0870a001
@@ -368,7 +368,7 @@ loc_02380434:
 @ irq_0238043C  [arm]  addr=0x0238043C size=0x21C  category=irq
 @   - Accesses hardware: IME/IE/IF interrupt regs
 @   - Contains a loop
-@   - Calls: thunk_02380658, irq_0238043C, sub_02386A64, sub_02386A50, spi_0238C220, sub_02386B5C, sub_0238FCBC, thunk_02386D70 ...
+@   - Calls: thunk_02380658, irq_0238043C, sub_02386A64, sub_02386A50, firmware_read, sub_02386B5C, sub_0238FCBC, thunk_02386D70 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 irq_0238043C:
@@ -461,7 +461,7 @@ loc_02380558:
     mov      r1, r7                   @ 02380560 0710a0e1
     mov      r2, r6                   @ 02380564 0620a0e1
     mov      r0, #0x36                @ 02380568 3600a0e3
-    bl       spi_0238C220             @ 0238056C 2b2f00eb
+    bl       firmware_read            @ 0238056C 2b2f00eb
     mov      r0, r6                   @ 02380570 0600a0e1
     mov      r2, r7                   @ 02380574 0720a0e1
     add      r1, fp, #0x74            @ 02380578 74108be2
@@ -469,7 +469,7 @@ loc_02380558:
     add      r2, sp, #2               @ 02380580 02208de2
     mov      r1, #2                   @ 02380584 0210a0e3
     mov      r0, #0x3c                @ 02380588 3c00a0e3
-    bl       spi_0238C220             @ 0238058C 232f00eb
+    bl       firmware_read            @ 0238058C 232f00eb
     ldrh     r0, [sp, #2]             @ 02380590 b200dde1
     lsl      r0, r0, #0xf             @ 02380594 8007a0e1
     lsr      r0, r0, #0x10            @ 02380598 2008a0e1
@@ -485,7 +485,7 @@ loc_02380558:
     mov      r0, r5                   @ 023805C0 0500a0e1
     bl       sub_02383F30             @ 023805C4 590e00eb
     mov      r0, r5                   @ 023805C8 0500a0e1
-    bl       irq_02384060             @ 023805CC a30e00eb
+    bl       irq_enable_mask          @ 023805CC a30e00eb
     add      r2, r5, #0x4000003       @ 023805D0 c12385e2
     ldrh     r0, [r2]                 @ 023805D4 b000d2e1
     ldr      r1, [pc, #0x74]          @ 023805D8 74109fe5 | HW: IME/IE/IF interrupt regs

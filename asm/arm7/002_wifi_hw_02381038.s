@@ -1881,14 +1881,14 @@ loc_02382834:
 @ wifi_hw_0238284C  [arm]  addr=0x0238284C size=0x68  category=wifi_hw
 @   - Accesses hardware: WiFi hardware
 @   - Contains a loop
-@   - Calls: irq_02384098, wifi_hw_0238230C, irq_02384060
+@   - Calls: irq_disable_mask, wifi_hw_0238230C, irq_enable_mask
 @   - Called from 0 known site(s)
 @ ======================================================================
 wifi_hw_0238284C:
     .arm
     push     {r4, lr}                 @ 0238284C 10402de9
     mov      r0, #0x1000000           @ 02382850 0104a0e3
-    bl       irq_02384098             @ 02382854 0f0600eb
+    bl       irq_disable_mask         @ 02382854 0f0600eb
     ldr      r2, [pc, #0x4c]          @ 02382858 4c209fe5 | HW: WiFi hardware
     mov      r1, #0x1000              @ 0238285C 011aa0e3
     ldrh     r3, [r2]                 @ 02382860 b030d2e1 | HW: WiFi hardware
@@ -1910,7 +1910,7 @@ loc_0238288C:
     strh     r0, [r1]                 @ 02382894 b000c1e1 | HW: WiFi hardware
     bl       wifi_hw_0238230C         @ 02382898 9bfeffeb
     mov      r0, r4                   @ 0238289C 0400a0e1
-    bl       irq_02384060             @ 023828A0 ee0500eb
+    bl       irq_enable_mask          @ 023828A0 ee0500eb
     pop      {r4, lr}                 @ 023828A4 1040bde8
     bx       lr                       @ 023828A8 1eff2fe1
     .word    0x04808210          @ 023828AC | HW: WiFi hardware

@@ -1,0 +1,17 @@
+0238015c os_detect_memory_config
+023802e4 arm7_main
+02384060 irq_enable_mask
+02384098 irq_disable_mask
+023867e0 os_disable_irq
+023867f4 os_restore_irq
+023868e8 os_halt_forever
+0238b6a8 tsc_read_reg
+0238c220 firmware_read
+02390f08 rtc_command
+02390f64 rtc_cs_begin
+02390fa4 rtc_cs_end
+02390fd8 rtc_write_cmd_byte
+02391048 rtc_write_bytes
+023910d8 rtc_read_bytes
+0239bb20 wifi_ram_write8
+0239bb4c wifi_ram_read8

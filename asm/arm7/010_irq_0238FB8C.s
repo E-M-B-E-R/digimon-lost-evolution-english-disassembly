@@ -918,7 +918,7 @@ loc_023906E8:
 @ ======================================================================
 @ rtc_023906F0  [arm]  addr=0x023906F0 size=0x44  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 0 known site(s)
 @ ======================================================================
 rtc_023906F0:
@@ -930,21 +930,21 @@ rtc_023906F0:
     bic      r0, r0, #1               @ 02390700 0100c0e3
     orr      r0, r0, #1               @ 02390704 010080e3
     strh     r0, [sp]                 @ 02390708 b000cde1
-    bl       rtc_02390F64             @ 0239070C 140200eb
+    bl       rtc_cs_begin             @ 0239070C 140200eb
     mov      r0, #6                   @ 02390710 0600a0e3
     mov      r1, #0                   @ 02390714 0010a0e3
-    bl       rtc_02390FD8             @ 02390718 2e0200eb
+    bl       rtc_write_cmd_byte       @ 02390718 2e0200eb
     add      r0, sp, #0               @ 0239071C 00008de2
     mov      r1, #1                   @ 02390720 0110a0e3
-    bl       rtc_02391048             @ 02390724 470200eb
-    bl       rtc_02390FA4             @ 02390728 1d0200eb
+    bl       rtc_write_bytes          @ 02390724 470200eb
+    bl       rtc_cs_end               @ 02390728 1d0200eb
     pop      {r3, lr}                 @ 0239072C 0840bde8
     bx       lr                       @ 02390730 1eff2fe1
 
 @ ======================================================================
 @ sub_02390734  [arm]  addr=0x02390734 size=0x148  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08, rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4, sub_02390D70, sub_02390E40
+@   - Calls: rtc_command, rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end, sub_02390D70, sub_02390E40
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02390734:
@@ -971,7 +971,7 @@ sub_02390734:
     mov      r1, r7                   @ 02390780 0710a0e1
     mov      r2, r6                   @ 02390784 0620a0e1
     mov      r3, fp                   @ 02390788 0b30a0e1
-    bl       sub_02390F08             @ 0239078C dd0100eb
+    bl       rtc_command              @ 0239078C dd0100eb
     ldrh     r0, [sp]                 @ 02390790 b000dde1
     lsl      r1, r0, #0x1e            @ 02390794 001fa0e1
     lsr      r1, r1, #0x1f            @ 02390798 a11fa0e1
@@ -983,19 +983,19 @@ sub_02390734:
     mov      r0, sb                   @ 023907B0 0900a0e1
     strh     r1, [sp]                 @ 023907B4 b010cde1
     bl       #0x33aec78               @ 023907B8 2e7940eb
-    bl       rtc_02390F64             @ 023907BC e80100eb
+    bl       rtc_cs_begin             @ 023907BC e80100eb
     mov      r1, r7                   @ 023907C0 0710a0e1
     mov      r0, #6                   @ 023907C4 0600a0e3
-    bl       rtc_02390FD8             @ 023907C8 020200eb
+    bl       rtc_write_cmd_byte       @ 023907C8 020200eb
     mov      r0, r6                   @ 023907CC 0600a0e1
     mov      r1, fp                   @ 023907D0 0b10a0e1
-    bl       rtc_02391048             @ 023907D4 1b0200eb
-    bl       rtc_02390FA4             @ 023907D8 f10100eb
+    bl       rtc_write_bytes          @ 023907D4 1b0200eb
+    bl       rtc_cs_end               @ 023907D8 f10100eb
     mov      r0, r8                   @ 023907DC 0800a0e1
     mov      r1, #0x10                @ 023907E0 1010a0e3
     mov      r2, r5                   @ 023907E4 0520a0e1
     mov      r3, r4                   @ 023907E8 0430a0e1
-    bl       sub_02390F08             @ 023907EC c50100eb
+    bl       rtc_command              @ 023907EC c50100eb
     cmp      sl, #0                   @ 023907F0 00005ae3
     mov      r0, r5                   @ 023907F4 0500a0e1
     bne      loc_02390804             @ 023907F8 0100001a
@@ -1004,19 +1004,19 @@ sub_02390734:
 loc_02390804:
     bl       sub_02390E40             @ 02390804 8d0100eb
 loc_02390808:
-    bl       rtc_02390F64             @ 02390808 d50100eb
+    bl       rtc_cs_begin             @ 02390808 d50100eb
     mov      r0, #6                   @ 0239080C 0600a0e3
     mov      r1, #0x10                @ 02390810 1010a0e3
-    bl       rtc_02390FD8             @ 02390814 ef0100eb
+    bl       rtc_write_cmd_byte       @ 02390814 ef0100eb
     mov      r0, r5                   @ 02390818 0500a0e1
     mov      r1, r4                   @ 0239081C 0410a0e1
-    bl       rtc_02391048             @ 02390820 080200eb
-    bl       rtc_02390FA4             @ 02390824 de0100eb
+    bl       rtc_write_bytes          @ 02390820 080200eb
+    bl       rtc_cs_end               @ 02390824 de0100eb
     mov      r3, r4                   @ 02390828 0430a0e1
     mov      r0, #0x86                @ 0239082C 8600a0e3
     mov      r1, #0x50                @ 02390830 5010a0e3
     mov      r2, r5                   @ 02390834 0520a0e1
-    bl       sub_02390F08             @ 02390838 b20100eb
+    bl       rtc_command              @ 02390838 b20100eb
     cmp      sl, #0                   @ 0239083C 00005ae3
     mov      r0, r5                   @ 02390840 0500a0e1
     bne      loc_02390850             @ 02390844 0100001a
@@ -1025,14 +1025,14 @@ loc_02390808:
 loc_02390850:
     bl       sub_02390E40             @ 02390850 7a0100eb
 loc_02390854:
-    bl       rtc_02390F64             @ 02390854 c20100eb
+    bl       rtc_cs_begin             @ 02390854 c20100eb
     mov      r0, #6                   @ 02390858 0600a0e3
     mov      r1, #0x50                @ 0239085C 5010a0e3
-    bl       rtc_02390FD8             @ 02390860 dc0100eb
+    bl       rtc_write_cmd_byte       @ 02390860 dc0100eb
     add      r0, sp, #4               @ 02390864 04008de2
     mov      r1, #3                   @ 02390868 0310a0e3
-    bl       rtc_02391048             @ 0239086C f50100eb
-    bl       rtc_02390FA4             @ 02390870 cb0100eb
+    bl       rtc_write_bytes          @ 0239086C f50100eb
+    bl       rtc_cs_end               @ 02390870 cb0100eb
 loc_02390874:
     pop      {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 02390874 fe4fbde8
     bx       lr                       @ 02390878 1eff2fe1
@@ -1040,7 +1040,7 @@ loc_02390874:
 @ ======================================================================
 @ sub_0239087C  [arm]  addr=0x0239087C size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0239087C:
@@ -1053,14 +1053,14 @@ sub_0239087C:
     mov      r0, #0x86                @ 02390890 8600a0e3
     mov      r1, #0x20                @ 02390894 2010a0e3
     mov      r3, #7                   @ 02390898 0730a0e3
-    bl       sub_02390F08             @ 0239089C 990100eb
+    bl       rtc_command              @ 0239089C 990100eb
     pop      {r4, lr}                 @ 023908A0 1040bde8
     bx       lr                       @ 023908A4 1eff2fe1
 
 @ ======================================================================
 @ rtc_023908A8  [arm]  addr=0x023908A8 size=0x38  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 1 known site(s)
 @ ======================================================================
 rtc_023908A8:
@@ -1069,21 +1069,21 @@ rtc_023908A8:
     mov      r4, r0                   @ 023908AC 0040a0e1
     mov      r0, #0x8000              @ 023908B0 0209a0e3
     bl       #0x33aec78               @ 023908B4 ef7840eb
-    bl       rtc_02390F64             @ 023908B8 a90100eb
+    bl       rtc_cs_begin             @ 023908B8 a90100eb
     mov      r0, #6                   @ 023908BC 0600a0e3
     mov      r1, #0x20                @ 023908C0 2010a0e3
-    bl       rtc_02390FD8             @ 023908C4 c30100eb
+    bl       rtc_write_cmd_byte       @ 023908C4 c30100eb
     mov      r0, r4                   @ 023908C8 0400a0e1
     mov      r1, #7                   @ 023908CC 0710a0e3
-    bl       rtc_02391048             @ 023908D0 dc0100eb
-    bl       rtc_02390FA4             @ 023908D4 b20100eb
+    bl       rtc_write_bytes          @ 023908D0 dc0100eb
+    bl       rtc_cs_end               @ 023908D4 b20100eb
     pop      {r4, lr}                 @ 023908D8 1040bde8
     bx       lr                       @ 023908DC 1eff2fe1
 
 @ ======================================================================
 @ sub_023908E0  [arm]  addr=0x023908E0 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_023908E0:
@@ -1096,14 +1096,14 @@ sub_023908E0:
     mov      r0, #0x86                @ 023908F4 8600a0e3
     mov      r1, #0x20                @ 023908F8 2010a0e3
     mov      r3, #4                   @ 023908FC 0430a0e3
-    bl       sub_02390F08             @ 02390900 800100eb
+    bl       rtc_command              @ 02390900 800100eb
     pop      {r4, lr}                 @ 02390904 1040bde8
     bx       lr                       @ 02390908 1eff2fe1
 
 @ ======================================================================
 @ sub_0239090C  [arm]  addr=0x0239090C size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0239090C:
@@ -1116,14 +1116,14 @@ sub_0239090C:
     mov      r0, #0x86                @ 02390920 8600a0e3
     mov      r1, #0x60                @ 02390924 6010a0e3
     mov      r3, #3                   @ 02390928 0330a0e3
-    bl       sub_02390F08             @ 0239092C 750100eb
+    bl       rtc_command              @ 0239092C 750100eb
     pop      {r4, lr}                 @ 02390930 1040bde8
     bx       lr                       @ 02390934 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390938  [arm]  addr=0x02390938 size=0x38  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 0 known site(s)
 @ ======================================================================
 rtc_02390938:
@@ -1132,21 +1132,21 @@ rtc_02390938:
     mov      r4, r0                   @ 0239093C 0040a0e1
     mov      r0, #0x8000              @ 02390940 0209a0e3
     bl       #0x33aec78               @ 02390944 cb7840eb
-    bl       rtc_02390F64             @ 02390948 850100eb
+    bl       rtc_cs_begin             @ 02390948 850100eb
     mov      r0, #6                   @ 0239094C 0600a0e3
     mov      r1, #0x60                @ 02390950 6010a0e3
-    bl       rtc_02390FD8             @ 02390954 9f0100eb
+    bl       rtc_write_cmd_byte       @ 02390954 9f0100eb
     mov      r0, r4                   @ 02390958 0400a0e1
     mov      r1, #3                   @ 0239095C 0310a0e3
-    bl       rtc_02391048             @ 02390960 b80100eb
-    bl       rtc_02390FA4             @ 02390964 8e0100eb
+    bl       rtc_write_bytes          @ 02390960 b80100eb
+    bl       rtc_cs_end               @ 02390964 8e0100eb
     pop      {r4, lr}                 @ 02390968 1040bde8
     bx       lr                       @ 0239096C 1eff2fe1
 
 @ ======================================================================
 @ sub_02390970  [arm]  addr=0x02390970 size=0x68  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02390970:
@@ -1161,7 +1161,7 @@ sub_02390970:
     mov      r0, r5                   @ 0239098C 0500a0e1
     mov      r3, r4                   @ 02390990 0430a0e1
     mov      r1, #0x40                @ 02390994 4010a0e3
-    bl       sub_02390F08             @ 02390998 5a0100eb
+    bl       rtc_command              @ 02390998 5a0100eb
     ldrh     r0, [sp]                 @ 0239099C b000dde1
     lsl      r0, r0, #0x1c            @ 023909A0 000ea0e1
     lsr      r0, r0, #0x1c            @ 023909A4 200ea0e1
@@ -1173,7 +1173,7 @@ sub_02390970:
     mov      r2, r6                   @ 023909BC 0620a0e1
     mov      r3, r4                   @ 023909C0 0430a0e1
     mov      r1, #0x10                @ 023909C4 1010a0e3
-    bl       sub_02390F08             @ 023909C8 4e0100eb
+    bl       rtc_command              @ 023909C8 4e0100eb
     mov      r0, r4                   @ 023909CC 0400a0e1
 loc_023909D0:
     pop      {r2, r3, r4, r5, r6, lr} @ 023909D0 7c40bde8
@@ -1182,7 +1182,7 @@ loc_023909D0:
 @ ======================================================================
 @ sub_023909D8  [arm]  addr=0x023909D8 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08, rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_command, rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_023909D8:
@@ -1196,7 +1196,7 @@ sub_023909D8:
     mov      r3, r4                   @ 023909F0 0430a0e1
     mov      r0, #0x86                @ 023909F4 8600a0e3
     mov      r1, #0x40                @ 023909F8 4010a0e3
-    bl       sub_02390F08             @ 023909FC 410100eb
+    bl       rtc_command              @ 023909FC 410100eb
     ldrh     r0, [sp]                 @ 02390A00 b000dde1
     lsl      r0, r0, #0x1c            @ 02390A04 000ea0e1
     lsr      r0, r0, #0x1c            @ 02390A08 200ea0e1
@@ -1204,14 +1204,14 @@ sub_023909D8:
     cmp      r0, #1                   @ 02390A10 010050e3
     movne    r0, #0                   @ 02390A14 0000a013
     bne      loc_02390A40             @ 02390A18 0800001a
-    bl       rtc_02390F64             @ 02390A1C 500100eb
+    bl       rtc_cs_begin             @ 02390A1C 500100eb
     mov      r0, #6                   @ 02390A20 0600a0e3
     mov      r1, #0x10                @ 02390A24 1010a0e3
-    bl       rtc_02390FD8             @ 02390A28 6a0100eb
+    bl       rtc_write_cmd_byte       @ 02390A28 6a0100eb
     mov      r0, r5                   @ 02390A2C 0500a0e1
     mov      r1, r4                   @ 02390A30 0410a0e1
-    bl       rtc_02391048             @ 02390A34 830100eb
-    bl       rtc_02390FA4             @ 02390A38 590100eb
+    bl       rtc_write_bytes          @ 02390A34 830100eb
+    bl       rtc_cs_end               @ 02390A38 590100eb
     mov      r0, r4                   @ 02390A3C 0400a0e1
 loc_02390A40:
     pop      {r3, r4, r5, lr}         @ 02390A40 3840bde8
@@ -1220,7 +1220,7 @@ loc_02390A40:
 @ ======================================================================
 @ sub_02390A48  [arm]  addr=0x02390A48 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02390A48:
@@ -1235,7 +1235,7 @@ sub_02390A48:
     mov      r0, r5                   @ 02390A64 0500a0e1
     mov      r3, r4                   @ 02390A68 0430a0e1
     mov      r1, #0x40                @ 02390A6C 4010a0e3
-    bl       sub_02390F08             @ 02390A70 240100eb
+    bl       rtc_command              @ 02390A70 240100eb
     ldrh     r0, [sp]                 @ 02390A74 b000dde1
     lsl      r0, r0, #0x1c            @ 02390A78 000ea0e1
     lsr      r0, r0, #0x1c            @ 02390A7C 200ea0e1
@@ -1246,7 +1246,7 @@ sub_02390A48:
     mov      r2, r6                   @ 02390A90 0620a0e1
     mov      r1, #0x10                @ 02390A94 1010a0e3
     mov      r3, #3                   @ 02390A98 0330a0e3
-    bl       sub_02390F08             @ 02390A9C 190100eb
+    bl       rtc_command              @ 02390A9C 190100eb
     mov      r0, r4                   @ 02390AA0 0400a0e1
 loc_02390AA4:
     pop      {r2, r3, r4, r5, r6, lr} @ 02390AA4 7c40bde8
@@ -1255,7 +1255,7 @@ loc_02390AA4:
 @ ======================================================================
 @ sub_02390AAC  [arm]  addr=0x02390AAC size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08, rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_command, rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02390AAC:
@@ -1269,21 +1269,21 @@ sub_02390AAC:
     mov      r3, r4                   @ 02390AC4 0430a0e1
     mov      r0, #0x86                @ 02390AC8 8600a0e3
     mov      r1, #0x40                @ 02390ACC 4010a0e3
-    bl       sub_02390F08             @ 02390AD0 0c0100eb
+    bl       rtc_command              @ 02390AD0 0c0100eb
     ldrh     r0, [sp]                 @ 02390AD4 b000dde1
     lsl      r0, r0, #0x1c            @ 02390AD8 000ea0e1
     lsr      r0, r0, #0x1c            @ 02390ADC 200ea0e1
     cmp      r0, #4                   @ 02390AE0 040050e3
     movne    r0, #0                   @ 02390AE4 0000a013
     bne      loc_02390B10             @ 02390AE8 0800001a
-    bl       rtc_02390F64             @ 02390AEC 1c0100eb
+    bl       rtc_cs_begin             @ 02390AEC 1c0100eb
     mov      r0, #6                   @ 02390AF0 0600a0e3
     mov      r1, #0x10                @ 02390AF4 1010a0e3
-    bl       rtc_02390FD8             @ 02390AF8 360100eb
+    bl       rtc_write_cmd_byte       @ 02390AF8 360100eb
     mov      r0, r5                   @ 02390AFC 0500a0e1
     mov      r1, #3                   @ 02390B00 0310a0e3
-    bl       rtc_02391048             @ 02390B04 4f0100eb
-    bl       rtc_02390FA4             @ 02390B08 250100eb
+    bl       rtc_write_bytes          @ 02390B04 4f0100eb
+    bl       rtc_cs_end               @ 02390B08 250100eb
     mov      r0, r4                   @ 02390B0C 0400a0e1
 loc_02390B10:
     pop      {r3, r4, r5, lr}         @ 02390B10 3840bde8
@@ -1292,7 +1292,7 @@ loc_02390B10:
 @ ======================================================================
 @ sub_02390B18  [arm]  addr=0x02390B18 size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02390B18:
@@ -1307,7 +1307,7 @@ sub_02390B18:
     mov      r0, r5                   @ 02390B34 0500a0e1
     mov      r3, r4                   @ 02390B38 0430a0e1
     mov      r1, #0x40                @ 02390B3C 4010a0e3
-    bl       sub_02390F08             @ 02390B40 f00000eb
+    bl       rtc_command              @ 02390B40 f00000eb
     ldrh     r0, [sp]                 @ 02390B44 b000dde1
     lsl      r0, r0, #0x19            @ 02390B48 800ca0e1
     lsrs     r0, r0, #0x1f            @ 02390B4C a00fb0e1
@@ -1317,7 +1317,7 @@ sub_02390B18:
     mov      r2, r6                   @ 02390B5C 0620a0e1
     mov      r1, #0x50                @ 02390B60 5010a0e3
     mov      r3, #3                   @ 02390B64 0330a0e3
-    bl       sub_02390F08             @ 02390B68 e60000eb
+    bl       rtc_command              @ 02390B68 e60000eb
     mov      r0, r4                   @ 02390B6C 0400a0e1
 loc_02390B70:
     pop      {r2, r3, r4, r5, r6, lr} @ 02390B70 7c40bde8
@@ -1326,7 +1326,7 @@ loc_02390B70:
 @ ======================================================================
 @ sub_02390B78  [arm]  addr=0x02390B78 size=0x68  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08, rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_command, rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02390B78:
@@ -1340,20 +1340,20 @@ sub_02390B78:
     mov      r3, r4                   @ 02390B90 0430a0e1
     mov      r0, #0x86                @ 02390B94 8600a0e3
     mov      r1, #0x40                @ 02390B98 4010a0e3
-    bl       sub_02390F08             @ 02390B9C d90000eb
+    bl       rtc_command              @ 02390B9C d90000eb
     ldrh     r0, [sp]                 @ 02390BA0 b000dde1
     lsl      r0, r0, #0x19            @ 02390BA4 800ca0e1
     lsrs     r0, r0, #0x1f            @ 02390BA8 a00fb0e1
     moveq    r0, #0                   @ 02390BAC 0000a003
     beq      loc_02390BD8             @ 02390BB0 0800000a
-    bl       rtc_02390F64             @ 02390BB4 ea0000eb
+    bl       rtc_cs_begin             @ 02390BB4 ea0000eb
     mov      r0, #6                   @ 02390BB8 0600a0e3
     mov      r1, #0x50                @ 02390BBC 5010a0e3
-    bl       rtc_02390FD8             @ 02390BC0 040100eb
+    bl       rtc_write_cmd_byte       @ 02390BC0 040100eb
     mov      r0, r5                   @ 02390BC4 0500a0e1
     mov      r1, #3                   @ 02390BC8 0310a0e3
-    bl       rtc_02391048             @ 02390BCC 1d0100eb
-    bl       rtc_02390FA4             @ 02390BD0 f30000eb
+    bl       rtc_write_bytes          @ 02390BCC 1d0100eb
+    bl       rtc_cs_end               @ 02390BD0 f30000eb
     mov      r0, r4                   @ 02390BD4 0400a0e1
 loc_02390BD8:
     pop      {r3, r4, r5, lr}         @ 02390BD8 3840bde8
@@ -1362,7 +1362,7 @@ loc_02390BD8:
 @ ======================================================================
 @ sub_02390BE0  [arm]  addr=0x02390BE0 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02390BE0:
@@ -1375,14 +1375,14 @@ sub_02390BE0:
     mov      r0, #0x86                @ 02390BF4 8600a0e3
     mov      r1, #0                   @ 02390BF8 0010a0e3
     mov      r3, #1                   @ 02390BFC 0130a0e3
-    bl       sub_02390F08             @ 02390C00 c00000eb
+    bl       rtc_command              @ 02390C00 c00000eb
     pop      {r4, lr}                 @ 02390C04 1040bde8
     bx       lr                       @ 02390C08 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390C0C  [arm]  addr=0x02390C0C size=0x38  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 1 known site(s)
 @ ======================================================================
 rtc_02390C0C:
@@ -1391,21 +1391,21 @@ rtc_02390C0C:
     mov      r4, r0                   @ 02390C10 0040a0e1
     mov      r0, #0x8000              @ 02390C14 0209a0e3
     bl       #0x33aec78               @ 02390C18 167840eb
-    bl       rtc_02390F64             @ 02390C1C d00000eb
+    bl       rtc_cs_begin             @ 02390C1C d00000eb
     mov      r0, #6                   @ 02390C20 0600a0e3
     mov      r1, #0                   @ 02390C24 0010a0e3
-    bl       rtc_02390FD8             @ 02390C28 ea0000eb
+    bl       rtc_write_cmd_byte       @ 02390C28 ea0000eb
     mov      r0, r4                   @ 02390C2C 0400a0e1
     mov      r1, #1                   @ 02390C30 0110a0e3
-    bl       rtc_02391048             @ 02390C34 030100eb
-    bl       rtc_02390FA4             @ 02390C38 d90000eb
+    bl       rtc_write_bytes          @ 02390C34 030100eb
+    bl       rtc_cs_end               @ 02390C38 d90000eb
     pop      {r4, lr}                 @ 02390C3C 1040bde8
     bx       lr                       @ 02390C40 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390C44  [arm]  addr=0x02390C44 size=0x2C  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 2 known site(s)
 @ ======================================================================
 rtc_02390C44:
@@ -1418,14 +1418,14 @@ rtc_02390C44:
     mov      r0, #0x86                @ 02390C58 8600a0e3
     mov      r1, #0x40                @ 02390C5C 4010a0e3
     mov      r3, #1                   @ 02390C60 0130a0e3
-    bl       sub_02390F08             @ 02390C64 a70000eb
+    bl       rtc_command              @ 02390C64 a70000eb
     pop      {r4, lr}                 @ 02390C68 1040bde8
     bx       lr                       @ 02390C6C 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390C70  [arm]  addr=0x02390C70 size=0x38  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 2 known site(s)
 @ ======================================================================
 rtc_02390C70:
@@ -1434,21 +1434,21 @@ rtc_02390C70:
     mov      r4, r0                   @ 02390C74 0040a0e1
     mov      r0, #0x8000              @ 02390C78 0209a0e3
     bl       #0x33aec78               @ 02390C7C fd7740eb
-    bl       rtc_02390F64             @ 02390C80 b70000eb
+    bl       rtc_cs_begin             @ 02390C80 b70000eb
     mov      r0, #6                   @ 02390C84 0600a0e3
     mov      r1, #0x40                @ 02390C88 4010a0e3
-    bl       rtc_02390FD8             @ 02390C8C d10000eb
+    bl       rtc_write_cmd_byte       @ 02390C8C d10000eb
     mov      r0, r4                   @ 02390C90 0400a0e1
     mov      r1, #1                   @ 02390C94 0110a0e3
-    bl       rtc_02391048             @ 02390C98 ea0000eb
-    bl       rtc_02390FA4             @ 02390C9C c00000eb
+    bl       rtc_write_bytes          @ 02390C98 ea0000eb
+    bl       rtc_cs_end               @ 02390C9C c00000eb
     pop      {r4, lr}                 @ 02390CA0 1040bde8
     bx       lr                       @ 02390CA4 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390CA8  [arm]  addr=0x02390CA8 size=0x2C  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 0 known site(s)
 @ ======================================================================
 rtc_02390CA8:
@@ -1461,14 +1461,14 @@ rtc_02390CA8:
     mov      r0, #0x86                @ 02390CBC 8600a0e3
     mov      r1, #0x30                @ 02390CC0 3010a0e3
     mov      r3, #1                   @ 02390CC4 0130a0e3
-    bl       sub_02390F08             @ 02390CC8 8e0000eb
+    bl       rtc_command              @ 02390CC8 8e0000eb
     pop      {r4, lr}                 @ 02390CCC 1040bde8
     bx       lr                       @ 02390CD0 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390CD4  [arm]  addr=0x02390CD4 size=0x38  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 0 known site(s)
 @ ======================================================================
 rtc_02390CD4:
@@ -1477,21 +1477,21 @@ rtc_02390CD4:
     mov      r4, r0                   @ 02390CD8 0040a0e1
     mov      r0, #0x8000              @ 02390CDC 0209a0e3
     bl       #0x33aec78               @ 02390CE0 e47740eb
-    bl       rtc_02390F64             @ 02390CE4 9e0000eb
+    bl       rtc_cs_begin             @ 02390CE4 9e0000eb
     mov      r0, #6                   @ 02390CE8 0600a0e3
     mov      r1, #0x30                @ 02390CEC 3010a0e3
-    bl       rtc_02390FD8             @ 02390CF0 b80000eb
+    bl       rtc_write_cmd_byte       @ 02390CF0 b80000eb
     mov      r0, r4                   @ 02390CF4 0400a0e1
     mov      r1, #1                   @ 02390CF8 0110a0e3
-    bl       rtc_02391048             @ 02390CFC d10000eb
-    bl       rtc_02390FA4             @ 02390D00 a70000eb
+    bl       rtc_write_bytes          @ 02390CFC d10000eb
+    bl       rtc_cs_end               @ 02390D00 a70000eb
     pop      {r4, lr}                 @ 02390D04 1040bde8
     bx       lr                       @ 02390D08 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390D0C  [arm]  addr=0x02390D0C size=0x2C  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02390F08
+@   - Calls: rtc_command
 @   - Called from 0 known site(s)
 @ ======================================================================
 rtc_02390D0C:
@@ -1504,14 +1504,14 @@ rtc_02390D0C:
     mov      r0, #0x86                @ 02390D20 8600a0e3
     mov      r1, #0x70                @ 02390D24 7010a0e3
     mov      r3, #1                   @ 02390D28 0130a0e3
-    bl       sub_02390F08             @ 02390D2C 750000eb
+    bl       rtc_command              @ 02390D2C 750000eb
     pop      {r4, lr}                 @ 02390D30 1040bde8
     bx       lr                       @ 02390D34 1eff2fe1
 
 @ ======================================================================
 @ rtc_02390D38  [arm]  addr=0x02390D38 size=0x38  category=rtc (inferred)
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_write_bytes, rtc_cs_end
 @   - Called from 0 known site(s)
 @ ======================================================================
 rtc_02390D38:
@@ -1520,14 +1520,14 @@ rtc_02390D38:
     mov      r4, r0                   @ 02390D3C 0040a0e1
     mov      r0, #0x8000              @ 02390D40 0209a0e3
     bl       #0x33aec78               @ 02390D44 cb7740eb
-    bl       rtc_02390F64             @ 02390D48 850000eb
+    bl       rtc_cs_begin             @ 02390D48 850000eb
     mov      r0, #6                   @ 02390D4C 0600a0e3
     mov      r1, #0x70                @ 02390D50 7010a0e3
-    bl       rtc_02390FD8             @ 02390D54 9f0000eb
+    bl       rtc_write_cmd_byte       @ 02390D54 9f0000eb
     mov      r0, r4                   @ 02390D58 0400a0e1
     mov      r1, #1                   @ 02390D5C 0110a0e3
-    bl       rtc_02391048             @ 02390D60 b80000eb
-    bl       rtc_02390FA4             @ 02390D64 8e0000eb
+    bl       rtc_write_bytes          @ 02390D60 b80000eb
+    bl       rtc_cs_end               @ 02390D64 8e0000eb
     pop      {r4, lr}                 @ 02390D68 1040bde8
     bx       lr                       @ 02390D6C 1eff2fe1
 
@@ -1652,47 +1652,47 @@ loc_02390EF4:
     bx       lr                       @ 02390F04 1eff2fe1
 
 @ ======================================================================
-@ sub_02390F08  [arm]  addr=0x02390F08 size=0x5C  category=unknown
+@ rtc_command  [arm]  addr=0x02390F08 size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: rtc_02390F64, rtc_02390FD8, rtc_023910D8, rtc_02391048, rtc_02390FA4
+@   - Calls: rtc_cs_begin, rtc_write_cmd_byte, rtc_read_bytes, rtc_write_bytes, rtc_cs_end
 @   - Called from 14 known site(s)
 @ ======================================================================
-sub_02390F08:
+rtc_command:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 02390F08 f8402de9
     mov      r7, r0                   @ 02390F0C 0070a0e1
     mov      r6, r1                   @ 02390F10 0160a0e1
     mov      r5, r2                   @ 02390F14 0250a0e1
     mov      r4, r3                   @ 02390F18 0340a0e1
-    bl       rtc_02390F64             @ 02390F1C 100000eb
+    bl       rtc_cs_begin             @ 02390F1C 100000eb
     mov      r0, r7                   @ 02390F20 0700a0e1
     mov      r1, r6                   @ 02390F24 0610a0e1
-    bl       rtc_02390FD8             @ 02390F28 2a0000eb
+    bl       rtc_write_cmd_byte       @ 02390F28 2a0000eb
     cmp      r7, #6                   @ 02390F2C 060057e3
     beq      loc_02390F4C             @ 02390F30 0500000a
     cmp      r7, #0x86                @ 02390F34 860057e3
     bne      loc_02390F58             @ 02390F38 0600001a
     mov      r0, r5                   @ 02390F3C 0500a0e1
     mov      r1, r4                   @ 02390F40 0410a0e1
-    bl       rtc_023910D8             @ 02390F44 630000eb
+    bl       rtc_read_bytes           @ 02390F44 630000eb
     b        loc_02390F58             @ 02390F48 020000ea
 loc_02390F4C:
     mov      r0, r5                   @ 02390F4C 0500a0e1
     mov      r1, r4                   @ 02390F50 0410a0e1
-    bl       rtc_02391048             @ 02390F54 3b0000eb
+    bl       rtc_write_bytes          @ 02390F54 3b0000eb
 loc_02390F58:
-    bl       rtc_02390FA4             @ 02390F58 110000eb
+    bl       rtc_cs_end               @ 02390F58 110000eb
     pop      {r3, r4, r5, r6, r7, lr} @ 02390F5C f840bde8
     bx       lr                       @ 02390F60 1eff2fe1
 
 @ ======================================================================
-@ rtc_02390F64  [arm]  addr=0x02390F64 size=0x40  category=rtc
+@ rtc_cs_begin  [arm]  addr=0x02390F64 size=0x40  category=rtc
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); RTC
 @   - Leaf function (calls nothing)
 @   - Contains a loop
 @   - Called from 12 known site(s)
 @ ======================================================================
-rtc_02390F64:
+rtc_cs_begin:
     .arm
     mov      ip, #0x4000000           @ 02390F64 01c3a0e3 | HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
     add      ip, ip, #0x138           @ 02390F68 4ecf8ce2 | HW: RTC
@@ -1714,13 +1714,13 @@ loc_02390F98:
     bx       lr                       @ 02390FA0 1eff2fe1
 
 @ ======================================================================
-@ rtc_02390FA4  [arm]  addr=0x02390FA4 size=0x34  category=rtc
+@ rtc_cs_end  [arm]  addr=0x02390FA4 size=0x34  category=rtc
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); RTC
 @   - Leaf function (calls nothing)
 @   - Contains a loop
 @   - Called from 12 known site(s)
 @ ======================================================================
-rtc_02390FA4:
+rtc_cs_end:
     .arm
     mov      ip, #0x4000000           @ 02390FA4 01c3a0e3 | HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
     add      ip, ip, #0x138           @ 02390FA8 4ecf8ce2 | HW: RTC
@@ -1739,13 +1739,13 @@ loc_02390FCC:
     bx       lr                       @ 02390FD4 1eff2fe1
 
 @ ======================================================================
-@ rtc_02390FD8  [arm]  addr=0x02390FD8 size=0x70  category=rtc
+@ rtc_write_cmd_byte  [arm]  addr=0x02390FD8 size=0x70  category=rtc
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); RTC
 @   - Leaf function (calls nothing)
 @   - Contains a loop
 @   - Called from 12 known site(s)
 @ ======================================================================
-rtc_02390FD8:
+rtc_write_cmd_byte:
     .arm
     mov      ip, #0x4000000           @ 02390FD8 01c3a0e3 | HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
     add      ip, ip, #0x138           @ 02390FDC 4ecf8ce2 | HW: RTC
@@ -1780,13 +1780,13 @@ loc_02391030:
     bx       lr                       @ 02391044 1eff2fe1
 
 @ ======================================================================
-@ rtc_02391048  [arm]  addr=0x02391048 size=0x90  category=rtc
+@ rtc_write_bytes  [arm]  addr=0x02391048 size=0x90  category=rtc
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); RTC
 @   - Leaf function (calls nothing)
 @   - Contains a loop
 @   - Called from 12 known site(s)
 @ ======================================================================
-rtc_02391048:
+rtc_write_bytes:
     .arm
     mov      ip, #0x4000000           @ 02391048 01c3a0e3 | HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
     add      ip, ip, #0x138           @ 0239104C 4ecf8ce2 | HW: RTC
@@ -1830,13 +1830,13 @@ loc_023910B0:
     bx       lr                       @ 023910D4 1eff2fe1
 
 @ ======================================================================
-@ rtc_023910D8  [arm]  addr=0x023910D8 size=0xB8  category=rtc
+@ rtc_read_bytes  [arm]  addr=0x023910D8 size=0xB8  category=rtc
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); RTC
 @   - Leaf function (calls nothing)
 @   - Contains a loop
 @   - Called from 1 known site(s)
 @ ======================================================================
-rtc_023910D8:
+rtc_read_bytes:
     .arm
     mov      ip, #0x4000000           @ 023910D8 01c3a0e3 | HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
     add      ip, ip, #0x138           @ 023910DC 4ecf8ce2 | HW: RTC

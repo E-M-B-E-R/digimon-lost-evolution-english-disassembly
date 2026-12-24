@@ -232,16 +232,16 @@ sub_0239FBE4:
 @ ======================================================================
 @ sub_0239FC58  [arm]  addr=0x0239FC58 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0239BB4C, sub_0239BB20, sub_0239FC58
+@   - Calls: wifi_ram_read8, wifi_ram_write8, sub_0239FC58
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0239FC58:
     .arm
     mov      r0, r5                   @ 0239FC58 0500a0e1
-    bl       sub_0239BB4C             @ 0239FC5C baefffeb
+    bl       wifi_ram_read8           @ 0239FC5C baefffeb
     mov      r1, r0                   @ 0239FC60 0010a0e1
     mov      r0, r6                   @ 0239FC64 0600a0e1
-    bl       sub_0239BB20             @ 0239FC68 acefffeb
+    bl       wifi_ram_write8          @ 0239FC68 acefffeb
     add      r6, r6, #1               @ 0239FC6C 016086e2
     add      r5, r5, #1               @ 0239FC70 015085e2
     add      r7, r7, #1               @ 0239FC74 017087e2

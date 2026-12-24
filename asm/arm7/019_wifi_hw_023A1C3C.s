@@ -247,7 +247,7 @@ loc_023A1EAC:
 @ ======================================================================
 @ wifi_hw_023A1F24  [arm]  addr=0x023A1F24 size=0xBC  category=wifi_hw (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_0239B3B0, sub_0239AF6C, sub_0239BB20
+@   - Calls: sub_0239B3B0, sub_0239AF6C, wifi_ram_write8
 @   - Called from 1 known site(s)
 @ ======================================================================
 wifi_hw_023A1F24:
@@ -291,28 +291,28 @@ wifi_hw_023A1F24:
     strh     r0, [r6, #0x92]          @ 023A1FB4 b209c6e1
     mov      r0, sb                   @ 023A1FB8 0900a0e1
     mov      r1, r7                   @ 023A1FBC 0710a0e1
-    bl       sub_0239BB20             @ 023A1FC0 d6e6ffeb
+    bl       wifi_ram_write8          @ 023A1FC0 d6e6ffeb
     ldrh     r1, [r6, #0x1e]          @ 023A1FC4 be11d6e1
     add      r0, sb, #1               @ 023A1FC8 010089e2
     and      r1, r1, #0xff            @ 023A1FCC ff1001e2
     add      sb, sb, #2               @ 023A1FD0 029089e2
-    bl       sub_0239BB20             @ 023A1FD4 d1e6ffeb
+    bl       wifi_ram_write8          @ 023A1FD4 d1e6ffeb
     add      r4, r6, #0x20            @ 023A1FD8 204086e2
     b        loc_023A1FFC             @ 023A1FDC 060000ea
 
 @ ======================================================================
 @ wifi_hw_023A1FE0  [arm]  addr=0x023A1FE0 size=0x1D4  category=wifi_hw
 @   - Accesses hardware: WiFi hardware
-@   - Calls: sub_0239BB4C, sub_0239BB20, wifi_hw_023A1FE0, sub_023A2DC0
+@   - Calls: wifi_ram_read8, wifi_ram_write8, wifi_hw_023A1FE0, sub_023A2DC0
 @   - Called from 1 known site(s)
 @ ======================================================================
 wifi_hw_023A1FE0:
     .arm
     add      r0, r4, r7               @ 023A1FE0 070084e0
-    bl       sub_0239BB4C             @ 023A1FE4 d8e6ffeb
+    bl       wifi_ram_read8           @ 023A1FE4 d8e6ffeb
     mov      r1, r0                   @ 023A1FE8 0010a0e1
     mov      r0, sb                   @ 023A1FEC 0900a0e1
-    bl       sub_0239BB20             @ 023A1FF0 cae6ffeb
+    bl       wifi_ram_write8          @ 023A1FF0 cae6ffeb
     add      sb, sb, #1               @ 023A1FF4 019089e2
     add      r7, r7, #1               @ 023A1FF8 017087e2
 loc_023A1FFC:
@@ -323,7 +323,7 @@ loc_023A1FFC:
     sub      r0, r0, r7               @ 023A200C 070040e0
     add      r0, sb, r0               @ 023A2010 000089e0
     and      r1, r7, #0xff            @ 023A2014 ff1007e2
-    bl       sub_0239BB20             @ 023A2018 c0e6ffeb
+    bl       wifi_ram_write8          @ 023A2018 c0e6ffeb
     b        loc_023A2024             @ 023A201C 000000ea
 loc_023A2020:
     strh     r7, [r6, #0x92]          @ 023A2020 b279c6e1
@@ -333,14 +333,14 @@ loc_023A2024:
     add      sb, sb, r0               @ 023A202C 009089e0
     mov      r0, sb                   @ 023A2030 0900a0e1
     mov      r1, #3                   @ 023A2034 0310a0e3
-    bl       sub_0239BB20             @ 023A2038 b8e6ffeb
+    bl       wifi_ram_write8          @ 023A2038 b8e6ffeb
     add      r0, sb, #1               @ 023A203C 010089e2
     mov      r1, #1                   @ 023A2040 0110a0e3
-    bl       sub_0239BB20             @ 023A2044 b5e6ffeb
+    bl       wifi_ram_write8          @ 023A2044 b5e6ffeb
     ldrh     r1, [r6, #0x7a]          @ 023A2048 ba17d6e1
     add      r0, sb, #2               @ 023A204C 020089e2
     and      r1, r1, #0xff            @ 023A2050 ff1001e2
-    bl       sub_0239BB20             @ 023A2054 b1e6ffeb
+    bl       wifi_ram_write8          @ 023A2054 b1e6ffeb
     add      r0, sb, #3               @ 023A2058 030089e2
     sub      r1, r0, sl               @ 023A205C 0a1040e0
     strh     r1, [r6, #0x94]          @ 023A2060 b419c6e1
@@ -350,26 +350,26 @@ loc_023A2024:
     mov      r4, #5                   @ 023A2070 0540a0e3
     strh     r2, [r1]                 @ 023A2074 b020c1e1 | HW: WiFi hardware
     mov      r1, r4                   @ 023A2078 0410a0e1
-    bl       sub_0239BB20             @ 023A207C a7e6ffeb
+    bl       wifi_ram_write8          @ 023A207C a7e6ffeb
     mov      r1, r4                   @ 023A2080 0410a0e1
     add      r0, sb, #4               @ 023A2084 040089e2
-    bl       sub_0239BB20             @ 023A2088 a4e6ffeb
+    bl       wifi_ram_write8          @ 023A2088 a4e6ffeb
     add      r0, sb, #5               @ 023A208C 050089e2
     mov      r1, fp                   @ 023A2090 0b10a0e1
-    bl       sub_0239BB20             @ 023A2094 a1e6ffeb
+    bl       wifi_ram_write8          @ 023A2094 a1e6ffeb
     ldrh     r1, [r6, #0x74]          @ 023A2098 b417d6e1
     add      r0, sb, #6               @ 023A209C 060089e2
     and      r1, r1, #0xff            @ 023A20A0 ff1001e2
-    bl       sub_0239BB20             @ 023A20A4 9de6ffeb
+    bl       wifi_ram_write8          @ 023A20A4 9de6ffeb
     add      r0, sb, #7               @ 023A20A8 070089e2
     mov      r1, fp                   @ 023A20AC 0b10a0e1
-    bl       sub_0239BB20             @ 023A20B0 9ae6ffeb
+    bl       wifi_ram_write8          @ 023A20B0 9ae6ffeb
     add      r0, sb, #8               @ 023A20B4 080089e2
     mov      r1, fp                   @ 023A20B8 0b10a0e1
-    bl       sub_0239BB20             @ 023A20BC 97e6ffeb
+    bl       wifi_ram_write8          @ 023A20BC 97e6ffeb
     add      r0, sb, #9               @ 023A20C0 090089e2
     mov      r1, fp                   @ 023A20C4 0b10a0e1
-    bl       sub_0239BB20             @ 023A20C8 94e6ffeb
+    bl       wifi_ram_write8          @ 023A20C8 94e6ffeb
     add      r0, sb, #0xa             @ 023A20CC 0a0089e2
     sub      r1, r0, sl               @ 023A20D0 0a1040e0
     strh     r1, [r6, #0x96]          @ 023A20D4 b619c6e1
@@ -377,31 +377,31 @@ loc_023A2024:
     mov      r1, #0xdd                @ 023A20DC dd10a0e3
     and      r2, r2, #1               @ 023A20E0 012002e2
     strh     r2, [r6, #0xa2]          @ 023A20E4 b22ac6e1
-    bl       sub_0239BB20             @ 023A20E8 8ce6ffeb
+    bl       wifi_ram_write8          @ 023A20E8 8ce6ffeb
     ldrh     r1, [r6, #0xa0]          @ 023A20EC b01ad6e1
     add      r0, sb, #0xb             @ 023A20F0 0b0089e2
     add      r1, r1, #8               @ 023A20F4 081081e2
     and      r1, r1, #0xff            @ 023A20F8 ff1001e2
-    bl       sub_0239BB20             @ 023A20FC 87e6ffeb
+    bl       wifi_ram_write8          @ 023A20FC 87e6ffeb
     add      r0, sb, #0xc             @ 023A2100 0c0089e2
     mov      r1, fp                   @ 023A2104 0b10a0e1
-    bl       sub_0239BB20             @ 023A2108 84e6ffeb
+    bl       wifi_ram_write8          @ 023A2108 84e6ffeb
     add      r0, sb, #0xd             @ 023A210C 0d0089e2
     mov      r1, #9                   @ 023A2110 0910a0e3
-    bl       sub_0239BB20             @ 023A2114 81e6ffeb
+    bl       wifi_ram_write8          @ 023A2114 81e6ffeb
     add      r0, sb, #0xe             @ 023A2118 0e0089e2
     mov      r1, #0xbf                @ 023A211C bf10a0e3
-    bl       sub_0239BB20             @ 023A2120 7ee6ffeb
+    bl       wifi_ram_write8          @ 023A2120 7ee6ffeb
     mov      r1, fp                   @ 023A2124 0b10a0e1
     add      r0, sb, #0xf             @ 023A2128 0f0089e2
-    bl       sub_0239BB20             @ 023A212C 7be6ffeb
+    bl       wifi_ram_write8          @ 023A212C 7be6ffeb
     ldrh     r0, [r6, #0xe]           @ 023A2130 be00d6e1
     cmp      r0, #1                   @ 023A2134 010050e3
     bne      loc_023A2160             @ 023A2138 0800001a
     ldrh     r1, [r5, #0x20]          @ 023A213C b012d5e1
     add      r0, sb, #0x10            @ 023A2140 100089e2
     and      r1, r1, #0xff            @ 023A2144 ff1001e2
-    bl       sub_0239BB20             @ 023A2148 74e6ffeb
+    bl       wifi_ram_write8          @ 023A2148 74e6ffeb
     ldrh     r1, [r5, #0x20]          @ 023A214C b012d5e1
     add      r0, sb, #0x11            @ 023A2150 110089e2
     asr      r1, r1, #8               @ 023A2154 4114a0e1
@@ -411,22 +411,22 @@ loc_023A2160:
     mov      r4, #0xff                @ 023A2160 ff40a0e3
     mov      r1, r4                   @ 023A2164 0410a0e1
     add      r0, sb, #0x10            @ 023A2168 100089e2
-    bl       sub_0239BB20             @ 023A216C 6be6ffeb
+    bl       wifi_ram_write8          @ 023A216C 6be6ffeb
     add      r0, sb, #0x11            @ 023A2170 110089e2
     mov      r1, r4                   @ 023A2174 0410a0e1
 loc_023A2178:
     add      sb, sb, #0x12            @ 023A2178 129089e2
-    bl       sub_0239BB20             @ 023A217C 67e6ffeb
+    bl       wifi_ram_write8          @ 023A217C 67e6ffeb
     ldr      r1, [pc, #0xf8]          @ 023A2180 f8109fe5
     mov      r0, sb                   @ 023A2184 0900a0e1
     ldrh     r4, [r1]                 @ 023A2188 b040d1e1
     and      r1, r4, #0xff            @ 023A218C ff1004e2
-    bl       sub_0239BB20             @ 023A2190 62e6ffeb
+    bl       wifi_ram_write8          @ 023A2190 62e6ffeb
     lsr      r1, r4, #8               @ 023A2194 2414a0e1
     add      r0, sb, #1               @ 023A2198 010089e2
     and      r1, r1, #0xff            @ 023A219C ff1001e2
     add      sb, sb, #2               @ 023A21A0 029089e2
-    bl       sub_0239BB20             @ 023A21A4 5de6ffeb
+    bl       wifi_ram_write8          @ 023A21A4 5de6ffeb
     ldr      r4, [r6, #0x9c]          @ 023A21A8 9c4096e5
     mov      r5, #0                   @ 023A21AC 0050a0e3
     b        loc_023A21D4             @ 023A21B0 070000ea

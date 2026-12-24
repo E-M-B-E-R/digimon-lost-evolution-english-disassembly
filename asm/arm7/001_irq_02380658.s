@@ -27,7 +27,7 @@ thunk_02380664:
 @ ======================================================================
 @ sub_02380670  [arm]  addr=0x02380670 size=0xBC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_023853FC, sub_02385410, sub_02385790, sub_02386AC8, sub_023854F8, sub_02385838, sub_023868E8, sub_0238575C ...
+@   - Calls: sub_023853FC, sub_02385410, sub_02385790, sub_02386AC8, sub_023854F8, sub_02385838, os_halt_forever, sub_0238575C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02380670:
@@ -65,7 +65,7 @@ sub_02380670:
     bl       sub_02385838             @ 023806E8 521400eb
     movs     r5, r0                   @ 023806EC 0050b0e1
     bpl      loc_023806F8             @ 023806F0 0000005a
-    bl       sub_023868E8             @ 023806F4 7b1800eb
+    bl       os_halt_forever          @ 023806F4 7b1800eb
 loc_023806F8:
     mov      r4, #8                   @ 023806F8 0840a0e3
     mov      r0, r4                   @ 023806FC 0400a0e1
@@ -76,7 +76,7 @@ loc_023806F8:
     bl       sub_023858D8             @ 02380710 701400eb
     cmp      r0, #0x2100              @ 02380714 210c50e3
     bhs      loc_02380720             @ 02380718 0000002a
-    bl       sub_023868E8             @ 0238071C 711800eb
+    bl       os_halt_forever          @ 0238071C 711800eb
 loc_02380720:
     mov      r0, r5                   @ 02380720 0500a0e1
     pop      {r3, r4, r5, lr}         @ 02380724 3840bde8
@@ -104,7 +104,7 @@ loc_02380744:
 @ ======================================================================
 @ sub_02380750  [arm]  addr=0x02380750 size=0xB8  category=unknown
 @   - Contains a loop
-@   - Calls: sub_02384FA0, irq_02380978, irq_02384098, irq_02384060, irq_023808C0
+@   - Calls: sub_02384FA0, irq_02380978, irq_disable_mask, irq_enable_mask, irq_023808C0
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02380750:
@@ -131,7 +131,7 @@ loc_02380778:
     bl       irq_02380978             @ 02380798 760000eb
 loc_0238079C:
     mov      r0, r4                   @ 0238079C 0400a0e1
-    bl       irq_02384098             @ 023807A0 3c0e00eb
+    bl       irq_disable_mask         @ 023807A0 3c0e00eb
     ldrh     r1, [r8, #0x10]          @ 023807A4 b011d8e1
     strh     r1, [r8, #0x12]          @ 023807A8 b211c8e1
     lsl      r1, r1, #1               @ 023807AC 8110a0e1
@@ -141,10 +141,10 @@ loc_0238079C:
     ldrh     r1, [r8, #0x10]          @ 023807BC b011d8e1
     add      r1, r1, #1               @ 023807C0 011081e2
     strh     r1, [r8, #0x10]          @ 023807C4 b011c8e1
-    bl       irq_02384060             @ 023807C8 240e00eb
+    bl       irq_enable_mask          @ 023807C8 240e00eb
     b        loc_02380778             @ 023807CC e9ffffea
 loc_023807D0:
-    bl       irq_02384060             @ 023807D0 220e00eb
+    bl       irq_enable_mask          @ 023807D0 220e00eb
     ldrh     r0, [r8, #0x12]          @ 023807D4 b201d8e1
     bl       irq_023808C0             @ 023807D8 380000eb
     strh     r0, [r8, #0x14]          @ 023807DC b401c8e1
@@ -162,7 +162,7 @@ loc_023807D0:
 @ ======================================================================
 @ irq_02380808  [arm]  addr=0x02380808 size=0xB8  category=irq (inferred)
 @   - General logic (not yet identified)
-@   - Calls: irq_02384098, irq_02384060, sub_02384F14
+@   - Calls: irq_disable_mask, irq_enable_mask, sub_02384F14
 @   - Called from 12 known site(s)
 @ ======================================================================
 irq_02380808:
@@ -174,7 +174,7 @@ irq_02380808:
     ldr      r0, [pc, #0x9c]          @ 02380818 9c009fe5
     mov      r6, r1                   @ 0238081C 0160a0e1
     add      r5, r4, #0xbc            @ 02380820 bc5084e2
-    bl       irq_02384098             @ 02380824 1b0e00eb
+    bl       irq_disable_mask         @ 02380824 1b0e00eb
     add      r2, r5, r6, lsl #3       @ 02380828 862185e0
     ldrh     r1, [r2, #2]             @ 0238082C b210d2e1
     lsl      ip, r6, #3               @ 02380830 86c1a0e1
@@ -198,7 +198,7 @@ irq_02380808:
     cmp      r7, r1                   @ 02380878 010057e1
     strhlt   r7, [r4, #0x10]          @ 0238087C b071c4b1
 loc_02380880:
-    bl       irq_02384060             @ 02380880 f60d00eb
+    bl       irq_enable_mask          @ 02380880 f60d00eb
     cmp      r7, #3                   @ 02380884 030057e3
     beq      loc_023808B0             @ 02380888 0800000a
     ldrh     r0, [r4, #0x12]          @ 0238088C b201d4e1
@@ -219,7 +219,7 @@ loc_023808B0:
 @ ======================================================================
 @ irq_023808C0  [arm]  addr=0x023808C0 size=0x78  category=irq (inferred)
 @   - General logic (not yet identified)
-@   - Calls: irq_02384098, irq_02384060
+@   - Calls: irq_disable_mask, irq_enable_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 irq_023808C0:
@@ -229,7 +229,7 @@ irq_023808C0:
     mov      r5, r0                   @ 023808C8 0050a0e1
     ldr      r0, [pc, #0x5c]          @ 023808CC 5c009fe5
     ldr      r4, [r1]                 @ 023808D0 004091e5
-    bl       irq_02384098             @ 023808D4 ef0d00eb
+    bl       irq_disable_mask         @ 023808D4 ef0d00eb
     lsl      lr, r5, #1               @ 023808D8 85e0a0e1
     ldrh     r5, [r4, lr]             @ 023808DC be5094e1
     ldr      r2, [pc, #0x4c]          @ 023808E0 4c209fe5
@@ -248,7 +248,7 @@ irq_023808C0:
     strhne   r1, [r4, lr]             @ 02380914 be108411
     strhne   r2, [ip, r3]             @ 02380918 b3208c11
 loc_0238091C:
-    bl       irq_02384060             @ 0238091C cf0d00eb
+    bl       irq_enable_mask          @ 0238091C cf0d00eb
     mov      r0, r5                   @ 02380920 0500a0e1
     pop      {r3, r4, r5, lr}         @ 02380924 3840bde8
     bx       lr                       @ 02380928 1eff2fe1
@@ -308,7 +308,7 @@ loc_023809A4:
 @ ======================================================================
 @ irq_023809B0  [arm]  addr=0x023809B0 size=0x70  category=irq (inferred)
 @   - General logic (not yet identified)
-@   - Calls: irq_02384098, irq_02384060
+@   - Calls: irq_disable_mask, irq_enable_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 irq_023809B0:
@@ -317,7 +317,7 @@ irq_023809B0:
     mov      r5, r0                   @ 023809B4 0050a0e1
     mov      r0, #0x1000000           @ 023809B8 0104a0e3
     mov      r4, r1                   @ 023809BC 0140a0e1
-    bl       irq_02384098             @ 023809C0 b40d00eb
+    bl       irq_disable_mask         @ 023809C0 b40d00eb
     ldrh     r1, [r5, #8]             @ 023809C4 b810d5e1
     cmp      r1, #0                   @ 023809C8 000051e3
     mvneq    r1, #0                   @ 023809CC 0010e003
@@ -336,7 +336,7 @@ irq_023809B0:
     str      r4, [r5, #4]             @ 02380A00 044085e5
     add      r1, r1, #1               @ 02380A04 011081e2
     strh     r1, [r5, #8]             @ 02380A08 b810c5e1
-    bl       irq_02384060             @ 02380A0C 930d00eb
+    bl       irq_enable_mask          @ 02380A0C 930d00eb
     mov      r0, #0                   @ 02380A10 0000a0e3
     pop      {r3, r4, r5, lr}         @ 02380A14 3840bde8
     bx       lr                       @ 02380A18 1eff2fe1
@@ -345,7 +345,7 @@ irq_023809B0:
 @ ======================================================================
 @ irq_02380A20  [arm]  addr=0x02380A20 size=0xBC  category=irq (inferred)
 @   - General logic (not yet identified)
-@   - Calls: irq_02384098, irq_02384060
+@   - Calls: irq_disable_mask, irq_enable_mask
 @   - Called from 3 known site(s)
 @ ======================================================================
 irq_02380A20:
@@ -365,7 +365,7 @@ irq_02380A20:
     movne    r0, #2                   @ 02380A50 0200a013
     bne      loc_02380AD0             @ 02380A54 1d00001a
     mov      r0, #0x1000000           @ 02380A58 0104a0e3
-    bl       irq_02384098             @ 02380A5C 8d0d00eb
+    bl       irq_disable_mask         @ 02380A5C 8d0d00eb
     ldrh     r1, [r5, #8]             @ 02380A60 b810d5e1
     sub      r1, r1, #1               @ 02380A64 011041e2
     strh     r1, [r5, #8]             @ 02380A68 b810c5e1
@@ -393,7 +393,7 @@ irq_02380A20:
 loc_02380AC0:
     mov      r5, #0                   @ 02380AC0 0050a0e3
     strh     r5, [r4, #8]             @ 02380AC4 b850c4e1
-    bl       irq_02384060             @ 02380AC8 640d00eb
+    bl       irq_enable_mask          @ 02380AC8 640d00eb
     mov      r0, r5                   @ 02380ACC 0500a0e1
 loc_02380AD0:
     pop      {r4, r5, r6, lr}         @ 02380AD0 7040bde8
@@ -500,7 +500,7 @@ loc_02380BE4:
 @ ======================================================================
 @ irq_02380BF4  [arm]  addr=0x02380BF4 size=0x6C  category=irq (inferred)
 @   - General logic (not yet identified)
-@   - Calls: irq_02384098, irq_02380A20, irq_02380C60, irq_02384060
+@   - Calls: irq_disable_mask, irq_02380A20, irq_02380C60, irq_enable_mask
 @   - Called from 2 known site(s)
 @ ======================================================================
 irq_02380BF4:
@@ -515,7 +515,7 @@ irq_02380BF4:
     movne    r0, #1                   @ 02380C10 0100a013
     bne      loc_02380C54             @ 02380C14 0e00001a
     mov      r0, #0x1000000           @ 02380C18 0104a0e3
-    bl       irq_02384098             @ 02380C1C 1d0d00eb
+    bl       irq_disable_mask         @ 02380C1C 1d0d00eb
     mov      r5, r0                   @ 02380C20 0050a0e1
     mov      r0, r4                   @ 02380C24 0400a0e1
     mov      r1, r6                   @ 02380C28 0610a0e1
@@ -528,7 +528,7 @@ irq_02380BF4:
     mov      r4, r0                   @ 02380C44 0040a0e1
 loc_02380C48:
     mov      r0, r5                   @ 02380C48 0500a0e1
-    bl       irq_02384060             @ 02380C4C 030d00eb
+    bl       irq_enable_mask          @ 02380C4C 030d00eb
     mov      r0, r4                   @ 02380C50 0400a0e1
 loc_02380C54:
     pop      {r3, r4, r5, r6, r7, lr} @ 02380C54 f840bde8
@@ -538,7 +538,7 @@ loc_02380C54:
 @ ======================================================================
 @ irq_02380C60  [arm]  addr=0x02380C60 size=0x94  category=irq (inferred)
 @   - General logic (not yet identified)
-@   - Calls: irq_02384098, irq_02384060
+@   - Calls: irq_disable_mask, irq_enable_mask
 @   - Called from 2 known site(s)
 @ ======================================================================
 irq_02380C60:
@@ -556,7 +556,7 @@ irq_02380C60:
     movne    r0, #2                   @ 02380C88 0200a013
     bne      loc_02380CE0             @ 02380C8C 1300001a
     mov      r0, #0x1000000           @ 02380C90 0104a0e3
-    bl       irq_02384098             @ 02380C94 ff0c00eb
+    bl       irq_disable_mask         @ 02380C94 ff0c00eb
     ldrh     r1, [r5, #8]             @ 02380C98 b810d5e1
     cmp      r1, #0                   @ 02380C9C 000051e3
     mvneq    r1, #0                   @ 02380CA0 0010e003
@@ -573,7 +573,7 @@ irq_02380C60:
     str      r4, [r5, #4]             @ 02380CCC 044085e5
     add      r1, r1, #1               @ 02380CD0 011081e2
     strh     r1, [r5, #8]             @ 02380CD4 b810c5e1
-    bl       irq_02384060             @ 02380CD8 e00c00eb
+    bl       irq_enable_mask          @ 02380CD8 e00c00eb
     mov      r0, #0                   @ 02380CDC 0000a0e3
 loc_02380CE0:
     pop      {r3, r4, r5, lr}         @ 02380CE0 3840bde8

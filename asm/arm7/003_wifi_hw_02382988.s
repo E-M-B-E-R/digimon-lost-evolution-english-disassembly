@@ -1556,7 +1556,7 @@ loc_02383C5C:
 @ ======================================================================
 @ irq_02383DB0  [arm]  addr=0x02383DB0 size=0x10C  category=irq (inferred)
 @   - Uses multiply instructions
-@   - Calls: irq_02384098
+@   - Calls: irq_disable_mask
 @   - Called from 0 known site(s)
 @ ======================================================================
 irq_02383DB0:
@@ -1589,7 +1589,7 @@ loc_02383DF8:
     cmp      r0, #0                   @ 02383E10 000050e3
     bne      loc_02383E20             @ 02383E14 0100001a
     mov      r0, r4                   @ 02383E18 0400a0e1
-    bl       irq_02384098             @ 02383E1C 9d0000eb
+    bl       irq_disable_mask         @ 02383E1C 9d0000eb
 loc_02383E20:
     pop      {r3, r4, r5, lr}         @ 02383E20 3840bde8
     bx       lr                       @ 02383E24 1eff2fe1
@@ -1763,7 +1763,7 @@ loc_02383FA8:
 @ ======================================================================
 @ irq_02383FCC  [arm]  addr=0x02383FCC size=0x48  category=irq (inferred)
 @   - Uses multiply instructions
-@   - Calls: irq_02384060
+@   - Calls: irq_enable_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 irq_02383FCC:
@@ -1778,7 +1778,7 @@ irq_02383FCC:
     mov      r4, #1                   @ 02383FE8 0140a0e3
     lsl      r0, r4, r0               @ 02383FEC 1400a0e1
     str      r2, [r3, r5]             @ 02383FF0 052083e7
-    bl       irq_02384060             @ 02383FF4 190000eb
+    bl       irq_enable_mask          @ 02383FF4 190000eb
     ldr      r0, [pc, #0x10]          @ 02383FF8 10009fe5
     str      r4, [r0, r5]             @ 02383FFC 054080e7
     pop      {r3, r4, r5, lr}         @ 02384000 3840bde8
@@ -1825,12 +1825,12 @@ irq_02384048:
     .word    0x04000208          @ 0238405C | HW: IME/IE/IF interrupt regs
 
 @ ======================================================================
-@ irq_02384060  [arm]  addr=0x02384060 size=0x38  category=irq
+@ irq_enable_mask  [arm]  addr=0x02384060 size=0x38  category=irq
 @   - Accesses hardware: IME/IE/IF interrupt regs
 @   - Calls: irq_02384048
 @   - Called from 16 known site(s)
 @ ======================================================================
-irq_02384060:
+irq_enable_mask:
     .arm
     push     {r4, lr}                 @ 02384060 10402de9
     mov      r4, r0                   @ 02384064 0040a0e1
@@ -1848,12 +1848,12 @@ irq_02384060:
     .word    0x04000210          @ 02384094 | HW: IME/IE/IF interrupt regs
 
 @ ======================================================================
-@ irq_02384098  [arm]  addr=0x02384098 size=0x3C  category=irq
+@ irq_disable_mask  [arm]  addr=0x02384098 size=0x3C  category=irq
 @   - Accesses hardware: IME/IE/IF interrupt regs
 @   - Calls: irq_02384048
 @   - Called from 14 known site(s)
 @ ======================================================================
-irq_02384098:
+irq_disable_mask:
     .arm
     push     {r4, lr}                 @ 02384098 10402de9
     mov      r4, r0                   @ 0238409C 0040a0e1
@@ -1908,7 +1908,7 @@ thunk_02384108:
 @ ======================================================================
 @ sub_02384118  [arm]  addr=0x02384118 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_023868E8
+@   - Calls: os_halt_forever
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02384118:
@@ -1922,7 +1922,7 @@ sub_02384118:
     moveq    r1, #1                   @ 02384130 0110a003
     strheq   r1, [r0]                 @ 02384134 b010c001
     beq      loc_02384140             @ 02384138 0000000a
-    bl       sub_023868E8             @ 0238413C e90900eb
+    bl       os_halt_forever          @ 0238413C e90900eb
 loc_02384140:
     pop      {r3, lr}                 @ 02384140 0840bde8
     bx       lr                       @ 02384144 1eff2fe1
