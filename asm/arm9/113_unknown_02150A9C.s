@@ -2627,14 +2627,14 @@ loc_02151004:
     .word    0x0209EAF8          @ 02153180 | func pointer -> script_op_067_obj_flags_clear
     .word    0x0209EB64          @ 02153184 | func pointer -> script_op_068_draw
     .word    0x0209ECE4          @ 02153188 | func pointer -> script_op_069
-    .word    0x0209ED88          @ 0215318C | func pointer -> script_op_070
+    .word    0x0209ED88          @ 0215318C | func pointer -> script_op_070_warp
     .word    0x0209EE90          @ 02153190 | func pointer -> sub_0209EE90
     .word    0x0209EEAC          @ 02153194 | func pointer -> script_op_072
     .word    0x0209EFBC          @ 02153198 | func pointer -> script_op_073
     .word    0x0209EEE0          @ 0215319C | func pointer -> script_op_074
     .word    0x0209EFE8          @ 021531A0 | func pointer -> script_op_075
-    .word    0x0209F10C          @ 021531A4 | func pointer -> script_op_076
-    .word    0x0209F1B4          @ 021531A8 | func pointer -> script_op_077
+    .word    0x0209F10C          @ 021531A4 | func pointer -> script_op_076_actor_move_rel
+    .word    0x0209F1B4          @ 021531A8 | func pointer -> script_op_077_actor_place
     .word    0x0209F224          @ 021531AC | func pointer -> script_op_078_wait_actor_idle
     .word    0x0209F278          @ 021531B0 | func pointer -> script_op_079
     .word    0x0209F2BC          @ 021531B4 | func pointer -> script_op_080

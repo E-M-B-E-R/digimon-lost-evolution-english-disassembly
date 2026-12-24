@@ -12005,12 +12005,12 @@ script_op_135:
     pop      {r3, r4, r5, pc}         @ 0209ED84 3880bde8
 
 @ ======================================================================
-@ script_op_070  [arm]  addr=0x0209ED88 size=0x78  category=unknown
+@ script_op_070_warp  [arm]  addr=0x0209ED88 size=0x78  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_read_arg, sub_020A0B5C, sub_020ABD14, sub_020B32F8, memcpy_020B365C, filesys_0209CD5C, sub_0209EE00, sub_020B3338 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_070:
+script_op_070_warp:
     .arm
     push     {r4, r5, r6, lr}         @ 0209ED88 70402de9
     bl       script_read_arg          @ 0209ED8C 4cf7ffeb
@@ -12332,12 +12332,12 @@ loc_0209F0EC:
     pop      {r3, r4, r5, r6, r7, pc} @ 0209F108 f880bde8
 
 @ ======================================================================
-@ script_op_076  [arm]  addr=0x0209F10C size=0xA8  category=math (inferred)
+@ script_op_076_actor_move_rel  [arm]  addr=0x0209F10C size=0xA8  category=math (inferred)
 @   - General logic (not yet identified)
 @   - Calls: script_read_arg, sub_020AB340, thunk_020AB380, thunk_020AB480, sub_020AB690, math_020AB5A8
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_076:
+script_op_076_actor_move_rel:
     .arm
     push     {r4, r5, r6, r7, r8, sb, lr} @ 0209F10C f0432de9
     sub      sp, sp, #0xc             @ 0209F110 0cd04de2
@@ -12385,12 +12385,12 @@ loc_0209F178:
     pop      {r4, r5, r6, r7, r8, sb, pc} @ 0209F1B0 f083bde8
 
 @ ======================================================================
-@ script_op_077  [arm]  addr=0x0209F1B4 size=0x70  category=math (inferred)
+@ script_op_077_actor_place  [arm]  addr=0x0209F1B4 size=0x70  category=math (inferred)
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_0209E4BC, math_0209F0AC
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_077:
+script_op_077_actor_place:
     .arm
     push     {r4, r5, r6, r7, r8, lr} @ 0209F1B4 f0412de9
     sub      sp, sp, #8               @ 0209F1B8 08d04de2

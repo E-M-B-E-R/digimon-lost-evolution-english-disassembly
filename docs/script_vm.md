@@ -50,6 +50,7 @@ Control flow and flag ops are named (`if_var_goto` 21, `flag_goto` 47, `flags_al
 box with four message ids. Message ids index `MESPAK03` (pack 3): page = id / 200, string =
 id % 200 (page entry = `u32 0, u32 count`, then `u32` offsets from the page start).
 `script_dis.py` prints the resolved text under these ops when `extracted/data/MSG` exists.
+Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at a table position, `actor_move_rel` (76) offsets it, `wait_actor_idle` (78) waits for it; `warp` (70, tentative) loads another scene.
 `actor_anim` (114) is a tentative name: it runs on actor `a0` just before each `say`.
 
 Most actor/sprite/camera ops are only known by number; their operand
