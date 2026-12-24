@@ -7,7 +7,7 @@
 NetStepBattleResult::
 ; References strings: "btl result step=%d"
 ; arm at 0x02272028, 0x7C0 bytes, class: format
-; calls: Sub_02266F0C, Sub_02266F44, Sub_022727E8, Sub_02266F80, Sub_02266FA8, Sub_02266FFC, Sub_02267038, Sub_02267054 ...
+; calls: Sub_02266F0C, Sub_02266F44, NetSub_022727E8, Sub_02266F80, Sub_02266FA8, Sub_02266FFC, Sub_02267038, Sub_02267054 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 02272028 f8432de9
@@ -147,7 +147,7 @@ NetStepBattleResult::
 	mov      r0, #0xe                 ; 02272204 0e00a0e3
 	bl       ModeChange               ; 02272208 3f46f8eb
 	mov      r0, r4                   ; 0227220C 0400a0e1
-	bl       Sub_022727E8             ; 02272210 740100eb
+	bl       NetSub_022727E8          ; 02272210 740100eb
 	; ptr 0x02271F00
 	ldr      r0, [pc, #0x5bc]         ; 02272214 bc059fe5
 	mov      r1, r4                   ; 02272218 0410a0e1
@@ -201,7 +201,7 @@ NetStepBattleResult::
 	addne    sp, sp, #0x58            ; 022722CC 58d08d12
 	popne    {r3, r4, r5, r6, r7, r8, sb, pc} ; 022722D0 f883bd18
 	bl       Sub_02267054             ; 022722D4 5ed3ffeb
-	bl       Sub_0226A328             ; 022722D8 12e0ffeb
+	bl       NetSub_0226A328          ; 022722D8 12e0ffeb
 	ldr      r0, [r4, #0x38]          ; 022722DC 380094e5
 	mov      r1, #0                   ; 022722E0 0010a0e3
 	mov      r2, #1                   ; 022722E4 0120a0e3
@@ -216,7 +216,7 @@ NetStepBattleResult::
 	addne    sp, sp, #0x58            ; 02272304 58d08d12
 	strne    sb, [r4, #0x1c]          ; 02272308 1c908415
 	popne    {r3, r4, r5, r6, r7, r8, sb, pc} ; 0227230C f883bd18
-	bl       Sub_0226A3EC             ; 02272310 35e0ffeb
+	bl       NetSub_0226A3EC          ; 02272310 35e0ffeb
 	cmp      r0, #0                   ; 02272314 000050e3
 	beq      .loc_02272338            ; 02272318 0600000a
 	mov      r0, #2                   ; 0227231C 0200a0e3
@@ -313,7 +313,7 @@ NetStepBattleResult::
 	str      sb, [r4, #0x1c]          ; 02272464 1c9084e5
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 02272468 f883bde8
 .loc_0227246C:
-	bl       Sub_0226A3EC             ; 0227246C dedfffeb
+	bl       NetSub_0226A3EC          ; 0227246C dedfffeb
 	cmp      r0, #0                   ; 02272470 000050e3
 	beq      .loc_0227248C            ; 02272474 0400000a
 	bl       Thunk_0209AB34           ; 02272478 ada1f8eb
@@ -536,7 +536,7 @@ NetStepBattleResult::
 	addeq    sp, sp, #0x58            ; 02272778 58d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, pc} ; 0227277C f883bd08
 	mov      r0, r4                   ; 02272780 0400a0e1
-	bl       Sub_02272B44             ; 02272784 ee0000eb
+	bl       NetSub_02272B44          ; 02272784 ee0000eb
 	bl       Display_02083B54         ; 02272788 f144f8eb
 	bl       Sub_02266FA8             ; 0227278C 05d2ffeb
 	cmp      r0, #0                   ; 02272790 000050e3
@@ -564,10 +564,10 @@ NetStepBattleResult::
 	.word    0x00001BBC          ; 022727E4
 
 
-Sub_022727E8::
+NetSub_022727E8::
 ; General logic (not yet identified)
 ; arm at 0x022727E8, 0xC8 bytes
-; calls: Sub_02269FF0, Sub_0226A1B8, Sub_0226A2E4
+; calls: Sub_02269FF0, NetSub_0226A1B8, NetSub_0226A2E4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 022727E8 f0432de9
@@ -613,11 +613,11 @@ Sub_022727E8::
 	mov      r1, r6                   ; 0227287C 0610a0e1
 	mov      r2, r8                   ; 02272880 0820a0e1
 	mov      r3, sb                   ; 02272884 0930a0e1
-	bl       Sub_0226A1B8             ; 02272888 4adeffeb
+	bl       NetSub_0226A1B8          ; 02272888 4adeffeb
 	add      r0, r8, #0x660           ; 0227288C 660e88e2
 	mov      r1, r5                   ; 02272890 0510a0e1
 	mov      r2, #0x3c                ; 02272894 3c20a0e3
-	bl       Sub_0226A2E4             ; 02272898 91deffeb
+	bl       NetSub_0226A2E4          ; 02272898 91deffeb
 	; ptr 0x02274B28
 	ldr      r1, [pc, #0x29c]         ; 0227289C 9c129fe5
 	mov      r0, r6                   ; 022728A0 0600a0e1
@@ -801,7 +801,7 @@ Thunk_022728B0::
 	.word    0x02274B28          ; 02272B40
 
 
-Sub_02272B44::
+NetSub_02272B44::
 ; Leaf function (calls nothing)
 ; arm at 0x02272B44, 0x3C bytes
 ; called from 1 known site(s)
@@ -857,7 +857,7 @@ Sub_02272B9C::
 	pop      {r4, pc}                 ; 02272BC0 1080bde8
 
 
-Sub_02272BC4::
+NetSub_02272BC4::
 ; Leaf function (calls nothing)
 ; arm at 0x02272BC4, 0x58 bytes
 ; called from 1 known site(s)
@@ -1404,15 +1404,15 @@ Sub_02273288::
 	.word    0x02173614          ; 02273338
 
 
-Sub_0227333C::
+NetSub_0227333C::
 ; General logic (not yet identified)
 ; arm at 0x0227333C, 0x54 bytes
-; calls: Sub_02273390
+; calls: NetSub_02273390
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0227333C 38402de9
 	cmp      r0, #0                   ; 02273340 000050e3
-	blt      Sub_02273390             ; 02273344 110000ba
+	blt      NetSub_02273390          ; 02273344 110000ba
 	moveq    r0, #0x85                ; 02273348 8500a003
 	popeq    {r3, r4, r5, pc}         ; 0227334C 3880bd08
 	cmp      r0, #1                   ; 02273350 010050e3
@@ -1433,7 +1433,7 @@ Sub_0227333C::
 	pop      {r3, r4, r5, pc}         ; 0227338C 3880bde8
 
 
-Sub_02273390::
+NetSub_02273390::
 ; Uses multiply instructions
 ; arm at 0x02273390, 0x78 bytes
 ; calls: Sub_02273408, Sub_0227341C

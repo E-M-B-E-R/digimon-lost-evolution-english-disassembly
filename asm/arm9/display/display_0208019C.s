@@ -811,17 +811,17 @@ Sub_02080BA4::
 	.word    0x0221F39C          ; 02080BDC
 
 
-Sub_02080BE0::
+ObjSub_02080BE0::
 ; General logic (not yet identified)
 ; arm at 0x02080BE0, 0x28 bytes
-; calls: Sub_02080C4C
+; calls: ObjSub_02080C4C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02080BE0 08402de9
 	ldr      r1, [pc, #0x18]          ; 02080BE4 18109fe5
 	ldr      r2, [r1, #4]             ; 02080BE8 042091e5
 	sub      r0, r0, r2               ; 02080BEC 020040e0
-	bl       Sub_02080C4C             ; 02080BF0 150000eb
+	bl       ObjSub_02080C4C          ; 02080BF0 150000eb
 	cmp      r0, #0                   ; 02080BF4 000050e3
 	movne    r0, #1                   ; 02080BF8 0100a013
 	moveq    r0, #0                   ; 02080BFC 0000a003
@@ -853,10 +853,10 @@ Sub_02080C08::
 	bx       lr                       ; 02080C48 1eff2fe1
 
 
-Sub_02080C4C::
+ObjSub_02080C4C::
 ; General logic (not yet identified)
 ; arm at 0x02080C4C, 0x1C bytes
-; calls: Thunk_02080C90
+; calls: ObjSub_02080C90
 ; called from 1 known site(s)
 	.arm
 	ldr      ip, [r1, #0xc]           ; 02080C4C 0cc091e5
@@ -865,7 +865,7 @@ Sub_02080C4C::
 	bxeq     lr                       ; 02080C58 1eff2f01
 	cmp      ip, #1                   ; 02080C5C 01005ce3
 	mov      r3, #1                   ; 02080C60 0130a0e3
-	blo      Thunk_02080C90           ; 02080C64 0900003a
+	blo      ObjSub_02080C90          ; 02080C64 0900003a
 
 
 Sub_02080C68::
@@ -886,7 +886,7 @@ Sub_02080C68::
 	bls      Sub_02080C68             ; 02080C8C f5ffff9a
 
 
-Thunk_02080C90::
+ObjSub_02080C90::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02080C90, 0x8 bytes
 ; called from 1 known site(s)

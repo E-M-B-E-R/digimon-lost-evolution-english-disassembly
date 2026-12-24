@@ -63,7 +63,7 @@ NetStepWlA::
 ; References strings: "wlStep=%d"
 ; Contains a loop
 ; arm at 0x0226C9A4, 0x4F4 bytes, class: format
-; calls: Sub_0226AFE8, Sub_0226A11C, Sub_0226CE98
+; calls: Sub_0226AFE8, Sub_0226A11C, NetSub_0226CE98
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0226C9A4 f04f2de9
@@ -363,7 +363,7 @@ NetStepWlA::
 	ldr      r0, [sl, #0x40]          ; 0226CDBC 40009ae5
 	bl       Sub_020E00F0             ; 0226CDC0 caccf9eb
 	cmp      r0, #0                   ; 0226CDC4 000050e3
-	blt      Sub_0226CE98             ; 0226CDC8 320000ba
+	blt      NetSub_0226CE98          ; 0226CDC8 320000ba
 	moveq    r5, r7                   ; 0226CDCC 0750a001
 	cmp      r0, #1                   ; 0226CDD0 010050e3
 	moveq    r4, #0                   ; 0226CDD4 0040a003
@@ -372,7 +372,7 @@ NetStepWlA::
 	moveq    r4, #1                   ; 0226CDE0 0140a003
 	cmp      r4, r0                   ; 0226CDE4 000054e1
 	moveq    sb, #1                   ; 0226CDE8 0190a003
-	b        Sub_0226CE98             ; 0226CDEC 290000ea
+	b        NetSub_0226CE98          ; 0226CDEC 290000ea
 .loc_0226CDF0:
 	bl       Thunk_0207A3E0           ; 0226CDF0 7a35f8eb
 	and      r0, r0, #0x40            ; 0226CDF4 400000e2
@@ -422,10 +422,10 @@ NetStepWlA::
 	movne    r5, #1                   ; 0226CE94 0150a013
 
 
-Sub_0226CE98::
+NetSub_0226CE98::
 ; Contains a loop
 ; arm at 0x0226CE98, 0x4DC bytes
-; calls: Sub_02266C1C, Sub_0226A11C, Sub_02266C5C, Sub_0226AF08, Sub_02266CA8, Sub_0226AE7C, Sub_02266D6C
+; calls: Sub_02266C1C, Sub_0226A11C, Sub_02266C5C, NetSub_0226AF08, NetSub_02266CA8, Sub_0226AE7C, Sub_02266D6C
 ; called from 1 known site(s)
 	.arm
 	cmp      r5, #0                   ; 0226CE98 000055e3
@@ -474,9 +474,9 @@ Sub_0226CE98::
 	bne      .loc_0226D928            ; 0226CF30 7c02001a
 	add      r7, sp, #0x18            ; 0226CF34 18708de2
 	mov      r0, r7                   ; 0226CF38 0700a0e1
-	bl       Sub_0226AF08             ; 0226CF3C f1f7ffeb
+	bl       NetSub_0226AF08          ; 0226CF3C f1f7ffeb
 	mov      r0, r7                   ; 0226CF40 0700a0e1
-	bl       Sub_02266CA8             ; 0226CF44 57e7ffeb
+	bl       NetSub_02266CA8          ; 0226CF44 57e7ffeb
 	mov      r6, #0x58                ; 0226CF48 5860a0e3
 	ldr      r1, [sl, #0x24]          ; 0226CF4C 24109ae5
 	mov      r0, r7                   ; 0226CF50 0700a0e1

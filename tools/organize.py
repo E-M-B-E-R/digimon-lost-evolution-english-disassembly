@@ -7,6 +7,7 @@ strings, tiny-function shapes (thunks, memcpy/memset-like loops), call graph
 propagation and address-neighbour smoothing.
 """
 import bisect
+import json
 import os
 import re
 import shutil
@@ -89,16 +90,18 @@ class Func:
     pass
 
 
-def load_symbols(mname):
-    """symbols/<module>.sym: '<hex addr> <name>' per line (see export_symbols.py)"""
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "symbols", mname + ".sym")
+def load_symbols(mname, auto=True):
+    """symbols/<module>.sym: '<hex addr> <name>' per line (see export_symbols.py).
+    symbols/<module>.auto (written by auto_name.py) is lower priority and optional."""
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "symbols")
     syms = {}
-    if os.path.exists(path):
-        for line in open(path):
-            line = line.split("#")[0].split()
-            if len(line) >= 2:
-                syms[int(line[0], 16)] = line[1]
+    for ext in (("auto", "sym") if auto else ("sym",)):
+        path = os.path.join(root, "%s.%s" % (mname, ext))
+        if os.path.exists(path):
+            for line in open(path):
+                line = line.split("#")[0].split()
+                if len(line) >= 2:
+                    syms[int(line[0], 16)] = line[1]
     return syms
 
 
@@ -140,6 +143,7 @@ def organize(mods, out_root, arm9_name="arm9"):
         smooth(funcs)
     for mname, m in mods.items():
         syms = load_symbols(mname)
+        manual = load_symbols(mname, auto=False)
         cmts = load_comments(mname)
         used = set()
         for f in infos[mname]:
@@ -153,6 +157,7 @@ def organize(mods, out_root, arm9_name="arm9"):
             if f.name in used:
                 f.name += "_%08X" % f.addr
             used.add(f.name)
+            f.named = f.addr in manual
             names[(mname, f.addr)] = f.name
 
     def resolve(mname, addr):
@@ -163,6 +168,14 @@ def organize(mods, out_root, arm9_name="arm9"):
             return names.get((arm9_name, addr))
         return None
 
+    dump = {}
+    for mname, m in mods.items():
+        dump[mname] = [dict(addr=f.addr, size=f.end - f.addr, name=f.name, named=f.named, cat=f.cat,
+                            callers=f.n_callers, strings=[clean(x[:60]) for x in dict.fromkeys(f.strings)][:6],
+                            callees=[c for c in f.callee_addrs], io=sorted(f.io), loops=bool(f.loops))
+                       for f in infos[mname]]
+    os.makedirs("build", exist_ok=True)
+    json.dump(dump, open("build/func_info.json", "w"))
     for mname, m in mods.items():
         write_module(m, mname, infos[mname], resolve, out_root, arm9)
 

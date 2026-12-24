@@ -1105,7 +1105,7 @@ Sub_02089F5C::
 	.word    0x02173614          ; 02089FB0
 
 
-Sub_02089FB4::
+EventSub_02089FB4::
 ; General logic (not yet identified)
 ; arm at 0x02089FB4, 0x50 bytes
 ; calls: BitsetTest
@@ -3941,7 +3941,7 @@ Sub_0208BE48::
 	pop      {r3, pc}                 ; 0208BE5C 0880bde8
 
 
-Sub_0208BE60::
+ScriptSub_0208BE60::
 ; General logic (not yet identified)
 ; arm at 0x0208BE60, 0x28 bytes
 ; calls: Sub_0208C518
@@ -4739,7 +4739,7 @@ Gx3d_0208C5D0::
 	.word    0x02231270          ; 0208C634
 
 
-Thunk_0208C638::
+ScriptSub_0208C638::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0208C638, 0x10 bytes
 ; called from 1 known site(s)

@@ -237,7 +237,7 @@ Format_02264B9C::
 	.word    0x02275B00          ; 02264CF0
 
 
-Format_02264CF4::
+WhSub_02264CF4::
 ; General logic (not yet identified)
 ; arm at 0x02264CF4, 0x34 bytes, class: format
 ; calls: WhLogStateTransition
@@ -281,7 +281,7 @@ Format_02264D28::
 WHStateOutEndScan::
 ; References strings: "WH_StateOutEndScan : startchild failed\n"
 ; arm at 0x02264D50, 0x90 bytes, class: format
-; calls: Format_022641C4, WhLogStateTransition, Format_02264DE0, WHStateInStartChild
+; calls: Format_022641C4, WhLogStateTransition, WhSub_02264DE0, WHStateInStartChild
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02264D50 10402de9
@@ -302,7 +302,7 @@ WHStateOutEndScan::
 	ldr      r0, [r4, #0x1c]          ; 02264D88 1c0094e5
 	cmp      r0, #0                   ; 02264D8C 000050e3
 	beq      .loc_02264DAC            ; 02264D90 0500000a
-	bl       Format_02264DE0          ; 02264D94 110000eb
+	bl       WhSub_02264DE0           ; 02264D94 110000eb
 	cmp      r0, #0                   ; 02264D98 000050e3
 	popne    {r4, pc}                 ; 02264D9C 1080bd18
 	mov      r0, #9                   ; 02264DA0 0900a0e3
@@ -327,7 +327,7 @@ WHStateOutEndScan::
 	.word    0x0227546C          ; 02264DDC
 
 
-Format_02264DE0::
+WhSub_02264DE0::
 ; General logic (not yet identified)
 ; arm at 0x02264DE0, 0x64 bytes, class: format
 ; calls: WhLogStateTransition, Format_022641C4
@@ -460,7 +460,7 @@ WHStateInStartChild::
 WHStateInStartChildMP::
 ; References strings: "Connect to Parent\n" | "WH_StateInStartChildMP failed\n" | "Disconnected from Parent\n"
 ; arm at 0x02264F54, 0x154 bytes, class: filesys
-; calls: Format_022641C4, WhLogStateTransition, Sub_022650A8, Sub_02264128
+; calls: Format_022641C4, WhLogStateTransition, WhSub_022650A8, WhSub_02264128
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02264F54 38402de9
@@ -507,7 +507,7 @@ WHStateInStartChildMP::
 .loc_02264FE4:
 	mov      r0, #4                   ; 02264FE4 0400a0e3
 	bl       WhLogStateTransition     ; 02264FE8 55fcffeb
-	bl       Sub_022650A8             ; 02264FEC 2d0000eb
+	bl       WhSub_022650A8           ; 02264FEC 2d0000eb
 	cmp      r0, #0                   ; 02264FF0 000050e3
 	bne      .loc_02265018            ; 02264FF4 0700001a
 	ldr      r1, [r4, #0x24]          ; 02264FF8 241094e5
@@ -547,7 +547,7 @@ WHStateInStartChildMP::
 	ldr      r1, [r4, #0x24]          ; 02265064 241094e5
 	cmp      r1, #0                   ; 02265068 000051e3
 	beq      .loc_02265088            ; 0226506C 0500000a
-	bl       Sub_02264128             ; 02265070 2cfcffeb
+	bl       WhSub_02264128           ; 02265070 2cfcffeb
 	mov      r2, r0                   ; 02265074 0020a0e1
 	ldrh     r1, [r5, #8]             ; 02265078 b810d5e1
 	ldr      r3, [r4, #0x24]          ; 0226507C 243094e5
@@ -569,7 +569,7 @@ WHStateInStartChildMP::
 	.word    0x02275540          ; 022650A4
 
 
-Sub_022650A8::
+WhSub_022650A8::
 ; General logic (not yet identified)
 ; arm at 0x022650A8, 0x6C bytes
 ; calls: Format_022641C4

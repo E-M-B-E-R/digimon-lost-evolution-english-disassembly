@@ -298,7 +298,7 @@ Sub_020CF7D8::
 	.word    0x021421E4          ; 020CF818
 
 
-Sub_020CF81C::
+DigimonSub_020CF81C::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x020CF81C, 0x2C bytes

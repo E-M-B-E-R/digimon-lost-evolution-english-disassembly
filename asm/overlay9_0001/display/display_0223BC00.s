@@ -342,7 +342,7 @@ Sub_0223BD10::
 Sub_0223BE64::
 ; General logic (not yet identified)
 ; thumb at 0x0223BE64, 0x74 bytes
-; calls: Thunk_0223E410, Sub_0223CAE8, Sub_0223DC90, Sub_0223CA74, Sub_0223C740, Sub_0223BC00, Sub_0223BF1A
+; calls: Thunk_0223E410, Sub_0223CAE8, Sub_0223DC90, WifiAoss_0223CA74, Sub_0223C740, Sub_0223BC00, Sub_0223BF1A
 ; called from 1 known site(s)
 	.thumb
 	adds     r0, r6, #0               ; 0223BE64 301c
@@ -359,7 +359,7 @@ Sub_0223BE64::
 	movs     r2, #0x3c                ; 0223BE7C 3c22
 	bl       Sub_0223DC90             ; 0223BE7E 01f007ff
 	add      r0, sp, #0x74            ; 0223BE82 1da8
-	bl       Sub_0223CA74             ; 0223BE84 00f0f6fd
+	bl       WifiAoss_0223CA74        ; 0223BE84 00f0f6fd
 	cmp      r0, #0                   ; 0223BE88 0028
 	beq      .loc_0223BEA0            ; 0223BE8A 09d0
 	ldr      r1, [pc, #0x1e8]         ; 0223BE8C 7a49
@@ -1924,10 +1924,10 @@ Sub_0223CA18::
 	adds     r6, #8                   ; 0223CA22 0836
 
 
-Sub_0223CA24::
+WifiAoss_0223CA24::
 ; References strings: "ESSID-AOSS"
 ; thumb at 0x0223CA24, 0x36 bytes
-; calls: Strlen_0223DDB4, Sub_0223DC60, Sub_0223CA24
+; calls: Strlen_0223DDB4, Sub_0223DC60, WifiAoss_0223CA24
 ; called from 1 known site(s)
 	.thumb
 	ldr      r1, [r5, #0x54]          ; 0223CA24 696d
@@ -1957,7 +1957,7 @@ Sub_0223CA24::
 	adds     r5, #0x54                ; 0223CA52 5435
 	adds     r6, #0x54                ; 0223CA54 5436
 	cmp      r7, r0                   ; 0223CA56 8742
-	blt      Sub_0223CA24             ; 0223CA58 e4db
+	blt      WifiAoss_0223CA24        ; 0223CA58 e4db
 
 
 Sub_0223CA5A::
@@ -1989,10 +1989,10 @@ Sub_0223CA62::
 	.word    0x02260524          ; 0223CA70
 
 
-Sub_0223CA74::
+WifiAoss_0223CA74::
 ; References strings: "ESSID-AOSS" | "MELCO"
 ; thumb at 0x0223CA74, 0x2E bytes
-; calls: Strlen_0223DDB4, Sub_0223DC80, Sub_0223CAA2
+; calls: Strlen_0223DDB4, Sub_0223DC80, WifiAoss_0223CAA2
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223CA74 10b5
@@ -2014,13 +2014,13 @@ Sub_0223CA74::
 	adds     r2, r0, #0               ; 0223CA94 021c
 	str      r0, [r4, #0x28]          ; 0223CA96 a062
 	cmp      r2, #0xd                 ; 0223CA98 0d2a
-	bls      Sub_0223CAA2             ; 0223CA9A 02d9
+	bls      WifiAoss_0223CAA2        ; 0223CA9A 02d9
 	movs     r0, #0                   ; 0223CA9C 0020
 	mvns     r0, r0                   ; 0223CA9E c043
 	pop      {r4, pc}                 ; 0223CAA0 10bd
 
 
-Sub_0223CAA2::
+WifiAoss_0223CAA2::
 ; References strings: "MELCO"
 ; thumb at 0x0223CAA2, 0x16 bytes
 ; calls: Sub_0223DC80
@@ -2118,7 +2118,7 @@ Sub_0223CAE8::
 Sub_0223CB14::
 ; General logic (not yet identified)
 ; thumb at 0x0223CB14, 0x48 bytes
-; calls: Bswap16, Sub_0223CE0C, Sub_0223CB5C
+; calls: Bswap16, WifiAoss_0223CE0C, Sub_0223CB5C
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223CB14 f8b5
@@ -2149,7 +2149,7 @@ Sub_0223CB14::
 .loc_0223CB46:
 	adds     r0, r6, #0               ; 0223CB46 301c
 	adds     r0, #0xc                 ; 0223CB48 0c30
-	bl       Sub_0223CE0C             ; 0223CB4A 00f05ff9
+	bl       WifiAoss_0223CE0C        ; 0223CB4A 00f05ff9
 	cmp      r0, #0                   ; 0223CB4E 0028
 	ble      Sub_0223CB5C             ; 0223CB50 04dd
 	ldr      r0, [r4]                 ; 0223CB52 2068
@@ -2211,7 +2211,7 @@ Sub_0223CB5C::
 Sub_0223CBB4::
 ; General logic (not yet identified)
 ; thumb at 0x0223CBB4, 0xDC bytes
-; calls: Sub_0223CF44, Bswap16, Sub_0223DD74, Thunk_0223C7C4, Sub_0223CF90, Sub_0223D3BC
+; calls: WifiAoss_0223CF44, Bswap16, Sub_0223DD74, Thunk_0223C7C4, Sub_0223CF90, Sub_0223D3BC
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223CBB4 f8b5
@@ -2231,7 +2231,7 @@ Sub_0223CBB4::
 	adds     r0, r3, #0               ; 0223CBCE 181c
 	adds     r1, #0x10                ; 0223CBD0 1031
 	adds     r4, #0x24                ; 0223CBD2 2434
-	bl       Sub_0223CF44             ; 0223CBD4 00f0b6f9
+	bl       WifiAoss_0223CF44        ; 0223CBD4 00f0b6f9
 	cmp      r0, #0                   ; 0223CBD8 0028
 	bge      .loc_0223CBE6            ; 0223CBDA 04da
 	ldr      r0, [r5]                 ; 0223CBDC 2868
@@ -2326,7 +2326,7 @@ Sub_0223CBB4::
 Sub_0223CC90::
 ; General logic (not yet identified)
 ; thumb at 0x0223CC90, 0xD8 bytes
-; calls: Sub_0223CF44, Bswap16, Sub_0223DD74, Thunk_0223C7C4, Sub_0223DC90, Sub_0223D2AC
+; calls: WifiAoss_0223CF44, Bswap16, Sub_0223DD74, Thunk_0223C7C4, Sub_0223DC90, Sub_0223D2AC
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223CC90 f8b5
@@ -2347,7 +2347,7 @@ Sub_0223CC90::
 	adds     r0, r3, #0               ; 0223CCAC 181c
 	adds     r1, #0x10                ; 0223CCAE 1031
 	adds     r4, #0x24                ; 0223CCB0 2434
-	bl       Sub_0223CF44             ; 0223CCB2 00f047f9
+	bl       WifiAoss_0223CF44        ; 0223CCB2 00f047f9
 	cmp      r0, #0                   ; 0223CCB6 0028
 	bge      .loc_0223CCC4            ; 0223CCB8 04da
 	ldr      r0, [r5]                 ; 0223CCBA 2868
@@ -2438,7 +2438,7 @@ Sub_0223CC90::
 Sub_0223CD68::
 ; General logic (not yet identified)
 ; thumb at 0x0223CD68, 0xA4 bytes
-; calls: Sub_0223CF44, Bswap16, Sub_0223DD74, Thunk_0223C7C4
+; calls: WifiAoss_0223CF44, Bswap16, Sub_0223DD74, Thunk_0223C7C4
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 0223CD68 70b5
@@ -2457,7 +2457,7 @@ Sub_0223CD68::
 	adds     r0, r3, #0               ; 0223CD80 181c
 	adds     r1, #0x10                ; 0223CD82 1031
 	adds     r4, #0x24                ; 0223CD84 2434
-	bl       Sub_0223CF44             ; 0223CD86 00f0ddf8
+	bl       WifiAoss_0223CF44        ; 0223CD86 00f0ddf8
 	cmp      r0, #0                   ; 0223CD8A 0028
 	bge      .loc_0223CD98            ; 0223CD8C 04da
 	ldr      r0, [r5]                 ; 0223CD8E 2868
@@ -2524,10 +2524,10 @@ Sub_0223CD68::
 	.hword   0x0000              ; 0223CE0A
 
 
-Sub_0223CE0C::
+WifiAoss_0223CE0C::
 ; References strings: "MELCO"
 ; thumb at 0x0223CE0C, 0xF4 bytes
-; calls: Sub_0223DC80, Strlen_0223DDB4, Sub_0223DAB8, Thunk_0223C7C4, Bswap16, Sub_0223CF00, Sub_0223BC00, Sub_0223D8C8 ...
+; calls: Sub_0223DC80, Strlen_0223DDB4, WifiSub_0223DAB8, Thunk_0223C7C4, Bswap16, WifiSub_0223CF00, Sub_0223BC00, WifiSub_0223D8C8 ...
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 0223CE0C f0b5
@@ -2548,7 +2548,7 @@ Sub_0223CE0C::
 	ldr      r2, [pc, #0xcc]          ; 0223CE2A 334a
 	add      r0, sp, #0xc             ; 0223CE2C 03a8
 	movs     r1, #8                   ; 0223CE2E 0821
-	bl       Sub_0223DAB8             ; 0223CE30 00f042fe
+	bl       WifiSub_0223DAB8         ; 0223CE30 00f042fe
 	movs     r1, #0                   ; 0223CE34 0021
 	mvns     r1, r1                   ; 0223CE36 c943
 	cmp      r0, r1                   ; 0223CE38 8842
@@ -2563,7 +2563,7 @@ Sub_0223CE0C::
 	ldrh     r0, [r5, #6]             ; 0223CE4A e888
 	bl       Bswap16                  ; 0223CE4C 00f0a6ff
 	add      r1, sp, #0xc             ; 0223CE50 03a9
-	bl       Sub_0223CF00             ; 0223CE52 00f055f8
+	bl       WifiSub_0223CF00         ; 0223CE52 00f055f8
 	cmp      r0, #0                   ; 0223CE56 0028
 	bne      .loc_0223CEF2            ; 0223CE58 4bd1
 	ldrh     r0, [r5, #6]             ; 0223CE5A e888
@@ -2608,7 +2608,7 @@ Sub_0223CE0C::
 	ldrb     r3, [r5, #0xe]           ; 0223CEAE ab7b
 	adds     r0, r4, #4               ; 0223CEB0 201d
 	adds     r2, r6, #0               ; 0223CEB2 321c
-	bl       Sub_0223D8C8             ; 0223CEB4 00f008fd
+	bl       WifiSub_0223D8C8         ; 0223CEB4 00f008fd
 	cmp      r0, #0                   ; 0223CEB8 0028
 	bge      .loc_0223CED6            ; 0223CEBA 0cda
 	adds     r0, r7, #0               ; 0223CEBC 381c
@@ -2644,7 +2644,7 @@ Sub_0223CE0C::
 	.word    0x022627A0          ; 0223CEFC
 
 
-Sub_0223CF00::
+WifiSub_0223CF00::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223CF00, 0xA bytes
 ; called from 1 known site(s)
@@ -2695,10 +2695,10 @@ Sub_0223CF0A::
 	.word    0x022627A0          ; 0223CF40
 
 
-Sub_0223CF44::
+WifiAoss_0223CF44::
 ; References strings: "MELCO"
 ; thumb at 0x0223CF44, 0x4C bytes
-; calls: Strlen_0223DDB4, Sub_0223DAB8, Sub_0223DC60, Bswap16
+; calls: Strlen_0223DDB4, WifiSub_0223DAB8, Sub_0223DC60, Bswap16
 ; called from 3 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 0223CF44 70b5
@@ -2713,7 +2713,7 @@ Sub_0223CF44::
 	ldr      r2, [pc, #0x34]          ; 0223CF54 0d4a
 	adds     r0, r5, #0               ; 0223CF56 281c
 	movs     r1, #8                   ; 0223CF58 0821
-	bl       Sub_0223DAB8             ; 0223CF5A 00f0adfd
+	bl       WifiSub_0223DAB8         ; 0223CF5A 00f0adfd
 	adds     r0, r6, #0               ; 0223CF5E 301c
 	adds     r1, r5, #0               ; 0223CF60 291c
 	movs     r2, #6                   ; 0223CF62 0622
@@ -3299,7 +3299,7 @@ Sub_0223D3BC::
 Sub_0223D3CC::
 ; General logic (not yet identified)
 ; thumb at 0x0223D3CC, 0x54 bytes
-; calls: Sub_0223CAE8, Sub_0223D420, Sub_0223D564, Sub_0223D640
+; calls: Sub_0223CAE8, WifiAoss_0223D420, WifiAoss_0223D564, WifiAoss_0223D640
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 0223D3CC 70b5
@@ -3319,7 +3319,7 @@ Sub_0223D3CC::
 	adds     r0, r5, #0               ; 0223D3E8 281c
 	adds     r1, r4, #0               ; 0223D3EA 211c
 	adds     r2, r6, #0               ; 0223D3EC 321c
-	bl       Sub_0223D420             ; 0223D3EE 00f017f8
+	bl       WifiAoss_0223D420        ; 0223D3EE 00f017f8
 	pop      {r4, r5, r6, pc}         ; 0223D3F2 70bd
 .loc_0223D3F4:
 	movs     r0, #3                   ; 0223D3F4 0320
@@ -3327,7 +3327,7 @@ Sub_0223D3CC::
 	adds     r0, r5, #0               ; 0223D3FA 281c
 	adds     r1, r4, #0               ; 0223D3FC 211c
 	adds     r2, r6, #0               ; 0223D3FE 321c
-	bl       Sub_0223D564             ; 0223D400 00f0b0f8
+	bl       WifiAoss_0223D564        ; 0223D400 00f0b0f8
 	pop      {r4, r5, r6, pc}         ; 0223D404 70bd
 .loc_0223D406:
 	movs     r0, #5                   ; 0223D406 0520
@@ -3335,7 +3335,7 @@ Sub_0223D3CC::
 	adds     r0, r5, #0               ; 0223D40C 281c
 	adds     r1, r4, #0               ; 0223D40E 211c
 	adds     r2, r6, #0               ; 0223D410 321c
-	bl       Sub_0223D640             ; 0223D412 00f015f9
+	bl       WifiAoss_0223D640        ; 0223D412 00f015f9
 	pop      {r4, r5, r6, pc}         ; 0223D416 70bd
 .loc_0223D418:
 	movs     r0, #0                   ; 0223D418 0020
@@ -3344,10 +3344,10 @@ Sub_0223D3CC::
 	.hword   0x0000              ; 0223D41E
 
 
-Sub_0223D420::
+WifiAoss_0223D420::
 ; References strings: "MELCO"
 ; thumb at 0x0223D420, 0x144 bytes
-; calls: Sub_0223DC90, Sub_0223BC00, Thunk_0223C7C4, Sub_0223DC80, Sub_0223D6AC, Sub_0223BC10, Sub_0223DD5C, Sub_0223D738 ...
+; calls: Sub_0223DC90, Sub_0223BC00, Thunk_0223C7C4, Sub_0223DC80, WifiSub_0223D6AC, Sub_0223BC10, Sub_0223DD5C, WifiSub_0223D738 ...
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223D420 f8b5
@@ -3392,7 +3392,7 @@ Sub_0223D420::
 	movs     r2, #8                   ; 0223D476 0822
 	bl       Sub_0223DC80             ; 0223D478 00f002fc
 	adds     r0, r4, #4               ; 0223D47C 201d
-	bl       Sub_0223D6AC             ; 0223D47E 00f015f9
+	bl       WifiSub_0223D6AC         ; 0223D47E 00f015f9
 	add      r1, sp, #0x10            ; 0223D482 04a9
 	strh     r0, [r1, #4]             ; 0223D484 8880
 	movs     r0, #4                   ; 0223D486 0420
@@ -3430,7 +3430,7 @@ Sub_0223D420::
 	str      r0, [sp, #4]             ; 0223D4C8 0190
 	movs     r0, #0                   ; 0223D4CA 0020
 	adds     r1, r6, #0               ; 0223D4CC 311c
-	bl       Sub_0223D738             ; 0223D4CE 00f033f9
+	bl       WifiSub_0223D738         ; 0223D4CE 00f033f9
 	add      r1, sp, #0x10            ; 0223D4D2 04a9
 	movs     r0, #2                   ; 0223D4D4 0220
 	ldrsh    r2, [r1, r0]             ; 0223D4D6 0a5e
@@ -3443,7 +3443,7 @@ Sub_0223D420::
 	ldr      r2, [pc, #0x7c]          ; 0223D4E2 1f4a
 	adds     r0, #2                   ; 0223D4E4 0230
 	movs     r1, #8                   ; 0223D4E6 0821
-	bl       Sub_0223DAB8             ; 0223D4E8 00f0e6fa
+	bl       WifiSub_0223DAB8         ; 0223D4E8 00f0e6fa
 	cmp      r0, #0                   ; 0223D4EC 0028
 	beq      .loc_0223D508            ; 0223D4EE 0bd0
 	movs     r0, #2                   ; 0223D4F0 0220
@@ -3474,7 +3474,7 @@ Sub_0223D420::
 	ldrsh    r3, [r3, r6]             ; 0223D522 9b5f
 	adds     r0, r5, #0               ; 0223D524 281c
 	lsls     r1, r1, #0xc             ; 0223D526 0903
-	bl       Sub_0223D78C             ; 0223D528 00f030f9
+	bl       WifiSub_0223D78C         ; 0223D528 00f030f9
 	add      r2, sp, #0x10            ; 0223D52C 04aa
 	movs     r1, #4                   ; 0223D52E 0421
 	ldrsh    r0, [r2, r1]             ; 0223D530 505e
@@ -3484,7 +3484,7 @@ Sub_0223D420::
 	ldrsh    r1, [r2, r1]             ; 0223D538 515e
 	adds     r0, r5, #0               ; 0223D53A 281c
 	movs     r2, #0xff                ; 0223D53C ff22
-	bl       Sub_0223D7E4             ; 0223D53E 00f051f9
+	bl       WifiSub_0223D7E4         ; 0223D53E 00f051f9
 	cmp      r4, #0                   ; 0223D542 002c
 	beq      .loc_0223D54C            ; 0223D544 02d0
 	adds     r0, r4, #0               ; 0223D546 201c
@@ -3501,10 +3501,10 @@ Sub_0223D420::
 	.word    0x02260530          ; 0223D560
 
 
-Sub_0223D564::
+WifiAoss_0223D564::
 ; References strings: "MELCO"
 ; thumb at 0x0223D564, 0xDC bytes
-; calls: Sub_0223DC90, Sub_0223DD5C, Sub_0223DD34, Sub_0223D738, Sub_0223DC80, Sub_0223DAB8, Thunk_0223C7C4, Sub_0223D78C ...
+; calls: Sub_0223DC90, Sub_0223DD5C, Sub_0223DD34, WifiSub_0223D738, Sub_0223DC80, WifiSub_0223DAB8, Thunk_0223C7C4, WifiSub_0223D78C ...
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, lr}     ; 0223D564 78b5
@@ -3553,7 +3553,7 @@ Sub_0223D564::
 	adds     r1, #0x18                ; 0223D5C2 1831
 	add      r2, sp, #0x14            ; 0223D5C4 05aa
 	add      r3, sp, #0x10            ; 0223D5C6 04ab
-	bl       Sub_0223D738             ; 0223D5C8 00f0b6f8
+	bl       WifiSub_0223D738         ; 0223D5C8 00f0b6f8
 	adds     r5, #8                   ; 0223D5CC 0835
 	add      r0, sp, #0x1c            ; 0223D5CE 07a8
 	adds     r1, r5, #0               ; 0223D5D0 291c
@@ -3564,7 +3564,7 @@ Sub_0223D564::
 	add      r0, sp, #0x1c            ; 0223D5DA 07a8
 	movs     r1, #8                   ; 0223D5DC 0821
 	movs     r3, #6                   ; 0223D5DE 0623
-	bl       Sub_0223DAB8             ; 0223D5E0 00f06afa
+	bl       WifiSub_0223DAB8         ; 0223D5E0 00f06afa
 	cmp      r0, #0                   ; 0223D5E4 0028
 	beq      .loc_0223D5F6            ; 0223D5E6 06d0
 	movs     r0, #2                   ; 0223D5E8 0220
@@ -3589,7 +3589,7 @@ Sub_0223D564::
 	ldrsh    r3, [r3, r5]             ; 0223D60E 5b5f
 	adds     r0, r4, #0               ; 0223D610 201c
 	lsls     r1, r1, #0xc             ; 0223D612 0903
-	bl       Sub_0223D78C             ; 0223D614 00f0baf8
+	bl       WifiSub_0223D78C         ; 0223D614 00f0baf8
 	add      r2, sp, #0xc             ; 0223D618 03aa
 	movs     r1, #4                   ; 0223D61A 0421
 	ldrsh    r0, [r2, r1]             ; 0223D61C 505e
@@ -3599,7 +3599,7 @@ Sub_0223D564::
 	ldrsh    r1, [r2, r1]             ; 0223D624 515e
 	adds     r0, r4, #0               ; 0223D626 201c
 	movs     r2, #0                   ; 0223D628 0022
-	bl       Sub_0223D7E4             ; 0223D62A 00f0dbf8
+	bl       WifiSub_0223D7E4         ; 0223D62A 00f0dbf8
 	movs     r0, #0                   ; 0223D62E 0020
 	add      sp, #0x24                ; 0223D630 09b0
 	pop      {r3, r4, r5, r6, pc}     ; 0223D632 78bd
@@ -3609,10 +3609,10 @@ Sub_0223D564::
 	.word    0x02260530          ; 0223D63C
 
 
-Sub_0223D640::
+WifiAoss_0223D640::
 ; References strings: "MELCO"
 ; thumb at 0x0223D640, 0x6C bytes
-; calls: Sub_0223DC90, Sub_0223DC80, Strlen_0223DDB4, Sub_0223DAB8, Sub_0223D78C, Sub_0223D7E4
+; calls: Sub_0223DC90, Sub_0223DC80, Strlen_0223DDB4, WifiSub_0223DAB8, WifiSub_0223D78C, WifiSub_0223D7E4
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, lr}     ; 0223D640 78b5
@@ -3638,7 +3638,7 @@ Sub_0223D640::
 	ldr      r2, [pc, #0x3c]          ; 0223D66A 0f4a
 	add      r0, sp, #0xc             ; 0223D66C 03a8
 	movs     r1, #8                   ; 0223D66E 0821
-	bl       Sub_0223DAB8             ; 0223D670 00f022fa
+	bl       WifiSub_0223DAB8         ; 0223D670 00f022fa
 	movs     r2, #0                   ; 0223D674 0022
 	movs     r1, #3                   ; 0223D676 0321
 	str      r2, [sp]                 ; 0223D678 0092
@@ -3649,12 +3649,12 @@ Sub_0223D640::
 	adds     r0, r4, #0               ; 0223D682 201c
 	lsls     r1, r1, #0xc             ; 0223D684 0903
 	adds     r3, r2, #0               ; 0223D686 131c
-	bl       Sub_0223D78C             ; 0223D688 00f080f8
+	bl       WifiSub_0223D78C         ; 0223D688 00f080f8
 	adds     r0, r4, #0               ; 0223D68C 201c
 	movs     r1, #0x18                ; 0223D68E 1821
 	movs     r2, #0                   ; 0223D690 0022
 	adds     r3, r6, #0               ; 0223D692 331c
-	bl       Sub_0223D7E4             ; 0223D694 00f0a6f8
+	bl       WifiSub_0223D7E4         ; 0223D694 00f0a6f8
 	movs     r0, #0                   ; 0223D698 0020
 	add      sp, #0x14                ; 0223D69A 05b0
 	pop      {r3, r4, r5, r6, pc}     ; 0223D69C 78bd
@@ -3665,7 +3665,7 @@ Sub_0223D640::
 	.word    0x02260530          ; 0223D6A8
 
 
-Sub_0223D6AC::
+WifiSub_0223D6AC::
 ; General logic (not yet identified)
 ; thumb at 0x0223D6AC, 0x8C bytes
 ; calls: Sub_0223DC80, Sub_0223DD5C, Sub_0223DD34
@@ -3734,10 +3734,10 @@ Sub_0223D6AC::
 	.word    0x02261A40          ; 0223D734
 
 
-Sub_0223D738::
+WifiSub_0223D738::
 ; General logic (not yet identified)
 ; thumb at 0x0223D738, 0x54 bytes
-; calls: Sub_0223D84C, Sub_0223DD5C, Sub_0223DC80
+; calls: WifiSub_0223D84C, Sub_0223DD5C, Sub_0223DC80
 ; called from 2 known site(s)
 	.thumb
 	push     {r4, r5, lr}             ; 0223D738 30b5
@@ -3760,7 +3760,7 @@ Sub_0223D738::
 	movs     r2, #0                   ; 0223D75A 0022
 	ldrsh    r2, [r4, r2]             ; 0223D75C a25e
 	adds     r1, r5, #4               ; 0223D75E 291d
-	bl       Sub_0223D84C             ; 0223D760 00f074f8
+	bl       WifiSub_0223D84C         ; 0223D760 00f074f8
 	ldrh     r0, [r4]                 ; 0223D764 2088
 	bl       Sub_0223DD5C             ; 0223D766 00f0f9fa
 	strh     r0, [r5]                 ; 0223D76A 2880
@@ -3781,7 +3781,7 @@ Sub_0223D738::
 	.word    0x022627A0          ; 0223D788
 
 
-Sub_0223D78C::
+WifiSub_0223D78C::
 ; General logic (not yet identified)
 ; thumb at 0x0223D78C, 0x58 bytes
 ; calls: Sub_0223DD5C, Sub_0223DC80
@@ -3828,10 +3828,10 @@ Sub_0223D78C::
 	.hword   0x0000              ; 0223D7E2
 
 
-Sub_0223D7E4::
+WifiSub_0223D7E4::
 ; General logic (not yet identified)
 ; thumb at 0x0223D7E4, 0x68 bytes
-; calls: Sub_0223DC90, Sub_0223DD5C, Sub_0223DD34, Sub_0223DD04
+; calls: Sub_0223DC90, Sub_0223DD5C, Sub_0223DD34, WifiSub_0223DD04
 ; called from 3 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223D7E4 f8b5
@@ -3875,7 +3875,7 @@ Sub_0223D7E4::
 	adds     r1, r5, #0               ; 0223D832 291c
 	adds     r2, r6, #0               ; 0223D834 321c
 	movs     r3, #0                   ; 0223D836 0023
-	bl       Sub_0223DD04             ; 0223D838 00f064fa
+	bl       WifiSub_0223DD04         ; 0223D838 00f064fa
 	add      sp, #0x10                ; 0223D83C 04b0
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223D83E f8bd
 	.word    0x00005790          ; 0223D840
@@ -3883,10 +3883,10 @@ Sub_0223D7E4::
 	.word    0x02261A60          ; 0223D848
 
 
-Sub_0223D84C::
+WifiSub_0223D84C::
 ; General logic (not yet identified)
 ; thumb at 0x0223D84C, 0x7C bytes
-; calls: Sub_0223DA20, Sub_0223BC00, Sub_0223DDC8, Sub_0223DC80, Sub_0223D950, Sub_0223D9B4, Sub_0223BC10
+; calls: WifiSub_0223DA20, Sub_0223BC00, Sub_0223DDC8, Sub_0223DC80, WifiSub_0223D950, WifiSub_0223D9B4, Sub_0223BC10
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 0223D84C f0b5
@@ -3896,7 +3896,7 @@ Sub_0223D84C::
 	adds     r4, r3, #0               ; 0223D854 1c1c
 	adds     r1, r5, #0               ; 0223D856 291c
 	adds     r6, r0, #0               ; 0223D858 061c
-	bl       Sub_0223DA20             ; 0223D85A 00f0e1f8
+	bl       WifiSub_0223DA20         ; 0223D85A 00f0e1f8
 	strb     r0, [r4]                 ; 0223D85E 2070
 	adds     r0, r5, #0               ; 0223D860 281c
 	bl       Sub_0223BC00             ; 0223D862 fef7cdf9
@@ -3928,12 +3928,12 @@ Sub_0223D84C::
 	add      r0, sp, #4               ; 0223D89E 01a8
 	adds     r2, r2, #2               ; 0223D8A0 921c
 	adds     r3, r5, #0               ; 0223D8A2 2b1c
-	bl       Sub_0223D950             ; 0223D8A4 00f054f8
+	bl       WifiSub_0223D950         ; 0223D8A4 00f054f8
 	add      r0, sp, #4               ; 0223D8A8 01a8
 	adds     r1, r7, #0               ; 0223D8AA 391c
 	adds     r2, r6, #0               ; 0223D8AC 321c
 	adds     r3, r5, #0               ; 0223D8AE 2b1c
-	bl       Sub_0223D9B4             ; 0223D8B0 00f080f8
+	bl       WifiSub_0223D9B4         ; 0223D8B0 00f080f8
 	ldr      r0, [sp, #0xc]           ; 0223D8B4 0398
 	bl       Sub_0223BC10             ; 0223D8B6 fef7abf9
 	movs     r0, #0                   ; 0223D8BA 0020
@@ -3943,10 +3943,10 @@ Sub_0223D84C::
 	.word    0x022627AA          ; 0223D8C4
 
 
-Sub_0223D8C8::
+WifiSub_0223D8C8::
 ; General logic (not yet identified)
 ; thumb at 0x0223D8C8, 0x88 bytes
-; calls: Sub_0223BC00, Thunk_0223C7C4, Sub_0223DC80, Sub_0223D950, Sub_0223D9B4, Sub_0223DA20, Sub_0223BC10
+; calls: Sub_0223BC00, Thunk_0223C7C4, Sub_0223DC80, WifiSub_0223D950, WifiSub_0223D9B4, WifiSub_0223DA20, Sub_0223BC10
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223D8C8 f8b5
@@ -3980,15 +3980,15 @@ Sub_0223D8C8::
 	add      r0, sp, #0               ; 0223D906 00a8
 	adds     r2, r2, #2               ; 0223D908 921c
 	adds     r3, r4, #0               ; 0223D90A 231c
-	bl       Sub_0223D950             ; 0223D90C 00f020f8
+	bl       WifiSub_0223D950         ; 0223D90C 00f020f8
 	add      r0, sp, #0               ; 0223D910 00a8
 	adds     r1, r5, #0               ; 0223D912 291c
 	adds     r2, r7, #0               ; 0223D914 3a1c
 	adds     r3, r4, #0               ; 0223D916 231c
-	bl       Sub_0223D9B4             ; 0223D918 00f04cf8
+	bl       WifiSub_0223D9B4         ; 0223D918 00f04cf8
 	adds     r0, r5, #0               ; 0223D91C 281c
 	adds     r1, r4, #0               ; 0223D91E 211c
-	bl       Sub_0223DA20             ; 0223D920 00f07ef8
+	bl       WifiSub_0223DA20         ; 0223D920 00f07ef8
 	cmp      r0, r6                   ; 0223D924 b042
 	beq      .loc_0223D93C            ; 0223D926 09d0
 	movs     r0, #0x12                ; 0223D928 1220
@@ -4009,7 +4009,7 @@ Sub_0223D8C8::
 	.word    0x022627AA          ; 0223D94C
 
 
-Sub_0223D950::
+WifiSub_0223D950::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223D950, 0x1E bytes
 ; called from 2 known site(s)
@@ -4097,7 +4097,7 @@ Sub_0223D9AE::
 	.hword   0x0000              ; 0223D9B2
 
 
-Sub_0223D9B4::
+WifiSub_0223D9B4::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223D9B4, 0xE bytes
 ; called from 2 known site(s)
@@ -4169,10 +4169,10 @@ Sub_0223D9E0::
 	.hword   0x0000              ; 0223DA1E
 
 
-Sub_0223DA20::
+WifiSub_0223DA20::
 ; General logic (not yet identified)
 ; thumb at 0x0223DA20, 0x28 bytes
-; calls: Sub_0223DA48
+; calls: WifiSub_0223DA48
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223DA20 08b5
@@ -4184,7 +4184,7 @@ Sub_0223DA20::
 	adds     r1, r3, #0               ; 0223DA2C 191c
 	mvns     r0, r0                   ; 0223DA2E c043
 	movs     r3, #0                   ; 0223DA30 0023
-	bl       Sub_0223DA48             ; 0223DA32 00f009f8
+	bl       WifiSub_0223DA48         ; 0223DA32 00f009f8
 	movs     r1, #0                   ; 0223DA36 0021
 	mvns     r1, r1                   ; 0223DA38 c943
 	eors     r0, r1                   ; 0223DA3A 4840
@@ -4195,7 +4195,7 @@ Sub_0223DA20::
 	.word    0x02261D00          ; 0223DA44
 
 
-Sub_0223DA48::
+WifiSub_0223DA48::
 ; General logic (not yet identified)
 ; thumb at 0x0223DA48, 0x1C bytes
 ; calls: Sub_0223DA80, Sub_0223DA7A
@@ -4297,7 +4297,7 @@ Sub_0223DA90::
 	.word    0xEDB88320          ; 0223DAB4
 
 
-Sub_0223DAB8::
+WifiSub_0223DAB8::
 ; General logic (not yet identified)
 ; thumb at 0x0223DAB8, 0x3E bytes
 ; calls: Sub_0223BC00, Sub_0223BC10
@@ -4735,7 +4735,7 @@ Sub_0223DCB0::
 	.word    0x01FF6210          ; 0223DD00
 
 
-Sub_0223DD04::
+WifiSub_0223DD04::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223DD04, 0x10 bytes
 ; called from 1 known site(s)
@@ -5126,10 +5126,10 @@ Sub_0223DEFC::
 	.word    0x02262840          ; 0223DF30
 
 
-Sub_0223DF34::
+WifiSub_0223DF34::
 ; Contains a loop
 ; thumb at 0x0223DF34, 0xC4 bytes
-; calls: Sub_0223E9D0
+; calls: WifiSub_0223E9D0
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223DF34 f8b5
@@ -5168,7 +5168,7 @@ Sub_0223DF34::
 	; ptr 0x0223DF0D
 	ldr      r0, [pc, #0x7c]          ; 0223DF76 1f48
 	ldr      r2, [pc, #0x74]          ; 0223DF78 1d4a
-	bl       Sub_0223E9D0             ; 0223DF7A 00f029fd
+	bl       WifiSub_0223E9D0         ; 0223DF7A 00f029fd
 	cmp      r0, #0                   ; 0223DF7E 0028
 	bne      .loc_0223DF84            ; 0223DF80 00d1
 	movs     r4, #0                   ; 0223DF82 0024
@@ -6338,7 +6338,7 @@ Sub_0223E94C::
 	.word    0x02262980          ; 0223E9CC
 
 
-Sub_0223E9D0::
+WifiSub_0223E9D0::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223E9D0, 0xB8 bytes
 ; called from 1 known site(s)
@@ -7828,7 +7828,7 @@ Sub_0223F534::
 Sub_0223F550::
 ; Contains a loop
 ; thumb at 0x0223F550, 0x2C bytes
-; calls: Sub_0223F5B8
+; calls: WifiSetup_0223F5B8
 ; called from 1 known site(s)
 	.thumb
 	ldr      r0, [sp, #0x20]          ; 0223F550 0898
@@ -7852,14 +7852,14 @@ Sub_0223F550::
 	adds     r5, r0, #4               ; 0223F572 051d
 	ldr      r0, [r0]                 ; 0223F574 0068
 	cmp      r0, #0                   ; 0223F576 0028
-	bls      Sub_0223F5B8             ; 0223F578 1ed9
+	bls      WifiSetup_0223F5B8       ; 0223F578 1ed9
 	add      r7, sp, #0x28            ; 0223F57A 0aaf
 
 
-Sub_0223F57C::
+WifiSetup_0223F57C::
 ; References strings: "******"
 ; thumb at 0x0223F57C, 0x3C bytes
-; calls: Sub_0223F57C
+; calls: WifiSetup_0223F57C
 ; called from 1 known site(s)
 	.thumb
 	adds     r0, r7, #0               ; 0223F57C 381c
@@ -7884,20 +7884,20 @@ Sub_0223F57C::
 	bne      .loc_0223F5AC            ; 0223F5A4 02d1
 	movs     r0, #1                   ; 0223F5A6 0120
 	str      r0, [sp, #0x14]          ; 0223F5A8 0590
-	b        Sub_0223F5B8             ; 0223F5AA 05e0
+	b        WifiSetup_0223F5B8       ; 0223F5AA 05e0
 .loc_0223F5AC:
 	ldr      r0, [sp, #4]             ; 0223F5AC 0198
 	adds     r6, r6, #1               ; 0223F5AE 761c
 	ldr      r0, [r0]                 ; 0223F5B0 0068
 	adds     r5, #0x30                ; 0223F5B2 3035
 	cmp      r6, r0                   ; 0223F5B4 8642
-	blo      Sub_0223F57C             ; 0223F5B6 e1d3
+	blo      WifiSetup_0223F57C       ; 0223F5B6 e1d3
 
 
-Sub_0223F5B8::
+WifiSetup_0223F5B8::
 ; References strings: "******"
 ; thumb at 0x0223F5B8, 0x10 bytes
-; calls: Sub_0223F61C
+; calls: WifiSub_0223F61C
 ; called from 1 known site(s)
 	.thumb
 	movs     r0, #0                   ; 0223F5B8 0020
@@ -7905,7 +7905,7 @@ Sub_0223F5B8::
 	ldr      r0, [sp]                 ; 0223F5BC 0098
 	ldr      r0, [r0]                 ; 0223F5BE 0068
 	cmp      r0, #0                   ; 0223F5C0 0028
-	bls      Sub_0223F61C             ; 0223F5C2 2bd9
+	bls      WifiSub_0223F61C         ; 0223F5C2 2bd9
 	; string "******"
 	ldr      r7, [pc, #0x7c]          ; 0223F5C4 1f4f
 	add      r5, sp, #0x28            ; 0223F5C6 0aad
@@ -7944,7 +7944,7 @@ Sub_0223F5C8::
 	bne      .loc_0223F60A            ; 0223F602 02d1
 	movs     r0, #1                   ; 0223F604 0120
 	str      r0, [sp, #0x18]          ; 0223F606 0690
-	b        Sub_0223F61C             ; 0223F608 08e0
+	b        WifiSub_0223F61C         ; 0223F608 08e0
 .loc_0223F60A:
 	ldr      r0, [sp, #0xc]           ; 0223F60A 0398
 	adds     r4, #0x30                ; 0223F60C 3034
@@ -7957,7 +7957,7 @@ Sub_0223F5C8::
 	blo      Sub_0223F5C8             ; 0223F61A d5d3
 
 
-Sub_0223F61C::
+WifiSub_0223F61C::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223F61C, 0x2C bytes
 ; called from 1 known site(s)
@@ -14523,7 +14523,7 @@ Sub_02242A4C::
 	.word    0x0225FA34          ; 02242A98
 
 
-Sub_02242A9C::
+UiSub_02242A9C::
 ; Leaf function (calls nothing)
 ; arm at 0x02242A9C, 0x14 bytes
 ; called from 1 known site(s)
@@ -14535,11 +14535,11 @@ Sub_02242A9C::
 	.word    0x02263F0C          ; 02242AAC
 
 
-Display_02242AB0::
+UiJtNull_02242AB0::
 ; Accesses hardware: Engine B display regs
 ; References strings: "char/jtNull.nsc.l"
 ; arm at 0x02242AB0, 0xD8 bytes, class: display
-; calls: Sub_02242C24, Display_0225B48C, Sub_02246A7C, Sub_02242E1C, Sub_0225B890, Sub_0225B9F8
+; calls: UiSub_02242C24, Display_0225B48C, UiSub_02246A7C, Sub_02242E1C, Sub_0225B890, Sub_0225B9F8
 ; called from 19 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 02242AB0 f8432de9
@@ -14557,7 +14557,7 @@ Display_02242AB0::
 	ldr      r0, [pc, #0x90]          ; 02242ADC 90009fe5
 	; func pointer
 	ldr      r1, [pc, #0x90]          ; 02242AE0 90109fe5
-	bl       Sub_02242C24             ; 02242AE4 4e0000eb
+	bl       UiSub_02242C24           ; 02242AE4 4e0000eb
 	mov      r7, #1                   ; 02242AE8 0170a0e3
 	mov      r6, #0                   ; 02242AEC 0060a0e3
 	ldr      r3, [pc, #0x84]          ; 02242AF0 84309fe5
@@ -14574,7 +14574,7 @@ Display_02242AB0::
 	mov      r5, r0                   ; 02242B14 0050a0e1
 	ldr      r0, [pc, #0x64]          ; 02242B18 64009fe5
 	ldr      r0, [r0]                 ; 02242B1C 000090e5
-	bl       Sub_02246A7C             ; 02242B20 d50f00eb
+	bl       UiSub_02246A7C           ; 02242B20 d50f00eb
 	mov      r8, r0                   ; 02242B24 0080a0e1
 	bl       Sub_02242E1C             ; 02242B28 bb0000eb
 	mov      r2, r6                   ; 02242B2C 0620a0e1
@@ -14662,7 +14662,7 @@ Sub_02242BC0::
 	.word    0x0225FA60          ; 02242C20
 
 
-Sub_02242C24::
+UiSub_02242C24::
 ; General logic (not yet identified)
 ; arm at 0x02242C24, 0x40 bytes
 ; calls: Sub_02242BC0, Sub_0225A59C, Sub_0225A69C
@@ -14846,7 +14846,7 @@ Sub_02242E1C::
 	.word    0x0225FA68          ; 02242E30
 
 
-Sub_02242E34::
+UiSub_02242E34::
 ; General logic (not yet identified)
 ; arm at 0x02242E34, 0x20 bytes
 ; calls: Sub_0225BE48
@@ -15040,10 +15040,10 @@ Sub_02243008::
 	.word    0x02263F50          ; 02243034
 
 
-Sub_02243038::
+UiJbBgHl_02243038::
 ; References strings: "char/jbBgHl.ncg.l"
 ; arm at 0x02243038, 0x78 bytes
-; calls: Sub_0225BE48, Sub_02242C24, Sub_0224690C
+; calls: Sub_0225BE48, UiSub_02242C24, Sub_0224690C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02243038 08402de9
@@ -15056,7 +15056,7 @@ Sub_02243038::
 	str      r0, [r2]                 ; 02243050 000082e5
 	; string "char/jbBgHl.ncg.l"
 	ldr      r0, [pc, #0x48]          ; 02243054 48009fe5
-	bl       Sub_02242C24             ; 02243058 f1feffeb
+	bl       UiSub_02242C24           ; 02243058 f1feffeb
 	bl       Sub_0224690C             ; 0224305C 2a0e00eb
 	cmp      r0, #0                   ; 02243060 000050e3
 	beq      .loc_02243074            ; 02243064 0200000a
@@ -15069,7 +15069,7 @@ Sub_02243038::
 	; func pointer
 	ldr      r1, [pc, #0x2c]          ; 02243078 2c109fe5
 	ldr      r0, [r0]                 ; 0224307C 000090e5
-	bl       Sub_02242C24             ; 02243080 e7feffeb
+	bl       UiSub_02242C24           ; 02243080 e7feffeb
 	pop      {r3, pc}                 ; 02243084 0880bde8
 .loc_02243088:
 	; ptr 0x02260814
@@ -15077,7 +15077,7 @@ Sub_02243038::
 	; func pointer
 	ldr      r1, [pc, #0x18]          ; 0224308C 18109fe5
 	ldr      r0, [r0, #4]             ; 02243090 040090e5
-	bl       Sub_02242C24             ; 02243094 e2feffeb
+	bl       UiSub_02242C24           ; 02243094 e2feffeb
 	pop      {r3, pc}                 ; 02243098 0880bde8
 	.word    0x02263F54          ; 0224309C
 	.word    0x02002BA0          ; 022430A0

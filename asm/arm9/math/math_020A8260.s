@@ -2441,7 +2441,7 @@ Sub_020A9F20::
 	pop      {r3, r4, r5, pc}         ; 020A9F38 3880bde8
 
 
-Sub_020A9F3C::
+ScriptSub_020A9F3C::
 ; Uses multiply instructions
 ; arm at 0x020A9F3C, 0x68 bytes
 ; calls: MiCpuCopy8
@@ -2475,17 +2475,17 @@ Sub_020A9F3C::
 	pop      {r3, r4, r5, r6, r7, pc} ; 020A9FA0 f880bde8
 
 
-Sub_020A9FA4::
+ScriptSub_020A9FA4::
 ; General logic (not yet identified)
 ; arm at 0x020A9FA4, 0x18 bytes
-; calls: Sub_020A9FE0
+; calls: ScriptSub_020A9FE0
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A9FA4 38402de9
 	ldr      r5, [r0, #8]             ; 020A9FA8 085090e5
 	mov      r4, #0                   ; 020A9FAC 0040a0e3
 	cmp      r5, #0                   ; 020A9FB0 000055e3
-	ble      Sub_020A9FE0             ; 020A9FB4 090000da
+	ble      ScriptSub_020A9FE0       ; 020A9FB4 090000da
 	mov      r3, #0x1c                ; 020A9FB8 1c30a0e3
 
 
@@ -2506,7 +2506,7 @@ Sub_020A9FBC::
 	blt      Sub_020A9FBC             ; 020A9FDC f6ffffba
 
 
-Sub_020A9FE0::
+ScriptSub_020A9FE0::
 ; General logic (not yet identified)
 ; arm at 0x020A9FE0, 0x8 bytes
 ; called from 1 known site(s)
@@ -2587,7 +2587,7 @@ Sub_020AA060::
 	.word    0x0000C350          ; 020AA084
 
 
-Thunk_020AA088::
+ScriptSub_020AA088::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020AA088, 0xC bytes
 ; called from 1 known site(s)
@@ -3894,7 +3894,7 @@ CacheMpu_020AAF10::
 	.word    0x020ABE38          ; 020AAF84
 
 
-Sub_020AAF88::
+ScriptSub_020AAF88::
 ; General logic (not yet identified)
 ; arm at 0x020AAF88, 0x54 bytes
 ; calls: TaskFindById
@@ -4239,7 +4239,7 @@ ActorExists::
 	.word    0x022366E0          ; 020AB37C
 
 
-Thunk_020AB380::
+ScriptSub_020AB380::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020AB380, 0x10 bytes
 ; called from 2 known site(s)
@@ -4285,10 +4285,10 @@ ActorSetPose::
 	.word    0x022366E0          ; 020AB3EC
 
 
-Sub_020AB3F0::
+ScriptSub_020AB3F0::
 ; General logic (not yet identified)
 ; arm at 0x020AB3F0, 0x90 bytes
-; calls: TaskFindById, ChrGet, Sub_020A7344
+; calls: TaskFindById, ChrGet, ScriptSub_020A7344
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020AB3F0 70402de9
@@ -4325,12 +4325,12 @@ Sub_020AB3F0::
 	sub      r2, r3, r2               ; 020AB468 022043e0
 	sub      r1, ip, r1               ; 020AB46C 01104ce0
 	mvn      r3, #0                   ; 020AB470 0030e0e3
-	bl       Sub_020A7344             ; 020AB474 b2efffeb
+	bl       ScriptSub_020A7344       ; 020AB474 b2efffeb
 	pop      {r4, r5, r6, pc}         ; 020AB478 7080bde8
 	.word    0x022366E0          ; 020AB47C
 
 
-Thunk_020AB480::
+ScriptSub_020AB480::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020AB480, 0x10 bytes
 ; called from 3 known site(s)
@@ -4339,14 +4339,14 @@ Thunk_020AB480::
 	ldr      ip, [pc, #4]             ; 020AB480 04c09fe5
 	mvn      r2, #0                   ; 020AB484 0020e0e3
 	bx       ip                       ; 020AB488 1cff2fe1
-	; func pointer -> Thunk_020AB380
+	; func pointer -> ScriptSub_020AB380
 	.word    0x020AB380          ; 020AB48C
 
 
-Sub_020AB490::
+ScriptSub_020AB490::
 ; General logic (not yet identified)
 ; arm at 0x020AB490, 0x58 bytes
-; calls: TaskFindById, ChrGet, Sub_020A7548
+; calls: TaskFindById, ChrGet, ScriptSub_020A7548
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020AB490 10402de9
@@ -4367,7 +4367,7 @@ Sub_020AB490::
 	cmp      r0, #0                   ; 020AB4C8 000050e3
 	mvneq    r0, #0                   ; 020AB4CC 0000e003
 	popeq    {r4, pc}                 ; 020AB4D0 1080bd08
-	bl       Sub_020A7548             ; 020AB4D4 1bf0ffeb
+	bl       ScriptSub_020A7548       ; 020AB4D4 1bf0ffeb
 	cmp      r0, #0                   ; 020AB4D8 000050e3
 	movlt    r0, #4                   ; 020AB4DC 0400a0b3
 	pop      {r4, pc}                 ; 020AB4E0 1080bde8
@@ -4377,7 +4377,7 @@ Sub_020AB490::
 ActorSetFrame::
 ; General logic (not yet identified)
 ; arm at 0x020AB4E8, 0x60 bytes
-; calls: TaskFindById, ChrGet, Sub_020A7370
+; calls: TaskFindById, ChrGet, ActorSub_020A7370
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020AB4E8 70402de9
@@ -4402,12 +4402,12 @@ ActorSetFrame::
 	popeq    {r4, r5, r6, pc}         ; 020AB530 7080bd08
 	mov      r1, r5                   ; 020AB534 0510a0e1
 	mov      r2, r4                   ; 020AB538 0420a0e1
-	bl       Sub_020A7370             ; 020AB53C 8befffeb
+	bl       ActorSub_020A7370        ; 020AB53C 8befffeb
 	pop      {r4, r5, r6, pc}         ; 020AB540 7080bde8
 	.word    0x022366E0          ; 020AB544
 
 
-Sub_020AB548::
+ScriptSub_020AB548::
 ; General logic (not yet identified)
 ; arm at 0x020AB548, 0x60 bytes
 ; calls: TaskFindById, ChrGet, Sub_020850D8

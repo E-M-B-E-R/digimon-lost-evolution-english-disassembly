@@ -618,7 +618,7 @@ Format_02265720::
 WhMeasureChannel::
 ; References strings: "channel %d bratio = 0x%x\n"
 ; arm at 0x022657C0, 0x70 bytes, class: format
-; calls: Format_022641C4, WhLogStateTransition, Format_02265830
+; calls: Format_022641C4, WhLogStateTransition, WhSub_02265830
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 022657C0 10402de9
@@ -646,7 +646,7 @@ WhMeasureChannel::
 	ldrh     r0, [r1, #2]             ; 0226580C b200d1e1
 	ldrh     ip, [r4, #8]             ; 02265810 b8c0d4e1
 	cmp      r0, r3                   ; 02265814 030050e1
-	bls      Format_02265830          ; 02265818 0400009a
+	bls      WhSub_02265830           ; 02265818 0400009a
 	sub      r0, ip, #1               ; 0226581C 01004ce2
 	mov      r2, #1                   ; 02265820 0120a0e3
 	lsl      r0, r2, r0               ; 02265824 1200a0e1
@@ -654,7 +654,7 @@ WhMeasureChannel::
 	b        .loc_0226584C            ; 0226582C 060000ea
 
 
-Format_02265830::
+WhSub_02265830::
 ; General logic (not yet identified)
 ; arm at 0x02265830, 0x60 bytes, class: format
 ; calls: Format_02265720, WhLogStateTransition
@@ -708,7 +708,7 @@ Format_02265890::
 WhDecideChannel::
 ; References strings: "decided channel = %d\n"
 ; arm at 0x022658B0, 0x5C bytes, class: format
-; calls: WhLogStateTransition, Sub_0226590C
+; calls: WhLogStateTransition, WhSub_0226590C
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 022658B0 10402de9
@@ -722,7 +722,7 @@ WhDecideChannel::
 	bl       WhLogStateTransition     ; 022658CC 1cfaffeb
 	ldr      r4, [pc, #0x2c]          ; 022658D0 2c409fe5
 	ldrh     r0, [r4, #6]             ; 022658D4 b600d4e1
-	bl       Sub_0226590C             ; 022658D8 0b0000eb
+	bl       WhSub_0226590C           ; 022658D8 0b0000eb
 	strh     r0, [r4, #0xc]           ; 022658DC bc00c4e1
 	ldr      r2, [r4, #0x24]          ; 022658E0 242094e5
 	cmp      r2, #0                   ; 022658E4 000052e3
@@ -740,7 +740,7 @@ WhDecideChannel::
 	.word    0x02275614          ; 02265908
 
 
-Sub_0226590C::
+WhSub_0226590C::
 ; Leaf function (calls nothing)
 ; arm at 0x0226590C, 0x14 bytes
 ; called from 1 known site(s)
@@ -954,7 +954,7 @@ Format_02265B08::
 WhSetupConnectionA::
 ; References strings: "recv buffer size = %d\n" | "send buffer size = %d\n" | "unknown connect mode %d\n"
 ; arm at 0x02265B5C, 0x104 bytes, class: format
-; calls: WhLogStateTransition, Format_022641E0
+; calls: WhLogStateTransition, WhSub_022641E0
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02265B5C f0412de9
@@ -1012,7 +1012,7 @@ WhSetupConnectionA::
 	strh     r1, [r0, #0x14]          ; 02265C18 b411c0e1
 	cmpne    r6, #4                   ; 02265C1C 04005613
 	bne      .loc_02265C2C            ; 02265C20 0100001a
-	bl       Format_022641E0          ; 02265C24 6df9ffeb
+	bl       WhSub_022641E0           ; 02265C24 6df9ffeb
 	pop      {r4, r5, r6, r7, r8, pc} ; 02265C28 f081bde8
 .loc_02265C2C:
 	ldr      r2, [r8, #0x24]          ; 02265C2C 242098e5
@@ -1038,7 +1038,7 @@ WhSetupConnectionA::
 WhSetupConnectionB::
 ; References strings: "recv buffer size = %d\n" | "send buffer size = %d\n" | "unknown connect mode %d\n"
 ; arm at 0x02265C60, 0xDC bytes, class: format
-; calls: WhLogStateTransition, Format_02264DE0, WHStateInStartChild
+; calls: WhLogStateTransition, WhSub_02264DE0, WHStateInStartChild
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02265C60 70402de9
@@ -1085,7 +1085,7 @@ WhSetupConnectionB::
 	ldr      r0, [r6, #0x1c]          ; 02265CEC 1c0096e5
 	cmp      r0, #0                   ; 02265CF0 000050e3
 	beq      .loc_02265D00            ; 02265CF4 0100000a
-	bl       Format_02264DE0          ; 02265CF8 38fcffeb
+	bl       WhSub_02264DE0           ; 02265CF8 38fcffeb
 	pop      {r4, r5, r6, pc}         ; 02265CFC 7080bde8
 .loc_02265D00:
 	bl       WHStateInStartChild      ; 02265D00 65fcffeb
@@ -1155,7 +1155,7 @@ Thunk_02265D8C::
 	.word    0x02265478          ; 02265D94
 
 
-Sub_02265D98::
+WhSub_02265D98::
 ; Leaf function (calls nothing)
 ; arm at 0x02265D98, 0x18 bytes
 ; called from 3 known site(s)
@@ -1194,7 +1194,7 @@ Format_02265DB0::
 WHFinalize::
 ; References strings: "already WH_SYSSTATE_IDLE\n" | "WH_Finalize, state = %d\n"
 ; arm at 0x02265DE0, 0xCC bytes, class: format
-; calls: Format_02264CF4, Sub_02265D98, WhLogStateTransition
+; calls: WhSub_02264CF4, WhSub_02265D98, WhLogStateTransition
 ; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02265DE0 08402de9
@@ -1221,10 +1221,10 @@ WHFinalize::
 	ldr      r0, [r0, #0x4c]          ; 02265E24 4c0090e5
 	cmp      r0, #2                   ; 02265E28 020050e3
 	bne      .loc_02265E44            ; 02265E2C 0400001a
-	bl       Format_02264CF4          ; 02265E30 affbffeb
+	bl       WhSub_02264CF4           ; 02265E30 affbffeb
 	cmp      r0, #0                   ; 02265E34 000050e3
 	popne    {r3, pc}                 ; 02265E38 0880bd18
-	bl       Sub_02265D98             ; 02265E3C d5ffffeb
+	bl       WhSub_02265D98           ; 02265E3C d5ffffeb
 	pop      {r3, pc}                 ; 02265E40 0880bde8
 .loc_02265E44:
 	cmp      r0, #6                   ; 02265E44 060050e3
@@ -1233,7 +1233,7 @@ WHFinalize::
 	mov      r0, #3                   ; 02265E50 0300a0e3
 	beq      .loc_02265E64            ; 02265E54 0200000a
 	bl       WhLogStateTransition     ; 02265E58 b9f8ffeb
-	bl       Sub_02265D98             ; 02265E5C cdffffeb
+	bl       WhSub_02265D98           ; 02265E5C cdffffeb
 	pop      {r3, pc}                 ; 02265E60 0880bde8
 .loc_02265E64:
 	bl       WhLogStateTransition     ; 02265E64 b6f8ffeb

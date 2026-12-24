@@ -2751,14 +2751,14 @@ Sub_02245398::
 Sub_022453C0::
 ; General logic (not yet identified)
 ; arm at 0x022453C0, 0x18 bytes
-; calls: Sub_022453D8, Sub_02245588, Sub_02245748, Sub_02245964
+; calls: Sub_022453D8, Sub_02245588, Sub_02245748, WifiSetup_02245964
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 022453C0 08402de9
 	bl       Sub_022453D8             ; 022453C4 030000eb
 	bl       Sub_02245588             ; 022453C8 6e0000eb
 	bl       Sub_02245748             ; 022453CC dd0000eb
-	bl       Sub_02245964             ; 022453D0 630100eb
+	bl       WifiSetup_02245964       ; 022453D0 630100eb
 	pop      {r3, pc}                 ; 022453D4 0880bde8
 
 
@@ -2940,10 +2940,10 @@ Sub_02245588::
 	add      r5, sp, #0               ; 022455BC 00508de2
 
 
-Sub_022455C0::
+WifiSetup_022455C0::
 ; References strings: "7894561230"
 ; arm at 0x022455C0, 0x74 bytes
-; calls: Sub_0225BA40, Sub_0225C4B0, Sub_02245E40, Sub_022455C0
+; calls: Sub_0225BA40, Sub_0225C4B0, Sub_02245E40, WifiSetup_022455C0
 ; called from 1 known site(s)
 	.arm
 	mov      r1, r6                   ; 022455C0 0610a0e1
@@ -2972,7 +2972,7 @@ Sub_022455C0::
 .loc_02245618:
 	add      r4, r4, #1               ; 02245618 014084e2
 	cmp      r4, #0xa                 ; 0224561C 0a0054e3
-	blt      Sub_022455C0             ; 02245620 e6ffffba
+	blt      WifiSetup_022455C0       ; 02245620 e6ffffba
 	; ptr 0x0225FD96
 	ldr      r7, [pc, #0x104]         ; 02245624 04719fe5
 	; ptr 0x0225FD8E
@@ -3262,10 +3262,10 @@ Sub_02245920::
 	.word    0x02263F60          ; 02245960
 
 
-Sub_02245964::
+WifiSetup_02245964::
 ; References strings: "7894561230"
 ; arm at 0x02245964, 0x194 bytes
-; calls: Sub_0225C298, Sub_02245ED0, Sub_0225C258, Sub_022559E0, Sub_0225C2D8
+; calls: Sub_0225C298, WifiSub_02245ED0, Sub_0225C258, Sub_022559E0, Sub_0225C2D8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02245964 10402de9
@@ -3274,28 +3274,28 @@ Sub_02245964::
 	cmp      r0, #0                   ; 02245970 000050e3
 	beq      .loc_02245980            ; 02245974 0100000a
 	mov      r0, #0                   ; 02245978 0000a0e3
-	bl       Sub_02245ED0             ; 0224597C 530100eb
+	bl       WifiSub_02245ED0         ; 0224597C 530100eb
 .loc_02245980:
 	mov      r0, #0x40                ; 02245980 4000a0e3
 	bl       Sub_0225C298             ; 02245984 435a00eb
 	cmp      r0, #0                   ; 02245988 000050e3
 	beq      .loc_02245998            ; 0224598C 0100000a
 	mov      r0, #1                   ; 02245990 0100a0e3
-	bl       Sub_02245ED0             ; 02245994 4d0100eb
+	bl       WifiSub_02245ED0         ; 02245994 4d0100eb
 .loc_02245998:
 	mov      r0, #0x10                ; 02245998 1000a0e3
 	bl       Sub_0225C298             ; 0224599C 3d5a00eb
 	cmp      r0, #0                   ; 022459A0 000050e3
 	beq      .loc_022459B0            ; 022459A4 0100000a
 	mov      r0, #2                   ; 022459A8 0200a0e3
-	bl       Sub_02245ED0             ; 022459AC 470100eb
+	bl       WifiSub_02245ED0         ; 022459AC 470100eb
 .loc_022459B0:
 	mov      r0, #0x80                ; 022459B0 8000a0e3
 	bl       Sub_0225C298             ; 022459B4 375a00eb
 	cmp      r0, #0                   ; 022459B8 000050e3
 	beq      .loc_022459C8            ; 022459BC 0100000a
 	mov      r0, #3                   ; 022459C0 0300a0e3
-	bl       Sub_02245ED0             ; 022459C4 410100eb
+	bl       WifiSub_02245ED0         ; 022459C4 410100eb
 .loc_022459C8:
 	mov      r0, #1                   ; 022459C8 0100a0e3
 	bl       Sub_0225C258             ; 022459CC 215a00eb
@@ -3710,7 +3710,7 @@ Sub_02245E40::
 	.word    0x0225FDF6          ; 02245ECC
 
 
-Sub_02245ED0::
+WifiSub_02245ED0::
 ; General logic (not yet identified)
 ; arm at 0x02245ED0, 0xA8 bytes
 ; calls: Sub_02245E40, Sub_022559E0
@@ -4015,11 +4015,11 @@ Sub_022461C8::
 	.word    0x02263F60          ; 022461F4
 
 
-Sub_022461F8::
+WifiSetup_022461F8::
 ; References strings: "NINTENDO-DS"
 ; Contains a loop
 ; arm at 0x022461F8, 0x108 bytes
-; calls: Sub_0225BE48, Sub_0223DF34
+; calls: Sub_0225BE48, WifiSub_0223DF34
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, lr}             ; 022461F8 30402de9
@@ -4081,7 +4081,7 @@ Sub_022461F8::
 	ldr      r0, [pc, #0x24]          ; 022462CC 24009fe5
 	; ptr 0x022463B4
 	ldr      r1, [pc, #0x24]          ; 022462D0 24109fe5
-	blx      Sub_0223DF34             ; 022462D4 16dffffa
+	blx      WifiSub_0223DF34         ; 022462D4 16dffffa
 	cmp      r0, #0                   ; 022462D8 000050e3
 	addeq    sp, sp, #0x104           ; 022462DC 41df8d02
 	popeq    {r4, r5, pc}             ; 022462E0 3080bd08
@@ -4168,7 +4168,7 @@ DwcMoveNasRequest::
 ; References strings: "https://nas.nintendowifi.net/ac"
 ; Contains a loop
 ; arm at 0x022463C0, 0xA0 bytes, class: wifi_net
-; calls: Sub_02246460, Display_022464DC, Display_022465B0, Sub_022558F0, Thunk_02246874, Input_0225BFA0, Memcpy_0225D004, Display_0225C5FC ...
+; calls: DwcSub_02246460, DwcSub_022464DC, DwcSub_022465B0, DwcSub_022558F0, Thunk_02246874, Input_0225BFA0, Memcpy_0225D004, DwcSub_0225C5FC ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 022463C0 70402de9
@@ -4176,7 +4176,7 @@ DwcMoveNasRequest::
 	str      r0, [r4, #4]             ; 022463C8 040084e5
 	mov      r0, r1                   ; 022463CC 0100a0e1
 	mov      r1, r2                   ; 022463D0 0210a0e1
-	bl       Sub_02246460             ; 022463D4 210000eb
+	bl       DwcSub_02246460          ; 022463D4 210000eb
 	cmp      r0, #0                   ; 022463D8 000050e3
 	mvneq    r0, #0                   ; 022463DC 0000e003
 	popeq    {r4, r5, r6, pc}         ; 022463E0 7080bd08
@@ -4184,12 +4184,12 @@ DwcMoveNasRequest::
 	mov      r6, r0                   ; 022463E8 0060a0e1
 	; string "https://nas.nintendowifi.net/ac"
 	ldr      r0, [pc, #0x64]          ; 022463EC 64009fe5
-	bl       Thunk_0205B55C           ; 022463F0 5954f8eb
+	bl       GamespySub_0205B55C      ; 022463F0 5954f8eb
 	mov      r0, #0                   ; 022463F4 0000a0e3
 	strb     r0, [r4, #1]             ; 022463F8 0100c4e5
-	bl       Display_022464DC         ; 022463FC 360000eb
-	bl       Display_022465B0         ; 02246400 6a0000eb
-	bl       Sub_022558F0             ; 02246404 393d00eb
+	bl       DwcSub_022464DC          ; 022463FC 360000eb
+	bl       DwcSub_022465B0          ; 02246400 6a0000eb
+	bl       DwcSub_022558F0          ; 02246404 393d00eb
 	; func pointer
 	ldr      r0, [pc, #0x4c]          ; 02246408 4c009fe5
 	bl       Thunk_02246874           ; 0224640C 180100eb
@@ -4200,40 +4200,40 @@ DwcMoveNasRequest::
 	blx      r0                       ; 0224641C 30ff2fe1
 	mov      r0, r5                   ; 02246420 0500a0e1
 	bl       Memcpy_0225D004          ; 02246424 f65a00eb
-	bl       Display_0225C5FC         ; 02246428 735800eb
-	bl       Sub_0225CE7C             ; 0224642C 925a00eb
+	bl       DwcSub_0225C5FC          ; 02246428 735800eb
+	bl       DwcSub_0225CE7C          ; 0224642C 925a00eb
 	bl       Timing_0200738C          ; 02246430 d503f7eb
 	ldrb     r0, [r4, #1]             ; 02246434 0100d4e5
 	cmp      r0, #0                   ; 02246438 000050e3
 	beq      .loc_02246414            ; 0224643C f4ffff0a
-	bl       Display_0224681C         ; 02246440 f50000eb
+	bl       DwcSub_0224681C          ; 02246440 f50000eb
 	mov      r0, r6                   ; 02246444 0600a0e1
-	bl       Thunk_0205B55C           ; 02246448 4354f8eb
+	bl       GamespySub_0205B55C      ; 02246448 4354f8eb
 	mov      r0, r5                   ; 0224644C 0500a0e1
 	pop      {r4, r5, r6, pc}         ; 02246450 7080bde8
 	.word    0x02263F6C          ; 02246454
 	; ptr to string "https://nas.nintendowifi.net/ac"
 	.word    0x02260A5C          ; 02246458
-	; func pointer -> Display_02247128
+	; func pointer -> UiUsa_02247128
 	.word    0x02247128          ; 0224645C
 
 
-Sub_02246460::
+DwcSub_02246460::
 ; General logic (not yet identified)
 ; arm at 0x02246460, 0x1C bytes
-; calls: Thunk_0224647C, Sub_02246484
+; calls: DwcSub_0224647C, DwcSub_02246484
 ; called from 1 known site(s)
 	.arm
 	ldr      r2, [pc, #0x70]          ; 02246460 70209fe5
 	cmp      r0, #0                   ; 02246464 000050e3
 	strb     r0, [r2]                 ; 02246468 0000c2e5
 	str      r1, [r2, #8]             ; 0224646C 081082e5
-	blt      Thunk_0224647C           ; 02246470 010000ba
+	blt      DwcSub_0224647C          ; 02246470 010000ba
 	cmp      r0, #6                   ; 02246474 060050e3
-	ble      Sub_02246484             ; 02246478 010000da
+	ble      DwcSub_02246484          ; 02246478 010000da
 
 
-Thunk_0224647C::
+DwcSub_0224647C::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0224647C, 0x8 bytes
 ; called from 1 known site(s)
@@ -4242,7 +4242,7 @@ Thunk_0224647C::
 	bx       lr                       ; 02246480 1eff2fe1
 
 
-Sub_02246484::
+DwcSub_02246484::
 ; Leaf function (calls nothing)
 ; arm at 0x02246484, 0x58 bytes
 ; called from 1 known site(s)
@@ -4273,10 +4273,10 @@ Sub_02246484::
 	.word    0x02263F6C          ; 022464D8
 
 
-Display_022464DC::
+DwcSub_022464DC::
 ; Accesses hardware: Engine B display regs; IME/IE/IF interrupt regs
 ; arm at 0x022464DC, 0xD4 bytes, class: display
-; calls: GfxMem_0225CCA8, Sub_0225BD94, Irq_0225C6AC, Sub_0225CEB8, DwcUtilityLoad, Input_0225BEEC, Display_0225AF50, Sub_0225BE48 ...
+; calls: DwcSub_0225CCA8, DwcSub_0225BD94, DwcSub_0225C6AC, DwcSub_0225CEB8, DwcUtilityLoad, DwcSub_0225BEEC, DwcSub_0225AF50, Sub_0225BE48 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 022464DC 18402de9
@@ -4322,20 +4322,20 @@ Display_022464DC::
 	bic      r0, r0, #0x10000         ; 02246554 0108c0e3
 	; HW: Engine B display regs
 	str      r0, [r1]                 ; 02246558 000081e5
-	bl       GfxMem_0225CCA8          ; 0224655C d15900eb
+	bl       DwcSub_0225CCA8          ; 0224655C d15900eb
 	ldr      r0, [pc, #0x44]          ; 02246560 44009fe5
 	ldr      r0, [r0, #4]             ; 02246564 040090e5
-	bl       Sub_0225BD94             ; 02246568 095600eb
-	bl       Irq_0225C6AC             ; 0224656C 4e5800eb
-	bl       Sub_0225CEB8             ; 02246570 505a00eb
+	bl       DwcSub_0225BD94          ; 02246568 095600eb
+	bl       DwcSub_0225C6AC          ; 0224656C 4e5800eb
+	bl       DwcSub_0225CEB8          ; 02246570 505a00eb
 	bl       DwcUtilityLoad           ; 02246574 494f00eb
-	bl       Input_0225BEEC           ; 02246578 5b5600eb
-	bl       Display_0225AF50         ; 0224657C 735200eb
+	bl       DwcSub_0225BEEC          ; 02246578 5b5600eb
+	bl       DwcSub_0225AF50          ; 0224657C 735200eb
 	mov      r0, #0x700               ; 02246580 070ca0e3
 	mov      r1, #0x20                ; 02246584 2010a0e3
 	bl       Sub_0225BE48             ; 02246588 2e5600eb
 	str      r0, [sp]                 ; 0224658C 00008de5
-	bl       Sub_0206021C             ; 02246590 2167f8eb
+	bl       GamespySub_0206021C      ; 02246590 2167f8eb
 	add      r0, sp, #0               ; 02246594 00008de2
 	bl       Sub_0225BE6C             ; 02246598 335600eb
 	add      sp, sp, #4               ; 0224659C 04d08de2
@@ -4347,10 +4347,10 @@ Display_022464DC::
 	.word    0x02263F6C          ; 022465AC
 
 
-Display_022465B0::
+DwcSub_022465B0::
 ; Accesses hardware: 3D render regs (DISP3DCNT/capture/master bright); Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs; POSTFLG/POWCNT
 ; arm at 0x022465B0, 0x26C bytes, class: display
-; calls: Sub_0225B258, Sub_0225C848, Sub_0225C9D0, Sub_0225A728
+; calls: DwcSub_0225B258, DwcSub_0225C848, DwcSub_0225C9D0, DwcSub_0225A728
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 022465B0 f84f2de9
@@ -4541,10 +4541,10 @@ Display_022465B0::
 	bic      r0, r0, #0x8000          ; 022467D8 0209c0e3
 	; HW: POSTFLG/POWCNT
 	strh     r0, [r1]                 ; 022467DC b000c1e1
-	bl       Sub_0225B258             ; 022467E0 9c5200eb
-	bl       Sub_0225C848             ; 022467E4 175800eb
-	bl       Sub_0225C9D0             ; 022467E8 785800eb
-	bl       Sub_0225A728             ; 022467EC cd4f00eb
+	bl       DwcSub_0225B258          ; 022467E0 9c5200eb
+	bl       DwcSub_0225C848          ; 022467E4 175800eb
+	bl       DwcSub_0225C9D0          ; 022467E8 785800eb
+	bl       DwcSub_0225A728          ; 022467EC cd4f00eb
 	bl       Display_02001974         ; 022467F0 5fecf6eb
 	; HW: Engine B display regs
 	ldr      r1, [sb]                 ; 022467F4 001099e5
@@ -4560,10 +4560,10 @@ Display_022465B0::
 	.word    0x0400106C          ; 02246818
 
 
-Display_0224681C::
+DwcSub_0224681C::
 ; Accesses hardware: Engine B display regs
 ; arm at 0x0224681C, 0x58 bytes, class: display
-; calls: Thunk_0225CEA8, Input_0225BF6C, Irq_0225C718, Sub_022559B4, Sub_0225A7FC, Sub_0225C920, Sub_0225B338, Thunk_0225AFA0 ...
+; calls: DwcSub_0225CEA8, DwcSub_0225BF6C, DwcSub_0225C718, DwcSub_022559B4, DwcSub_0225A7FC, DwcSub_0225C920, DwcSub_0225B338, DwcSub_0225AFA0 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0224681C 08402de9
@@ -4575,20 +4575,20 @@ Display_0224681C::
 	bic      r0, r0, #0x10000         ; 0224682C 0108c0e3
 	; HW: Engine B display regs
 	str      r0, [r1]                 ; 02246830 000081e5
-	bl       Thunk_0225CEA8           ; 02246834 9b5900eb
+	bl       DwcSub_0225CEA8          ; 02246834 9b5900eb
 	mov      r0, #1                   ; 02246838 0100a0e3
 	bl       Power_0200EBBC           ; 0224683C de20f7eb
-	bl       Input_0225BF6C           ; 02246840 c95500eb
-	bl       Irq_0225C718             ; 02246844 b35700eb
-	bl       Sub_022559B4             ; 02246848 593c00eb
-	bl       Sub_0225A7FC             ; 0224684C ea4f00eb
-	bl       Sub_0225C920             ; 02246850 325800eb
-	bl       Sub_0225B338             ; 02246854 b75200eb
-	bl       Thunk_0225AFA0           ; 02246858 d05100eb
-	bl       Filesys_0225A454         ; 0224685C fc4e00eb
-	bl       Sub_0225CFBC             ; 02246860 d55900eb
-	bl       Sub_0225BDDC             ; 02246864 5c5500eb
-	bl       Display_0225CD2C         ; 02246868 2f5900eb
+	bl       DwcSub_0225BF6C          ; 02246840 c95500eb
+	bl       DwcSub_0225C718          ; 02246844 b35700eb
+	bl       DwcSub_022559B4          ; 02246848 593c00eb
+	bl       DwcSub_0225A7FC          ; 0224684C ea4f00eb
+	bl       DwcSub_0225C920          ; 02246850 325800eb
+	bl       DwcSub_0225B338          ; 02246854 b75200eb
+	bl       DwcSub_0225AFA0          ; 02246858 d05100eb
+	bl       DwcSub_0225A454          ; 0224685C fc4e00eb
+	bl       DwcSub_0225CFBC          ; 02246860 d55900eb
+	bl       DwcSub_0225BDDC          ; 02246864 5c5500eb
+	bl       DwcSub_0225CD2C          ; 02246868 2f5900eb
 	pop      {r3, pc}                 ; 0224686C 0880bde8
 	; HW: Engine B display regs
 	.word    0x04001000          ; 02246870
@@ -4737,7 +4737,7 @@ Sub_02246954::
 	.word    0x02263F6C          ; 02246990
 
 
-Sub_02246994::
+UiSub_02246994::
 ; General logic (not yet identified)
 ; arm at 0x02246994, 0x38 bytes
 ; calls: Sub_0225BE48, Sub_0225AE44
@@ -4773,7 +4773,7 @@ Thunk_022469CC::
 	.word    0x0225BE6C          ; 022469DC
 
 
-Sub_022469E0::
+UiSub_022469E0::
 ; General logic (not yet identified)
 ; arm at 0x022469E0, 0x58 bytes
 ; calls: Sub_0225AEF8, Sub_0225A59C
@@ -4835,7 +4835,7 @@ Sub_02246A64::
 	bx       lr                       ; 02246A78 1eff2fe1
 
 
-Sub_02246A7C::
+UiSub_02246A7C::
 ; Leaf function (calls nothing)
 ; arm at 0x02246A7C, 0x2C bytes
 ; called from 1 known site(s)
@@ -5404,19 +5404,19 @@ Display_022470AC::
 	.word    0x02263F98          ; 02247124
 
 
-Display_02247128::
+UiUsa_02247128::
 ; Accesses hardware: Engine B display regs
 ; References strings: "msg/usa.bmg.l" | "char/jtMain.nce.l" | "char/jbMain.nce.l"
 ; arm at 0x02247128, 0x1D0 bytes, class: display
-; calls: Sub_02254DE4, Sub_02246994, Sub_02242E34, Sub_02243038, Sub_02242A9C, Thunk_022468FC, Sub_02246924, Sub_022469E0 ...
+; calls: UiSub_02254DE4, UiSub_02246994, UiSub_02242E34, UiJbBgHl_02243038, UiSub_02242A9C, Thunk_022468FC, Sub_02246924, UiSub_022469E0 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02247128 10402de9
-	bl       Sub_02254DE4             ; 0224712C 2c3700eb
-	bl       Sub_02246994             ; 02247130 17feffeb
-	bl       Sub_02242E34             ; 02247134 3eefffeb
-	bl       Sub_02243038             ; 02247138 beefffeb
-	bl       Sub_02242A9C             ; 0224713C 56eeffeb
+	bl       UiSub_02254DE4           ; 0224712C 2c3700eb
+	bl       UiSub_02246994           ; 02247130 17feffeb
+	bl       UiSub_02242E34           ; 02247134 3eefffeb
+	bl       UiJbBgHl_02243038        ; 02247138 beefffeb
+	bl       UiSub_02242A9C           ; 0224713C 56eeffeb
 	bl       Thunk_022468FC           ; 02247140 edfdffeb
 	cmp      r0, #1                   ; 02247144 010050e3
 	bne      .loc_02247164            ; 02247148 0500001a
@@ -5433,7 +5433,7 @@ Display_02247128::
 	ldr      r1, [pc, #0x124]         ; 02247168 24119fe5
 	ldr      r0, [r1, r0, lsl #2]     ; 0224716C 000191e7
 .loc_02247170:
-	bl       Sub_022469E0             ; 02247170 1afeffeb
+	bl       UiSub_022469E0           ; 02247170 1afeffeb
 	ldr      r1, [pc, #0x11c]         ; 02247174 1c119fe5
 	str      r0, [r1]                 ; 02247178 000081e5
 	; string "char/jtMain.nce.l"
@@ -5441,53 +5441,53 @@ Display_02247128::
 	bl       Sub_02242BC0             ; 02247180 8eeeffeb
 	mov      r1, r0                   ; 02247184 0010a0e1
 	mov      r0, #1                   ; 02247188 0100a0e3
-	bl       Sub_0225ACB4             ; 0224718C c84e00eb
+	bl       UiSub_0225ACB4           ; 0224718C c84e00eb
 	; string "char/jbMain.nce.l"
 	ldr      r0, [pc, #0x108]         ; 02247190 08019fe5
 	bl       Sub_02242BC0             ; 02247194 89eeffeb
 	mov      r1, r0                   ; 02247198 0010a0e1
 	mov      r0, #0                   ; 0224719C 0000a0e3
-	bl       Sub_0225ACB4             ; 022471A0 c34e00eb
+	bl       UiSub_0225ACB4           ; 022471A0 c34e00eb
 	; string "char/jtBgMain.ncg.l"
 	ldr      r0, [pc, #0xf8]          ; 022471A4 f8009fe5
 	; func pointer
 	ldr      r1, [pc, #0xf8]          ; 022471A8 f8109fe5
-	bl       Sub_02242C24             ; 022471AC 9ceeffeb
+	bl       UiSub_02242C24           ; 022471AC 9ceeffeb
 	; string "char/jtBgMain.ncl.l"
 	ldr      r0, [pc, #0xf4]          ; 022471B0 f4009fe5
 	; func pointer
 	ldr      r1, [pc, #0xf4]          ; 022471B4 f4109fe5
-	bl       Sub_02242C24             ; 022471B8 99eeffeb
+	bl       UiSub_02242C24           ; 022471B8 99eeffeb
 	; string "char/jtObjMain.ncg.l"
 	ldr      r0, [pc, #0xf0]          ; 022471BC f0009fe5
 	; func pointer
 	ldr      r1, [pc, #0xf0]          ; 022471C0 f0109fe5
-	bl       Sub_02242C24             ; 022471C4 96eeffeb
+	bl       UiSub_02242C24           ; 022471C4 96eeffeb
 	; string "char/xtObjMain.ncl.l"
 	ldr      r0, [pc, #0xec]          ; 022471C8 ec009fe5
 	; func pointer
 	ldr      r1, [pc, #0xec]          ; 022471CC ec109fe5
-	bl       Sub_02242C24             ; 022471D0 93eeffeb
+	bl       UiSub_02242C24           ; 022471D0 93eeffeb
 	; string "char/jbBgStep1.ncg.l"
 	ldr      r0, [pc, #0xe8]          ; 022471D4 e8009fe5
 	; func pointer
 	ldr      r1, [pc, #0xe8]          ; 022471D8 e8109fe5
-	bl       Sub_02242C24             ; 022471DC 90eeffeb
+	bl       UiSub_02242C24           ; 022471DC 90eeffeb
 	; string "char/jbBgStep1.ncl.l"
 	ldr      r0, [pc, #0xe4]          ; 022471E0 e4009fe5
 	; func pointer
 	ldr      r1, [pc, #0xe4]          ; 022471E4 e4109fe5
-	bl       Sub_02242C24             ; 022471E8 8deeffeb
+	bl       UiSub_02242C24           ; 022471E8 8deeffeb
 	; string "char/jbObjMain.ncg.l"
 	ldr      r0, [pc, #0xe0]          ; 022471EC e0009fe5
 	; func pointer
 	ldr      r1, [pc, #0xe0]          ; 022471F0 e0109fe5
-	bl       Sub_02242C24             ; 022471F4 8aeeffeb
+	bl       UiSub_02242C24           ; 022471F4 8aeeffeb
 	; string "char/ybObjMain.ncl.l"
 	ldr      r0, [pc, #0xdc]          ; 022471F8 dc009fe5
 	; func pointer
 	ldr      r1, [pc, #0xdc]          ; 022471FC dc109fe5
-	bl       Sub_02242C24             ; 02247200 87eeffeb
+	bl       UiSub_02242C24           ; 02247200 87eeffeb
 	bl       Sub_0224690C             ; 02247204 c0fdffeb
 	cmp      r0, #0                   ; 02247208 000050e3
 	beq      .loc_0224721C            ; 0224720C 0200000a
@@ -5504,7 +5504,7 @@ Display_02247128::
 .loc_02247228:
 	; func pointer
 	ldr      r1, [pc, #0xbc]          ; 02247228 bc109fe5
-	bl       Sub_02242C24             ; 0224722C 7ceeffeb
+	bl       UiSub_02242C24           ; 0224722C 7ceeffeb
 .loc_02247230:
 	; HW: Engine B display regs
 	ldr      r2, [pc, #0xb8]          ; 02247230 b8209fe5
@@ -5652,18 +5652,18 @@ Sub_0224733C::
 Sub_022473B8::
 ; General logic (not yet identified)
 ; arm at 0x022473B8, 0x80 bytes
-; calls: Display_02247438, Sub_022430C4, Display_02242AB0, Sub_022564E4, Sub_02242F18, Thunk_02246874
+; calls: UiYbBgStep11_02247438, Sub_022430C4, UiJtNull_02242AB0, Sub_022564E4, Sub_02242F18, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 022473B8 10402de9
-	bl       Display_02247438         ; 022473BC 1d0000eb
+	bl       UiYbBgStep11_02247438    ; 022473BC 1d0000eb
 	mov      r4, #0                   ; 022473C0 0040a0e3
 	mov      r0, r4                   ; 022473C4 0400a0e1
 	bl       Sub_022430C4             ; 022473C8 3defffeb
 	mov      r0, #0x2e                ; 022473CC 2e00a0e3
 	mov      r2, r4                   ; 022473D0 0420a0e1
 	sub      r1, r0, #0x2f            ; 022473D4 2f1040e2
-	bl       Display_02242AB0         ; 022473D8 b4edffeb
+	bl       UiJtNull_02242AB0        ; 022473D8 b4edffeb
 	mov      r0, #4                   ; 022473DC 0400a0e3
 	bl       Sub_022564E4             ; 022473E0 3f3c00eb
 	ldr      r0, [pc, #0x34]          ; 022473E4 34009fe5
@@ -5695,12 +5695,12 @@ Sub_022473B8::
 	.word    0x0224751C          ; 02247434
 
 
-Display_02247438::
+UiYbBgStep11_02247438::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/ybBgStep11.ncl.l" | "char/jbBgStep1.ncg.l" | "char/jbBgStep1.ncl.l"
 ; Contains a loop
 ; arm at 0x02247438, 0xE4 bytes, class: display
-; calls: Sub_02242C24, Sub_02242BC0, Sub_0225A59C
+; calls: UiSub_02242C24, Sub_02242BC0, Sub_0225A59C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02247438 08402de9
@@ -5720,17 +5720,17 @@ Display_02247438::
 	ldr      r0, [pc, #0x8c]          ; 02247464 8c009fe5
 	; func pointer
 	ldr      r1, [pc, #0x8c]          ; 02247468 8c109fe5
-	bl       Sub_02242C24             ; 0224746C ecedffeb
+	bl       UiSub_02242C24           ; 0224746C ecedffeb
 	; string "char/jbBgStep1.ncl.l"
 	ldr      r0, [pc, #0x88]          ; 02247470 88009fe5
 	; func pointer
 	ldr      r1, [pc, #0x88]          ; 02247474 88109fe5
-	bl       Sub_02242C24             ; 02247478 e9edffeb
+	bl       UiSub_02242C24           ; 02247478 e9edffeb
 	; string "char/jb2Menu.nsc.l"
 	ldr      r0, [pc, #0x84]          ; 0224747C 84009fe5
 	; func pointer
 	ldr      r1, [pc, #0x84]          ; 02247480 84109fe5
-	bl       Sub_02242C24             ; 02247484 e6edffeb
+	bl       UiSub_02242C24           ; 02247484 e6edffeb
 	add      r0, sp, #0               ; 02247488 00008de2
 	bl       Sub_02242BC0             ; 0224748C cbedffeb
 	mov      r1, #0                   ; 02247490 0010a0e3
@@ -6198,20 +6198,20 @@ Sub_02247910::
 Sub_02247950::
 ; General logic (not yet identified)
 ; arm at 0x02247950, 0x48 bytes
-; calls: Display_02247998, Sub_022430C4, Display_02242AB0, Sub_02242CEC, Thunk_02246874
+; calls: UiYb5Multi_02247998, Sub_022430C4, UiJtNull_02242AB0, Sub_02242CEC, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02247950 10402de9
 	ldr      r0, [pc, #0x34]          ; 02247954 34009fe5
 	mov      r4, #0                   ; 02247958 0040a0e3
 	strb     r4, [r0]                 ; 0224795C 0040c0e5
-	bl       Display_02247998         ; 02247960 0c0000eb
+	bl       UiYb5Multi_02247998      ; 02247960 0c0000eb
 	mov      r0, #0x12                ; 02247964 1200a0e3
 	bl       Sub_022430C4             ; 02247968 d5edffeb
 	mov      r0, #0x3b                ; 0224796C 3b00a0e3
 	mov      r2, r4                   ; 02247970 0420a0e1
 	sub      r1, r0, #0x3c            ; 02247974 3c1040e2
-	bl       Display_02242AB0         ; 02247978 4cecffeb
+	bl       UiJtNull_02242AB0        ; 02247978 4cecffeb
 	mov      r0, #0x17                ; 0224797C 1700a0e3
 	bl       Sub_02242CEC             ; 02247980 d9ecffeb
 	; func pointer
@@ -6223,11 +6223,11 @@ Sub_02247950::
 	.word    0x02247A18          ; 02247994
 
 
-Display_02247998::
+UiYb5Multi_02247998::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/yb5Multi.nsc.l"
 ; arm at 0x02247998, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02247998 08402de9
@@ -6235,7 +6235,7 @@ Display_02247998::
 	ldr      r0, [pc, #0x64]          ; 0224799C 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 022479A0 64109fe5
-	bl       Sub_02242C24             ; 022479A4 9eecffeb
+	bl       UiSub_02242C24           ; 022479A4 9eecffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 022479A8 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -6614,11 +6614,11 @@ Sub_02247D30::
 Display_02247D50::
 ; General logic (not yet identified)
 ; arm at 0x02247D50, 0x24 bytes, class: display
-; calls: Display_02247D74, Sub_02242CEC, Sub_02255654, Thunk_02246874
+; calls: UiYb5Multi_02247D74, Sub_02242CEC, Sub_02255654, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02247D50 08402de9
-	bl       Display_02247D74         ; 02247D54 060000eb
+	bl       UiYb5Multi_02247D74      ; 02247D54 060000eb
 	mov      r0, #0x19                ; 02247D58 1900a0e3
 	bl       Sub_02242CEC             ; 02247D5C e2ebffeb
 	bl       Sub_02255654             ; 02247D60 3b3600eb
@@ -6630,11 +6630,11 @@ Display_02247D50::
 	.word    0x02247DF4          ; 02247D70
 
 
-Display_02247D74::
+UiYb5Multi_02247D74::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/yb5Multi.nsc.l"
 ; arm at 0x02247D74, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02247D74 08402de9
@@ -6642,7 +6642,7 @@ Display_02247D74::
 	ldr      r0, [pc, #0x64]          ; 02247D78 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 02247D7C 64109fe5
-	bl       Sub_02242C24             ; 02247D80 a7ebffeb
+	bl       UiSub_02242C24           ; 02247D80 a7ebffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 02247D84 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -6883,17 +6883,17 @@ Sub_02247F5C::
 Sub_02247F90::
 ; General logic (not yet identified)
 ; arm at 0x02247F90, 0x34 bytes
-; calls: Display_02247FC4, Sub_022430C4, Display_02242AB0, UiFormatMacAndFriendCode, Thunk_02246874
+; calls: UiJb5Info_02247FC4, Sub_022430C4, UiJtNull_02242AB0, UiFormatMacAndFriendCode, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02247F90 08402de9
-	bl       Display_02247FC4         ; 02247F94 0a0000eb
+	bl       UiJb5Info_02247FC4       ; 02247F94 0a0000eb
 	mov      r0, #0x11                ; 02247F98 1100a0e3
 	bl       Sub_022430C4             ; 02247F9C 48ecffeb
 	mov      r0, #0x3a                ; 02247FA0 3a00a0e3
 	sub      r1, r0, #0x3b            ; 02247FA4 3b1040e2
 	mov      r2, #0                   ; 02247FA8 0020a0e3
-	bl       Display_02242AB0         ; 02247FAC bfeaffeb
+	bl       UiJtNull_02242AB0        ; 02247FAC bfeaffeb
 	bl       UiFormatMacAndFriendCode ; 02247FB0 230000eb
 	; func pointer
 	ldr      r0, [pc, #4]             ; 02247FB4 04009fe5
@@ -6903,11 +6903,11 @@ Sub_02247F90::
 	.word    0x02248254          ; 02247FC0
 
 
-Display_02247FC4::
+UiJb5Info_02247FC4::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/jb5Info.nsc.l"
 ; arm at 0x02247FC4, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02247FC4 08402de9
@@ -6915,7 +6915,7 @@ Display_02247FC4::
 	ldr      r0, [pc, #0x64]          ; 02247FC8 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 02247FCC 64109fe5
-	bl       Sub_02242C24             ; 02247FD0 13ebffeb
+	bl       UiSub_02242C24           ; 02247FD0 13ebffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 02247FD4 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -7038,10 +7038,10 @@ UiFormatMacAndFriendCode::
 	add      sl, sp, #0x58            ; 02248154 58a08de2
 
 
-Display_02248158::
+WifiSetup_02248158::
 ; References strings: "%04d-%04d-%04d-%04d" | "-------------------"
 ; arm at 0x02248158, 0xFC bytes, class: display
-; calls: Display_02248158, Sub_0225CC60, Sub_0225B890, Sub_0225B9F8
+; calls: WifiSetup_02248158, Sub_0225CC60, Sub_0225B890, Sub_0225B9F8
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r4                   ; 02248158 0400a0e1
@@ -7060,7 +7060,7 @@ Display_02248158::
 	mov      r4, r0                   ; 0224818C 0040a0e1
 	mov      r7, r1                   ; 02248190 0170a0e1
 	cmp      r5, #3                   ; 02248194 030055e3
-	blt      Display_02248158         ; 02248198 eeffffba
+	blt      WifiSetup_02248158       ; 02248198 eeffffba
 	ldr      r1, [sp, #0x5c]          ; 0224819C 5c109de5
 	ldr      r0, [sp, #0x60]          ; 022481A0 60009de5
 	str      r1, [sp]                 ; 022481A4 00108de5
@@ -7347,14 +7347,14 @@ Sub_022483F8::
 Sub_02248470::
 ; General logic (not yet identified)
 ; arm at 0x02248470, 0xC4 bytes
-; calls: Sub_02248534, Sub_022430C4, Sub_022564E4, Display_02242AB0, Sub_0225AD9C, Sub_02242F18, Thunk_02246874
+; calls: UiYbBgOption_02248534, Sub_022430C4, Sub_022564E4, UiJtNull_02242AB0, Sub_0225AD9C, Sub_02242F18, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02248470 38402de9
 	ldr      r4, [pc, #0x9c]          ; 02248474 9c409fe5
 	mov      r5, #0                   ; 02248478 0050a0e3
 	strb     r5, [r4, #1]             ; 0224847C 0150c4e5
-	bl       Sub_02248534             ; 02248480 2b0000eb
+	bl       UiYbBgOption_02248534    ; 02248480 2b0000eb
 	mov      r0, #0x10                ; 02248484 1000a0e3
 	bl       Sub_022430C4             ; 02248488 0debffeb
 	mov      r0, #3                   ; 0224848C 0300a0e3
@@ -7362,7 +7362,7 @@ Sub_02248470::
 	mov      r0, #0x39                ; 02248494 3900a0e3
 	sub      r1, r0, #0x3a            ; 02248498 3a1040e2
 	mov      r2, r5                   ; 0224849C 0520a0e1
-	bl       Display_02242AB0         ; 022484A0 82e9ffeb
+	bl       UiJtNull_02242AB0        ; 022484A0 82e9ffeb
 	mov      r0, r5                   ; 022484A4 0500a0e1
 	mov      r1, #0x5b                ; 022484A8 5b10a0e3
 	bl       Sub_0225AD9C             ; 022484AC 3a4a00eb
@@ -7407,11 +7407,11 @@ Sub_02248470::
 	.word    0x022486C8          ; 02248530
 
 
-Sub_02248534::
+UiYbBgOption_02248534::
 ; References strings: "char/ybBgOption.ncl.l" | "char/ybBgOption1.ncl.l" | "char/jbBgOption.ncg.l"
 ; Contains a loop
 ; arm at 0x02248534, 0xD4 bytes
-; calls: Sub_02242C24, Sub_02242BC0, Sub_0225A59C
+; calls: UiSub_02242C24, Sub_02242BC0, Sub_0225A59C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 02248534 f8412de9
@@ -7444,12 +7444,12 @@ Sub_02248534::
 	; func pointer
 	ldr      r1, [pc, #0x11c]         ; 0224858C 1c119fe5
 	strb     r2, [r3]                 ; 02248590 0020c3e5
-	bl       Sub_02242C24             ; 02248594 a2e9ffeb
+	bl       UiSub_02242C24           ; 02248594 a2e9ffeb
 	; string "char/jb5OptMenu.nsc.l"
 	ldr      r0, [pc, #0x114]         ; 02248598 14019fe5
 	; func pointer
 	ldr      r1, [pc, #0x114]         ; 0224859C 14119fe5
-	bl       Sub_02242C24             ; 022485A0 9fe9ffeb
+	bl       UiSub_02242C24           ; 022485A0 9fe9ffeb
 	add      r0, sp, #0x14            ; 022485A4 14008de2
 	bl       Sub_02242BC0             ; 022485A8 84e9ffeb
 	mov      r4, #0                   ; 022485AC 0040a0e3
@@ -8007,11 +8007,11 @@ Sub_02248B64::
 Sub_02248B90::
 ; General logic (not yet identified)
 ; arm at 0x02248B90, 0x38 bytes
-; calls: Display_02248BC8, Sub_02242CEC, Sub_02242270, Sub_02243194, Sub_022559E0, Thunk_02246874
+; calls: UiYb5Multi_02248BC8, Sub_02242CEC, Sub_02242270, Sub_02243194, Sub_022559E0, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02248B90 08402de9
-	bl       Display_02248BC8         ; 02248B94 0b0000eb
+	bl       UiYb5Multi_02248BC8      ; 02248B94 0b0000eb
 	mov      r0, #0x1e                ; 02248B98 1e00a0e3
 	bl       Sub_02242CEC             ; 02248B9C 52e8ffeb
 	mov      r0, #0                   ; 02248BA0 0000a0e3
@@ -8028,11 +8028,11 @@ Sub_02248B90::
 	.word    0x02248C48          ; 02248BC4
 
 
-Display_02248BC8::
+UiYb5Multi_02248BC8::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/yb5Multi.nsc.l"
 ; arm at 0x02248BC8, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02248BC8 08402de9
@@ -8040,7 +8040,7 @@ Display_02248BC8::
 	ldr      r0, [pc, #0x64]          ; 02248BCC 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 02248BD0 64109fe5
-	bl       Sub_02242C24             ; 02248BD4 12e8ffeb
+	bl       UiSub_02242C24           ; 02248BD4 12e8ffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 02248BD8 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -8803,20 +8803,20 @@ Sub_02249204::
 Sub_02249258::
 ; General logic (not yet identified)
 ; arm at 0x02249258, 0x48 bytes
-; calls: Display_022492A0, Sub_022430C4, Display_02242AB0, Sub_02242CEC, Thunk_02246874
+; calls: UiYb5Multi_022492A0, Sub_022430C4, UiJtNull_02242AB0, Sub_02242CEC, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02249258 10402de9
 	ldr      r0, [pc, #0x34]          ; 0224925C 34009fe5
 	mov      r4, #0                   ; 02249260 0040a0e3
 	strb     r4, [r0]                 ; 02249264 0040c0e5
-	bl       Display_022492A0         ; 02249268 0c0000eb
+	bl       UiYb5Multi_022492A0      ; 02249268 0c0000eb
 	mov      r0, #0x13                ; 0224926C 1300a0e3
 	bl       Sub_022430C4             ; 02249270 93e7ffeb
 	mov      r0, #0x3c                ; 02249274 3c00a0e3
 	mov      r2, r4                   ; 02249278 0420a0e1
 	sub      r1, r0, #0x3d            ; 0224927C 3d1040e2
-	bl       Display_02242AB0         ; 02249280 0ae6ffeb
+	bl       UiJtNull_02242AB0        ; 02249280 0ae6ffeb
 	mov      r0, #0x1b                ; 02249284 1b00a0e3
 	bl       Sub_02242CEC             ; 02249288 97e6ffeb
 	; func pointer
@@ -8828,11 +8828,11 @@ Sub_02249258::
 	.word    0x02249320          ; 0224929C
 
 
-Display_022492A0::
+UiYb5Multi_022492A0::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/yb5Multi.nsc.l"
 ; arm at 0x022492A0, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 022492A0 08402de9
@@ -8840,7 +8840,7 @@ Display_022492A0::
 	ldr      r0, [pc, #0x64]          ; 022492A4 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 022492A8 64109fe5
-	bl       Sub_02242C24             ; 022492AC 5ce6ffeb
+	bl       UiSub_02242C24           ; 022492AC 5ce6ffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 022492B0 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -9158,14 +9158,14 @@ Display_02249504::
 Display_022495C0::
 ; General logic (not yet identified)
 ; arm at 0x022495C0, 0x30 bytes, class: display
-; calls: Display_022495F0, Sub_02242CEC, Thunk_02246874
+; calls: UiYb5Multi_022495F0, Sub_02242CEC, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 022495C0 08402de9
 	ldr      r0, [pc, #0x1c]          ; 022495C4 1c009fe5
 	mov      r1, #0                   ; 022495C8 0010a0e3
 	strb     r1, [r0]                 ; 022495CC 0010c0e5
-	bl       Display_022495F0         ; 022495D0 060000eb
+	bl       UiYb5Multi_022495F0      ; 022495D0 060000eb
 	mov      r0, #0x21                ; 022495D4 2100a0e3
 	bl       Sub_02242CEC             ; 022495D8 c3e5ffeb
 	; func pointer
@@ -9177,11 +9177,11 @@ Display_022495C0::
 	.word    0x0224965C          ; 022495EC
 
 
-Display_022495F0::
+UiYb5Multi_022495F0::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/yb5Multi.nsc.l"
 ; arm at 0x022495F0, 0x6C bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 022495F0 08402de9
@@ -9189,7 +9189,7 @@ Display_022495F0::
 	ldr      r0, [pc, #0x50]          ; 022495F4 50009fe5
 	; func pointer
 	ldr      r1, [pc, #0x50]          ; 022495F8 50109fe5
-	bl       Sub_02242C24             ; 022495FC 88e5ffeb
+	bl       UiSub_02242C24           ; 022495FC 88e5ffeb
 	; HW: Engine B display regs
 	ldr      r2, [pc, #0x4c]          ; 02249600 4c209fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -9385,17 +9385,17 @@ Sub_0224978C::
 Display_022497C0::
 ; General logic (not yet identified)
 ; arm at 0x022497C0, 0x3C bytes, class: display
-; calls: Display_022497FC, Sub_02242CEC, Display_02242AB0, Thunk_02246874
+; calls: UiYb5Multi_022497FC, Sub_02242CEC, UiJtNull_02242AB0, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 022497C0 08402de9
-	bl       Display_022497FC         ; 022497C4 0c0000eb
+	bl       UiYb5Multi_022497FC      ; 022497C4 0c0000eb
 	mov      r0, #0x20                ; 022497C8 2000a0e3
 	bl       Sub_02242CEC             ; 022497CC 46e5ffeb
 	mov      r0, #0x3c                ; 022497D0 3c00a0e3
 	sub      r1, r0, #0x3d            ; 022497D4 3d1040e2
 	mov      r2, #0                   ; 022497D8 0020a0e3
-	bl       Display_02242AB0         ; 022497DC b3e4ffeb
+	bl       UiJtNull_02242AB0        ; 022497DC b3e4ffeb
 	ldr      r1, [pc, #0xc]           ; 022497E0 0c109fe5
 	strb     r0, [r1]                 ; 022497E4 0000c1e5
 	; func pointer
@@ -9407,11 +9407,11 @@ Display_022497C0::
 	.word    0x0224987C          ; 022497F8
 
 
-Display_022497FC::
+UiYb5Multi_022497FC::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/yb5Multi.nsc.l"
 ; arm at 0x022497FC, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 022497FC 08402de9
@@ -9419,7 +9419,7 @@ Display_022497FC::
 	ldr      r0, [pc, #0x64]          ; 02249800 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 02249804 64109fe5
-	bl       Sub_02242C24             ; 02249808 05e5ffeb
+	bl       UiSub_02242C24           ; 02249808 05e5ffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 0224980C 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -9746,7 +9746,7 @@ Sub_02249A90::
 Sub_02249B44::
 ; General logic (not yet identified)
 ; arm at 0x02249B44, 0xD0 bytes
-; calls: Sub_02246C2C, Display_0225B48C, Display_02249C14, Sub_0225B890, Sub_0225B9F8, Sub_02246C08, Thunk_02256C3C, Thunk_02246874
+; calls: Sub_02246C2C, Display_0225B48C, UiJb5Move_02249C14, Sub_0225B890, Sub_0225B9F8, Sub_02246C08, Thunk_02256C3C, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02249B44 f8402de9
@@ -9761,7 +9761,7 @@ Sub_02249B44::
 	mov      r4, r0                   ; 02249B68 0040a0e1
 	strb     r5, [r1, #1]             ; 02249B6C 0150c1e5
 	strb     r5, [r1]                 ; 02249B70 0050c1e5
-	bl       Display_02249C14         ; 02249B74 260000eb
+	bl       UiJb5Move_02249C14       ; 02249B74 260000eb
 	add      r6, sp, #0x10            ; 02249B78 10608de2
 	mov      r0, r5                   ; 02249B7C 0500a0e1
 	mov      r2, #0x16                ; 02249B80 1620a0e3
@@ -9806,11 +9806,11 @@ Sub_02249B44::
 	.word    0x02249C94          ; 02249C10
 
 
-Display_02249C14::
+UiJb5Move_02249C14::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/jb5Move.nsc.l"
 ; arm at 0x02249C14, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02249C14 08402de9
@@ -9818,7 +9818,7 @@ Display_02249C14::
 	ldr      r0, [pc, #0x64]          ; 02249C18 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 02249C1C 64109fe5
-	bl       Sub_02242C24             ; 02249C20 ffe3ffeb
+	bl       UiSub_02242C24           ; 02249C20 ffe3ffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 02249C24 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -10142,7 +10142,7 @@ Sub_02249F20::
 Sub_02249F40::
 ; General logic (not yet identified)
 ; arm at 0x02249F40, 0x4C bytes
-; calls: Sub_02246AA8, Display_02249F8C, Sub_02242CEC, Sub_02242270, Sub_022559E0, Thunk_02246874
+; calls: Sub_02246AA8, UiYb5Multi_02249F8C, Sub_02242CEC, Sub_02242270, Sub_022559E0, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02249F40 10402de9
@@ -10152,7 +10152,7 @@ Sub_02249F40::
 	ldr      r0, [pc, #0x30]          ; 02249F4C 30009fe5
 	mov      r4, #0                   ; 02249F50 0040a0e3
 	strb     r4, [r0]                 ; 02249F54 0040c0e5
-	bl       Display_02249F8C         ; 02249F58 0b0000eb
+	bl       UiYb5Multi_02249F8C      ; 02249F58 0b0000eb
 	mov      r0, #0x1c                ; 02249F5C 1c00a0e3
 	bl       Sub_02242CEC             ; 02249F60 61e3ffeb
 	mov      r0, r4                   ; 02249F64 0400a0e1
@@ -10170,11 +10170,11 @@ Sub_02249F40::
 	.word    0x0224A00C          ; 02249F88
 
 
-Display_02249F8C::
+UiYb5Multi_02249F8C::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/yb5Multi.nsc.l"
 ; arm at 0x02249F8C, 0x80 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02249F8C 08402de9
@@ -10182,7 +10182,7 @@ Display_02249F8C::
 	ldr      r0, [pc, #0x64]          ; 02249F90 64009fe5
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 02249F94 64109fe5
-	bl       Sub_02242C24             ; 02249F98 21e3ffeb
+	bl       UiSub_02242C24           ; 02249F98 21e3ffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x60]          ; 02249F9C 60309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -10557,26 +10557,26 @@ Sub_0224A318::
 Sub_0224A338::
 ; General logic (not yet identified)
 ; arm at 0x0224A338, 0x60 bytes
-; calls: Display_0224A398, Sub_02243124, Display_02242AB0, Sub_02242C64, Sub_02242CEC, Sub_02242270, Sub_022461F8, Sub_022559E0 ...
+; calls: UiJbBgStep3_0224A398, Sub_02243124, UiJtNull_02242AB0, Sub_02242C64, Sub_02242CEC, Sub_02242270, WifiSetup_022461F8, Sub_022559E0 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0224A338 10402de9
 	ldr      r0, [pc, #0x4c]          ; 0224A33C 4c009fe5
 	mov      r4, #0                   ; 0224A340 0040a0e3
 	strh     r4, [r0, #2]             ; 0224A344 b240c0e1
-	bl       Display_0224A398         ; 0224A348 120000eb
+	bl       UiJbBgStep3_0224A398     ; 0224A348 120000eb
 	bl       Sub_02243124             ; 0224A34C 74e3ffeb
 	mov      r0, #0x36                ; 0224A350 3600a0e3
 	mov      r2, r4                   ; 0224A354 0420a0e1
 	sub      r1, r0, #0x37            ; 0224A358 371040e2
-	bl       Display_02242AB0         ; 0224A35C d3e1ffeb
+	bl       UiJtNull_02242AB0        ; 0224A35C d3e1ffeb
 	mov      r0, #2                   ; 0224A360 0200a0e3
 	bl       Sub_02242C64             ; 0224A364 3ee2ffeb
 	mov      r0, #0x22                ; 0224A368 2200a0e3
 	bl       Sub_02242CEC             ; 0224A36C 5ee2ffeb
 	mov      r0, r4                   ; 0224A370 0400a0e1
 	bl       Sub_02242270             ; 0224A374 bddfffeb
-	bl       Sub_022461F8             ; 0224A378 9eefffeb
+	bl       WifiSetup_022461F8       ; 0224A378 9eefffeb
 	mov      r0, #0xb                 ; 0224A37C 0b00a0e3
 	bl       Sub_022559E0             ; 0224A380 962d00eb
 	; func pointer
@@ -10588,11 +10588,11 @@ Sub_0224A338::
 	.word    0x0224A440          ; 0224A394
 
 
-Display_0224A398::
+UiJbBgStep3_0224A398::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/jbBgStep3.ncg.l" | "char/ybBgStep3.ncl.l" | "char/xb4Multi.nsc.l"
 ; arm at 0x0224A398, 0xA8 bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0224A398 08402de9
@@ -10600,17 +10600,17 @@ Display_0224A398::
 	ldr      r0, [pc, #0x7c]          ; 0224A39C 7c009fe5
 	; func pointer
 	ldr      r1, [pc, #0x7c]          ; 0224A3A0 7c109fe5
-	bl       Sub_02242C24             ; 0224A3A4 1ee2ffeb
+	bl       UiSub_02242C24           ; 0224A3A4 1ee2ffeb
 	; string "char/ybBgStep3.ncl.l"
 	ldr      r0, [pc, #0x78]          ; 0224A3A8 78009fe5
 	; func pointer
 	ldr      r1, [pc, #0x78]          ; 0224A3AC 78109fe5
-	bl       Sub_02242C24             ; 0224A3B0 1be2ffeb
+	bl       UiSub_02242C24           ; 0224A3B0 1be2ffeb
 	; string "char/xb4Multi.nsc.l"
 	ldr      r0, [pc, #0x74]          ; 0224A3B4 74009fe5
 	; func pointer
 	ldr      r1, [pc, #0x74]          ; 0224A3B8 74109fe5
-	bl       Sub_02242C24             ; 0224A3BC 18e2ffeb
+	bl       UiSub_02242C24           ; 0224A3BC 18e2ffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x70]          ; 0224A3C0 70309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -11123,14 +11123,14 @@ Sub_0224A8CC::
 Sub_0224A8FC::
 ; General logic (not yet identified)
 ; arm at 0x0224A8FC, 0x3C bytes
-; calls: Display_0224A938, Sub_02243124, Sub_02242CEC, Sub_022559E0, Thunk_02246874
+; calls: UiXb4Multi_0224A938, Sub_02243124, Sub_02242CEC, Sub_022559E0, Thunk_02246874
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0224A8FC 08402de9
 	ldr      r0, [pc, #0x28]          ; 0224A900 28009fe5
 	mov      r1, #0                   ; 0224A904 0010a0e3
 	strb     r1, [r0]                 ; 0224A908 0010c0e5
-	bl       Display_0224A938         ; 0224A90C 090000eb
+	bl       UiXb4Multi_0224A938      ; 0224A90C 090000eb
 	bl       Sub_02243124             ; 0224A910 03e2ffeb
 	mov      r0, #0x23                ; 0224A914 2300a0e3
 	bl       Sub_02242CEC             ; 0224A918 f3e0ffeb
@@ -11145,11 +11145,11 @@ Sub_0224A8FC::
 	.word    0x0224A9A4          ; 0224A934
 
 
-Display_0224A938::
+UiXb4Multi_0224A938::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/xb4Multi.nsc.l"
 ; arm at 0x0224A938, 0x6C bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0224A938 08402de9
@@ -11157,7 +11157,7 @@ Display_0224A938::
 	ldr      r0, [pc, #0x50]          ; 0224A93C 50009fe5
 	; func pointer
 	ldr      r1, [pc, #0x50]          ; 0224A940 50109fe5
-	bl       Sub_02242C24             ; 0224A944 b6e0ffeb
+	bl       UiSub_02242C24           ; 0224A944 b6e0ffeb
 	; HW: Engine B display regs
 	ldr      r2, [pc, #0x4c]          ; 0224A948 4c209fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -11353,7 +11353,7 @@ Sub_0224AAD4::
 Sub_0224AB08::
 ; General logic (not yet identified)
 ; arm at 0x0224AB08, 0xC8 bytes
-; calls: Sub_0225BE48, Sub_022468D4, Sub_02254B48, Display_0224ABD0, Sub_02243124, Display_02242AB0, Sub_02242C64, Sub_0224AD18 ...
+; calls: Sub_0225BE48, Sub_022468D4, Sub_02254B48, UiXb4ApListBack_0224ABD0, Sub_02243124, UiJtNull_02242AB0, Sub_02242C64, Sub_0224AD18 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0224AB08 38402de9
@@ -11375,13 +11375,13 @@ Sub_0224AB08::
 	bl       Sub_02254B48             ; 0224AB48 fe2700eb
 	ldr      r1, [r4, #4]             ; 0224AB4C 041094e5
 	strb     r0, [r1, #0x51]          ; 0224AB50 5100c1e5
-	bl       Display_0224ABD0         ; 0224AB54 1d0000eb
+	bl       UiXb4ApListBack_0224ABD0 ; 0224AB54 1d0000eb
 	bl       Sub_02243124             ; 0224AB58 71e1ffeb
 	mov      r0, #0x34                ; 0224AB5C 3400a0e3
 	mov      r5, #0                   ; 0224AB60 0050a0e3
 	sub      r1, r0, #0x35            ; 0224AB64 351040e2
 	mov      r2, r5                   ; 0224AB68 0520a0e1
-	bl       Display_02242AB0         ; 0224AB6C cfdfffeb
+	bl       UiJtNull_02242AB0        ; 0224AB6C cfdfffeb
 	mov      r0, #2                   ; 0224AB70 0200a0e3
 	bl       Sub_02242C64             ; 0224AB74 3ae0ffeb
 	bl       Sub_0224AD18             ; 0224AB78 660000eb
@@ -11412,12 +11412,12 @@ Sub_0224AB08::
 	.word    0x0224AF1C          ; 0224ABCC
 
 
-Display_0224ABD0::
+UiXb4ApListBack_0224ABD0::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/xb4ApListBack.nsc.l" | "char/ybBgStep31.ncl.l" | "char/jb4ApList.nsc.l"
 ; Contains a loop
 ; arm at 0x0224ABD0, 0x148 bytes, class: display
-; calls: Sub_02242C24, Sub_02242BC0, Sub_0225A59C, Sub_0225409C, Sub_02254124
+; calls: UiSub_02242C24, Sub_02242BC0, Sub_0225A59C, UiSub_0225409C, Sub_02254124
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0224ABD0 70402de9
@@ -11450,7 +11450,7 @@ Display_0224ABD0::
 	ldr      r0, [pc, #0xd4]          ; 0224AC28 d4009fe5
 	; func pointer
 	ldr      r1, [pc, #0xd4]          ; 0224AC2C d4109fe5
-	bl       Sub_02242C24             ; 0224AC30 fbdfffeb
+	bl       UiSub_02242C24           ; 0224AC30 fbdfffeb
 	add      r0, sp, #0x16            ; 0224AC34 16008de2
 	bl       Sub_02242BC0             ; 0224AC38 e0dfffeb
 	mov      r6, #0                   ; 0224AC3C 0060a0e3
@@ -11463,7 +11463,7 @@ Display_0224ABD0::
 	str      r0, [r1, #4]             ; 0224AC58 040081e5
 	ldr      r0, [r4, #4]             ; 0224AC5C 040094e5
 	ldr      r0, [r0, #4]             ; 0224AC60 040090e5
-	bl       Sub_0225409C             ; 0224AC64 0c2500eb
+	bl       UiSub_0225409C           ; 0224AC64 0c2500eb
 	bl       Sub_02254124             ; 0224AC68 2d2500eb
 	add      r0, sp, #0               ; 0224AC6C 00008de2
 	bl       Sub_02242BC0             ; 0224AC70 d2dfffeb
@@ -13173,7 +13173,7 @@ Sub_0224BF94::
 Sub_0224BFBC::
 ; General logic (not yet identified)
 ; arm at 0x0224BFBC, 0x120 bytes
-; calls: Sub_0225BE48, Sub_022468D4, Sub_022550B8, Display_0224C0DC, Sub_022430C4, Display_02242AB0, Sub_02242C64, Display_0225B48C ...
+; calls: Sub_0225BE48, Sub_022468D4, Sub_022550B8, UiYbObjKb_0224C0DC, Sub_022430C4, UiJtNull_02242AB0, Sub_02242C64, Display_0225B48C ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, lr}             ; 0224BFBC 30402de9
@@ -13209,7 +13209,7 @@ Sub_0224BFBC::
 	.word    0xE5C10029          ; 0224C024
 	.arm
 .loc_0224C028:
-	bl       Display_0224C0DC         ; 0224C028 2b0000eb
+	bl       UiYbObjKb_0224C0DC       ; 0224C028 2b0000eb
 	ldr      r0, [sp, #8]             ; 0224C02C 08009de5
 	add      r0, r0, #9               ; 0224C030 090080e2
 	bl       Sub_022430C4             ; 0224C034 22dcffeb
@@ -13226,7 +13226,7 @@ Sub_0224BFBC::
 	mvn      r1, #0                   ; 0224C05C 0010e0e3
 .loc_0224C060:
 	mov      r2, #0                   ; 0224C060 0020a0e3
-	bl       Display_02242AB0         ; 0224C064 91daffeb
+	bl       UiJtNull_02242AB0        ; 0224C064 91daffeb
 	mov      r0, #2                   ; 0224C068 0200a0e3
 	bl       Sub_02242C64             ; 0224C06C fcdaffeb
 	mov      r5, #0                   ; 0224C070 0050a0e3
@@ -13260,11 +13260,11 @@ Sub_0224BFBC::
 	.word    0x0224C198          ; 0224C0D8
 
 
-Display_0224C0DC::
+UiYbObjKb_0224C0DC::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/ybObjKb.ncl.l" | "char/jbBgStep3.ncg.l" | "char/ybBgStep3.ncl.l"
 ; arm at 0x0224C0DC, 0xBC bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0224C0DC 08402de9
@@ -13272,22 +13272,22 @@ Display_0224C0DC::
 	ldr      r0, [pc, #0x88]          ; 0224C0E0 88009fe5
 	; func pointer
 	ldr      r1, [pc, #0x88]          ; 0224C0E4 88109fe5
-	bl       Sub_02242C24             ; 0224C0E8 cddaffeb
+	bl       UiSub_02242C24           ; 0224C0E8 cddaffeb
 	; string "char/jbBgStep3.ncg.l"
 	ldr      r0, [pc, #0x84]          ; 0224C0EC 84009fe5
 	; func pointer
 	ldr      r1, [pc, #0x84]          ; 0224C0F0 84109fe5
-	bl       Sub_02242C24             ; 0224C0F4 cadaffeb
+	bl       UiSub_02242C24           ; 0224C0F4 cadaffeb
 	; string "char/ybBgStep3.ncl.l"
 	ldr      r0, [pc, #0x80]          ; 0224C0F8 80009fe5
 	; func pointer
 	ldr      r1, [pc, #0x80]          ; 0224C0FC 80109fe5
-	bl       Sub_02242C24             ; 0224C100 c7daffeb
+	bl       UiSub_02242C24           ; 0224C100 c7daffeb
 	; string "char/xb4Edit.nsc.l"
 	ldr      r0, [pc, #0x7c]          ; 0224C104 7c009fe5
 	; func pointer
 	ldr      r1, [pc, #0x7c]          ; 0224C108 7c109fe5
-	bl       Sub_02242C24             ; 0224C10C c4daffeb
+	bl       UiSub_02242C24           ; 0224C10C c4daffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x78]          ; 0224C110 78309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -13689,7 +13689,7 @@ Sub_0224C490::
 	pop      {r3, r4, r5, pc}         ; 0224C54C 3880bde8
 	.word    0x0225FFE0          ; 0224C550
 	.word    0x02263FE0          ; 0224C554
-	; func pointer -> Sub_0224C564
+	; func pointer -> UiYbObjMain_0224C564
 	.word    0x0224C564          ; 0224C558
 	; func pointer -> Sub_0224CA4C
 	.word    0x0224CA4C          ; 0224C55C
@@ -13697,10 +13697,10 @@ Sub_0224C490::
 	.word    0x0224C7C0          ; 0224C560
 
 
-Sub_0224C564::
+UiYbObjMain_0224C564::
 ; References strings: "char/ybObjMain.ncl.l"
 ; arm at 0x0224C564, 0x100 bytes
-; calls: Sub_02242B88, Sub_0225C96C, Sub_0225B6DC, Sub_02242C24, GxDispLayersOff, Sub_022468D4, Sub_02246884, Sub_022468C0 ...
+; calls: Sub_02242B88, Sub_0225C96C, Sub_0225B6DC, UiSub_02242C24, GxDispLayersOff, Sub_022468D4, Sub_02246884, Sub_022468C0 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0224C564 70402de9
@@ -13717,7 +13717,7 @@ Sub_0224C564::
 	ldr      r0, [pc, #0xb8]          ; 0224C58C b8009fe5
 	; func pointer
 	ldr      r1, [pc, #0xb8]          ; 0224C590 b8109fe5
-	bl       Sub_02242C24             ; 0224C594 a2d9ffeb
+	bl       UiSub_02242C24           ; 0224C594 a2d9ffeb
 	mov      r5, #1                   ; 0224C598 0150a0e3
 	mov      r0, r5                   ; 0224C59C 0500a0e1
 	mov      r1, r5                   ; 0224C5A0 0510a0e1
@@ -13982,14 +13982,14 @@ Sub_0224C818::
 	.word    0xC1FFFCFF          ; 0224C8B8
 	; func pointer -> Sub_0224C200
 	.word    0x0224C200          ; 0224C8BC
-	; func pointer -> Sub_0224C564
+	; func pointer -> UiYbObjMain_0224C564
 	.word    0x0224C564          ; 0224C8C0
 
 
 Display_0224C8C4::
 ; General logic (not yet identified)
 ; arm at 0x0224C8C4, 0xC4 bytes, class: display
-; calls: Sub_022468D4, Display_02242AB0, Sub_0225CC34, Sub_0224C988
+; calls: Sub_022468D4, UiJtNull_02242AB0, Sub_0225CC34, Sub_0224C988
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0224C8C4 08402de9
@@ -14003,7 +14003,7 @@ Display_0224C8C4::
 	mov      r0, #0x35                ; 0224C8E4 3500a0e3
 	sub      r1, r0, #0x36            ; 0224C8E8 361040e2
 	mov      r2, #0                   ; 0224C8EC 0020a0e3
-	bl       Display_02242AB0         ; 0224C8F0 6ed8ffeb
+	bl       UiJtNull_02242AB0        ; 0224C8F0 6ed8ffeb
 .loc_0224C8F4:
 	add      r0, sp, #4               ; 0224C8F4 04008de2
 	add      r1, sp, #0               ; 0224C8F8 00108de2
@@ -14206,10 +14206,10 @@ Sub_0224CA78::
 	.word    0x0224C200          ; 0224CAB8
 
 
-Sub_0224CABC::
+WifiSetup_0224CABC::
 ; References strings: "?(at)ABC"
 ; arm at 0x0224CABC, 0x168 bytes
-; calls: Sub_0225BE48, Sub_022468D4, Display_0224CC24, Sub_022430C4, Display_02242AB0, Sub_02242C64, Display_0225B48C, Sub_0225AD9C ...
+; calls: Sub_0225BE48, Sub_022468D4, UiYbObjKb_0224CC24, Sub_022430C4, UiJtNull_02242AB0, Sub_02242C64, Display_0225B48C, Sub_0225AD9C ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0224CABC f8402de9
@@ -14265,7 +14265,7 @@ Sub_0224CABC::
 	ldr      r0, [r6]                 ; 0224CB78 000096e5
 	strb     r4, [r0, #0x14]          ; 0224CB7C 1440c0e5
 .loc_0224CB80:
-	bl       Display_0224CC24         ; 0224CB80 270000eb
+	bl       UiYbObjKb_0224CC24       ; 0224CB80 270000eb
 	ldr      r0, [sp]                 ; 0224CB84 00009de5
 	add      r0, r0, #0xb             ; 0224CB88 0b0080e2
 	bl       Sub_022430C4             ; 0224CB8C 4cd9ffeb
@@ -14275,7 +14275,7 @@ Sub_0224CABC::
 	ldrb     r0, [r0, r1]             ; 0224CB9C 0100d0e7
 	mov      r2, r5                   ; 0224CBA0 0520a0e1
 	mvn      r1, #0                   ; 0224CBA4 0010e0e3
-	bl       Display_02242AB0         ; 0224CBA8 c0d7ffeb
+	bl       UiJtNull_02242AB0        ; 0224CBA8 c0d7ffeb
 	mov      r0, #2                   ; 0224CBAC 0200a0e3
 	bl       Sub_02242C64             ; 0224CBB0 2bd8ffeb
 	mov      r0, r5                   ; 0224CBB4 0500a0e1
@@ -14311,11 +14311,11 @@ Sub_0224CABC::
 	.word    0x0224CCE0          ; 0224CC20
 
 
-Display_0224CC24::
+UiYbObjKb_0224CC24::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; References strings: "char/ybObjKb.ncl.l" | "char/jbBgStep3.ncg.l" | "char/ybBgStep3.ncl.l"
 ; arm at 0x0224CC24, 0xBC bytes, class: display
-; calls: Sub_02242C24
+; calls: UiSub_02242C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0224CC24 08402de9
@@ -14323,22 +14323,22 @@ Display_0224CC24::
 	ldr      r0, [pc, #0x88]          ; 0224CC28 88009fe5
 	; func pointer
 	ldr      r1, [pc, #0x88]          ; 0224CC2C 88109fe5
-	bl       Sub_02242C24             ; 0224CC30 fbd7ffeb
+	bl       UiSub_02242C24           ; 0224CC30 fbd7ffeb
 	; string "char/jbBgStep3.ncg.l"
 	ldr      r0, [pc, #0x84]          ; 0224CC34 84009fe5
 	; func pointer
 	ldr      r1, [pc, #0x84]          ; 0224CC38 84109fe5
-	bl       Sub_02242C24             ; 0224CC3C f8d7ffeb
+	bl       UiSub_02242C24           ; 0224CC3C f8d7ffeb
 	; string "char/ybBgStep3.ncl.l"
 	ldr      r0, [pc, #0x80]          ; 0224CC40 80009fe5
 	; func pointer
 	ldr      r1, [pc, #0x80]          ; 0224CC44 80109fe5
-	bl       Sub_02242C24             ; 0224CC48 f5d7ffeb
+	bl       UiSub_02242C24           ; 0224CC48 f5d7ffeb
 	; string "char/xb4EditAddr.nsc.l"
 	ldr      r0, [pc, #0x7c]          ; 0224CC4C 7c009fe5
 	; func pointer
 	ldr      r1, [pc, #0x7c]          ; 0224CC50 7c109fe5
-	bl       Sub_02242C24             ; 0224CC54 f2d7ffeb
+	bl       UiSub_02242C24           ; 0224CC54 f2d7ffeb
 	; HW: Engine B display regs
 	ldr      r3, [pc, #0x78]          ; 0224CC58 78309fe5
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -14843,7 +14843,7 @@ Sub_0224D19C::
 	bl       Thunk_02246874           ; 0224D210 97e5ffeb
 	pop      {r3, pc}                 ; 0224D214 0880bde8
 	.word    0x02263FE4          ; 0224D218
-	; func pointer -> Sub_0224D228
+	; func pointer -> UiYbObjMain_0224D228
 	.word    0x0224D228          ; 0224D21C
 	; func pointer -> Sub_0224D6A8
 	.word    0x0224D6A8          ; 0224D220
@@ -14851,10 +14851,10 @@ Sub_0224D19C::
 	.word    0x0224D3E8          ; 0224D224
 
 
-Sub_0224D228::
+UiYbObjMain_0224D228::
 ; References strings: "char/ybObjMain.ncl.l"
 ; arm at 0x0224D228, 0xAC bytes
-; calls: Sub_02242B88, Sub_0225C96C, Sub_0225B6DC, Sub_02242C24, GxDispLayersOff, Sub_022468D4, Sub_02246884, Sub_022468C0 ...
+; calls: Sub_02242B88, Sub_0225C96C, Sub_0225B6DC, UiSub_02242C24, GxDispLayersOff, Sub_022468D4, Sub_02246884, Sub_022468C0 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 0224D228 18402de9
@@ -14871,7 +14871,7 @@ Sub_0224D228::
 	ldr      r0, [pc, #0x6c]          ; 0224D250 6c009fe5
 	; func pointer
 	ldr      r1, [pc, #0x6c]          ; 0224D254 6c109fe5
-	bl       Sub_02242C24             ; 0224D258 71d6ffeb
+	bl       UiSub_02242C24           ; 0224D258 71d6ffeb
 	mov      r0, #1                   ; 0224D25C 0100a0e3
 	mov      r1, r0                   ; 0224D260 0010a0e1
 	bl       GxDispLayersOff          ; 0224D264 163a00eb
@@ -15091,7 +15091,7 @@ Sub_0224D440::
 	.word    0xC1FFFCFF          ; 0224D4E4
 	; func pointer -> Sub_0224CD48
 	.word    0x0224CD48          ; 0224D4E8
-	; func pointer -> Sub_0224D228
+	; func pointer -> UiYbObjMain_0224D228
 	.word    0x0224D228          ; 0224D4EC
 
 

@@ -4327,7 +4327,7 @@ Sub_0225B7B4::
 	.word    0x0225F900          ; 0225B7D4
 
 
-Sub_0225B7D8::
+BattleSub_0225B7D8::
 ; Leaf function (calls nothing)
 ; arm at 0x0225B7D8, 0x44 bytes
 ; called from 1 known site(s)
@@ -8632,7 +8632,7 @@ Sub_0225EAFC::
 	.word    0x0225F900          ; 0225EB1C
 
 
-Sub_0225EB20::
+BattleSub_0225EB20::
 ; Leaf function (calls nothing)
 ; arm at 0x0225EB20, 0x34 bytes
 ; called from 1 known site(s)

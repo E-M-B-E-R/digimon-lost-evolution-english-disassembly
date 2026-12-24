@@ -161,7 +161,7 @@ Sub_022661AC::
 	pop      {r4, pc}                 ; 022661D4 1080bde8
 
 
-Thunk_022661D8::
+NetSub_022661D8::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x022661D8, 0x10 bytes
 ; called from 1 known site(s)
@@ -174,7 +174,7 @@ Thunk_022661D8::
 	.word    0x0226612C          ; 022661E4
 
 
-Thunk_022661E8::
+NetSub_022661E8::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x022661E8, 0x10 bytes
 ; called from 1 known site(s)
@@ -187,7 +187,7 @@ Thunk_022661E8::
 	.word    0x0226612C          ; 022661F4
 
 
-Sub_022661F8::
+NetSub_022661F8::
 ; General logic (not yet identified)
 ; arm at 0x022661F8, 0x30 bytes
 ; calls: Sub_022661AC
@@ -207,7 +207,7 @@ Sub_022661F8::
 	pop      {r4, pc}                 ; 02266224 1080bde8
 
 
-Sub_02266228::
+NetSub_02266228::
 ; General logic (not yet identified)
 ; arm at 0x02266228, 0x30 bytes
 ; calls: Sub_022661AC
@@ -1026,7 +1026,7 @@ Sub_02266AC0::
 	.word    0x02275710          ; 02266AF0
 
 
-Thunk_02266AF4::
+NetSub_02266AF4::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02266AF4, 0xC bytes
 ; called from 1 known site(s)
@@ -1194,7 +1194,7 @@ Sub_02266C70::
 	.word    0x022782AC          ; 02266CA4
 
 
-Sub_02266CA8::
+NetSub_02266CA8::
 ; Leaf function (calls nothing)
 ; arm at 0x02266CA8, 0x40 bytes
 ; called from 2 known site(s)
@@ -1218,7 +1218,7 @@ Sub_02266CA8::
 	.word    0x022782AC          ; 02266CE4
 
 
-Sub_02266CE8::
+NetSub_02266CE8::
 ; Leaf function (calls nothing)
 ; arm at 0x02266CE8, 0x4C bytes
 ; called from 1 known site(s)
@@ -1484,7 +1484,7 @@ Sub_02266FA8::
 	.word    0x022782AC          ; 02266FC0
 
 
-Sub_02266FC4::
+NetSub_02266FC4::
 ; Leaf function (calls nothing)
 ; arm at 0x02266FC4, 0x1C bytes
 ; called from 2 known site(s)

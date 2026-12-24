@@ -370,12 +370,12 @@ Sub_0204A5FC::
 Sub_0204A650::
 ; Contains a loop
 ; arm at 0x0204A650, 0x64 bytes
-; calls: Sub_020356E4, Sub_02035764
+; calls: Socket_020356E4, Sub_02035764
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0204A650 f8402de9
 	mov      r7, #0                   ; 0204A654 0070a0e3
-	bl       Sub_020356E4             ; 0204A658 21acffeb
+	bl       Socket_020356E4          ; 0204A658 21acffeb
 	movs     r6, r0                   ; 0204A65C 0060b0e1
 	moveq    r0, r7                   ; 0204A660 0700a001
 	popeq    {r3, r4, r5, r6, r7, pc} ; 0204A664 f880bd08
@@ -998,7 +998,7 @@ Timer_0204ADB8::
 	.word    0x0214E318          ; 0204AEBC
 
 
-Sub_0204AEC0::
+GamespySub_0204AEC0::
 ; General logic (not yet identified)
 ; arm at 0x0204AEC0, 0x34 bytes
 ; calls: Sub_020354B4, Sub_02073814
@@ -1019,10 +1019,10 @@ Sub_0204AEC0::
 	pop      {r4, pc}                 ; 0204AEF0 1080bde8
 
 
-Format_0204AEF4::
+GamespySub_0204AEF4::
 ; References strings: "%s.%s"
 ; arm at 0x0204AEF4, 0x44 bytes, class: format
-; calls: Sub_02004F8C, Sub_0204AEC0
+; calls: Sub_02004F8C, GamespySub_0204AEC0
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 0204AEF4 18402de9
@@ -1039,7 +1039,7 @@ Format_0204AEF4::
 	bl       Sub_02004F8C             ; 0204AF1C 1ae8feeb
 .loc_0204AF20:
 	mov      r0, r4                   ; 0204AF20 0400a0e1
-	bl       Sub_0204AEC0             ; 0204AF24 e5ffffeb
+	bl       GamespySub_0204AEC0      ; 0204AF24 e5ffffeb
 	add      sp, sp, #0x44            ; 0204AF28 44d08de2
 	pop      {r3, r4, pc}             ; 0204AF2C 1880bde8
 	; ptr to string "%s.%s"
@@ -1047,10 +1047,10 @@ Format_0204AEF4::
 	.word    0x021642F0          ; 0204AF34
 
 
-WifiNet_0204AF38::
+Gamespy_0204AF38::
 ; References strings: "natneg1.gs.nintendowifi.net" | "natneg2.gs.nintendowifi.net" | "natneg3.gs.nintendowifi.net"
 ; arm at 0x0204AF38, 0x9C bytes, class: wifi_net
-; calls: Format_0204AEF4
+; calls: GamespySub_0204AEF4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0204AF38 10402de9
@@ -1061,7 +1061,7 @@ WifiNet_0204AF38::
 	ldr      r0, [r4, #4]             ; 0204AF4C 040094e5
 	; string "natneg1.gs.nintendowifi.net"
 	ldr      r1, [pc, #0x70]          ; 0204AF50 70109fe5
-	bl       Format_0204AEF4          ; 0204AF54 e6ffffeb
+	bl       GamespySub_0204AEF4      ; 0204AF54 e6ffffeb
 	str      r0, [r4, #0x28]          ; 0204AF58 280084e5
 .loc_0204AF5C:
 	ldr      r4, [pc, #0x60]          ; 0204AF5C 60409fe5
@@ -1071,7 +1071,7 @@ WifiNet_0204AF38::
 	ldr      r0, [r4, #0x18]          ; 0204AF6C 180094e5
 	; string "natneg2.gs.nintendowifi.net"
 	ldr      r1, [pc, #0x54]          ; 0204AF70 54109fe5
-	bl       Format_0204AEF4          ; 0204AF74 deffffeb
+	bl       GamespySub_0204AEF4      ; 0204AF74 deffffeb
 	str      r0, [r4, #0x24]          ; 0204AF78 240084e5
 .loc_0204AF7C:
 	ldr      r4, [pc, #0x40]          ; 0204AF7C 40409fe5
@@ -1081,7 +1081,7 @@ WifiNet_0204AF38::
 	ldr      r0, [r4, #0x14]          ; 0204AF8C 140094e5
 	; string "natneg3.gs.nintendowifi.net"
 	ldr      r1, [pc, #0x38]          ; 0204AF90 38109fe5
-	bl       Format_0204AEF4          ; 0204AF94 d6ffffeb
+	bl       GamespySub_0204AEF4      ; 0204AF94 d6ffffeb
 	str      r0, [r4, #0x20]          ; 0204AF98 200084e5
 .loc_0204AF9C:
 	ldr      r0, [pc, #0x20]          ; 0204AF9C 20009fe5
@@ -1106,7 +1106,7 @@ WifiNet_0204AF38::
 Format_0204AFD4::
 ; References strings: "Negotiate Socket: %d\n"
 ; arm at 0x0204AFD4, 0x13C bytes, class: format
-; calls: WifiNet_0204AF38, Sub_0204A4BC, Sub_02035304, Sub_0204A54C, Format_0204A91C, Sub_02035488, Sub_02035E3C
+; calls: Gamespy_0204AF38, Sub_0204A4BC, Sub_02035304, Sub_0204A54C, Format_0204A91C, Sub_02035488, Sub_02035E3C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0204AFD4 f0412de9
@@ -1121,7 +1121,7 @@ Format_0204AFD4::
 	addne    sp, sp, #0x10            ; 0204AFF8 10d08d12
 	movne    r0, #2                   ; 0204AFFC 0200a013
 	popne    {r4, r5, r6, r7, r8, pc} ; 0204B000 f081bd18
-	bl       WifiNet_0204AF38         ; 0204B004 cbffffeb
+	bl       Gamespy_0204AF38         ; 0204B004 cbffffeb
 	cmp      r0, #0                   ; 0204B008 000050e3
 	addeq    sp, sp, #0x10            ; 0204B00C 10d08d02
 	moveq    r0, #3                   ; 0204B010 0300a003

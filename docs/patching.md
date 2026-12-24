@@ -49,3 +49,8 @@ Encoders exist for species, stage and messages so patches can edit by field and 
   `battle_result_screen` (`0x02240e24`) shows it and pays the Bits.
 - `patches/20_battle_rewards.py` (disabled example, not applied by default) rewrites the tail of `battle_calc_reward`: EXP +2.5% (integer
   maths, so totals under 40 gain nothing) and Bits x2.  Constants at the top of the file tune both.
+
+## Naming more functions
+`symbols/<module>.sym` holds names from Ghidra (manual). `make names` runs `tools/auto_name.py`, which writes
+lower-priority guesses to `symbols/<module>.auto` from (1) library/asset strings and (2) "only called from family X"
+propagation; each line records its reason. Manual names always win, and propagation grows as more manual names are added.

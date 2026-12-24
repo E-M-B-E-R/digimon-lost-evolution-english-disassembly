@@ -4,7 +4,7 @@
 	.text
 
 
-Filesys_02038F4C::
+Gamespy_02038F4C::
 ; References strings: "\authadd\" | "\sesskey\" | "\fromprofileid\"
 ; arm at 0x02038F4C, 0xA8 bytes, class: filesys
 ; calls: TextDrawCstr, Sub_0203B0CC
@@ -64,7 +64,7 @@ Filesys_02038F4C::
 	.word    0x0214CC60          ; 02038FF0
 
 
-Filesys_02038FF4::
+GamespySub_02038FF4::
 ; References strings: "\bm\" | "Unexpected data was received from the se" | "\date\"
 ; Contains a loop
 ; arm at 0x02038FF4, 0xC60 bytes, class: filesys
@@ -543,7 +543,7 @@ Filesys_02038FF4::
 	ldr      r0, [r4, #8]             ; 02039704 080094e5
 	str      r1, [r0]                 ; 02039708 001080e5
 	ldr      r0, [r4, #0xc]           ; 0203970C 0c0094e5
-	bl       Sub_02041C08             ; 02039710 3c2100eb
+	bl       GamespySub_02041C08      ; 02039710 3c2100eb
 	str      fp, [r4, #0xc]           ; 02039714 0cb084e5
 .loc_02039718:
 	; string "\msg\"
@@ -932,7 +932,7 @@ Filesys_02038FF4::
 	.word    0x0214CCFC          ; 02039C50
 
 
-Filesys_02039C54::
+GamespySub_02039C54::
 ; References strings: "\profile\" | "Unexpected data was received from the se" | "Out of memory."
 ; arm at 0x02039C54, 0x8C4 bytes, class: filesys
 ; calls: Timer_02035804, Sub_020447D0, Sub_02044AC8, Sub_0203B9A8, Sub_020201C0, Sub_02041800, Sub_02044AEC, Sub_02035FB4 ...
@@ -1023,7 +1023,7 @@ Filesys_02039C54::
 	ldr      r0, [r8, #0xc]           ; 02039D80 0c0098e5
 	str      r1, [r0]                 ; 02039D84 001080e5
 	ldr      r0, [r8, #8]             ; 02039D88 080098e5
-	bl       Sub_02041BD8             ; 02039D8C 911f00eb
+	bl       GamespySub_02041BD8      ; 02039D8C 911f00eb
 	str      sb, [r8, #8]             ; 02039D90 089088e5
 .loc_02039D94:
 	mov      sb, #1                   ; 02039D94 0190a0e3
@@ -1575,7 +1575,7 @@ Filesys_02039C54::
 	.word    0x0214CD94          ; 0203A514
 
 
-Sub_0203A518::
+Gamespy_0203A518::
 ; References strings: "\bm\" | "\sesskey\" | "\msg\"
 ; arm at 0x0203A518, 0xE0 bytes
 ; calls: Sub_020446D4, TextDrawCstr, Sub_0203B0CC
@@ -1651,7 +1651,7 @@ Sub_0203A518::
 Sub_0203A5F8::
 ; General logic (not yet identified)
 ; arm at 0x0203A5F8, 0x16C bytes
-; calls: Strlen_02040BE4, Sub_020418B8, Sub_0203A518, Timer_02040C7C, Sub_02040D0C, Sub_02040D74, Sub_020413B0, Sub_02040E7C
+; calls: Strlen_02040BE4, Sub_020418B8, Gamespy_0203A518, Timer_02040C7C, Sub_02040D0C, Sub_02040D74, Sub_020413B0, Sub_02040E7C
 ; called from 4 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0203A5F8 f8432de9
@@ -1683,7 +1683,7 @@ Sub_0203A5F8::
 	mov      r1, r7                   ; 0203A65C 0710a0e1
 	mov      r2, r6                   ; 0203A660 0620a0e1
 	mov      r3, r5                   ; 0203A664 0530a0e1
-	bl       Sub_0203A518             ; 0203A668 aaffffeb
+	bl       Gamespy_0203A518         ; 0203A668 aaffffeb
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 0203A66C f883bde8
 .loc_0203A670:
 	mov      sb, #1                   ; 0203A670 0190a0e3
@@ -1734,7 +1734,7 @@ Sub_0203A5F8::
 	mov      r1, r7                   ; 0203A71C 0710a0e1
 	mov      r2, r6                   ; 0203A720 0620a0e1
 	mov      r3, r5                   ; 0203A724 0530a0e1
-	bl       Sub_0203A518             ; 0203A728 7affffeb
+	bl       Gamespy_0203A518         ; 0203A728 7affffeb
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 0203A72C f883bde8
 .loc_0203A730:
 	ldr      r1, [sp, #0x24]          ; 0203A730 24109de5
@@ -2121,7 +2121,7 @@ Sub_0203AB5C::
 Sub_0203AC30::
 ; References strings: "Invalid profile."
 ; arm at 0x0203AC30, 0x108 bytes
-; calls: Sub_020418B8, Sub_02044AEC, Filesys_02038F4C, Sub_02035FE4, Sub_02041C5C, Sub_02041A40
+; calls: Sub_020418B8, Sub_02044AEC, Gamespy_02038F4C, Sub_02035FE4, Sub_02041C5C, Sub_02041A40
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0203AC30 38402de9
@@ -2150,7 +2150,7 @@ Sub_0203AC30::
 	pop      {r3, r4, r5, pc}         ; 0203AC80 3880bde8
 .loc_0203AC84:
 	mov      r0, r4                   ; 0203AC84 0400a0e1
-	bl       Filesys_02038F4C         ; 0203AC88 aff8ffeb
+	bl       Gamespy_02038F4C         ; 0203AC88 aff8ffeb
 	cmp      r0, #0                   ; 0203AC8C 000050e3
 	popne    {r3, r4, r5, pc}         ; 0203AC90 3880bd18
 	ldr      r1, [sp]                 ; 0203AC94 00109de5
@@ -2198,7 +2198,7 @@ Sub_0203AC30::
 	.word    0xE12FFF1E          ; 0203AD34
 
 
-Sub_0203AD38::
+Gamespy_0203AD38::
 ; References strings: "Invalid profile." | "\delbuddy\" | "\sesskey\"
 ; arm at 0x0203AD38, 0x244 bytes
 ; calls: Sub_020418B8, Sub_02044AEC, TextDrawCstr, Sub_0203B0CC, Sub_02035FE4, Sub_02041C5C, Sub_02041A40, Sub_02041B18 ...
@@ -2629,7 +2629,7 @@ Thunk_0203B274::
 WifiNet_0203B27C::
 ; General logic (not yet identified)
 ; arm at 0x0203B27C, 0xD0 bytes, class: wifi_net
-; calls: Thunk_02033BF0, WifiNet_0203787C, WifiNet_020372D8, WifiNet_0203B34C
+; calls: Thunk_02033BF0, UdpEngine_0203787C, UdpEngine_020372D8, WifiNet_0203B34C
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 0203B27C f0472de9
@@ -2654,7 +2654,7 @@ WifiNet_0203B27C::
 	bne      WifiNet_0203B34C         ; 0203B2C8 1f00001a
 	ldrh     r1, [sb, #0xc]           ; 0203B2CC bc10d9e1
 	ldr      r0, [sb, #8]             ; 0203B2D0 080099e5
-	bl       WifiNet_0203787C         ; 0203B2D4 68f1ffeb
+	bl       UdpEngine_0203787C       ; 0203B2D4 68f1ffeb
 	sub      r0, r0, #0x17            ; 0203B2D8 170040e2
 	cmp      r7, r0                   ; 0203B2DC 000057e1
 	bgt      .loc_0203B310            ; 0203B2E0 0a0000ca
@@ -2665,14 +2665,14 @@ WifiNet_0203B27C::
 	ldr      r0, [sb, #8]             ; 0203B2F4 080099e5
 	mov      r3, r8                   ; 0203B2F8 0830a0e1
 	add      r2, r5, #0x220           ; 0203B2FC 222e85e2
-	bl       WifiNet_020372D8         ; 0203B300 f4efffeb
+	bl       UdpEngine_020372D8       ; 0203B300 f4efffeb
 	mov      r6, r7                   ; 0203B304 0760a0e1
 	mov      r7, r4                   ; 0203B308 0470a0e1
 	b        WifiNet_0203B34C         ; 0203B30C 0e0000ea
 .loc_0203B310:
 	ldrh     r1, [sb, #0xc]           ; 0203B310 bc10d9e1
 	ldr      r0, [sb, #8]             ; 0203B314 080099e5
-	bl       WifiNet_0203787C         ; 0203B318 57f1ffeb
+	bl       UdpEngine_0203787C       ; 0203B318 57f1ffeb
 	cmp      r0, #0x17                ; 0203B31C 170050e3
 	bls      WifiNet_0203B34C         ; 0203B320 0900009a
 	sub      r6, r0, #0x17            ; 0203B324 176040e2
@@ -2683,7 +2683,7 @@ WifiNet_0203B27C::
 	ldr      r0, [sb, #8]             ; 0203B338 080099e5
 	mov      r3, r8                   ; 0203B33C 0830a0e1
 	add      r2, r5, #0x220           ; 0203B340 222e85e2
-	bl       WifiNet_020372D8         ; 0203B344 e3efffeb
+	bl       UdpEngine_020372D8       ; 0203B344 e3efffeb
 	sub      r7, r7, r6               ; 0203B348 067047e0
 
 
@@ -2729,7 +2729,7 @@ WifiNet_0203B380::
 	pop      {r4, r5, r6, pc}         ; 0203B3AC 7080bde8
 
 
-Sub_0203B3B0::
+GamespySub_0203B3B0::
 ; Leaf function (calls nothing)
 ; arm at 0x0203B3B0, 0x54 bytes
 ; called from 2 known site(s)
@@ -2980,7 +2980,7 @@ Sub_0203B684::
 WifiNet_0203B6AC::
 ; Contains a loop
 ; arm at 0x0203B6AC, 0xE8 bytes, class: wifi_net
-; calls: WifiNet_0203787C, WifiNet_020372D8, WifiNet_0203B794
+; calls: UdpEngine_0203787C, UdpEngine_020372D8, WifiNet_0203B794
 ; called from 4 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0203B6AC f04f2de9
@@ -3006,7 +3006,7 @@ WifiNet_0203B6AC::
 	popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0203B6FC f08fbd08
 	mov      r0, sl                   ; 0203B700 0a00a0e1
 	mov      r1, sb                   ; 0203B704 0910a0e1
-	bl       WifiNet_0203787C         ; 0203B708 5bf0ffeb
+	bl       UdpEngine_0203787C       ; 0203B708 5bf0ffeb
 	sub      r0, r0, #0x17            ; 0203B70C 170040e2
 	cmp      r4, r0                   ; 0203B710 000054e1
 	bgt      .loc_0203B744            ; 0203B714 0a0000ca
@@ -3017,14 +3017,14 @@ WifiNet_0203B6AC::
 	add      r2, fp, #0x220           ; 0203B728 222e8be2
 	add      r3, r5, r6               ; 0203B72C 063085e0
 	str      r7, [sp, #4]             ; 0203B730 04708de5
-	bl       WifiNet_020372D8         ; 0203B734 e7eeffeb
+	bl       UdpEngine_020372D8       ; 0203B734 e7eeffeb
 	mov      r7, r4                   ; 0203B738 0470a0e1
 	mov      r4, r8                   ; 0203B73C 0840a0e1
 	b        WifiNet_0203B794         ; 0203B740 130000ea
 .loc_0203B744:
 	mov      r0, sl                   ; 0203B744 0a00a0e1
 	mov      r1, sb                   ; 0203B748 0910a0e1
-	bl       WifiNet_0203787C         ; 0203B74C 4af0ffeb
+	bl       UdpEngine_0203787C       ; 0203B74C 4af0ffeb
 	sub      r8, r0, #0x17            ; 0203B750 178040e2
 	cmp      r8, #0x17                ; 0203B754 170058e3
 	bls      WifiNet_0203B794         ; 0203B758 0d00009a
@@ -3036,7 +3036,7 @@ WifiNet_0203B6AC::
 	mov      r0, sl                   ; 0203B770 0a00a0e1
 	mov      r1, sb                   ; 0203B774 0910a0e1
 	add      r2, fp, #0x220           ; 0203B778 222e8be2
-	bl       WifiNet_020372D8         ; 0203B77C d5eeffeb
+	bl       UdpEngine_020372D8       ; 0203B77C d5eeffeb
 	cmp      r0, #8                   ; 0203B780 080050e3
 	beq      WifiNet_0203B794         ; 0203B784 0200000a
 	add      r7, r7, r8               ; 0203B788 087087e0
@@ -3047,7 +3047,7 @@ WifiNet_0203B6AC::
 WifiNet_0203B794::
 ; General logic (not yet identified)
 ; arm at 0x0203B794, 0x80 bytes, class: wifi_net
-; calls: Sub_0201C5E0, WifiNet_02036F94
+; calls: Sub_0201C5E0, UdpEngine_02036F94
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [sp, #0x3c]          ; 0203B794 3c009de5
@@ -3073,7 +3073,7 @@ WifiNet_0203B794::
 	mov      r1, sb                   ; 0203B7DC 0910a0e1
 	str      r4, [r3, #8]             ; 0203B7E0 084083e5
 	str      r6, [r3, #0xc]           ; 0203B7E4 0c6083e5
-	bl       WifiNet_02036F94         ; 0203B7E8 e9edffeb
+	bl       UdpEngine_02036F94       ; 0203B7E8 e9edffeb
 	ldr      r0, [sp, #0x10]          ; 0203B7EC 10009de5
 	cmp      r0, #3                   ; 0203B7F0 030050e3
 	ldreq    r0, [sp, #0x38]          ; 0203B7F4 38009d05
@@ -3447,7 +3447,7 @@ Sub_0203BC08::
 Sub_0203BC2C::
 ; General logic (not yet identified)
 ; arm at 0x0203BC2C, 0x64 bytes
-; calls: Sub_0203AD38, Sub_0203BCC8
+; calls: Gamespy_0203AD38, Sub_0203BCC8
 ; called from 1 known site(s)
 	.arm
 	b        .loc_0203BCD4            ; 0203BC2C 280000ea
@@ -3458,7 +3458,7 @@ Sub_0203BC2C::
 	mov      r0, r5                   ; 0203BC3C 0500a0e1
 	ldr      r1, [r1]                 ; 0203BC40 001091e5
 	mov      r2, r4                   ; 0203BC44 0420a0e1
-	bl       Sub_0203AD38             ; 0203BC48 3afcffeb
+	bl       Gamespy_0203AD38         ; 0203BC48 3afcffeb
 	b        .loc_0203BCE0            ; 0203BC4C 230000ea
 .loc_0203BC50:
 	cmp      r0, #0xd                 ; 0203BC50 0d0050e3
@@ -3656,7 +3656,7 @@ Sub_0203BE38::
 WifiNet_0203BE4C::
 ; References strings: "gamespygp" | "Initializing UDP Layer\n" | "Port %d failed, trying next port\n"
 ; arm at 0x0203BE4C, 0x9C bytes, class: wifi_net
-; calls: Memcpy_0201EADC, WifiNet_02036DD0, Sub_02035E3C, WifiNet_02036DE0
+; calls: Memcpy_0201EADC, WifiNet_02036DD0, Sub_02035E3C, UdpEngine_02036DE0
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0203BE4C f84f2de9
@@ -3692,7 +3692,7 @@ WifiNet_0203BE4C::
 	mov      r2, r4                   ; 0203BEBC 0420a0e1
 	mov      r3, r4                   ; 0203BEC0 0430a0e1
 	str      r4, [sp, #0x18]          ; 0203BEC4 18408de5
-	bl       WifiNet_02036DE0         ; 0203BEC8 c4ebffeb
+	bl       UdpEngine_02036DE0       ; 0203BEC8 c4ebffeb
 	cmp      r0, #0                   ; 0203BECC 000050e3
 	beq      .loc_0203BF9C            ; 0203BED0 3100000a
 	mov      r6, r4                   ; 0203BED4 0460a0e1
@@ -3703,10 +3703,10 @@ WifiNet_0203BE4C::
 	b        .loc_0203BF3C            ; 0203BEE4 140000ea
 
 
-WifiNet_0203BEE8::
+Socket_0203BEE8::
 ; References strings: "Tryed all 100 ports after default port, " | "There was error starting the UDP layer." | "UDP Layer already initialized, using exi"
 ; arm at 0x0203BEE8, 0x350 bytes, class: wifi_net
-; calls: Sub_02035E3C, WifiNet_02036DE0, WifiNet_0203BEE8, Sub_02044AC8, Sub_0203B9A8, WifiNet_02037510, WifiNet_0203754C, Sub_02035304 ...
+; calls: Sub_02035E3C, UdpEngine_02036DE0, Socket_0203BEE8, Sub_02044AC8, Sub_0203B9A8, UdpEngine_02037510, UdpEngine_0203754C, Sub_02035304 ...
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r7                   ; 0203BEE8 0700a0e1
@@ -3729,12 +3729,12 @@ WifiNet_0203BEE8::
 	mov      r1, r6                   ; 0203BF2C 0610a0e1
 	mov      r2, r6                   ; 0203BF30 0620a0e1
 	mov      r3, r6                   ; 0203BF34 0630a0e1
-	bl       WifiNet_02036DE0         ; 0203BF38 a8ebffeb
+	bl       UdpEngine_02036DE0       ; 0203BF38 a8ebffeb
 .loc_0203BF3C:
 	cmp      r0, #0                   ; 0203BF3C 000050e3
 	beq      .loc_0203BF4C            ; 0203BF40 0100000a
 	cmp      sb, r4                   ; 0203BF44 040059e1
-	blo      WifiNet_0203BEE8         ; 0203BF48 e6ffff3a
+	blo      Socket_0203BEE8          ; 0203BF48 e6ffff3a
 .loc_0203BF4C:
 	cmp      r0, #0                   ; 0203BF4C 000050e3
 	mov      r4, #3                   ; 0203BF50 0340a0e3
@@ -3770,7 +3770,7 @@ WifiNet_0203BEE8::
 	mov      r0, r7                   ; 0203BFB4 0700a0e1
 	mov      r1, r4                   ; 0203BFB8 0410a0e1
 	bl       Sub_02035E3C             ; 0203BFBC 9ee7ffeb
-	bl       WifiNet_02037510         ; 0203BFC0 52edffeb
+	bl       UdpEngine_02037510       ; 0203BFC0 52edffeb
 	add      r1, r8, #0x200           ; 0203BFC4 021c88e2
 	strh     r0, [r1, #0x30]          ; 0203BFC8 b003c1e1
 .loc_0203BFCC:
@@ -3791,7 +3791,7 @@ WifiNet_0203BEE8::
 	mov      r1, r0                   ; 0203BFF4 0010a0e1
 	str      sl, [sp, #0xc]           ; 0203BFF8 0ca08de5
 	mov      sb, #1                   ; 0203BFFC 0190a0e3
-	bl       WifiNet_0203754C         ; 0203C000 51edffeb
+	bl       UdpEngine_0203754C       ; 0203C000 51edffeb
 	cmp      r0, #0                   ; 0203C004 000050e3
 	beq      .loc_0203C03C            ; 0203C008 0b00000a
 	; string "There was an error starting the UDP Layer."
@@ -3837,7 +3837,7 @@ WifiNet_0203BEE8::
 .loc_0203C0A0:
 	mov      r1, r4                   ; 0203C0A0 0410a0e1
 	mov      r6, #3                   ; 0203C0A4 0360a0e3
-	bl       Sub_020355CC             ; 0203C0A8 47e5ffeb
+	bl       Socket_020355CC          ; 0203C0A8 47e5ffeb
 	cmp      r0, #0                   ; 0203C0AC 000050e3
 	bne      .loc_0203C0E4            ; 0203C0B0 0b00001a
 	; string "There was an error making a socket non-blocking."
@@ -4088,7 +4088,7 @@ Sub_0203C238::
 	bl       Sub_0203F8B4             ; 0203C3EC 300d00eb
 	mov      r0, r4                   ; 0203C3F0 0400a0e1
 	mov      r1, r6                   ; 0203C3F4 0610a0e1
-	bl       Sub_0203D380             ; 0203C3F8 e00300eb
+	bl       Gamespy_0203D380         ; 0203C3F8 e00300eb
 	add      sp, sp, #0x10            ; 0203C3FC 10d08de2
 	mov      r0, r5                   ; 0203C400 0500a0e1
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 0203C404 f087bde8

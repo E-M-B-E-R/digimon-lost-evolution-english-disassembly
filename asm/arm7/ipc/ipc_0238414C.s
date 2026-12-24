@@ -1664,7 +1664,7 @@ Sub_023852FC::
 	.word    0xE12FFF1E          ; 02385340
 
 
-Thunk_02385344::
+Arm7Sub_02385344::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02385344, 0xC bytes
 ; called from 1 known site(s)

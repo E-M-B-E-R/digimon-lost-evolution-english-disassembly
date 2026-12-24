@@ -572,7 +572,7 @@ Sub_020AFAC8::
 	bx       lr                       ; 020AFAE4 1eff2fe1
 
 
-Sub_020AFAE8::
+DigimonSub_020AFAE8::
 ; Leaf function (calls nothing)
 ; arm at 0x020AFAE8, 0x10 bytes
 ; called from 1 known site(s)
@@ -858,7 +858,7 @@ Thunk_020AFDB8::
 	ldr      ip, [pc, #4]             ; 020AFDB8 04c09fe5
 	mov      r3, #1                   ; 020AFDBC 0130a0e3
 	bx       ip                       ; 020AFDC0 1cff2fe1
-	; func pointer -> Sub_020AFAE8
+	; func pointer -> DigimonSub_020AFAE8
 	.word    0x020AFAE8          ; 020AFDC4
 	.word    0xE3510000          ; 020AFDC8
 	.word    0x01D007B4          ; 020AFDCC
@@ -1302,7 +1302,7 @@ DigimonInitRecord::
 	mov      r2, #0xc                 ; 020B025C 0c20a0e3
 	bl       MiCpuFill8               ; 020B0260 485ffdeb
 	add      r0, r4, #0x5c            ; 020B0264 5c0084e2
-	bl       Sub_020B15E8             ; 020B0268 de0400eb
+	bl       DigimonSub_020B15E8      ; 020B0268 de0400eb
 	sub      r2, sb, #0x64            ; 020B026C 642049e2
 	mov      r0, #0x64                ; 020B0270 6400a0e3
 	strb     r6, [r4, #0x68]          ; 020B0274 6860c4e5
@@ -1318,7 +1318,7 @@ DigimonInitRecord::
 	ldrh     r0, [r0, #0x12]          ; 020B029C b201d0e1
 	lsl      r0, r0, #0x1d            ; 020B02A0 800ea0e1
 	lsr      r0, r0, #0x1d            ; 020B02A4 a00ea0e1
-	bl       Sub_020CF81C             ; 020B02A8 5b7d00eb
+	bl       DigimonSub_020CF81C      ; 020B02A8 5b7d00eb
 	ldrsh    r2, [r4, #0x2a]          ; 020B02AC fa22d4e1
 	ldr      r1, [pc, #0x214]         ; 020B02B0 14129fe5
 	mul      r0, r2, r0               ; 020B02B4 920000e0
@@ -1343,7 +1343,7 @@ DigimonInitRecord::
 	ldrh     r0, [r0, #0x12]          ; 020B02FC b201d0e1
 	lsl      r0, r0, #0x1d            ; 020B0300 800ea0e1
 	lsr      r0, r0, #0x1d            ; 020B0304 a00ea0e1
-	bl       Sub_020CF81C             ; 020B0308 437d00eb
+	bl       DigimonSub_020CF81C      ; 020B0308 437d00eb
 	ldrsh    r3, [r4, #0x2e]          ; 020B030C fe32d4e1
 	ldr      r2, [pc, #0x1b4]         ; 020B0310 b4219fe5
 	mul      r0, r3, r0               ; 020B0314 930000e0
@@ -1368,7 +1368,7 @@ DigimonInitRecord::
 	ldrh     r0, [r0, #0x12]          ; 020B035C b201d0e1
 	lsl      r0, r0, #0x1d            ; 020B0360 800ea0e1
 	lsr      r0, r0, #0x1d            ; 020B0364 a00ea0e1
-	bl       Sub_020CF81C             ; 020B0368 2b7d00eb
+	bl       DigimonSub_020CF81C      ; 020B0368 2b7d00eb
 	ldrsh    r3, [r4, #0x30]          ; 020B036C f033d4e1
 	ldr      r2, [pc, #0x158]         ; 020B0370 58219fe5
 	mul      r0, r3, r0               ; 020B0374 930000e0
@@ -1392,7 +1392,7 @@ DigimonInitRecord::
 	mov      r1, r6                   ; 020B03B8 0610a0e1
 	lsl      r0, r0, #0x1d            ; 020B03BC 800ea0e1
 	lsr      r0, r0, #0x1d            ; 020B03C0 a00ea0e1
-	bl       Sub_020CF81C             ; 020B03C4 147d00eb
+	bl       DigimonSub_020CF81C      ; 020B03C4 147d00eb
 	ldrsh    r3, [r4, #0x32]          ; 020B03C8 f233d4e1
 	add      r2, r6, #0x3e4           ; 020B03CC f92f86e2
 	mul      r0, r3, r0               ; 020B03D0 930000e0
@@ -1416,7 +1416,7 @@ DigimonInitRecord::
 	ldrh     r0, [r0, #0x12]          ; 020B0414 b201d0e1
 	lsl      r0, r0, #0x1d            ; 020B0418 800ea0e1
 	lsr      r0, r0, #0x1d            ; 020B041C a00ea0e1
-	bl       Sub_020CF81C             ; 020B0420 fd7c00eb
+	bl       DigimonSub_020CF81C      ; 020B0420 fd7c00eb
 	ldrsh    r3, [r4, #0x34]          ; 020B0424 f433d4e1
 	ldr      r2, [pc, #0xa0]          ; 020B0428 a0209fe5
 	mul      r0, r3, r0               ; 020B042C 930000e0
@@ -1439,7 +1439,7 @@ DigimonInitRecord::
 	ldrh     r0, [r0, #0x12]          ; 020B046C b201d0e1
 	lsl      r0, r0, #0x1d            ; 020B0470 800ea0e1
 	lsr      r0, r0, #0x1d            ; 020B0474 a00ea0e1
-	bl       Sub_020CF81C             ; 020B0478 e77c00eb
+	bl       DigimonSub_020CF81C      ; 020B0478 e77c00eb
 	ldrsb    r2, [r4, #0x3d]          ; 020B047C dd23d4e1
 	mul      r0, r2, r0               ; 020B0480 920000e0
 	mul      r1, sb, r0               ; 020B0484 990001e0
@@ -1467,7 +1467,7 @@ DigimonInitRecord::
 	.word    0x000003E7          ; 020B04D0
 
 
-Sub_020B04D4::
+DigimonSub_020B04D4::
 ; General logic (not yet identified)
 ; arm at 0x020B04D4, 0x3C bytes
 ; calls: MiCpuFill8
@@ -2822,7 +2822,7 @@ Sub_020B14FC::
 	.word    0xE8BD8FF8          ; 020B15E4
 
 
-Sub_020B15E8::
+DigimonSub_020B15E8::
 ; Leaf function (calls nothing)
 ; arm at 0x020B15E8, 0x20 bytes
 ; called from 1 known site(s)
@@ -3051,7 +3051,7 @@ Sub_020B17A4::
 	pop      {r3, r4, r5, r6, r7, pc} ; 020B1860 f880bde8
 
 
-Sub_020B1864::
+InventorySub_020B1864::
 ; Leaf function (calls nothing)
 ; arm at 0x020B1864, 0xCC bytes
 ; called from 1 known site(s)
@@ -5262,7 +5262,7 @@ Sub_020B3390::
 	.word    0x0223A7D0          ; 020B33B0
 
 
-Thunk_020B33B4::
+ScriptSub_020B33B4::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x020B33B4, 0x6C bytes
 ; called from 2 known site(s)
@@ -5298,7 +5298,7 @@ Thunk_020B33B4::
 	.word    0x02159B9C          ; 020B341C
 
 
-Sub_020B3420::
+ScriptSub_020B3420::
 ; General logic (not yet identified)
 ; arm at 0x020B3420, 0x30 bytes
 ; calls: Sub_020B32F8, Sub_020B3390, Sub_020B3338
@@ -5689,7 +5689,7 @@ Sub_020B3774::
 	pop      {r3, r4, r5, r6, r7, pc} ; 020B379C f880bde8
 
 
-Sub_020B37A0::
+ScriptSub_020B37A0::
 ; References strings: "/STAGE_DATA.PAK"
 ; arm at 0x020B37A0, 0x40 bytes
 ; calls: FsLoadFile

@@ -7,7 +7,7 @@
 Sub_0203C868::
 ; References strings: "\newuser\" | "\email\" | "\nick\"
 ; arm at 0x0203C868, 0x15C bytes
-; calls: Sub_02044B00, TextDrawCstr, Sub_0203B0CC, Strlen, Sub_02035948, Sub_0203C9F4
+; calls: Sub_02044B00, TextDrawCstr, Sub_0203B0CC, Strlen, Sub_02035948, Gamespy_0203C9F4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0203C868 f84f2de9
@@ -101,7 +101,7 @@ Sub_0203C868::
 	bl       Sub_02035948             ; 0203C9A8 e6e3ffeb
 	cmp      r8, #0                   ; 0203C9AC 000058e3
 	mov      r7, #0                   ; 0203C9B0 0070a0e3
-	bls      Sub_0203C9F4             ; 0203C9B4 0e00009a
+	bls      Gamespy_0203C9F4         ; 0203C9B4 0e00009a
 	mov      r5, r7                   ; 0203C9B8 0750a0e1
 	mov      fp, #0xff                ; 0203C9BC ffb0a0e3
 	add      r4, sp, #0x87            ; 0203C9C0 87408de2
@@ -127,7 +127,7 @@ Sub_0203C9C4::
 	blo      Sub_0203C9C4             ; 0203C9F0 f3ffff3a
 
 
-Sub_0203C9F4::
+Gamespy_0203C9F4::
 ; References strings: "\cdkeyenc\" | "\partnerid\" | "\id\1"
 ; arm at 0x0203C9F4, 0xC4 bytes
 ; calls: Sub_02035C48, TextDrawCstr, Sub_0203B0CC
@@ -873,11 +873,11 @@ Sub_0203D238::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0203D37C f880bde8
 
 
-Sub_0203D380::
+Gamespy_0203D380::
 ; References strings: "\logout\\sesskey\" | "\final\"
 ; Contains a loop
 ; arm at 0x0203D380, 0x1B4 bytes
-; calls: TextDrawCstr, Sub_0203B0CC, Format_0203B5BC, Sub_0203532C, Sub_02035318, WifiNet_02036DD0, WifiNet_020376D4, WifiNet_020377B8 ...
+; calls: TextDrawCstr, Sub_0203B0CC, Format_0203B5BC, Sub_0203532C, Sub_02035318, WifiNet_02036DD0, UdpEngine_020376D4, UdpEngine_020377B8 ...
 ; called from 4 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, lr}     ; 0203D380 f0402de9
@@ -940,14 +940,14 @@ Sub_0203D380::
 	cmp      r0, #0                   ; 0203D44C 000050e3
 	beq      .loc_0203D478            ; 0203D450 0800000a
 	add      r0, r4, #0x220           ; 0203D454 220e84e2
-	bl       WifiNet_020376D4         ; 0203D458 9de8ffeb
-	bl       WifiNet_020377B8         ; 0203D45C d5e8ffeb
+	bl       UdpEngine_020376D4       ; 0203D458 9de8ffeb
+	bl       UdpEngine_020377B8       ; 0203D45C d5e8ffeb
 	cmp      r0, #0                   ; 0203D460 000050e3
 	beq      .loc_0203D478            ; 0203D464 0300000a
-	bl       WifiNet_02037804         ; 0203D468 e5e8ffeb
+	bl       UdpEngine_02037804       ; 0203D468 e5e8ffeb
 	cmp      r0, #0                   ; 0203D46C 000050e3
 	beq      .loc_0203D478            ; 0203D470 0000000a
-	bl       WifiNet_020374B4         ; 0203D474 0ee8ffeb
+	bl       UdpEngine_020374B4       ; 0203D474 0ee8ffeb
 .loc_0203D478:
 	ldr      r0, [r4, #0x1f8]         ; 0203D478 f80194e5
 	bl       Sub_02035FE4             ; 0203D47C d8e2ffeb

@@ -491,7 +491,7 @@ Sub_0223C19C::
 BattleDrawHpTextB::
 ; General logic (not yet identified)
 ; arm at 0x0223C1D0, 0x160 bytes
-; calls: Sub_0223C330
+; calls: BattleSub_0223C330
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0223C1D0 f84f2de9
@@ -528,7 +528,7 @@ BattleDrawHpTextB::
 	add      r0, r7, #0x850           ; 0223C24C 850e87e2
 	bl       Sub_020892A4             ; 0223C250 1334f9eb
 .loc_0223C254:
-	b        Sub_0223C330             ; 0223C254 350000ea
+	b        BattleSub_0223C330       ; 0223C254 350000ea
 .loc_0223C258:
 	cmp      r1, #2                   ; 0223C258 020051e3
 	bne      .loc_0223C2AC            ; 0223C25C 1200001a
@@ -565,7 +565,7 @@ BattleDrawHpTextB::
 	add      r0, r1, #0x800           ; 0223C2D4 020b81e2
 	ldrsh    r0, [r0, #0xa2]          ; 0223C2D8 f20ad0e1
 	cmp      r0, #0x100               ; 0223C2DC 010c50e3
-	blt      Sub_0223C330             ; 0223C2E0 120000ba
+	blt      BattleSub_0223C330       ; 0223C2E0 120000ba
 	add      r0, r1, #0x4c            ; 0223C2E4 4c0081e2
 	add      r0, r0, #0x800           ; 0223C2E8 020b80e2
 	bl       Sub_020CA8C8             ; 0223C2EC 7539faeb
@@ -576,7 +576,7 @@ BattleDrawHpTextB::
 	add      r0, r1, #0x800           ; 0223C300 020b81e2
 	ldrsh    r0, [r0, #0xa0]          ; 0223C304 f00ad0e1
 	cmp      r0, #0                   ; 0223C308 000050e3
-	beq      Sub_0223C330             ; 0223C30C 0700000a
+	beq      BattleSub_0223C330       ; 0223C30C 0700000a
 	add      r0, r1, #0x850           ; 0223C310 850e81e2
 	bl       Sub_020892D0             ; 0223C314 ed33f9eb
 	ldr      r0, [r4]                 ; 0223C318 000094e5
@@ -587,7 +587,7 @@ BattleDrawHpTextB::
 	strh     r6, [r0, #0xa0]          ; 0223C32C b06ac0e1
 
 
-Sub_0223C330::
+BattleSub_0223C330::
 ; Leaf function (calls nothing)
 ; arm at 0x0223C330, 0x28 bytes
 ; called from 1 known site(s)
@@ -925,7 +925,7 @@ Sub_0223C770::
 	.word    0x0225F900          ; 0223C790
 
 
-Sub_0223C794::
+BattleSub_0223C794::
 ; Leaf function (calls nothing)
 ; arm at 0x0223C794, 0x44 bytes
 ; called from 1 known site(s)
@@ -1335,7 +1335,7 @@ Sub_0223CBE8::
 	.word    0x0225F900          ; 0223CCD8
 
 
-Sub_0223CCDC::
+BattleSub_0223CCDC::
 ; Leaf function (calls nothing)
 ; arm at 0x0223CCDC, 0x44 bytes
 ; called from 1 known site(s)
@@ -4136,7 +4136,7 @@ Sub_0223F138::
 BattleLoadEffectData::
 ; References strings: "BTLEFF.BIN" | "BTLEFFPK.PAK"
 ; arm at 0x0223F188, 0x114 bytes
-; calls: Sub_0224F7F0, Sub_0224550C, Sub_02248078, Sub_02242860, Sub_0223CCDC, Sub_02245D28, Sub_0223BFF8, Sub_0224CC5C ...
+; calls: BattleSub_0224F7F0, BattleSub_0224550C, BattleSub_02248078, BattleSub_02242860, BattleSub_0223CCDC, BattleSub_02245D28, Sub_0223BFF8, BattleSub_0224CC5C ...
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 0223F188 78402de9
@@ -4168,12 +4168,12 @@ BattleLoadEffectData::
 	ldr      r0, [r6]                 ; 0223F1EC 000096e5
 	add      r0, r0, #0x100           ; 0223F1F0 010c80e2
 	strh     r4, [r0, #0xa8]          ; 0223F1F4 b84ac0e1
-	bl       Sub_0224F7F0             ; 0223F1F8 7c4100eb
-	bl       Sub_0224550C             ; 0223F1FC c21800eb
-	bl       Sub_02248078             ; 0223F200 9c2300eb
-	bl       Sub_02242860             ; 0223F204 950d00eb
-	bl       Sub_0223CCDC             ; 0223F208 b3f6ffeb
-	bl       Sub_02245D28             ; 0223F20C c51a00eb
+	bl       BattleSub_0224F7F0       ; 0223F1F8 7c4100eb
+	bl       BattleSub_0224550C       ; 0223F1FC c21800eb
+	bl       BattleSub_02248078       ; 0223F200 9c2300eb
+	bl       BattleSub_02242860       ; 0223F204 950d00eb
+	bl       BattleSub_0223CCDC       ; 0223F208 b3f6ffeb
+	bl       BattleSub_02245D28       ; 0223F20C c51a00eb
 	; string "BTLEFF.BIN"
 	ldr      r0, [pc, #0x78]          ; 0223F210 78009fe5
 	bl       Sub_0208EC60             ; 0223F214 913ef9eb
@@ -4191,18 +4191,18 @@ BattleLoadEffectData::
 	mov      r2, r4                   ; 0223F240 0420a0e1
 	bl       Sub_0208DCE0             ; 0223F244 a53af9eb
 	bl       Sub_0223BFF8             ; 0223F248 6af3ffeb
-	bl       Sub_0224CC5C             ; 0223F24C 823600eb
-	bl       Sub_022441E0             ; 0223F250 e21300eb
-	bl       Sub_02246E40             ; 0223F254 f91e00eb
-	bl       Sub_0223F734             ; 0223F258 350100eb
-	bl       Sub_0224DEA4             ; 0223F25C 103b00eb
-	bl       Sub_02240794             ; 0223F260 4b0500eb
-	bl       Sub_0224F958             ; 0223F264 bb4100eb
-	bl       Sub_0223C794             ; 0223F268 49f5ffeb
-	bl       Sub_0225EB20             ; 0223F26C 2b7e00eb
-	bl       Sub_0225B7D8             ; 0223F270 587100eb
+	bl       BattleSub_0224CC5C       ; 0223F24C 823600eb
+	bl       BattleSub_022441E0       ; 0223F250 e21300eb
+	bl       BattleSub_02246E40       ; 0223F254 f91e00eb
+	bl       BattleSub_0223F734       ; 0223F258 350100eb
+	bl       BattleSub_0224DEA4       ; 0223F25C 103b00eb
+	bl       BattleSub_02240794       ; 0223F260 4b0500eb
+	bl       BattleSub_0224F958       ; 0223F264 bb4100eb
+	bl       BattleSub_0223C794       ; 0223F268 49f5ffeb
+	bl       BattleSub_0225EB20       ; 0223F26C 2b7e00eb
+	bl       BattleSub_0225B7D8       ; 0223F270 587100eb
 	str      r4, [r6, #4]             ; 0223F274 044086e5
-	bl       Sub_0223F624             ; 0223F278 e90000eb
+	bl       BattleSub_0223F624       ; 0223F278 e90000eb
 	add      sp, sp, #0x14            ; 0223F27C 14d08de2
 	pop      {r3, r4, r5, r6, pc}     ; 0223F280 7880bde8
 	.word    0x02173614          ; 0223F284
@@ -4510,7 +4510,7 @@ Sub_0223F5F4::
 	.word    0x42F80000          ; 0223F620
 
 
-Sub_0223F624::
+BattleSub_0223F624::
 ; Leaf function (calls nothing)
 ; arm at 0x0223F624, 0x1C bytes
 ; called from 1 known site(s)
@@ -4609,7 +4609,7 @@ Sub_0223F664::
 	.word    0x0225F900          ; 0223F730
 
 
-Sub_0223F734::
+BattleSub_0223F734::
 ; Leaf function (calls nothing)
 ; arm at 0x0223F734, 0x60 bytes
 ; called from 1 known site(s)
@@ -5829,7 +5829,7 @@ Sub_02240750::
 	.word    0x000F423F          ; 02240790
 
 
-Sub_02240794::
+BattleSub_02240794::
 ; Leaf function (calls nothing)
 ; arm at 0x02240794, 0x34 bytes
 ; called from 1 known site(s)
@@ -8529,7 +8529,7 @@ Sub_02242838::
 	.word    0x0225F900          ; 0224285C
 
 
-Sub_02242860::
+BattleSub_02242860::
 ; Leaf function (calls nothing)
 ; arm at 0x02242860, 0x24 bytes
 ; called from 1 known site(s)

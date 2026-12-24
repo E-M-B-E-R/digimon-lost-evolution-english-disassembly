@@ -7,7 +7,7 @@
 ActorSetPos::
 ; General logic (not yet identified)
 ; arm at 0x020AB5A8, 0x64 bytes, class: math
-; calls: TaskFindById, ChrGet, Math_020A73B8
+; calls: TaskFindById, ChrGet, ActorSub_020A73B8
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020AB5A8 70402de9
@@ -33,7 +33,7 @@ ActorSetPos::
 	ldr      r3, [sp, #0x10]          ; 020AB5F4 10309de5
 	mov      r1, r5                   ; 020AB5F8 0510a0e1
 	mov      r2, r4                   ; 020AB5FC 0420a0e1
-	bl       Math_020A73B8            ; 020AB600 6cefffeb
+	bl       ActorSub_020A73B8        ; 020AB600 6cefffeb
 	pop      {r4, r5, r6, pc}         ; 020AB604 7080bde8
 	.word    0x022366E0          ; 020AB608
 
@@ -84,7 +84,7 @@ ActorIsIdle::
 ActorGetPos::
 ; General logic (not yet identified)
 ; arm at 0x020AB690, 0x60 bytes
-; calls: TaskFindById, ChrGet, Sub_020A7500
+; calls: TaskFindById, ChrGet, ActorSub_020A7500
 ; called from 19 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020AB690 70402de9
@@ -109,7 +109,7 @@ ActorGetPos::
 	popeq    {r4, r5, r6, pc}         ; 020AB6D8 7080bd08
 	mov      r1, r5                   ; 020AB6DC 0510a0e1
 	mov      r2, r4                   ; 020AB6E0 0420a0e1
-	bl       Sub_020A7500             ; 020AB6E4 85efffeb
+	bl       ActorSub_020A7500        ; 020AB6E4 85efffeb
 	pop      {r4, r5, r6, pc}         ; 020AB6E8 7080bde8
 	.thumb
 .loc_020AB6EC:
@@ -117,7 +117,7 @@ ActorGetPos::
 	lsls     r3, r4, #8               ; 020AB6EE 2302
 
 
-Sub_020AB6F0::
+ScriptSub_020AB6F0::
 ; General logic (not yet identified)
 ; thumb at 0x020AB6F0, 0x60 bytes
 ; called from 1 known site(s)
@@ -149,10 +149,10 @@ Sub_020AB6F0::
 	.word    0x022366E0          ; 020AB74C
 
 
-Sub_020AB750::
+ScriptSub_020AB750::
 ; General logic (not yet identified)
 ; arm at 0x020AB750, 0x50 bytes
-; calls: TaskFindById, ChrGet, Sub_020A7578
+; calls: TaskFindById, ChrGet, ScriptSub_020A7578
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020AB750 10402de9
@@ -173,7 +173,7 @@ Sub_020AB750::
 	cmp      r0, #0                   ; 020AB788 000050e3
 	moveq    r0, #0                   ; 020AB78C 0000a003
 	popeq    {r4, pc}                 ; 020AB790 1080bd08
-	bl       Sub_020A7578             ; 020AB794 77efffeb
+	bl       ScriptSub_020A7578       ; 020AB794 77efffeb
 	pop      {r4, pc}                 ; 020AB798 1080bde8
 	.word    0x022366E0          ; 020AB79C
 
@@ -181,7 +181,7 @@ Sub_020AB750::
 ActorShow::
 ; General logic (not yet identified)
 ; arm at 0x020AB7A0, 0x58 bytes
-; calls: TaskFindById, ChrGet, Sub_020A75A4
+; calls: TaskFindById, ChrGet, ActorSub_020A75A4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020AB7A0 38402de9
@@ -204,15 +204,15 @@ ActorShow::
 	moveq    r0, #0                   ; 020AB7E0 0000a003
 	popeq    {r3, r4, r5, pc}         ; 020AB7E4 3880bd08
 	mov      r1, r4                   ; 020AB7E8 0410a0e1
-	bl       Sub_020A75A4             ; 020AB7EC 6cefffeb
+	bl       ActorSub_020A75A4        ; 020AB7EC 6cefffeb
 	pop      {r3, r4, r5, pc}         ; 020AB7F0 3880bde8
 	.word    0x022366E0          ; 020AB7F4
 
 
-Sub_020AB7F8::
+ScriptSub_020AB7F8::
 ; General logic (not yet identified)
 ; arm at 0x020AB7F8, 0x58 bytes
-; calls: TaskFindById, ChrGet, Sub_020A7618
+; calls: TaskFindById, ChrGet, ScriptSub_020A7618
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020AB7F8 38402de9
@@ -235,15 +235,15 @@ Sub_020AB7F8::
 	moveq    r0, #0                   ; 020AB838 0000a003
 	popeq    {r3, r4, r5, pc}         ; 020AB83C 3880bd08
 	mov      r1, r4                   ; 020AB840 0410a0e1
-	bl       Sub_020A7618             ; 020AB844 73efffeb
+	bl       ScriptSub_020A7618       ; 020AB844 73efffeb
 	pop      {r3, r4, r5, pc}         ; 020AB848 3880bde8
 	.word    0x022366E0          ; 020AB84C
 
 
-Sub_020AB850::
+ScriptSub_020AB850::
 ; General logic (not yet identified)
 ; arm at 0x020AB850, 0x78 bytes
-; calls: TaskFindById, Sub_020A7694
+; calls: TaskFindById, ScriptSub_020A7694
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 020AB850 78402de9
@@ -273,16 +273,16 @@ Sub_020AB850::
 	mov      r2, r5                   ; 020AB8AC 0520a0e1
 	mov      r3, r4                   ; 020AB8B0 0430a0e1
 	str      ip, [sp]                 ; 020AB8B4 00c08de5
-	bl       Sub_020A7694             ; 020AB8B8 75efffeb
+	bl       ScriptSub_020A7694       ; 020AB8B8 75efffeb
 	add      sp, sp, #4               ; 020AB8BC 04d08de2
 	pop      {r3, r4, r5, r6, pc}     ; 020AB8C0 7880bde8
 	.word    0x022366E0          ; 020AB8C4
 
 
-Sub_020AB8C8::
+ScriptSub_020AB8C8::
 ; General logic (not yet identified)
 ; arm at 0x020AB8C8, 0x44 bytes
-; calls: TaskFindById, Sub_020A7758
+; calls: TaskFindById, ScriptSub_020A7758
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020AB8C8 10402de9
@@ -300,7 +300,7 @@ Sub_020AB8C8::
 	moveq    r0, #1                   ; 020AB8F4 0100a003
 	popeq    {r4, pc}                 ; 020AB8F8 1080bd08
 	mov      r1, r4                   ; 020AB8FC 0410a0e1
-	bl       Sub_020A7758             ; 020AB900 94efffeb
+	bl       ScriptSub_020A7758       ; 020AB900 94efffeb
 	pop      {r4, pc}                 ; 020AB904 1080bde8
 	.word    0x022366E0          ; 020AB908
 
@@ -494,7 +494,7 @@ Sub_020ABA78::
 CameraSet::
 ; General logic (not yet identified)
 ; arm at 0x020ABB30, 0x64 bytes
-; calls: TaskFindById, Sub_020A6030, Sub_020A6058
+; calls: TaskFindById, CameraSub_020A6030, CameraSub_020A6058
 ; called from 5 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ABB30 70402de9
@@ -516,11 +516,11 @@ CameraSet::
 	mov      r1, r6                   ; 020ABB6C 0610a0e1
 	mov      r2, r5                   ; 020ABB70 0520a0e1
 	bne      .loc_020ABB80            ; 020ABB74 0100001a
-	bl       Sub_020A6030             ; 020ABB78 2ce9ffeb
+	bl       CameraSub_020A6030       ; 020ABB78 2ce9ffeb
 	b        .loc_020ABB88            ; 020ABB7C 010000ea
 .loc_020ABB80:
 	mov      r3, r4                   ; 020ABB80 0430a0e1
-	bl       Sub_020A6058             ; 020ABB84 33e9ffeb
+	bl       CameraSub_020A6058       ; 020ABB84 33e9ffeb
 .loc_020ABB88:
 	mov      r0, #1                   ; 020ABB88 0100a0e3
 	pop      {r4, r5, r6, pc}         ; 020ABB8C 7080bde8
@@ -605,10 +605,10 @@ Sub_020ABC1C::
 	.word    0x022366E0          ; 020ABC5C
 
 
-Sub_020ABC60::
+ScriptSub_020ABC60::
 ; General logic (not yet identified)
 ; arm at 0x020ABC60, 0x64 bytes
-; calls: TaskFindById, Sub_020A9F3C
+; calls: TaskFindById, ScriptSub_020A9F3C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 020ABC60 78402de9
@@ -633,13 +633,13 @@ Sub_020ABC60::
 	ldr      r0, [r0, #0x44]          ; 020ABCA8 440090e5
 	mov      r2, r5                   ; 020ABCAC 0520a0e1
 	mov      r3, r4                   ; 020ABCB0 0430a0e1
-	bl       Sub_020A9F3C             ; 020ABCB4 a0f8ffeb
+	bl       ScriptSub_020A9F3C       ; 020ABCB4 a0f8ffeb
 	add      sp, sp, #4               ; 020ABCB8 04d08de2
 	pop      {r3, r4, r5, r6, pc}     ; 020ABCBC 7880bde8
 	.word    0x022366E0          ; 020ABCC0
 
 
-Sub_020ABCC4::
+ScriptSub_020ABCC4::
 ; General logic (not yet identified)
 ; arm at 0x020ABCC4, 0x50 bytes
 ; calls: TaskFindById, Sub_020A9FE8
@@ -668,7 +668,7 @@ Sub_020ABCC4::
 	.word    0x022366E0          ; 020ABD10
 
 
-Sub_020ABD14::
+ScriptSub_020ABD14::
 ; General logic (not yet identified)
 ; arm at 0x020ABD14, 0x44 bytes
 ; calls: TaskFindById, Sub_020A9FE8
@@ -694,10 +694,10 @@ Sub_020ABD14::
 	.word    0x022366E0          ; 020ABD54
 
 
-Sub_020ABD58::
+ScriptSub_020ABD58::
 ; General logic (not yet identified)
 ; arm at 0x020ABD58, 0x40 bytes
-; calls: TaskFindById, Thunk_020AA088
+; calls: TaskFindById, ScriptSub_020AA088
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020ABD58 10402de9
@@ -714,15 +714,15 @@ Sub_020ABD58::
 	popeq    {r4, pc}                 ; 020ABD80 1080bd08
 	ldr      r0, [r0, #0x44]          ; 020ABD84 440090e5
 	mov      r1, r4                   ; 020ABD88 0410a0e1
-	bl       Thunk_020AA088           ; 020ABD8C bdf8ffeb
+	bl       ScriptSub_020AA088       ; 020ABD8C bdf8ffeb
 	pop      {r4, pc}                 ; 020ABD90 1080bde8
 	.word    0x022366E0          ; 020ABD94
 
 
-Sub_020ABD98::
+ScriptSub_020ABD98::
 ; General logic (not yet identified)
 ; arm at 0x020ABD98, 0x48 bytes
-; calls: TaskFindById, Sub_020A9FA4
+; calls: TaskFindById, ScriptSub_020A9FA4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020ABD98 38402de9
@@ -741,15 +741,15 @@ Sub_020ABD98::
 	ldr      r0, [r0, #0x44]          ; 020ABDC8 440090e5
 	mov      r1, r5                   ; 020ABDCC 0510a0e1
 	mov      r2, r4                   ; 020ABDD0 0420a0e1
-	bl       Sub_020A9FA4             ; 020ABDD4 72f8ffeb
+	bl       ScriptSub_020A9FA4       ; 020ABDD4 72f8ffeb
 	pop      {r3, r4, r5, pc}         ; 020ABDD8 3880bde8
 	.word    0x022366E0          ; 020ABDDC
 
 
-Sub_020ABDE0::
+ScriptSub_020ABDE0::
 ; General logic (not yet identified)
 ; arm at 0x020ABDE0, 0x48 bytes
-; calls: TaskFindById, Sub_020A70D8
+; calls: TaskFindById, ScriptSub_020A70D8
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020ABDE0 38402de9
@@ -768,7 +768,7 @@ Sub_020ABDE0::
 	ldr      r0, [r0, #0x3c]          ; 020ABE10 3c0090e5
 	mov      r1, r5                   ; 020ABE14 0510a0e1
 	mov      r2, r4                   ; 020ABE18 0420a0e1
-	bl       Sub_020A70D8             ; 020ABE1C adecffeb
+	bl       ScriptSub_020A70D8       ; 020ABE1C adecffeb
 	pop      {r3, r4, r5, pc}         ; 020ABE20 3880bde8
 	.word    0x022366E0          ; 020ABE24
 
@@ -1770,7 +1770,7 @@ SpeciesGetInfo::
 ; the attribute/growth class and the first skill; text_record (0x14 bytes)
 ; holds the name message id at +0xE.  See tools/species_table.py.
 ; arm at 0x020AC7D8, 0x30 bytes
-; calls: SpeciesTablesInit, Sub_020AC808, Sub_020AC810
+; calls: SpeciesTablesInit, SpeciesSub_020AC808, SpeciesSub_020AC810
 ; called from 89 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020AC7D8 10402de9
@@ -1782,13 +1782,13 @@ SpeciesGetInfo::
 	bl       SpeciesTablesInit        ; 020AC7F0 470000eb
 .loc_020AC7F4:
 	cmp      r4, #0                   ; 020AC7F4 000054e3
-	blt      Sub_020AC808             ; 020AC7F8 020000ba
+	blt      SpeciesSub_020AC808      ; 020AC7F8 020000ba
 	ldr      r0, [pc, #0x1c]          ; 020AC7FC 1c009fe5
 	cmp      r4, r0                   ; 020AC800 000054e1
-	blt      Sub_020AC810             ; 020AC804 010000ba
+	blt      SpeciesSub_020AC810      ; 020AC804 010000ba
 
 
-Sub_020AC808::
+SpeciesSub_020AC808::
 ; General logic (not yet identified)
 ; arm at 0x020AC808, 0x8 bytes
 ; called from 1 known site(s)
@@ -1797,7 +1797,7 @@ Sub_020AC808::
 	pop      {r4, pc}                 ; 020AC80C 1080bde8
 
 
-Sub_020AC810::
+SpeciesSub_020AC810::
 ; General logic (not yet identified)
 ; arm at 0x020AC810, 0x18 bytes
 ; called from 1 known site(s)
@@ -2614,18 +2614,18 @@ Sub_020AD01C::
 EventFlagSet::
 ; General logic (not yet identified)
 ; arm at 0x020AD05C, 0x18 bytes
-; calls: Sub_020AD074, Sub_020AD07C
+; calls: EventSub_020AD074, EventSub_020AD07C
 ; called from 21 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AD05C 08402de9
 	cmp      r0, #0                   ; 020AD060 000050e3
-	blt      Sub_020AD074             ; 020AD064 020000ba
+	blt      EventSub_020AD074        ; 020AD064 020000ba
 	ldr      r1, [pc, #0x24]          ; 020AD068 24109fe5
 	cmp      r0, r1                   ; 020AD06C 010050e1
-	blt      Sub_020AD07C             ; 020AD070 010000ba
+	blt      EventSub_020AD07C        ; 020AD070 010000ba
 
 
-Sub_020AD074::
+EventSub_020AD074::
 ; General logic (not yet identified)
 ; arm at 0x020AD074, 0x8 bytes
 ; called from 1 known site(s)
@@ -2634,10 +2634,10 @@ Sub_020AD074::
 	pop      {r3, pc}                 ; 020AD078 0880bde8
 
 
-Sub_020AD07C::
+EventSub_020AD07C::
 ; General logic (not yet identified)
 ; arm at 0x020AD07C, 0x20 bytes
-; calls: Sub_02089FB4
+; calls: EventSub_02089FB4
 ; called from 1 known site(s)
 	.arm
 	; ptr 0x02159540
@@ -2645,7 +2645,7 @@ Sub_020AD07C::
 	ldr      r1, [r1]                 ; 020AD080 001091e5
 	add      r1, r1, #0x1bc           ; 020AD084 6f1f81e2
 	add      r1, r1, #0x1400          ; 020AD088 051b81e2
-	bl       Sub_02089FB4             ; 020AD08C c873ffeb
+	bl       EventSub_02089FB4        ; 020AD08C c873ffeb
 	pop      {r3, pc}                 ; 020AD090 0880bde8
 	.word    0x00001388          ; 020AD094
 	.word    0x02159540          ; 020AD098
@@ -2654,18 +2654,18 @@ Sub_020AD07C::
 EventFlagClear::
 ; General logic (not yet identified)
 ; arm at 0x020AD09C, 0x18 bytes
-; calls: Sub_020AD0B4, Sub_020AD0BC
+; calls: EventSub_020AD0B4, EventSub_020AD0BC
 ; called from 16 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AD09C 08402de9
 	cmp      r0, #0                   ; 020AD0A0 000050e3
-	blt      Sub_020AD0B4             ; 020AD0A4 020000ba
+	blt      EventSub_020AD0B4        ; 020AD0A4 020000ba
 	ldr      r1, [pc, #0x24]          ; 020AD0A8 24109fe5
 	cmp      r0, r1                   ; 020AD0AC 010050e1
-	blt      Sub_020AD0BC             ; 020AD0B0 010000ba
+	blt      EventSub_020AD0BC        ; 020AD0B0 010000ba
 
 
-Sub_020AD0B4::
+EventSub_020AD0B4::
 ; General logic (not yet identified)
 ; arm at 0x020AD0B4, 0x8 bytes
 ; called from 1 known site(s)
@@ -2674,7 +2674,7 @@ Sub_020AD0B4::
 	pop      {r3, pc}                 ; 020AD0B8 0880bde8
 
 
-Sub_020AD0BC::
+EventSub_020AD0BC::
 ; General logic (not yet identified)
 ; arm at 0x020AD0BC, 0x20 bytes
 ; calls: Sub_0208A004
@@ -2694,18 +2694,18 @@ Sub_020AD0BC::
 EventFlagTest::
 ; General logic (not yet identified)
 ; arm at 0x020AD0DC, 0x18 bytes
-; calls: Sub_020AD0F4, Sub_020AD0FC
+; calls: EventSub_020AD0F4, EventSub_020AD0FC
 ; called from 41 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AD0DC 08402de9
 	cmp      r0, #0                   ; 020AD0E0 000050e3
-	blt      Sub_020AD0F4             ; 020AD0E4 020000ba
+	blt      EventSub_020AD0F4        ; 020AD0E4 020000ba
 	ldr      r1, [pc, #0x24]          ; 020AD0E8 24109fe5
 	cmp      r0, r1                   ; 020AD0EC 010050e1
-	blt      Sub_020AD0FC             ; 020AD0F0 010000ba
+	blt      EventSub_020AD0FC        ; 020AD0F0 010000ba
 
 
-Sub_020AD0F4::
+EventSub_020AD0F4::
 ; General logic (not yet identified)
 ; arm at 0x020AD0F4, 0x8 bytes
 ; called from 1 known site(s)
@@ -2714,7 +2714,7 @@ Sub_020AD0F4::
 	pop      {r3, pc}                 ; 020AD0F8 0880bde8
 
 
-Sub_020AD0FC::
+EventSub_020AD0FC::
 ; General logic (not yet identified)
 ; arm at 0x020AD0FC, 0x20 bytes
 ; calls: BitsetTest
@@ -3056,7 +3056,7 @@ Sub_020AD3BC::
 	.word    0x020B1738          ; 020AD3DC
 
 
-Sub_020AD3E0::
+ScriptSub_020AD3E0::
 ; General logic (not yet identified)
 ; arm at 0x020AD3E0, 0x48 bytes
 ; calls: Sub_020AD3AC, Sub_020AD49C
@@ -3092,7 +3092,7 @@ InventoryAddItem::
 ; save +0x2AF0) and returns the new count.  The battle result screen uses it
 ; for item drops.
 ; arm at 0x020AD428, 0x74 bytes
-; calls: Sub_020AD3AC, Sub_020B1864
+; calls: Sub_020AD3AC, InventorySub_020B1864
 ; called from 8 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020AD428 70402de9
@@ -3107,7 +3107,7 @@ InventoryAddItem::
 	add      r0, r0, #0xaf0           ; 020AD448 af0e80e2
 	mov      r2, r6                   ; 020AD44C 0620a0e1
 	add      r0, r0, #0x2000          ; 020AD450 020a80e2
-	bl       Sub_020B1864             ; 020AD454 021100eb
+	bl       InventorySub_020B1864    ; 020AD454 021100eb
 	sub      r1, r5, #1               ; 020AD458 011045e2
 	.thumb
 .loc_020AD45C:
@@ -3691,7 +3691,7 @@ Sub_020AD930::
 	.word    0x00000465          ; 020AD9A0
 
 
-Sub_020AD9A4::
+ScriptSub_020AD9A4::
 ; Leaf function (calls nothing)
 ; arm at 0x020AD9A4, 0x18 bytes
 ; called from 1 known site(s)
@@ -3705,7 +3705,7 @@ Sub_020AD9A4::
 	.word    0x02159540          ; 020AD9B8
 
 
-Sub_020AD9BC::
+ScriptSub_020AD9BC::
 ; Leaf function (calls nothing)
 ; arm at 0x020AD9BC, 0x50 bytes
 ; called from 1 known site(s)
@@ -3734,7 +3734,7 @@ Sub_020AD9BC::
 	.word    0x000003E7          ; 020ADA08
 
 
-Sub_020ADA0C::
+MsgSub_020ADA0C::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADA0C, 0x1C bytes
 ; called from 1 known site(s)
@@ -4326,7 +4326,7 @@ PartyCreateDigimon::
 ; uid in r0:r1, or 0 when the pool (40 slots) is full.  Called by script op
 ; 143 and by overlay 0.
 ; arm at 0x020ADF08, 0x180 bytes
-; calls: SpeciesGetInfo, DigimonPoolFindFree, DigimonPoolGet, DigimonInitRecord, Sub_020AE088
+; calls: SpeciesGetInfo, DigimonPoolFindFree, DigimonPoolGet, DigimonInitRecord, PartySub_020AE088
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020ADF08 f8432de9
@@ -4384,7 +4384,7 @@ PartyCreateDigimon::
 	cmp      r4, #1                   ; 020ADFCC 010054e3
 	orr      r0, r0, #0x40            ; 020ADFD0 400080e3
 	str      r0, [r8, #0x24]          ; 020ADFD4 240088e5
-	ble      Sub_020AE088             ; 020ADFD8 2a0000da
+	ble      PartySub_020AE088        ; 020ADFD8 2a0000da
 	ldrsb    r0, [r8, #0x3d]          ; 020ADFDC dd03d8e1
 	mov      r1, r4                   ; 020ADFE0 0410a0e1
 	cmp      r0, r4                   ; 020ADFE4 040050e1
@@ -4432,7 +4432,7 @@ PartyCreateDigimon::
 	.word    0xE5C87021          ; 020AE084
 
 
-Sub_020AE088::
+PartySub_020AE088::
 ; General logic (not yet identified)
 ; arm at 0x020AE088, 0x24 bytes
 ; calls: Sub_020AE72C, Sub_020AE7AC
@@ -4453,7 +4453,7 @@ DigimonRelease::
 ; digimon_release(slot): removes the Digimon in the given pool slot from the
 ; party/farm lists and clears its 0x78-byte record.  Returns 1 on success.
 ; arm at 0x020AE0AC, 0x70 bytes
-; calls: DigimonPoolGet, DigimonUidValid, Sub_020AE314, Sub_020AE918, Sub_020AEC58, Sub_020AED28, Sub_020B04D4
+; calls: DigimonPoolGet, DigimonUidValid, DigimonSub_020AE314, Sub_020AE918, Sub_020AEC58, Sub_020AED28, DigimonSub_020B04D4
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020AE0AC 38402de9
@@ -4472,7 +4472,7 @@ DigimonRelease::
 	mov      r4, #0                   ; 020AE0DC 0040a0e3
 	mov      r2, r4                   ; 020AE0E0 0420a0e1
 	ldm      r5, {r0, r1}             ; 020AE0E4 030095e8
-	bl       Sub_020AE314             ; 020AE0E8 890000eb
+	bl       DigimonSub_020AE314      ; 020AE0E8 890000eb
 	sub      r0, r4, #1               ; 020AE0EC 010044e2
 	ldm      r5, {r1, r2}             ; 020AE0F0 060095e8
 	bl       Sub_020AE918             ; 020AE0F4 070200eb
@@ -4481,7 +4481,7 @@ DigimonRelease::
 	ldm      r5, {r0, r1}             ; 020AE100 030095e8
 	bl       Sub_020AED28             ; 020AE104 070300eb
 	mov      r0, r5                   ; 020AE108 0500a0e1
-	bl       Sub_020B04D4             ; 020AE10C f00800eb
+	bl       DigimonSub_020B04D4      ; 020AE10C f00800eb
 	mov      r0, #1                   ; 020AE110 0100a0e3
 	pop      {r3, r4, r5, pc}         ; 020AE114 3880bde8
 	.word    0x02159540          ; 020AE118
@@ -4721,10 +4721,10 @@ Sub_020AE29C::
 	.word    0x02159540          ; 020AE310
 
 
-Sub_020AE314::
+DigimonSub_020AE314::
 ; General logic (not yet identified)
 ; arm at 0x020AE314, 0x58 bytes
-; calls: Sub_020AFAE8, DigimonFindByUid
+; calls: DigimonSub_020AFAE8, DigimonFindByUid
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020AE314 38402de9
@@ -4737,7 +4737,7 @@ Sub_020AE314::
 	mov      r1, r5                   ; 020AE32C 0510a0e1
 	mov      r2, r4                   ; 020AE330 0420a0e1
 	add      r0, r0, #0x3ac           ; 020AE334 eb0f80e2
-	bl       Sub_020AFAE8             ; 020AE338 ea0500eb
+	bl       DigimonSub_020AFAE8      ; 020AE338 ea0500eb
 	cmp      r0, #0                   ; 020AE33C 000050e3
 	moveq    r0, #0                   ; 020AE340 0000a003
 	popeq    {r3, r4, r5, pc}         ; 020AE344 3880bd08
@@ -5297,7 +5297,7 @@ Sub_020AE81C::
 	.word    0x020EA814          ; 020AE838
 
 
-Sub_020AE83C::
+ScriptSub_020AE83C::
 ; Leaf function (calls nothing)
 ; arm at 0x020AE83C, 0x20 bytes
 ; called from 1 known site(s)
@@ -5626,7 +5626,7 @@ Sub_020AEAE0::
 	.word    0x02159540          ; 020AEAEC
 
 
-Sub_020AEAF0::
+ScriptSub_020AEAF0::
 ; General logic (not yet identified)
 ; arm at 0x020AEAF0, 0x1C bytes
 ; calls: DigimonFindByUid
@@ -5658,7 +5658,7 @@ Sub_020AEB0C::
 	pop      {r4, pc}                 ; 020AEB2C 1080bde8
 
 
-Sub_020AEB30::
+ScriptSub_020AEB30::
 ; General logic (not yet identified)
 ; arm at 0x020AEB30, 0x18 bytes
 ; calls: DigimonFindByUid
@@ -5672,7 +5672,7 @@ Sub_020AEB30::
 	pop      {r4, pc}                 ; 020AEB44 1080bde8
 
 
-Sub_020AEB48::
+ScriptSub_020AEB48::
 ; Leaf function (calls nothing)
 ; arm at 0x020AEB48, 0x28 bytes
 ; called from 1 known site(s)
@@ -5729,7 +5729,7 @@ Sub_020AEB94::
 	.word    0x020EAB44          ; 020AEBB8
 
 
-Sub_020AEBBC::
+ScriptSub_020AEBBC::
 ; Leaf function (calls nothing)
 ; arm at 0x020AEBBC, 0x28 bytes
 ; called from 1 known site(s)
@@ -6342,7 +6342,7 @@ Thunk_020AF0C0::
 	.word    0x020AFE08          ; 020AF194
 
 
-Sub_020AF198::
+ScriptSub_020AF198::
 ; Leaf function (calls nothing)
 ; arm at 0x020AF198, 0x24 bytes
 ; called from 1 known site(s)

@@ -1608,7 +1608,7 @@ Sub_02022B4C::
 	.word    0x0211BD08          ; 02022B74
 
 
-Thunk_02022B78::
+GamespySub_02022B78::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02022B78, 0xC bytes
 ; called from 1 known site(s)

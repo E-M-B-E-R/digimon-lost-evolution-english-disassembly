@@ -7,7 +7,7 @@
 Sub_0204CDA8::
 ; Contains a loop
 ; arm at 0x0204CDA8, 0x250 bytes
-; calls: Sub_02035E3C, Sub_0204CB2C, Sub_02035434, Sub_0204CAD4
+; calls: Sub_02035E3C, Gamespy_0204CB2C, Sub_02035434, Sub_0204CAD4
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0204CDA8 f04f2de9
@@ -108,7 +108,7 @@ Sub_0204CDA8::
 	mov      r0, sl                   ; 0204CF00 0a00a0e1
 	mov      r1, sb                   ; 0204CF04 0910a0e1
 	mov      r2, r7                   ; 0204CF08 0720a0e1
-	bl       Sub_0204CB2C             ; 0204CF0C 06ffffeb
+	bl       Gamespy_0204CB2C         ; 0204CF0C 06ffffeb
 	cmp      r0, #1                   ; 0204CF10 010050e3
 	bne      .loc_0204CF68            ; 0204CF14 1300001a
 	mov      r6, #8                   ; 0204CF18 0860a0e3
@@ -129,7 +129,7 @@ Sub_0204CDA8::
 	mov      r0, sl                   ; 0204CF50 0a00a0e1
 	mov      r1, sb                   ; 0204CF54 0910a0e1
 	mov      r2, r7                   ; 0204CF58 0720a0e1
-	bl       Sub_0204CB2C             ; 0204CF5C f2feffeb
+	bl       Gamespy_0204CB2C         ; 0204CF5C f2feffeb
 	cmp      r0, #1                   ; 0204CF60 010050e3
 	beq      .loc_0204CF20            ; 0204CF64 edffff0a
 .loc_0204CF68:

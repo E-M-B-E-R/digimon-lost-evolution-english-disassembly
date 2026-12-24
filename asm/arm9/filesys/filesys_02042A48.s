@@ -4,10 +4,10 @@
 	.text
 
 
-Filesys_02042A48::
+Gamespy_02042A48::
 ; References strings: "\gamename\" | "\final\" | "There was an error reading from the serv"
 ; arm at 0x02042A48, 0x10C bytes, class: filesys
-; calls: TextDrawCstr, Sub_0203B3B0, Sub_02044AC8, Sub_0203B9A8, Timer_020358B4, Filesys_02042B54
+; calls: TextDrawCstr, GamespySub_0203B3B0, Sub_02044AC8, Sub_0203B9A8, Timer_020358B4, Gamespy_02042B54
 ; called from 1 known site(s)
 	.arm
 	; string "\gamename\"
@@ -36,7 +36,7 @@ Filesys_02042A48::
 	add      r3, sp, #0x74            ; 02042A98 74308de2
 	mov      r0, r5                   ; 02042A9C 0500a0e1
 	add      r2, r4, #8               ; 02042AA0 082084e2
-	bl       Sub_0203B3B0             ; 02042AA4 41e2ffeb
+	bl       GamespySub_0203B3B0      ; 02042AA4 41e2ffeb
 	cmp      r0, #0                   ; 02042AA8 000050e3
 	beq      .loc_02042AF4            ; 02042AAC 1000000a
 	cmp      r0, #3                   ; 02042AB0 030050e3
@@ -62,13 +62,13 @@ Filesys_02042A48::
 	mov      r6, #3                   ; 02042AF8 0360a0e3
 	ldr      r0, [r0, #8]             ; 02042AFC 080090e5
 	cmp      r0, #0                   ; 02042B00 000050e3
-	beq      Filesys_02042B54         ; 02042B04 1200000a
+	beq      Gamespy_02042B54         ; 02042B04 1200000a
 	bl       Timer_020358B4           ; 02042B08 69cbffeb
 	ldr      r2, [r4, #0x148]         ; 02042B0C 482194e5
 	ldr      r1, [pc, #0x3f4]         ; 02042B10 f4139fe5
 	sub      r0, r0, r2               ; 02042B14 020040e0
 	cmp      r0, r1                   ; 02042B18 010050e1
-	bls      Filesys_02042B54         ; 02042B1C 0c00009a
+	bls      Gamespy_02042B54         ; 02042B1C 0c00009a
 	ldr      r1, [pc, #0x3e8]         ; 02042B20 e8139fe5
 	; string "The search timed out"
 	ldr      r2, [pc, #0x3e8]         ; 02042B24 e8239fe5
@@ -85,7 +85,7 @@ Filesys_02042A48::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02042B50 f88fbde8
 
 
-Filesys_02042B54::
+Gamespy_02042B54::
 ; References strings: "\final\" | "bsrdone" | "more"
 ; Uses multiply instructions
 ; Contains a loop
@@ -660,7 +660,7 @@ Filesys_02042B54::
 	ldr      r0, [sb, #0x38]          ; 020432B8 380099e5
 	add      r0, r0, #1               ; 020432BC 010080e2
 	str      r0, [sb, #0x38]          ; 020432C0 380089e5
-	b        Filesys_020433C8         ; 020432C4 3f0000ea
+	b        GamespySub_020433C8      ; 020432C4 3f0000ea
 .loc_020432C8:
 	; string "uniquenick"
 	ldr      r1, [pc, #-0x318]        ; 020432C8 18131fe5
@@ -670,7 +670,7 @@ Filesys_02042B54::
 	bne      .loc_02043378            ; 020432D8 2600001a
 	ldr      r0, [sb, #0x38]          ; 020432DC 380099e5
 	cmp      r0, #0                   ; 020432E0 000050e3
-	ble      Filesys_020433C8         ; 020432E4 370000da
+	ble      GamespySub_020433C8      ; 020432E4 370000da
 	lsl      r1, r0, #2               ; 020432E8 0011a0e1
 	ldr      r0, [sb, #0x40]          ; 020432EC 400099e5
 	bl       Sub_02035FCC             ; 020432F0 35cbffeb
@@ -710,7 +710,7 @@ Filesys_02042B54::
 	add      r0, r3, r0, lsl #2       ; 02043368 000183e0
 	ldr      r0, [r0, #-4]            ; 0204336C 040010e5
 	bl       Sub_020446D4             ; 02043370 d70400eb
-	b        Filesys_020433C8         ; 02043374 130000ea
+	b        GamespySub_020433C8      ; 02043374 130000ea
 .loc_02043378:
 	; string "ndone"
 	ldr      r1, [pc, #0xe94]         ; 02043378 941e9fe5
@@ -718,7 +718,7 @@ Filesys_02042B54::
 	bl       Sub_0201EB5C             ; 02043380 f56dffeb
 	cmp      r0, #0                   ; 02043384 000050e3
 	moveq    fp, #1                   ; 02043388 01b0a003
-	beq      Filesys_020433C8         ; 0204338C 0d00000a
+	beq      GamespySub_020433C8      ; 0204338C 0d00000a
 	mov      r6, #1                   ; 02043390 0160a0e3
 	; string "Error reading from the search server."
 	ldr      r2, [pc, #-0x3d4]        ; 02043394 d4231fe5
@@ -736,7 +736,7 @@ Filesys_02042B54::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020433C4 f88fbde8
 
 
-Filesys_020433C8::
+GamespySub_020433C8::
 ; References strings: "Out of memory." | "psrdone" | "status"
 ; Uses multiply instructions
 ; Contains a loop
@@ -6111,7 +6111,7 @@ Sub_0204719C::
 	.word    0x0204718C          ; 020471D8
 
 
-Sub_020471DC::
+UdpSub_020471DC::
 ; Leaf function (calls nothing)
 ; arm at 0x020471DC, 0x28 bytes
 ; called from 2 known site(s)
@@ -6128,7 +6128,7 @@ Sub_020471DC::
 	bx       lr                       ; 02047200 1eff2fe1
 
 
-Thunk_02047204::
+UdpSub_02047204::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02047204, 0x8 bytes
 ; called from 11 known site(s)
@@ -6137,7 +6137,7 @@ Thunk_02047204::
 	bx       lr                       ; 02047208 1eff2fe1
 
 
-Thunk_0204720C::
+UdpSub_0204720C::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0204720C, 0x8 bytes
 ; called from 11 known site(s)
@@ -6146,7 +6146,7 @@ Thunk_0204720C::
 	bx       lr                       ; 02047210 1eff2fe1
 
 
-Thunk_02047214::
+UdpSub_02047214::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02047214, 0x8 bytes
 ; called from 1 known site(s)
@@ -6164,7 +6164,7 @@ Thunk_0204721C::
 	bx       lr                       ; 02047220 1eff2fe1
 
 
-Thunk_02047224::
+UdpSub_02047224::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02047224, 0x8 bytes
 ; called from 1 known site(s)

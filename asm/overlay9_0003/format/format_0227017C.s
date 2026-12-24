@@ -7,7 +7,7 @@
 NetStepMatch::
 ; References strings: "mat step=%d"
 ; arm at 0x0227017C, 0x130 bytes, class: format
-; calls: Sub_0227059C, Sub_02266FA8, Sub_02272BC4
+; calls: NetSub_0227059C, Sub_02266FA8, NetSub_02272BC4
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0227017C 38402de9
@@ -50,7 +50,7 @@ NetStepMatch::
 .loc_02270200:
 	add      r0, r5, #0x24            ; 02270200 240085e2
 	mov      r1, #1                   ; 02270204 0110a0e3
-	bl       Sub_0227059C             ; 02270208 e30000eb
+	bl       NetSub_0227059C          ; 02270208 e30000eb
 	rsb      r0, r4, #0x460           ; 0227020C 460e64e2
 	str      r0, [r5, #0x20]          ; 02270210 200085e5
 	pop      {r3, r4, r5, pc}         ; 02270214 3880bde8
@@ -68,7 +68,7 @@ NetStepMatch::
 .loc_02270240:
 	ldr      r1, [r5, #0x28]          ; 02270240 281095e5
 	add      r0, r5, #0x24            ; 02270244 240085e2
-	bl       Sub_02272BC4             ; 02270248 5d0a00eb
+	bl       NetSub_02272BC4          ; 02270248 5d0a00eb
 	add      r0, r4, #0x820           ; 0227024C 820e84e2
 	str      r0, [r5, #0x20]          ; 02270250 200085e5
 	pop      {r3, r4, r5, pc}         ; 02270254 3880bde8
@@ -122,7 +122,7 @@ Format_022702AC::
 NetStepExchange::
 ; References strings: "exc step=%d"
 ; arm at 0x022702DC, 0x108 bytes, class: format
-; calls: Sub_0227059C, Sub_02266FA8
+; calls: NetSub_0227059C, Sub_02266FA8
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 022702DC 38402de9
@@ -165,7 +165,7 @@ NetStepExchange::
 .loc_02270360:
 	add      r0, r4, #0x20            ; 02270360 200084e2
 	mov      r1, #2                   ; 02270364 0210a0e3
-	bl       Sub_0227059C             ; 02270368 8b0000eb
+	bl       NetSub_0227059C          ; 02270368 8b0000eb
 	rsb      r0, r5, #0x460           ; 0227036C 460e65e2
 	str      r0, [r4, #0x24]          ; 02270370 240084e5
 	pop      {r3, r4, r5, pc}         ; 02270374 3880bde8
@@ -235,7 +235,7 @@ Format_022703E4::
 NetStepTng::
 ; References strings: "tng step=%d"
 ; arm at 0x02270434, 0x168 bytes, class: format
-; calls: Sub_0227059C, Sub_02266FA8
+; calls: NetSub_0227059C, Sub_02266FA8
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02270434 38402de9
@@ -286,7 +286,7 @@ NetStepTng::
 .loc_022704D4:
 	ldr      r1, [r4, #0x28]          ; 022704D4 281094e5
 	add      r0, r4, #0x2c            ; 022704D8 2c0084e2
-	bl       Sub_0227059C             ; 022704DC 2e0000eb
+	bl       NetSub_0227059C          ; 022704DC 2e0000eb
 	rsb      r0, r5, #0x460           ; 022704E0 460e65e2
 	str      r0, [r4, #0x24]          ; 022704E4 240084e5
 	pop      {r3, r4, r5, pc}         ; 022704E8 3880bde8

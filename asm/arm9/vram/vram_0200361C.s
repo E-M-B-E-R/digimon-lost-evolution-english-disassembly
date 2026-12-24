@@ -7553,7 +7553,7 @@ Sub_02007F74::
 MiCpuFill8::
 ; General logic (not yet identified)
 ; arm at 0x02007F88, 0x60 bytes
-; calls: Sub_02007FFC
+; calls: MiSub_02007FFC
 ; called from 219 known site(s)
 	.arm
 	cmp      r2, #0                   ; 02007F88 000052e3
@@ -7569,7 +7569,7 @@ MiCpuFill8::
 	bxeq     lr                       ; 02007FB0 1eff2f01
 .loc_02007FB4:
 	cmp      r2, #2                   ; 02007FB4 020052e3
-	blo      Sub_02007FFC             ; 02007FB8 0f00003a
+	blo      MiSub_02007FFC           ; 02007FB8 0f00003a
 	orr      r1, r1, r1, lsl #8       ; 02007FBC 011481e1
 	tst      r0, #2                   ; 02007FC0 020010e3
 	beq      .loc_02007FD4            ; 02007FC4 0200000a
@@ -7598,7 +7598,7 @@ Sub_02007FE8::
 	strhne   r1, [r0], #2             ; 02007FF8 b210c010
 
 
-Sub_02007FFC::
+MiSub_02007FFC::
 ; Leaf function (calls nothing)
 ; arm at 0x02007FFC, 0x20 bytes
 ; called from 1 known site(s)
@@ -7699,7 +7699,7 @@ Sub_020080E4::
 MiCpuCopy8::
 ; Contains a loop
 ; arm at 0x02008100, 0x78 bytes
-; calls: Sub_02008178
+; calls: MiSub_02008178
 ; called from 140 known site(s)
 	.arm
 	cmp      r2, #0                   ; 02008100 000052e3
@@ -7726,7 +7726,7 @@ MiCpuCopy8::
 	ldrh     ip, [r0], #2             ; 02008150 b2c0d0e0
 	lsr      r3, ip, #8               ; 02008154 2c34a0e1
 	subs     r2, r2, #2               ; 02008158 022052e2
-	blo      Sub_02008178             ; 0200815C 0500003a
+	blo      MiSub_02008178           ; 0200815C 0500003a
 .loc_02008160:
 	ldrh     ip, [r0], #2             ; 02008160 b2c0d0e0
 	orr      ip, r3, ip, lsl #8       ; 02008164 0cc483e1
@@ -7736,7 +7736,7 @@ MiCpuCopy8::
 	bhs      .loc_02008160            ; 02008174 f9ffff2a
 
 
-Sub_02008178::
+MiSub_02008178::
 ; Leaf function (calls nothing)
 ; arm at 0x02008178, 0x34 bytes
 ; called from 1 known site(s)

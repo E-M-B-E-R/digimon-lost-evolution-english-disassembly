@@ -5949,7 +5949,7 @@ Sub_02251D24::
 	str      r1, [r4, #0x1c]          ; 02251EC4 1c1084e5
 	bl       Sub_02252A04             ; 02251EC8 cd0200eb
 	bl       Sub_02252C90             ; 02251ECC 6f0300eb
-	bl       Sub_020AE83C             ; 02251ED0 5972f9eb
+	bl       ScriptSub_020AE83C       ; 02251ED0 5972f9eb
 	ldr      r0, [r6]                 ; 02251ED4 000096e5
 	ldr      r1, [r0, #0x20]          ; 02251ED8 201090e5
 	add      r0, r1, #0x400           ; 02251EDC 010b81e2
@@ -6111,7 +6111,7 @@ Sub_02251D24::
 	ldrsh    r0, [r0, #0x44]          ; 0225212C f404d0e1
 	lsl      r1, r1, #0x18            ; 02252130 011ca0e1
 	asr      r1, r1, #0x18            ; 02252134 411ca0e1
-	bl       Sub_020AEB48             ; 02252138 8272f9eb
+	bl       ScriptSub_020AEB48       ; 02252138 8272f9eb
 	ldr      r0, [r6]                 ; 0225213C 000096e5
 	mov      r1, r8                   ; 02252140 0810a0e1
 	ldr      r0, [r0, #0x20]          ; 02252144 200090e5
@@ -6312,7 +6312,7 @@ Sub_02251D24::
 	ldrsh    r0, [r0, #0x44]          ; 02252428 f404d0e1
 	lsl      r1, r1, #0x18            ; 0225242C 011ca0e1
 	asr      r1, r1, #0x18            ; 02252430 411ca0e1
-	bl       Sub_020AEBBC             ; 02252434 e071f9eb
+	bl       ScriptSub_020AEBBC       ; 02252434 e071f9eb
 	ldr      r0, [r6]                 ; 02252438 000096e5
 	mov      r1, #1                   ; 0225243C 0110a0e3
 	ldr      r0, [r0, #0x20]          ; 02252440 200090e5
@@ -7762,7 +7762,7 @@ Sub_02253508::
 	ldr      r0, [r8, #0x44]          ; 022535CC 440098e5
 	mov      r3, r4                   ; 022535D0 0430a0e1
 	add      r1, r1, r7               ; 022535D4 071081e0
-	bl       Math_0208511C            ; 022535D8 cfc6f8eb
+	bl       ScriptSub_0208511C       ; 022535D8 cfc6f8eb
 	ldr      r0, [r8, #0x48]          ; 022535DC 480098e5
 	mov      r1, r5                   ; 022535E0 0510a0e1
 	bl       ObjFlagsClear            ; 022535E4 b0c6f8eb
@@ -7786,7 +7786,7 @@ Sub_02253508::
 	ldr      r0, [r8, #0x48]          ; 0225362C 480098e5
 	add      r1, r7, r1               ; 02253630 011087e0
 	add      r2, r4, r2               ; 02253634 022084e0
-	bl       Math_0208511C            ; 02253638 b7c6f8eb
+	bl       ScriptSub_0208511C       ; 02253638 b7c6f8eb
 	mov      r5, #0                   ; 0225363C 0050a0e3
 	mov      r4, #2                   ; 02253640 0240a0e3
 	mov      sl, #0x2000              ; 02253644 02aaa0e3
@@ -7829,7 +7829,7 @@ Sub_0225364C::
 	add      r1, r1, lr               ; 022536B8 0e1081e0
 	add      r2, ip, r2               ; 022536BC 02208ce0
 	add      r1, r7, r1               ; 022536C0 011087e0
-	bl       Math_0208511C            ; 022536C4 94c6f8eb
+	bl       ScriptSub_0208511C       ; 022536C4 94c6f8eb
 .loc_022536C8:
 	add      r5, r5, #1               ; 022536C8 015085e2
 	cmp      r5, #3                   ; 022536CC 030055e3
@@ -8945,7 +8945,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 0225431C 030084e8
 	ldm      ip, {r1, r2, r3}         ; 02254320 0e009ce8
 	mov      r0, #0x20                ; 02254324 2000a0e3
-	bl       Sub_02097930             ; 02254328 800df9eb
+	bl       ScriptSub_02097930       ; 02254328 800df9eb
 	mov      r0, #0xc8                ; 0225432C c800a0e3
 	add      sp, sp, #0x34            ; 02254330 34d08de2
 	str      r0, [r6, #0x20]          ; 02254334 200086e5
@@ -8969,7 +8969,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 02254370 030084e8
 	ldm      ip, {r1, r2, r3}         ; 02254374 0e009ce8
 	mov      r0, #0x20                ; 02254378 2000a0e3
-	bl       Sub_02097930             ; 0225437C 6b0df9eb
+	bl       ScriptSub_02097930       ; 0225437C 6b0df9eb
 	mov      r0, #0xc8                ; 02254380 c800a0e3
 	add      sp, sp, #0x34            ; 02254384 34d08de2
 	str      r0, [r6, #0x20]          ; 02254388 200086e5
@@ -9089,7 +9089,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 02254520 030084e8
 	mov      r0, #0x20                ; 02254524 2000a0e3
 	ldm      ip, {r1, r2, r3}         ; 02254528 0e009ce8
-	bl       Sub_02097930             ; 0225452C ff0cf9eb
+	bl       ScriptSub_02097930       ; 0225452C ff0cf9eb
 	ldr      r0, [r6, #0x1c]          ; 02254530 1c0096e5
 	add      sp, sp, #0x34            ; 02254534 34d08de2
 	add      r0, r0, #1               ; 02254538 010080e2
@@ -9114,7 +9114,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 02254578 030084e8
 	mov      r0, #0x20                ; 0225457C 2000a0e3
 	ldm      ip, {r1, r2, r3}         ; 02254580 0e009ce8
-	bl       Sub_02097930             ; 02254584 e90cf9eb
+	bl       ScriptSub_02097930       ; 02254584 e90cf9eb
 	ldr      r0, [r6, #0x1c]          ; 02254588 1c0096e5
 	add      sp, sp, #0x34            ; 0225458C 34d08de2
 	add      r0, r0, #1               ; 02254590 010080e2
@@ -9381,7 +9381,7 @@ Sub_022546E4::
 	mov      r1, r7                   ; 02254900 0710a0e1
 	bl       ObjFlagsSet              ; 02254904 dec1f8eb
 	mov      r0, #0xd2                ; 02254908 d200a0e3
-	bl       Sub_0208BE60             ; 0225490C 53ddf8eb
+	bl       ScriptSub_0208BE60       ; 0225490C 53ddf8eb
 	mov      r0, #0xc8                ; 02254910 c800a0e3
 	add      sp, sp, #0x68            ; 02254914 68d08de2
 	str      r0, [sl, #0x20]          ; 02254918 20008ae5
@@ -9400,7 +9400,7 @@ Sub_022546E4::
 	mov      r7, #0x20                ; 02254944 2070a0e3
 	ldm      r6, {r1, r2, r3}         ; 02254948 0e0096e8
 	mov      r0, r7                   ; 0225494C 0700a0e1
-	bl       Sub_02097930             ; 02254950 f60bf9eb
+	bl       ScriptSub_02097930       ; 02254950 f60bf9eb
 	add      r0, sl, #0x6c            ; 02254954 6c008ae2
 	sub      r6, sp, #0xc             ; 02254958 0c604de2
 	; ptr 0x02260A78
@@ -9413,7 +9413,7 @@ Sub_022546E4::
 	stm      r4, {r0, r1}             ; 02254974 030084e8
 	mov      r0, r7                   ; 02254978 0700a0e1
 	ldm      r6, {r1, r2, r3}         ; 0225497C 0e0096e8
-	bl       Sub_02097930             ; 02254980 ea0bf9eb
+	bl       ScriptSub_02097930       ; 02254980 ea0bf9eb
 	mov      r0, #0xd0                ; 02254984 d000a0e3
 	bl       Sub_0208C1D4             ; 02254988 11def8eb
 	mov      r0, #0xd1                ; 0225498C d100a0e3
@@ -9439,7 +9439,7 @@ Sub_022546E4::
 	mov      r7, #0x10                ; 022549D4 1070a0e3
 	ldm      r6, {r1, r2, r3}         ; 022549D8 0e0096e8
 	mov      r0, r7                   ; 022549DC 0700a0e1
-	bl       Sub_02097930             ; 022549E0 d20bf9eb
+	bl       ScriptSub_02097930       ; 022549E0 d20bf9eb
 	add      r0, sl, #0x6c            ; 022549E4 6c008ae2
 	sub      r6, sp, #0xc             ; 022549E8 0c604de2
 	; ptr 0x02260A90
@@ -9452,7 +9452,7 @@ Sub_022546E4::
 	stm      r4, {r0, r1}             ; 02254A04 030084e8
 	mov      r0, r7                   ; 02254A08 0700a0e1
 	ldm      r6, {r1, r2, r3}         ; 02254A0C 0e0096e8
-	bl       Sub_02097930             ; 02254A10 c60bf9eb
+	bl       ScriptSub_02097930       ; 02254A10 c60bf9eb
 	mov      r0, #0xd0                ; 02254A14 d000a0e3
 	bl       Sub_0208C1D4             ; 02254A18 edddf8eb
 	mov      r0, #0xd2                ; 02254A1C d200a0e3
@@ -10173,7 +10173,7 @@ Sub_022551A4::
 	stm      ip, {r0, r1}             ; 022552AC 03008ce8
 	mov      r0, r8                   ; 022552B0 0800a0e1
 	ldm      r4, {r1, r2, r3}         ; 022552B4 0e0094e8
-	bl       Sub_02097930             ; 022552B8 9c09f9eb
+	bl       ScriptSub_02097930       ; 022552B8 9c09f9eb
 	ldr      r0, [sp, #0x1c]          ; 022552BC 1c009de5
 	cmp      r7, r0                   ; 022552C0 000057e1
 	bne      .loc_022552D4            ; 022552C4 0200001a
@@ -10325,7 +10325,7 @@ Sub_022553AC::
 	stm      ip, {r0, r1}             ; 022554A8 03008ce8
 	ldr      r0, [r8, #0x64]          ; 022554AC 640098e5
 	ldm      r5, {r1, r2, r3}         ; 022554B0 0e0095e8
-	bl       Sub_02097930             ; 022554B4 1d09f9eb
+	bl       ScriptSub_02097930       ; 022554B4 1d09f9eb
 
 
 Sub_022554B8::
@@ -10830,7 +10830,7 @@ Sub_02255A60::
 	bl       Sub_0225BD80             ; 02255AA8 b41800eb
 	str      r0, [r4, #0x2c]          ; 02255AAC 2c0084e5
 	ldr      r0, [pc, #0x5c]          ; 02255AB0 5c009fe5
-	bl       Sub_0208BE60             ; 02255AB4 e9d8f8eb
+	bl       ScriptSub_0208BE60       ; 02255AB4 e9d8f8eb
 	mov      r0, #0xc8                ; 02255AB8 c800a0e3
 	str      r0, [r4, #0x20]          ; 02255ABC 200084e5
 	pop      {r4, pc}                 ; 02255AC0 1080bde8

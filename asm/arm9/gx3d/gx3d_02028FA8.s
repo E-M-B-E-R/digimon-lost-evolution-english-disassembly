@@ -3450,17 +3450,17 @@ Sub_0202B860::
 	pop      {r3, r4, r5, pc}         ; 0202B880 3880bde8
 
 
-Sub_0202B884::
+ObjSub_0202B884::
 ; General logic (not yet identified)
 ; arm at 0x0202B884, 0x1C bytes
-; calls: Thunk_0202B8D0
+; calls: ObjSub_0202B8D0
 ; called from 1 known site(s)
 	.arm
 	ldr      r1, [pc, #0x4c]          ; 0202B884 4c109fe5
 	mov      r0, #0                   ; 0202B888 0000a0e3
 	ldr      r3, [r1, #4]             ; 0202B88C 043091e5
 	cmp      r3, #0                   ; 0202B890 000053e3
-	bls      Thunk_0202B8D0           ; 0202B894 0d00009a
+	bls      ObjSub_0202B8D0          ; 0202B894 0d00009a
 	ldr      ip, [r1, #8]             ; 0202B898 08c091e5
 	mov      r2, ip                   ; 0202B89C 0c20a0e1
 
@@ -3486,7 +3486,7 @@ Sub_0202B8A0::
 	blo      Sub_0202B8A0             ; 0202B8CC f3ffff3a
 
 
-Thunk_0202B8D0::
+ObjSub_0202B8D0::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0202B8D0, 0xC bytes
 ; called from 1 known site(s)
@@ -3496,7 +3496,7 @@ Thunk_0202B8D0::
 	.word    0x0216417C          ; 0202B8D8
 
 
-Sub_0202B8DC::
+ObjSub_0202B8DC::
 ; Uses multiply instructions
 ; arm at 0x0202B8DC, 0x4C bytes
 ; calls: Sub_02029C68
@@ -5091,17 +5091,17 @@ Sub_0202CCD4::
 	.word    0x0000FFFF          ; 0202CCE4
 
 
-CacheMpu_0202CCE8::
+ResourceSub_0202CCE8::
 ; General logic (not yet identified)
 ; arm at 0x0202CCE8, 0x30 bytes, class: cache_mpu
-; calls: CacheMpu_0202E698
+; calls: ResourceSub_0202E698
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0202CCE8 10402de9
 	mov      r4, r0                   ; 0202CCEC 0040a0e1
 	mov      r0, r1                   ; 0202CCF0 0100a0e1
 	mov      r1, r4                   ; 0202CCF4 0410a0e1
-	bl       CacheMpu_0202E698        ; 0202CCF8 660600eb
+	bl       ResourceSub_0202E698     ; 0202CCF8 660600eb
 	ldr      r1, [r4]                 ; 0202CCFC 001094e5
 	; ptr 0x0211C060
 	ldr      r0, [pc, #0xc]           ; 0202CD00 0c009fe5

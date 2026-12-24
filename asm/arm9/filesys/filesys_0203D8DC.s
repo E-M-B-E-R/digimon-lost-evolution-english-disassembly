@@ -632,10 +632,10 @@ Filesys_0203D8DC::
 	.word    0x0214D528          ; 0203E11C
 
 
-Sub_0203E120::
+Gamespy_0203E120::
 ; References strings: "\updatepro\\sesskey\" | "\partnerid\" | "\final\"
 ; arm at 0x0203E120, 0x7C bytes
-; calls: Sub_0203E19C, TextDrawCstr, Sub_0203B0CC
+; calls: Gamespy_0203E19C, TextDrawCstr, Sub_0203B0CC
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0203E120 70402de9
@@ -644,7 +644,7 @@ Sub_0203E120::
 	mov      r5, r1                   ; 0203E12C 0150a0e1
 	ldr      r2, [r4, #0x5e8]         ; 0203E130 e82594e5
 	cmp      r2, #0                   ; 0203E134 000052e3
-	ble      Sub_0203E19C             ; 0203E138 170000da
+	ble      Gamespy_0203E19C         ; 0203E138 170000da
 	; string "\updatepro\\sesskey\"
 	ldr      r2, [pc, #0xb4]          ; 0203E13C b4209fe5
 	bl       TextDrawCstr             ; 0203E140 d5f3ffeb
@@ -674,15 +674,15 @@ Sub_0203E120::
 	str      r0, [r4, #0x5e8]         ; 0203E198 e80584e5
 
 
-Sub_0203E19C::
+Gamespy_0203E19C::
 ; References strings: "\updateui\\sesskey\" | "\final\"
 ; arm at 0x0203E19C, 0x54 bytes
-; calls: Sub_0203E1F0, TextDrawCstr, Sub_0203B0CC
+; calls: GamespySub_0203E1F0, TextDrawCstr, Sub_0203B0CC
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4, #0x5f8]         ; 0203E19C f80594e5
 	cmp      r0, #0                   ; 0203E1A0 000050e3
-	ble      Sub_0203E1F0             ; 0203E1A4 110000da
+	ble      GamespySub_0203E1F0      ; 0203E1A4 110000da
 	; string "\updateui\\sesskey\"
 	ldr      r2, [pc, #0x54]          ; 0203E1A8 54209fe5
 	mov      r0, r6                   ; 0203E1AC 0600a0e1
@@ -705,7 +705,7 @@ Sub_0203E19C::
 	str      r0, [r4, #0x5f8]         ; 0203E1EC f80584e5
 
 
-Sub_0203E1F0::
+GamespySub_0203E1F0::
 ; General logic (not yet identified)
 ; arm at 0x0203E1F0, 0x18 bytes
 ; called from 1 known site(s)
@@ -1663,7 +1663,7 @@ Sub_0203EAF6::
 	.word    0x0214D628          ; 0203EF3C
 
 
-Sub_0203EF40::
+Gamespy_0203EF40::
 ; References strings: "\getprofile\\sesskey\" | "\profileid\" | "\id\"
 ; arm at 0x0203EF40, 0x98 bytes
 ; calls: TextDrawCstr, Sub_0203B0CC
@@ -1720,7 +1720,7 @@ Sub_0203EF40::
 Sub_0203EFD8::
 ; References strings: "Out of memory."
 ; arm at 0x0203EFD8, 0x1A0 bytes
-; calls: Sub_020418B8, Sub_02035FB4, Sub_02044AEC, Sub_0203D700, Sub_0203FC40, Sub_0203BA2C, Sub_0203FD6C, Sub_0203EF40 ...
+; calls: Sub_020418B8, Sub_02035FB4, Sub_02044AEC, Sub_0203D700, Sub_0203FC40, Sub_0203BA2C, Sub_0203FD6C, Gamespy_0203EF40 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 0203EFD8 f0432de9
@@ -1814,7 +1814,7 @@ Sub_0203EFD8::
 	ldr      r6, [r1, #0x18]          ; 0203F12C 186091e5
 	mov      r1, r8                   ; 0203F130 0810a0e1
 	mov      r2, r6                   ; 0203F134 0620a0e1
-	bl       Sub_0203EF40             ; 0203F138 80ffffeb
+	bl       Gamespy_0203EF40         ; 0203F138 80ffffeb
 	cmp      r0, #0                   ; 0203F13C 000050e3
 	addne    sp, sp, #0x1c            ; 0203F140 1cd08d12
 	popne    {r4, r5, r6, r7, r8, sb, pc} ; 0203F144 f083bd18
@@ -2837,7 +2837,7 @@ Memcpy_0203FDBC::
 	bx       lr                       ; 0203FE04 1eff2fe1
 
 
-Strlen_0203FE08::
+GamespySub_0203FE08::
 ; Small leaf loop that only reads memory (strlen/compare/scan-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -2863,7 +2863,7 @@ Strlen_0203FE08::
 	bx       lr                       ; 0203FE40 1eff2fe1
 
 
-Format_0203FE44::
+GamespySub_0203FE44::
 ; References strings: "gpiProcessOperation was passed an operat"
 ; arm at 0x0203FE44, 0x98 bytes, class: format
 ; calls: Sub_02035E3C
@@ -3142,10 +3142,10 @@ Sub_020401D0::
 	.word    0x0214D834          ; 02040204
 
 
-Format_02040208::
+Gamespy_02040208::
 ; References strings: "\final\" | "\auth\" | "\pid\"
 ; arm at 0x02040208, 0x240 bytes, class: format
-; calls: WifiNet_02036F94, Memcpy_0201ECDC, Strlen_0201EC70, Sub_020447D0, Sub_020201C0, Sub_02004F4C, Strlen, Sub_02035298 ...
+; calls: UdpEngine_02036F94, Memcpy_0201ECDC, Strlen_0201EC70, Sub_020447D0, Sub_020201C0, Sub_02004F4C, Strlen, Sub_02035298 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02040208 f04f2de9
@@ -3162,7 +3162,7 @@ Format_02040208::
 	ldrh     r1, [r4, #0xc]           ; 02040234 bc10d4e1
 	ldr      r0, [r4, #8]             ; 02040238 080094e5
 	add      r2, sp, #0xc             ; 0204023C 0c208de2
-	bl       WifiNet_02036F94         ; 02040240 53dbffeb
+	bl       UdpEngine_02036F94       ; 02040240 53dbffeb
 	ldr      r0, [sp, #0xc]           ; 02040244 0c009de5
 	cmp      r0, #3                   ; 02040248 030050e3
 	addeq    sp, sp, #0x184           ; 0204024C 61df8d02
@@ -3620,7 +3620,7 @@ Sub_0204063C::
 WifiNet_02040838::
 ; General logic (not yet identified)
 ; arm at 0x02040838, 0x4C bytes, class: wifi_net
-; calls: Sub_0203B958, WifiNet_02036F94
+; calls: Sub_0203B958, UdpEngine_02036F94
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r7                   ; 02040838 0700a0e1
@@ -3633,7 +3633,7 @@ WifiNet_02040838::
 	ldrh     r1, [r6, #0xc]           ; 02040850 bc10d6e1
 	ldr      r0, [r6, #8]             ; 02040854 080096e5
 	add      r2, sp, #0x28            ; 02040858 28208de2
-	bl       WifiNet_02036F94         ; 0204085C ccd9ffeb
+	bl       UdpEngine_02036F94       ; 0204085C ccd9ffeb
 	ldr      r0, [sp, #0x28]          ; 02040860 28009de5
 	cmp      r0, #3                   ; 02040864 030050e3
 	moveq    r0, #0x6a                ; 02040868 6a00a003
@@ -3730,7 +3730,7 @@ Sub_0204094C::
 Sub_02040974::
 ; General logic (not yet identified)
 ; arm at 0x02040974, 0x78 bytes
-; calls: WifiNet_0203FEDC, Format_02040208, Sub_02040514, Sub_02040884
+; calls: WifiNet_0203FEDC, Gamespy_02040208, Sub_02040514, Sub_02040884
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02040974 70402de9
@@ -3749,7 +3749,7 @@ Sub_02040974::
 	bl       WifiNet_0203FEDC         ; 020409A8 4bfdffeb
 	b        .loc_020409B4            ; 020409AC 000000ea
 .loc_020409B0:
-	bl       Format_02040208          ; 020409B0 14feffeb
+	bl       Gamespy_02040208         ; 020409B0 14feffeb
 .loc_020409B4:
 	mov      r4, r0                   ; 020409B4 0040a0e1
 .loc_020409B8:
@@ -3799,7 +3799,7 @@ Sub_02040A30::
 ; References strings: "Tried to remove peer not in list."
 ; Contains a loop
 ; arm at 0x02040A30, 0xE8 bytes
-; calls: Sub_02035E3C, Thunk_02033BF0, Sub_02033BF8, Sub_0203A518, Sub_02033D6C, Sub_020409EC
+; calls: Sub_02035E3C, Thunk_02033BF0, Sub_02033BF8, Gamespy_0203A518, Sub_02033D6C, Sub_020409EC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02040A30 f8402de9
@@ -3853,7 +3853,7 @@ Sub_02040A30::
 	ldr      r1, [r4, #0x10]          ; 02040AD8 101094e5
 	mov      r0, r5                   ; 02040ADC 0500a0e1
 	add      r3, ip, r3               ; 02040AE0 03308ce0
-	bl       Sub_0203A518             ; 02040AE4 8be6ffeb
+	bl       Gamespy_0203A518         ; 02040AE4 8be6ffeb
 .loc_02040AE8:
 	ldr      r0, [r4, #0x3c]          ; 02040AE8 3c0094e5
 	mov      r1, r6                   ; 02040AEC 0610a0e1
@@ -3874,13 +3874,13 @@ Sub_02040A30::
 Format_02040B18::
 ; References strings: "Peer disconnected, pid: %d"
 ; arm at 0x02040B18, 0xB4 bytes, class: format
-; calls: WifiNet_02037470, Sub_02040974, Timer_02035804, Sub_02040BCC, Sub_02035E3C, Sub_02040A30
+; calls: UdpEngine_02037470, Sub_02040974, Timer_02035804, Sub_02040BCC, Sub_02035E3C, Sub_02040A30
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02040B18 f84f2de9
 	mov      sl, r0                   ; 02040B1C 00a0a0e1
 	ldr      r4, [sl]                 ; 02040B20 00409ae5
-	bl       WifiNet_02037470         ; 02040B24 51daffeb
+	bl       UdpEngine_02037470       ; 02040B24 51daffeb
 	ldr      sb, [r4, #0x5d4]         ; 02040B28 d49594e5
 	cmp      sb, #0                   ; 02040B2C 000059e3
 	beq      .loc_02040BD8            ; 02040B30 2800000a
@@ -4062,7 +4062,7 @@ Timer_02040C7C::
 Sub_02040D0C::
 ; General logic (not yet identified)
 ; arm at 0x02040D0C, 0x68 bytes
-; calls: Sub_0203FC40, Sub_0203EF40
+; calls: Sub_0203FC40, Gamespy_0203EF40
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02040D0C 70402de9
@@ -4084,7 +4084,7 @@ Sub_02040D0C::
 	ldr      r1, [r5, #0x10]          ; 02040D4C 101095e5
 	ldr      r2, [r0, #0x18]          ; 02040D50 182090e5
 	mov      r0, r6                   ; 02040D54 0600a0e1
-	bl       Sub_0203EF40             ; 02040D58 78f8ffeb
+	bl       Gamespy_0203EF40         ; 02040D58 78f8ffeb
 	cmp      r0, #0                   ; 02040D5C 000050e3
 	moveq    r1, #0x65                ; 02040D60 6510a003
 	moveq    r0, r4                   ; 02040D64 0400a001
@@ -4096,7 +4096,7 @@ Sub_02040D0C::
 Sub_02040D74::
 ; References strings: "Error connecting to a peer." | "There was an error starting communicatio"
 ; arm at 0x02040D74, 0x108 bytes
-; calls: Sub_020418B8, Sub_02044AEC, WifiNet_02036F94, WifiNet_02037050, Sub_02044AC8, Sub_0203B9A8
+; calls: Sub_020418B8, Sub_02044AEC, UdpEngine_02036F94, UdpEngine_02037050, Sub_02044AC8, Sub_0203B9A8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02040D74 70402de9
@@ -4124,7 +4124,7 @@ Sub_02040D74::
 	ldrh     r1, [r0, #0x20]          ; 02040DC4 b012d0e1
 	ldr      r0, [r0, #0x1c]          ; 02040DC8 1c0090e5
 	add      r2, sp, #0               ; 02040DCC 00208de2
-	bl       WifiNet_02036F94         ; 02040DD0 6fd8ffeb
+	bl       UdpEngine_02036F94       ; 02040DD0 6fd8ffeb
 	ldr      r0, [sp]                 ; 02040DD4 00009de5
 	cmp      r0, #1                   ; 02040DD8 010050e3
 	bne      .loc_02040DE8            ; 02040DDC 0100001a
@@ -4137,7 +4137,7 @@ Sub_02040D74::
 	add      r2, r4, #0x220           ; 02040DF4 222e84e2
 	ldrh     r1, [r0, #0x20]          ; 02040DF8 b012d0e1
 	ldr      r0, [r0, #0x1c]          ; 02040DFC 1c0090e5
-	bl       WifiNet_02037050         ; 02040E00 92d8ffeb
+	bl       UdpEngine_02037050       ; 02040E00 92d8ffeb
 	cmp      r0, #5                   ; 02040E04 050050e3
 	beq      .loc_02040E3C            ; 02040E08 0b00000a
 	; string "There was an error starting communication with a"
@@ -5299,7 +5299,7 @@ Sub_02041BA8::
 	.word    0x02041B58          ; 02041BD4
 
 
-Sub_02041BD8::
+GamespySub_02041BD8::
 ; General logic (not yet identified)
 ; arm at 0x02041BD8, 0x30 bytes
 ; calls: Sub_02035FE4
@@ -5319,7 +5319,7 @@ Sub_02041BD8::
 	pop      {r3, r4, r5, pc}         ; 02041C04 3880bde8
 
 
-Sub_02041C08::
+GamespySub_02041C08::
 ; General logic (not yet identified)
 ; arm at 0x02041C08, 0x54 bytes
 ; calls: Sub_02035FE4, Sub_02033BA8

@@ -521,7 +521,7 @@ Sub_020A5FFC::
 	bx       lr                       ; 020A602C 1eff2fe1
 
 
-Sub_020A6030::
+CameraSub_020A6030::
 ; Leaf function (calls nothing)
 ; arm at 0x020A6030, 0x28 bytes
 ; called from 1 known site(s)
@@ -538,7 +538,7 @@ Sub_020A6030::
 	bx       lr                       ; 020A6054 1eff2fe1
 
 
-Sub_020A6058::
+CameraSub_020A6058::
 ; General logic (not yet identified)
 ; arm at 0x020A6058, 0x6E bytes
 ; calls: Sub_020A5FB4
@@ -944,23 +944,23 @@ Sub_020A6410::
 	.word    0xE12FFF1E          ; 020A6508
 
 
-Sub_020A650C::
+ScriptSub_020A650C::
 ; General logic (not yet identified)
 ; arm at 0x020A650C, 0x20 bytes
-; calls: Sub_020A652C
+; calls: ScriptSub_020A652C
 ; called from 1 known site(s)
 	.arm
 	cmp      r0, #0                   ; 020A650C 000050e3
 	moveq    r0, #4                   ; 020A6510 0400a003
 	bxeq     lr                       ; 020A6514 1eff2f01
 	cmp      r0, #1                   ; 020A6518 010050e3
-	blt      Sub_020A652C             ; 020A651C 020000ba
+	blt      ScriptSub_020A652C       ; 020A651C 020000ba
 	cmp      r0, #8                   ; 020A6520 080050e3
 	suble    r0, r0, #1               ; 020A6524 010040d2
 	bxle     lr                       ; 020A6528 1eff2fd1
 
 
-Sub_020A652C::
+ScriptSub_020A652C::
 ; General logic (not yet identified)
 ; arm at 0x020A652C, 0x14 bytes
 ; calls: Sub_020A6540
@@ -1083,7 +1083,7 @@ Sub_020A65E4::
 	.word    0x02121F54          ; 020A6648
 
 
-Memcpy_020A664C::
+ScriptSub_020A664C::
 ; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -2076,7 +2076,7 @@ Sub_020A7088::
 	pop      {r4, pc}                 ; 020A70D4 1080bde8
 
 
-Sub_020A70D8::
+ScriptSub_020A70D8::
 ; Uses multiply instructions
 ; arm at 0x020A70D8, 0x4C bytes
 ; calls: Sub_020A67B4
@@ -2292,10 +2292,10 @@ Thunk_020A72A6::
 	.word    0xE8BD8070          ; 020A7340
 
 
-Sub_020A7344::
+ScriptSub_020A7344::
 ; General logic (not yet identified)
 ; arm at 0x020A7344, 0x2C bytes
-; calls: Memcpy_020A664C, Sub_020A7258
+; calls: ScriptSub_020A664C, Sub_020A7258
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A7344 38402de9
@@ -2303,7 +2303,7 @@ Sub_020A7344::
 	mov      r0, r1                   ; 020A734C 0100a0e1
 	mov      r4, r3                   ; 020A7350 0340a0e1
 	mov      r1, r2                   ; 020A7354 0210a0e1
-	bl       Memcpy_020A664C          ; 020A7358 bbfcffeb
+	bl       ScriptSub_020A664C       ; 020A7358 bbfcffeb
 	mov      r1, r0                   ; 020A735C 0010a0e1
 	mov      r0, r5                   ; 020A7360 0500a0e1
 	mov      r2, r4                   ; 020A7364 0420a0e1
@@ -2311,7 +2311,7 @@ Sub_020A7344::
 	pop      {r3, r4, r5, pc}         ; 020A736C 3880bde8
 
 
-Sub_020A7370::
+ActorSub_020A7370::
 ; General logic (not yet identified)
 ; arm at 0x020A7370, 0x48 bytes
 ; calls: Sub_020A67B4
@@ -2337,7 +2337,7 @@ Sub_020A7370::
 	pop      {r4, r5, r6, pc}         ; 020A73B4 7080bde8
 
 
-Math_020A73B8::
+ActorSub_020A73B8::
 ; Uses multiply instructions
 ; arm at 0x020A73B8, 0xF0 bytes, class: math
 ; calls: Sub_020A67B4, Math_0200144C
@@ -2435,7 +2435,7 @@ Sub_020A74A8::
 	.word    0xFFFEFFFC          ; 020A74FC
 
 
-Sub_020A7500::
+ActorSub_020A7500::
 ; General logic (not yet identified)
 ; arm at 0x020A7500, 0x48 bytes
 ; calls: Sub_020A67B4
@@ -2464,10 +2464,10 @@ Sub_020A7500::
 	.word    0xE8BD8070          ; 020A7544
 
 
-Sub_020A7548::
+ScriptSub_020A7548::
 ; General logic (not yet identified)
 ; arm at 0x020A7548, 0x30 bytes
-; calls: Sub_020A67B4, Sub_020A650C
+; calls: Sub_020A67B4, ScriptSub_020A650C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A7548 10402de9
@@ -2477,7 +2477,7 @@ Sub_020A7548::
 	mvneq    r0, #0                   ; 020A7558 0000e003
 	popeq    {r4, pc}                 ; 020A755C 1080bd08
 	ldr      r0, [r4, #0x44]          ; 020A7560 440094e5
-	bl       Sub_020A650C             ; 020A7564 e8fbffeb
+	bl       ScriptSub_020A650C       ; 020A7564 e8fbffeb
 	pop      {r4, pc}                 ; 020A7568 1080bde8
 	.word    0xE59FC000          ; 020A756C
 	.word    0xE12FFF1C          ; 020A7570
@@ -2485,7 +2485,7 @@ Sub_020A7548::
 	.word    0x020A7E7C          ; 020A7574
 
 
-Sub_020A7578::
+ScriptSub_020A7578::
 ; General logic (not yet identified)
 ; arm at 0x020A7578, 0x2C bytes
 ; calls: Sub_020A67B4
@@ -2504,7 +2504,7 @@ Sub_020A7578::
 	pop      {r4, pc}                 ; 020A75A0 1080bde8
 
 
-Sub_020A75A4::
+ActorSub_020A75A4::
 ; General logic (not yet identified)
 ; arm at 0x020A75A4, 0x74 bytes
 ; calls: ObjFlagsSet
@@ -2550,7 +2550,7 @@ Sub_020A75A4::
 	pop      {r4, pc}                 ; 020A7614 1080bde8
 
 
-Sub_020A7618::
+ScriptSub_020A7618::
 ; General logic (not yet identified)
 ; arm at 0x020A7618, 0x7C bytes
 ; calls: ObjFlagsClear
@@ -2599,7 +2599,7 @@ Sub_020A7618::
 	.word    0xE8BD8010          ; 020A7690
 
 
-Sub_020A7694::
+ScriptSub_020A7694::
 ; General logic (not yet identified)
 ; arm at 0x020A7694, 0xC4 bytes
 ; calls: ChrGet, Sub_0208AEC0
@@ -2656,7 +2656,7 @@ Sub_020A7694::
 	.word    0x00007FFF          ; 020A7754
 
 
-Sub_020A7758::
+ScriptSub_020A7758::
 ; General logic (not yet identified)
 ; arm at 0x020A7758, 0x28 bytes
 ; calls: ChrGet

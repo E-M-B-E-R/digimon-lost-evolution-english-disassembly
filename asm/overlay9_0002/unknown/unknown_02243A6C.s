@@ -541,7 +541,7 @@ Sub_022441A8::
 	.word    0x0225F900          ; 022441DC
 
 
-Sub_022441E0::
+BattleSub_022441E0::
 ; Leaf function (calls nothing)
 ; arm at 0x022441E0, 0x1C bytes
 ; called from 1 known site(s)
@@ -2163,7 +2163,7 @@ Sub_022454E8::
 	.word    0x0225F900          ; 02245508
 
 
-Sub_0224550C::
+BattleSub_0224550C::
 ; Leaf function (calls nothing)
 ; arm at 0x0224550C, 0x1C bytes
 ; called from 1 known site(s)
@@ -2825,7 +2825,7 @@ Sub_02245CE8::
 	.word    0x0225F900          ; 02245D24
 
 
-Sub_02245D28::
+BattleSub_02245D28::
 ; Leaf function (calls nothing)
 ; arm at 0x02245D28, 0x40 bytes
 ; called from 1 known site(s)
@@ -3978,7 +3978,7 @@ Sub_02246E20::
 	.word    0x0225F900          ; 02246E3C
 
 
-Sub_02246E40::
+BattleSub_02246E40::
 ; Leaf function (calls nothing)
 ; arm at 0x02246E40, 0x44 bytes
 ; called from 1 known site(s)
@@ -5525,7 +5525,7 @@ Sub_0224805C::
 	.word    0x0225F900          ; 02248074
 
 
-Sub_02248078::
+BattleSub_02248078::
 ; Leaf function (calls nothing)
 ; arm at 0x02248078, 0x14 bytes
 ; called from 1 known site(s)

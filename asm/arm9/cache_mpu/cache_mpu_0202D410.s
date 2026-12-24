@@ -1446,10 +1446,10 @@ Sub_0202E5B8::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0202E694 f880bde8
 
 
-CacheMpu_0202E698::
+ResourceSub_0202E698::
 ; General logic (not yet identified)
 ; arm at 0x0202E698, 0x1CC bytes, class: cache_mpu
-; calls: CacheMpu_020076A4, Sub_0202E864, Sub_02028E50
+; calls: CacheMpu_020076A4, ResourceSub_0202E864, Sub_02028E50
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0202E698 70402de9
@@ -1565,7 +1565,7 @@ CacheMpu_0202E698::
 	mov      r4, #1                   ; 0202E804 0140a0e3
 .loc_0202E808:
 	mov      r0, r6                   ; 0202E808 0600a0e1
-	bl       Sub_0202E864             ; 0202E80C 140000eb
+	bl       ResourceSub_0202E864     ; 0202E80C 140000eb
 	ldr      r1, [pc, #0x48]          ; 0202E810 48109fe5
 	mov      r0, r6                   ; 0202E814 0600a0e1
 	bl       Sub_02028E50             ; 0202E818 8ce9ffeb
@@ -1590,7 +1590,7 @@ CacheMpu_0202E698::
 	.word    0x46494E46          ; 0202E860
 
 
-Sub_0202E864::
+ResourceSub_0202E864::
 ; Leaf function (calls nothing)
 ; arm at 0x0202E864, 0x2C bytes
 ; called from 1 known site(s)
@@ -1737,28 +1737,28 @@ Sub_0202E940::
 TextNextChar::
 ; General logic (not yet identified)
 ; arm at 0x0202EA30, 0x18 bytes
-; calls: Sub_0202EA48, Sub_0202EA50
+; calls: TextSub_0202EA48, TextSub_0202EA50
 ; called from 13 known site(s)
 	.arm
 	ldr      r1, [r0]                 ; 0202EA30 001090e5
 	ldrb     r3, [r1]                 ; 0202EA34 0030d1e5
 	cmp      r3, #0x81                ; 0202EA38 810053e3
-	blo      Sub_0202EA48             ; 0202EA3C 0100003a
+	blo      TextSub_0202EA48         ; 0202EA3C 0100003a
 	cmp      r3, #0xa0                ; 0202EA40 a00053e3
-	blo      Sub_0202EA50             ; 0202EA44 0100003a
+	blo      TextSub_0202EA50         ; 0202EA44 0100003a
 
 
-Sub_0202EA48::
+TextSub_0202EA48::
 ; General logic (not yet identified)
 ; arm at 0x0202EA48, 0x8 bytes
-; calls: Sub_0202EA70
+; calls: TextSub_0202EA70
 ; called from 1 known site(s)
 	.arm
 	cmp      r3, #0xe0                ; 0202EA48 e00053e3
-	blo      Sub_0202EA70             ; 0202EA4C 0700003a
+	blo      TextSub_0202EA70         ; 0202EA4C 0700003a
 
 
-Sub_0202EA50::
+TextSub_0202EA50::
 ; Leaf function (calls nothing)
 ; arm at 0x0202EA50, 0x20 bytes
 ; called from 1 known site(s)
@@ -1773,7 +1773,7 @@ Sub_0202EA50::
 	b        .loc_0202EA7C            ; 0202EA6C 020000ea
 
 
-Sub_0202EA70::
+TextSub_0202EA70::
 ; Leaf function (calls nothing)
 ; arm at 0x0202EA70, 0x48 bytes
 ; called from 1 known site(s)
@@ -2975,7 +2975,7 @@ Sub_0202F79C::
 Timer_0202F7B0::
 ; General logic (not yet identified)
 ; arm at 0x0202F7B0, 0x158 bytes, class: timer
-; calls: Timer_020358B4, Sub_0202F928
+; calls: Timer_020358B4, Gamespy_0202F928
 ; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} ; 0202F7B0 f8472de9
@@ -3065,7 +3065,7 @@ Timer_0202F7B0::
 	strb     r1, [sb, r0]             ; 0202F8F8 0010c9e7
 	cmp      r1, #0                   ; 0202F8FC 000051e3
 	add      r0, r0, #1               ; 0202F900 010080e2
-	ble      Sub_0202F928             ; 0202F904 070000da
+	ble      Gamespy_0202F928         ; 0202F904 070000da
 
 
 Sub_0202F908::
@@ -3084,7 +3084,7 @@ Sub_0202F908::
 	blt      Sub_0202F908             ; 0202F924 f7ffffba
 
 
-Sub_0202F928::
+Gamespy_0202F928::
 ; References strings: "\basic\\info\" | "\status\"
 ; Contains a loop
 ; arm at 0x0202F928, 0x128 bytes
@@ -3316,7 +3316,7 @@ Timer_0202FB14::
 Sub_0202FBC4::
 ; General logic (not yet identified)
 ; arm at 0x0202FBC4, 0xA8 bytes
-; calls: Timer_0202FD30, Sub_020201C0, Memcpy_0202F730, Timer_0202F7B0, Sub_0202FCC4
+; calls: Timer_0202FD30, Sub_020201C0, Memcpy_0202F730, Timer_0202F7B0, Gamespy_0202FCC4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0202FBC4 f84f2de9
@@ -3361,7 +3361,7 @@ Sub_0202FBC4::
 	ldr      r0, [sl, #0x40]          ; 0202FC58 40009ae5
 	mov      r4, #0                   ; 0202FC5C 0040a0e3
 	cmp      r0, #0                   ; 0202FC60 000050e3
-	ble      Sub_0202FCC4             ; 0202FC64 160000da
+	ble      Gamespy_0202FCC4         ; 0202FC64 160000da
 	; ptr 0x0214FC10
 	ldr      fp, [pc, #0x104]         ; 0202FC68 04b19fe5
 
@@ -3376,7 +3376,7 @@ Sub_0202FC6C::
 	mov      r1, r7                   ; 0202FC70 0710a0e1
 	bl       Sub_02031B18             ; 0202FC74 a70700eb
 	movs     r5, r0                   ; 0202FC78 0050b0e1
-	bmi      Sub_0202FCC4             ; 0202FC7C 1000004a
+	bmi      Gamespy_0202FCC4         ; 0202FC7C 1000004a
 	add      r6, sl, r4               ; 0202FC80 04608ae0
 	ldrb     r0, [r6, #0x2c]          ; 0202FC84 2c00d6e5
 	ldr      r0, [fp, r0, lsl #2]     ; 0202FC88 00019be7
@@ -3397,10 +3397,10 @@ Sub_0202FC6C::
 	blt      Sub_0202FC6C             ; 0202FCC0 e9ffffba
 
 
-Sub_0202FCC4::
+Gamespy_0202FCC4::
 ; References strings: "splitnum"
 ; arm at 0x0202FCC4, 0x6C bytes
-; calls: Strlen_0201EC70, Sub_020307A4, Sub_020305B8
+; calls: Strlen_0201EC70, Gamespy_020307A4, GamespySub_020305B8
 ; called from 1 known site(s)
 	.arm
 	ldrb     r0, [sb, #0x14]          ; 0202FCC4 1400d9e5
@@ -3420,7 +3420,7 @@ Sub_0202FCC4::
 	mov      r0, sb                   ; 0202FCF4 0900a0e1
 	mov      r1, r8                   ; 0202FCF8 0810a0e1
 	mov      r2, r7                   ; 0202FCFC 0720a0e1
-	bl       Sub_020307A4             ; 0202FD00 a70200eb
+	bl       Gamespy_020307A4         ; 0202FD00 a70200eb
 	ldrb     r0, [sb, #0x28]          ; 0202FD04 2800d9e5
 	cmp      r0, #0xff                ; 0202FD08 ff0050e3
 	popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0202FD0C f88fbd18
@@ -3429,7 +3429,7 @@ Sub_0202FCC4::
 	mov      r0, sb                   ; 0202FD14 0900a0e1
 	mov      r1, r8                   ; 0202FD18 0810a0e1
 	mov      r2, r7                   ; 0202FD1C 0720a0e1
-	bl       Sub_020305B8             ; 0202FD20 240200eb
+	bl       GamespySub_020305B8      ; 0202FD20 240200eb
 .loc_0202FD24:
 	ldrb     r0, [sb, #0x14]          ; 0202FD24 1400d9e5
 	orr      r0, r0, #0x43            ; 0202FD28 430080e3
@@ -3465,10 +3465,10 @@ Timer_0202FD30::
 	.word    0x0214C1A4          ; 0202FD78
 
 
-Timer_0202FD7C::
+Gamespy_0202FD7C::
 ; References strings: "\final\"
 ; arm at 0x0202FD7C, 0x94 bytes, class: timer
-; calls: Memcpy_0201ECDC, Sub_02030528, Timer_020358B4, Memcpy_0202F730
+; calls: Memcpy_0201ECDC, GamespySub_02030528, Timer_020358B4, Memcpy_0202F730
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0202FD7C f8402de9
@@ -3484,7 +3484,7 @@ Timer_0202FD7C::
 	moveq    r6, #0                   ; 0202FDA0 0060a003
 	mov      r0, r4                   ; 0202FDA4 0400a0e1
 	mov      r1, r7                   ; 0202FDA8 0710a0e1
-	bl       Sub_02030528             ; 0202FDAC dd0100eb
+	bl       GamespySub_02030528      ; 0202FDAC dd0100eb
 	cmp      r6, #0                   ; 0202FDB0 000056e3
 	popeq    {r3, r4, r5, r6, r7, pc} ; 0202FDB4 f880bd08
 	ldrb     r0, [r4, #0x14]          ; 0202FDB8 1400d4e5
@@ -3524,7 +3524,7 @@ Thunk_0202FE10::
 Sub_0202FE18::
 ; Contains a loop
 ; arm at 0x0202FE18, 0x18C bytes
-; calls: Sub_0203567C, Sub_020353F0, Thunk_0202FE10, Sub_0202FBC4, Timer_0202FD7C
+; calls: Sub_0203567C, Sub_020353F0, Thunk_0202FE10, Sub_0202FBC4, Gamespy_0202FD7C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 0202FE18 f0432de9
@@ -3620,7 +3620,7 @@ Sub_0202FE18::
 	bl       Sub_0202FBC4             ; 0202FF68 15ffffeb
 	b        .loc_0202FF84            ; 0202FF6C 040000ea
 .loc_0202FF70:
-	bl       Timer_0202FD7C           ; 0202FF70 81ffffeb
+	bl       Gamespy_0202FD7C         ; 0202FF70 81ffffeb
 	b        .loc_0202FF84            ; 0202FF74 020000ea
 .loc_0202FF78:
 	ldr      r6, [r6, #0x24]          ; 0202FF78 246096e5
@@ -4134,7 +4134,7 @@ Thunk_02030458::
 	bx       lr                       ; 0203045C 1eff2fe1
 
 
-Sub_02030460::
+GamespySub_02030460::
 ; Leaf function (calls nothing)
 ; arm at 0x02030460, 0x28 bytes
 ; called from 1 known site(s)
@@ -4174,7 +4174,7 @@ Sub_02030488::
 	.word    0x0214C1C0          ; 020304BC
 
 
-Memcpy_020304C0::
+GamespySub_020304C0::
 ; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -4212,17 +4212,17 @@ Memcpy_020304C0::
 	.word    0x021641D8          ; 02030524
 
 
-Sub_02030528::
+GamespySub_02030528::
 ; Contains a loop
 ; arm at 0x02030528, 0x90 bytes
-; calls: Memcpy_020304C0, Sub_02030460, Sub_0204DC60, Sub_02030208
+; calls: GamespySub_020304C0, GamespySub_02030460, Sub_0204DC60, Sub_02030208
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02030528 f84f2de9
 	mov      sl, r0                   ; 0203052C 00a0a0e1
 	add      r0, r1, #1               ; 02030530 010081e2
 	mov      r1, #0x5c                ; 02030534 5c10a0e3
-	bl       Memcpy_020304C0          ; 02030538 e0ffffeb
+	bl       GamespySub_020304C0      ; 02030538 e0ffffeb
 	movs     r8, r0                   ; 0203053C 0080b0e1
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02030540 f88fbd08
 	mov      r4, #0                   ; 02030544 0040a0e3
@@ -4234,11 +4234,11 @@ Sub_02030528::
 .loc_02030558:
 	mov      r0, r7                   ; 02030558 0700a0e1
 	mov      r1, r6                   ; 0203055C 0610a0e1
-	bl       Memcpy_020304C0          ; 02030560 d6ffffeb
+	bl       GamespySub_020304C0      ; 02030560 d6ffffeb
 	movs     sb, r0                   ; 02030564 0090b0e1
 	mov      r0, r8                   ; 02030568 0800a0e1
 	moveq    sb, r5                   ; 0203056C 0590a001
-	bl       Sub_02030460             ; 02030570 baffffeb
+	bl       GamespySub_02030460      ; 02030570 baffffeb
 	cmp      r0, #0                   ; 02030574 000050e3
 	beq      .loc_0203059C            ; 02030578 0700000a
 	mov      r0, r8                   ; 0203057C 0800a0e1
@@ -4252,14 +4252,14 @@ Sub_02030528::
 .loc_0203059C:
 	mov      r0, r4                   ; 0203059C 0400a0e1
 	mov      r1, fp                   ; 020305A0 0b10a0e1
-	bl       Memcpy_020304C0          ; 020305A4 c5ffffeb
+	bl       GamespySub_020304C0      ; 020305A4 c5ffffeb
 	movs     r8, r0                   ; 020305A8 0080b0e1
 	bne      .loc_02030558            ; 020305AC e9ffff1a
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020305B0 f88fbde8
 	.word    0x0214C200          ; 020305B4
 
 
-Sub_020305B8::
+GamespySub_020305B8::
 ; Contains a loop
 ; arm at 0x020305B8, 0xA4 bytes
 ; calls: Sub_02031B18, Sub_0204DC60, Sub_02030208
@@ -4432,10 +4432,10 @@ Sub_02030784::
 	.word    0x0214C204          ; 020307A0
 
 
-Sub_020307A4::
+Gamespy_020307A4::
 ; References strings: "splitnum"
 ; arm at 0x020307A4, 0x290 bytes
-; calls: Sub_02031B18, Strlen, Thunk_02022B78
+; calls: Sub_02031B18, Strlen, GamespySub_02022B78
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020307A4 f84f2de9
@@ -4464,7 +4464,7 @@ Sub_020307A4::
 	mov      r2, r0                   ; 020307FC 0020a0e1
 	mov      r0, r5                   ; 02030800 0500a0e1
 	mov      r1, r6                   ; 02030804 0610a0e1
-	bl       Thunk_02022B78           ; 02030808 dac8ffeb
+	bl       GamespySub_02022B78      ; 02030808 dac8ffeb
 	cmp      r0, #0                   ; 0203080C 000050e3
 	addne    sp, sp, #0x88            ; 02030810 88d08d12
 	popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02030814 f88fbd18
@@ -6376,10 +6376,10 @@ Sub_02031CC4::
 	.word    0x021641E0          ; 02031CF0
 
 
-Sub_02031CF4::
+GamespySub_02031CF4::
 ; General logic (not yet identified)
 ; arm at 0x02031CF4, 0x2C bytes
-; calls: Sub_02031D20
+; calls: GamespySub_02031D20
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02031CF4 08402de9
@@ -6392,12 +6392,12 @@ Sub_02031CF4::
 	ldr      r2, [pc, #0x30]          ; 02031D0C 30209fe5
 .loc_02031D10:
 	cmp      lr, #0                   ; 02031D10 00005ee3
-	blt      Sub_02031D20             ; 02031D14 010000ba
+	blt      GamespySub_02031D20      ; 02031D14 010000ba
 	cmp      lr, #0x80                ; 02031D18 80005ee3
 	ldrblt   lr, [r3, lr]             ; 02031D1C 0ee0d3b7
 
 
-Sub_02031D20::
+GamespySub_02031D20::
 ; Uses multiply instructions
 ; arm at 0x02031D20, 0x28 bytes
 ; calls: DivmodU32
@@ -6416,10 +6416,10 @@ Sub_02031D20::
 	.word    0x9CCF9319          ; 02031D44
 
 
-WifiNet_02031D48::
+Gamespy_02031D48::
 ; References strings: "%s.ms%d.gs.nintendowifi.net"
 ; arm at 0x02031D48, 0x134 bytes, class: wifi_net
-; calls: Sub_02031CF4, Sub_0201EA14, Sub_02004F4C, Sub_020354B4, Sub_02073814, Sub_02035304, Sub_02035398, Sub_02035318
+; calls: GamespySub_02031CF4, Sub_0201EA14, Sub_02004F4C, Sub_020354B4, Sub_02073814, Sub_02035304, Sub_02035398, Sub_02035318
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02031D48 70402de9
@@ -6427,7 +6427,7 @@ WifiNet_02031D48::
 	mov      r4, r0                   ; 02031D50 0040a0e1
 	add      r0, r4, #0xc             ; 02031D54 0c0084e2
 	mov      r1, #0x14                ; 02031D58 1410a0e3
-	bl       Sub_02031CF4             ; 02031D5C e4ffffeb
+	bl       GamespySub_02031CF4      ; 02031D5C e4ffffeb
 	ldr      r1, [pc, #0x108]         ; 02031D60 08119fe5
 	mov      r3, r0                   ; 02031D64 0030a0e1
 	ldr      r1, [r1]                 ; 02031D68 001091e5

@@ -8562,7 +8562,7 @@ Sub_020739AC::
 	pop      {r3, r4, r5, pc}         ; 02073A14 3880bde8
 
 
-Sub_02073A18::
+SocketSub_02073A18::
 ; Leaf function (calls nothing)
 ; arm at 0x02073A18, 0x50 bytes
 ; called from 1 known site(s)

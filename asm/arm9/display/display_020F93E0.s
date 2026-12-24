@@ -3540,7 +3540,7 @@ Display_020FBCA8::
 	.word    0x0223B81C          ; 020FBCE0
 
 
-Sub_020FBCE4::
+ScriptSub_020FBCE4::
 ; Leaf function (calls nothing)
 ; arm at 0x020FBCE4, 0x1C bytes
 ; called from 1 known site(s)

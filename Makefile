@@ -14,6 +14,10 @@ extract:
 asm: extract
 	$(PY) tools/disasm.py extracted asm
 
+names: asm
+	$(PY) tools/auto_name.py
+	$(PY) tools/disasm.py extracted asm
+
 verify:
 	$(PY) tools/verify_asm.py extracted asm
 

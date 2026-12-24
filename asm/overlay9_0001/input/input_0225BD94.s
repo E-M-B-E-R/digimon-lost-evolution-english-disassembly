@@ -4,7 +4,7 @@
 	.text
 
 
-Sub_0225BD94::
+DwcSub_0225BD94::
 ; Leaf function (calls nothing)
 ; arm at 0x0225BD94, 0x48 bytes
 ; called from 1 known site(s)
@@ -29,7 +29,7 @@ Sub_0225BD94::
 	.word    0x02264084          ; 0225BDD8
 
 
-Sub_0225BDDC::
+DwcSub_0225BDDC::
 ; Leaf function (calls nothing)
 ; arm at 0x0225BDDC, 0x20 bytes
 ; called from 1 known site(s)
@@ -134,7 +134,7 @@ Sub_0225BEB0::
 	.word    0x02264084          ; 0225BEE8
 
 
-Input_0225BEEC::
+DwcSub_0225BEEC::
 ; General logic (not yet identified)
 ; arm at 0x0225BEEC, 0x80 bytes, class: input
 ; calls: Sub_0225BE48, Input_0225BFA0
@@ -176,7 +176,7 @@ Input_0225BEEC::
 	.word    0x02264088          ; 0225BF68
 
 
-Input_0225BF6C::
+DwcSub_0225BF6C::
 ; Contains a loop
 ; arm at 0x0225BF6C, 0x34 bytes, class: input
 ; calls: Sub_0225BE6C
@@ -714,7 +714,7 @@ Sub_0225C598::
 	.word    0x02264088          ; 0225C5F8
 
 
-Display_0225C5FC::
+DwcSub_0225C5FC::
 ; Accesses hardware: Engine B display regs
 ; Leaf function (calls nothing)
 ; arm at 0x0225C5FC, 0xB0 bytes, class: display
@@ -774,7 +774,7 @@ Display_0225C5FC::
 	.word    0x04001000          ; 0225C6A8
 
 
-Irq_0225C6AC::
+DwcSub_0225C6AC::
 ; Accesses hardware: IME/IE/IF interrupt regs
 ; Leaf function (calls nothing)
 ; arm at 0x0225C6AC, 0x6C bytes, class: irq
@@ -814,7 +814,7 @@ Irq_0225C6AC::
 	.word    0x0225C750          ; 0225C714
 
 
-Irq_0225C718::
+DwcSub_0225C718::
 ; Accesses hardware: IME/IE/IF interrupt regs
 ; Leaf function (calls nothing)
 ; arm at 0x0225C718, 0x38 bytes, class: irq
@@ -965,7 +965,7 @@ Thunk_0225C838::
 	.word    0x0225C7F8          ; 0225C844
 
 
-Sub_0225C848::
+DwcSub_0225C848::
 ; General logic (not yet identified)
 ; arm at 0x0225C848, 0x34 bytes
 ; calls: Sub_0225BE48
@@ -1044,7 +1044,7 @@ Sub_0225C8D8::
 	.word    0x022640A8          ; 0225C91C
 
 
-Sub_0225C920::
+DwcSub_0225C920::
 ; General logic (not yet identified)
 ; arm at 0x0225C920, 0x2C bytes
 ; calls: Thunk_0225D178, Sub_0225BE6C
@@ -1121,7 +1121,7 @@ Sub_0225C9B8::
 	.word    0x022640A8          ; 0225C9CC
 
 
-Sub_0225C9D0::
+DwcSub_0225C9D0::
 ; General logic (not yet identified)
 ; arm at 0x0225C9D0, 0x30 bytes
 ; calls: Sub_0225BE48
@@ -1397,10 +1397,10 @@ Sub_0225CC94::
 	pop      {r3, pc}                 ; 0225CCA4 0880bde8
 
 
-GfxMem_0225CCA8::
+DwcSub_0225CCA8::
 ; General logic (not yet identified)
 ; arm at 0x0225CCA8, 0x84 bytes, class: gfx_mem
-; calls: GfxMem_0225CDF0
+; calls: DwcSub_0225CDF0
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0225CCA8 10402de9
@@ -1433,15 +1433,15 @@ GfxMem_0225CCA8::
 	str      r0, [r4, #0x30]          ; 0225CD14 300084e5
 	ldr      r0, [r4, #0x2c]          ; 0225CD18 2c0094e5
 	bl       Vram_02003F0C            ; 0225CD1C 7a9cf6eb
-	bl       GfxMem_0225CDF0          ; 0225CD20 320000eb
+	bl       DwcSub_0225CDF0          ; 0225CD20 320000eb
 	pop      {r4, pc}                 ; 0225CD24 1080bde8
 	.word    0x022640B0          ; 0225CD28
 
 
-Display_0225CD2C::
+DwcSub_0225CD2C::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; arm at 0x0225CD2C, 0xC4 bytes, class: display
-; calls: GfxMem_0225CDF0
+; calls: DwcSub_0225CDF0
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0225CD2C 10402de9
@@ -1449,7 +1449,7 @@ Display_0225CD2C::
 	bl       #0x2004410               ; 0225CD34 b59df6eb
 	bl       #0x20044d0               ; 0225CD38 e49df6eb
 	bl       #0x20044e4               ; 0225CD3C e89df6eb
-	bl       GfxMem_0225CDF0          ; 0225CD40 2a0000eb
+	bl       DwcSub_0225CDF0          ; 0225CD40 2a0000eb
 	ldr      r4, [pc, #0x98]          ; 0225CD44 98409fe5
 	ldr      r0, [r4]                 ; 0225CD48 000094e5
 	bl       Vram_020036F0            ; 0225CD4C 679af6eb

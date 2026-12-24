@@ -1635,7 +1635,7 @@ Sub_02028178::
 	pop      {r4, pc}                 ; 0202818C 1080bde8
 
 
-Sub_02028190::
+HeapSub_02028190::
 ; Leaf function (calls nothing)
 ; arm at 0x02028190, 0x2C bytes
 ; called from 2 known site(s)
@@ -1653,7 +1653,7 @@ Sub_02028190::
 	bx       lr                       ; 020281B8 1eff2fe1
 
 
-Sub_020281BC::
+HeapSub_020281BC::
 ; Leaf function (calls nothing)
 ; arm at 0x020281BC, 0x28 bytes
 ; called from 4 known site(s)
@@ -1744,10 +1744,10 @@ Sub_02028240::
 	.word    0x00004652          ; 020282B0
 
 
-Sub_020282B4::
+HeapSub_020282B4::
 ; General logic (not yet identified)
 ; arm at 0x020282B4, 0x80 bytes
-; calls: Sub_02028190, Sub_020281BC, Sub_02028334, Sub_02028214, Sub_020281E4
+; calls: HeapSub_02028190, HeapSub_020281BC, HeapSub_02028334, Sub_02028214, Sub_020281E4
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020282B4 f0412de9
@@ -1757,7 +1757,7 @@ Sub_020282B4::
 	mov      r8, r1                   ; 020282C4 0180a0e1
 	mov      r6, r2                   ; 020282C8 0260a0e1
 	mov      r4, r3                   ; 020282CC 0340a0e1
-	bl       Sub_02028190             ; 020282D0 aeffffeb
+	bl       HeapSub_02028190         ; 020282D0 aeffffeb
 	ldr      r3, [sp, #0x14]          ; 020282D4 14309de5
 	sub      r5, r6, #0x10            ; 020282D8 105046e2
 	add      r2, r4, r6               ; 020282DC 062084e0
@@ -1766,14 +1766,14 @@ Sub_020282B4::
 	str      r5, [sp, #0x14]          ; 020282E8 14508de5
 	str      r3, [sp, #0xc]           ; 020282EC 0c308de5
 	str      r2, [sp, #8]             ; 020282F0 08208de5
-	bl       Sub_020281BC             ; 020282F4 b0ffffeb
+	bl       HeapSub_020281BC         ; 020282F4 b0ffffeb
 	ldr      r2, [sp, #0x10]          ; 020282F8 10209de5
 	ldr      r1, [sp, #0x14]          ; 020282FC 14109de5
 	mov      r4, r0                   ; 02028300 0040a0e1
 	sub      r0, r1, r2               ; 02028304 020041e0
 	cmp      r0, #0x14                ; 02028308 140050e3
 	strlo    r2, [sp, #0x14]          ; 0202830C 14208d35
-	blo      Sub_02028334             ; 02028310 0700003a
+	blo      HeapSub_02028334         ; 02028310 0700003a
 	ldr      r1, [pc, #0x110]         ; 02028314 10119fe5
 	add      r0, sp, #0x10            ; 02028318 10008de2
 	bl       Sub_02028214             ; 0202831C bcffffeb
@@ -1784,10 +1784,10 @@ Sub_020282B4::
 	mov      r4, r0                   ; 02028330 0040a0e1
 
 
-Sub_02028334::
+HeapSub_02028334::
 ; General logic (not yet identified)
 ; arm at 0x02028334, 0x34 bytes
-; calls: Sub_02028368, Sub_02028214, Sub_020281E4
+; calls: HeapSub_02028368, Sub_02028214, Sub_020281E4
 ; called from 1 known site(s)
 	.arm
 	ldr      r1, [sp, #0xc]           ; 02028334 0c109de5
@@ -1795,7 +1795,7 @@ Sub_02028334::
 	sub      r0, r1, r0               ; 0202833C 000041e0
 	cmp      r0, #0x14                ; 02028340 140050e3
 	strlo    r1, [sp, #8]             ; 02028344 08108d35
-	blo      Sub_02028368             ; 02028348 0600003a
+	blo      HeapSub_02028368         ; 02028348 0600003a
 	ldr      r1, [pc, #0xd8]          ; 0202834C d8109fe5
 	add      r0, sp, #8               ; 02028350 08008de2
 	bl       Sub_02028214             ; 02028354 aeffffeb
@@ -1805,7 +1805,7 @@ Sub_02028334::
 	bl       Sub_020281E4             ; 02028364 9effffeb
 
 
-Sub_02028368::
+HeapSub_02028368::
 ; General logic (not yet identified)
 ; arm at 0x02028368, 0xCC bytes
 ; calls: Sub_02007EC4, Sub_02028214, Sub_020281E4
@@ -1868,7 +1868,7 @@ Sub_02028368::
 HeapAllocFront::
 ; General logic (not yet identified)
 ; arm at 0x02028434, 0x84 bytes
-; calls: Sub_020284B8
+; calls: HeapSub_020284B8
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 02028434 f8432de9
@@ -1895,9 +1895,9 @@ HeapAllocFront::
 	ldr      r8, [ip, #4]             ; 02028484 04809ce5
 	add      r7, r3, r7               ; 02028488 077083e0
 	cmp      r8, r7                   ; 0202848C 070058e1
-	blo      Sub_020284B8             ; 02028490 0800003a
+	blo      HeapSub_020284B8         ; 02028490 0800003a
 	cmp      lr, r8                   ; 02028494 08005ee1
-	bls      Sub_020284B8             ; 02028498 0600009a
+	bls      HeapSub_020284B8         ; 02028498 0600009a
 	mov      r1, ip                   ; 0202849C 0c10a0e1
 	mov      lr, r8                   ; 020284A0 08e0a0e1
 	mov      r4, sb                   ; 020284A4 0940a0e1
@@ -1907,10 +1907,10 @@ HeapAllocFront::
 	beq      .loc_020284C4            ; 020284B4 0200000a
 
 
-Sub_020284B8::
+HeapSub_020284B8::
 ; General logic (not yet identified)
 ; arm at 0x020284B8, 0x30 bytes
-; calls: Sub_020282B4
+; calls: HeapSub_020282B4
 ; called from 1 known site(s)
 	.arm
 	ldr      ip, [ip, #0xc]           ; 020284B8 0cc09ce5
@@ -1924,14 +1924,14 @@ Sub_020284B8::
 	mov      r2, r4                   ; 020284D4 0420a0e1
 	add      r0, r0, #0x24            ; 020284D8 240080e2
 	str      r5, [sp]                 ; 020284DC 00508de5
-	bl       Sub_020282B4             ; 020284E0 73ffffeb
+	bl       HeapSub_020282B4         ; 020284E0 73ffffeb
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 020284E4 f883bde8
 
 
 HeapAllocBack::
 ; General logic (not yet identified)
 ; arm at 0x020284E8, 0x80 bytes
-; calls: Sub_02028568
+; calls: HeapSub_02028568
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020284E8 f8432de9
@@ -1957,9 +1957,9 @@ HeapAllocBack::
 	sub      r6, r6, r3               ; 02028534 036046e0
 	and      r7, r2, r6               ; 02028538 067002e0
 	subs     r6, r7, sb               ; 0202853C 096057e0
-	bmi      Sub_02028568             ; 02028540 0800004a
+	bmi      HeapSub_02028568         ; 02028540 0800004a
 	cmp      lr, r8                   ; 02028544 08005ee1
-	bls      Sub_02028568             ; 02028548 0600009a
+	bls      HeapSub_02028568         ; 02028548 0600009a
 	mov      r1, ip                   ; 0202854C 0c10a0e1
 	mov      lr, r8                   ; 02028550 08e0a0e1
 	mov      r4, r7                   ; 02028554 0740a0e1
@@ -1969,10 +1969,10 @@ HeapAllocBack::
 	beq      .loc_02028574            ; 02028564 0200000a
 
 
-Sub_02028568::
+HeapSub_02028568::
 ; General logic (not yet identified)
 ; arm at 0x02028568, 0x30 bytes
-; calls: Sub_020282B4
+; calls: HeapSub_020282B4
 ; called from 1 known site(s)
 	.arm
 	ldr      ip, [ip, #8]             ; 02028568 08c09ce5
@@ -1986,14 +1986,14 @@ Sub_02028568::
 	mov      r2, r4                   ; 02028584 0420a0e1
 	add      r0, r0, #0x24            ; 02028588 240080e2
 	str      r5, [sp]                 ; 0202858C 00508de5
-	bl       Sub_020282B4             ; 02028590 47ffffeb
+	bl       HeapSub_020282B4         ; 02028590 47ffffeb
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 02028594 f883bde8
 
 
-Sub_02028598::
+HeapSub_02028598::
 ; General logic (not yet identified)
 ; arm at 0x02028598, 0x68 bytes
-; calls: Sub_02028600, Sub_020281BC
+; calls: HeapSub_02028600, HeapSub_020281BC
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02028598 70402de9
@@ -2012,7 +2012,7 @@ Sub_02028598::
 .loc_020285CC:
 	cmp      r1, r0                   ; 020285CC 000051e1
 	movlo    r4, r1                   ; 020285D0 0140a031
-	blo      Sub_02028600             ; 020285D4 0900003a
+	blo      HeapSub_02028600         ; 020285D4 0900003a
 	ldr      r0, [r5, #4]             ; 020285D8 040095e5
 	cmp      r1, r0                   ; 020285DC 000051e1
 	bne      .loc_0202860C            ; 020285E0 0900001a
@@ -2021,14 +2021,14 @@ Sub_02028598::
 	add      r2, r2, r0               ; 020285EC 002082e0
 	mov      r0, r6                   ; 020285F0 0600a0e1
 	str      r2, [sp, #4]             ; 020285F4 04208de5
-	bl       Sub_020281BC             ; 020285F8 effeffeb
+	bl       HeapSub_020281BC         ; 020285F8 effeffeb
 	b        .loc_0202860C            ; 020285FC 020000ea
 
 
-Sub_02028600::
+HeapSub_02028600::
 ; General logic (not yet identified)
 ; arm at 0x02028600, 0x88 bytes
-; calls: Sub_020281BC, Sub_02028214, Sub_020281E4
+; calls: HeapSub_020281BC, Sub_02028214, Sub_020281E4
 ; called from 1 known site(s)
 	.arm
 	ldr      r1, [r1, #0xc]           ; 02028600 0c1091e5
@@ -2046,7 +2046,7 @@ Sub_02028600::
 	mov      r0, r6                   ; 0202862C 0600a0e1
 	mov      r1, r4                   ; 02028630 0410a0e1
 	str      r4, [sp]                 ; 02028634 00408de5
-	bl       Sub_020281BC             ; 02028638 dffeffeb
+	bl       HeapSub_020281BC         ; 02028638 dffeffeb
 	mov      r4, r0                   ; 0202863C 0040a0e1
 .loc_02028640:
 	ldr      r1, [sp, #4]             ; 02028640 04109de5
@@ -2100,7 +2100,7 @@ Sub_02028688::
 HeapAlloc::
 ; General logic (not yet identified)
 ; arm at 0x020286CC, 0x24 bytes
-; calls: Sub_020286F0, HeapAllocFront
+; calls: HeapSub_020286F0, HeapAllocFront
 ; called from 95 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020286CC 08402de9
@@ -2109,12 +2109,12 @@ HeapAlloc::
 	add      r1, r1, #3               ; 020286D8 031081e2
 	cmp      r2, #0                   ; 020286DC 000052e3
 	bic      r1, r1, #3               ; 020286E0 0310c1e3
-	blt      Sub_020286F0             ; 020286E4 010000ba
+	blt      HeapSub_020286F0         ; 020286E4 010000ba
 	bl       HeapAllocFront           ; 020286E8 51ffffeb
 	pop      {r3, pc}                 ; 020286EC 0880bde8
 
 
-Sub_020286F0::
+HeapSub_020286F0::
 ; General logic (not yet identified)
 ; arm at 0x020286F0, 0xC bytes
 ; calls: HeapAllocBack
@@ -2128,7 +2128,7 @@ Sub_020286F0::
 HeapFree::
 ; General logic (not yet identified)
 ; arm at 0x020286FC, 0x3C bytes
-; calls: Sub_02028190, Sub_020281BC, Sub_02028598
+; calls: HeapSub_02028190, HeapSub_020281BC, HeapSub_02028598
 ; called from 121 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020286FC 38402de9
@@ -2137,13 +2137,13 @@ HeapFree::
 	mov      r5, r0                   ; 02028708 0050a0e1
 	add      r0, sp, #0               ; 0202870C 00008de2
 	mov      r1, r4                   ; 02028710 0410a0e1
-	bl       Sub_02028190             ; 02028714 9dfeffeb
+	bl       HeapSub_02028190         ; 02028714 9dfeffeb
 	mov      r1, r4                   ; 02028718 0410a0e1
 	add      r0, r5, #0x2c            ; 0202871C 2c0085e2
-	bl       Sub_020281BC             ; 02028720 a5feffeb
+	bl       HeapSub_020281BC         ; 02028720 a5feffeb
 	add      r1, sp, #0               ; 02028724 00108de2
 	add      r0, r5, #0x24            ; 02028728 240085e2
-	bl       Sub_02028598             ; 0202872C 99ffffeb
+	bl       HeapSub_02028598         ; 0202872C 99ffffeb
 	add      sp, sp, #8               ; 02028730 08d08de2
 	pop      {r3, r4, r5, pc}         ; 02028734 3880bde8
 

@@ -4,7 +4,7 @@
 	.text
 
 
-Sub_0227059C::
+NetSub_0227059C::
 ; Leaf function (calls nothing)
 ; arm at 0x0227059C, 0x40 bytes
 ; called from 4 known site(s)
@@ -366,7 +366,7 @@ Sub_02270A60::
 	pop      {r4, pc}                 ; 02270A80 1080bde8
 
 
-Sub_02270A84::
+NetSub_02270A84::
 ; General logic (not yet identified)
 ; arm at 0x02270A84, 0xC bytes
 ; called from 3 known site(s)
@@ -425,10 +425,10 @@ Sub_02270AD0::
 	pop      {r4, r5, r6, pc}         ; 02270B08 7080bde8
 
 
-Sub_02270B0C::
+NetSub_02270B0C::
 ; General logic (not yet identified)
 ; arm at 0x02270B0C, 0x58 bytes
-; calls: Sub_02270A84
+; calls: NetSub_02270A84
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02270B0C 70402de9
@@ -436,7 +436,7 @@ Sub_02270B0C::
 	mov      r6, r0                   ; 02270B14 0060a0e1
 	mov      r5, r1                   ; 02270B18 0150a0e1
 	mov      r0, r4                   ; 02270B1C 0400a0e1
-	bl       Sub_02270A84             ; 02270B20 d7ffffeb
+	bl       NetSub_02270A84          ; 02270B20 d7ffffeb
 	cmp      r5, #1                   ; 02270B24 010055e3
 	movls    r1, #1                   ; 02270B28 0110a093
 	movls    r0, r4                   ; 02270B2C 0400a091
@@ -788,7 +788,7 @@ Sub_02270EA0::
 	pop      {r3, r4, r5, pc}         ; 02270EC8 3880bde8
 
 
-Sub_02270ECC::
+NetSub_02270ECC::
 ; Leaf function (calls nothing)
 ; arm at 0x02270ECC, 0x24 bytes
 ; called from 1 known site(s)
@@ -826,7 +826,7 @@ Sub_02270EF0::
 	pop      {r3, r4, r5, pc}         ; 02270F24 3880bde8
 
 
-Sub_02270F28::
+NetSub_02270F28::
 ; Leaf function (calls nothing)
 ; arm at 0x02270F28, 0x18 bytes
 ; called from 1 known site(s)
@@ -889,10 +889,10 @@ Sub_02270F90::
 	pop      {r4, r5, r6, pc}         ; 02270FA4 7080bde8
 
 
-Sub_02270FA8::
+NetSub_02270FA8::
 ; General logic (not yet identified)
 ; arm at 0x02270FA8, 0x74 bytes
-; calls: Sub_02270ECC, Sub_02270F28
+; calls: NetSub_02270ECC, NetSub_02270F28
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02270FA8 f0412de9
@@ -917,11 +917,11 @@ Sub_02270FA8::
 	str      r7, [r5, #0x3c]          ; 02270FF0 3c7085e5
 	mov      r0, r7                   ; 02270FF4 0700a0e1
 	str      r6, [r5, #0x40]          ; 02270FF8 406085e5
-	bl       Sub_02270ECC             ; 02270FFC b2ffffeb
+	bl       NetSub_02270ECC          ; 02270FFC b2ffffeb
 	ldr      r0, [r5, #0x40]          ; 02271000 400095e5
-	bl       Sub_02270ECC             ; 02271004 b0ffffeb
+	bl       NetSub_02270ECC          ; 02271004 b0ffffeb
 	ldr      r0, [r5, #0x3c]          ; 02271008 3c0095e5
-	bl       Sub_02270F28             ; 0227100C c5ffffeb
+	bl       NetSub_02270F28          ; 0227100C c5ffffeb
 	str      r4, [r5, #0x44]          ; 02271010 444085e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 02271014 f081bde8
 	; func pointer -> Sub_0227101C
@@ -1304,7 +1304,7 @@ Sub_02271500::
 	.word    0xE12FFF1E          ; 02271534
 
 
-Sub_02271538::
+NetSub_02271538::
 ; Leaf function (calls nothing)
 ; arm at 0x02271538, 0x7C bytes
 ; called from 1 known site(s)
@@ -1351,7 +1351,7 @@ NetStepHandicap::
 ; References strings: "handicap step=%d"
 ; Contains a loop
 ; arm at 0x022715B4, 0x7F4 bytes, class: format
-; calls: Sub_02266F0C, Sub_02266F44, Sub_02271DA8, Sub_02266F80, Sub_02266FA8, Sub_02266FFC, Sub_02267038, Sub_02267054 ...
+; calls: Sub_02266F0C, Sub_02266F44, NetSub_02271DA8, Sub_02266F80, Sub_02266FA8, Sub_02266FFC, Sub_02267038, Sub_02267054 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 022715B4 f0412de9
@@ -1468,7 +1468,7 @@ NetStepHandicap::
 	mov      r0, #0xe                 ; 02271740 0e00a0e3
 	bl       ModeChange               ; 02271744 f048f8eb
 	mov      r0, r4                   ; 02271748 0400a0e1
-	bl       Sub_02271DA8             ; 0227174C 950100eb
+	bl       NetSub_02271DA8          ; 0227174C 950100eb
 	; ptr 0x02271528
 	ldr      r0, [pc, #0x640]         ; 02271750 40069fe5
 	mov      r1, r4                   ; 02271754 0410a0e1
@@ -1522,7 +1522,7 @@ NetStepHandicap::
 	addne    sp, sp, #0x58            ; 02271808 58d08d12
 	popne    {r4, r5, r6, r7, r8, pc} ; 0227180C f081bd18
 	bl       Sub_02267054             ; 02271810 0fd6ffeb
-	bl       Sub_0226A328             ; 02271814 c3e2ffeb
+	bl       NetSub_0226A328          ; 02271814 c3e2ffeb
 	ldr      r0, [r4, #0x34]          ; 02271818 340094e5
 	ldr      r1, [r4, #0x3c]          ; 0227181C 3c1094e5
 	bl       Sub_020DFF58             ; 02271820 ccb9f9eb
@@ -1617,7 +1617,7 @@ NetStepHandicap::
 	tst      r0, #1                   ; 0227196C 010010e3
 	movne    r6, #1                   ; 02271970 0160a013
 .loc_02271974:
-	bl       Sub_0226A3EC             ; 02271974 9ce2ffeb
+	bl       NetSub_0226A3EC          ; 02271974 9ce2ffeb
 	cmp      r0, #0                   ; 02271978 000050e3
 	beq      .loc_02271998            ; 0227197C 0500000a
 	mov      r0, #1                   ; 02271980 0100a0e3
@@ -1700,7 +1700,7 @@ NetStepHandicap::
 	str      r8, [r4, #0x1c]          ; 02271AA4 1c8084e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 02271AA8 f081bde8
 .loc_02271AAC:
-	bl       Sub_0226A3EC             ; 02271AAC 4ee2ffeb
+	bl       NetSub_0226A3EC          ; 02271AAC 4ee2ffeb
 	cmp      r0, #0                   ; 02271AB0 000050e3
 	beq      .loc_02271ACC            ; 02271AB4 0400000a
 	bl       Thunk_0209AB34           ; 02271AB8 1da4f8eb
@@ -1813,7 +1813,7 @@ NetStepHandicap::
 	cmp      r0, #0                   ; 02271C34 000050e3
 	addlt    sp, sp, #0x58            ; 02271C38 58d08db2
 	poplt    {r4, r5, r6, r7, r8, pc} ; 02271C3C f081bdb8
-	bl       Sub_0226A378             ; 02271C40 cce1ffeb
+	bl       NetSub_0226A378          ; 02271C40 cce1ffeb
 	add      r0, r5, #0x64            ; 02271C44 640085e2
 	add      sp, sp, #0x58            ; 02271C48 58d08de2
 	str      r0, [r4, #0x1c]          ; 02271C4C 1c0084e5
@@ -1883,7 +1883,7 @@ NetStepHandicap::
 	addeq    sp, sp, #0x58            ; 02271D34 58d08d02
 	popeq    {r4, r5, r6, r7, r8, pc} ; 02271D38 f081bd08
 	mov      r0, r4                   ; 02271D3C 0400a0e1
-	bl       Sub_02271ECC             ; 02271D40 610000eb
+	bl       NetSub_02271ECC          ; 02271D40 610000eb
 	bl       Display_02083B54         ; 02271D44 8247f8eb
 	ldr      r1, [r4, #0x24]          ; 02271D48 241094e5
 	mov      r0, #0                   ; 02271D4C 0000a0e3
@@ -1912,10 +1912,10 @@ NetStepHandicap::
 	.word    0x0000238C          ; 02271DA4
 
 
-Sub_02271DA8::
+NetSub_02271DA8::
 ; General logic (not yet identified)
 ; arm at 0x02271DA8, 0x124 bytes
-; calls: Sub_02269FF0, Sub_0226A1B8, Sub_0226A2E4
+; calls: Sub_02269FF0, NetSub_0226A1B8, NetSub_0226A2E4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, lr}     ; 02271DA8 f0402de9
@@ -1959,11 +1959,11 @@ Sub_02271DA8::
 	mov      r2, #0xa8                ; 02271E3C a820a0e3
 	mov      r3, r5                   ; 02271E40 0530a0e1
 	stm      sp, {r5, r7}             ; 02271E44 a0008de8
-	bl       Sub_0226A1B8             ; 02271E48 dae0ffeb
+	bl       NetSub_0226A1B8          ; 02271E48 dae0ffeb
 	mov      r0, #0x4b0               ; 02271E4C 4b0ea0e3
 	mov      r1, r6                   ; 02271E50 0610a0e1
 	mov      r2, #0x3c                ; 02271E54 3c20a0e3
-	bl       Sub_0226A2E4             ; 02271E58 21e1ffeb
+	bl       NetSub_0226A2E4          ; 02271E58 21e1ffeb
 	; ptr 0x022749FC
 	ldr      r1, [pc, #0x60]          ; 02271E5C 60109fe5
 	mov      r0, r7                   ; 02271E60 0700a0e1
@@ -1996,10 +1996,10 @@ Sub_02271DA8::
 	.word    0x02274A3C          ; 02271EC8
 
 
-Sub_02271ECC::
+NetSub_02271ECC::
 ; General logic (not yet identified)
 ; arm at 0x02271ECC, 0x44 bytes
-; calls: Sub_0226A290, Sub_0226A0C4
+; calls: NetSub_0226A290, Sub_0226A0C4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02271ECC 10402de9
@@ -2010,7 +2010,7 @@ Sub_02271ECC::
 	bl       Sub_020DFFD8             ; 02271EE0 3cb8f9eb
 	ldr      r0, [r4, #0x30]          ; 02271EE4 300094e5
 	bl       ObjDestroy               ; 02271EE8 ad4bf8eb
-	bl       Sub_0226A290             ; 02271EEC e7e0ffeb
+	bl       NetSub_0226A290          ; 02271EEC e7e0ffeb
 	bl       Sub_0226A0C4             ; 02271EF0 73e0ffeb
 	ldr      r0, [r4, #0x20]          ; 02271EF4 200094e5
 	bl       Sub_02106358             ; 02271EF8 1651faeb

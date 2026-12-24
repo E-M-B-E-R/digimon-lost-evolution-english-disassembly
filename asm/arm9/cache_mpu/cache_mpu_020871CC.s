@@ -1126,7 +1126,7 @@ Sub_02087E44::
 	pop      {r4, pc}                 ; 02087EAC 1080bde8
 
 
-Sub_02087EB0::
+ModeSub_02087EB0::
 ; References strings: "/BG_NSCR.PAK" | "/BG_NCGR.PAK" | "/BG_NCLR.PAK"
 ; arm at 0x02087EB0, 0x58 bytes
 ; calls: FsLookupPath, MiCpuFill8
@@ -2371,7 +2371,7 @@ Sub_02088C68::
 	.word    0x02231094          ; 02088C90
 
 
-Sub_02088C94::
+ResourceSub_02088C94::
 ; General logic (not yet identified)
 ; arm at 0x02088C94, 0x24 bytes
 ; calls: MiCpuFill8
@@ -2438,23 +2438,23 @@ Sub_02088CF8::
 ResourceRefAcquire::
 ; General logic (not yet identified)
 ; arm at 0x02088D2C, 0x1C bytes
-; calls: CacheMpu_02088D48
+; calls: ResourceSub_02088D48
 ; called from 65 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02088D2C 38402de9
 	movs     r5, r0                   ; 02088D30 0050b0e1
 	bmi      .loc_02088D40            ; 02088D34 0100004a
 	cmp      r5, #8                   ; 02088D38 080055e3
-	blt      CacheMpu_02088D48        ; 02088D3C 010000ba
+	blt      ResourceSub_02088D48     ; 02088D3C 010000ba
 .loc_02088D40:
 	mov      r0, #0                   ; 02088D40 0000a0e3
 	pop      {r3, r4, r5, pc}         ; 02088D44 3880bde8
 
 
-CacheMpu_02088D48::
+ResourceSub_02088D48::
 ; General logic (not yet identified)
 ; arm at 0x02088D48, 0x5C bytes, class: cache_mpu
-; calls: ResourceFindSlot, ResourceAllocSlot, Sub_0208A23C, CacheMpu_0202CCE8
+; calls: ResourceFindSlot, ResourceAllocSlot, Sub_0208A23C, ResourceSub_0202CCE8
 ; called from 1 known site(s)
 	.arm
 	bl       ResourceFindSlot         ; 02088D48 b2ffffeb
@@ -2473,7 +2473,7 @@ CacheMpu_02088D48::
 	mov      r1, r0                   ; 02088D7C 0010a0e1
 	add      r0, r4, #0xc             ; 02088D80 0c0084e2
 	str      r1, [r4, #8]             ; 02088D84 081084e5
-	bl       CacheMpu_0202CCE8        ; 02088D88 d68ffeeb
+	bl       ResourceSub_0202CCE8     ; 02088D88 d68ffeeb
 .loc_02088D8C:
 	ldr      r1, [r4, #4]             ; 02088D8C 041094e5
 	mov      r0, #1                   ; 02088D90 0100a0e3
@@ -2486,7 +2486,7 @@ CacheMpu_02088D48::
 ResourceRefRelease::
 ; General logic (not yet identified)
 ; arm at 0x02088DA4, 0x7C bytes
-; calls: ResourceFindSlot, AllocCountDec, HeapFree, Sub_02088C94
+; calls: ResourceFindSlot, AllocCountDec, HeapFree, ResourceSub_02088C94
 ; called from 65 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02088DA4 38402de9
@@ -2511,7 +2511,7 @@ ResourceRefRelease::
 	ldr      r0, [r0]                 ; 02088DEC 000090e5
 	bl       HeapFree                 ; 02088DF0 417efeeb
 	mov      r0, r4                   ; 02088DF4 0400a0e1
-	bl       Sub_02088C94             ; 02088DF8 a5ffffeb
+	bl       ResourceSub_02088C94     ; 02088DF8 a5ffffeb
 .loc_02088DFC:
 	mov      r0, #1                   ; 02088DFC 0100a0e3
 	pop      {r3, r4, r5, pc}         ; 02088E00 3880bde8

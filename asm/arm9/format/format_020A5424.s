@@ -4,7 +4,7 @@
 	.text
 
 
-Sub_020A5424::
+ScriptSub_020A5424::
 ; General logic (not yet identified)
 ; arm at 0x020A5424, 0x20 bytes
 ; calls: Sub_020A51B8
@@ -20,7 +20,7 @@ Sub_020A5424::
 	.word    0x02232974          ; 020A5440
 
 
-Sub_020A5444::
+ScriptSub_020A5444::
 ; General logic (not yet identified)
 ; arm at 0x020A5444, 0x50 bytes
 ; calls: Sub_020AC8E4, Sub_02106474, MsgExpandEscapes, Sub_020A51B8
@@ -48,10 +48,10 @@ Sub_020A5444::
 	.word    0x02232920          ; 020A5490
 
 
-Sub_020A5494::
+ScriptSub_020A5494::
 ; Uses multiply instructions
 ; arm at 0x020A5494, 0x68 bytes
-; calls: HeapAlloc, AllocCountInc, Sub_020A5524
+; calls: HeapAlloc, AllocCountInc, ScriptSub_020A5524
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A5494 70402de9
@@ -79,7 +79,7 @@ Sub_020A5494::
 	str      r0, [r4, #0xc]           ; 020A54E8 0c0084e5
 	cmp      r6, #0                   ; 020A54EC 000056e3
 	add      r5, r0, r6, lsl #2       ; 020A54F0 065180e0
-	ble      Sub_020A5524             ; 020A54F4 0a0000da
+	ble      ScriptSub_020A5524       ; 020A54F4 0a0000da
 	mov      r1, ip                   ; 020A54F8 0c10a0e1
 
 
@@ -101,7 +101,7 @@ Sub_020A54FC::
 	blt      Sub_020A54FC             ; 020A5520 f5ffffba
 
 
-Sub_020A5524::
+ScriptSub_020A5524::
 ; General logic (not yet identified)
 ; arm at 0x020A5524, 0xC bytes
 ; called from 1 known site(s)
@@ -130,17 +130,17 @@ Sub_020A5530::
 	.word    0x02173614          ; 020A5554
 
 
-Sub_020A5558::
+ScriptSub_020A5558::
 ; General logic (not yet identified)
 ; arm at 0x020A5558, 0x4C bytes
-; calls: Sub_020A55A4
+; calls: ScriptSub_020A55A4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A5558 10402de9
 	mov      r4, r0                   ; 020A555C 0040a0e1
 	mov      r2, r1                   ; 020A5560 0120a0e1
 	ldr      r1, [r4, #4]             ; 020A5564 041094e5
-	bl       Sub_020A55A4             ; 020A5568 0d0000eb
+	bl       ScriptSub_020A55A4       ; 020A5568 0d0000eb
 	cmp      r0, #0                   ; 020A556C 000050e3
 	ldrne    r0, [r4, #4]             ; 020A5570 04009415
 	addne    r0, r0, #1               ; 020A5574 01008012
@@ -161,7 +161,7 @@ Sub_020A5558::
 	.word    0x02007F88          ; 020A55A0
 
 
-Sub_020A55A4::
+ScriptSub_020A55A4::
 ; General logic (not yet identified)
 ; arm at 0x020A55A4, 0x48 bytes
 ; calls: MsgExpandEscapes
@@ -189,7 +189,7 @@ Sub_020A55A4::
 	.word    0xE8BD8038          ; 020A55E8
 
 
-Thunk_020A55EC::
+ScriptSub_020A55EC::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020A55EC, 0xC bytes
 ; called from 1 known site(s)
@@ -199,7 +199,7 @@ Thunk_020A55EC::
 	bx       lr                       ; 020A55F4 1eff2fe1
 
 
-Thunk_020A55F8::
+ScriptSub_020A55F8::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020A55F8, 0xC bytes
 ; called from 1 known site(s)

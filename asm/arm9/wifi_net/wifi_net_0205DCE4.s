@@ -449,11 +449,11 @@ Sub_0205E188::
 	add      sp, sp, #8               ; 0205E1FC 08d08de2
 	pop      {r4, pc}                 ; 0205E200 1080bde8
 	.word    0x02168E44          ; 0205E204
-	; func pointer -> WifiNet_0205E20C
+	; func pointer -> Gamespy_0205E20C
 	.word    0x0205E20C          ; 0205E208
 
 
-WifiNet_0205E20C::
+Gamespy_0205E20C::
 ; References strings: "httpresult" | "https://nas.nintendowifi.net/ac" | "action"
 ; Contains a loop
 ; arm at 0x0205E20C, 0x8B0 bytes, class: wifi_net
@@ -779,7 +779,7 @@ WifiNet_0205E20C::
 	bl       Sub_0205D388             ; 0205E65C 49fbffeb
 	mov      r0, #4                   ; 0205E660 0400a0e3
 .loc_0205E664:
-	bl       Sub_0205EE7C             ; 0205E664 040200eb
+	bl       GamespySub_0205EE7C      ; 0205E664 040200eb
 	b        .loc_0205EDC8            ; 0205E668 d60100ea
 .loc_0205E66C:
 	mov      r0, fp                   ; 0205E66C 0b00a0e1
@@ -828,7 +828,7 @@ WifiNet_0205E20C::
 	mov      r0, #5                   ; 0205E710 0500a0e3
 	b        .loc_0205E484            ; 0205E714 5affffea
 .loc_0205E718:
-	bl       Sub_0205B828             ; 0205E718 42f4ffeb
+	bl       GamespySub_0205B828      ; 0205E718 42f4ffeb
 	bl       Sub_0205B870             ; 0205E71C 53f4ffeb
 	cmp      r0, #0x15                ; 0205E720 150050e3
 	beq      .loc_0205E7B0            ; 0205E724 2100000a
@@ -1092,17 +1092,17 @@ WifiNet_0205E20C::
 	b        .loc_0205EA24            ; 0205EAA0 dfffffea
 .loc_0205EAA4:
 	cmp      r0, #0x64                ; 0205EAA4 640050e3
-	blt      Sub_0205EABC             ; 0205EAA8 030000ba
+	blt      GamespySub_0205EABC      ; 0205EAA8 030000ba
 	ldr      r0, [pc, #0x368]         ; 0205EAAC 68039fe5
 	ldr      r0, [r0]                 ; 0205EAB0 000090e5
 	bl       Sub_0205D388             ; 0205EAB4 33faffeb
 	b        .loc_0205E7A8            ; 0205EAB8 3affffea
 
 
-Sub_0205EABC::
+GamespySub_0205EABC::
 ; References strings: "data" | "wait"
 ; arm at 0x0205EABC, 0xB4 bytes
-; calls: Sub_0205DE10, Sub_0205EB70
+; calls: Sub_0205DE10, GamespySub_0205EB70
 ; called from 1 known site(s)
 	.arm
 	mov      r2, #0                   ; 0205EABC 0020a0e3
@@ -1150,20 +1150,20 @@ Sub_0205EABC::
 	b        .loc_0205E654            ; 0205EB4C c0feffea
 .loc_0205EB50:
 	cmp      sl, #0                   ; 0205EB50 00005ae3
-	ble      Sub_0205EB70             ; 0205EB54 050000da
+	ble      GamespySub_0205EB70      ; 0205EB54 050000da
 	mov      r0, #0                   ; 0205EB58 0000a0e3
 	add      r1, sl, #1               ; 0205EB5C 01108ae2
 	blx      r5                       ; 0205EB60 35ff2fe1
 	movs     sb, r0                   ; 0205EB64 0090b0e1
-	bne      Sub_0205EB70             ; 0205EB68 0000001a
+	bne      GamespySub_0205EB70      ; 0205EB68 0000001a
 	b        .loc_0205E654            ; 0205EB6C b8feffea
 
 
-Sub_0205EB70::
+GamespySub_0205EB70::
 ; References strings: "data" | "wait"
 ; Uses multiply instructions
 ; arm at 0x0205EB70, 0xB8 bytes
-; calls: Sub_0205DE10, Sub_0205EC28, Sub_020201C0
+; calls: Sub_0205DE10, GamespySub_0205EC28, Sub_020201C0
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [sp, #8]             ; 0205EB70 08009de5
@@ -1193,7 +1193,7 @@ Sub_0205EB70::
 	strb     r1, [r8, r0]             ; 0205EBC0 0010c8e7
 	cmp      sl, #0                   ; 0205EBC4 00005ae3
 	mov      fp, r1                   ; 0205EBC8 01b0a0e1
-	ble      Sub_0205EC28             ; 0205EBCC 150000da
+	ble      GamespySub_0205EC28      ; 0205EBCC 150000da
 	ldr      r0, [r4]                 ; 0205EBD0 000094e5
 	; string "wait"
 	ldr      r1, [pc, #0x294]         ; 0205EBD4 94129fe5
@@ -1221,7 +1221,7 @@ Sub_0205EB70::
 	movgt    fp, r0                   ; 0205EC24 00b0a0c1
 
 
-Sub_0205EC28::
+GamespySub_0205EC28::
 ; General logic (not yet identified)
 ; arm at 0x0205EC28, 0x254 bytes
 ; calls: Sub_0205D388, WifiNet_0205CC00, Sub_0205D6D8, Sub_0205CD10, Thunk_0200592C, Sub_0205CDAC, Sub_02005698, Sub_0200565C ...
@@ -1402,7 +1402,7 @@ Sub_0205EC28::
 	.word    0x0001D4C0          ; 0205EE78
 
 
-Sub_0205EE7C::
+GamespySub_0205EE7C::
 ; General logic (not yet identified)
 ; arm at 0x0205EE7C, 0x40 bytes
 ; calls: Sub_02005E8C, Thunk_02005EDC
@@ -2319,7 +2319,7 @@ Sub_0205F85C::
 	.word    0x02168EEC          ; 0205F8E0
 
 
-Sub_0205F8E4::
+GamespySub_0205F8E4::
 ; General logic (not yet identified)
 ; arm at 0x0205F8E4, 0x44 bytes
 ; calls: Sub_0205FF60
@@ -2344,7 +2344,7 @@ Sub_0205F8E4::
 	.word    0x02168EE0          ; 0205F924
 
 
-Sub_0205F928::
+GamespySub_0205F928::
 ; Leaf function (calls nothing)
 ; arm at 0x0205F928, 0x14 bytes
 ; called from 1 known site(s)
@@ -3098,10 +3098,10 @@ Sub_02060150::
 	.word    0x02168EEC          ; 02060218
 
 
-Sub_0206021C::
+GamespySub_0206021C::
 ; General logic (not yet identified)
 ; arm at 0x0206021C, 0x74 bytes
-; calls: MiCpuFill8, Sub_0205F8E4, Sub_0201A46C, Sub_0205F928
+; calls: MiCpuFill8, GamespySub_0205F8E4, Sub_0201A46C, GamespySub_0205F928
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0206021C f8432de9
@@ -3112,7 +3112,7 @@ Sub_0206021C::
 	mov      r2, #0x700               ; 02060230 072ca0e3
 	bl       MiCpuFill8               ; 02060234 539ffeeb
 	mov      r0, r8                   ; 02060238 0800a0e1
-	bl       Sub_0205F8E4             ; 0206023C a8fdffeb
+	bl       GamespySub_0205F8E4      ; 0206023C a8fdffeb
 	cmp      r0, #0                   ; 02060240 000050e3
 	addeq    sp, sp, #0x10            ; 02060244 10d08d02
 	ldreq    r0, [pc, #0x2bc]         ; 02060248 bc029f05
@@ -3121,7 +3121,7 @@ Sub_0206021C::
 	add      r0, r8, #0x500           ; 02060254 050c88e2
 	bl       Sub_0201A46C             ; 02060258 83e8feeb
 	mov      r0, r8                   ; 0206025C 0800a0e1
-	bl       Sub_0205F928             ; 02060260 b0fdffeb
+	bl       GamespySub_0205F928      ; 02060260 b0fdffeb
 	cmp      r0, #0                   ; 02060264 000050e3
 	addeq    sp, sp, #0x10            ; 02060268 10d08d02
 	ldreq    r0, [pc, #0x298]         ; 0206026C 98029f05
@@ -3940,7 +3940,7 @@ Sub_02060C28::
 	pop      {r4, r5, pc}             ; 02060C78 3080bde8
 
 
-Sub_02060C7C::
+GamespySub_02060C7C::
 ; General logic (not yet identified)
 ; arm at 0x02060C7C, 0x50 bytes
 ; calls: Sub_0205F704
@@ -4355,7 +4355,7 @@ Sub_020610DC::
 WifiNet_020610F4::
 ; References strings: "[SDK+NINTENDO:DWC5.3.30001.20091029.2351"
 ; arm at 0x020610F4, 0x3C bytes, class: wifi_net
-; calls: Thunk_02000B64, WifiNet_02061130
+; calls: Thunk_02000B64, Gamespy_02061130
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020610F4 f8402de9
@@ -4371,17 +4371,17 @@ WifiNet_020610F4::
 	mov      r3, r5                   ; 02061118 0530a0e1
 	mov      r0, #1                   ; 0206111C 0100a0e3
 	str      r4, [sp]                 ; 02061120 00408de5
-	bl       WifiNet_02061130         ; 02061124 010000eb
+	bl       Gamespy_02061130         ; 02061124 010000eb
 	pop      {r3, r4, r5, r6, r7, pc} ; 02061128 f880bde8
 	; ptr to string "[SDK+NINTENDO:DWC5.3.30001.20091029.2351_TWLDWC_"
 	.word    0x02000BDC          ; 0206112C
 
 
-WifiNet_02061130::
+Gamespy_02061130::
 ; References strings: "gamestats.gs.nintendowifi.net" | "sdkdev.gamespy.com"
 ; Contains a loop
 ; arm at 0x02061130, 0x164 bytes, class: wifi_net
-; calls: Sub_020612E0, Timer_02006954, Irq_02006B74, Sub_0200EED0, Thunk_020612F4, Sub_0206021C, Sub_02060C7C, Sub_020609FC ...
+; calls: GamespySub_020612E0, Timer_02006954, Irq_02006B74, Sub_0200EED0, Thunk_020612F4, GamespySub_0206021C, GamespySub_02060C7C, Sub_020609FC ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02061130 f84f2de9
@@ -4391,7 +4391,7 @@ WifiNet_02061130::
 	mov      r0, r3                   ; 02061140 0300a0e1
 	mov      r8, r2                   ; 02061144 0280a0e1
 	mov      r6, #0                   ; 02061148 0060a0e3
-	bl       Sub_020612E0             ; 0206114C 630000eb
+	bl       GamespySub_020612E0      ; 0206114C 630000eb
 	bl       Timer_02006954           ; 02061150 ff95feeb
 	bl       Irq_02006B74             ; 02061154 8696feeb
 	bl       Sub_0200EED0             ; 02061158 5cb7feeb
@@ -4401,9 +4401,9 @@ WifiNet_02061130::
 	movs     r7, r0                   ; 02061168 0070b0e1
 	moveq    r0, #4                   ; 0206116C 0400a003
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02061170 f88fbd08
-	bl       Sub_0206021C             ; 02061174 28fcffeb
+	bl       GamespySub_0206021C      ; 02061174 28fcffeb
 	mov      r4, r0                   ; 02061178 0040a0e1
-	bl       Sub_02060C7C             ; 0206117C befeffeb
+	bl       GamespySub_02060C7C      ; 0206117C befeffeb
 	cmp      r0, #0                   ; 02061180 000050e3
 	beq      .loc_02061194            ; 02061184 0200000a
 	mov      r0, r7                   ; 02061188 0700a0e1
@@ -4427,7 +4427,7 @@ WifiNet_02061130::
 	moveq    r5, fp                   ; 020611C8 0b50a001
 .loc_020611CC:
 	mov      r0, sl                   ; 020611CC 0a00a0e1
-	bl       WifiNet_0205C31C         ; 020611D0 51ecffeb
+	bl       Gamespy_0205C31C         ; 020611D0 51ecffeb
 	ldr      r4, [pc, #0x94]          ; 020611D4 94409fe5
 	; ptr 0x020613F4
 	ldr      r0, [pc, #0x94]          ; 020611D8 94009fe5
@@ -4438,7 +4438,7 @@ WifiNet_02061130::
 	; ptr 0x0206143C
 	ldr      r3, [pc, #0x94]          ; 020611E4 94309fe5
 	str      r8, [r4]                 ; 020611E8 008084e5
-	bl       Sub_02035F98             ; 020611EC 6953ffeb
+	bl       GamespySub_02035F98      ; 020611EC 6953ffeb
 	cmp      sb, #0                   ; 020611F0 000059e3
 	beq      .loc_02061204            ; 020611F4 0200000a
 	ldr      r0, [pc, #0x84]          ; 020611F8 84009fe5
@@ -4477,7 +4477,7 @@ WifiNet_02061130::
 	bne      .loc_02061248            ; 0206125C f9ffff1a
 .loc_02061260:
 	mov      r0, #1                   ; 02061260 0100a0e3
-	bl       Thunk_020612A4           ; 02061264 0e0000eb
+	bl       GamespySub_020612A4      ; 02061264 0e0000eb
 	mov      r0, r5                   ; 02061268 0500a0e1
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0206126C f88fbde8
 	.word    0x02168F28          ; 02061270
@@ -4505,7 +4505,7 @@ Thunk_02061294::
 	.word    0x02168F28          ; 020612A0
 
 
-Thunk_020612A4::
+GamespySub_020612A4::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020612A4, 0x10 bytes
 ; called from 1 known site(s)
@@ -4549,7 +4549,7 @@ Sub_020612D0::
 	pop      {r3, pc}                 ; 020612DC 0880bde8
 
 
-Sub_020612E0::
+GamespySub_020612E0::
 ; Leaf function (calls nothing)
 ; arm at 0x020612E0, 0x14 bytes
 ; called from 1 known site(s)
@@ -5754,7 +5754,7 @@ Timer_02062044::
 Sub_02062078::
 ; General logic (not yet identified)
 ; arm at 0x02062078, 0xA4 bytes
-; calls: Sub_02063A18, Sub_020382C8
+; calls: Sub_02063A18, Gamespy_020382C8
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02062078 f8402de9
@@ -5798,7 +5798,7 @@ Sub_02062078::
 	mov      r2, r5                   ; 02062104 0520a0e1
 	ldr      r0, [r0, #4]             ; 02062108 040090e5
 	mov      r3, r4                   ; 0206210C 0430a0e1
-	bl       Sub_020382C8             ; 02062110 6c58ffeb
+	bl       Gamespy_020382C8         ; 02062110 6c58ffeb
 	pop      {r3, r4, r5, r6, r7, pc} ; 02062114 f880bde8
 	.word    0x02168F50          ; 02062118
 
@@ -8361,7 +8361,7 @@ Sub_02063DAC::
 Sub_02064004::
 ; General logic (not yet identified)
 ; arm at 0x02064004, 0x100 bytes
-; calls: Sub_020610C0, Sub_02007E90, Strlen_020616DC, Sub_02007EA8, Sub_02058430, Sub_02063360, Sub_02064A84, WifiNet_020360C4
+; calls: Sub_020610C0, Sub_02007E90, Strlen_020616DC, Sub_02007EA8, Sub_02058430, Sub_02063360, Sub_02064A84, Gamespy_020360C4
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02064004 f8402de9
@@ -8426,7 +8426,7 @@ Sub_02064004::
 	bl       Sub_02064A84             ; 020640E4 660200eb
 	ldr      r0, [r4, #4]             ; 020640E8 040094e5
 	ldr      r0, [r0, #0x68]          ; 020640EC 680090e5
-	bl       WifiNet_020360C4         ; 020640F0 f347ffeb
+	bl       Gamespy_020360C4         ; 020640F0 f347ffeb
 	mov      r0, r5                   ; 020640F4 0500a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 020640F8 f880bde8
 	.word    0x02168F68          ; 020640FC

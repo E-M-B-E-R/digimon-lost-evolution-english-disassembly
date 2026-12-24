@@ -53,7 +53,7 @@ Sub_02042298::
 ; References strings: "Could not connect to the search manager." | "\search\" | "\sesskey\"
 ; Contains a loop
 ; arm at 0x02042298, 0x704 bytes
-; calls: Format_0203B5BC, Sub_02044840, Sub_02044AC8, Sub_0203B9A8, TextDrawCstr, Sub_0203B0CC, Filesys_02042A48, Sub_02044B00 ...
+; calls: Format_0203B5BC, Sub_02044840, Sub_02044AC8, Sub_0203B9A8, TextDrawCstr, Sub_0203B0CC, Gamespy_02042A48, Sub_02044B00 ...
 ; called from 1 known site(s)
 	.arm
 	mov      sb, #1                   ; 02042298 0190a0e3
@@ -231,7 +231,7 @@ Sub_02042298::
 .loc_020424FC:
 	ldr      r0, [r4, #0x138]         ; 020424FC 380194e5
 	cmp      r0, #0                   ; 02042500 000050e3
-	ble      Filesys_02042A48         ; 02042504 4f0100da
+	ble      Gamespy_02042A48         ; 02042504 4f0100da
 	; string "\skip\"
 	ldr      r2, [pc, #0xa3c]         ; 02042508 3c2a9fe5
 	mov      r0, r5                   ; 0204250C 0500a0e1
@@ -398,7 +398,7 @@ Sub_02042298::
 	mov      r0, r5                   ; 02042734 0500a0e1
 	add      r1, r4, #0x18            ; 02042738 181084e2
 	bl       TextDrawCstr             ; 0204273C 56e2ffeb
-	b        Filesys_02042A48         ; 02042740 c00000ea
+	b        Gamespy_02042A48         ; 02042740 c00000ea
 .loc_02042744:
 	cmp      r0, #6                   ; 02042744 060050e3
 	bne      .loc_0204287C            ; 02042748 4b00001a
@@ -610,7 +610,7 @@ Sub_020429D0::
 	b        .loc_0204251C            ; 020429E8 cbfeffea
 .loc_020429EC:
 	cmp      r0, #8                   ; 020429EC 080050e3
-	bne      Filesys_02042A48         ; 020429F0 1400001a
+	bne      Gamespy_02042A48         ; 020429F0 1400001a
 	; string "\uniquesearch\"
 	ldr      r2, [pc, #0x58c]         ; 020429F4 8c259fe5
 	mov      r0, r5                   ; 020429F8 0500a0e1

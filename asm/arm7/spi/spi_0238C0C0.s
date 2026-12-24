@@ -151,7 +151,7 @@ FirmwareRead::
 ; Accesses hardware: SPI bus (touch/firmware/power)
 ; Contains a loop
 ; arm at 0x0238C220, 0x64 bytes, class: spi
-; calls: Thunk_0238C2FC
+; calls: FirmwareSub_0238C2FC
 ; called from 2 known site(s)
 	.arm
 	push     {r2, r3, r4, r5, r6, lr} ; 0238C220 7c402de9
@@ -160,7 +160,7 @@ FirmwareRead::
 	mov      r6, r2                   ; 0238C228 0260a0e1
 	cmp      r1, #1                   ; 0238C22C 010051e3
 	mov      r2, #0                   ; 0238C230 0020a0e3
-	blo      Thunk_0238C2FC           ; 0238C234 3000003a
+	blo      FirmwareSub_0238C2FC     ; 0238C234 3000003a
 	and      r5, r0, #0xff0000        ; 0238C238 ff5800e2
 	and      r3, r0, #0xff00          ; 0238C23C ff3c00e2
 	lsr      r5, r5, #0x10            ; 0238C240 2558a0e1
@@ -236,7 +236,7 @@ Spi_0238C2C4::
 	strb     r0, [r6, r5]             ; 0238C2F8 0500c6e7
 
 
-Thunk_0238C2FC::
+FirmwareSub_0238C2FC::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0238C2FC, 0x10 bytes, class: spi
 ; called from 1 known site(s)

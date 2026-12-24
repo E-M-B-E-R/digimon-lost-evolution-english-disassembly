@@ -1016,7 +1016,7 @@ Sub_02254DBC::
 	.word    0x022602DC          ; 02254DE0
 
 
-Sub_02254DE4::
+UiSub_02254DE4::
 ; General logic (not yet identified)
 ; arm at 0x02254DE4, 0x40 bytes
 ; calls: Sub_0225BE48
@@ -1033,7 +1033,7 @@ Sub_02254DE4::
 	add      r0, r2, #0x400           ; 02254E04 010b82e2
 	bl       Sub_0201A46C             ; 02254E08 9715f7eb
 	ldr      r0, [r4]                 ; 02254E0C 000094e5
-	bl       Sub_0205F928             ; 02254E10 c42af8eb
+	bl       GamespySub_0205F928      ; 02254E10 c42af8eb
 	pop      {r4, pc}                 ; 02254E14 1080bde8
 	.word    0x000006F8          ; 02254E18
 	.word    0x02264044          ; 02254E1C
@@ -2028,7 +2028,7 @@ Sub_022558D4::
 	bx       lr                       ; 022558EC 1eff2fe1
 
 
-Sub_022558F0::
+DwcSub_022558F0::
 ; References strings: "sound/sound_data.sdat.l"
 ; arm at 0x022558F0, 0x64 bytes
 ; calls: Sub_0225BE48, Sub_0225A59C
@@ -2096,7 +2096,7 @@ Sub_02255954::
 	.word    0x02255A68          ; 022559B0
 
 
-Sub_022559B4::
+DwcSub_022559B4::
 ; General logic (not yet identified)
 ; arm at 0x022559B4, 0x2C bytes
 ; calls: Sub_0225D158, Sub_0225BE6C

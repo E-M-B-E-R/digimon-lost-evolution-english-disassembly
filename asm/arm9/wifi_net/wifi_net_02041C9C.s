@@ -4,10 +4,10 @@
 	.text
 
 
-WifiNet_02041C9C::
+Gamespy_02041C9C::
 ; References strings: "Out of memory." | "There was an error creating a socket." | "There was an error making a socket non-b"
 ; arm at 0x02041C9C, 0x1F4 bytes, class: wifi_net
-; calls: Sub_02035FB4, Sub_02044AEC, Sub_02035304, Sub_02044AC8, Sub_0203B9A8, Sub_020355CC, Sub_02073814, Sub_02035398 ...
+; calls: Sub_02035FB4, Sub_02044AEC, Sub_02035304, Sub_02044AC8, Sub_0203B9A8, Socket_020355CC, Sub_02073814, Sub_02035398 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02041C9C f0472de9
@@ -56,7 +56,7 @@ WifiNet_02041C9C::
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 02041D3C f087bde8
 .loc_02041D40:
 	mov      r1, r5                   ; 02041D40 0510a0e1
-	bl       Sub_020355CC             ; 02041D44 20ceffeb
+	bl       Socket_020355CC          ; 02041D44 20ceffeb
 	cmp      r0, #0                   ; 02041D48 000050e3
 	bne      .loc_02041D80            ; 02041D4C 0b00001a
 	; string "There was an error making a socket non-blocking."
@@ -212,7 +212,7 @@ WifiNet_02041E90::
 WifiNet_02041F3C::
 ; General logic (not yet identified)
 ; arm at 0x02041F3C, 0x90 bytes, class: wifi_net
-; calls: Sub_0203FC40, WifiNet_02041C9C, Sub_02038DD8
+; calls: Sub_0203FC40, Gamespy_02041C9C, Sub_02038DD8
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02041F3C 38402de9
@@ -234,7 +234,7 @@ WifiNet_02041F3C::
 	popne    {r3, r4, r5, pc}         ; 02041F7C 3880bd18
 	ldr      r1, [sp, #0xc]           ; 02041F80 0c109de5
 	mov      r0, r5                   ; 02041F84 0500a0e1
-	bl       WifiNet_02041C9C         ; 02041F88 43ffffeb
+	bl       Gamespy_02041C9C         ; 02041F88 43ffffeb
 	cmp      r0, #0                   ; 02041F8C 000050e3
 	addne    sp, sp, #0x10            ; 02041F90 10d08d12
 	popne    {r3, r4, r5, pc}         ; 02041F94 3880bd18

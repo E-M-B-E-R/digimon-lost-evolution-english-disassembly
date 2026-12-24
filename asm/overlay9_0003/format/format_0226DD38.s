@@ -52,7 +52,7 @@ Format_0226DD48::
 NetStepWlB::
 ; References strings: "wlStep=%d"
 ; arm at 0x0226DDA8, 0x4DC bytes, class: format
-; calls: Sub_0226AFE8, Sub_02269FF0, Sub_0226A11C, Sub_02270A84, Sub_02266FA8, Sub_02266F0C, Sub_02266FFC, Sub_02267038 ...
+; calls: Sub_0226AFE8, Sub_02269FF0, Sub_0226A11C, NetSub_02270A84, Sub_02266FA8, Sub_02266F0C, Sub_02266FFC, Sub_02267038 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0226DDA8 f04f2de9
@@ -212,7 +212,7 @@ NetStepWlB::
 	mov      r0, r8                   ; 0226DFC8 0800a0e1
 	bl       Sub_0226A11C             ; 0226DFCC 52f0ffeb
 	mov      r0, r5                   ; 0226DFD0 0500a0e1
-	bl       Sub_02270A84             ; 0226DFD4 aa0a00eb
+	bl       NetSub_02270A84          ; 0226DFD4 aa0a00eb
 	mov      r0, #0x1e                ; 0226DFD8 1e00a0e3
 	str      r0, [sl, #0x50]          ; 0226DFDC 50008ae5
 	mov      r3, r4                   ; 0226DFE0 0430a0e1
@@ -400,13 +400,13 @@ NetStepWlB::
 	beq      .loc_0226E2E4            ; 0226E268 1d00000a
 	ldr      r0, [sl, #0x44]          ; 0226E26C 44009ae5
 	cmp      r0, #0                   ; 0226E270 000050e3
-	blt      Sub_0226E284             ; 0226E274 020000ba
+	blt      NetSub_0226E284          ; 0226E274 020000ba
 	bl       Sub_020DFFD8             ; 0226E278 56c7f9eb
 	sub      r0, r7, #4               ; 0226E27C 040047e2
 	str      r0, [sl, #0x44]          ; 0226E280 44008ae5
 
 
-Sub_0226E284::
+NetSub_0226E284::
 ; Leaf function (calls nothing)
 ; arm at 0x0226E284, 0x9C bytes
 ; called from 1 known site(s)
@@ -655,7 +655,7 @@ Sub_0226E51C::
 	.word    0x00000401          ; 0226E558
 
 
-Sub_0226E55C::
+NetSub_0226E55C::
 ; Leaf function (calls nothing)
 ; arm at 0x0226E55C, 0x40 bytes
 ; called from 2 known site(s)
@@ -679,7 +679,7 @@ Sub_0226E55C::
 	.word    0x00000501          ; 0226E598
 
 
-Sub_0226E59C::
+NetSub_0226E59C::
 ; Leaf function (calls nothing)
 ; arm at 0x0226E59C, 0x44 bytes
 ; called from 1 known site(s)
@@ -704,20 +704,20 @@ Sub_0226E59C::
 	.word    0x02274950          ; 0226E5DC
 
 
-Sub_0226E5E0::
+NetSub_0226E5E0::
 ; General logic (not yet identified)
 ; arm at 0x0226E5E0, 0xF0 bytes
-; calls: Sub_02266FA8, Sub_02266FC4, Sub_0227333C, Sub_0226AE7C
+; calls: Sub_02266FA8, NetSub_02266FC4, NetSub_0227333C, Sub_0226AE7C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0226E5E0 f8432de9
 	bl       Sub_0211129C             ; 0226E5E4 2c8bfaeb
 	bl       Sub_02266FA8             ; 0226E5E8 6ee2ffeb
 	mov      r7, r0                   ; 0226E5EC 0070a0e1
-	bl       Sub_02266FC4             ; 0226E5F0 73e2ffeb
+	bl       NetSub_02266FC4          ; 0226E5F0 73e2ffeb
 	mov      r1, r0                   ; 0226E5F4 0010a0e1
 	mov      r0, r7                   ; 0226E5F8 0700a0e1
-	bl       Sub_0227333C             ; 0226E5FC 4e1300eb
+	bl       NetSub_0227333C          ; 0226E5FC 4e1300eb
 	rsb      r1, r7, #0               ; 0226E600 001067e2
 	mov      r6, r0                   ; 0226E604 0060a0e1
 	mov      r5, #0                   ; 0226E608 0050a0e3
@@ -773,7 +773,7 @@ Sub_0226E5E0::
 	.word    0x02274950          ; 0226E6CC
 
 
-Sub_0226E6D0::
+NetSub_0226E6D0::
 ; Leaf function (calls nothing)
 ; arm at 0x0226E6D0, 0xB0 bytes
 ; called from 2 known site(s)
@@ -830,7 +830,7 @@ NetStepWf::
 ; References strings: "wfStep=%d"
 ; Uses multiply instructions
 ; arm at 0x0226E780, 0xC8 bytes, class: format
-; calls: Sub_0226E84C, Sub_0226EA74, Sub_0226EBAC, Sub_0226F24C, Sub_0226F3A0, Sub_0226F608, Sub_0226F634, NetFormatFriendCode ...
+; calls: NetSub_0226E84C, NetSub_0226EA74, NetSub_0226EBAC, NetSub_0226F24C, NetSub_0226F3A0, NetSub_0226F608, NetSub_0226F634, NetFormatFriendCode ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0226E780 38402de9
@@ -848,37 +848,37 @@ NetStepWf::
 	adds     r4, r0, r4, asr #13      ; 0226E7AC c44690e0
 	bne      .loc_0226E7BC            ; 0226E7B0 0100001a
 	mov      r0, r5                   ; 0226E7B4 0500a0e1
-	bl       Sub_0226E84C             ; 0226E7B8 230000eb
+	bl       NetSub_0226E84C          ; 0226E7B8 230000eb
 .loc_0226E7BC:
 	cmp      r4, #1                   ; 0226E7BC 010054e3
 	bne      .loc_0226E7CC            ; 0226E7C0 0100001a
 	mov      r0, r5                   ; 0226E7C4 0500a0e1
-	bl       Sub_0226EA74             ; 0226E7C8 a90000eb
+	bl       NetSub_0226EA74          ; 0226E7C8 a90000eb
 .loc_0226E7CC:
 	cmp      r4, #2                   ; 0226E7CC 020054e3
 	bne      .loc_0226E7DC            ; 0226E7D0 0100001a
 	mov      r0, r5                   ; 0226E7D4 0500a0e1
-	bl       Sub_0226EBAC             ; 0226E7D8 f30000eb
+	bl       NetSub_0226EBAC          ; 0226E7D8 f30000eb
 .loc_0226E7DC:
 	cmp      r4, #3                   ; 0226E7DC 030054e3
 	bne      .loc_0226E7EC            ; 0226E7E0 0100001a
 	mov      r0, r5                   ; 0226E7E4 0500a0e1
-	bl       Sub_0226F24C             ; 0226E7E8 970200eb
+	bl       NetSub_0226F24C          ; 0226E7E8 970200eb
 .loc_0226E7EC:
 	cmp      r4, #4                   ; 0226E7EC 040054e3
 	bne      .loc_0226E7FC            ; 0226E7F0 0100001a
 	mov      r0, r5                   ; 0226E7F4 0500a0e1
-	bl       Sub_0226F3A0             ; 0226E7F8 e80200eb
+	bl       NetSub_0226F3A0          ; 0226E7F8 e80200eb
 .loc_0226E7FC:
 	cmp      r4, #6                   ; 0226E7FC 060054e3
 	bne      .loc_0226E80C            ; 0226E800 0100001a
 	mov      r0, r5                   ; 0226E804 0500a0e1
-	bl       Sub_0226F608             ; 0226E808 7e0300eb
+	bl       NetSub_0226F608          ; 0226E808 7e0300eb
 .loc_0226E80C:
 	cmp      r4, #7                   ; 0226E80C 070054e3
 	bne      .loc_0226E81C            ; 0226E810 0100001a
 	mov      r0, r5                   ; 0226E814 0500a0e1
-	bl       Sub_0226F634             ; 0226E818 850300eb
+	bl       NetSub_0226F634          ; 0226E818 850300eb
 .loc_0226E81C:
 	cmp      r4, #8                   ; 0226E81C 080054e3
 	bne      .loc_0226E82C            ; 0226E820 0100001a
@@ -888,7 +888,7 @@ NetStepWf::
 	cmp      r4, #9                   ; 0226E82C 090054e3
 	bne      .loc_0226E83C            ; 0226E830 0100001a
 	mov      r0, r5                   ; 0226E834 0500a0e1
-	bl       Sub_0226FBFC             ; 0226E838 ef0400eb
+	bl       NetSub_0226FBFC          ; 0226E838 ef0400eb
 .loc_0226E83C:
 	mov      r0, #1                   ; 0226E83C 0100a0e3
 	pop      {r3, r4, r5, pc}         ; 0226E840 3880bde8
@@ -905,7 +905,7 @@ Sub_0226E848::
 	asrs     r0, r7, #0x13            ; 0226E84A f814
 
 
-Sub_0226E84C::
+NetSub_0226E84C::
 ; General logic (not yet identified)
 ; thumb at 0x0226E84C, 0x2 bytes
 ; called from 1 known site(s)

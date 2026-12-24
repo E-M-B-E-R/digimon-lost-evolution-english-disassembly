@@ -633,23 +633,23 @@ Sub_0204BC9C::
 	mvn      r1, #0                   ; 0204BCD0 0010e0e3
 
 
-WifiNet_0204BCD4::
+Gamespy_0204BCD4::
 ; References strings: "%s.master.gs.nintendowifi.net"
 ; arm at 0x0204BCD4, 0x134 bytes, class: wifi_net
-; calls: WifiNet_0204BCD4, Sub_0201C62C, Sub_0204C370, Sub_02004F4C, Sub_0204C3E0, Sub_02073C60, Sub_02035E3C
+; calls: Gamespy_0204BCD4, Sub_0201C62C, GamespySub_0204C370, Sub_02004F4C, GamespySub_0204C3E0, Sub_02073C60, Sub_02035E3C
 ; called from 1 known site(s)
 	.arm
 	add      r0, r6, r2, lsl #2       ; 0204BCD4 020186e0
 	add      r2, r2, #1               ; 0204BCD8 012082e2
 	str      r1, [r0, #0xd8]          ; 0204BCDC d81080e5
 	cmp      r2, #0xa                 ; 0204BCE0 0a0052e3
-	blt      WifiNet_0204BCD4         ; 0204BCE4 faffffba
+	blt      Gamespy_0204BCD4         ; 0204BCE4 faffffba
 	mov      r1, #0                   ; 0204BCE8 0010a0e3
 	add      r0, r6, #0x114           ; 0204BCEC 450f86e2
 	mov      r2, #0xc80               ; 0204BCF0 322da0e3
 	str      r1, [r6, #0x100]         ; 0204BCF4 001186e5
 	bl       Sub_0201C62C             ; 0204BCF8 4b42ffeb
-	bl       Sub_0204C370             ; 0204BCFC 9b0100eb
+	bl       GamespySub_0204C370      ; 0204BCFC 9b0100eb
 	ldr      r0, [sp, #0x6c]          ; 0204BD00 6c009de5
 	cmp      r0, #0                   ; 0204BD04 000050e3
 	beq      .loc_0204BDAC            ; 0204BD08 2700000a
@@ -669,7 +669,7 @@ WifiNet_0204BCD4::
 	addeq    r0, sp, #8               ; 0204BD38 08008d02
 	add      r2, r6, #0xcc            ; 0204BD3C cc2086e2
 	mov      r3, #0                   ; 0204BD40 0030a0e3
-	bl       Sub_0204C3E0             ; 0204BD44 a50100eb
+	bl       GamespySub_0204C3E0      ; 0204BD44 a50100eb
 	mov      r4, r0                   ; 0204BD48 0040a0e1
 	cmp      r4, #1                   ; 0204BD4C 010054e3
 	bne      .loc_0204BD84            ; 0204BD50 0b00001a
@@ -1237,14 +1237,14 @@ Sub_0204C304::
 	.word    0x00000578          ; 0204C36C
 
 
-Sub_0204C370::
+GamespySub_0204C370::
 ; General logic (not yet identified)
 ; arm at 0x0204C370, 0x20 bytes
-; calls: Sub_020356E4
+; calls: Socket_020356E4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0204C370 38402de9
-	bl       Sub_020356E4             ; 0204C374 daa4ffeb
+	bl       Socket_020356E4          ; 0204C374 daa4ffeb
 	cmp      r0, #0                   ; 0204C378 000050e3
 	popeq    {r3, r4, r5, pc}         ; 0204C37C 3880bd08
 	ldr      r1, [pc, #0x50]          ; 0204C380 50109fe5
@@ -1281,7 +1281,7 @@ Sub_0204C390::
 	.word    0x02164DE0          ; 0204C3DC
 
 
-Sub_0204C3E0::
+GamespySub_0204C3E0::
 ; References strings: "255.255.255.255"
 ; arm at 0x0204C3E0, 0xA4 bytes
 ; calls: Sub_020354B4, Sub_0201EB5C, Sub_02073814
@@ -1939,7 +1939,7 @@ Sub_0204CAD4::
 	pop      {r3, r4, r5, pc}         ; 0204CB28 3880bde8
 
 
-Sub_0204CB2C::
+Gamespy_0204CB2C::
 ; References strings: "splitnum"
 ; arm at 0x0204CB2C, 0x48 bytes
 ; calls: Sub_0204C304

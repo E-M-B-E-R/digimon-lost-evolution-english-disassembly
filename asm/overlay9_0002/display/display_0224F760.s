@@ -52,7 +52,7 @@ Display_0224F760::
 	.word    0x0400100E          ; 0224F7EC
 
 
-Sub_0224F7F0::
+BattleSub_0224F7F0::
 ; Leaf function (calls nothing)
 ; arm at 0x0224F7F0, 0x18 bytes
 ; called from 1 known site(s)
@@ -164,7 +164,7 @@ Sub_0224F8B0::
 	.word    0x0225F900          ; 0224F954
 
 
-Sub_0224F958::
+BattleSub_0224F958::
 ; Leaf function (calls nothing)
 ; arm at 0x0224F958, 0x38 bytes
 ; called from 1 known site(s)

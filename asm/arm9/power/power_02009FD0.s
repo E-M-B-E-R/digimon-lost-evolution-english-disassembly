@@ -696,7 +696,7 @@ Sub_0200A854::
 	.word    0x0215E108          ; 0200A8DC
 
 
-Sub_0200A8E0::
+FsSub_0200A8E0::
 ; General logic (not yet identified)
 ; arm at 0x0200A8E0, 0xD4 bytes
 ; calls: Sub_0200AA14, Sub_0201AC70, Sub_0200B2EC, Sub_0200A71C
@@ -1010,7 +1010,7 @@ Sub_0200AA14::
 	.word    0x02146140          ; 0200ACF8
 
 
-Sub_0200ACFC::
+FsSub_0200ACFC::
 ; General logic (not yet identified)
 ; arm at 0x0200ACFC, 0x24 bytes
 ; calls: MiCpuFill8
@@ -1027,10 +1027,10 @@ Sub_0200ACFC::
 	pop      {r3, r4, r5, pc}         ; 0200AD1C 3880bde8
 
 
-Sub_0200AD20::
+FsSub_0200AD20::
 ; Contains a loop
 ; arm at 0x0200AD20, 0x9C bytes
-; calls: OsDisableIrq, Sub_0200A854, Sub_0201AC70, CacheMpu_0200ADBC, CacheMpu_020076A4
+; calls: OsDisableIrq, Sub_0200A854, Sub_0201AC70, FsSub_0200ADBC, CacheMpu_020076A4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0200AD20 f8432de9
@@ -1073,12 +1073,12 @@ Sub_0200AD20::
 	mov      r5, #0                   ; 0200ADA8 0050a0e3
 .loc_0200ADAC:
 	cmp      r5, #0x10                ; 0200ADAC 100055e3
-	blt      CacheMpu_0200ADBC        ; 0200ADB0 010000ba
+	blt      FsSub_0200ADBC           ; 0200ADB0 010000ba
 	bl       CacheMpu_020076A4        ; 0200ADB4 3af2ffeb
 	b        .loc_0200ADE8            ; 0200ADB8 0a0000ea
 
 
-CacheMpu_0200ADBC::
+FsSub_0200ADBC::
 ; General logic (not yet identified)
 ; arm at 0x0200ADBC, 0x64 bytes, class: cache_mpu
 ; calls: Sub_0201AC70, CacheMpu_020076A4, OsRestoreIrq

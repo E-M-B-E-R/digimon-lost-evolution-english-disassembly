@@ -1754,12 +1754,12 @@ Format_02049C50::
 Sub_02049CF4::
 ; Contains a loop
 ; arm at 0x02049CF4, 0x64 bytes
-; calls: Sub_020356E4, Sub_02035764
+; calls: Socket_020356E4, Sub_02035764
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02049CF4 f8402de9
 	mov      r7, #0                   ; 02049CF8 0070a0e3
-	bl       Sub_020356E4             ; 02049CFC 78aeffeb
+	bl       Socket_020356E4          ; 02049CFC 78aeffeb
 	movs     r6, r0                   ; 02049D00 0060b0e1
 	moveq    r0, r7                   ; 02049D04 0700a001
 	popeq    {r3, r4, r5, r6, r7, pc} ; 02049D08 f880bd08

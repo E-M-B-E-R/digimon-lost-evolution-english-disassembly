@@ -258,7 +258,7 @@ Sub_0225A968::
 	stm      ip, {r0, r1}             ; 0225A9A0 03008ce8
 	mov      r0, fp                   ; 0225A9A4 0b00a0e1
 	ldm      r4, {r1, r2, r3}         ; 0225A9A8 0e0094e8
-	bl       Sub_02097930             ; 0225A9AC dff3f8eb
+	bl       ScriptSub_02097930       ; 0225A9AC dff3f8eb
 	add      r7, r7, #1               ; 0225A9B0 017087e2
 	cmp      r7, #4                   ; 0225A9B4 040057e3
 	blt      Sub_0225A968             ; 0225A9B8 eaffffba
@@ -3837,7 +3837,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225D680 030085e8
 	mov      r0, #0x20                ; 0225D684 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225D688 0e0097e8
-	bl       Sub_02097930             ; 0225D68C a7e8f8eb
+	bl       ScriptSub_02097930       ; 0225D68C a7e8f8eb
 	ldr      r0, [r4, #0x74]          ; 0225D690 740094e5
 	add      sp, sp, #0x34            ; 0225D694 34d08de2
 	add      r0, r0, #1               ; 0225D698 010080e2
@@ -3850,7 +3850,7 @@ Sub_0225D43C::
 	bne      .loc_0225D6D0            ; 0225D6B0 0600001a
 	mov      r5, #0xf3                ; 0225D6B4 f350a0e3
 	mov      r0, r5                   ; 0225D6B8 0500a0e1
-	bl       Sub_0208BE60             ; 0225D6BC e7b9f8eb
+	bl       ScriptSub_0208BE60       ; 0225D6BC e7b9f8eb
 	mov      r0, r5                   ; 0225D6C0 0500a0e1
 	bl       Sub_0208C1D4             ; 0225D6C4 c2baf8eb
 	mov      r0, #0x190               ; 0225D6C8 190ea0e3
@@ -3998,7 +3998,7 @@ Sub_0225D7E8::
 	stm      r5, {r0, r1}             ; 0225D854 030085e8
 	mov      r0, #0x20                ; 0225D858 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225D85C 0e0097e8
-	bl       Sub_02097930             ; 0225D860 32e8f8eb
+	bl       ScriptSub_02097930       ; 0225D860 32e8f8eb
 	ldr      r0, [r4, #0x1c]          ; 0225D864 1c0094e5
 	ldr      r2, [pc, #0x5b0]         ; 0225D868 b0259fe5
 	mov      r1, #0x40                ; 0225D86C 4010a0e3
@@ -4123,7 +4123,7 @@ Sub_0225D984::
 	stm      r5, {r0, r1}             ; 0225DA08 030085e8
 	ldr      r0, [r4, #0xb4]          ; 0225DA0C b40094e5
 	ldm      r7, {r1, r2, r3}         ; 0225DA10 0e0097e8
-	bl       Sub_02097930             ; 0225DA14 c5e7f8eb
+	bl       ScriptSub_02097930       ; 0225DA14 c5e7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DA18 740094e5
 	add      sp, sp, #0x34            ; 0225DA1C 34d08de2
 	add      r0, r0, #1               ; 0225DA20 010080e2
@@ -4144,7 +4144,7 @@ Sub_0225D984::
 	stm      r5, {r0, r1}             ; 0225DA54 030085e8
 	ldr      r0, [r4, #0xb4]          ; 0225DA58 b40094e5
 	ldm      r7, {r1, r2, r3}         ; 0225DA5C 0e0097e8
-	bl       Sub_02097930             ; 0225DA60 b2e7f8eb
+	bl       ScriptSub_02097930       ; 0225DA60 b2e7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DA64 740094e5
 	add      sp, sp, #0x34            ; 0225DA68 34d08de2
 	add      r0, r0, #1               ; 0225DA6C 010080e2
@@ -4165,7 +4165,7 @@ Sub_0225D984::
 	stm      r5, {r0, r1}             ; 0225DAA0 030085e8
 	ldr      r0, [r4, #0xb4]          ; 0225DAA4 b40094e5
 	ldm      r7, {r1, r2, r3}         ; 0225DAA8 0e0097e8
-	bl       Sub_02097930             ; 0225DAAC 9fe7f8eb
+	bl       ScriptSub_02097930       ; 0225DAAC 9fe7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DAB0 740094e5
 	add      sp, sp, #0x34            ; 0225DAB4 34d08de2
 	add      r0, r0, #1               ; 0225DAB8 010080e2
@@ -4290,7 +4290,7 @@ Sub_0225D984::
 	stm      r5, {r0, r1}             ; 0225DC5C 030085e8
 	mov      r0, #0x20                ; 0225DC60 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225DC64 0e0097e8
-	bl       Sub_02097930             ; 0225DC68 30e7f8eb
+	bl       ScriptSub_02097930       ; 0225DC68 30e7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DC6C 740094e5
 	add      sp, sp, #0x34            ; 0225DC70 34d08de2
 	add      r0, r0, #1               ; 0225DC74 010080e2
@@ -4311,7 +4311,7 @@ Sub_0225D984::
 	stm      r5, {r0, r1}             ; 0225DCA8 030085e8
 	mov      r0, #0x20                ; 0225DCAC 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225DCB0 0e0097e8
-	bl       Sub_02097930             ; 0225DCB4 1de7f8eb
+	bl       ScriptSub_02097930       ; 0225DCB4 1de7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DCB8 740094e5
 	add      sp, sp, #0x34            ; 0225DCBC 34d08de2
 	add      r0, r0, #1               ; 0225DCC0 010080e2
@@ -4332,7 +4332,7 @@ Sub_0225D984::
 	stm      r5, {r0, r1}             ; 0225DCF4 030085e8
 	mov      r0, #0x20                ; 0225DCF8 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225DCFC 0e0097e8
-	bl       Sub_02097930             ; 0225DD00 0ae7f8eb
+	bl       ScriptSub_02097930       ; 0225DD00 0ae7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DD04 740094e5
 	add      sp, sp, #0x34            ; 0225DD08 34d08de2
 	add      r0, r0, #1               ; 0225DD0C 010080e2

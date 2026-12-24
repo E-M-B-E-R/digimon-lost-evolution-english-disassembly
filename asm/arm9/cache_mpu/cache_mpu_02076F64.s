@@ -4899,7 +4899,7 @@ Thunk_0207A3F0::
 	.word    0x02173628          ; 0207A3FC
 
 
-Thunk_0207A400::
+ScriptSub_0207A400::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0207A400, 0x10 bytes
 ; called from 1 known site(s)

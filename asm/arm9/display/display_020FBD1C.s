@@ -13637,10 +13637,10 @@ MsgSetupPack5::
 	.word    0x51EB851F          ; 021066EC
 
 
-Format_021066F0::
+ScriptSub_021066F0::
 ; General logic (not yet identified)
 ; arm at 0x021066F0, 0x40 bytes, class: format
-; calls: Sub_020A5934, Sub_02106474, Format_02106730
+; calls: Sub_020A5934, Sub_02106474, ScriptSub_02106730
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 021066F0 38402de9
@@ -13656,13 +13656,13 @@ Format_021066F0::
 .loc_02106718:
 	ldr      r0, [pc, #0x20]          ; 02106718 20009fe5
 	cmp      r4, r0                   ; 0210671C 000054e1
-	blo      Format_02106730          ; 02106720 0200003a
+	blo      ScriptSub_02106730       ; 02106720 0200003a
 	mov      r0, #0                   ; 02106724 0000a0e3
 	bl       Sub_02106474             ; 02106728 51ffffeb
 	pop      {r3, r4, r5, pc}         ; 0210672C 3880bde8
 
 
-Format_02106730::
+ScriptSub_02106730::
 ; General logic (not yet identified)
 ; arm at 0x02106730, 0x14 bytes, class: format
 ; calls: MsgGetStringPaged

@@ -4041,7 +4041,7 @@ Memcpy_0201C2A8::
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 0201C31C f083bde8
 
 
-Sub_0201C320::
+FloatSub_0201C320::
 ; Leaf function (calls nothing)
 ; arm at 0x0201C320, 0x18 bytes
 ; called from 1 known site(s)
@@ -4488,10 +4488,10 @@ Memset_0201C73C::
 	bx       lr                       ; 0201C754 1eff2fe1
 
 
-Sub_0201C758::
+SprintfSub_0201C758::
 ; General logic (not yet identified)
 ; arm at 0x0201C758, 0xEC bytes
-; calls: Sub_0201C844
+; calls: SprintfSub_0201C844
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0201C758 f8402de9
@@ -4526,22 +4526,22 @@ Sub_0201C758::
 	bgt      .loc_0201C7EC            ; 0201C7C4 080000ca
 	bge      .loc_0201C814            ; 0201C7C8 110000aa
 	cmp      lr, #0x23                ; 0201C7CC 23005ee3
-	bgt      Sub_0201C844             ; 0201C7D0 1b0000ca
+	bgt      SprintfSub_0201C844      ; 0201C7D0 1b0000ca
 	cmp      lr, #0x20                ; 0201C7D4 20005ee3
-	blt      Sub_0201C844             ; 0201C7D8 190000ba
+	blt      SprintfSub_0201C844      ; 0201C7D8 190000ba
 	beq      .loc_0201C81C            ; 0201C7DC 0e00000a
 	cmp      lr, #0x23                ; 0201C7E0 23005ee3
 	beq      .loc_0201C82C            ; 0201C7E4 1000000a
-	b        Sub_0201C844             ; 0201C7E8 150000ea
+	b        SprintfSub_0201C844      ; 0201C7E8 150000ea
 .loc_0201C7EC:
 	cmp      lr, #0x30                ; 0201C7EC 30005ee3
-	bgt      Sub_0201C844             ; 0201C7F0 130000ca
+	bgt      SprintfSub_0201C844      ; 0201C7F0 130000ca
 	cmp      lr, #0x2d                ; 0201C7F4 2d005ee3
-	blt      Sub_0201C844             ; 0201C7F8 110000ba
+	blt      SprintfSub_0201C844      ; 0201C7F8 110000ba
 	beq      .loc_0201C80C            ; 0201C7FC 0200000a
 	cmp      lr, #0x30                ; 0201C800 30005ee3
 	beq      .loc_0201C834            ; 0201C804 0a00000a
-	b        Sub_0201C844             ; 0201C808 0d0000ea
+	b        SprintfSub_0201C844      ; 0201C808 0d0000ea
 .loc_0201C80C:
 	strb     r5, [sp]                 ; 0201C80C 0050cde5
 	b        .loc_0201C848            ; 0201C810 0c0000ea
@@ -4563,7 +4563,7 @@ Sub_0201C758::
 	b        .loc_0201C848            ; 0201C840 000000ea
 
 
-Sub_0201C844::
+SprintfSub_0201C844::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x0201C844, 0xBC bytes
@@ -5079,10 +5079,10 @@ Sub_0201CE40::
 	.word    0x000001FD          ; 0201CEB0
 
 
-Sub_0201CEB4::
+SprintfSub_0201CEB4::
 ; General logic (not yet identified)
 ; arm at 0x0201CEB4, 0x140 bytes
-; calls: Sub_0201CFF4
+; calls: SprintfSub_0201CFF4
 ; called from 1 known site(s)
 	.arm
 	push     {r0, r1, r2, r3}         ; 0201CEB4 0f002de9
@@ -5129,33 +5129,33 @@ Sub_0201CEB4::
 	cmp      fp, #0x58                ; 0201CF50 58005be3
 	bgt      .loc_0201CF60            ; 0201CF54 010000ca
 	beq      .loc_0201CFE8            ; 0201CF58 2200000a
-	b        Sub_0201CFF4             ; 0201CF5C 240000ea
+	b        SprintfSub_0201CFF4      ; 0201CF5C 240000ea
 .loc_0201CF60:
 	cmp      fp, #0x64                ; 0201CF60 64005be3
 	beq      .loc_0201CFA4            ; 0201CF64 0e00000a
-	b        Sub_0201CFF4             ; 0201CF68 210000ea
+	b        SprintfSub_0201CFF4      ; 0201CF68 210000ea
 .loc_0201CF6C:
 	cmp      fp, #0x6f                ; 0201CF6C 6f005be3
 	bgt      .loc_0201CF84            ; 0201CF70 030000ca
 	moveq    r5, #0                   ; 0201CF74 0050a003
 	streq    r5, [sp, #0xc]           ; 0201CF78 0c508d05
 	moveq    r6, #8                   ; 0201CF7C 0860a003
-	b        Sub_0201CFF4             ; 0201CF80 1b0000ea
+	b        SprintfSub_0201CFF4      ; 0201CF80 1b0000ea
 .loc_0201CF84:
 	cmp      fp, #0x78                ; 0201CF84 78005be3
-	bgt      Sub_0201CFF4             ; 0201CF88 190000ca
+	bgt      SprintfSub_0201CFF4      ; 0201CF88 190000ca
 	cmp      fp, #0x75                ; 0201CF8C 75005be3
-	blt      Sub_0201CFF4             ; 0201CF90 170000ba
+	blt      SprintfSub_0201CFF4      ; 0201CF90 170000ba
 	beq      .loc_0201CFD8            ; 0201CF94 0f00000a
 	cmp      fp, #0x78                ; 0201CF98 78005be3
 	beq      .loc_0201CFE8            ; 0201CF9C 1100000a
-	b        Sub_0201CFF4             ; 0201CFA0 130000ea
+	b        SprintfSub_0201CFF4      ; 0201CFA0 130000ea
 .loc_0201CFA4:
 	subs     r0, sl, #0               ; 0201CFA4 00005ae2
 	sbcs     r0, sb, #0               ; 0201CFA8 0000d9e2
 	mov      r6, #0xa                 ; 0201CFAC 0a60a0e3
 	mov      r5, #0                   ; 0201CFB0 0050a0e3
-	bge      Sub_0201CFF4             ; 0201CFB4 0e0000aa
+	bge      SprintfSub_0201CFF4      ; 0201CFB4 0e0000aa
 	cmp      sb, #0x80000000          ; 0201CFB8 020159e3
 	cmpeq    sl, r5                   ; 0201CFBC 05005a01
 	beq      .loc_0201CFCC            ; 0201CFC0 0100000a
@@ -5164,19 +5164,19 @@ Sub_0201CEB4::
 .loc_0201CFCC:
 	mov      r0, #1                   ; 0201CFCC 0100a0e3
 	str      r0, [sp, #0x14]          ; 0201CFD0 14008de5
-	b        Sub_0201CFF4             ; 0201CFD4 060000ea
+	b        SprintfSub_0201CFF4      ; 0201CFD4 060000ea
 .loc_0201CFD8:
 	mov      r5, #0                   ; 0201CFD8 0050a0e3
 	str      r5, [sp, #0xc]           ; 0201CFDC 0c508de5
 	mov      r6, #0xa                 ; 0201CFE0 0a60a0e3
-	b        Sub_0201CFF4             ; 0201CFE4 020000ea
+	b        SprintfSub_0201CFF4      ; 0201CFE4 020000ea
 .loc_0201CFE8:
 	mov      r5, #0                   ; 0201CFE8 0050a0e3
 	str      r5, [sp, #0xc]           ; 0201CFEC 0c508de5
 	mov      r6, #0x10                ; 0201CFF0 1060a0e3
 
 
-Sub_0201CFF4::
+SprintfSub_0201CFF4::
 ; General logic (not yet identified)
 ; arm at 0x0201CFF4, 0x4C bytes
 ; calls: Sub_02023F0C, Thunk_02023F00, Sub_0201D040
@@ -5212,7 +5212,7 @@ Sub_0201D040::
 	cmp      sb, #0                   ; 0201D044 000059e3
 	cmpeq    sl, #0                   ; 0201D048 00005a03
 	add      r8, r8, #1               ; 0201D04C 018088e2
-	bne      Sub_0201CFF4             ; 0201D050 e7ffff1a
+	bne      SprintfSub_0201CFF4      ; 0201D050 e7ffff1a
 	cmp      r5, #0                   ; 0201D054 000055e3
 	cmpeq    r6, #8                   ; 0201D058 08005603
 	bne      .loc_0201D07C            ; 0201D05C 0600001a
@@ -5305,7 +5305,7 @@ Sub_0201D108::
 	.word    0x000001FD          ; 0201D184
 
 
-Sub_0201D188::
+FloatFmt_0201D188::
 ; References strings: "-INF" | "-inf" | "-NAN"
 ; arm at 0x0201D188, 0x2D0 bytes
 ; calls: Sub_02020F4C
@@ -5760,7 +5760,7 @@ Sub_0201D6A4::
 Sub_0201D74C::
 ; Contains a loop
 ; arm at 0x0201D74C, 0xA8 bytes
-; calls: Sub_02020F4C, Sub_0201D7F4
+; calls: Sub_02020F4C, FloatFmt_0201D7F4
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0201D74C f04f2de9
@@ -5803,16 +5803,16 @@ Sub_0201D74C::
 .loc_0201D7DC:
 	ldrb     r2, [sp, #8]             ; 0201D7DC 0820dde5
 	cmp      r2, #1                   ; 0201D7E0 010052e3
-	bls      Sub_0201D7F4             ; 0201D7E4 0200009a
+	bls      FloatFmt_0201D7F4        ; 0201D7E4 0200009a
 	ldrb     r2, [r1, #-1]!           ; 0201D7E8 012071e5
 	cmp      r2, #0x30                ; 0201D7EC 300052e3
 	beq      .loc_0201D7C4            ; 0201D7F0 f3ffff0a
 
 
-Sub_0201D7F4::
+FloatFmt_0201D7F4::
 ; References strings: "-INF" | "-inf" | "-NAN"
 ; arm at 0x0201D7F4, 0x324 bytes
-; calls: Sub_02023894, Sub_0201DE18, Sub_0201DB18, Sub_0201D634
+; calls: Sub_02023894, FloatSub_0201DE18, FloatSub_0201DB18, Sub_0201D634
 ; called from 1 known site(s)
 	.arm
 	ldrb     r1, [sp, #9]             ; 0201D7F4 0910dde5
@@ -6017,46 +6017,46 @@ Sub_0201D7F4::
 	bgt      .loc_0201DAE8            ; 0201DAB8 0a0000ca
 	bge      .loc_0201DB70            ; 0201DABC 2b0000aa
 	cmp      r6, #0x47                ; 0201DAC0 470056e3
-	bgt      Sub_0201DE18             ; 0201DAC4 d30000ca
+	bgt      FloatSub_0201DE18        ; 0201DAC4 d30000ca
 	cmp      r6, #0x45                ; 0201DAC8 450056e3
-	blt      Sub_0201DE18             ; 0201DACC d10000ba
+	blt      FloatSub_0201DE18        ; 0201DACC d10000ba
 	beq      .loc_0201DB70            ; 0201DAD0 2600000a
 	cmp      r6, #0x46                ; 0201DAD4 460056e3
 	beq      .loc_0201DCAC            ; 0201DAD8 7300000a
 	cmp      r6, #0x47                ; 0201DADC 470056e3
 	beq      .loc_0201DB00            ; 0201DAE0 0600000a
-	b        Sub_0201DE18             ; 0201DAE4 cb0000ea
+	b        FloatSub_0201DE18        ; 0201DAE4 cb0000ea
 .loc_0201DAE8:
 	cmp      r6, #0x66                ; 0201DAE8 660056e3
 	bgt      .loc_0201DAF8            ; 0201DAEC 010000ca
 	beq      .loc_0201DCAC            ; 0201DAF0 6d00000a
-	b        Sub_0201DE18             ; 0201DAF4 c70000ea
+	b        FloatSub_0201DE18        ; 0201DAF4 c70000ea
 .loc_0201DAF8:
 	cmp      r6, #0x67                ; 0201DAF8 670056e3
-	bne      Sub_0201DE18             ; 0201DAFC c500001a
+	bne      FloatSub_0201DE18        ; 0201DAFC c500001a
 .loc_0201DB00:
 	ldrb     r0, [sp, #8]             ; 0201DB00 0800dde5
 	cmp      r0, r7                   ; 0201DB04 070050e1
-	ble      Sub_0201DB18             ; 0201DB08 020000da
+	ble      FloatSub_0201DB18        ; 0201DB08 020000da
 	add      r0, sp, #4               ; 0201DB0C 04008de2
 	mov      r1, r7                   ; 0201DB10 0710a0e1
 	bl       Sub_0201D634             ; 0201DB14 c6feffeb
 
 
-Sub_0201DB18::
+FloatSub_0201DB18::
 ; General logic (not yet identified)
 ; arm at 0x0201DB18, 0x14 bytes
-; calls: Sub_0201DB2C, Sub_0201DB4C
+; calls: FloatSub_0201DB2C, FloatSub_0201DB4C
 ; called from 1 known site(s)
 	.arm
 	ldrsh    r0, [sp, #6]             ; 0201DB18 f600dde1
 	cmn      r0, #4                   ; 0201DB1C 040070e3
-	blt      Sub_0201DB2C             ; 0201DB20 010000ba
+	blt      FloatSub_0201DB2C        ; 0201DB20 010000ba
 	cmp      r0, r7                   ; 0201DB24 070050e1
-	blt      Sub_0201DB4C             ; 0201DB28 070000ba
+	blt      FloatSub_0201DB4C        ; 0201DB28 070000ba
 
 
-Sub_0201DB2C::
+FloatSub_0201DB2C::
 ; Leaf function (calls nothing)
 ; arm at 0x0201DB2C, 0x20 bytes
 ; called from 1 known site(s)
@@ -6071,10 +6071,10 @@ Sub_0201DB2C::
 	b        .loc_0201DB70            ; 0201DB48 080000ea
 
 
-Sub_0201DB4C::
+FloatSub_0201DB4C::
 ; General logic (not yet identified)
 ; arm at 0x0201DB4C, 0x3C bytes
-; calls: Sub_0201DB88, Sub_0201D634
+; calls: FloatSub_0201DB88, Sub_0201D634
 ; called from 1 known site(s)
 	.arm
 	cmp      r5, #0                   ; 0201DB4C 000055e3
@@ -6090,12 +6090,12 @@ Sub_0201DB4C::
 	ldrb     r0, [sp, #8]             ; 0201DB70 0800dde5
 	add      r1, r7, #1               ; 0201DB74 011087e2
 	cmp      r0, r1                   ; 0201DB78 010050e1
-	ble      Sub_0201DB88             ; 0201DB7C 010000da
+	ble      FloatSub_0201DB88        ; 0201DB7C 010000da
 	add      r0, sp, #4               ; 0201DB80 04008de2
 	bl       Sub_0201D634             ; 0201DB84 aafeffeb
 
 
-Sub_0201DB88::
+FloatSub_0201DB88::
 ; Leaf function (calls nothing)
 ; arm at 0x0201DB88, 0x24 bytes
 ; called from 1 known site(s)
@@ -6181,11 +6181,11 @@ Sub_0201DBAC::
 	cmp      r0, #0                   ; 0201DC88 000050e3
 	movne    r0, #0x2d                ; 0201DC8C 2d00a013
 	strbne   r0, [r8, #-1]!           ; 0201DC90 01006815
-	bne      Sub_0201DE18             ; 0201DC94 5f00001a
+	bne      FloatSub_0201DE18        ; 0201DC94 5f00001a
 	cmp      r4, #1                   ; 0201DC98 010054e3
 	moveq    r0, #0x2b                ; 0201DC9C 2b00a003
 	strbeq   r0, [r8, #-1]!           ; 0201DCA0 01006805
-	beq      Sub_0201DE18             ; 0201DCA4 5b00000a
+	beq      FloatSub_0201DE18        ; 0201DCA4 5b00000a
 	b        .loc_0201DE0C            ; 0201DCA8 570000ea
 .loc_0201DCAC:
 	ldrsh    r3, [sp, #6]             ; 0201DCAC f630dde1
@@ -6338,18 +6338,18 @@ Sub_0201DDCC::
 	cmp      r0, #0                   ; 0201DDEC 000050e3
 	movne    r0, #0x2d                ; 0201DDF0 2d00a013
 	strbne   r0, [r8, #-1]!           ; 0201DDF4 01006815
-	bne      Sub_0201DE18             ; 0201DDF8 0600001a
+	bne      FloatSub_0201DE18        ; 0201DDF8 0600001a
 	cmp      r4, #1                   ; 0201DDFC 010054e3
 	moveq    r0, #0x2b                ; 0201DE00 2b00a003
 	strbeq   r0, [r8, #-1]!           ; 0201DE04 01006805
-	beq      Sub_0201DE18             ; 0201DE08 0200000a
+	beq      FloatSub_0201DE18        ; 0201DE08 0200000a
 .loc_0201DE0C:
 	cmp      r4, #2                   ; 0201DE0C 020054e3
 	moveq    r0, #0x20                ; 0201DE10 2000a003
 	strbeq   r0, [r8, #-1]!           ; 0201DE14 01006805
 
 
-Sub_0201DE18::
+FloatSub_0201DE18::
 ; Leaf function (calls nothing)
 ; arm at 0x0201DE18, 0x40 bytes
 ; called from 1 known site(s)
@@ -6376,10 +6376,10 @@ Sub_0201DE18::
 	.word    0x66666667          ; 0201DE54
 
 
-Sub_0201DE58::
+SprintfSub_0201DE58::
 ; Contains a loop
 ; arm at 0x0201DE58, 0x7BC bytes
-; calls: Strlen_0201ECA4, Strlen, Sub_0201C758, Sub_0201CEB4, Sub_0201CC64, Sub_0201D188
+; calls: Strlen_0201ECA4, Strlen, SprintfSub_0201C758, SprintfSub_0201CEB4, Sub_0201CC64, FloatFmt_0201D188
 ; called from 1 known site(s)
 	.arm
 	push     {r0, r1, r2, r3}         ; 0201DE58 0f002de9
@@ -6435,7 +6435,7 @@ Sub_0201DE58::
 	ldr      r0, [sp, #0xc]           ; 0201DF14 0c009de5
 	add      r1, sp, #0x25c           ; 0201DF18 971f8de2
 	add      r2, sp, #0x1c            ; 0201DF1C 1c208de2
-	bl       Sub_0201C758             ; 0201DF20 0cfaffeb
+	bl       SprintfSub_0201C758      ; 0201DF20 0cfaffeb
 	ldrb     r1, [sp, #0x21]          ; 0201DF24 2110dde5
 	mov      fp, r0                   ; 0201DF28 00b0a0e1
 	cmp      r1, #0x61                ; 0201DF2C 610051e3
@@ -6624,7 +6624,7 @@ Sub_0201DE58::
 	ldr      r0, [sp, #0x10]          ; 0201E1D8 10009de5
 	ldr      r1, [sp, #0x14]          ; 0201E1DC 14109de5
 	add      r2, sp, #0x22c           ; 0201E1E0 8b2f8de2
-	bl       Sub_0201CEB4             ; 0201E1E4 32fbffeb
+	bl       SprintfSub_0201CEB4      ; 0201E1E4 32fbffeb
 	movs     r7, r0                   ; 0201E1E8 0070b0e1
 	beq      .loc_0201E4E0            ; 0201E1EC bb00000a
 	b        .loc_0201E21C            ; 0201E1F0 090000ea
@@ -6682,7 +6682,7 @@ Sub_0201DE58::
 	mov      r0, r6                   ; 0201E2B4 0600a0e1
 	mov      r1, r7                   ; 0201E2B8 0710a0e1
 	add      r2, sp, #0x22c           ; 0201E2BC 8b2f8de2
-	bl       Sub_0201D188             ; 0201E2C0 b0fbffeb
+	bl       FloatFmt_0201D188        ; 0201E2C0 b0fbffeb
 	movs     r7, r0                   ; 0201E2C4 0070b0e1
 	beq      .loc_0201E4E0            ; 0201E2C8 8400000a
 	b        .loc_0201E104            ; 0201E2CC 8cffffea
@@ -7011,10 +7011,10 @@ Sub_0201E704::
 	pop      {r3, r4, r5, pc}         ; 0201E744 3880bde8
 
 
-Sub_0201E748::
+SprintfSub_0201E748::
 ; General logic (not yet identified)
 ; arm at 0x0201E748, 0x64 bytes
-; calls: Sub_0201DE58
+; calls: SprintfSub_0201DE58
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0201E748 70402de9
@@ -7029,7 +7029,7 @@ Sub_0201E748::
 	str      r5, [sp, #8]             ; 0201E768 08508de5
 	str      r4, [sp, #0xc]           ; 0201E76C 0c408de5
 	str      r4, [sp]                 ; 0201E770 00408de5
-	bl       Sub_0201DE58             ; 0201E774 b7fdffeb
+	bl       SprintfSub_0201DE58      ; 0201E774 b7fdffeb
 	cmp      r6, #0                   ; 0201E778 000056e3
 	addeq    sp, sp, #0x10            ; 0201E77C 10d08d02
 	popeq    {r4, r5, r6, pc}         ; 0201E780 7080bd08
@@ -7049,7 +7049,7 @@ Sub_0201E748::
 Sprintf::
 ; General logic (not yet identified)
 ; arm at 0x0201E7AC, 0x2C bytes
-; calls: Sub_0201E748
+; calls: SprintfSub_0201E748
 ; called from 16 known site(s)
 	.arm
 	push     {r0, r1, r2, r3}         ; 0201E7AC 0f002de9
@@ -7059,7 +7059,7 @@ Sprintf::
 	add      r3, r1, #4               ; 0201E7BC 043081e2
 	ldr      r2, [sp, #0xc]           ; 0201E7C0 0c209de5
 	mvn      r1, #0                   ; 0201E7C4 0010e0e3
-	bl       Sub_0201E748             ; 0201E7C8 deffffeb
+	bl       SprintfSub_0201E748      ; 0201E7C8 deffffeb
 	pop      {r3, lr}                 ; 0201E7CC 0840bde8
 	add      sp, sp, #0x10            ; 0201E7D0 10d08de2
 	bx       lr                       ; 0201E7D4 1eff2fe1
@@ -7577,11 +7577,11 @@ Memcpy_0201ECDC::
 	pop      {r4, pc}                 ; 0201ED44 1080bde8
 
 
-Sub_0201ED48::
+FloatFmt_0201ED48::
 ; References strings: "INFINITY" | "NAN("
 ; Contains a loop
 ; arm at 0x0201ED48, 0x596 bytes
-; calls: Sub_02024AE8, Strlen_02023C2C, Sub_0201C320, Sub_02022EC0
+; calls: Sub_02024AE8, Strlen_02023C2C, FloatSub_0201C320, Sub_02022EC0
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0201ED48 f84f2de9
@@ -7934,7 +7934,7 @@ Sub_0201ED48::
 	strb     r4, [r0, r7]             ; 0201F228 0740c0e7
 	cmp      r1, #0                   ; 0201F22C 000051e3
 	beq      .loc_0201F250            ; 0201F230 0600000a
-	bl       Sub_0201C320             ; 0201F234 39f4ffeb
+	bl       FloatSub_0201C320        ; 0201F234 39f4ffeb
 	mov      r2, r0                   ; 0201F238 0020a0e1
 	mov      r3, r1                   ; 0201F23C 0130a0e1
 	mov      r0, r4                   ; 0201F240 0400a0e1
@@ -7942,7 +7942,7 @@ Sub_0201ED48::
 	bl       Sub_02022EC0             ; 0201F248 1c0f00eb
 	b        .loc_0201F254            ; 0201F24C 000000ea
 .loc_0201F250:
-	bl       Sub_0201C320             ; 0201F250 32f4ffeb
+	bl       FloatSub_0201C320        ; 0201F250 32f4ffeb
 .loc_0201F254:
 	ldr      r2, [sp, #0x2c]          ; 0201F254 2c209de5
 	add      r2, r2, r6               ; 0201F258 062082e0
@@ -8730,7 +8730,7 @@ Sub_0201FC0C::
 Sub_0201FC60::
 ; General logic (not yet identified)
 ; arm at 0x0201FC60, 0x88 bytes
-; calls: Sub_0201ED48, Sub_020227CC
+; calls: FloatFmt_0201ED48, Sub_020227CC
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, lr}     ; 0201FC60 f0402de9
@@ -8747,7 +8747,7 @@ Sub_0201FC60::
 	add      r3, sp, #0x10            ; 0201FC88 10308de2
 	sub      r0, r0, #0x80000001      ; 0201FC8C 060140e2
 	str      ip, [sp]                 ; 0201FC90 00c08de5
-	bl       Sub_0201ED48             ; 0201FC94 2bfcffeb
+	bl       FloatFmt_0201ED48        ; 0201FC94 2bfcffeb
 	mov      r5, r1                   ; 0201FC98 0150a0e1
 	mov      r4, r0                   ; 0201FC9C 0040a0e1
 	cmp      r6, #0                   ; 0201FCA0 000056e3
@@ -9522,7 +9522,7 @@ Sub_02020514::
 	.word    0xCCCCCCCD          ; 0202054C
 
 
-Sub_02020550::
+FloatSub_02020550::
 ; Contains a loop
 ; arm at 0x02020550, 0x9C bytes
 ; calls: Memcpy_0202027C
@@ -9575,11 +9575,11 @@ Sub_02020550::
 	pop      {r3, pc}                 ; 020205E8 0880bde8
 
 
-Sub_020205EC::
+FloatFmt_020205EC::
 ; References strings: "5421010862427522170037264004349708557128" | "11102230246251565404236316680908203125"
 ; Contains a loop
 ; arm at 0x020205EC, 0x308 bytes
-; calls: Sub_02020550, Sub_020205EC, Sub_020203D0, Sub_020208F4
+; calls: FloatSub_02020550, FloatFmt_020205EC, Sub_020203D0, FloatSub_020208F4
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 020205EC 78402de9
@@ -9645,14 +9645,14 @@ Sub_020205EC::
 	ldr      r1, [pc, #0x240]         ; 020206D0 40129fe5
 	mov      r0, r5                   ; 020206D4 0500a0e1
 	mvn      r2, #0x13                ; 020206D8 1320e0e3
-	bl       Sub_02020550             ; 020206DC 9bffffeb
+	bl       FloatSub_02020550        ; 020206DC 9bffffeb
 	add      sp, sp, #0x4c            ; 020206E0 4cd08de2
 	pop      {r3, r4, r5, r6, pc}     ; 020206E4 7880bde8
 .loc_020206E8:
 	; string "11102230246251565404236316680908203125"
 	ldr      r1, [pc, #0x22c]         ; 020206E8 2c129fe5
 	add      r2, r2, #0x25            ; 020206EC 252082e2
-	bl       Sub_02020550             ; 020206F0 96ffffeb
+	bl       FloatSub_02020550        ; 020206F0 96ffffeb
 	add      sp, sp, #0x4c            ; 020206F4 4cd08de2
 	pop      {r3, r4, r5, r6, pc}     ; 020206F8 7880bde8
 	.word    0xE59F121C          ; 020206FC
@@ -9756,7 +9756,7 @@ Sub_020205EC::
 	add      r6, sp, #0x26            ; 02020880 26608de2
 	mov      r0, r6                   ; 02020884 0600a0e1
 	asr      r1, r1, #1               ; 02020888 c110a0e1
-	bl       Sub_020205EC             ; 0202088C 56ffffeb
+	bl       FloatFmt_020205EC        ; 0202088C 56ffffeb
 	mov      r0, r5                   ; 02020890 0500a0e1
 	mov      r1, r6                   ; 02020894 0610a0e1
 	mov      r2, r6                   ; 02020898 0620a0e1
@@ -9779,24 +9779,24 @@ Sub_020205EC::
 	cmp      r4, #0                   ; 020208D8 000054e3
 	strh     r0, [r3]                 ; 020208DC b000c3e1
 	add      r0, sp, #0x26            ; 020208E0 26008de2
-	ble      Sub_020208F4             ; 020208E4 020000da
+	ble      FloatSub_020208F4        ; 020208E4 020000da
 	; ptr 0x0214C0F8
 	ldr      r1, [pc, #0x5c]          ; 020208E8 5c109fe5
 	mov      r2, #0                   ; 020208EC 0020a0e3
 	b        .loc_020208FC            ; 020208F0 010000ea
 
 
-Sub_020208F4::
+FloatSub_020208F4::
 ; General logic (not yet identified)
 ; arm at 0x020208F4, 0x78 bytes
-; calls: Sub_02020550, Sub_020203D0
+; calls: FloatSub_02020550, Sub_020203D0
 ; called from 1 known site(s)
 	.arm
 	; ptr 0x0214C0F0
 	ldr      r1, [pc, #0x48]          ; 020208F4 48109fe5
 	mvn      r2, #0                   ; 020208F8 0020e0e3
 .loc_020208FC:
-	bl       Sub_02020550             ; 020208FC 13ffffeb
+	bl       FloatSub_02020550        ; 020208FC 13ffffeb
 	add      r1, sp, #0               ; 02020900 00108de2
 	add      r2, sp, #0x26            ; 02020904 26208de2
 	mov      r0, r5                   ; 02020908 0500a0e1
@@ -10268,7 +10268,7 @@ Sub_02020DBC::
 Sub_02020DCC::
 ; General logic (not yet identified)
 ; arm at 0x02020DCC, 0x180 bytes
-; calls: Sub_0201C454, Sub_02023930, Sub_0201C470, Sub_02022EC0, Sub_020227EC, Sub_0201C3C0, Sub_020205EC, Sub_020228AC ...
+; calls: Sub_0201C454, Sub_02023930, Sub_0201C470, Sub_02022EC0, Sub_020227EC, Sub_0201C3C0, FloatFmt_020205EC, Sub_020228AC ...
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 02020DCC f8432de9
@@ -10352,7 +10352,7 @@ Sub_02020DCC::
 	add      r8, sp, #0xc             ; 02020EF8 0c808de2
 	sub      r1, r1, sb               ; 02020EFC 091041e0
 	mov      r0, r8                   ; 02020F00 0800a0e1
-	bl       Sub_020205EC             ; 02020F04 b8fdffeb
+	bl       FloatFmt_020205EC        ; 02020F04 b8fdffeb
 	mov      r0, r4                   ; 02020F08 0400a0e1
 	mov      r1, r6                   ; 02020F0C 0610a0e1
 	mov      r2, sb                   ; 02020F10 0920a0e1
@@ -10533,17 +10533,17 @@ Sub_02020FF8::
 	bhs      .loc_02021144            ; 0202112C 0400002a
 
 
-Sub_02021130::
+FloatFmt_02021130::
 ; References strings: "179769313486231580793728714053034151"
 ; arm at 0x02021130, 0xAC bytes
-; calls: Sub_02021130, Sub_02020550, Sub_02020A4C, Strlen_02023C2C, Sub_020227A4, Sub_0202371C
+; calls: FloatFmt_02021130, FloatSub_02020550, Sub_02020A4C, Strlen_02023C2C, Sub_020227A4, Sub_0202371C
 ; called from 1 known site(s)
 	.arm
 	ldrb     r0, [r1]                 ; 02021130 0000d1e5
 	sub      r0, r0, #0x30            ; 02021134 300040e2
 	strb     r0, [r1], #1             ; 02021138 0100c1e4
 	cmp      r1, r5                   ; 0202113C 050051e1
-	blo      Sub_02021130             ; 02021140 faffff3a
+	blo      FloatFmt_02021130        ; 02021140 faffff3a
 .loc_02021144:
 	ldrb     r0, [sp, #0xda]          ; 02021144 da00dde5
 	ldrsh    r1, [sp, #0xd8]          ; 02021148 f81ddde1
@@ -10557,7 +10557,7 @@ Sub_02021130::
 	mov      r0, r6                   ; 02021164 0600a0e1
 	mov      r2, #0x134               ; 02021168 4d2fa0e3
 	ldrsh    fp, [sp, #0xd8]          ; 0202116C f8bddde1
-	bl       Sub_02020550             ; 02021170 f6fcffeb
+	bl       FloatSub_02020550        ; 02021170 f6fcffeb
 	add      r1, sp, #0xd6            ; 02021174 d6108de2
 	mov      r0, r6                   ; 02021178 0600a0e1
 	bl       Sub_02020A4C             ; 0202117C 32feffeb

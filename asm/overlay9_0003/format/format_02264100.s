@@ -31,7 +31,7 @@ Thunk_02264118::
 	.word    0x02275274          ; 02264124
 
 
-Sub_02264128::
+WhSub_02264128::
 ; Leaf function (calls nothing)
 ; arm at 0x02264128, 0x1C bytes
 ; called from 1 known site(s)
@@ -108,7 +108,7 @@ Format_022641C4::
 	.word    0x022759C0          ; 022641DC
 
 
-Format_022641E0::
+WhSub_022641E0::
 ; General logic (not yet identified)
 ; arm at 0x022641E0, 0x40 bytes, class: format
 ; calls: WhLogStateTransition, Format_022641C4
@@ -260,7 +260,7 @@ Sub_02264320::
 WHStateInStartParentIndicate::
 ; References strings: "StartParent - new child (aid 0x%x) conne" | "StartParent - child (aid 0x%x) disconnec" | "StartParent - child (aid 0x%x) disconnec"
 ; arm at 0x02264370, 0x16C bytes, class: filesys
-; calls: Format_022641C4, WhLogStateTransition, Format_022644DC, Format_0226450C
+; calls: Format_022641C4, WhLogStateTransition, WhSub_022644DC, WhSub_0226450C
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02264370 70402de9
@@ -283,22 +283,22 @@ WHStateInStartParentIndicate::
 	bgt      .loc_022643D8            ; 022643B0 080000ca
 	bge      .loc_022643F4            ; 022643B4 0e0000aa
 	cmp      r3, #2                   ; 022643B8 020053e3
-	bgt      Format_022644DC          ; 022643BC 460000ca
+	bgt      WhSub_022644DC           ; 022643BC 460000ca
 	cmp      r3, #0                   ; 022643C0 000053e3
-	blt      Format_022644DC          ; 022643C4 440000ba
+	blt      WhSub_022644DC           ; 022643C4 440000ba
 	beq      .loc_022644C4            ; 022643C8 3d00000a
 	cmp      r3, #2                   ; 022643CC 020053e3
 	popeq    {r4, r5, r6, pc}         ; 022643D0 7080bd08
-	b        Format_022644DC          ; 022643D4 400000ea
+	b        WhSub_022644DC           ; 022643D4 400000ea
 .loc_022643D8:
 	cmp      r3, #9                   ; 022643D8 090053e3
 	bgt      .loc_022643E8            ; 022643DC 010000ca
 	beq      .loc_0226446C            ; 022643E0 2100000a
-	b        Format_022644DC          ; 022643E4 3c0000ea
+	b        WhSub_022644DC           ; 022643E4 3c0000ea
 .loc_022643E8:
 	cmp      r3, #0x1a                ; 022643E8 1a0053e3
 	beq      .loc_022644AC            ; 022643EC 2e00000a
-	b        Format_022644DC          ; 022643F0 390000ea
+	b        WhSub_022644DC           ; 022643F0 390000ea
 .loc_022643F4:
 	ldr      r2, [r6, #0x24]          ; 022643F4 242096e5
 	cmp      r2, #0                   ; 022643F8 000052e3
@@ -361,7 +361,7 @@ WHStateInStartParentIndicate::
 	blx      r2                       ; 022644BC 32ff2fe1
 	pop      {r4, r5, r6, pc}         ; 022644C0 7080bde8
 .loc_022644C4:
-	bl       Format_0226450C          ; 022644C4 100000eb
+	bl       WhSub_0226450C           ; 022644C4 100000eb
 	cmp      r0, #0                   ; 022644C8 000050e3
 	popne    {r4, r5, r6, pc}         ; 022644CC 7080bd18
 	mov      r0, #9                   ; 022644D0 0900a0e3
@@ -369,7 +369,7 @@ WHStateInStartParentIndicate::
 	pop      {r4, r5, r6, pc}         ; 022644D8 7080bde8
 
 
-Format_022644DC::
+WhSub_022644DC::
 ; References strings: "unknown indicate, state = %d\n"
 ; Leaf function (calls nothing)
 ; arm at 0x022644DC, 0x30 bytes, class: format
@@ -394,7 +394,7 @@ Format_022644DC::
 	.word    0x02275324          ; 02264508
 
 
-Format_0226450C::
+WhSub_0226450C::
 ; General logic (not yet identified)
 ; arm at 0x0226450C, 0x90 bytes, class: format
 ; calls: WhLogStateTransition, Format_022641C4
@@ -562,7 +562,7 @@ Format_022646F0::
 WHStateInEndParentMP::
 ; References strings: "WH_StateInEndParentMP failed\n"
 ; arm at 0x02264724, 0x64 bytes, class: format
-; calls: Format_022641C4, Format_02264788, Sub_02265D98
+; calls: Format_022641C4, WhSub_02264788, WhSub_02265D98
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02264724 08402de9
@@ -574,7 +574,7 @@ WHStateInEndParentMP::
 	mov      r0, #0                   ; 0226473C 0000a0e3
 	pop      {r3, pc}                 ; 02264740 0880bde8
 .loc_02264744:
-	bl       Format_02264788          ; 02264744 0f0000eb
+	bl       WhSub_02264788           ; 02264744 0f0000eb
 	cmp      r0, #0                   ; 02264748 000050e3
 	bne      .loc_02264774            ; 0226474C 0800001a
 	ldr      r0, [pc, #0x28]          ; 02264750 28009fe5
@@ -585,7 +585,7 @@ WHStateInEndParentMP::
 	ldr      r0, [pc, #0x1c]          ; 02264760 1c009fe5
 	blx      r1                       ; 02264764 31ff2fe1
 .loc_02264768:
-	bl       Sub_02265D98             ; 02264768 8a0500eb
+	bl       WhSub_02265D98           ; 02264768 8a0500eb
 	mov      r0, #0                   ; 0226476C 0000a0e3
 	pop      {r3, pc}                 ; 02264770 0880bde8
 .loc_02264774:
@@ -597,7 +597,7 @@ WHStateInEndParentMP::
 	.word    0x0227538C          ; 02264784
 
 
-Format_02264788::
+WhSub_02264788::
 ; General logic (not yet identified)
 ; arm at 0x02264788, 0x30 bytes, class: format
 ; calls: WhLogStateTransition, Format_022641C4
@@ -622,7 +622,7 @@ Format_02264788::
 WHStateInEndParent::
 ; References strings: "WH_StateInEndParent failed\n"
 ; arm at 0x022647B8, 0x50 bytes
-; calls: Format_022641C4, Sub_02265D98, Sub_02264808
+; calls: Format_022641C4, WhSub_02265D98, WhSub_02264808
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 022647B8 08402de9
@@ -630,10 +630,10 @@ WHStateInEndParent::
 	cmp      r0, #0                   ; 022647C0 000050e3
 	beq      .loc_022647D4            ; 022647C4 0200000a
 	bl       Format_022641C4          ; 022647C8 7dfeffeb
-	bl       Sub_02265D98             ; 022647CC 710500eb
+	bl       WhSub_02265D98           ; 022647CC 710500eb
 	pop      {r3, pc}                 ; 022647D0 0880bde8
 .loc_022647D4:
-	bl       Sub_02264808             ; 022647D4 0b0000eb
+	bl       WhSub_02264808           ; 022647D4 0b0000eb
 	cmp      r0, #0                   ; 022647D8 000050e3
 	popne    {r3, pc}                 ; 022647DC 0880bd18
 	ldr      r0, [pc, #0x18]          ; 022647E0 18009fe5
@@ -644,14 +644,14 @@ WHStateInEndParent::
 	ldr      r0, [pc, #0xc]           ; 022647F0 0c009fe5
 	blx      r1                       ; 022647F4 31ff2fe1
 .loc_022647F8:
-	bl       Sub_02265D98             ; 022647F8 660500eb
+	bl       WhSub_02265D98           ; 022647F8 660500eb
 	pop      {r3, pc}                 ; 022647FC 0880bde8
 	.word    0x022759C0          ; 02264800
 	; ptr to string "WH_StateInEndParent failed\n"
 	.word    0x022753AC          ; 02264804
 
 
-Sub_02264808::
+WhSub_02264808::
 ; General logic (not yet identified)
 ; arm at 0x02264808, 0x28 bytes
 ; calls: Format_022641C4

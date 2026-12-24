@@ -2889,7 +2889,7 @@ Sub_0226A164::
 	pop      {r3, r4, r5, pc}         ; 0226A1B4 3880bde8
 
 
-Sub_0226A1B8::
+NetSub_0226A1B8::
 ; Leaf function (calls nothing)
 ; arm at 0x0226A1B8, 0x78 bytes
 ; called from 2 known site(s)
@@ -2960,7 +2960,7 @@ Sub_0226A230::
 	.word    0x000009BE          ; 0226A28C
 
 
-Sub_0226A290::
+NetSub_0226A290::
 ; Leaf function (calls nothing)
 ; arm at 0x0226A290, 0x20 bytes
 ; called from 1 known site(s)
@@ -2996,7 +2996,7 @@ Sub_0226A2B0::
 	.word    0x02278354          ; 0226A2E0
 
 
-Sub_0226A2E4::
+NetSub_0226A2E4::
 ; Leaf function (calls nothing)
 ; arm at 0x0226A2E4, 0x44 bytes
 ; called from 2 known site(s)
@@ -3020,7 +3020,7 @@ Sub_0226A2E4::
 	.word    0x02278354          ; 0226A324
 
 
-Sub_0226A328::
+NetSub_0226A328::
 ; Leaf function (calls nothing)
 ; arm at 0x0226A328, 0x24 bytes
 ; called from 2 known site(s)
@@ -3055,7 +3055,7 @@ Sub_0226A34C::
 	.word    0x02278354          ; 0226A374
 
 
-Sub_0226A378::
+NetSub_0226A378::
 ; Leaf function (calls nothing)
 ; arm at 0x0226A378, 0x24 bytes
 ; called from 1 known site(s)
@@ -3099,7 +3099,7 @@ Sub_0226A39C::
 	.word    0x02278354          ; 0226A3E8
 
 
-Sub_0226A3EC::
+NetSub_0226A3EC::
 ; Leaf function (calls nothing)
 ; arm at 0x0226A3EC, 0x44 bytes
 ; called from 2 known site(s)
@@ -4108,7 +4108,7 @@ Sub_0226AEE8::
 	.word    0x00003160          ; 0226AF04
 
 
-Sub_0226AF08::
+NetSub_0226AF08::
 ; General logic (not yet identified)
 ; arm at 0x0226AF08, 0xB0 bytes
 ; calls: Sub_02266B00

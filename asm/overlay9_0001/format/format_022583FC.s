@@ -64,7 +64,7 @@ Format_02258478::
 	.word    0x02264060          ; 02258494
 
 
-Format_02258498::
+DwciSub_02258498::
 ; General logic (not yet identified)
 ; arm at 0x02258498, 0x44 bytes, class: format
 ; calls: Format_022583FC, Format_02258478
@@ -223,7 +223,7 @@ Format_022585E0::
 DwciMovWhParentIndicate::
 ; References strings: "StartParent - new child (aid %x) connect" | "StartParent - child (aid %x) disconnecte"
 ; arm at 0x02258640, 0x130 bytes, class: format
-; calls: Format_02258478, Format_022583FC, Format_02258770, Format_022587A0
+; calls: Format_02258478, Format_022583FC, DwciSub_02258770, DwciSub_022587A0
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02258640 70402de9
@@ -246,17 +246,17 @@ DwciMovWhParentIndicate::
 	bgt      .loc_022586A8            ; 02258680 080000ca
 	bge      .loc_022586B4            ; 02258684 0a0000aa
 	cmp      r0, #2                   ; 02258688 020050e3
-	bgt      Format_02258770          ; 0225868C 370000ca
+	bgt      DwciSub_02258770         ; 0225868C 370000ca
 	cmp      r0, #0                   ; 02258690 000050e3
-	blt      Format_02258770          ; 02258694 350000ba
+	blt      DwciSub_02258770         ; 02258694 350000ba
 	beq      .loc_02258758            ; 02258698 2e00000a
 	cmp      r0, #2                   ; 0225869C 020050e3
 	popeq    {r4, r5, r6, pc}         ; 022586A0 7080bd08
-	b        Format_02258770          ; 022586A4 310000ea
+	b        DwciSub_02258770         ; 022586A4 310000ea
 .loc_022586A8:
 	cmp      r0, #9                   ; 022586A8 090050e3
 	beq      .loc_02258724            ; 022586AC 1c00000a
-	b        Format_02258770          ; 022586B0 2e0000ea
+	b        DwciSub_02258770         ; 022586B0 2e0000ea
 .loc_022586B4:
 	ldr      r3, [r6]                 ; 022586B4 003096e5
 	cmp      r3, #0                   ; 022586B8 000053e3
@@ -306,7 +306,7 @@ DwciMovWhParentIndicate::
 	strh     r0, [r2, #0x52]          ; 02258750 b205c2e1
 	pop      {r4, r5, r6, pc}         ; 02258754 7080bde8
 .loc_02258758:
-	bl       Format_022587A0          ; 02258758 100000eb
+	bl       DwciSub_022587A0         ; 02258758 100000eb
 	cmp      r0, #0                   ; 0225875C 000050e3
 	popne    {r4, r5, r6, pc}         ; 02258760 7080bd18
 	mov      r0, #9                   ; 02258764 0900a0e3
@@ -314,7 +314,7 @@ DwciMovWhParentIndicate::
 	pop      {r4, r5, r6, pc}         ; 0225876C 7080bde8
 
 
-Format_02258770::
+DwciSub_02258770::
 ; References strings: "unknown indicate, state = %d\n"
 ; Leaf function (calls nothing)
 ; arm at 0x02258770, 0x30 bytes, class: format
@@ -338,7 +338,7 @@ Format_02258770::
 	.word    0x02261828          ; 0225879C
 
 
-Format_022587A0::
+DwciSub_022587A0::
 ; General logic (not yet identified)
 ; arm at 0x022587A0, 0x94 bytes, class: format
 ; calls: Format_022583FC, Format_02258478
@@ -550,7 +550,7 @@ Format_022589F0::
 DWCiMOVWHStateInEndParent::
 ; References strings: "DWCi_MOV_WH_StateInEndParent failed\n"
 ; arm at 0x02258A20, 0x54 bytes, class: wifi_net
-; calls: Format_02258478, Format_022593D8, Sub_02258A74
+; calls: Format_02258478, Format_022593D8, DwciSub_02258A74
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02258A20 08402de9
@@ -561,7 +561,7 @@ DWCiMOVWHStateInEndParent::
 	bl       Format_022593D8          ; 02258A34 670200eb
 	pop      {r3, pc}                 ; 02258A38 0880bde8
 .loc_02258A3C:
-	bl       Sub_02258A74             ; 02258A3C 0c0000eb
+	bl       DwciSub_02258A74         ; 02258A3C 0c0000eb
 	cmp      r0, #0                   ; 02258A40 000050e3
 	popne    {r3, pc}                 ; 02258A44 0880bd18
 	ldr      r0, [pc, #0x1c]          ; 02258A48 1c009fe5
@@ -580,7 +580,7 @@ DWCiMOVWHStateInEndParent::
 	.word    0x02261878          ; 02258A70
 
 
-Sub_02258A74::
+DwciSub_02258A74::
 ; General logic (not yet identified)
 ; arm at 0x02258A74, 0x28 bytes
 ; calls: Format_02258478
@@ -1045,7 +1045,7 @@ Format_02258EF4::
 DwciMovWhDecideChannel::
 ; References strings: "decided channel = %d\n"
 ; arm at 0x02258F14, 0x74 bytes, class: format
-; calls: Format_022583FC, Sub_02258F88
+; calls: Format_022583FC, DwciSub_02258F88
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02258F14 10402de9
@@ -1061,7 +1061,7 @@ DwciMovWhDecideChannel::
 	ldr      r4, [pc, #0x40]          ; 02258F38 40409fe5
 	ldr      r0, [r4, #4]             ; 02258F3C 040094e5
 	ldrh     r0, [r0, #0x60]          ; 02258F40 b006d0e1
-	bl       Sub_02258F88             ; 02258F44 0f0000eb
+	bl       DwciSub_02258F88         ; 02258F44 0f0000eb
 	ldr      r1, [r4, #4]             ; 02258F48 041094e5
 	strh     r0, [r1, #0x5c]          ; 02258F4C bc05c1e1
 	ldr      r3, [r4]                 ; 02258F50 003094e5
@@ -1083,7 +1083,7 @@ DwciMovWhDecideChannel::
 	.word    0x022618E8          ; 02258F84
 
 
-Sub_02258F88::
+DwciSub_02258F88::
 ; Leaf function (calls nothing)
 ; arm at 0x02258F88, 0x14 bytes
 ; called from 1 known site(s)
@@ -1283,7 +1283,7 @@ Format_02259150::
 DwciMovWhSetupConnect::
 ; References strings: "recv buffer size = %d\n" | "send buffer size = %d\n" | "unknown connect mode %d\n"
 ; arm at 0x022591A0, 0x15C bytes, class: format
-; calls: Format_022583FC, Format_02258498
+; calls: Format_022583FC, DwciSub_02258498
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 022591A0 f8402de9
@@ -1363,7 +1363,7 @@ DwciMovWhSetupConnect::
 	strh     r2, [r0, #0x14]          ; 022592B4 b421c0e1
 	cmpne    r7, #4                   ; 022592B8 04005713
 	bne      .loc_022592C8            ; 022592BC 0100001a
-	bl       Format_02258498          ; 022592C0 74fcffeb
+	bl       DwciSub_02258498         ; 022592C0 74fcffeb
 	pop      {r3, r4, r5, r6, r7, pc} ; 022592C4 f880bde8
 .loc_022592C8:
 	ldr      r3, [r4]                 ; 022592C8 003094e5
@@ -2666,13 +2666,13 @@ DwcUtilityLoad::
 	bl       Sub_0200B4C0             ; 0225A328 64c4f6eb
 	ldr      r0, [r5]                 ; 0225A32C 000095e5
 	add      r0, r0, #0x88            ; 0225A330 880080e2
-	bl       Sub_0200ACFC             ; 0225A334 70c2f6eb
+	bl       FsSub_0200ACFC           ; 0225A334 70c2f6eb
 	ldr      r0, [r5]                 ; 0225A338 000095e5
 	; ptr 0x0226047C
 	ldr      r1, [pc, #0xf8]          ; 0225A33C f8109fe5
 	add      r0, r0, #0x88            ; 0225A340 880080e2
 	mov      r2, #3                   ; 0225A344 0320a0e3
-	bl       Sub_0200AD20             ; 0225A348 74c2f6eb
+	bl       FsSub_0200AD20           ; 0225A348 74c2f6eb
 	cmp      r0, #0                   ; 0225A34C 000050e3
 	bne      .loc_0225A358            ; 0225A350 0000001a
 	bl       CacheMpu_020076A4        ; 0225A354 d2b4f6eb
@@ -2683,7 +2683,7 @@ DwcUtilityLoad::
 	ldr      r0, [r5]                 ; 0225A360 000095e5
 	ldr      r2, [pc, #0xd8]          ; 0225A364 d8209fe5
 	add      r0, r0, #0x88            ; 0225A368 880080e2
-	bl       Sub_0200CF6C             ; 0225A36C fecaf6eb
+	bl       FsSub_0200CF6C           ; 0225A36C fecaf6eb
 	ldr      r0, [sp, #0x18]          ; 0225A370 18009de5
 	; func pointer
 	ldr      r1, [pc, #0xcc]          ; 0225A374 cc109fe5
@@ -2699,7 +2699,7 @@ DwcUtilityLoad::
 	ldr      r3, [sp, #0x14]          ; 0225A398 14309de5
 	mov      r1, r4                   ; 0225A39C 0410a0e1
 	add      r0, r0, #0x88            ; 0225A3A0 880080e2
-	bl       Power_0200CE74           ; 0225A3A4 b2caf6eb
+	bl       FsSub_0200CE74           ; 0225A3A4 b2caf6eb
 	cmp      r0, #0                   ; 0225A3A8 000050e3
 	bne      .loc_0225A3B4            ; 0225A3AC 0000001a
 	bl       CacheMpu_020076A4        ; 0225A3B0 bbb4f6eb
@@ -2752,7 +2752,7 @@ DwcUtilityLoad::
 	.word    0x022619E0          ; 0225A450
 
 
-Filesys_0225A454::
+DwcSub_0225A454::
 ; References strings: "rom:/"
 ; arm at 0x0225A454, 0x74 bytes, class: filesys
 ; calls: Sub_0225BE6C
@@ -2994,7 +2994,7 @@ Sub_0225A6D0::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0225A724 f880bde8
 
 
-Sub_0225A728::
+DwcSub_0225A728::
 ; General logic (not yet identified)
 ; arm at 0x0225A728, 0x30 bytes
 ; calls: Sub_0225BE48
@@ -3063,7 +3063,7 @@ Sub_0225A758::
 	.word    0x02264070          ; 0225A7F8
 
 
-Sub_0225A7FC::
+DwcSub_0225A7FC::
 ; Leaf function (calls nothing)
 ; arm at 0x0225A7FC, 0x10 bytes
 ; called from 1 known site(s)
@@ -3542,7 +3542,7 @@ Sub_0225AC84::
 	.word    0x01FF0000          ; 0225ACB0
 
 
-Sub_0225ACB4::
+UiSub_0225ACB4::
 ; General logic (not yet identified)
 ; arm at 0x0225ACB4, 0x30 bytes
 ; calls: Sub_0225A59C
@@ -3818,7 +3818,7 @@ Sub_0225AEF8::
 	pop      {r4, r5, r6, pc}         ; 0225AF4C 7080bde8
 
 
-Display_0225AF50::
+DwcSub_0225AF50::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 ; arm at 0x0225AF50, 0x50 bytes, class: display
 ; calls: Sub_0225BE48
@@ -3850,7 +3850,7 @@ Display_0225AF50::
 	.word    0x04000050          ; 0225AF9C
 
 
-Thunk_0225AFA0::
+DwcSub_0225AFA0::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0225AFA0, 0x14 bytes
 ; called from 1 known site(s)
@@ -4095,7 +4095,7 @@ Sub_0225B220::
 	pop      {r3, pc}                 ; 0225B254 0880bde8
 
 
-Sub_0225B258::
+DwcSub_0225B258::
 ; General logic (not yet identified)
 ; arm at 0x0225B258, 0x4C bytes
 ; calls: Sub_0225BE48, Sub_0225AE44, Thunk_022468FC
@@ -4178,7 +4178,7 @@ Sub_0225B2EC::
 	.word    0x022619FC          ; 0225B334
 
 
-Sub_0225B338::
+DwcSub_0225B338::
 ; General logic (not yet identified)
 ; arm at 0x0225B338, 0xC bytes
 ; called from 1 known site(s)

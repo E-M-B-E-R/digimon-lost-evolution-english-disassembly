@@ -264,7 +264,7 @@ OsDetectMemoryConfig::
 Arm7Main::
 ; General logic (not yet identified)
 ; arm at 0x023802E4, 0xBC bytes, class: spi
-; calls: Thunk_02385344, Sub_02384778, FirmwareRead
+; calls: Arm7Sub_02385344, Sub_02384778, FirmwareRead
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 023802E4 f84f2de9
@@ -273,7 +273,7 @@ Arm7Main::
 	mov      r5, #1                   ; 023802F0 0150a0e3
 	add      r6, sp, #0x10            ; 023802F4 10608de2
 	mov      r8, #0                   ; 023802F8 0080a0e3
-	bl       Thunk_02385344           ; 023802FC 101400eb
+	bl       Arm7Sub_02385344         ; 023802FC 101400eb
 	bl       Sub_02384778             ; 02380300 1c1100eb
 	add      r2, sp, #4               ; 02380304 04208de2
 	mov      r0, #0x20                ; 02380308 2000a0e3

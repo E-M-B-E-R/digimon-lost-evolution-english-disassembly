@@ -3986,7 +3986,7 @@ Sub_02112578::
 	.word    0x0223BB9C          ; 02112594
 
 
-Sub_02112598::
+ScriptSub_02112598::
 ; Leaf function (calls nothing)
 ; arm at 0x02112598, 0x20 bytes
 ; called from 2 known site(s)
@@ -4004,7 +4004,7 @@ Sub_02112598::
 	lsls     r3, r4, #8               ; 021125B6 2302
 
 
-Thunk_021125B8::
+ScriptSub_021125B8::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x021125B8, 0x20 bytes
 ; called from 1 known site(s)

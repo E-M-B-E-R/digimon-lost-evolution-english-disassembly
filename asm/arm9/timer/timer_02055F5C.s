@@ -7900,7 +7900,7 @@ Sub_0205B53C::
 	pop      {r4, pc}                 ; 0205B558 1080bde8
 
 
-Thunk_0205B55C::
+GamespySub_0205B55C::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0205B55C, 0x20 bytes
 ; called from 1 known site(s)
@@ -7919,7 +7919,7 @@ Thunk_0205B55C::
 WifiNet_0205B57C::
 ; Contains a loop
 ; arm at 0x0205B57C, 0x114 bytes, class: wifi_net
-; calls: MiCpuFill8, WifiNet_0205B948, Sub_0205B690
+; calls: MiCpuFill8, Gamespy_0205B948, Sub_0205B690
 ; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0205B57C f0412de9
@@ -7976,7 +7976,7 @@ WifiNet_0205B57C::
 	ldr      r1, [r5, #4]             ; 0205B644 041095e5
 	add      r1, r1, #0x1000          ; 0205B648 011a81e2
 	strb     r4, [r1, #0x20b]         ; 0205B64C 0b42c1e5
-	bl       WifiNet_0205B948         ; 0205B650 bc0000eb
+	bl       Gamespy_0205B948         ; 0205B650 bc0000eb
 	ldr      r1, [r5, #4]             ; 0205B654 041095e5
 	add      r1, r1, #0x1000          ; 0205B658 011a81e2
 	str      r0, [r1, #4]             ; 0205B65C 040081e5
@@ -8128,7 +8128,7 @@ Sub_0205B7D8::
 	.word    0x0216716C          ; 0205B824
 
 
-Sub_0205B828::
+GamespySub_0205B828::
 ; General logic (not yet identified)
 ; arm at 0x0205B828, 0x48 bytes
 ; calls: Sub_02005698, Sub_0200565C
@@ -8239,10 +8239,10 @@ Sub_0205B91C::
 	.word    0x00004E84          ; 0205B944
 
 
-WifiNet_0205B948::
+Gamespy_0205B948::
 ; References strings: "https://nas.nintendowifi.net/ac"
 ; arm at 0x0205B948, 0x108 bytes, class: wifi_net
-; calls: Sub_0201EB5C, WifiNet_0205CC00, Sub_0205F704, Sub_0205C128, Sub_0205CD10, Thunk_0200592C, Sub_0205CDAC
+; calls: Sub_0201EB5C, WifiNet_0205CC00, Sub_0205F704, GamespySub_0205C128, Sub_0205CD10, Thunk_0200592C, Sub_0205CDAC
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0205B948 38402de9
@@ -8284,7 +8284,7 @@ WifiNet_0205B948::
 	ldr      r0, [r0, #0x314]         ; 0205B9C4 140390e5
 	add      r1, r1, #0x1200          ; 0205B9C8 121c81e2
 	add      r2, r2, #0x1000          ; 0205B9CC 012a82e2
-	bl       Sub_0205C128             ; 0205B9D0 d40100eb
+	bl       GamespySub_0205C128      ; 0205B9D0 d40100eb
 	ldr      r1, [r4, #4]             ; 0205B9D4 041094e5
 	add      r1, r1, #0x1000          ; 0205B9D8 011a81e2
 	str      r0, [r1, #4]             ; 0205B9DC 040081e5
@@ -8520,7 +8520,7 @@ Sub_0205BBF0::
 	add      r0, r0, #0x1000          ; 0205BC9C 010a80e2
 	bl       Sub_02005E8C             ; 0205BCA0 79a8feeb
 	mov      r0, fp                   ; 0205BCA4 0b00a0e1
-	bl       WifiNet_0205B948         ; 0205BCA8 26ffffeb
+	bl       Gamespy_0205B948         ; 0205BCA8 26ffffeb
 	ldr      r1, [r4, #4]             ; 0205BCAC 041094e5
 	add      r1, r1, #0x1000          ; 0205BCB0 011a81e2
 	str      r0, [r1, #4]             ; 0205BCB4 040081e5
@@ -8855,7 +8855,7 @@ WifiNet_0205BEA8::
 	.word    0x02150204          ; 0205C124
 
 
-Sub_0205C128::
+GamespySub_0205C128::
 ; References strings: "acctcreate" | "action" | "login"
 ; arm at 0x0205C128, 0x1B4 bytes
 ; calls: Strlen, Format_0205D5D0, Sub_0205C60C, WifiNet_0205C8AC, Strlen_020201D4
@@ -9014,11 +9014,11 @@ Sub_0205C2DC::
 	.word    0x0216716C          ; 0205C318
 
 
-WifiNet_0205C31C::
+Gamespy_0205C31C::
 ; References strings: "https://nas.test.nintendowifi.net/ac" | "https://nas.dev.nintendowifi.net/ac" | "https://nas.nintendowifi.net/ac"
 ; Contains a loop
 ; arm at 0x0205C31C, 0x58 bytes, class: wifi_net
-; calls: Thunk_0205B55C
+; calls: GamespySub_0205B55C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0205C31C 08402de9
@@ -9033,7 +9033,7 @@ WifiNet_0205C31C::
 	; string "https://nas.test.nintendowifi.net/ac"
 	ldr      r0, [pc, #0x24]          ; 0205C33C 24009fe5
 .loc_0205C340:
-	bl       Thunk_0205B55C           ; 0205C340 85fcffeb
+	bl       GamespySub_0205B55C      ; 0205C340 85fcffeb
 	b        .loc_0205C360            ; 0205C344 050000ea
 .loc_0205C348:
 	; string "https://nas.dev.nintendowifi.net/ac"

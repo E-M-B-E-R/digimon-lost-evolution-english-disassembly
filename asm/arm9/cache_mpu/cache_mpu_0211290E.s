@@ -1903,7 +1903,7 @@ Sub_02113E20::
 	.word    0x0223BBA8          ; 02113F48
 
 
-Sub_02113F4C::
+ScriptSub_02113F4C::
 ; Leaf function (calls nothing)
 ; arm at 0x02113F4C, 0x4C bytes
 ; called from 2 known site(s)

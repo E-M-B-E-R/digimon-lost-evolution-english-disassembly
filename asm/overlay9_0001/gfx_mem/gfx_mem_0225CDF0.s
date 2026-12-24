@@ -4,7 +4,7 @@
 	.text
 
 
-GfxMem_0225CDF0::
+DwcSub_0225CDF0::
 ; Accesses hardware: OAM; Palette RAM; VRAM
 ; Leaf function (calls nothing)
 ; arm at 0x0225CDF0, 0x8C bytes, class: gfx_mem
@@ -54,7 +54,7 @@ GfxMem_0225CDF0::
 	.word    0x000001F3          ; 0225CE78
 
 
-Sub_0225CE7C::
+DwcSub_0225CE7C::
 ; Leaf function (calls nothing)
 ; arm at 0x0225CE7C, 0x2C bytes
 ; called from 1 known site(s)
@@ -72,7 +72,7 @@ Sub_0225CE7C::
 	pop      {r3, pc}                 ; 0225CEA4 0880bde8
 
 
-Thunk_0225CEA8::
+DwcSub_0225CEA8::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0225CEA8, 0x10 bytes
 ; called from 1 known site(s)
@@ -84,7 +84,7 @@ Thunk_0225CEA8::
 	.word    0x0200EC14          ; 0225CEB4
 
 
-Sub_0225CEB8::
+DwcSub_0225CEB8::
 ; General logic (not yet identified)
 ; arm at 0x0225CEB8, 0x30 bytes
 ; calls: Sub_0225BE48
@@ -166,7 +166,7 @@ Sub_0225CEE8::
 	.word    0x022604A0          ; 0225CFB8
 
 
-Sub_0225CFBC::
+DwcSub_0225CFBC::
 ; General logic (not yet identified)
 ; arm at 0x0225CFBC, 0xC bytes
 ; called from 1 known site(s)

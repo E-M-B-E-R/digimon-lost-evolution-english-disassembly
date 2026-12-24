@@ -4,7 +4,7 @@
 	.text
 
 
-Power_0200AEDC::
+FsSub_0200AEDC::
 ; General logic (not yet identified)
 ; arm at 0x0200AEDC, 0x48 bytes, class: power
 ; calls: Sub_0200B2EC, Power_0200A0F4
@@ -726,7 +726,7 @@ Thunk_0200B68C::
 	.word    0x0200B4D4          ; 0200B694
 	.word    0xE59FC000          ; 0200B698
 	.word    0xE12FFF1C          ; 0200B69C
-	; func pointer -> Sub_0200A8E0
+	; func pointer -> FsSub_0200A8E0
 	.word    0x0200A8E0          ; 0200B6A0
 
 
@@ -2760,10 +2760,10 @@ Sub_0200CE48::
 	pop      {r3, r4, r5, pc}         ; 0200CE70 3880bde8
 
 
-Power_0200CE74::
+FsSub_0200CE74::
 ; General logic (not yet identified)
 ; arm at 0x0200CE74, 0x78 bytes, class: power
-; calls: Power_0200AEDC
+; calls: FsSub_0200AEDC
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0200CE74 10402de9
@@ -2791,7 +2791,7 @@ Power_0200CE74::
 	str      r4, [r0, #0x48]          ; 0200CEC0 484080e5
 	str      ip, [r0, #0x4c]          ; 0200CEC4 4cc080e5
 	str      r3, [r0, #0x44]          ; 0200CEC8 443080e5
-	bl       Power_0200AEDC           ; 0200CECC 02f8ffeb
+	bl       FsSub_0200AEDC           ; 0200CECC 02f8ffeb
 	pop      {r4, pc}                 ; 0200CED0 1080bde8
 	; func pointer -> Sub_0200CE20
 	.word    0x0200CE20          ; 0200CED4
@@ -2856,7 +2856,7 @@ Sub_0200CF2C::
 	.word    0x0211BB9C          ; 0200CF68
 
 
-Sub_0200CF6C::
+FsSub_0200CF6C::
 ; Leaf function (calls nothing)
 ; arm at 0x0200CF6C, 0x20 bytes
 ; called from 1 known site(s)
@@ -3147,7 +3147,7 @@ Sub_0200D1FC::
 	.word    0xE12FFF1E          ; 0200D28C
 
 
-Thunk_0200D290::
+FsSub_0200D290::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x0200D290, 0x8 bytes
 ; called from 1 known site(s)
@@ -3156,10 +3156,10 @@ Thunk_0200D290::
 	bx       lr                       ; 0200D294 1eff2fe1
 
 
-Filesys_0200D298::
+FsRom_0200D298::
 ; References strings: "rom:"
 ; arm at 0x0200D298, 0x154 bytes, class: filesys
-; calls: Sub_0200FAC8, Sub_02004EC4, Sub_0200ACFC, Sub_0200AD20, Sub_020073AC, Thunk_0200FC30, Sub_0200CF6C, Power_0200CE74 ...
+; calls: Sub_0200FAC8, Sub_02004EC4, FsSub_0200ACFC, FsSub_0200AD20, Sub_020073AC, Thunk_0200FC30, FsSub_0200CF6C, FsSub_0200CE74 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0200D298 f8402de9
@@ -3172,13 +3172,13 @@ Filesys_0200D298::
 	ldr      r4, [pc, #0x10c]         ; 0200D2B4 0c419fe5
 	str      r0, [r5, #4]             ; 0200D2B8 040085e5
 	mov      r0, r4                   ; 0200D2BC 0400a0e1
-	bl       Sub_0200ACFC             ; 0200D2C0 8df6ffeb
+	bl       FsSub_0200ACFC           ; 0200D2C0 8df6ffeb
 	mov      r7, #3                   ; 0200D2C4 0370a0e3
 	; ptr 0x0214614C
 	ldr      r1, [pc, #0xfc]          ; 0200D2C8 fc109fe5
 	mov      r0, r4                   ; 0200D2CC 0400a0e1
 	mov      r2, r7                   ; 0200D2D0 0720a0e1
-	bl       Sub_0200AD20             ; 0200D2D4 91f6ffeb
+	bl       FsSub_0200AD20           ; 0200D2D4 91f6ffeb
 	bl       Sub_020073AC             ; 0200D2D8 33e8ffeb
 	cmp      r0, #1                   ; 0200D2DC 010050e3
 	bne      .loc_0200D350            ; 0200D2E0 1a00001a
@@ -3190,7 +3190,7 @@ Filesys_0200D298::
 	ldr      r1, [pc, #0xd4]          ; 0200D2F4 d4109fe5
 	ldr      r2, [pc, #0xd4]          ; 0200D2F8 d4209fe5
 	mov      r0, r4                   ; 0200D2FC 0400a0e1
-	bl       Sub_0200CF6C             ; 0200D300 19ffffeb
+	bl       FsSub_0200CF6C           ; 0200D300 19ffffeb
 	ldr      r1, [r6, #0x40]          ; 0200D304 401096e5
 	sub      r0, r7, #4               ; 0200D308 040047e2
 	cmp      r1, r0                   ; 0200D30C 000051e1
@@ -3209,11 +3209,11 @@ Filesys_0200D298::
 	str      r1, [sp, #0xc]           ; 0200D33C 0c108de5
 	ldr      r3, [r5, #0x4c]          ; 0200D340 4c3095e5
 	mov      r0, r4                   ; 0200D344 0400a0e1
-	bl       Power_0200CE74           ; 0200D348 c9feffeb
+	bl       FsSub_0200CE74           ; 0200D348 c9feffeb
 	b        .loc_0200D358            ; 0200D34C 010000ea
 .loc_0200D350:
 	mov      r0, r4                   ; 0200D350 0400a0e1
-	bl       Thunk_0200D290           ; 0200D354 cdffffeb
+	bl       FsSub_0200D290           ; 0200D354 cdffffeb
 .loc_0200D358:
 	ldr      r0, [pc, #0x68]          ; 0200D358 68009fe5
 	ldr      r0, [r0, #0x14]          ; 0200D35C 140090e5
@@ -3227,7 +3227,7 @@ Filesys_0200D298::
 	ldr      r1, [pc, #0x5c]          ; 0200D378 5c109fe5
 	mov      r0, r5                   ; 0200D37C 0500a0e1
 	mvn      r2, #0                   ; 0200D380 0020e0e3
-	bl       Sub_0200CF6C             ; 0200D384 f8feffeb
+	bl       FsSub_0200CF6C           ; 0200D384 f8feffeb
 	mov      r1, #0                   ; 0200D388 0010a0e3
 	str      r1, [sp]                 ; 0200D38C 00108de5
 	; ptr 0x0200D280
@@ -3240,11 +3240,11 @@ Filesys_0200D298::
 	mov      r2, r1                   ; 0200D3A4 0120a0e1
 	mov      r3, r1                   ; 0200D3A8 0130a0e1
 	str      r4, [sp, #0xc]           ; 0200D3AC 0c408de5
-	bl       Power_0200CE74           ; 0200D3B0 affeffeb
+	bl       FsSub_0200CE74           ; 0200D3B0 affeffeb
 .loc_0200D3B4:
 	; string "rom:"
 	ldr      r0, [pc, #0x2c]          ; 0200D3B4 2c009fe5
-	bl       Sub_0200A8E0             ; 0200D3B8 48f5ffeb
+	bl       FsSub_0200A8E0           ; 0200D3B8 48f5ffeb
 	add      sp, sp, #0x10            ; 0200D3BC 10d08de2
 	pop      {r3, r4, r5, r6, r7, pc} ; 0200D3C0 f880bde8
 	.word    0x0215E338          ; 0200D3C4
@@ -3302,7 +3302,7 @@ Sub_0200D40C::
 Filesys_0200D43C::
 ; General logic (not yet identified)
 ; arm at 0x0200D43C, 0xA8 bytes, class: filesys
-; calls: Filesys_0200D298, Sub_0200B6A4
+; calls: FsRom_0200D298, Sub_0200B6A4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0200D43C 08402de9
@@ -3312,7 +3312,7 @@ Filesys_0200D43C::
 	popne    {r3, pc}                 ; 0200D44C 0880bd18
 	mov      r2, #1                   ; 0200D450 0120a0e3
 	str      r2, [r1]                 ; 0200D454 002081e5
-	bl       Filesys_0200D298         ; 0200D458 8effffeb
+	bl       FsRom_0200D298           ; 0200D458 8effffeb
 	bl       Sub_0200B6A4             ; 0200D45C 90f8ffeb
 	pop      {r3, pc}                 ; 0200D460 0880bde8
 	.word    0x0215E39C          ; 0200D464
@@ -7491,7 +7491,7 @@ Backup_020102EC::
 ; References strings: "[SDK+NINTENDO:BACKUP]"
 ; Contains a loop
 ; arm at 0x020102EC, 0x198 bytes, class: backup
-; calls: Thunk_02000B64, Sub_02010940, Sub_0201019C, MiCpuCopy8
+; calls: Thunk_02000B64, BackupSub_02010940, Sub_0201019C, MiCpuCopy8
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020102EC f84f2de9
@@ -7505,7 +7505,7 @@ Backup_020102EC::
 	bl       Thunk_02000B64           ; 02010308 15c2ffeb
 	cmp      r5, #0xb                 ; 0201030C 0b0055e3
 	bne      .loc_02010320            ; 02010310 0200001a
-	bl       Sub_02010940             ; 02010314 890100eb
+	bl       BackupSub_02010940       ; 02010314 890100eb
 	mov      r7, r0                   ; 02010318 0070a0e1
 	b        .loc_02010330            ; 0201031C 030000ea
 .loc_02010320:
@@ -7996,7 +7996,7 @@ Sub_0201092C::
 	.word    0x0215E4C0          ; 0201093C
 
 
-Sub_02010940::
+BackupSub_02010940::
 ; Leaf function (calls nothing)
 ; arm at 0x02010940, 0x14 bytes
 ; called from 1 known site(s)

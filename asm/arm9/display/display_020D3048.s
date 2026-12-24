@@ -4373,7 +4373,7 @@ Sub_020D6118::
 	pop      {r3, r4, r5, pc}         ; 020D6148 3880bde8
 
 
-Sub_020D614C::
+ScriptSub_020D614C::
 ; General logic (not yet identified)
 ; arm at 0x020D614C, 0x24 bytes
 ; calls: Sub_020D5EC8, Sub_020D5F58, EventFlagClear
@@ -4514,7 +4514,7 @@ Sub_020D624C::
 	.word    0x4EC4EC4F          ; 020D6278
 
 
-Sub_020D627C::
+ScriptSub_020D627C::
 ; General logic (not yet identified)
 ; arm at 0x020D627C, 0x1C bytes
 ; calls: Sub_020D5EC8, Sub_020D5F58
