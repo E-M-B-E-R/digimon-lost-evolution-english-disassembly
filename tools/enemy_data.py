@@ -11,7 +11,7 @@ from the record.
 One line per record:
   <enemy id> <28 u16 words>   # <species name>
 Known fields (see docs/enemies.md): word 0 = species id (script ids of docs/digimon_data.md),
-word 1 = flags/level (?), words 2-3 = HP (u32), words 4-6 = three stats, words 13-16 = skills
+word 1 = low byte flags, high byte level (verified), words 2-3 = HP (u32), words 4-6 = three stats, words 13-16 = skills
 (0xFFFF = none), word 22 = Bits reward, word 24 = EXP reward.  Decimal columns: 0, 2, 4, 5, 6, 22, 24;
 the rest are hex and not fully understood.
 """
