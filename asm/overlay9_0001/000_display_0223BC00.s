@@ -997,7 +997,7 @@ loc_0223C378:
 @ ======================================================================
 @ sub_0223C37E  [thumb]  addr=0x0223C37E size=0x138  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0223E410, sub_0223DC9C, sub_0223DD9C, sub_0223CB14, thunk_0223DD2C, sub_0223DC3C, sub_0223C740, sub_0223CAE8 ...
+@   - Calls: thunk_0223E410, sub_0223DC9C, bswap16, sub_0223CB14, thunk_0223DD2C, sub_0223DC3C, sub_0223C740, sub_0223CAE8 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223C37E:
@@ -1026,7 +1026,7 @@ loc_0223C388:
     ldr      r1, [sp, #0x18]          @ 0223C3AA 0699
     lsrs     r0, r0, #0x10            @ 0223C3AC 000c
     str      r2, [r1]                 @ 0223C3AE 0a60
-    bl       sub_0223DD9C             @ 0223C3B0 01f0f4fc
+    bl       bswap16                  @ 0223C3B0 01f0f4fc
     ldr      r1, [sp, #0x18]          @ 0223C3B4 0699
     add      r2, sp, #0x50            @ 0223C3B6 14aa
     str      r0, [r1, #4]             @ 0223C3B8 4860
@@ -2123,7 +2123,7 @@ loc_0223CB0A:
 @ ======================================================================
 @ sub_0223CB14  [thumb]  addr=0x0223CB14 size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DD9C, sub_0223CE0C, sub_0223CB5C
+@   - Calls: bswap16, sub_0223CE0C, sub_0223CB5C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223CB14:
@@ -2136,7 +2136,7 @@ sub_0223CB14:
     adds     r4, r2, #0               @ 0223CB1E 141c
     str      r3, [sp]                 @ 0223CB20 0093
     adds     r7, #0xc                 @ 0223CB22 0c37
-    bl       sub_0223DD9C             @ 0223CB24 01f03af9
+    bl       bswap16                  @ 0223CB24 01f03af9
     cmp      r0, #1                   @ 0223CB28 0128
     bhs      loc_0223CB36             @ 0223CB2A 04d2
     ldr      r0, [r4]                 @ 0223CB2C 2068
@@ -2168,13 +2168,13 @@ loc_0223CB46:
 @ ======================================================================
 @ sub_0223CB5C  [thumb]  addr=0x0223CB5C size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DD9C, sub_0223CBB4, sub_0223CC90, sub_0223CD68
+@   - Calls: bswap16, sub_0223CBB4, sub_0223CC90, sub_0223CD68
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223CB5C:
     .thumb
     ldrh     r0, [r7, #6]             @ 0223CB5C f888
-    bl       sub_0223DD9C             @ 0223CB5E 01f01df9
+    bl       bswap16                  @ 0223CB5E 01f01df9
     ldr      r1, [pc, #0x44]          @ 0223CB62 1149
     cmp      r0, r1                   @ 0223CB64 8842
     beq      loc_0223CB76             @ 0223CB66 06d0
@@ -2218,7 +2218,7 @@ loc_0223CBA4:
 @ ======================================================================
 @ sub_0223CBB4  [thumb]  addr=0x0223CBB4 size=0xDC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223CF44, sub_0223DD9C, sub_0223DD74, thunk_0223C7C4, sub_0223CF90, sub_0223D3BC
+@   - Calls: sub_0223CF44, bswap16, sub_0223DD74, thunk_0223C7C4, sub_0223CF90, sub_0223D3BC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223CBB4:
@@ -2250,7 +2250,7 @@ loc_0223CBC6:
     pop      {r3, r4, r5, r6, r7, pc} @ 0223CBE4 f8bd
 loc_0223CBE6:
     ldrh     r0, [r4, #2]             @ 0223CBE6 6088
-    bl       sub_0223DD9C             @ 0223CBE8 01f0d8f8
+    bl       bswap16                  @ 0223CBE8 01f0d8f8
     cmp      r0, #0                   @ 0223CBEC 0028
     bne      loc_0223CBFA             @ 0223CBEE 04d1
     ldr      r0, [r5]                 @ 0223CBF0 2868
@@ -2319,7 +2319,7 @@ loc_0223CC66:
     pop      {r3, r4, r5, r6, r7, pc} @ 0223CC6E f8bd
 loc_0223CC70:
     ldrh     r0, [r7, #0xc]           @ 0223CC70 b889
-    bl       sub_0223DD9C             @ 0223CC72 01f093f8
+    bl       bswap16                  @ 0223CC72 01f093f8
     bl       sub_0223D3BC             @ 0223CC76 00f0a1fb
     ldr      r1, [pc, #0x10]          @ 0223CC7A 0449
     str      r0, [r1]                 @ 0223CC7C 0860
@@ -2334,7 +2334,7 @@ loc_0223CC70:
 @ ======================================================================
 @ sub_0223CC90  [thumb]  addr=0x0223CC90 size=0xD8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223CF44, sub_0223DD9C, sub_0223DD74, thunk_0223C7C4, sub_0223DC90, sub_0223D2AC
+@   - Calls: sub_0223CF44, bswap16, sub_0223DD74, thunk_0223C7C4, sub_0223DC90, sub_0223D2AC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223CC90:
@@ -2367,7 +2367,7 @@ loc_0223CCA2:
     pop      {r3, r4, r5, r6, r7, pc} @ 0223CCC2 f8bd
 loc_0223CCC4:
     ldrh     r0, [r4, #2]             @ 0223CCC4 6088
-    bl       sub_0223DD9C             @ 0223CCC6 01f069f8
+    bl       bswap16                  @ 0223CCC6 01f069f8
     cmp      r0, #0                   @ 0223CCCA 0028
     bne      loc_0223CCD8             @ 0223CCCC 04d1
     ldr      r0, [r5]                 @ 0223CCCE 2868
@@ -2412,7 +2412,7 @@ loc_0223CD16:
     lsls     r2, r2, #4               @ 0223CD1C 1201
     bl       sub_0223DC90             @ 0223CD1E 00f0b7ff
     ldrh     r0, [r7, #0xa]           @ 0223CD22 7889
-    bl       sub_0223DD9C             @ 0223CD24 01f03af8
+    bl       bswap16                  @ 0223CD24 01f03af8
     adds     r2, r0, #0               @ 0223CD28 021c
     ldr      r0, [pc, #0x34]          @ 0223CD2A 0d48
     ldr      r3, [pc, #0x2c]          @ 0223CD2C 0b4b
@@ -2447,7 +2447,7 @@ loc_0223CD54:
 @ ======================================================================
 @ sub_0223CD68  [thumb]  addr=0x0223CD68 size=0xA4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223CF44, sub_0223DD9C, sub_0223DD74, thunk_0223C7C4
+@   - Calls: sub_0223CF44, bswap16, sub_0223DD74, thunk_0223C7C4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223CD68:
@@ -2487,7 +2487,7 @@ loc_0223CD98:
     pop      {r4, r5, r6, pc}         @ 0223CDA6 70bd
 loc_0223CDA8:
     ldrh     r0, [r4, #2]             @ 0223CDA8 6088
-    bl       sub_0223DD9C             @ 0223CDAA 00f0f7ff
+    bl       bswap16                  @ 0223CDAA 00f0f7ff
     cmp      r0, #0                   @ 0223CDAE 0028
     bne      loc_0223CDBC             @ 0223CDB0 04d1
     ldr      r0, [r5]                 @ 0223CDB2 2868
@@ -2537,7 +2537,7 @@ loc_0223CDFE:
 @ ======================================================================
 @ sub_0223CE0C  [thumb]  addr=0x0223CE0C size=0xF4  category=unknown
 @   - References strings: "MELCO"
-@   - Calls: sub_0223DC80, strlen_0223DDB4, sub_0223DAB8, thunk_0223C7C4, sub_0223DD9C, sub_0223CF00, sub_0223BC00, sub_0223D8C8 ...
+@   - Calls: sub_0223DC80, strlen_0223DDB4, sub_0223DAB8, thunk_0223C7C4, bswap16, sub_0223CF00, sub_0223BC00, sub_0223D8C8 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223CE0C:
@@ -2571,13 +2571,13 @@ sub_0223CE0C:
     pop      {r4, r5, r6, r7, pc}     @ 0223CE48 f0bd
 loc_0223CE4A:
     ldrh     r0, [r5, #6]             @ 0223CE4A e888
-    bl       sub_0223DD9C             @ 0223CE4C 00f0a6ff
+    bl       bswap16                  @ 0223CE4C 00f0a6ff
     add      r1, sp, #0xc             @ 0223CE50 03a9
     bl       sub_0223CF00             @ 0223CE52 00f055f8
     cmp      r0, #0                   @ 0223CE56 0028
     bne      loc_0223CEF2             @ 0223CE58 4bd1
     ldrh     r0, [r5, #6]             @ 0223CE5A e888
-    bl       sub_0223DD9C             @ 0223CE5C 00f09eff
+    bl       bswap16                  @ 0223CE5C 00f09eff
     movs     r1, #1                   @ 0223CE60 0121
     lsls     r1, r1, #0xc             @ 0223CE62 0903
     cmp      r0, r1                   @ 0223CE64 8842
@@ -2588,7 +2588,7 @@ loc_0223CE4A:
     bl       sub_0223DC80             @ 0223CE6E 00f007ff
 loc_0223CE72:
     ldrh     r0, [r5, #0xc]           @ 0223CE72 a889
-    bl       sub_0223DD9C             @ 0223CE74 00f092ff
+    bl       bswap16                  @ 0223CE74 00f092ff
     movs     r1, #0xf                 @ 0223CE78 0f21
     tst      r0, r1                   @ 0223CE7A 0842
     bne      loc_0223CE84             @ 0223CE7C 02d1
@@ -2597,7 +2597,7 @@ loc_0223CE72:
     pop      {r4, r5, r6, r7, pc}     @ 0223CE82 f0bd
 loc_0223CE84:
     ldrh     r0, [r4]                 @ 0223CE84 2088
-    bl       sub_0223DD9C             @ 0223CE86 00f089ff
+    bl       bswap16                  @ 0223CE86 00f089ff
     adds     r6, r0, #0               @ 0223CE8A 061c
     bl       sub_0223BC00             @ 0223CE8C fef7b8fe
     adds     r7, r0, #0               @ 0223CE90 071c
@@ -2708,7 +2708,7 @@ loc_0223CF3A:
 @ ======================================================================
 @ sub_0223CF44  [thumb]  addr=0x0223CF44 size=0x4C  category=unknown
 @   - References strings: "MELCO"
-@   - Calls: strlen_0223DDB4, sub_0223DAB8, sub_0223DC60, sub_0223DD9C
+@   - Calls: strlen_0223DDB4, sub_0223DAB8, sub_0223DC60, bswap16
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_0223CF44:
@@ -2734,10 +2734,10 @@ sub_0223CF44:
     b        loc_0223CF86             @ 0223CF6E 0ae0
 loc_0223CF70:
     ldrh     r0, [r6, #6]             @ 0223CF70 f088
-    bl       sub_0223DD9C             @ 0223CF72 00f013ff
+    bl       bswap16                  @ 0223CF72 00f013ff
     adds     r6, r0, #0               @ 0223CF76 061c
     ldrh     r0, [r5, #6]             @ 0223CF78 e888
-    bl       sub_0223DD9C             @ 0223CF7A 00f00fff
+    bl       bswap16                  @ 0223CF7A 00f00fff
     adds     r1, r6, #1               @ 0223CF7E 711c
     cmp      r1, r0                   @ 0223CF80 8142
     beq      loc_0223CF86             @ 0223CF82 00d0
@@ -2751,7 +2751,7 @@ loc_0223CF86:
 @ ======================================================================
 @ sub_0223CF90  [thumb]  addr=0x0223CF90 size=0xE0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DC90, sub_0223DD9C
+@   - Calls: sub_0223DC90, bswap16
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223CF90:
@@ -2768,7 +2768,7 @@ sub_0223CF90:
     adds     r4, r6, #0               @ 0223CFA4 341c
     adds     r7, #0x80                @ 0223CFA6 8037
     ldrh     r0, [r4, #2]             @ 0223CFA8 6088
-    bl       sub_0223DD9C             @ 0223CFAA 00f0f7fe
+    bl       bswap16                  @ 0223CFAA 00f0f7fe
     adds     r2, r0, #0               @ 0223CFAE 021c
     cmp      r2, #0                   @ 0223CFB0 002a
     bgt      loc_0223CFBA             @ 0223CFB2 02dc
@@ -2833,7 +2833,7 @@ loc_0223D030:
 @ ======================================================================
 @ sub_0223D070  [thumb]  addr=0x0223D070 size=0x9C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DD9C, sub_0223D10C
+@   - Calls: bswap16, sub_0223D10C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0223D070:
@@ -2863,7 +2863,7 @@ sub_0223D070:
     str      r5, [sp, #0x10]          @ 0223D09C 0495
 loc_0223D09E:
     ldrh     r0, [r5, #2]             @ 0223D09E 6888
-    bl       sub_0223DD9C             @ 0223D0A0 00f07cfe
+    bl       bswap16                  @ 0223D0A0 00f07cfe
     adds     r4, r0, #0               @ 0223D0A4 041c
     ldrb     r0, [r5]                 @ 0223D0A6 2878
     cmp      r0, #0x21                @ 0223D0A8 2128
@@ -2919,7 +2919,7 @@ loc_0223D100:
 @ ======================================================================
 @ sub_0223D10C  [thumb]  addr=0x0223D10C size=0xB8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DC80, sub_0223DD9C
+@   - Calls: sub_0223DC80, bswap16
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223D10C:
@@ -3010,7 +3010,7 @@ loc_0223D1AC:
     ldrh     r0, [r5, #4]             @ 0223D1AC a888
     cmp      r0, #0                   @ 0223D1AE 0028
     beq      loc_0223D1BC             @ 0223D1B0 04d0
-    bl       sub_0223DD9C             @ 0223D1B2 00f0f3fd
+    bl       bswap16                  @ 0223D1B2 00f0f3fd
     ldr      r1, [sp, #0x10]          @ 0223D1B6 0499
     adds     r5, r1, r0               @ 0223D1B8 0d18
     b        loc_0223D09E             @ 0223D1BA 70e7
@@ -3023,7 +3023,7 @@ loc_0223D1BC:
 @ ======================================================================
 @ sub_0223D1C4  [thumb]  addr=0x0223D1C4 size=0x52  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DD9C, sub_0223D216
+@   - Calls: bswap16, sub_0223D216
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0223D1C4:
@@ -3041,7 +3041,7 @@ sub_0223D1C4:
     str      r4, [sp, #4]             @ 0223D1D8 0194
 loc_0223D1DA:
     ldrh     r0, [r4, #2]             @ 0223D1DA 6088
-    bl       sub_0223DD9C             @ 0223D1DC 00f0defd
+    bl       bswap16                  @ 0223D1DC 00f0defd
     adds     r5, r0, #0               @ 0223D1E0 051c
     ldrb     r0, [r4]                 @ 0223D1E2 2078
     cmp      r0, #0x35                @ 0223D1E4 3528
@@ -3077,7 +3077,7 @@ loc_0223D20A:
 @ ======================================================================
 @ sub_0223D216  [thumb]  addr=0x0223D216 size=0x66  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DC80, sub_0223DD9C
+@   - Calls: sub_0223DC80, bswap16
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223D216:
@@ -3130,7 +3130,7 @@ loc_0223D266:
     ldrh     r0, [r4, #4]             @ 0223D266 a088
     cmp      r0, #0                   @ 0223D268 0028
     beq      loc_0223D276             @ 0223D26A 04d0
-    bl       sub_0223DD9C             @ 0223D26C 00f096fd
+    bl       bswap16                  @ 0223D26C 00f096fd
     ldr      r1, [sp, #4]             @ 0223D270 0199
     adds     r4, r1, r0               @ 0223D272 0c18
     b        loc_0223D1DA             @ 0223D274 b1e7
@@ -3142,7 +3142,7 @@ loc_0223D276:
 @ ======================================================================
 @ sub_0223D27C  [thumb]  addr=0x0223D27C size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0223DD9C, sub_0223DC80
+@   - Calls: bswap16, sub_0223DC80
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0223D27C:
@@ -3151,7 +3151,7 @@ sub_0223D27C:
     adds     r4, r0, #6               @ 0223D27E 841d
     ldrh     r0, [r4, #2]             @ 0223D280 6088
     adds     r5, r1, #0               @ 0223D282 0d1c
-    bl       sub_0223DD9C             @ 0223D284 00f08afd
+    bl       bswap16                  @ 0223D284 00f08afd
     adds     r2, r0, #0               @ 0223D288 021c
     cmp      r2, #0                   @ 0223D28A 002a
     bgt      loc_0223D294             @ 0223D28C 02dc
@@ -3176,7 +3176,7 @@ loc_0223D2A0:
 @ sub_0223D2AC  [thumb]  addr=0x0223D2AC size=0x110  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_0223DD9C
+@   - Calls: bswap16
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223D2AC:
@@ -3203,7 +3203,7 @@ loc_0223D2C6:
     cmp      r0, r2                   @ 0223D2CE 9042
     beq      loc_0223D2EA             @ 0223D2D0 0bd0
     ldrh     r0, [r4, #2]             @ 0223D2D2 6088
-    bl       sub_0223DD9C             @ 0223D2D4 00f062fd
+    bl       bswap16                  @ 0223D2D4 00f062fd
     adds     r0, r0, #4               @ 0223D2D8 001d
     subs     r6, r6, r0               @ 0223D2DA 361a
     adds     r4, r4, r0               @ 0223D2DC 2418
@@ -3216,7 +3216,7 @@ loc_0223D2C6:
 loc_0223D2EA:
     ldrh     r0, [r1, #2]             @ 0223D2EA 4888
     adds     r4, r4, #4               @ 0223D2EC 241d
-    bl       sub_0223DD9C             @ 0223D2EE 00f055fd
+    bl       bswap16                  @ 0223D2EE 00f055fd
     adds     r7, r0, #0               @ 0223D2F2 071c
     movs     r1, #0x35                @ 0223D2F4 3521
     ldr      r0, [sp]                 @ 0223D2F6 0098
@@ -3277,7 +3277,7 @@ loc_0223D38E:
     cmp      r0, #0                   @ 0223D392 0028
     bne      loc_0223D3B0             @ 0223D394 0cd1
     ldrh     r0, [r4, #2]             @ 0223D396 6088
-    bl       sub_0223DD9C             @ 0223D398 00f000fd
+    bl       bswap16                  @ 0223D398 00f000fd
     adds     r0, r0, #4               @ 0223D39C 001d
     subs     r7, r7, r0               @ 0223D39E 3f1a
     adds     r4, r4, r0               @ 0223D3A0 2418
@@ -4920,11 +4920,11 @@ sub_0223DD74:
     bx       lr                       @ 0223DD9A 7047
 
 @ ======================================================================
-@ sub_0223DD9C  [thumb]  addr=0x0223DD9C size=0x18  category=unknown
+@ bswap16  [thumb]  addr=0x0223DD9C size=0x18  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 15 known site(s)
 @ ======================================================================
-sub_0223DD9C:
+bswap16:
     .thumb
     asrs     r1, r0, #8               @ 0223DD9C 0112
     lsls     r1, r1, #0x18            @ 0223DD9E 0906

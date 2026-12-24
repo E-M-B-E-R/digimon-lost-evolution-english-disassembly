@@ -212,15 +212,15 @@ loc_0225861C:
     strh     r0, [r1, #0x52]          @ 02258630 b205c1e1
     pop      {r4, pc}                 @ 02258634 1080bde8
     .word    0x02264060          @ 02258638
-    .word    0x02258640          @ 0225863C | func pointer -> format_02258640
+    .word    0x02258640          @ 0225863C | func pointer -> dwci_mov_wh_parent_indicate
 
 @ ======================================================================
-@ format_02258640  [arm]  addr=0x02258640 size=0x130  category=format (inferred)
+@ dwci_mov_wh_parent_indicate  [arm]  addr=0x02258640 size=0x130  category=format (inferred)
 @   - References strings: "StartParent - new child (aid %x) connect" | "StartParent - child (aid %x) disconnecte"
 @   - Calls: format_02258478, format_022583FC, format_02258770, format_022587A0
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02258640:
+dwci_mov_wh_parent_indicate:
     .arm
     push     {r4, r5, r6, lr}         @ 02258640 70402de9
     mov      r4, r0                   @ 02258644 0040a0e1
@@ -372,15 +372,15 @@ format_022587A0:
     add      sp, sp, #8               @ 02258824 08d08de2
     pop      {r4, pc}                 @ 02258828 1080bde8
     .word    0x02264060          @ 0225882C
-    .word    0x02258834          @ 02258830 | func pointer -> format_02258834
+    .word    0x02258834          @ 02258830 | func pointer -> DWCi_MOV_WH_StateInStartParentKeyShare
 
 @ ======================================================================
-@ format_02258834  [arm]  addr=0x02258834 size=0x150  category=format
+@ DWCi_MOV_WH_StateInStartParentKeyShare  [arm]  addr=0x02258834 size=0x150  category=format
 @   - References strings: "unknown indicate, state = %d\n"
 @   - Calls: format_02258478, format_022583FC
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02258834:
+DWCi_MOV_WH_StateInStartParentKeyShare:
     .arm
     push     {r3, r4, lr}             @ 02258834 18402de9
     sub      sp, sp, #4               @ 02258838 04d04de2
@@ -533,15 +533,15 @@ format_022589F0:
     bl       format_02258478          @ 02258A10 98feffeb
     mov      r0, #0                   @ 02258A14 0000a0e3
     pop      {r3, pc}                 @ 02258A18 0880bde8
-    .word    0x02258A20          @ 02258A1C | func pointer -> wifi_net_02258A20
+    .word    0x02258A20          @ 02258A1C | func pointer -> DWCi_MOV_WH_StateInEndParent
 
 @ ======================================================================
-@ wifi_net_02258A20  [arm]  addr=0x02258A20 size=0x54  category=wifi_net
+@ DWCi_MOV_WH_StateInEndParent  [arm]  addr=0x02258A20 size=0x54  category=wifi_net
 @   - References strings: "DWCi_MOV_WH_StateInEndParent failed\n"
 @   - Calls: format_02258478, format_022593D8, sub_02258A74
 @   - Called from 0 known site(s)
 @ ======================================================================
-wifi_net_02258A20:
+DWCi_MOV_WH_StateInEndParent:
     .arm
     push     {r3, lr}                 @ 02258A20 08402de9
     ldrh     r0, [r0, #2]             @ 02258A24 b200d0e1
@@ -657,7 +657,7 @@ format_02258B0C:
 @ ======================================================================
 @ format_02258B3C  [arm]  addr=0x02258B3C size=0x34  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02258478, wifi_net_022593F4, format_02258B70, format_022583FC
+@   - Calls: format_02258478, DWCi_MOV_WH_Finalize, format_02258B70, format_022583FC
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_02258B3C:
@@ -667,7 +667,7 @@ format_02258B3C:
     cmp      r0, #0                   @ 02258B44 000050e3
     beq      loc_02258B58             @ 02258B48 0200000a
     bl       format_02258478          @ 02258B4C 49feffeb
-    bl       wifi_net_022593F4        @ 02258B50 270200eb
+    bl       DWCi_MOV_WH_Finalize     @ 02258B50 270200eb
     pop      {r3, pc}                 @ 02258B54 0880bde8
 loc_02258B58:
     bl       format_02258B70          @ 02258B58 040000eb
@@ -1036,12 +1036,12 @@ format_02258EF4:
     pop      {r3, pc}                 @ 02258F10 0880bde8
 
 @ ======================================================================
-@ format_02258F14  [arm]  addr=0x02258F14 size=0x74  category=format
+@ dwci_mov_wh_decide_channel  [arm]  addr=0x02258F14 size=0x74  category=format
 @   - References strings: "decided channel = %d\n"
 @   - Calls: format_022583FC, sub_02258F88
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02258F14:
+dwci_mov_wh_decide_channel:
     .arm
     push     {r4, lr}                 @ 02258F14 10402de9
     ldr      r0, [pc, #0x60]          @ 02258F18 60009fe5
@@ -1276,12 +1276,12 @@ loc_02259190:
     .word    0x022590E4          @ 0225919C | func pointer -> format_022590E4
 
 @ ======================================================================
-@ format_022591A0  [arm]  addr=0x022591A0 size=0x15C  category=format
+@ dwci_mov_wh_setup_connect  [arm]  addr=0x022591A0 size=0x15C  category=format
 @   - References strings: "recv buffer size = %d\n" | "send buffer size = %d\n" | "unknown connect mode %d\n"
 @   - Calls: format_022583FC, format_02258498
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_022591A0:
+dwci_mov_wh_setup_connect:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 022591A0 f8402de9
     ldr      r4, [pc, #0x140]         @ 022591A4 40419fe5
@@ -1408,12 +1408,12 @@ sub_02259310:
     .word    0x02013CB4          @ 02259334
 
 @ ======================================================================
-@ wifi_net_02259338  [arm]  addr=0x02259338 size=0xA0  category=wifi_net
+@ DWCi_MOV_WH_StepDataSharing  [arm]  addr=0x02259338 size=0xA0  category=wifi_net
 @   - References strings: "DWCi_MOV_WH_StepDataSharing - Warning No" | "DWCi_MOV_WH_StepDataSharing - Warning No"
 @   - Calls: format_02258478
 @   - Called from 1 known site(s)
 @ ======================================================================
-wifi_net_02259338:
+DWCi_MOV_WH_StepDataSharing:
     .arm
     push     {r3, r4, r5, lr}         @ 02259338 38402de9
     ldr      r4, [pc, #0x88]          @ 0225933C 88409fe5
@@ -1477,12 +1477,12 @@ format_022593D8:
     pop      {r3, pc}                 @ 022593F0 0880bde8
 
 @ ======================================================================
-@ wifi_net_022593F4  [arm]  addr=0x022593F4 size=0x108  category=wifi_net
+@ DWCi_MOV_WH_Finalize  [arm]  addr=0x022593F4 size=0x108  category=wifi_net
 @   - References strings: "already DWCi_MOV_WH_SYSSTATE_IDLE\n" | "DWCi_MOV_WH_Finalize, state = %d\n"
 @   - Calls: format_022583FC, format_022593D8
 @   - Called from 1 known site(s)
 @ ======================================================================
-wifi_net_022593F4:
+DWCi_MOV_WH_Finalize:
     .arm
     push     {r3, lr}                 @ 022593F4 08402de9
     ldr      r0, [pc, #0xf0]          @ 022593F8 f0009fe5
@@ -2439,7 +2439,7 @@ sub_0225A014:
 @ ======================================================================
 @ wifi_net_0225A058  [arm]  addr=0x0225A058 size=0xF4  category=wifi_net (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02258C84, wifi_net_02259338, sub_02258C70
+@   - Calls: sub_02258C84, DWCi_MOV_WH_StepDataSharing, sub_02258C70
 @   - Called from 0 known site(s)
 @ ======================================================================
 wifi_net_0225A058:
@@ -2480,7 +2480,7 @@ loc_0225A0CC:
     popne    {r3, r4, r5, r6, r7, r8, sb, pc} @ 0225A0D4 f883bd18
     ldr      r4, [pc, #0xc0]          @ 0225A0D8 c0409fe5
     ldr      r0, [r4]                 @ 0225A0DC 000094e5
-    bl       wifi_net_02259338        @ 0225A0E0 94fcffeb
+    bl       DWCi_MOV_WH_StepDataSharing @ 0225A0E0 94fcffeb
     ldr      r1, [r4]                 @ 0225A0E4 001094e5
     cmp      r0, #0                   @ 0225A0E8 000050e3
     ldreq    r0, [r1, #0x204]         @ 0225A0EC 04029105
@@ -2624,12 +2624,12 @@ loc_0225A274:
     .word    0x02264068          @ 0225A29C
 
 @ ======================================================================
-@ wifi_net_0225A2A0  [arm]  addr=0x0225A2A0 size=0x1B4  category=wifi_net
+@ dwc_utility_load  [arm]  addr=0x0225A2A0 size=0x1B4  category=wifi_net
 @   - References strings: "rom:/dwc/utility.bin" | "%s:/"
 @   - Calls: sub_0225BE48, sub_0225AE44
 @   - Called from 1 known site(s)
 @ ======================================================================
-wifi_net_0225A2A0:
+dwc_utility_load:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 0225A2A0 f8402de9
     sub      sp, sp, #0xe8            @ 0225A2A4 e8d04de2
@@ -4824,12 +4824,12 @@ sub_0225BA40:
     pop      {r3, pc}                 @ 0225BA6C 0880bde8
 
 @ ======================================================================
-@ display_0225BA70  [arm]  addr=0x0225BA70 size=0x54  category=display
+@ gx_disp_layers_on  [arm]  addr=0x0225BA70 size=0x54  category=display
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 @   - Leaf function (calls nothing)
 @   - Called from 36 known site(s)
 @ ======================================================================
-display_0225BA70:
+gx_disp_layers_on:
     .arm
     cmp      r0, #1                   @ 0225BA70 010050e3
     bne      loc_0225BA9C             @ 0225BA74 0800001a
@@ -4855,12 +4855,12 @@ loc_0225BA9C:
     .word    0x04001000          @ 0225BAC0 | HW: Engine B display regs
 
 @ ======================================================================
-@ display_0225BAC4  [arm]  addr=0x0225BAC4 size=0x5C  category=display
+@ gx_disp_layers_off  [arm]  addr=0x0225BAC4 size=0x5C  category=display
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs
 @   - Leaf function (calls nothing)
 @   - Called from 31 known site(s)
 @ ======================================================================
-display_0225BAC4:
+gx_disp_layers_off:
     .arm
     cmp      r0, #1                   @ 0225BAC4 010050e3
     bne      loc_0225BAF4             @ 0225BAC8 0900001a

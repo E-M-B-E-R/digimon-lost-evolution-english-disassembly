@@ -4132,13 +4132,13 @@ loc_02246398:
     .word    0x0225BEB0          @ 022463BC | func pointer -> sub_0225BEB0
 
 @ ======================================================================
-@ wifi_net_022463C0  [arm]  addr=0x022463C0 size=0xA0  category=wifi_net
+@ dwc_move_nas_request  [arm]  addr=0x022463C0 size=0xA0  category=wifi_net
 @   - References strings: "https://nas.nintendowifi.net/ac"
 @   - Contains a loop
 @   - Calls: sub_02246460, display_022464DC, display_022465B0, sub_022558F0, thunk_02246874, input_0225BFA0, memcpy_0225D004, display_0225C5FC ...
 @   - Called from 0 known site(s)
 @ ======================================================================
-wifi_net_022463C0:
+dwc_move_nas_request:
     .arm
     push     {r4, r5, r6, lr}         @ 022463C0 70402de9
     ldr      r4, [pc, #0x88]          @ 022463C4 88409fe5
@@ -4243,7 +4243,7 @@ loc_022464D0:
 @ ======================================================================
 @ display_022464DC  [arm]  addr=0x022464DC size=0xD4  category=display
 @   - Accesses hardware: Engine B display regs; IME/IE/IF interrupt regs
-@   - Calls: gfx_mem_0225CCA8, sub_0225BD94, irq_0225C6AC, sub_0225CEB8, wifi_net_0225A2A0, input_0225BEEC, display_0225AF50, sub_0225BE48 ...
+@   - Calls: gfx_mem_0225CCA8, sub_0225BD94, irq_0225C6AC, sub_0225CEB8, dwc_utility_load, input_0225BEEC, display_0225AF50, sub_0225BE48 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_022464DC:
@@ -4288,7 +4288,7 @@ loc_02246528:
     bl       sub_0225BD94             @ 02246568 095600eb
     bl       irq_0225C6AC             @ 0224656C 4e5800eb
     bl       sub_0225CEB8             @ 02246570 505a00eb
-    bl       wifi_net_0225A2A0        @ 02246574 494f00eb
+    bl       dwc_utility_load         @ 02246574 494f00eb
     bl       input_0225BEEC           @ 02246578 5b5600eb
     bl       display_0225AF50         @ 0224657C 735200eb
     mov      r0, #0x700               @ 02246580 070ca0e3
@@ -5419,10 +5419,10 @@ loc_02247230:
     bic      r2, r2, #3               @ 02247268 0320c2e3
     orr      r2, r2, #3               @ 0224726C 032082e3
     strh     r2, [r3]                 @ 02247270 b020c3e1
-    bl       display_0225BA70         @ 02247274 fd5100eb
+    bl       gx_disp_layers_on        @ 02247274 fd5100eb
     mov      r1, r4                   @ 02247278 0410a0e1
     mov      r0, #0                   @ 0224727C 0000a0e3
-    bl       display_0225BA70         @ 02247280 fa5100eb
+    bl       gx_disp_layers_on        @ 02247280 fa5100eb
     ldr      r0, [pc, #0x68]          @ 02247284 68009fe5 | func pointer
     bl       thunk_02246874           @ 02247288 79fdffeb
     pop      {r4, pc}                 @ 0224728C 1080bde8
@@ -5634,7 +5634,7 @@ loc_0224744C:
 @ ======================================================================
 @ display_0224751C  [arm]  addr=0x0224751C size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224751C:
@@ -5657,10 +5657,10 @@ display_0224751C:
     bl       display_0225AFD8         @ 02247558 9e4e00eb
     mov      r0, r7                   @ 0224755C 0700a0e1
     mov      r1, r7                   @ 02247560 0710a0e1
-    bl       display_0225BA70         @ 02247564 415100eb
+    bl       gx_disp_layers_on        @ 02247564 415100eb
     mov      r0, r5                   @ 02247568 0500a0e1
     mov      r1, r4                   @ 0224756C 0410a0e1
-    bl       display_0225BA70         @ 02247570 3e5100eb
+    bl       gx_disp_layers_on        @ 02247570 3e5100eb
     ldr      r0, [pc, #4]             @ 02247574 04009fe5 | func pointer
     bl       thunk_02246874           @ 02247578 bdfcffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 0224757C f081bde8
@@ -5913,7 +5913,7 @@ display_022477A0:
 @ ======================================================================
 @ sub_022477F8  [arm]  addr=0x022477F8 size=0xAC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_02242FF8, sub_02242B88, sub_0225A69C, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_02242FF8, sub_02242B88, sub_0225A69C, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_022477F8:
@@ -5936,10 +5936,10 @@ sub_022477F8:
     bl       sub_0225A69C             @ 02247834 984b00eb
     mov      r0, r6                   @ 02247838 0600a0e1
     mov      r1, r6                   @ 0224783C 0610a0e1
-    bl       display_0225BAC4         @ 02247840 9f5000eb
+    bl       gx_disp_layers_off       @ 02247840 9f5000eb
     mov      r0, r5                   @ 02247844 0500a0e1
     mov      r1, #0x14                @ 02247848 1410a0e3
-    bl       display_0225BAC4         @ 0224784C 9c5000eb
+    bl       gx_disp_layers_off       @ 0224784C 9c5000eb
     ldrb     r0, [r4]                 @ 02247850 0000d4e5
     cmp      r0, #0                   @ 02247854 000050e3
     beq      loc_02247868             @ 02247858 0200000a
@@ -6097,7 +6097,7 @@ display_02247998:
 @ ======================================================================
 @ display_02247A18  [arm]  addr=0x02247A18 size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02247A18:
@@ -6120,10 +6120,10 @@ display_02247A18:
     bl       display_0225AFD8         @ 02247A54 5f4d00eb
     mov      r0, r7                   @ 02247A58 0700a0e1
     mov      r1, r7                   @ 02247A5C 0710a0e1
-    bl       display_0225BA70         @ 02247A60 025000eb
+    bl       gx_disp_layers_on        @ 02247A60 025000eb
     mov      r0, r5                   @ 02247A64 0500a0e1
     mov      r1, r4                   @ 02247A68 0410a0e1
-    bl       display_0225BA70         @ 02247A6C ff4f00eb
+    bl       gx_disp_layers_on        @ 02247A6C ff4f00eb
     ldr      r0, [pc, #4]             @ 02247A70 04009fe5 | func pointer
     bl       thunk_02246874           @ 02247A74 7efbffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 02247A78 f081bde8
@@ -6312,7 +6312,7 @@ loc_02247BFC:
 @ ======================================================================
 @ sub_02247C24  [arm]  addr=0x02247C24 size=0xBC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02247C24:
@@ -6343,12 +6343,12 @@ loc_02247C58:
     bl       sub_02242B88             @ 02247C7C c1ebffeb
     mov      r0, #1                   @ 02247C80 0100a0e3
     mov      r1, r0                   @ 02247C84 0010a0e1
-    bl       display_0225BAC4         @ 02247C88 8d4f00eb
+    bl       gx_disp_layers_off       @ 02247C88 8d4f00eb
 loc_02247C8C:
     mov      r4, #0                   @ 02247C8C 0040a0e3
     mov      r0, r4                   @ 02247C90 0400a0e1
     mov      r1, #0x15                @ 02247C94 1510a0e3
-    bl       display_0225BAC4         @ 02247C98 894f00eb
+    bl       gx_disp_layers_off       @ 02247C98 894f00eb
     ldr      r0, [pc, #0x30]          @ 02247C9C 30009fe5
     mov      r1, #1                   @ 02247CA0 0110a0e3
     ldrb     r0, [r0]                 @ 02247CA4 0000d0e5
@@ -6479,7 +6479,7 @@ display_02247D74:
 @ ======================================================================
 @ display_02247DF4  [arm]  addr=0x02247DF4 size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02247DF4:
@@ -6494,7 +6494,7 @@ display_02247DF4:
     bl       display_0225AFD8         @ 02247E10 704c00eb
     mov      r0, r5                   @ 02247E14 0500a0e1
     mov      r1, r4                   @ 02247E18 0410a0e1
-    bl       display_0225BA70         @ 02247E1C 134f00eb
+    bl       gx_disp_layers_on        @ 02247E1C 134f00eb
     ldr      r0, [pc, #4]             @ 02247E20 04009fe5 | func pointer
     bl       thunk_02246874           @ 02247E24 92faffeb
     pop      {r3, r4, r5, pc}         @ 02247E28 3880bde8
@@ -6671,7 +6671,7 @@ sub_02247F5C:
 @ ======================================================================
 @ sub_02247F90  [arm]  addr=0x02247F90 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: display_02247FC4, sub_022430C4, display_02242AB0, display_02248044, thunk_02246874
+@   - Calls: display_02247FC4, sub_022430C4, display_02242AB0, ui_format_mac_and_friend_code, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02247F90:
@@ -6684,7 +6684,7 @@ sub_02247F90:
     sub      r1, r0, #0x3b            @ 02247FA4 3b1040e2
     mov      r2, #0                   @ 02247FA8 0020a0e3
     bl       display_02242AB0         @ 02247FAC bfeaffeb
-    bl       display_02248044         @ 02247FB0 230000eb
+    bl       ui_format_mac_and_friend_code @ 02247FB0 230000eb
     ldr      r0, [pc, #4]             @ 02247FB4 04009fe5 | func pointer
     bl       thunk_02246874           @ 02247FB8 2dfaffeb
     pop      {r3, pc}                 @ 02247FBC 0880bde8
@@ -6733,13 +6733,13 @@ display_02247FC4:
     .word    0x0400000A          @ 02248040 | HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 
 @ ======================================================================
-@ display_02248044  [arm]  addr=0x02248044 size=0x114  category=display (inferred)
+@ ui_format_mac_and_friend_code  [arm]  addr=0x02248044 size=0x114  category=display (inferred)
 @   - References strings: "%02X-%02X-%02X-%02X-%02X-%02X"
 @   - Uses multiply instructions
 @   - Calls: display_0225B48C, sub_0225CC60, sub_0225B890
 @   - Called from 1 known site(s)
 @ ======================================================================
-display_02248044:
+ui_format_mac_and_friend_code:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} @ 02248044 f8472de9
     sub      sp, sp, #0x7c            @ 02248048 7cd04de2
@@ -6888,7 +6888,7 @@ loc_022481FC:
 @ ======================================================================
 @ display_02248254  [arm]  addr=0x02248254 size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02248254:
@@ -6911,10 +6911,10 @@ display_02248254:
     bl       display_0225AFD8         @ 02248290 504b00eb
     mov      r0, r7                   @ 02248294 0700a0e1
     mov      r1, r7                   @ 02248298 0710a0e1
-    bl       display_0225BA70         @ 0224829C f34d00eb
+    bl       gx_disp_layers_on        @ 0224829C f34d00eb
     mov      r0, r5                   @ 022482A0 0500a0e1
     mov      r1, r4                   @ 022482A4 0410a0e1
-    bl       display_0225BA70         @ 022482A8 f04d00eb
+    bl       gx_disp_layers_on        @ 022482A8 f04d00eb
     ldr      r0, [pc, #4]             @ 022482AC 04009fe5 | func pointer
     bl       thunk_02246874           @ 022482B0 6ff9ffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 022482B4 f081bde8
@@ -7073,7 +7073,7 @@ display_0224839C:
 @ ======================================================================
 @ sub_022483F8  [arm]  addr=0x022483F8 size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_022483F8:
@@ -7097,10 +7097,10 @@ sub_022483F8:
     bl       sub_02242B88             @ 02248438 d2e9ffeb
     mov      r0, r5                   @ 0224843C 0500a0e1
     mov      r1, r5                   @ 02248440 0510a0e1
-    bl       display_0225BAC4         @ 02248444 9e4d00eb
+    bl       gx_disp_layers_off       @ 02248444 9e4d00eb
     mov      r0, r4                   @ 02248448 0400a0e1
     mov      r1, #0x15                @ 0224844C 1510a0e3
-    bl       display_0225BAC4         @ 02248450 9b4d00eb
+    bl       gx_disp_layers_off       @ 02248450 9b4d00eb
     mov      r0, r4                   @ 02248454 0400a0e1
     mov      r1, r5                   @ 02248458 0510a0e1
     bl       sub_02246884             @ 0224845C 08f9ffeb
@@ -7293,7 +7293,7 @@ loc_0224862C:
 @ ======================================================================
 @ display_022486C8  [arm]  addr=0x022486C8 size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_022486C8:
@@ -7316,10 +7316,10 @@ display_022486C8:
     bl       display_0225AFD8         @ 02248704 334a00eb
     mov      r0, r7                   @ 02248708 0700a0e1
     mov      r1, r7                   @ 0224870C 0710a0e1
-    bl       display_0225BA70         @ 02248710 d64c00eb
+    bl       gx_disp_layers_on        @ 02248710 d64c00eb
     mov      r0, r5                   @ 02248714 0500a0e1
     mov      r1, r4                   @ 02248718 0410a0e1
-    bl       display_0225BA70         @ 0224871C d34c00eb
+    bl       gx_disp_layers_on        @ 0224871C d34c00eb
     ldr      r0, [pc, #4]             @ 02248720 04009fe5 | func pointer
     bl       thunk_02246874           @ 02248724 52f8ffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 02248728 f081bde8
@@ -7585,7 +7585,7 @@ loc_02248990:
 @ ======================================================================
 @ sub_022489D4  [arm]  addr=0x022489D4 size=0x10C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225C96C, sub_02242FF8, sub_02242B88, sub_0225A69C, display_0225BAC4, sub_02246884 ...
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225C96C, sub_02242FF8, sub_02242B88, sub_0225A69C, gx_disp_layers_off, sub_02246884 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_022489D4:
@@ -7613,10 +7613,10 @@ sub_022489D4:
     bl       sub_0225A69C             @ 02248A24 1c4700eb
     mov      r0, r6                   @ 02248A28 0600a0e1
     mov      r1, r6                   @ 02248A2C 0610a0e1
-    bl       display_0225BAC4         @ 02248A30 234c00eb
+    bl       gx_disp_layers_off       @ 02248A30 234c00eb
     mov      r0, r5                   @ 02248A34 0500a0e1
     mov      r1, #0x14                @ 02248A38 1410a0e3
-    bl       display_0225BAC4         @ 02248A3C 204c00eb
+    bl       gx_disp_layers_off       @ 02248A3C 204c00eb
     ldrb     r0, [r4, #1]             @ 02248A40 0100d4e5
     cmp      r0, #0                   @ 02248A44 000050e3
     bne      loc_02248A64             @ 02248A48 0500001a
@@ -7793,7 +7793,7 @@ display_02248BC8:
 @ ======================================================================
 @ display_02248C48  [arm]  addr=0x02248C48 size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02248C48:
@@ -7808,7 +7808,7 @@ display_02248C48:
     bl       display_0225AFD8         @ 02248C64 db4800eb
     mov      r0, r5                   @ 02248C68 0500a0e1
     mov      r1, r4                   @ 02248C6C 0410a0e1
-    bl       display_0225BA70         @ 02248C70 7e4b00eb
+    bl       gx_disp_layers_on        @ 02248C70 7e4b00eb
     ldr      r0, [pc, #4]             @ 02248C74 04009fe5 | func pointer
     bl       thunk_02246874           @ 02248C78 fdf6ffeb
     pop      {r3, r4, r5, pc}         @ 02248C7C 3880bde8
@@ -7888,7 +7888,7 @@ display_02248CCC:
 @ ======================================================================
 @ sub_02248CF4  [arm]  addr=0x02248CF4 size=0x98  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_02246BEC, sub_02243244, sub_0224233C, sub_0225B6DC, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_02246BEC, sub_02243244, sub_0224233C, sub_0225B6DC, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02248CF4:
@@ -7908,7 +7908,7 @@ sub_02248CF4:
     bl       sub_0225B6DC             @ 02248D24 6c4a00eb
     mov      r0, r4                   @ 02248D28 0400a0e1
     mov      r1, #0x15                @ 02248D2C 1510a0e3
-    bl       display_0225BAC4         @ 02248D30 634b00eb
+    bl       gx_disp_layers_off       @ 02248D30 634b00eb
     mov      r0, r4                   @ 02248D34 0400a0e1
     mov      r1, #1                   @ 02248D38 0110a0e3
     bl       sub_02246884             @ 02248D3C d0f6ffeb
@@ -8031,7 +8031,7 @@ display_02248E20:
 @ ======================================================================
 @ display_02248E88  [arm]  addr=0x02248E88 size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02248E88:
@@ -8046,7 +8046,7 @@ display_02248E88:
     bl       display_0225AFD8         @ 02248EA4 4b4800eb
     mov      r0, r5                   @ 02248EA8 0500a0e1
     mov      r1, r4                   @ 02248EAC 0410a0e1
-    bl       display_0225BA70         @ 02248EB0 ee4a00eb
+    bl       gx_disp_layers_on        @ 02248EB0 ee4a00eb
     ldr      r0, [pc, #4]             @ 02248EB4 04009fe5 | func pointer
     bl       thunk_02246874           @ 02248EB8 6df6ffeb
     pop      {r3, r4, r5, pc}         @ 02248EBC 3880bde8
@@ -8275,7 +8275,7 @@ display_02249044:
 @ ======================================================================
 @ display_022490AC  [arm]  addr=0x022490AC size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_022490AC:
@@ -8290,7 +8290,7 @@ display_022490AC:
     bl       display_0225AFD8         @ 022490C8 c24700eb
     mov      r0, r5                   @ 022490CC 0500a0e1
     mov      r1, r4                   @ 022490D0 0410a0e1
-    bl       display_0225BA70         @ 022490D4 654a00eb
+    bl       gx_disp_layers_on        @ 022490D4 654a00eb
     ldr      r0, [pc, #4]             @ 022490D8 04009fe5 | func pointer
     bl       thunk_02246874           @ 022490DC e4f5ffeb
     pop      {r3, r4, r5, pc}         @ 022490E0 3880bde8
@@ -8441,7 +8441,7 @@ display_022491C8:
 @ ======================================================================
 @ sub_02249204  [arm]  addr=0x02249204 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02249204:
@@ -8459,7 +8459,7 @@ sub_02249204:
     bl       sub_0225B6DC             @ 0224922C 2a4900eb
     mov      r0, r4                   @ 02249230 0400a0e1
     mov      r1, #0x15                @ 02249234 1510a0e3
-    bl       display_0225BAC4         @ 02249238 214a00eb
+    bl       gx_disp_layers_off       @ 02249238 214a00eb
     mov      r0, r4                   @ 0224923C 0400a0e1
     mov      r1, #1                   @ 02249240 0110a0e3
     bl       sub_02246884             @ 02249244 8ef5ffeb
@@ -8540,7 +8540,7 @@ display_022492A0:
 @ ======================================================================
 @ display_02249320  [arm]  addr=0x02249320 size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02249320:
@@ -8563,10 +8563,10 @@ display_02249320:
     bl       display_0225AFD8         @ 0224935C 1d4700eb
     mov      r0, r7                   @ 02249360 0700a0e1
     mov      r1, r7                   @ 02249364 0710a0e1
-    bl       display_0225BA70         @ 02249368 c04900eb
+    bl       gx_disp_layers_on        @ 02249368 c04900eb
     mov      r0, r5                   @ 0224936C 0500a0e1
     mov      r1, r4                   @ 02249370 0410a0e1
-    bl       display_0225BA70         @ 02249374 bd4900eb
+    bl       gx_disp_layers_on        @ 02249374 bd4900eb
     ldr      r0, [pc, #4]             @ 02249378 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224937C 3cf5ffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 02249380 f081bde8
@@ -8746,7 +8746,7 @@ loc_022494DC:
 @ ======================================================================
 @ display_02249504  [arm]  addr=0x02249504 size=0xBC  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02249504:
@@ -8777,12 +8777,12 @@ loc_02249538:
     bl       sub_02242B88             @ 0224955C 89e5ffeb
     mov      r0, #1                   @ 02249560 0100a0e3
     mov      r1, r0                   @ 02249564 0010a0e1
-    bl       display_0225BAC4         @ 02249568 554900eb
+    bl       gx_disp_layers_off       @ 02249568 554900eb
 loc_0224956C:
     mov      r4, #0                   @ 0224956C 0040a0e3
     mov      r0, r4                   @ 02249570 0400a0e1
     mov      r1, #0x15                @ 02249574 1510a0e3
-    bl       display_0225BAC4         @ 02249578 514900eb
+    bl       gx_disp_layers_off       @ 02249578 514900eb
     ldr      r0, [pc, #0x30]          @ 0224957C 30009fe5
     mov      r1, #1                   @ 02249580 0110a0e3
     ldrb     r0, [r0]                 @ 02249584 0000d0e5
@@ -8863,7 +8863,7 @@ display_022495F0:
 @ ======================================================================
 @ display_0224965C  [arm]  addr=0x0224965C size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224965C:
@@ -8878,7 +8878,7 @@ display_0224965C:
     bl       display_0225AFD8         @ 02249678 564600eb
     mov      r0, r5                   @ 0224967C 0500a0e1
     mov      r1, r4                   @ 02249680 0410a0e1
-    bl       display_0225BA70         @ 02249684 f94800eb
+    bl       gx_disp_layers_on        @ 02249684 f94800eb
     ldr      r0, [pc, #4]             @ 02249688 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224968C 78f4ffeb
     pop      {r3, r4, r5, pc}         @ 02249690 3880bde8
@@ -8956,7 +8956,7 @@ display_022496DC:
 @ ======================================================================
 @ sub_02249720  [arm]  addr=0x02249720 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02249720:
@@ -8977,10 +8977,10 @@ sub_02249720:
     bl       sub_02242B88             @ 02249754 0be5ffeb
     mov      r0, r5                   @ 02249758 0500a0e1
     mov      r1, r5                   @ 0224975C 0510a0e1
-    bl       display_0225BAC4         @ 02249760 d74800eb
+    bl       gx_disp_layers_off       @ 02249760 d74800eb
     mov      r0, r4                   @ 02249764 0400a0e1
     mov      r1, #0x15                @ 02249768 1510a0e3
-    bl       display_0225BAC4         @ 0224976C d44800eb
+    bl       gx_disp_layers_off       @ 0224976C d44800eb
     mov      r0, r4                   @ 02249770 0400a0e1
     mov      r1, r5                   @ 02249774 0510a0e1
     bl       sub_02246884             @ 02249778 41f4ffeb
@@ -9080,7 +9080,7 @@ display_022497FC:
 @ ======================================================================
 @ display_0224987C  [arm]  addr=0x0224987C size=0x7C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224987C:
@@ -9097,7 +9097,7 @@ display_0224987C:
     bl       display_0225AFD8         @ 022498A0 cc4500eb
     mov      r0, r6                   @ 022498A4 0600a0e1
     mov      r1, r4                   @ 022498A8 0410a0e1
-    bl       display_0225BA70         @ 022498AC 6f4800eb
+    bl       gx_disp_layers_on        @ 022498AC 6f4800eb
     ldr      r0, [pc, #0x38]          @ 022498B0 38009fe5
     ldrb     r0, [r0]                 @ 022498B4 0000d0e5
     cmp      r0, #0                   @ 022498B8 000050e3
@@ -9110,7 +9110,7 @@ display_0224987C:
     bl       display_0225AFD8         @ 022498D4 bf4500eb
     mov      r0, r4                   @ 022498D8 0400a0e1
     mov      r1, r4                   @ 022498DC 0410a0e1
-    bl       display_0225BA70         @ 022498E0 624800eb
+    bl       gx_disp_layers_on        @ 022498E0 624800eb
 loc_022498E4:
     ldr      r0, [pc, #8]             @ 022498E4 08009fe5 | func pointer
     bl       thunk_02246874           @ 022498E8 e1f3ffeb
@@ -9298,7 +9298,7 @@ loc_02249A68:
 @ ======================================================================
 @ sub_02249A90  [arm]  addr=0x02249A90 size=0xB4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02249A90:
@@ -9326,12 +9326,12 @@ sub_02249A90:
     bl       sub_02242B88             @ 02249AE0 28e4ffeb
     mov      r0, r5                   @ 02249AE4 0500a0e1
     mov      r1, r5                   @ 02249AE8 0510a0e1
-    bl       display_0225BAC4         @ 02249AEC f44700eb
+    bl       gx_disp_layers_off       @ 02249AEC f44700eb
 loc_02249AF0:
     mov      r4, #0                   @ 02249AF0 0040a0e3
     mov      r0, r4                   @ 02249AF4 0400a0e1
     mov      r1, #0x15                @ 02249AF8 1510a0e3
-    bl       display_0225BAC4         @ 02249AFC f04700eb
+    bl       gx_disp_layers_off       @ 02249AFC f04700eb
     ldr      r0, [pc, #0x30]          @ 02249B00 30009fe5
     mov      r1, #1                   @ 02249B04 0110a0e3
     ldrb     r0, [r0, #1]             @ 02249B08 0100d0e5
@@ -9457,7 +9457,7 @@ display_02249C14:
 @ ======================================================================
 @ display_02249C94  [arm]  addr=0x02249C94 size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_02249C94:
@@ -9472,7 +9472,7 @@ display_02249C94:
     bl       display_0225AFD8         @ 02249CB0 c84400eb
     mov      r0, r5                   @ 02249CB4 0500a0e1
     mov      r1, r4                   @ 02249CB8 0410a0e1
-    bl       display_0225BA70         @ 02249CBC 6b4700eb
+    bl       gx_disp_layers_on        @ 02249CBC 6b4700eb
     ldr      r0, [pc, #4]             @ 02249CC0 04009fe5 | func pointer
     bl       thunk_02246874           @ 02249CC4 eaf2ffeb
     pop      {r3, r4, r5, pc}         @ 02249CC8 3880bde8
@@ -9639,7 +9639,7 @@ loc_02249E28:
 @ ======================================================================
 @ sub_02249E3C  [arm]  addr=0x02249E3C size=0xE4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02246BEC, sub_0225B6DC, display_0225BAC4, sub_02242B88, sub_02246884, thunk_02246874
+@   - Calls: sub_02246BEC, sub_0225B6DC, gx_disp_layers_off, sub_02242B88, sub_02246884, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02249E3C:
@@ -9662,7 +9662,7 @@ loc_02249E68:
     bl       sub_0225B6DC             @ 02249E70 194600eb
     mov      r0, r4                   @ 02249E74 0400a0e1
     mov      r1, #0x15                @ 02249E78 1510a0e3
-    bl       display_0225BAC4         @ 02249E7C 104700eb
+    bl       gx_disp_layers_off       @ 02249E7C 104700eb
     ldr      r0, [pc, #0x74]          @ 02249E80 74009fe5
     ldrb     r0, [r0, #1]             @ 02249E84 0100d0e5
     cmp      r0, #0                   @ 02249E88 000050e3
@@ -9670,7 +9670,7 @@ loc_02249E68:
     bl       sub_02242B88             @ 02249E90 3ce3ffeb
     mov      r0, #1                   @ 02249E94 0100a0e3
     mov      r1, r0                   @ 02249E98 0010a0e1
-    bl       display_0225BAC4         @ 02249E9C 084700eb
+    bl       gx_disp_layers_off       @ 02249E9C 084700eb
 loc_02249EA0:
     mov      r4, #1                   @ 02249EA0 0140a0e3
     mov      r1, r4                   @ 02249EA4 0410a0e1
@@ -9689,7 +9689,7 @@ loc_02249ECC:
     bne      loc_02249EF0             @ 02249ED4 0500001a
     mov      r0, r4                   @ 02249ED8 0400a0e1
     mov      r1, r4                   @ 02249EDC 0410a0e1
-    bl       display_0225BAC4         @ 02249EE0 f74600eb
+    bl       gx_disp_layers_off       @ 02249EE0 f74600eb
     ldr      r0, [pc, #0x18]          @ 02249EE4 18009fe5 | func pointer
     bl       thunk_02246874           @ 02249EE8 61f2ffeb
     pop      {r4, pc}                 @ 02249EEC 1080bde8
@@ -9796,7 +9796,7 @@ display_02249F8C:
 @ ======================================================================
 @ display_0224A00C  [arm]  addr=0x0224A00C size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224A00C:
@@ -9811,7 +9811,7 @@ display_0224A00C:
     bl       display_0225AFD8         @ 0224A028 ea4300eb
     mov      r0, r5                   @ 0224A02C 0500a0e1
     mov      r1, r4                   @ 0224A030 0410a0e1
-    bl       display_0225BA70         @ 0224A034 8d4600eb
+    bl       gx_disp_layers_on        @ 0224A034 8d4600eb
     ldr      r0, [pc, #4]             @ 0224A038 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224A03C 0cf2ffeb
     pop      {r3, r4, r5, pc}         @ 0224A040 3880bde8
@@ -9991,7 +9991,7 @@ loc_0224A1A0:
 @ ======================================================================
 @ sub_0224A1C8  [arm]  addr=0x0224A1C8 size=0xFC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_02246BEC, sub_0224233C, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884 ...
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_02246BEC, sub_0224233C, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0224A1C8:
@@ -10031,12 +10031,12 @@ loc_0224A224:
     bl       sub_02242B88             @ 0224A240 50e2ffeb
     mov      r0, #1                   @ 0224A244 0100a0e3
     mov      r1, r0                   @ 0224A248 0010a0e1
-    bl       display_0225BAC4         @ 0224A24C 1c4600eb
+    bl       gx_disp_layers_off       @ 0224A24C 1c4600eb
 loc_0224A250:
     mov      r4, #0                   @ 0224A250 0040a0e3
     mov      r0, r4                   @ 0224A254 0400a0e1
     mov      r1, #0x15                @ 0224A258 1510a0e3
-    bl       display_0225BAC4         @ 0224A25C 184600eb
+    bl       gx_disp_layers_off       @ 0224A25C 184600eb
     ldr      r0, [pc, #0x4c]          @ 0224A260 4c009fe5
     mov      r1, #1                   @ 0224A264 0110a0e3
     ldrb     r0, [r0]                 @ 0224A268 0000d0e5
@@ -10201,7 +10201,7 @@ display_0224A398:
 @ ======================================================================
 @ display_0224A440  [arm]  addr=0x0224A440 size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224A440:
@@ -10224,10 +10224,10 @@ display_0224A440:
     bl       display_0225AFD8         @ 0224A47C d54200eb
     mov      r0, r7                   @ 0224A480 0700a0e1
     mov      r1, r7                   @ 0224A484 0710a0e1
-    bl       display_0225BA70         @ 0224A488 784500eb
+    bl       gx_disp_layers_on        @ 0224A488 784500eb
     mov      r0, r5                   @ 0224A48C 0500a0e1
     mov      r1, r4                   @ 0224A490 0410a0e1
-    bl       display_0225BA70         @ 0224A494 754500eb
+    bl       gx_disp_layers_on        @ 0224A494 754500eb
     ldr      r0, [pc, #4]             @ 0224A498 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224A49C f4f0ffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 0224A4A0 f081bde8
@@ -10476,7 +10476,7 @@ loc_0224A710:
 @ ======================================================================
 @ sub_0224A738  [arm]  addr=0x0224A738 size=0xE0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_022425A8, sub_02246300, sub_0224233C, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884 ...
+@   - Calls: sub_0225AFB4, sub_022425A8, sub_02246300, sub_0224233C, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0224A738:
@@ -10514,12 +10514,12 @@ loc_0224A76C:
     bl       sub_02242B88             @ 0224A7AC f5e0ffeb
     mov      r0, #1                   @ 0224A7B0 0100a0e3
     mov      r1, r0                   @ 0224A7B4 0010a0e1
-    bl       display_0225BAC4         @ 0224A7B8 c14400eb
+    bl       gx_disp_layers_off       @ 0224A7B8 c14400eb
 loc_0224A7BC:
     mov      r4, #0                   @ 0224A7BC 0040a0e3
     mov      r0, r4                   @ 0224A7C0 0400a0e1
     mov      r1, #0x15                @ 0224A7C4 1510a0e3
-    bl       display_0225BAC4         @ 0224A7C8 bd4400eb
+    bl       gx_disp_layers_off       @ 0224A7C8 bd4400eb
     ldr      r0, [pc, #0x38]          @ 0224A7CC 38009fe5
     ldrb     r0, [r0]                 @ 0224A7D0 0000d0e5
     cmp      r0, #0                   @ 0224A7D4 000050e3
@@ -10707,7 +10707,7 @@ display_0224A938:
 @ ======================================================================
 @ display_0224A9A4  [arm]  addr=0x0224A9A4 size=0x3C  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224A9A4:
@@ -10722,7 +10722,7 @@ display_0224A9A4:
     bl       display_0225AFD8         @ 0224A9C0 844100eb
     mov      r0, r5                   @ 0224A9C4 0500a0e1
     mov      r1, r4                   @ 0224A9C8 0410a0e1
-    bl       display_0225BA70         @ 0224A9CC 274400eb
+    bl       gx_disp_layers_on        @ 0224A9CC 274400eb
     ldr      r0, [pc, #4]             @ 0224A9D0 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224A9D4 a6efffeb
     pop      {r3, r4, r5, pc}         @ 0224A9D8 3880bde8
@@ -10797,7 +10797,7 @@ display_0224AA18:
 @ ======================================================================
 @ sub_0224AA5C  [arm]  addr=0x0224AA5C size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225AFB4, sub_0225B6DC, sub_02242B88, display_0225BAC4, sub_02246884, sub_022468C0, thunk_02246874
+@   - Calls: sub_0225AFB4, sub_0225B6DC, sub_02242B88, gx_disp_layers_off, sub_02246884, sub_022468C0, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0224AA5C:
@@ -10818,10 +10818,10 @@ sub_0224AA5C:
     bl       sub_02242B88             @ 0224AA90 3ce0ffeb
     mov      r0, r5                   @ 0224AA94 0500a0e1
     mov      r1, r5                   @ 0224AA98 0510a0e1
-    bl       display_0225BAC4         @ 0224AA9C 084400eb
+    bl       gx_disp_layers_off       @ 0224AA9C 084400eb
     mov      r0, r4                   @ 0224AAA0 0400a0e1
     mov      r1, #0x15                @ 0224AAA4 1510a0e3
-    bl       display_0225BAC4         @ 0224AAA8 054400eb
+    bl       gx_disp_layers_off       @ 0224AAA8 054400eb
     mov      r0, r4                   @ 0224AAAC 0400a0e1
     mov      r1, r4                   @ 0224AAB0 0410a0e1
     bl       sub_02246884             @ 0224AAB4 72efffeb
@@ -11213,7 +11213,7 @@ sub_0224AEC4:
 @ ======================================================================
 @ display_0224AF1C  [arm]  addr=0x0224AF1C size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224AF1C:
@@ -11236,10 +11236,10 @@ display_0224AF1C:
     bl       display_0225AFD8         @ 0224AF58 1e4000eb
     mov      r0, r7                   @ 0224AF5C 0700a0e1
     mov      r1, r7                   @ 0224AF60 0710a0e1
-    bl       display_0225BA70         @ 0224AF64 c14200eb
+    bl       gx_disp_layers_on        @ 0224AF64 c14200eb
     mov      r0, r5                   @ 0224AF68 0500a0e1
     mov      r1, r4                   @ 0224AF6C 0410a0e1
-    bl       display_0225BA70         @ 0224AF70 be4200eb
+    bl       gx_disp_layers_on        @ 0224AF70 be4200eb
     ldr      r0, [pc, #4]             @ 0224AF74 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224AF78 3deeffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 0224AF7C f081bde8
@@ -12808,7 +12808,7 @@ display_0224C0DC:
 @ ======================================================================
 @ display_0224C198  [arm]  addr=0x0224C198 size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224C198:
@@ -12831,10 +12831,10 @@ display_0224C198:
     bl       display_0225AFD8         @ 0224C1D4 7f3b00eb
     mov      r0, r7                   @ 0224C1D8 0700a0e1
     mov      r1, r7                   @ 0224C1DC 0710a0e1
-    bl       display_0225BA70         @ 0224C1E0 223e00eb
+    bl       gx_disp_layers_on        @ 0224C1E0 223e00eb
     mov      r0, r5                   @ 0224C1E4 0500a0e1
     mov      r1, r4                   @ 0224C1E8 0410a0e1
-    bl       display_0225BA70         @ 0224C1EC 1f3e00eb
+    bl       gx_disp_layers_on        @ 0224C1EC 1f3e00eb
     ldr      r0, [pc, #4]             @ 0224C1F0 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224C1F4 9ee9ffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 0224C1F8 f081bde8
@@ -13156,7 +13156,7 @@ loc_0224C518:
 @ ======================================================================
 @ sub_0224C564  [arm]  addr=0x0224C564 size=0x100  category=unknown
 @   - References strings: "char/ybObjMain.ncl.l"
-@   - Calls: sub_02242B88, sub_0225C96C, sub_0225B6DC, sub_02242C24, display_0225BAC4, sub_022468D4, sub_02246884, sub_022468C0 ...
+@   - Calls: sub_02242B88, sub_0225C96C, sub_0225B6DC, sub_02242C24, gx_disp_layers_off, sub_022468D4, sub_02246884, sub_022468C0 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0224C564:
@@ -13177,10 +13177,10 @@ sub_0224C564:
     mov      r5, #1                   @ 0224C598 0150a0e3
     mov      r0, r5                   @ 0224C59C 0500a0e1
     mov      r1, r5                   @ 0224C5A0 0510a0e1
-    bl       display_0225BAC4         @ 0224C5A4 463d00eb
+    bl       gx_disp_layers_off       @ 0224C5A4 463d00eb
     mov      r0, r6                   @ 0224C5A8 0600a0e1
     mov      r1, #0x15                @ 0224C5AC 1510a0e3
-    bl       display_0225BAC4         @ 0224C5B0 433d00eb
+    bl       gx_disp_layers_off       @ 0224C5B0 433d00eb
     add      r0, sp, #4               @ 0224C5B4 04008de2
     add      r1, sp, #0               @ 0224C5B8 00108de2
     bl       sub_022468D4             @ 0224C5BC c4e8ffeb
@@ -13816,7 +13816,7 @@ display_0224CC24:
 @ ======================================================================
 @ display_0224CCE0  [arm]  addr=0x0224CCE0 size=0x68  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: display_0225AFD8, display_0225BA70, thunk_02246874
+@   - Calls: display_0225AFD8, gx_disp_layers_on, thunk_02246874
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_0224CCE0:
@@ -13839,10 +13839,10 @@ display_0224CCE0:
     bl       display_0225AFD8         @ 0224CD1C ad3800eb
     mov      r0, r7                   @ 0224CD20 0700a0e1
     mov      r1, r7                   @ 0224CD24 0710a0e1
-    bl       display_0225BA70         @ 0224CD28 503b00eb
+    bl       gx_disp_layers_on        @ 0224CD28 503b00eb
     mov      r0, r5                   @ 0224CD2C 0500a0e1
     mov      r1, r4                   @ 0224CD30 0410a0e1
-    bl       display_0225BA70         @ 0224CD34 4d3b00eb
+    bl       gx_disp_layers_on        @ 0224CD34 4d3b00eb
     ldr      r0, [pc, #4]             @ 0224CD38 04009fe5 | func pointer
     bl       thunk_02246874           @ 0224CD3C cce6ffeb
     pop      {r4, r5, r6, r7, r8, pc} @ 0224CD40 f081bde8
@@ -14270,7 +14270,7 @@ loc_0224D1FC:
 @ ======================================================================
 @ sub_0224D228  [arm]  addr=0x0224D228 size=0xAC  category=unknown
 @   - References strings: "char/ybObjMain.ncl.l"
-@   - Calls: sub_02242B88, sub_0225C96C, sub_0225B6DC, sub_02242C24, display_0225BAC4, sub_022468D4, sub_02246884, sub_022468C0 ...
+@   - Calls: sub_02242B88, sub_0225C96C, sub_0225B6DC, sub_02242C24, gx_disp_layers_off, sub_022468D4, sub_02246884, sub_022468C0 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0224D228:
@@ -14290,10 +14290,10 @@ sub_0224D228:
     bl       sub_02242C24             @ 0224D258 71d6ffeb
     mov      r0, #1                   @ 0224D25C 0100a0e3
     mov      r1, r0                   @ 0224D260 0010a0e1
-    bl       display_0225BAC4         @ 0224D264 163a00eb
+    bl       gx_disp_layers_off       @ 0224D264 163a00eb
     mov      r0, r4                   @ 0224D268 0400a0e1
     mov      r1, #0x15                @ 0224D26C 1510a0e3
-    bl       display_0225BAC4         @ 0224D270 133a00eb
+    bl       gx_disp_layers_off       @ 0224D270 133a00eb
     add      r0, sp, #0               @ 0224D274 00008de2
     mov      r1, r4                   @ 0224D278 0410a0e1
     bl       sub_022468D4             @ 0224D27C 94e5ffeb
