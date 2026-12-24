@@ -30,8 +30,14 @@ Findings from Ghidra analysis of `arm9_02000000.bin` (names are Ghidra labels, a
 ## Escape codes (`^` + char)
 | Code | Meaning |
 |---|---|
-| `^0`..`^9` | name slot N |
+| `^0`..`^9` | name slot N: 42-byte NUL-terminated strings at 0x022329A0 + 42*N (`msg_name_slot_base_ptr`). Verified live: slot 0 = player name ("Shuu"), slot 1 = "boy" |
 | `^P` `^p` `^O` `^o` | player name |
 | `^N` `^n`, `^I` `^i`, `^B` `^b` | fixed name entries at 0x02232920 / 0x0223294A / 0x02232974 (exact meaning unconfirmed) |
 | `^T` `^t` | icon/item entry (0x18 bytes) |
 | `~xx` | skips the next two characters |
+
+## Verified at runtime (melonDS + GDB)
+
+`msg_expand_escapes(r0=input text, r1=output buffer, r2=size, r3=?)` was hit on the name-entry confirmation.
+Input `So you're a ^1.\nIs your name ^0?` expanded to `So you're a boy.\nIs your name Shuu?`.
+The `^N/^I/^B` entries at 0x02232920.. were empty in that scene, so their purpose is still unconfirmed.
