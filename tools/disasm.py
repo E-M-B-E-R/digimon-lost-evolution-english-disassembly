@@ -13,6 +13,7 @@ import os
 import struct
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capstone as cs
 from capstone import arm as carm
 
@@ -56,6 +57,9 @@ class Module:
         self.entries = entries
         self.insns = {}  # addr -> (size, thumb, insn)
         self.labels = set()
+        self.funcs = set()  # function entry points (seeds, call targets, pointers)
+        self.calls = {}  # call insn addr -> target
+        self.lit_refs = {}  # ldr insn addr -> literal pool addr
         self.arm = cs.Cs(cs.CS_ARCH_ARM, cs.CS_MODE_ARM)
         self.thumb = cs.Cs(cs.CS_ARCH_ARM, cs.CS_MODE_THUMB)
         self.arm.detail = self.thumb.detail = True
@@ -91,15 +95,17 @@ class Module:
                     break
                 i = got[0]
                 self.insns[a] = (i.size, t, i)
-                for k in range(i.size, 0, -1):  # mark covered bytes
-                    pass
                 stop, targets, pool = self.flow(i, t)
-                for tgt, tt, lab in targets:
+                for tgt, tt, lab, is_call in targets:
                     if self.inside(tgt):
                         if lab:
                             self.labels.add(tgt)
+                        if is_call:
+                            self.funcs.add(tgt)
+                            self.calls[a] = tgt
                         stack.append((tgt, tt))
                 for p in pool:
+                    self.lit_refs[a] = p
                     self.pool_value(p)
                 if stop:
                     break
@@ -116,7 +122,7 @@ class Module:
             to_thumb = t
             if base.startswith("blx"):
                 to_thumb = not t
-            targets.append((ops[0].imm, to_thumb, True))
+            targets.append((ops[0].imm, to_thumb, True, is_link))
             return (not cond and not is_link, targets, pool)
         if base.startswith("bx") and not base.startswith("bxj"):
             return (not cond, targets, pool)
@@ -141,15 +147,18 @@ class Module:
         v = self.word(lit)
         if v & 1 and self.looks_like_func(v & ~1, True):
             self.labels.add(v & ~1)
+            self.funcs.add(v & ~1)
             self.pending.append((v & ~1, True))
         elif not v & 3 and self.looks_like_func(v, False):
             self.labels.add(v)
+            self.funcs.add(v)
             self.pending.append((v, False))
 
     def run(self):
         self.pending = [(e & ~1, bool(e & 1)) for e in self.entries]
         for a, t in self.pending:
             self.labels.add(a)
+            self.funcs.add(a)
         while True:
             while self.pending:
                 a, t = self.pending.pop()
@@ -164,15 +173,18 @@ class Module:
                     tgt = v & ~1 if t else v
                     if self.looks_like_func(tgt, t):
                         self.labels.add(tgt)
+                        self.funcs.add(tgt)
                         self.pending.append((tgt, t))
             # function prologues in unreached space
             for a in range(self.base, self.end - 3, 4):
                 if a not in self.insns and self.looks_like_func(a, False):
                     self.labels.add(a)
+                    self.funcs.add(a)
                     self.pending.append((a, False))
             for a in range(self.base, self.end - 1, 2):
                 if a not in self.insns and self.looks_like_func(a, True):
                     self.labels.add(a)
+                    self.funcs.add(a)
                     self.pending.append((a, True))
             self.pending = [p for p in self.pending if p[0] not in self.insns]
             if not self.pending:
@@ -249,15 +261,13 @@ def main(ex, asm):
         if comp >> 24:
             d = blz_decompress(d)
         jobs.append(("overlay9_%04d" % oid, d, ram, []))
+    mods = {}
     for name, data, base, entries in jobs:
         m = Module(name, data, base, entries)
-        if name.startswith("overlay9"):
-            # no entry point; rely on pointer/prologue discovery
-            m.pending = []
         m.run()
-        text, ncode, nbytes = m.render()
-        open(os.path.join(asm, name + ".s"), "w").write(text)
-        print("%-16s %8d bytes, %6d insns, %5.1f%% code" % (name, len(data), ncode, 100.0 * nbytes / len(data)))
+        mods[name] = m
+    from organize import organize
+    organize(mods, asm)
 
 
 if __name__ == "__main__":

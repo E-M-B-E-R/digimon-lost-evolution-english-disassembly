@@ -1,0 +1,5 @@
+# overlay9_0005: addr size category name
+02264100     60 unknown    sub_02264100
+
+# files
+000_unknown_02264100.s  0x02264100-0x02264160 unknown

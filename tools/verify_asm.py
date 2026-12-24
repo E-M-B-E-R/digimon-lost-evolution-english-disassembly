@@ -12,29 +12,36 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from disasm import blz_decompress  # noqa: E402
 
-LINE = re.compile(r"^\s+(\S+)\s+(.*?)\s*@ ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
+LINE = re.compile(r"^\s+(\S+)\s+(.*?)\s*@ ([0-9A-F]{8})(?: ([0-9a-f]+))?(?: \| .*)?$")
 
 
-def rebuild(path):
-    base = None
+def rebuild(moddir):
+    """Concatenate every chunk file of a module in address order."""
+    pieces = {}
+    for fn in sorted(os.listdir(moddir)):
+        if not fn.endswith(".s"):
+            continue
+        for line in open(os.path.join(moddir, fn)):
+            m = LINE.match(line.rstrip("\n"))
+            if not m:
+                continue
+            mn, op, addr, raw = m.groups()
+            if mn == ".word":
+                b = struct.pack("<I", int(op, 16))
+            elif mn == ".hword":
+                b = struct.pack("<H", int(op, 16))
+            elif mn == ".byte":
+                b = bytes([int(op, 16)])
+            else:
+                b = bytes.fromhex(raw)
+            pieces[int(addr, 16)] = b
     out = bytearray()
-    for line in open(path):
-        if line.startswith("@ "):
-            base = int(re.search(r"base=0x([0-9A-F]+)", line).group(1), 16)
-            continue
-        m = LINE.match(line.rstrip("\n"))
-        if not m:
-            continue
-        mn, op, addr, raw = m.groups()
-        assert int(addr, 16) - base == len(out), (path, addr)
-        if mn == ".word":
-            out += struct.pack("<I", int(op, 16))
-        elif mn == ".hword":
-            out += struct.pack("<H", int(op, 16))
-        elif mn == ".byte":
-            out.append(int(op, 16))
-        else:
-            out += bytes.fromhex(raw)
+    pos = min(pieces)
+    for a in sorted(pieces):
+        if a != pos:
+            return None
+        out += pieces[a]
+        pos += len(pieces[a])
     return bytes(out)
 
 
@@ -49,7 +56,7 @@ def main(ex, asm):
         ref["overlay9_%04d" % oid] = blz_decompress(d) if comp >> 24 else d
     ok = True
     for name, data in ref.items():
-        good = rebuild(os.path.join(asm, name + ".s")) == data
+        good = rebuild(os.path.join(asm, name)) == data
         ok &= good
         print("%-16s %s" % (name, "OK" if good else "MISMATCH"))
     sys.exit(0 if ok else 1)
