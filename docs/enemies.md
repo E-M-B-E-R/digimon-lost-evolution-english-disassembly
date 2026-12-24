@@ -14,7 +14,7 @@ script op 96 -> encounter_build_wild_party        stores enemy ids at battle_str
 ```
 The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array, stride 0x114).
 
-## Record layout (u16 words; partly inferred)
+## Record layout (u16 words; species, Bits and EXP boot-verified in-game, rest inferred)
 | word | meaning |
 |---|---|
 | 0 | species id (script ids, `docs/digimon_data.md`) |
