@@ -47,5 +47,5 @@ Encoders exist for species, stage and messages so patches can edit by field and 
   (+0x24) of the 0x114-byte battle units, then applies the equipment percent bonuses (effect 0x17 EXP,
   0x16 Bits).  `battle_result_setup` (`0x02240304`) stores the EXP total and awards it,
   `battle_result_screen` (`0x02240e24`) shows it and pays the Bits.
-- `patches/20_battle_rewards.py` (enabled) rewrites the tail of `battle_calc_reward`: EXP +2.5% (integer
+- `patches/20_battle_rewards.py` (disabled example, not applied by default) rewrites the tail of `battle_calc_reward`: EXP +2.5% (integer
   maths, so totals under 40 gain nothing) and Bits x2.  Constants at the top of the file tune both.

@@ -10,6 +10,8 @@ prologue/epilogue also save r5/r6.
 """
 import armasm
 
+ENABLED = False  # example only: not applied unless asked for
+
 EXP_HALF_PERCENT = 5
 BITS_MULTIPLIER = 2
 
