@@ -2494,7 +2494,7 @@ sub_0223DADC:
     mov      r7, r0                   @ 0223DAE0 0070a0e1
     mov      r0, #0x82                @ 0223DAE4 8200a0e3
     mov      r4, #1                   @ 0223DAE8 0140a0e3
-    bl       sub_020AD0DC             @ 0223DAEC 7abdf9eb
+    bl       event_flag_test          @ 0223DAEC 7abdf9eb
     cmp      r0, #0                   @ 0223DAF0 000050e3
     movne    r0, r4                   @ 0223DAF4 0400a011
     popne    {r4, r5, r6, r7, r8, pc} @ 0223DAF8 f081bd18
@@ -2801,7 +2801,7 @@ sub_0223DE24:
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 0223DEB0 f88fbde8
 loc_0223DEB4:
     mov      r0, #0x85                @ 0223DEB4 8500a0e3
-    bl       sub_020AD0DC             @ 0223DEB8 87bcf9eb
+    bl       event_flag_test          @ 0223DEB8 87bcf9eb
     cmp      r0, #0                   @ 0223DEBC 000050e3
     addeq    sp, sp, #0x28            @ 0223DEC0 28d08d02
     popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 0223DEC4 f88fbd08
@@ -4213,7 +4213,7 @@ loc_0223F020:
     popne    {r3, r4, r5, r6, r7, pc} @ 0223F030 f880bd18
     mov      r6, #0x80                @ 0223F034 8060a0e3
     mov      r0, r6                   @ 0223F038 0600a0e1
-    bl       sub_020AD0DC             @ 0223F03C 26b8f9eb
+    bl       event_flag_test          @ 0223F03C 26b8f9eb
     cmp      r0, #0                   @ 0223F040 000050e3
     beq      loc_0223F06C             @ 0223F044 0800000a
     ldr      r0, [r5, #0x68]          @ 0223F048 680095e5
@@ -5018,7 +5018,7 @@ loc_0223FA68:
     mov      r2, r4                   @ 0223FA90 0420a0e1
     mov      r3, r4                   @ 0223FA94 0430a0e1
     str      r4, [sp, #8]             @ 0223FA98 08408de5
-    bl       sub_0207D4F4             @ 0223FA9C 94f6f8eb
+    bl       gfx_draw_clipped         @ 0223FA9C 94f6f8eb
     str      r5, [sp]                 @ 0223FAA0 00508de5
     str      r5, [sp, #4]             @ 0223FAA4 04508de5
     mov      r0, r4                   @ 0223FAA8 0400a0e1
@@ -5026,7 +5026,7 @@ loc_0223FA68:
     mov      r3, r4                   @ 0223FAB0 0430a0e1
     mov      r1, #1                   @ 0223FAB4 0110a0e3
     str      r4, [sp, #8]             @ 0223FAB8 08408de5
-    bl       sub_0207D4F4             @ 0223FABC 8cf6f8eb
+    bl       gfx_draw_clipped         @ 0223FABC 8cf6f8eb
     ldr      r0, [pc, #0xc]           @ 0223FAC0 0c009fe5
     str      r4, [r0]                 @ 0223FAC4 004080e5
     add      sp, sp, #0xc             @ 0223FAC8 0cd08de2
@@ -9480,7 +9480,7 @@ sub_022434F8:
     str      r2, [sp, #8]             @ 0224352C 08208de5
     ldrsh    r2, [r6, #2]             @ 02243530 f220d6e1
     ldrsh    r3, [r6, #4]             @ 02243534 f430d6e1
-    bl       sub_0207D4F4             @ 02243538 ede7f8eb
+    bl       gfx_draw_clipped         @ 02243538 ede7f8eb
 loc_0224353C:
     ldrsh    r0, [r6, #0xe]           @ 0224353C fe00d6e1
     mov      r4, #0                   @ 02243540 0040a0e3
@@ -9518,7 +9518,7 @@ sub_0224355C:
     lsl      r3, r3, #0x10            @ 0224359C 0338a0e1
     asr      r2, r2, #0x10            @ 022435A0 4228a0e1
     asr      r3, r3, #0x10            @ 022435A4 4338a0e1
-    bl       sub_0207D4F4             @ 022435A8 d1e7f8eb
+    bl       gfx_draw_clipped         @ 022435A8 d1e7f8eb
     ldrsh    r0, [r6, #0xe]           @ 022435AC fe00d6e1
     add      r4, r4, #1               @ 022435B0 014084e2
     cmp      r4, r0                   @ 022435B4 000054e1

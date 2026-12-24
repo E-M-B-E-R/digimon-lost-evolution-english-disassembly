@@ -37,13 +37,13 @@ loc_02087214:
 @ ======================================================================
 @ sub_02087224  [arm]  addr=0x02087224 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 7 known site(s)
 @ ======================================================================
 sub_02087224:
     .arm
     push     {r3, lr}                 @ 02087224 08402de9
-    bl       sub_0207915C             @ 02087228 cbc7ffeb
+    bl       task_find_by_id          @ 02087228 cbc7ffeb
     cmp      r0, #0                   @ 0208722C 000050e3
     moveq    r0, #0                   @ 02087230 0000a003
     popeq    {r3, pc}                 @ 02087234 0880bd08
@@ -727,7 +727,7 @@ loc_020879DC:
 @ ======================================================================
 @ sub_020879EC  [arm]  addr=0x020879EC size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207D4F4
+@   - Calls: gfx_draw_clipped
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020879EC:
@@ -752,7 +752,7 @@ sub_020879EC:
     asr      r2, r2, #0x10            @ 02087A30 4228a0e1
     asr      r3, r3, #0x10            @ 02087A34 4338a0e1
     ldmib    ip, {r0, r1}             @ 02087A38 03009ce9
-    bl       sub_0207D4F4             @ 02087A3C acd6ffeb
+    bl       gfx_draw_clipped         @ 02087A3C acd6ffeb
     add      sp, sp, #0xc             @ 02087A40 0cd08de2
     ldm      sp!, {pc}                @ 02087A44 0080bde8
 
@@ -3026,7 +3026,7 @@ loc_0208935C:
 @ ======================================================================
 @ sub_02089368  [arm]  addr=0x02089368 size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_02089368:
@@ -3037,7 +3037,7 @@ sub_02089368:
     cmp      r0, #0                   @ 02089374 000050e3
     moveq    r0, #0                   @ 02089378 0000a003
     popeq    {r3, pc}                 @ 0208937C 0880bd08
-    bl       sub_0207915C             @ 02089380 75bfffeb
+    bl       task_find_by_id          @ 02089380 75bfffeb
     pop      {r3, pc}                 @ 02089384 0880bde8
     .word    0x02231138          @ 02089388
 

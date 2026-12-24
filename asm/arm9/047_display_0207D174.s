@@ -93,7 +93,7 @@ loc_0207D23C:
 @ ======================================================================
 @ sub_0207D258  [arm]  addr=0x0207D258 size=0x208  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02079B40, sub_0207DC28, sub_0207DD54
+@   - Calls: rect_clip, sub_0207DC28, sub_0207DD54
 @   - Called from 5 known site(s)
 @ ======================================================================
 sub_0207D258:
@@ -164,7 +164,7 @@ loc_0207D2E0:
     strh     r1, [r3, #6]             @ 0207D34C b610c3e1
     add      r0, sp, #0x24            @ 0207D350 24008de2
     ldm      r3, {r1, r2}             @ 0207D354 060093e8
-    bl       sub_02079B40             @ 0207D358 f8f1ffeb
+    bl       rect_clip                @ 0207D358 f8f1ffeb
 loc_0207D35C:
     cmp      r6, #0                   @ 0207D35C 000056e3
     moveq    sb, #0                   @ 0207D360 0090a003
@@ -197,7 +197,7 @@ loc_0207D35C:
     strh     r1, [r2, #6]             @ 0207D3CC b610c2e1
     add      r0, sp, #0xc             @ 0207D3D0 0c008de2
     ldm      r2, {r1, r2}             @ 0207D3D4 060092e8
-    bl       sub_02079B40             @ 0207D3D8 d8f1ffeb
+    bl       rect_clip                @ 0207D3D8 d8f1ffeb
     ldrsh    r2, [sp, #0x10]          @ 0207D3DC f021dde1
     ldrsh    r1, [sp, #0x12]          @ 0207D3E0 f211dde1
     ldrh     r0, [r8, #6]             @ 0207D3E4 b600d8e1
@@ -284,12 +284,12 @@ loc_0207D4C8:
     pop      {r3, r4, r5, r6, r7, pc} @ 0207D4F0 f880bde8
 
 @ ======================================================================
-@ sub_0207D4F4  [arm]  addr=0x0207D4F4 size=0x158  category=unknown
+@ gfx_draw_clipped  [arm]  addr=0x0207D4F4 size=0x158  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0207CAD8, thunk_0207CB44, sub_0207CB50, sub_0207CB64, sub_02079B40, sub_0207E90C, sub_0207EAB4, sub_0207E6C8
+@   - Calls: thunk_0207CAD8, thunk_0207CB44, sub_0207CB50, sub_0207CB64, rect_clip, sub_0207E90C, sub_0207EAB4, sub_0207E6C8
 @   - Called from 53 known site(s)
 @ ======================================================================
-sub_0207D4F4:
+gfx_draw_clipped:
     .arm
     push     {r3, r4, r5, r6, r7, r8, lr} @ 0207D4F4 f8412de9
     sub      sp, sp, #0x1c            @ 0207D4F8 1cd04de2
@@ -328,7 +328,7 @@ sub_0207D4F4:
     ldrh     r1, [sp, #0x12]          @ 0207D57C b211dde1
     strh     r1, [ip, #6]             @ 0207D580 b610cce1
     ldm      ip, {r1, r2}             @ 0207D584 06009ce8
-    bl       sub_02079B40             @ 0207D588 6cf1ffeb
+    bl       rect_clip                @ 0207D588 6cf1ffeb
     cmp      r4, #3                   @ 0207D58C 030054e3
     bne      loc_0207D5CC             @ 0207D590 0d00001a
     ldrsh    r2, [sp, #0x18]          @ 0207D594 f821dde1

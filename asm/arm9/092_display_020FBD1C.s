@@ -588,7 +588,7 @@ loc_020FC43C:
     mov      r1, sl                   @ 020FC49C 0a10a0e1
     mov      r2, r7                   @ 020FC4A0 0720a0e1
     mov      r3, r7                   @ 020FC4A4 0730a0e1
-    bl       sub_0207D4F4             @ 020FC4A8 1104feeb
+    bl       gfx_draw_clipped         @ 020FC4A8 1104feeb
     mov      r0, r7                   @ 020FC4AC 0700a0e1
     mov      r1, r7                   @ 020FC4B0 0710a0e1
     mov      r2, r7                   @ 020FC4B4 0720a0e1
@@ -767,7 +767,7 @@ loc_020FC694:
 @ ======================================================================
 @ sub_020FC6B8  [arm]  addr=0x020FC6B8 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207D4F4, sub_020FC6B8
+@   - Calls: gfx_draw_clipped, sub_020FC6B8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020FC6B8:
@@ -779,7 +779,7 @@ sub_020FC6B8:
     mov      r2, r4                   @ 020FC6C8 0420a0e1
     mov      r3, r4                   @ 020FC6CC 0430a0e1
     str      r4, [sp, #8]             @ 020FC6D0 08408de5
-    bl       sub_0207D4F4             @ 020FC6D4 8603feeb
+    bl       gfx_draw_clipped         @ 020FC6D4 8603feeb
     str      r5, [sp]                 @ 020FC6D8 00508de5
     str      r5, [sp, #4]             @ 020FC6DC 04508de5
     mov      r0, sl                   @ 020FC6E0 0a00a0e1
@@ -787,7 +787,7 @@ sub_020FC6B8:
     mov      r2, r4                   @ 020FC6E8 0420a0e1
     mov      r3, r4                   @ 020FC6EC 0430a0e1
     str      r4, [sp, #8]             @ 020FC6F0 08408de5
-    bl       sub_0207D4F4             @ 020FC6F4 7e03feeb
+    bl       gfx_draw_clipped         @ 020FC6F4 7e03feeb
     add      r0, r6, #1               @ 020FC6F8 010086e2
     lsl      r0, r0, #0x10            @ 020FC6FC 0008a0e1
     asr      r6, r0, #0x10            @ 020FC700 4068a0e1
@@ -1366,7 +1366,7 @@ sub_020FCD2C:
 @ ======================================================================
 @ sub_020FCD50  [arm]  addr=0x020FCD50 size=0x19C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020FCD50, msg_alloc_slot, msg_load_pack, sub_020B8D48, sub_0207D4F4, sub_020F6058, sub_020B7EE0, sub_020797EC
+@   - Calls: sub_020FCD50, msg_alloc_slot, msg_load_pack, sub_020B8D48, gfx_draw_clipped, sub_020F6058, sub_020B7EE0, sub_020797EC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020FCD50:
@@ -1409,7 +1409,7 @@ sub_020FCD50:
     mov      r1, r4                   @ 020FCDDC 0410a0e1
     mov      r2, r7                   @ 020FCDE0 0720a0e1
     mov      r3, r7                   @ 020FCDE4 0730a0e1
-    bl       sub_0207D4F4             @ 020FCDE8 c101feeb
+    bl       gfx_draw_clipped         @ 020FCDE8 c101feeb
     str      sb, [sp]                 @ 020FCDEC 00908de5
     str      sb, [sp, #4]             @ 020FCDF0 04908de5
     str      r7, [sp, #8]             @ 020FCDF4 08708de5
@@ -1417,7 +1417,7 @@ sub_020FCD50:
     mov      r1, r4                   @ 020FCDFC 0410a0e1
     mov      r2, r7                   @ 020FCE00 0720a0e1
     mov      r3, r7                   @ 020FCE04 0730a0e1
-    bl       sub_0207D4F4             @ 020FCE08 b901feeb
+    bl       gfx_draw_clipped         @ 020FCE08 b901feeb
     str      sb, [sp]                 @ 020FCE0C 00908de5
     str      sb, [sp, #4]             @ 020FCE10 04908de5
     mov      r8, #3                   @ 020FCE14 0380a0e3
@@ -1426,7 +1426,7 @@ sub_020FCD50:
     mov      r1, r8                   @ 020FCE20 0810a0e1
     mov      r2, r7                   @ 020FCE24 0720a0e1
     mov      r3, r7                   @ 020FCE28 0730a0e1
-    bl       sub_0207D4F4             @ 020FCE2C b001feeb
+    bl       gfx_draw_clipped         @ 020FCE2C b001feeb
     str      sb, [sp]                 @ 020FCE30 00908de5
     str      sb, [sp, #4]             @ 020FCE34 04908de5
     mov      r1, r8                   @ 020FCE38 0810a0e1
@@ -1434,7 +1434,7 @@ sub_020FCD50:
     mov      r2, r7                   @ 020FCE40 0720a0e1
     mov      r3, r7                   @ 020FCE44 0730a0e1
     str      r7, [sp, #8]             @ 020FCE48 08708de5
-    bl       sub_0207D4F4             @ 020FCE4C a801feeb
+    bl       gfx_draw_clipped         @ 020FCE4C a801feeb
     mov      r8, #2                   @ 020FCE50 0280a0e3
     mov      r0, r8                   @ 020FCE54 0800a0e1
     bl       sub_020F6058             @ 020FCE58 7ee4ffeb
@@ -1538,16 +1538,16 @@ loc_020FCF18:
     bl       sub_020B8D78             @ 020FCFB8 6eeffeeb
     mov      r5, r0                   @ 020FCFBC 0050a0e1
     rsb      r0, r7, #0x12c           @ 020FCFC0 4b0f67e2
-    bl       sub_020AD0DC             @ 020FCFC4 44c0feeb
+    bl       event_flag_test          @ 020FCFC4 44c0feeb
     cmp      r0, #0                   @ 020FCFC8 000050e3
     bne      loc_020FCFF4             @ 020FCFCC 0800001a
     ldr      r4, [pc, #0x7c]          @ 020FCFD0 7c409fe5
     mov      r0, r4                   @ 020FCFD4 0400a0e1
-    bl       sub_020AD0DC             @ 020FCFD8 3fc0feeb
+    bl       event_flag_test          @ 020FCFD8 3fc0feeb
     cmp      r0, #0                   @ 020FCFDC 000050e3
     bne      loc_020FCFF4             @ 020FCFE0 0300001a
     add      r0, r4, #0xbc0           @ 020FCFE4 2f0d84e2
-    bl       sub_020AD0DC             @ 020FCFE8 3bc0feeb
+    bl       event_flag_test          @ 020FCFE8 3bc0feeb
     cmp      r0, #0                   @ 020FCFEC 000050e3
     beq      loc_020FCFF8             @ 020FCFF0 0000000a
 loc_020FCFF4:
@@ -1749,7 +1749,7 @@ loc_020FD264:
 @ ======================================================================
 @ sub_020FD27C  [arm]  addr=0x020FD27C size=0x158  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0207A3C0, thunk_0207A3F0, thunk_020F60B4, sub_020B8B0C, sub_0207D4F4
+@   - Calls: thunk_0207A3C0, thunk_0207A3F0, thunk_020F60B4, sub_020B8B0C, gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020FD27C:
@@ -1833,7 +1833,7 @@ loc_020FD36C:
     mov      r2, r7                   @ 020FD39C 0720a0e1
     mov      r3, r7                   @ 020FD3A0 0730a0e1
     str      r7, [sp, #8]             @ 020FD3A4 08708de5
-    bl       sub_0207D4F4             @ 020FD3A8 5100feeb
+    bl       gfx_draw_clipped         @ 020FD3A8 5100feeb
     str      r8, [sp]                 @ 020FD3AC 00808de5
     str      r8, [sp, #4]             @ 020FD3B0 04808de5
     mov      r0, r6                   @ 020FD3B4 0600a0e1
@@ -1841,7 +1841,7 @@ loc_020FD36C:
     mov      r2, r7                   @ 020FD3BC 0720a0e1
     mov      r3, r7                   @ 020FD3C0 0730a0e1
     str      r7, [sp, #8]             @ 020FD3C4 08708de5
-    bl       sub_0207D4F4             @ 020FD3C8 4900feeb
+    bl       gfx_draw_clipped         @ 020FD3C8 4900feeb
     mov      sb, r7                   @ 020FD3CC 0790a0e1
     mvn      r6, #0                   @ 020FD3D0 0060e0e3
 
@@ -2603,7 +2603,7 @@ loc_020FDCF0:
 @ ======================================================================
 @ sub_020FDD3C  [arm]  addr=0x020FDD3C size=0xA4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020FDEC4, thunk_02104078, sub_020BAAB4, sub_0207915C, sub_02079118, task_get_current
+@   - Calls: sub_020FDEC4, thunk_02104078, sub_020BAAB4, task_find_by_id, sub_02079118, task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020FDD3C:
@@ -2643,7 +2643,7 @@ loc_020FDDA4:
     ldr      r0, [r0]                 @ 020FDDB4 000090e5
     cmp      r0, #0                   @ 020FDDB8 000050e3
     beq      loc_020FDDCC             @ 020FDDBC 0200000a
-    bl       sub_0207915C             @ 020FDDC0 e5ecfdeb
+    bl       task_find_by_id          @ 020FDDC0 e5ecfdeb
     bl       sub_02079118             @ 020FDDC4 d3ecfdeb
     pop      {r4, pc}                 @ 020FDDC8 1080bde8
 loc_020FDDCC:
@@ -6263,7 +6263,7 @@ loc_02100B0C:
 @ ======================================================================
 @ sub_02100B88  [arm]  addr=0x02100B88 size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02100E78, sub_020BAAB4, sub_0207915C, sub_02079118, task_get_current
+@   - Calls: sub_02100E78, sub_020BAAB4, task_find_by_id, sub_02079118, task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02100B88:
@@ -6291,7 +6291,7 @@ loc_02100BC4:
     ldr      r0, [r0]                 @ 02100BD4 000090e5
     cmp      r0, #0                   @ 02100BD8 000050e3
     beq      loc_02100BEC             @ 02100BDC 0200000a
-    bl       sub_0207915C             @ 02100BE0 5de1fdeb
+    bl       task_find_by_id          @ 02100BE0 5de1fdeb
     bl       sub_02079118             @ 02100BE4 4be1fdeb
     pop      {r4, pc}                 @ 02100BE8 1080bde8
 loc_02100BEC:
@@ -7542,7 +7542,7 @@ loc_02101AE0:
 @ ======================================================================
 @ sub_02101B5C  [arm]  addr=0x02101B5C size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02101E20, sub_020BAAB4, sub_0207915C, sub_02079118, task_get_current
+@   - Calls: sub_02101E20, sub_020BAAB4, task_find_by_id, sub_02079118, task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02101B5C:
@@ -7570,7 +7570,7 @@ loc_02101B98:
     ldr      r0, [r0]                 @ 02101BA8 000090e5
     cmp      r0, #0                   @ 02101BAC 000050e3
     beq      loc_02101BC0             @ 02101BB0 0200000a
-    bl       sub_0207915C             @ 02101BB4 68ddfdeb
+    bl       task_find_by_id          @ 02101BB4 68ddfdeb
     bl       sub_02079118             @ 02101BB8 56ddfdeb
     pop      {r4, pc}                 @ 02101BBC 1080bde8
 loc_02101BC0:
@@ -8823,7 +8823,7 @@ loc_02102A3C:
 @ ======================================================================
 @ sub_02102AB8  [arm]  addr=0x02102AB8 size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02102D8C, sub_020BAAB4, sub_0207915C, sub_02079118, task_get_current
+@   - Calls: sub_02102D8C, sub_020BAAB4, task_find_by_id, sub_02079118, task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02102AB8:
@@ -8851,7 +8851,7 @@ loc_02102AF4:
     ldr      r0, [r0]                 @ 02102B04 000090e5
     cmp      r0, #0                   @ 02102B08 000050e3
     beq      loc_02102B1C             @ 02102B0C 0200000a
-    bl       sub_0207915C             @ 02102B10 91d9fdeb
+    bl       task_find_by_id          @ 02102B10 91d9fdeb
     bl       sub_02079118             @ 02102B14 7fd9fdeb
     pop      {r4, pc}                 @ 02102B18 1080bde8
 loc_02102B1C:
@@ -9902,7 +9902,7 @@ loc_0210376C:
 @ ======================================================================
 @ sub_021037DC  [arm]  addr=0x021037DC size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020BAAB4, sub_0207915C, sub_02079118, task_get_current
+@   - Calls: sub_020BAAB4, task_find_by_id, sub_02079118, task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_021037DC:
@@ -9915,7 +9915,7 @@ sub_021037DC:
     ldr      r0, [r0]                 @ 021037F0 000090e5
     cmp      r0, #0                   @ 021037F4 000050e3
     beq      loc_02103808             @ 021037F8 0200000a
-    bl       sub_0207915C             @ 021037FC 56d6fdeb
+    bl       task_find_by_id          @ 021037FC 56d6fdeb
     bl       sub_02079118             @ 02103800 44d6fdeb
     pop      {r3, pc}                 @ 02103804 0880bde8
 loc_02103808:
@@ -10891,7 +10891,7 @@ loc_0210437C:
 @ ======================================================================
 @ sub_021043D8  [arm]  addr=0x021043D8 size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020BAAB4, sub_0207915C, sub_02079118, task_get_current
+@   - Calls: sub_020BAAB4, task_find_by_id, sub_02079118, task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_021043D8:
@@ -10904,7 +10904,7 @@ sub_021043D8:
     ldr      r0, [r0]                 @ 021043EC 000090e5
     cmp      r0, #0                   @ 021043F0 000050e3
     beq      loc_02104404             @ 021043F4 0200000a
-    bl       sub_0207915C             @ 021043F8 57d3fdeb
+    bl       task_find_by_id          @ 021043F8 57d3fdeb
     bl       sub_02079118             @ 021043FC 45d3fdeb
     pop      {r3, pc}                 @ 02104400 0880bde8
 loc_02104404:
@@ -11311,7 +11311,7 @@ sub_021048A8:
 @ ======================================================================
 @ sub_021048EC  [arm]  addr=0x021048EC size=0xC0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207D4F4
+@   - Calls: gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_021048EC:
@@ -11349,7 +11349,7 @@ sub_021048EC:
     ldr      r1, [sb, #0x24]          @ 02104964 241099e5
     asr      r2, r2, #0x10            @ 02104968 4228a0e1
     asr      r3, r3, #0x10            @ 0210496C 4338a0e1
-    bl       sub_0207D4F4             @ 02104970 dfe2fdeb
+    bl       gfx_draw_clipped         @ 02104970 dfe2fdeb
     str      r6, [sp]                 @ 02104974 00608de5
     str      r5, [sp, #4]             @ 02104978 04508de5
     str      r4, [sp, #8]             @ 0210497C 08408de5
@@ -11360,7 +11360,7 @@ sub_021048EC:
     sub      r1, r1, #1               @ 02104990 011041e2
     asr      r2, r2, #0x10            @ 02104994 4228a0e1
     asr      r3, r3, #0x10            @ 02104998 4338a0e1
-    bl       sub_0207D4F4             @ 0210499C d4e2fdeb
+    bl       gfx_draw_clipped         @ 0210499C d4e2fdeb
     add      sp, sp, #0xc             @ 021049A0 0cd08de2
     pop      {r4, r5, r6, r7, r8, sb, pc} @ 021049A4 f083bde8
     .word    0xE92D000F          @ 021049A8
@@ -12093,7 +12093,7 @@ loc_02105320:
 @ ======================================================================
 @ sub_02105368  [arm]  addr=0x02105368 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020BBA1C, sub_0207915C, sub_02079118, task_get_current
+@   - Calls: sub_020BBA1C, task_find_by_id, sub_02079118, task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02105368:
@@ -12107,7 +12107,7 @@ sub_02105368:
     ldr      r0, [r0]                 @ 02105380 000090e5
     cmp      r0, #0                   @ 02105384 000050e3
     beq      loc_02105398             @ 02105388 0200000a
-    bl       sub_0207915C             @ 0210538C 72cffdeb
+    bl       task_find_by_id          @ 0210538C 72cffdeb
     bl       sub_02079118             @ 02105390 60cffdeb
     pop      {r3, pc}                 @ 02105394 0880bde8
 loc_02105398:
@@ -12141,7 +12141,7 @@ loc_021053C4:
 @ ======================================================================
 @ sub_021053D8  [arm]  addr=0x021053D8 size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_021053D8:
@@ -12152,7 +12152,7 @@ sub_021053D8:
     cmp      r0, #0                   @ 021053E4 000050e3
     moveq    r0, #0                   @ 021053E8 0000a003
     popeq    {r3, pc}                 @ 021053EC 0880bd08
-    bl       sub_0207915C             @ 021053F0 59cffdeb
+    bl       task_find_by_id          @ 021053F0 59cffdeb
     pop      {r3, pc}                 @ 021053F4 0880bde8
     .word    0x0223BB60          @ 021053F8
     .word    0xE3A01000          @ 021053FC
@@ -13423,7 +13423,7 @@ loc_02106348:
 @ ======================================================================
 @ sub_02106358  [arm]  addr=0x02106358 size=0x100  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0208AFC0, sub_0207B7B0, sub_0207D4F4, alloc_count_dec, heap_free
+@   - Calls: sub_0208AFC0, sub_0207B7B0, gfx_draw_clipped, alloc_count_dec, heap_free
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02106358:
@@ -13456,7 +13456,7 @@ loc_02106388:
     mov      r0, r5                   @ 021063B8 0500a0e1
     mov      r2, r5                   @ 021063BC 0520a0e1
     mov      r3, r5                   @ 021063C0 0530a0e1
-    bl       sub_0207D4F4             @ 021063C4 4adcfdeb
+    bl       gfx_draw_clipped         @ 021063C4 4adcfdeb
 loc_021063C8:
     ldr      r0, [r4]                 @ 021063C8 000094e5
     tst      r0, #2                   @ 021063CC 020010e3
@@ -13484,7 +13484,7 @@ loc_021063EC:
     mov      r0, r6                   @ 02106420 0600a0e1
     mov      r2, r5                   @ 02106424 0520a0e1
     mov      r3, r5                   @ 02106428 0530a0e1
-    bl       sub_0207D4F4             @ 0210642C 30dcfdeb
+    bl       gfx_draw_clipped         @ 0210642C 30dcfdeb
 loc_02106430:
     cmp      r4, #0                   @ 02106430 000054e3
     beq      loc_0210643C             @ 02106434 0000000a
@@ -13867,7 +13867,7 @@ msg_free_slot:
 @ ======================================================================
 @ sub_02106750  [arm]  addr=0x02106750 size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02106750:
@@ -13878,7 +13878,7 @@ sub_02106750:
     cmp      r0, #0                   @ 0210675C 000050e3
     moveq    r0, #0                   @ 02106760 0000a003
     popeq    {r3, pc}                 @ 02106764 0880bd08
-    bl       sub_0207915C             @ 02106768 7bcafdeb
+    bl       task_find_by_id          @ 02106768 7bcafdeb
     pop      {r3, pc}                 @ 0210676C 0880bde8
     .word    0x0223BB64          @ 02106770
 
@@ -14397,7 +14397,7 @@ loc_02106C8C:
 @ ======================================================================
 @ sub_02106CDC  [arm]  addr=0x02106CDC size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02106CDC:
@@ -14408,7 +14408,7 @@ sub_02106CDC:
     cmp      r0, #0                   @ 02106CE8 000050e3
     moveq    r0, #0                   @ 02106CEC 0000a003
     popeq    {r3, pc}                 @ 02106CF0 0880bd08
-    bl       sub_0207915C             @ 02106CF4 18c9fdeb
+    bl       task_find_by_id          @ 02106CF4 18c9fdeb
     pop      {r3, pc}                 @ 02106CF8 0880bde8
     .word    0x0223BB68          @ 02106CFC
     .word    0xE3510023          @ 02106D00

@@ -134,7 +134,7 @@ loc_02255D9C:
     ldr      r0, [r0, #8]             @ 02255DB4 080090e5
     bl       #0x20ad4c0               @ 02255DB8 c05df9eb
     mov      r0, #0x9b                @ 02255DBC 9b00a0e3
-    bl       sub_020AD0DC             @ 02255DC0 c55cf9eb
+    bl       event_flag_test          @ 02255DC0 c55cf9eb
     cmp      r0, #0                   @ 02255DC4 000050e3
     mov      r1, #0x10                @ 02255DC8 1010a0e3
     beq      loc_02255DD8             @ 02255DCC 0100000a
@@ -6122,7 +6122,7 @@ sub_0225A074:
     ldr      r1, [sl, #0x30]          @ 0225A100 30109ae5
     mov      r2, r8                   @ 0225A104 0820a0e1
     mov      r3, r8                   @ 0225A108 0830a0e1
-    bl       sub_0207D4F4             @ 0225A10C f88cf8eb
+    bl       gfx_draw_clipped         @ 0225A10C f88cf8eb
     mov      r7, #0x76                @ 0225A110 7670a0e3
     mov      r0, r7                   @ 0225A114 0700a0e1
     bl       thunk_02088128           @ 0225A118 02b8f8eb
@@ -6411,7 +6411,7 @@ loc_0225A404:
     ldr      r1, [sb, #0x30]          @ 0225A460 301099e5
     mov      r2, r4                   @ 0225A464 0420a0e1
     mov      r3, r4                   @ 0225A468 0430a0e1
-    bl       sub_0207D4F4             @ 0225A46C 208cf8eb
+    bl       gfx_draw_clipped         @ 0225A46C 208cf8eb
     add      sp, sp, #0xc             @ 0225A470 0cd08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 0225A474 f887bde8
 

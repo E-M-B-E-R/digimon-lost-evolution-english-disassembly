@@ -5120,14 +5120,14 @@ thunk_020357F8:
 @ ======================================================================
 @ timer_02035804  [arm]  addr=0x02035804 size=0x34  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, thunk_02023F00
+@   - Calls: os_get_tick, thunk_02023F00
 @   - Called from 8 known site(s)
 @ ======================================================================
 timer_02035804:
     .arm
     push     {r4, lr}                 @ 02035804 10402de9
     mov      r4, r0                   @ 02035808 0040a0e1
-    bl       timer_02006A3C           @ 0203580C 8a44ffeb
+    bl       os_get_tick              @ 0203580C 8a44ffeb
     lsl      r1, r1, #6               @ 02035810 0113a0e1
     orr      r1, r1, r0, lsr #26      @ 02035814 201d81e1
     ldr      r2, [pc, #0x14]          @ 02035818 14209fe5
@@ -5218,13 +5218,13 @@ thunk_020358B0:
 @ ======================================================================
 @ timer_020358B4  [arm]  addr=0x020358B4 size=0x28  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, thunk_02023F00
+@   - Calls: os_get_tick, thunk_02023F00
 @   - Called from 42 known site(s)
 @ ======================================================================
 timer_020358B4:
     .arm
     push     {r3, lr}                 @ 020358B4 08402de9
-    bl       timer_02006A3C           @ 020358B8 5f44ffeb
+    bl       os_get_tick              @ 020358B8 5f44ffeb
     lsl      r1, r1, #6               @ 020358BC 0113a0e1
     orr      r1, r1, r0, lsr #26      @ 020358C0 201d81e1
     ldr      r2, [pc, #0xc]           @ 020358C4 0c209fe5

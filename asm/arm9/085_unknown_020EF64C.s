@@ -5,7 +5,7 @@
 @ ======================================================================
 @ sub_020EF64C  [arm]  addr=0x020EF64C size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020EF64C:
@@ -16,7 +16,7 @@ sub_020EF64C:
     cmp      r0, #0                   @ 020EF658 000050e3
     moveq    r0, #0                   @ 020EF65C 0000a003
     popeq    {r3, pc}                 @ 020EF660 0880bd08
-    bl       sub_0207915C             @ 020EF664 bc26feeb
+    bl       task_find_by_id          @ 020EF664 bc26feeb
     pop      {r3, pc}                 @ 020EF668 0880bde8
 
 @ ======================================================================

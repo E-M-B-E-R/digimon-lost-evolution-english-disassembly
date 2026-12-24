@@ -5,7 +5,7 @@
 @ ======================================================================
 @ sub_020B90EC  [arm]  addr=0x020B90EC size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C, sub_02079118, task_get_current
+@   - Calls: task_find_by_id, sub_02079118, task_get_current
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020B90EC:
@@ -15,7 +15,7 @@ sub_020B90EC:
     ldr      r0, [r4, #4]             @ 020B90F4 040094e5
     cmp      r0, #0                   @ 020B90F8 000050e3
     beq      loc_020B9114             @ 020B90FC 0400000a
-    bl       sub_0207915C             @ 020B9100 1500ffeb
+    bl       task_find_by_id          @ 020B9100 1500ffeb
     bl       sub_02079118             @ 020B9104 0300ffeb
     mov      r0, #0                   @ 020B9108 0000a0e3
     str      r0, [r4, #4]             @ 020B910C 040084e5
@@ -167,7 +167,7 @@ sub_020B9254:
 @ ======================================================================
 @ sub_020B9298  [arm]  addr=0x020B9298 size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AD0DC
+@   - Calls: event_flag_test
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020B9298:
@@ -175,7 +175,7 @@ sub_020B9298:
     push     {r4, lr}                 @ 020B9298 10402de9
     ldr      r0, [pc, #0x14]          @ 020B929C 14009fe5
     mov      r4, #0                   @ 020B92A0 0040a0e3
-    bl       sub_020AD0DC             @ 020B92A4 8ccfffeb
+    bl       event_flag_test          @ 020B92A4 8ccfffeb
     cmp      r0, #1                   @ 020B92A8 010050e3
     moveq    r4, #1                   @ 020B92AC 0140a003
     mov      r0, r4                   @ 020B92B0 0400a0e1
@@ -213,7 +213,7 @@ sub_020B92BC:
 @ ======================================================================
 @ sub_020B9308  [arm]  addr=0x020B9308 size=0x1C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C, sub_02079118
+@   - Calls: task_find_by_id, sub_02079118
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020B9308:
@@ -221,7 +221,7 @@ sub_020B9308:
     push     {r3, lr}                 @ 020B9308 08402de9
     ldr      r0, [pc, #0xc]           @ 020B930C 0c009fe5
     ldr      r0, [r0]                 @ 020B9310 000090e5
-    bl       sub_0207915C             @ 020B9314 90fffeeb
+    bl       task_find_by_id          @ 020B9314 90fffeeb
     bl       sub_02079118             @ 020B9318 7efffeeb
     pop      {r3, pc}                 @ 020B931C 0880bde8
     .word    0x0223AC88          @ 020B9320
@@ -1996,7 +1996,7 @@ sub_020BA8A4:
 @ ======================================================================
 @ sub_020BA8D8  [arm]  addr=0x020BA8D8 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C, sub_02079118
+@   - Calls: task_find_by_id, sub_02079118
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BA8D8:
@@ -2005,7 +2005,7 @@ sub_020BA8D8:
     ldr      r1, [pc, #0x28]          @ 020BA8DC 28109fe5
     mov      r4, r0                   @ 020BA8E0 0040a0e1
     ldr      r0, [r1]                 @ 020BA8E4 000091e5
-    bl       sub_0207915C             @ 020BA8E8 1bfafeeb
+    bl       task_find_by_id          @ 020BA8E8 1bfafeeb
     cmp      r4, #0                   @ 020BA8EC 000054e3
     ldrne    r0, [pc, #0x18]          @ 020BA8F0 18009f15
     ldrne    r1, [r0, #0x2c]          @ 020BA8F4 2c109015

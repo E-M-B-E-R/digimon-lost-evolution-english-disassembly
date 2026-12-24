@@ -76,13 +76,13 @@ cache_mpu_0208D5C8:
 @ ======================================================================
 @ sub_0208D648  [arm]  addr=0x0208D648 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_0208D648:
     .arm
     push     {r3, lr}                 @ 0208D648 08402de9
-    bl       sub_0207915C             @ 0208D64C c2aeffeb
+    bl       task_find_by_id          @ 0208D64C c2aeffeb
     cmp      r0, #0                   @ 0208D650 000050e3
     popeq    {r3, pc}                 @ 0208D654 0880bd08
     ldr      r2, [r0, #0x1c]          @ 0208D658 1c2090e5
@@ -97,13 +97,13 @@ sub_0208D648:
 @ ======================================================================
 @ sub_0208D678  [arm]  addr=0x0208D678 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0208D678:
     .arm
     push     {r3, lr}                 @ 0208D678 08402de9
-    bl       sub_0207915C             @ 0208D67C b6aeffeb
+    bl       task_find_by_id          @ 0208D67C b6aeffeb
     cmp      r0, #0                   @ 0208D680 000050e3
     beq      loc_0208D698             @ 0208D684 0300000a
     ldr      r1, [r0, #0x1c]          @ 0208D688 1c1090e5
@@ -121,13 +121,13 @@ loc_0208D6A0:
 @ ======================================================================
 @ sub_0208D6AC  [arm]  addr=0x0208D6AC size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0208D6AC:
     .arm
     push     {r3, lr}                 @ 0208D6AC 08402de9
-    bl       sub_0207915C             @ 0208D6B0 a9aeffeb
+    bl       task_find_by_id          @ 0208D6B0 a9aeffeb
     cmp      r0, #0                   @ 0208D6B4 000050e3
     beq      loc_0208D6CC             @ 0208D6B8 0300000a
     ldr      r2, [r0, #0x1c]          @ 0208D6BC 1c2090e5
@@ -148,13 +148,13 @@ loc_0208D6D4:
 @ ======================================================================
 @ sub_0208D6EC  [arm]  addr=0x0208D6EC size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0208D6EC:
     .arm
     push     {r3, lr}                 @ 0208D6EC 08402de9
-    bl       sub_0207915C             @ 0208D6F0 99aeffeb
+    bl       task_find_by_id          @ 0208D6F0 99aeffeb
     cmp      r0, #0                   @ 0208D6F4 000050e3
     beq      loc_0208D70C             @ 0208D6F8 0300000a
     ldr      r2, [r0, #0x1c]          @ 0208D6FC 1c2090e5
@@ -175,13 +175,13 @@ loc_0208D714:
 @ ======================================================================
 @ sub_0208D72C  [arm]  addr=0x0208D72C size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0208D72C:
     .arm
     push     {r3, lr}                 @ 0208D72C 08402de9
-    bl       sub_0207915C             @ 0208D730 89aeffeb
+    bl       task_find_by_id          @ 0208D730 89aeffeb
     cmp      r0, #0                   @ 0208D734 000050e3
     popeq    {r3, pc}                 @ 0208D738 0880bd08
     ldr      r2, [r0, #0x1c]          @ 0208D73C 1c2090e5
@@ -2145,7 +2145,7 @@ sub_0208ED1C:
 @ ======================================================================
 @ sub_0208ED34  [arm]  addr=0x0208ED34 size=0x400  category=unknown
 @   - Contains a loop
-@   - Calls: sub_0207D4F4, sub_0208D648, sub_0208DECC, sub_0208E000
+@   - Calls: gfx_draw_clipped, sub_0208D648, sub_0208DECC, sub_0208E000
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0208ED34:
@@ -2183,7 +2183,7 @@ loc_0208ED68:
     ldr      r1, [r1, #0x48]          @ 0208EDA8 481091e5
     mov      r2, sl                   @ 0208EDAC 0a20a0e1
     mov      r3, sl                   @ 0208EDB0 0a30a0e1
-    bl       sub_0207D4F4             @ 0208EDB4 ceb9ffeb
+    bl       gfx_draw_clipped         @ 0208EDB4 ceb9ffeb
     mov      r0, #0x40                @ 0208EDB8 4000a0e3
     str      r0, [sp]                 @ 0208EDBC 00008de5
     mov      r0, #0x20                @ 0208EDC0 2000a0e3
@@ -2194,7 +2194,7 @@ loc_0208ED68:
     ldr      r1, [r1, #0x4c]          @ 0208EDD4 4c1091e5
     mov      r2, sl                   @ 0208EDD8 0a20a0e1
     mov      r3, sl                   @ 0208EDDC 0a30a0e1
-    bl       sub_0207D4F4             @ 0208EDE0 c3b9ffeb
+    bl       gfx_draw_clipped         @ 0208EDE0 c3b9ffeb
     strb     sl, [r4, #0x436]         @ 0208EDE4 36a4c4e5
     strh     r6, [r5, #0x34]          @ 0208EDE8 b463c5e1
     ldr      r0, [r4, #0x410]         @ 0208EDEC 100494e5
@@ -2450,7 +2450,7 @@ sub_0208F134:
 @ ======================================================================
 @ sub_0208F194  [arm]  addr=0x0208F194 size=0x164  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_02089218, sub_020CA888, sub_0207D4F4, mi_cpu_copy8
+@   - Calls: sub_020892D0, sub_02089218, sub_020CA888, gfx_draw_clipped, mi_cpu_copy8
 @   - Called from 6 known site(s)
 @ ======================================================================
 sub_0208F194:
@@ -2505,7 +2505,7 @@ loc_0208F210:
     stmib    sp, {r4, r6}             @ 0208F24C 50008de9
     ldrsh    r3, [r1, #0x12]          @ 0208F250 f231d1e1
     ldm      r1, {r0, r1}             @ 0208F254 030091e8
-    bl       sub_0207D4F4             @ 0208F258 a5b8ffeb
+    bl       gfx_draw_clipped         @ 0208F258 a5b8ffeb
     ldr      r0, [r7]                 @ 0208F25C 000097e5
     ldr      r2, [r0, #0x1c]          @ 0208F260 1c2090e5
     ldmib    r2, {r0, r1}             @ 0208F264 030092e9
@@ -2517,7 +2517,7 @@ loc_0208F210:
     ldr      r0, [r2]                 @ 0208F27C 000092e5
     ldr      r1, [r2, #8]             @ 0208F280 081092e5
     mov      r2, r6                   @ 0208F284 0620a0e1
-    bl       sub_0207D4F4             @ 0208F288 99b8ffeb
+    bl       gfx_draw_clipped         @ 0208F288 99b8ffeb
 loc_0208F28C:
     ldr      r1, [pc, #0x60]          @ 0208F28C 60109fe5
     mov      r2, #0                   @ 0208F290 0020a0e3
@@ -2854,7 +2854,7 @@ loc_0208F5F8:
 @ ======================================================================
 @ sub_0208F6B4  [arm]  addr=0x0208F6B4 size=0x13C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_02089218, sub_020CA888, sub_0207D4F4, alloc_count_dec, heap_free, resource_ref_release
+@   - Calls: sub_020892D0, sub_02089218, sub_020CA888, gfx_draw_clipped, alloc_count_dec, heap_free, resource_ref_release
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0208F6B4:
@@ -2907,7 +2907,7 @@ loc_0208F728:
     stmib    sp, {r4, r6}             @ 0208F764 50008de9
     ldrsh    r3, [r1, #0x12]          @ 0208F768 f231d1e1
     ldm      r1, {r0, r1}             @ 0208F76C 030091e8
-    bl       sub_0207D4F4             @ 0208F770 5fb7ffeb
+    bl       gfx_draw_clipped         @ 0208F770 5fb7ffeb
     ldr      r0, [r7]                 @ 0208F774 000097e5
     ldr      r2, [r0, #0x1c]          @ 0208F778 1c2090e5
     ldmib    r2, {r0, r1}             @ 0208F77C 030092e9
@@ -2919,7 +2919,7 @@ loc_0208F728:
     ldr      r0, [r2]                 @ 0208F794 000092e5
     ldr      r1, [r2, #8]             @ 0208F798 081092e5
     mov      r2, r6                   @ 0208F79C 0620a0e1
-    bl       sub_0207D4F4             @ 0208F7A0 53b7ffeb
+    bl       gfx_draw_clipped         @ 0208F7A0 53b7ffeb
 loc_0208F7A4:
     ldr      r0, [pc, #0x3c]          @ 0208F7A4 3c009fe5
     ldr      r0, [r0]                 @ 0208F7A8 000090e5

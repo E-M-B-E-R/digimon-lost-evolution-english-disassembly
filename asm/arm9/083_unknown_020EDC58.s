@@ -450,7 +450,7 @@ sub_020EE020:
 @ ======================================================================
 @ sub_020EE034  [arm]  addr=0x020EE034 size=0x74  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: obj_destroy, sub_020EE034, sub_0207B7B0, sub_0207D4F4
+@   - Calls: obj_destroy, sub_020EE034, sub_0207B7B0, gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020EE034:
@@ -481,7 +481,7 @@ loc_020EE050:
     ldr      r1, [r4, #0x20]          @ 020EE08C 201094e5
     mov      r2, r5                   @ 020EE090 0520a0e1
     mov      r3, r5                   @ 020EE094 0530a0e1
-    bl       sub_0207D4F4             @ 020EE098 153dfeeb
+    bl       gfx_draw_clipped         @ 020EE098 153dfeeb
     mov      r0, #1                   @ 020EE09C 0100a0e3
     add      sp, sp, #0xc             @ 020EE0A0 0cd08de2
     pop      {r3, r4, r5, r6, pc}     @ 020EE0A4 7880bde8
@@ -567,7 +567,7 @@ loc_020EE160:
 @ ======================================================================
 @ sub_020EE1AC  [arm]  addr=0x020EE1AC size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020EE1AC:
@@ -578,7 +578,7 @@ sub_020EE1AC:
     cmp      r0, #0                   @ 020EE1B8 000050e3
     moveq    r0, #0                   @ 020EE1BC 0000a003
     popeq    {r3, pc}                 @ 020EE1C0 0880bd08
-    bl       sub_0207915C             @ 020EE1C4 e42bfeeb
+    bl       task_find_by_id          @ 020EE1C4 e42bfeeb
     pop      {r3, pc}                 @ 020EE1C8 0880bde8
 
 @ ======================================================================
@@ -1027,7 +1027,7 @@ loc_020EE5C0:
 @ ======================================================================
 @ sub_020EE64C  [arm]  addr=0x020EE64C size=0xBC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020EEA84, sub_020F8F1C, sub_02089218, sub_0207B7B0, sub_0207D4F4, msg_free_slot, alloc_count_dec, heap_free ...
+@   - Calls: sub_020EEA84, sub_020F8F1C, sub_02089218, sub_0207B7B0, gfx_draw_clipped, msg_free_slot, alloc_count_dec, heap_free ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020EE64C:
@@ -1058,7 +1058,7 @@ sub_020EE64C:
     ldrsh    r3, [r4, #0x26]          @ 020EE6A8 f632d4e1
     ldr      r0, [r4, #0x1c]          @ 020EE6AC 1c0094e5
     ldr      r1, [r4, #0x20]          @ 020EE6B0 201094e5
-    bl       sub_0207D4F4             @ 020EE6B4 8e3bfeeb
+    bl       gfx_draw_clipped         @ 020EE6B4 8e3bfeeb
     ldr      r0, [r4, #0x34]          @ 020EE6B8 340094e5
     tst      r0, #0x10                @ 020EE6BC 100010e3
     beq      loc_020EE6CC             @ 020EE6C0 0100000a

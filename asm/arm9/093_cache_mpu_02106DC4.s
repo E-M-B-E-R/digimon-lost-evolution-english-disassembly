@@ -2114,7 +2114,7 @@ loc_0210886C:
 @ ======================================================================
 @ sub_02108898  [arm]  addr=0x02108898 size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02108898:
@@ -2125,7 +2125,7 @@ sub_02108898:
     cmp      r0, #0                   @ 021088A4 000050e3
     moveq    r0, #0                   @ 021088A8 0000a003
     popeq    {r3, pc}                 @ 021088AC 0880bd08
-    bl       sub_0207915C             @ 021088B0 29c2fdeb
+    bl       task_find_by_id          @ 021088B0 29c2fdeb
     pop      {r3, pc}                 @ 021088B4 0880bde8
     .word    0x0223BB6C          @ 021088B8
     .thumb

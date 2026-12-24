@@ -7546,7 +7546,7 @@ loc_02086A1C:
 @ ======================================================================
 @ sub_02086A3C  [arm]  addr=0x02086A3C size=0x23C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0208687C, sub_02079380, sub_020289E0, sub_02079B40, gx3d_02086EF8, sub_020871CC, sub_020868B4
+@   - Calls: sub_0208687C, sub_02079380, sub_020289E0, rect_clip, gx3d_02086EF8, sub_020871CC, sub_020868B4
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02086A3C:
@@ -7653,7 +7653,7 @@ loc_02086B18:
     strh     r1, [r2, #6]             @ 02086BC4 b610c2e1
     add      r0, r4, #0x14            @ 02086BC8 140084e2
     ldm      r2, {r1, r2}             @ 02086BCC 060092e8
-    bl       sub_02079B40             @ 02086BD0 dacbffeb
+    bl       rect_clip                @ 02086BD0 dacbffeb
     ldrh     r0, [r4, #0x10]          @ 02086BD4 b001d4e1
     mov      r5, #0                   @ 02086BD8 0050a0e3
     cmp      r0, #0                   @ 02086BDC 000050e3

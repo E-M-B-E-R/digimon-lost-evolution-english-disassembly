@@ -2120,7 +2120,7 @@ loc_0225BE70:
     mov      r2, r3                   @ 0225BE80 0320a0e1
     ldrsh    r3, [sp, #0x12]          @ 0225BE84 f231dde1
     mov      r0, #1                   @ 0225BE88 0100a0e3
-    bl       sub_0207D4F4             @ 0225BE8C 9885f8eb
+    bl       gfx_draw_clipped         @ 0225BE8C 9885f8eb
 loc_0225BE90:
     add      sb, sb, #1               @ 0225BE90 019089e2
     cmp      sb, #0x3c                @ 0225BE94 3c0059e3
@@ -5014,7 +5014,7 @@ sub_0225E488:
     mov      r0, #1                   @ 0225E4AC 0100a0e3
     mov      r1, #3                   @ 0225E4B0 0310a0e3
     str      r2, [sp, #8]             @ 0225E4B4 08208de5
-    bl       sub_0207D4F4             @ 0225E4B8 0d7cf8eb
+    bl       gfx_draw_clipped         @ 0225E4B8 0d7cf8eb
     mov      r0, #0x62                @ 0225E4BC 6200a0e3
     bl       thunk_02088148           @ 0225E4C0 20a7f8eb
     mov      r0, #0x65                @ 0225E4C4 6500a0e3

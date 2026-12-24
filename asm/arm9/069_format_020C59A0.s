@@ -868,7 +868,7 @@ loc_020C64C4:
 @ ======================================================================
 @ sub_020C64D8  [arm]  addr=0x020C64D8 size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AD0DC, sub_020AE81C
+@   - Calls: event_flag_test, sub_020AE81C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C64D8:
@@ -876,7 +876,7 @@ sub_020C64D8:
     push     {r4, lr}                 @ 020C64D8 10402de9
     mov      r4, r0                   @ 020C64DC 0040a0e1
     ldr      r0, [pc, #0x30]          @ 020C64E0 30009fe5
-    bl       sub_020AD0DC             @ 020C64E4 fc9affeb
+    bl       event_flag_test          @ 020C64E4 fc9affeb
     cmp      r0, #0                   @ 020C64E8 000050e3
     ldreq    r1, [r4, #0x8c]          @ 020C64EC 8c109405
     ldreq    r0, [r1, #0x1d4]         @ 020C64F0 d4019105

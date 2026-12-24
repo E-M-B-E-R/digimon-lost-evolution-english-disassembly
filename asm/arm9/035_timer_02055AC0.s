@@ -5,7 +5,7 @@
 @ ======================================================================
 @ timer_02055AC0  [arm]  addr=0x02055AC0 size=0x58  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02054890, timer_02006A3C, timer_020557D8
+@   - Calls: timer_02054890, os_get_tick, timer_020557D8
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_02055AC0:
@@ -20,7 +20,7 @@ loc_02055AC8:
     beq      loc_02055B00             @ 02055AD8 0800000a
     cmp      r4, #0                   @ 02055ADC 000054e3
     bne      loc_02055B00             @ 02055AE0 0600001a
-    bl       timer_02006A3C           @ 02055AE4 d4c3feeb
+    bl       os_get_tick              @ 02055AE4 d4c3feeb
     lsr      r0, r0, #0x10            @ 02055AE8 2008a0e1
     orr      r0, r0, r1, lsl #16      @ 02055AEC 010880e1
     sub      r1, r0, fp               @ 02055AF0 0b1040e0
@@ -225,7 +225,7 @@ loc_02055CE0:
 @ ======================================================================
 @ timer_02055D04  [arm]  addr=0x02055D04 size=0x110  category=timer (inferred)
 @   - Contains a loop
-@   - Calls: timer_02054C9C, timer_02006A3C
+@   - Calls: timer_02054C9C, os_get_tick
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_02055D04:
@@ -297,7 +297,7 @@ loc_02055DD0:
     sub      r1, r1, r0               @ 02055DF8 001041e0
     strb     r3, [r2, #4]             @ 02055DFC 0430c2e5
     bl       timer_02054C9C           @ 02055E00 a5fbffeb
-    bl       timer_02006A3C           @ 02055E04 0cc3feeb
+    bl       os_get_tick              @ 02055E04 0cc3feeb
     lsr      r5, r0, #0x10            @ 02055E08 2058a0e1
     orr      r5, r5, r1, lsl #16      @ 02055E0C 015885e1
     b        loc_02055F64             @ 02055E10 530000ea

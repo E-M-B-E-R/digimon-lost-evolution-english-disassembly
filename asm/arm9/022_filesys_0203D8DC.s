@@ -572,7 +572,7 @@ loc_0203E088:
 @ ======================================================================
 @ sub_0203E120  [arm]  addr=0x0203E120 size=0x7C  category=unknown
 @   - References strings: "\updatepro\\sesskey\" | "\partnerid\" | "\final\"
-@   - Calls: sub_0203E19C, sub_0203B09C, sub_0203B0CC
+@   - Calls: sub_0203E19C, text_draw_cstr, sub_0203B0CC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0203E120:
@@ -585,7 +585,7 @@ sub_0203E120:
     cmp      r2, #0                   @ 0203E134 000052e3
     ble      sub_0203E19C             @ 0203E138 170000da
     ldr      r2, [pc, #0xb4]          @ 0203E13C b4209fe5 | string "\updatepro\\sesskey\"
-    bl       sub_0203B09C             @ 0203E140 d5f3ffeb
+    bl       text_draw_cstr           @ 0203E140 d5f3ffeb
     ldr      r2, [r4, #0x198]         @ 0203E144 982194e5
     mov      r0, r6                   @ 0203E148 0600a0e1
     mov      r1, r5                   @ 0203E14C 0510a0e1
@@ -593,11 +593,11 @@ sub_0203E120:
     ldr      r2, [r4, #0x5e0]         @ 0203E154 e02594e5
     mov      r0, r6                   @ 0203E158 0600a0e1
     mov      r1, r5                   @ 0203E15C 0510a0e1
-    bl       sub_0203B09C             @ 0203E160 cdf3ffeb
+    bl       text_draw_cstr           @ 0203E160 cdf3ffeb
     ldr      r2, [pc, #0x90]          @ 0203E164 90209fe5 | string "\partnerid\"
     mov      r0, r6                   @ 0203E168 0600a0e1
     mov      r1, r5                   @ 0203E16C 0510a0e1
-    bl       sub_0203B09C             @ 0203E170 c9f3ffeb
+    bl       text_draw_cstr           @ 0203E170 c9f3ffeb
     mov      r0, r6                   @ 0203E174 0600a0e1
     mov      r1, r5                   @ 0203E178 0510a0e1
     ldr      r2, [r4, #0x1a4]         @ 0203E17C a42194e5
@@ -605,14 +605,14 @@ sub_0203E120:
     mov      r0, r6                   @ 0203E184 0600a0e1
     mov      r1, r5                   @ 0203E188 0510a0e1
     ldr      r2, [pc, #0x6c]          @ 0203E18C 6c209fe5 | string "\final\"
-    bl       sub_0203B09C             @ 0203E190 c1f3ffeb
+    bl       text_draw_cstr           @ 0203E190 c1f3ffeb
     mov      r0, #0                   @ 0203E194 0000a0e3
     str      r0, [r4, #0x5e8]         @ 0203E198 e80584e5
 
 @ ======================================================================
 @ sub_0203E19C  [arm]  addr=0x0203E19C size=0x54  category=unknown
 @   - References strings: "\updateui\\sesskey\" | "\final\"
-@   - Calls: sub_0203E1F0, sub_0203B09C, sub_0203B0CC
+@   - Calls: sub_0203E1F0, text_draw_cstr, sub_0203B0CC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0203E19C:
@@ -623,7 +623,7 @@ sub_0203E19C:
     ldr      r2, [pc, #0x54]          @ 0203E1A8 54209fe5 | string "\updateui\\sesskey\"
     mov      r0, r6                   @ 0203E1AC 0600a0e1
     mov      r1, r5                   @ 0203E1B0 0510a0e1
-    bl       sub_0203B09C             @ 0203E1B4 b8f3ffeb
+    bl       text_draw_cstr           @ 0203E1B4 b8f3ffeb
     ldr      r2, [r4, #0x198]         @ 0203E1B8 982194e5
     mov      r0, r6                   @ 0203E1BC 0600a0e1
     mov      r1, r5                   @ 0203E1C0 0510a0e1
@@ -631,11 +631,11 @@ sub_0203E19C:
     ldr      r2, [r4, #0x5f0]         @ 0203E1C8 f02594e5
     mov      r0, r6                   @ 0203E1CC 0600a0e1
     mov      r1, r5                   @ 0203E1D0 0510a0e1
-    bl       sub_0203B09C             @ 0203E1D4 b0f3ffeb
+    bl       text_draw_cstr           @ 0203E1D4 b0f3ffeb
     ldr      r2, [pc, #0x20]          @ 0203E1D8 20209fe5 | string "\final\"
     mov      r0, r6                   @ 0203E1DC 0600a0e1
     mov      r1, r5                   @ 0203E1E0 0510a0e1
-    bl       sub_0203B09C             @ 0203E1E4 acf3ffeb
+    bl       text_draw_cstr           @ 0203E1E4 acf3ffeb
     mov      r0, #0                   @ 0203E1E8 0000a0e3
     str      r0, [r4, #0x5f8]         @ 0203E1EC f80584e5
 
@@ -656,7 +656,7 @@ sub_0203E1F0:
 @ ======================================================================
 @ sub_0203E208  [arm]  addr=0x0203E208 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0203B09C
+@   - Calls: text_draw_cstr
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0203E208:
@@ -667,13 +667,13 @@ sub_0203E208:
     mov      r5, r2                   @ 0203E214 0250a0e1
     mov      r2, r1                   @ 0203E218 0120a0e1
     add      r1, r4, #0x5e0           @ 0203E21C 5e1e84e2
-    bl       sub_0203B09C             @ 0203E220 9df3ffeb
+    bl       text_draw_cstr           @ 0203E220 9df3ffeb
     cmp      r0, #0                   @ 0203E224 000050e3
     popne    {r4, r5, r6, pc}         @ 0203E228 7080bd18
     mov      r0, r6                   @ 0203E22C 0600a0e1
     mov      r2, r5                   @ 0203E230 0520a0e1
     add      r1, r4, #0x5e0           @ 0203E234 5e1e84e2
-    bl       sub_0203B09C             @ 0203E238 97f3ffeb
+    bl       text_draw_cstr           @ 0203E238 97f3ffeb
     cmp      r0, #0                   @ 0203E23C 000050e3
     moveq    r0, #0                   @ 0203E240 0000a003
     pop      {r4, r5, r6, pc}         @ 0203E244 7080bde8
@@ -681,7 +681,7 @@ sub_0203E208:
 @ ======================================================================
 @ sub_0203E248  [arm]  addr=0x0203E248 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0203B09C
+@   - Calls: text_draw_cstr
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0203E248:
@@ -692,13 +692,13 @@ sub_0203E248:
     mov      r5, r2                   @ 0203E254 0250a0e1
     mov      r2, r1                   @ 0203E258 0120a0e1
     add      r1, r4, #0x5f0           @ 0203E25C 5f1e84e2
-    bl       sub_0203B09C             @ 0203E260 8df3ffeb
+    bl       text_draw_cstr           @ 0203E260 8df3ffeb
     cmp      r0, #0                   @ 0203E264 000050e3
     popne    {r4, r5, r6, pc}         @ 0203E268 7080bd18
     mov      r0, r6                   @ 0203E26C 0600a0e1
     mov      r2, r5                   @ 0203E270 0520a0e1
     add      r1, r4, #0x5f0           @ 0203E274 5f1e84e2
-    bl       sub_0203B09C             @ 0203E278 87f3ffeb
+    bl       text_draw_cstr           @ 0203E278 87f3ffeb
     cmp      r0, #0                   @ 0203E27C 000050e3
     moveq    r0, #0                   @ 0203E280 0000a003
     pop      {r4, r5, r6, pc}         @ 0203E284 7080bde8
@@ -1553,7 +1553,7 @@ loc_0203EE94:
 @ ======================================================================
 @ sub_0203EF40  [arm]  addr=0x0203EF40 size=0x98  category=unknown
 @   - References strings: "\getprofile\\sesskey\" | "\profileid\" | "\id\"
-@   - Calls: sub_0203B09C, sub_0203B0CC
+@   - Calls: text_draw_cstr, sub_0203B0CC
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0203EF40:
@@ -1565,7 +1565,7 @@ sub_0203EF40:
     mov      r6, r1                   @ 0203EF50 0160a0e1
     ldr      r2, [pc, #0x6c]          @ 0203EF54 6c209fe5 | string "\getprofile\\sesskey\"
     add      r1, r4, #0x210           @ 0203EF58 211e84e2
-    bl       sub_0203B09C             @ 0203EF5C 4ef0ffeb
+    bl       text_draw_cstr           @ 0203EF5C 4ef0ffeb
     ldr      r2, [r4, #0x198]         @ 0203EF60 982194e5
     mov      r0, r7                   @ 0203EF64 0700a0e1
     add      r1, r4, #0x210           @ 0203EF68 211e84e2
@@ -1573,7 +1573,7 @@ sub_0203EF40:
     ldr      r2, [pc, #0x54]          @ 0203EF70 54209fe5 | string "\profileid\"
     mov      r0, r7                   @ 0203EF74 0700a0e1
     add      r1, r4, #0x210           @ 0203EF78 211e84e2
-    bl       sub_0203B09C             @ 0203EF7C 46f0ffeb
+    bl       text_draw_cstr           @ 0203EF7C 46f0ffeb
     mov      r2, r6                   @ 0203EF80 0620a0e1
     mov      r0, r7                   @ 0203EF84 0700a0e1
     add      r1, r4, #0x210           @ 0203EF88 211e84e2
@@ -1581,7 +1581,7 @@ sub_0203EF40:
     mov      r0, r7                   @ 0203EF90 0700a0e1
     add      r1, r4, #0x210           @ 0203EF94 211e84e2
     ldr      r2, [pc, #0x30]          @ 0203EF98 30209fe5 | string "\id\"
-    bl       sub_0203B09C             @ 0203EF9C 3ef0ffeb
+    bl       text_draw_cstr           @ 0203EF9C 3ef0ffeb
     mov      r2, r5                   @ 0203EFA0 0520a0e1
     mov      r0, r7                   @ 0203EFA4 0700a0e1
     add      r1, r4, #0x210           @ 0203EFA8 211e84e2
@@ -1589,7 +1589,7 @@ sub_0203EF40:
     mov      r0, r7                   @ 0203EFB0 0700a0e1
     add      r1, r4, #0x210           @ 0203EFB4 211e84e2
     ldr      r2, [pc, #0x14]          @ 0203EFB8 14209fe5 | string "\final\"
-    bl       sub_0203B09C             @ 0203EFBC 36f0ffeb
+    bl       text_draw_cstr           @ 0203EFBC 36f0ffeb
     mov      r0, #0                   @ 0203EFC0 0000a0e3
     pop      {r3, r4, r5, r6, r7, pc} @ 0203EFC4 f880bde8
     .word    0x0214D6A4          @ 0203EFC8 | ptr to string "\getprofile\\sesskey\"
@@ -3108,11 +3108,11 @@ format_02040208:
     ldr      r2, [pc, #0xb8]          @ 02040380 b8209fe5 | string "\anack\"
     mov      r0, r5                   @ 02040384 0500a0e1
     add      r1, r4, #0x2c            @ 02040388 2c1084e2
-    bl       sub_0203B09C             @ 0204038C 42ebffeb
+    bl       text_draw_cstr           @ 0204038C 42ebffeb
     mov      r0, r5                   @ 02040390 0500a0e1
     mov      r2, sl                   @ 02040394 0a20a0e1
     add      r1, r4, #0x2c            @ 02040398 2c1084e2
-    bl       sub_0203B09C             @ 0204039C 3eebffeb
+    bl       text_draw_cstr           @ 0204039C 3eebffeb
     add      r1, sp, #8               @ 020403A0 08108de2
     mov      r0, #1                   @ 020403A4 0100a0e3
     str      r1, [sp]                 @ 020403A8 00108de5
@@ -3131,11 +3131,11 @@ loc_020403D8:
     ldr      r2, [pc, #0x64]          @ 020403D8 64209fe5 | string "\aack\"
     mov      r0, r5                   @ 020403DC 0500a0e1
     add      r1, r4, #0x2c            @ 020403E0 2c1084e2
-    bl       sub_0203B09C             @ 020403E4 2cebffeb
+    bl       text_draw_cstr           @ 020403E4 2cebffeb
     mov      r0, r5                   @ 020403E8 0500a0e1
     mov      r2, sl                   @ 020403EC 0a20a0e1
     add      r1, r4, #0x2c            @ 020403F0 2c1084e2
-    bl       sub_0203B09C             @ 020403F4 28ebffeb
+    bl       text_draw_cstr           @ 020403F4 28ebffeb
     mov      r0, #0x69                @ 020403F8 6900a0e3
     str      r0, [r4]                 @ 020403FC 000084e5
     str      r8, [r4, #0x10]          @ 02040400 108084e5
@@ -4026,7 +4026,7 @@ loc_02040E5C:
 @ ======================================================================
 @ sub_02040E7C  [arm]  addr=0x02040E7C size=0x16C  category=unknown
 @   - References strings: "\len\" | "\msg\\n"
-@   - Calls: strlen, sub_0203B09C, sub_0203B0CC, sub_0203AFF8, sub_0203AF7C, sub_02033C24, timer_02035804
+@   - Calls: strlen, text_draw_cstr, sub_0203B0CC, text_draw_n, sub_0203AF7C, sub_02033C24, timer_02035804
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02040E7C:
@@ -4059,7 +4059,7 @@ sub_02040E7C:
     str      r6, [r7, #0xc]           @ 02040EE0 0c6087e5
     str      r6, [r7, #0x14]          @ 02040EE4 146087e5
     str      sl, [sp, #0x10]          @ 02040EE8 10a08de5
-    bl       sub_0203B09C             @ 02040EEC 6ae8ffeb
+    bl       text_draw_cstr           @ 02040EEC 6ae8ffeb
     cmp      r0, #0                   @ 02040EF0 000050e3
     addne    sp, sp, #0x18            @ 02040EF4 18d08d12
     popne    {r4, r5, r6, r7, r8, sb, sl, pc} @ 02040EF8 f087bd18
@@ -4073,7 +4073,7 @@ sub_02040E7C:
     ldr      r2, [pc, #0xc0]          @ 02040F18 c0209fe5 | string "\len\"
     mov      r0, r5                   @ 02040F1C 0500a0e1
     mov      r1, r7                   @ 02040F20 0710a0e1
-    bl       sub_0203B09C             @ 02040F24 5ce8ffeb
+    bl       text_draw_cstr           @ 02040F24 5ce8ffeb
     cmp      r0, #0                   @ 02040F28 000050e3
     addne    sp, sp, #0x18            @ 02040F2C 18d08d12
     popne    {r4, r5, r6, r7, r8, sb, sl, pc} @ 02040F30 f087bd18
@@ -4087,7 +4087,7 @@ sub_02040E7C:
     ldr      r2, [pc, #0x8c]          @ 02040F50 8c209fe5 | string "\msg\\n"
     mov      r0, r5                   @ 02040F54 0500a0e1
     mov      r1, r7                   @ 02040F58 0710a0e1
-    bl       sub_0203B09C             @ 02040F5C 4ee8ffeb
+    bl       text_draw_cstr           @ 02040F5C 4ee8ffeb
     cmp      r0, #0                   @ 02040F60 000050e3
     addne    sp, sp, #0x18            @ 02040F64 18d08d12
     popne    {r4, r5, r6, r7, r8, sb, sl, pc} @ 02040F68 f087bd18
@@ -4097,7 +4097,7 @@ sub_02040E7C:
     mov      r2, sb                   @ 02040F78 0920a0e1
     mov      r3, r8                   @ 02040F7C 0830a0e1
     str      ip, [sp, #0x14]          @ 02040F80 14c08de5
-    bl       sub_0203AFF8             @ 02040F84 1be8ffeb
+    bl       text_draw_n              @ 02040F84 1be8ffeb
     cmp      r0, #0                   @ 02040F88 000050e3
     addne    sp, sp, #0x18            @ 02040F8C 18d08d12
     popne    {r4, r5, r6, r7, r8, sb, sl, pc} @ 02040F90 f087bd18

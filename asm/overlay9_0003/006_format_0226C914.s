@@ -1501,7 +1501,7 @@ sub_0226DC94:
     mov      r2, r5                   @ 0226DCD8 0520a0e1
     mov      r3, r5                   @ 0226DCDC 0530a0e1
     str      r5, [sp, #8]             @ 0226DCE0 08508de5
-    bl       sub_0207D4F4             @ 0226DCE4 023ef8eb
+    bl       gfx_draw_clipped         @ 0226DCE4 023ef8eb
     ldr      r0, [r7, #0x58]          @ 0226DCE8 580097e5
     bl       sub_02089218             @ 0226DCEC 496df8eb
     ldr      r0, [r7, #0x58]          @ 0226DCF0 580097e5

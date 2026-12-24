@@ -76,7 +76,7 @@ loc_0210F870:
 @ ======================================================================
 @ sub_0210F878  [arm]  addr=0x0210F878 size=0x90  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02089218, sub_0210F878, alloc_count_dec, heap_free, sub_0207B7B0, sub_0207D4F4, resource_ref_release
+@   - Calls: sub_02089218, sub_0210F878, alloc_count_dec, heap_free, sub_0207B7B0, gfx_draw_clipped, resource_ref_release
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210F878:
@@ -111,7 +111,7 @@ loc_0210F8A0:
     ldr      r1, [r5, #0x20]          @ 0210F8E0 201095e5
     mov      r2, r4                   @ 0210F8E4 0420a0e1
     mov      r3, r4                   @ 0210F8E8 0430a0e1
-    bl       sub_0207D4F4             @ 0210F8EC 00b7fdeb
+    bl       gfx_draw_clipped         @ 0210F8EC 00b7fdeb
     mov      r0, r4                   @ 0210F8F0 0400a0e1
     bl       resource_ref_release     @ 0210F8F4 2ae5fdeb
     mov      r0, #1                   @ 0210F8F8 0100a0e3
@@ -1004,7 +1004,7 @@ loc_021103E8:
 @ ======================================================================
 @ sub_02110460  [arm]  addr=0x02110460 size=0x94  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_02089218, sub_0207D4F4, resource_ref_release, alloc_count_dec, heap_free
+@   - Calls: sub_020892D0, sub_02089218, gfx_draw_clipped, resource_ref_release, alloc_count_dec, heap_free
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02110460:
@@ -1027,7 +1027,7 @@ sub_02110460:
     mov      r2, r0                   @ 0211049C 0020a0e1
     mov      r3, #0x14                @ 021104A0 1430a0e3
     str      r0, [sp, #8]             @ 021104A4 08008de5
-    bl       sub_0207D4F4             @ 021104A8 11b4fdeb
+    bl       gfx_draw_clipped         @ 021104A8 11b4fdeb
     mov      r0, #7                   @ 021104AC 0700a0e3
     bl       resource_ref_release     @ 021104B0 3be2fdeb
     ldr      r0, [r4]                 @ 021104B4 000094e5
@@ -1487,7 +1487,7 @@ loc_021109E8:
 @ ======================================================================
 @ sub_02110AF4  [arm]  addr=0x02110AF4 size=0xAC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0207D4F4, sub_02089218, alloc_count_dec, heap_free, resource_ref_release
+@   - Calls: gfx_draw_clipped, sub_02089218, alloc_count_dec, heap_free, resource_ref_release
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02110AF4:
@@ -1515,7 +1515,7 @@ sub_02110AF4:
     mov      r0, #0                   @ 02110B44 0000a0e3
     str      r0, [sp, #8]             @ 02110B48 08008de5
     ldm      r4, {r0, r1}             @ 02110B4C 030094e8
-    bl       sub_0207D4F4             @ 02110B50 67b2fdeb
+    bl       gfx_draw_clipped         @ 02110B50 67b2fdeb
     add      r0, r4, #0x14            @ 02110B54 140084e2
     bl       sub_02089218             @ 02110B58 aee1fdeb
     cmp      r4, #0                   @ 02110B5C 000054e3
@@ -2030,7 +2030,7 @@ thunk_021110B8:
 @ ======================================================================
 @ sub_021110C8  [arm]  addr=0x021110C8 size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_021110C8:
@@ -2041,7 +2041,7 @@ sub_021110C8:
     cmp      r0, #0                   @ 021110D4 000050e3
     moveq    r0, #0                   @ 021110D8 0000a003
     popeq    {r3, pc}                 @ 021110DC 0880bd08
-    bl       sub_0207915C             @ 021110E0 1da0fdeb
+    bl       task_find_by_id          @ 021110E0 1da0fdeb
     cmp      r0, #0                   @ 021110E4 000050e3
     moveq    r0, #0                   @ 021110E8 0000a003
     pop      {r3, pc}                 @ 021110EC 0880bde8
@@ -3489,7 +3489,7 @@ loc_0211203C:
     pop      {r4, r5, pc}             @ 02112048 3080bde8
 loc_0211204C:
     mov      r0, #0xbe                @ 0211204C be00a0e3
-    bl       sub_020AD0DC             @ 02112050 216cfeeb
+    bl       event_flag_test          @ 02112050 216cfeeb
     cmp      r0, #0                   @ 02112054 000050e3
     moveq    r0, #0xc8                @ 02112058 c800a003
     add      sp, sp, #0x1c            @ 0211205C 1cd08de2
@@ -3933,7 +3933,7 @@ loc_0211248C:
 @ ======================================================================
 @ sub_021124A4  [arm]  addr=0x021124A4 size=0x8C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE81C, sub_02112530, sub_021129E8, sub_020AD0DC
+@   - Calls: sub_020AE81C, sub_02112530, sub_021129E8, event_flag_test
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_021124A4:
@@ -3966,7 +3966,7 @@ loc_021124E8:
     mov      r0, r4                   @ 02112504 0400a0e1
     bl       sub_021129E8             @ 02112508 360100eb
     mov      r0, #0xbe                @ 0211250C be00a0e3
-    bl       sub_020AD0DC             @ 02112510 f16afeeb
+    bl       event_flag_test          @ 02112510 f16afeeb
     cmp      r0, #0                   @ 02112514 000050e3
     movne    r0, #0x3e8               @ 02112518 fa0fa013
     moveq    r0, #0xc8                @ 0211251C c800a003

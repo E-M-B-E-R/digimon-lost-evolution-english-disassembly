@@ -475,7 +475,7 @@ loc_0225EDBC:
     str      r0, [r4, #0x38]          @ 0225EDC4 380084e5
     mov      r0, #0x9b                @ 0225EDC8 9b00a0e3
     mov      r5, #0x20000000          @ 0225EDCC 0252a0e3
-    bl       sub_020AD0DC             @ 0225EDD0 c138f9eb
+    bl       event_flag_test          @ 0225EDD0 c138f9eb
     cmp      r0, #0                   @ 0225EDD4 000050e3
     orrne    r5, r5, #0x40000000      @ 0225EDD8 01518513
     mov      r0, r5                   @ 0225EDDC 0500a0e1

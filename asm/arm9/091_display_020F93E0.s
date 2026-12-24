@@ -1999,7 +1999,7 @@ loc_020FA9CC:
 @ ======================================================================
 @ sub_020FAA0C  [arm]  addr=0x020FAA0C size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020BBA1C, sub_0207915C, sub_02079118
+@   - Calls: sub_020BBA1C, task_find_by_id, sub_02079118
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020FAA0C:
@@ -2011,7 +2011,7 @@ sub_020FAA0C:
     popne    {r3, pc}                 @ 020FAA1C 0880bd18
     ldr      r0, [pc, #0xc]           @ 020FAA20 0c009fe5
     ldr      r0, [r0]                 @ 020FAA24 000090e5
-    bl       sub_0207915C             @ 020FAA28 cbf9fdeb
+    bl       task_find_by_id          @ 020FAA28 cbf9fdeb
     bl       sub_02079118             @ 020FAA2C b9f9fdeb
     pop      {r3, pc}                 @ 020FAA30 0880bde8
     .word    0x0223B6AC          @ 020FAA34
@@ -2887,7 +2887,7 @@ sub_020FB42C:
 @ ======================================================================
 @ sub_020FB500  [arm]  addr=0x020FB500 size=0xD4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02111084, thunk_020B805C, sub_020FB500, sub_020B8A78, msg_alloc_slot, msg_load_pack, sub_020797EC, sub_0207D4F4 ...
+@   - Calls: thunk_02111084, thunk_020B805C, sub_020FB500, sub_020B8A78, msg_alloc_slot, msg_load_pack, sub_020797EC, gfx_draw_clipped ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020FB500:
@@ -2935,7 +2935,7 @@ sub_020FB500:
     mov      r1, r5                   @ 020FB5A0 0510a0e1
     mov      r2, r4                   @ 020FB5A4 0420a0e1
     mov      r3, r4                   @ 020FB5A8 0430a0e1
-    bl       sub_0207D4F4             @ 020FB5AC d007feeb
+    bl       gfx_draw_clipped         @ 020FB5AC d007feeb
     mov      r0, r6                   @ 020FB5B0 0600a0e1
     mov      r1, r5                   @ 020FB5B4 0510a0e1
     bl       sub_020B8370             @ 020FB5B8 6cf3feeb
@@ -3260,7 +3260,7 @@ loc_020FB91C:
 @ ======================================================================
 @ sub_020FB928  [arm]  addr=0x020FB928 size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207D4F4
+@   - Calls: gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020FB928:
@@ -3275,14 +3275,14 @@ sub_020FB928:
     mov      r1, r6                   @ 020FB944 0610a0e1
     mov      r2, r6                   @ 020FB948 0620a0e1
     mov      r3, r6                   @ 020FB94C 0630a0e1
-    bl       sub_0207D4F4             @ 020FB950 e706feeb
+    bl       gfx_draw_clipped         @ 020FB950 e706feeb
     str      r4, [sp]                 @ 020FB954 00408de5
     mov      r0, r6                   @ 020FB958 0600a0e1
     mov      r2, r6                   @ 020FB95C 0620a0e1
     mov      r3, r6                   @ 020FB960 0630a0e1
     mov      r1, #1                   @ 020FB964 0110a0e3
     stmib    sp, {r4, r6}             @ 020FB968 50008de9
-    bl       sub_0207D4F4             @ 020FB96C e006feeb
+    bl       gfx_draw_clipped         @ 020FB96C e006feeb
     ldr      r5, [pc, #0x114]         @ 020FB970 14519fe5
     mov      r4, #2                   @ 020FB974 0240a0e3
 

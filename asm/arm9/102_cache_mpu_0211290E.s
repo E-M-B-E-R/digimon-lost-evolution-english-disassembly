@@ -676,7 +676,7 @@ loc_021130C0:
 @ ======================================================================
 @ sub_021130E4  [arm]  addr=0x021130E4 size=0xF4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02089218, sub_0207FF4C, sub_0207D4F4, sub_0207EC24, sub_0207FB50, obj_destroy
+@   - Calls: sub_02089218, sub_0207FF4C, gfx_draw_clipped, sub_0207EC24, sub_0207FB50, obj_destroy
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_021130E4:
@@ -703,14 +703,14 @@ loc_02113104:
     mov      r2, r5                   @ 0211312C 0520a0e1
     mov      r3, r5                   @ 02113130 0530a0e1
     str      r5, [sp, #8]             @ 02113134 08508de5
-    bl       sub_0207D4F4             @ 02113138 eda8fdeb
+    bl       gfx_draw_clipped         @ 02113138 eda8fdeb
     stm      sp, {r6, r7}             @ 0211313C c0008de8
     mov      r0, r8                   @ 02113140 0800a0e1
     mov      r1, r8                   @ 02113144 0810a0e1
     mov      r2, r5                   @ 02113148 0520a0e1
     str      r5, [sp, #8]             @ 0211314C 08508de5
     mov      r3, r5                   @ 02113150 0530a0e1
-    bl       sub_0207D4F4             @ 02113154 e6a8fdeb
+    bl       gfx_draw_clipped         @ 02113154 e6a8fdeb
     ldr      r0, [r4, #0x1c]          @ 02113158 1c0094e5
     tst      r0, #1                   @ 0211315C 010010e3
     beq      loc_02113170             @ 02113160 0200000a
@@ -825,7 +825,7 @@ loc_02113264:
     mov      r0, r4                   @ 021132E4 0400a0e1
     bl       sub_02113A44             @ 021132E8 d50100eb
     mov      r0, #0xbe                @ 021132EC be00a0e3
-    bl       sub_020AD0DC             @ 021132F0 7967feeb
+    bl       event_flag_test          @ 021132F0 7967feeb
     cmp      r0, #0                   @ 021132F4 000050e3
     popeq    {r4, r5, r6, pc}         @ 021132F8 7080bd08
     mov      r0, r6                   @ 021132FC 0600a0e1
@@ -1866,7 +1866,7 @@ loc_02113D84:
 @ ======================================================================
 @ sub_02113E20  [arm]  addr=0x02113E20 size=0x12C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207FB50, sub_02087A8C, sub_0207FE74, sub_0207FC98, sub_02114434, sub_02114604, sub_0207D4F4, sub_0207FF4C
+@   - Calls: sub_0207FB50, sub_02087A8C, sub_0207FE74, sub_0207FC98, sub_02114434, sub_02114604, gfx_draw_clipped, sub_0207FF4C
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02113E20:
@@ -1929,7 +1929,7 @@ loc_02113EE4:
     mov      r2, r4                   @ 02113EF8 0420a0e1
     mov      r3, r4                   @ 02113EFC 0430a0e1
     str      r4, [sp, #8]             @ 02113F00 08408de5
-    bl       sub_0207D4F4             @ 02113F04 7aa5fdeb
+    bl       gfx_draw_clipped         @ 02113F04 7aa5fdeb
     mov      r6, #2                   @ 02113F08 0260a0e3
     mov      ip, #3                   @ 02113F0C 03c0a0e3
     mov      r0, r5                   @ 02113F10 0500a0e1

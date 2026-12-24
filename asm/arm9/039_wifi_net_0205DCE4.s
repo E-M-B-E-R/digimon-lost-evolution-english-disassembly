@@ -3728,7 +3728,7 @@ loc_020609E0:
     mov      r0, #1                   @ 020609E0 0100a0e3
     add      sp, sp, #0x24            @ 020609E4 24d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 020609E8 f887bde8
-    .word    0x02006A3C          @ 020609EC | func pointer -> timer_02006A3C
+    .word    0x02006A3C          @ 020609EC | func pointer -> os_get_tick
     .word    0x5D588B65          @ 020609F0
     .word    0x00269EC3          @ 020609F4
     .word    0x000009BF          @ 020609F8
@@ -3899,7 +3899,7 @@ loc_02060C0C:
     mov      r0, #1                   @ 02060C0C 0100a0e3
     add      sp, sp, #0x24            @ 02060C10 24d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 02060C14 f887bde8
-    .word    0x02006A3C          @ 02060C18 | func pointer -> timer_02006A3C
+    .word    0x02006A3C          @ 02060C18 | func pointer -> os_get_tick
     .word    0x5D588B65          @ 02060C1C
     .word    0x00269EC3          @ 02060C20
     .word    0x000009BF          @ 02060C24
@@ -4825,7 +4825,7 @@ loc_0206159C:
 @ ======================================================================
 @ timer_020615C8  [arm]  addr=0x020615C8 size=0x114  category=timer (inferred)
 @   - Uses multiply instructions
-@   - Calls: sub_0200747C, timer_02006A3C
+@   - Calls: sub_0200747C, os_get_tick
 @   - Called from 8 known site(s)
 @ ======================================================================
 timer_020615C8:
@@ -4853,7 +4853,7 @@ timer_020615C8:
     add      r4, sp, #0               @ 02061618 00408de2
     mov      r0, r4                   @ 0206161C 0400a0e1
     bl       sub_0200747C             @ 02061620 9597feeb
-    bl       timer_02006A3C           @ 02061624 0495feeb
+    bl       os_get_tick              @ 02061624 0495feeb
     ldr      r2, [sp]                 @ 02061628 00209de5
     ldr      r3, [sp, #4]             @ 0206162C 04309de5
     lsr      ip, r2, #0x18            @ 02061630 22cca0e1
@@ -5754,7 +5754,7 @@ sub_02062038:
 @ ======================================================================
 @ timer_02062044  [arm]  addr=0x02062044 size=0x34  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C
+@   - Calls: os_get_tick
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_02062044:
@@ -5766,7 +5766,7 @@ timer_02062044:
     popeq    {r4, pc}                 @ 02062054 1080bd08
     mov      r0, #0                   @ 02062058 0000a0e3
     str      r0, [r1, #8]             @ 0206205C 080081e5
-    bl       timer_02006A3C           @ 02062060 7592feeb
+    bl       os_get_tick              @ 02062060 7592feeb
     ldr      r2, [r4, #0xc]           @ 02062064 0c2094e5
     str      r0, [r2, #0xc]           @ 02062068 0c0082e5
     str      r1, [r2, #0x10]          @ 0206206C 101082e5
@@ -5886,14 +5886,14 @@ sub_020621A4:
 @ ======================================================================
 @ timer_020621B8  [arm]  addr=0x020621B8 size=0x74  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, thunk_02023F00, sub_0206222C, sub_02037968
+@   - Calls: os_get_tick, thunk_02023F00, sub_0206222C, sub_02037968
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_020621B8:
     .arm
     push     {r4, r5, r6, lr}         @ 020621B8 70402de9
     mov      r4, #0                   @ 020621BC 0040a0e3
-    bl       timer_02006A3C           @ 020621C0 1d92feeb
+    bl       os_get_tick              @ 020621C0 1d92feeb
     ldr      r6, [pc, #0x68]          @ 020621C4 68609fe5
     ldr      r2, [pc, #0x68]          @ 020621C8 68209fe5
     ldr      r5, [r6, #0xc]           @ 020621CC 0c5096e5
@@ -5916,7 +5916,7 @@ timer_020621B8:
     ldr      r0, [r0, #4]             @ 02062210 040090e5
     bl       sub_02037968             @ 02062214 d355ffeb
     mov      r4, r0                   @ 02062218 0040a0e1
-    bl       timer_02006A3C           @ 0206221C 0692feeb
+    bl       os_get_tick              @ 0206221C 0692feeb
     ldr      r2, [r6, #0xc]           @ 02062220 0c2096e5
     str      r0, [r2, #0xc]           @ 02062224 0c0082e5
     str      r1, [r2, #0x10]          @ 02062228 101082e5
@@ -7694,7 +7694,7 @@ loc_02063614:
 @ ======================================================================
 @ timer_02063634  [arm]  addr=0x02063634 size=0x68  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, sub_020379E0, sub_02063408
+@   - Calls: os_get_tick, sub_020379E0, sub_02063408
 @   - Called from 2 known site(s)
 @ ======================================================================
 timer_02063634:
@@ -7703,7 +7703,7 @@ timer_02063634:
     sub      sp, sp, #0xc             @ 02063638 0cd04de2
     mov      r6, r0                   @ 0206363C 0060a0e1
     mov      r5, r1                   @ 02063640 0150a0e1
-    bl       timer_02006A3C           @ 02063644 fc8cfeeb
+    bl       os_get_tick              @ 02063644 fc8cfeeb
     ldr      r4, [pc, #0x48]          @ 02063648 48409fe5
     mov      r3, #1                   @ 0206364C 0130a0e3
     ldr      ip, [r4]                 @ 02063650 00c094e5
@@ -7729,7 +7729,7 @@ timer_02063634:
 @ ======================================================================
 @ sub_0206369C  [arm]  addr=0x0206369C size=0x144  category=unknown
 @   - Uses multiply instructions
-@   - Calls: thunk_0205B064, format_0205AE10, sub_0205AA00, sub_0205B04C, sub_0205AFE0, display_0205AF24, timer_02006A3C, thunk_0205AA6C ...
+@   - Calls: thunk_0205B064, format_0205AE10, sub_0205AA00, sub_0205B04C, sub_0205AFE0, display_0205AF24, os_get_tick, thunk_0205AA6C ...
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0206369C:
@@ -7780,7 +7780,7 @@ loc_02063738:
     bl       display_0205AF24         @ 02063740 f7ddffeb
     b        loc_02063778             @ 02063744 0b0000ea
 loc_02063748:
-    bl       timer_02006A3C           @ 02063748 bb8cfeeb
+    bl       os_get_tick              @ 02063748 bb8cfeeb
     ldr      r2, [pc, #0x78]          @ 0206374C 78209fe5
     ldr      r3, [pc, #0x78]          @ 02063750 78309fe5
     umull    lr, ip, r0, r2           @ 02063754 90e28ce0

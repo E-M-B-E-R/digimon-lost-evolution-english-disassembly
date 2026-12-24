@@ -231,7 +231,7 @@ loc_0226DFFC:
     cmp      r0, #0                   @ 0226E018 000050e3
     bgt      loc_0226E2E4             @ 0226E01C b00000ca
     mov      r0, #0x69                @ 0226E020 6900a0e3
-    bl       sub_020AD0DC             @ 0226E024 2cfcf8eb
+    bl       event_flag_test          @ 0226E024 2cfcf8eb
     cmp      r0, #0                   @ 0226E028 000050e3
     addne    r0, r6, #0x384           @ 0226E02C e10f8612
     strne    r0, [sl, #0x1c]          @ 0226E030 1c008a15
@@ -372,7 +372,7 @@ loc_0226E20C:
     bpl      loc_0226E2E4             @ 0226E218 3100005a
     bl       sub_0211129C             @ 0226E21C 1e8cfaeb
     mov      r0, #0x69                @ 0226E220 6900a0e3
-    bl       sub_020AD0DC             @ 0226E224 acfbf8eb
+    bl       event_flag_test          @ 0226E224 acfbf8eb
     cmp      r0, #0                   @ 0226E228 000050e3
     ldrne    r0, [pc, #0xd4]          @ 0226E22C d4009f15
     strne    r0, [sl, #0x1c]          @ 0226E230 1c008a15

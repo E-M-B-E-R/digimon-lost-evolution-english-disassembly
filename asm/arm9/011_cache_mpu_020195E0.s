@@ -78,7 +78,7 @@ cache_mpu_02019664:
 @ ======================================================================
 @ sub_0201968C  [arm]  addr=0x0201968C size=0x8C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4, sub_02019718, sub_020053CC, sub_02005764, sub_02007308
+@   - Calls: os_disable_irq, sub_02019718, sub_020053CC, sub_02005764, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0201968C:
@@ -86,7 +86,7 @@ sub_0201968C:
     push     {r3, r4, r5, lr}         @ 0201968C 38402de9
     sub      sp, sp, #8               @ 02019690 08d04de2
     mov      r5, r0                   @ 02019694 0050a0e1
-    bl       sub_020072F4             @ 02019698 15b7ffeb
+    bl       os_disable_irq           @ 02019698 15b7ffeb
     ldr      r1, [pc, #0x64]          @ 0201969C 64109fe5
     mov      r4, r0                   @ 020196A0 0040a0e1
     ldr      r0, [r1]                 @ 020196A4 000091e5
@@ -112,7 +112,7 @@ sub_0201968C:
     bl       sub_02005764             @ 020196F4 1ab0ffeb
 loc_020196F8:
     mov      r0, r4                   @ 020196F8 0400a0e1
-    bl       sub_02007308             @ 020196FC 01b7ffeb
+    bl       os_restore_irq           @ 020196FC 01b7ffeb
     add      sp, sp, #8               @ 02019700 08d08de2
     pop      {r3, r4, r5, pc}         @ 02019704 3880bde8
     .word    0x0215FC08          @ 02019708
@@ -136,7 +136,7 @@ sub_02019718:
 @ ======================================================================
 @ sub_0201972C  [arm]  addr=0x0201972C size=0xF0  category=unknown
 @   - Contains a loop
-@   - Calls: mi_cpu_fill8, sub_020072F4, sub_020056AC, sub_02007308, sub_020054BC
+@   - Calls: mi_cpu_fill8, os_disable_irq, sub_020056AC, os_restore_irq, sub_020054BC
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0201972C:
@@ -154,7 +154,7 @@ loc_0201974C:
     mov      r1, fp                   @ 02019750 0b10a0e1
     mov      r2, #0x24                @ 02019754 2420a0e3
     bl       mi_cpu_fill8             @ 02019758 0abaffeb
-    bl       sub_020072F4             @ 0201975C e4b6ffeb
+    bl       os_disable_irq           @ 0201975C e4b6ffeb
     ldr      r1, [r7, #0xc0]          @ 02019760 c01097e5
     mov      r6, r0                   @ 02019764 0060a0e1
     cmp      r1, #0                   @ 02019768 000051e3
@@ -176,7 +176,7 @@ loc_02019784:
     ldr      r1, [lr]                 @ 020197A0 00109ee5
     mov      r0, r6                   @ 020197A4 0600a0e1
     str      r1, [ip]                 @ 020197A8 00108ce5
-    bl       sub_02007308             @ 020197AC d5b6ffeb
+    bl       os_restore_irq           @ 020197AC d5b6ffeb
     ldr      r1, [sp]                 @ 020197B0 00109de5
     cmp      r1, #0                   @ 020197B4 000051e3
     beq      loc_020197C8             @ 020197B8 0200000a
@@ -184,7 +184,7 @@ loc_02019784:
     blx      r1                       @ 020197C0 31ff2fe1
     str      r0, [sp, #8]             @ 020197C4 08008de5
 loc_020197C8:
-    bl       sub_020072F4             @ 020197C8 c9b6ffeb
+    bl       os_disable_irq           @ 020197C8 c9b6ffeb
     ldr      r2, [sp, #4]             @ 020197CC 04209de5
     ldr      r1, [pc, #0x40]          @ 020197D0 40109fe5
     mov      r6, r0                   @ 020197D4 0060a0e1
@@ -200,7 +200,7 @@ loc_020197EC:
     beq      loc_0201980C             @ 020197F8 0300000a
     mov      r0, r6                   @ 020197FC 0600a0e1
     str      r8, [r7, #0xc0]          @ 02019800 c08087e5
-    bl       sub_02007308             @ 02019804 bfb6ffeb
+    bl       os_restore_irq           @ 02019804 bfb6ffeb
     b        loc_0201974C             @ 02019808 cfffffea
 loc_0201980C:
     bl       sub_020054BC             @ 0201980C 2aafffeb

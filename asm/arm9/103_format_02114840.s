@@ -178,7 +178,7 @@ loc_02114A8C:
     mov      r2, r7                   @ 02114AA0 0720a0e1
     mov      r3, r7                   @ 02114AA4 0730a0e1
     str      r7, [sp, #8]             @ 02114AA8 08708de5
-    bl       sub_0207D4F4             @ 02114AAC 90a2fdeb
+    bl       gfx_draw_clipped         @ 02114AAC 90a2fdeb
     mov      r0, #0x33                @ 02114AB0 3300a0e3
     bl       #0x226ae7c               @ 02114AB4 f05805eb
     ldr      r1, [r8, #0x34]          @ 02114AB8 341098e5
@@ -2465,7 +2465,7 @@ loc_02116898:
     mov      r3, r0                   @ 021168DC 0030a0e1
     mov      r1, #1                   @ 021168E0 0110a0e3
     str      r0, [sp, #8]             @ 021168E4 08008de5
-    bl       sub_0207D4F4             @ 021168E8 019bfdeb
+    bl       gfx_draw_clipped         @ 021168E8 019bfdeb
     add      r0, r4, #0x384           @ 021168EC e10f84e2
     add      sp, sp, #0x130           @ 021168F0 13de8de2
     str      r0, [r7, #0x1c]          @ 021168F4 1c0087e5
@@ -2943,7 +2943,7 @@ sub_02116E26:
 @ ======================================================================
 @ sub_02116E2E  [thumb]  addr=0x02116E2E size=0x29A  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02111304, sub_0207D4F4, sub_02098EC0, sub_0209AB68, sub_02110CD0, sub_02111110, sub_02111140, sub_021111B0 ...
+@   - Calls: sub_02111304, gfx_draw_clipped, sub_02098EC0, sub_0209AB68, sub_02110CD0, sub_02111110, sub_02111140, sub_021111B0 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02116E2E:
@@ -2989,7 +2989,7 @@ loc_02116EA0:
     mov      r2, r6                   @ 02116EB4 0620a0e1
     mov      r3, r6                   @ 02116EB8 0630a0e1
     str      r6, [sp, #8]             @ 02116EBC 08608de5
-    bl       sub_0207D4F4             @ 02116EC0 8b99fdeb
+    bl       gfx_draw_clipped         @ 02116EC0 8b99fdeb
     mov      r0, #0x49                @ 02116EC4 4900a0e3
     bl       #0x226ae7c               @ 02116EC8 eb4f05eb
     mov      r8, r0                   @ 02116ECC 0080a0e1

@@ -528,7 +528,7 @@ loc_0210E6E8:
 @ ======================================================================
 @ display_0210E708  [arm]  addr=0x0210E708 size=0x13C  category=display
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
-@   - Calls: obj_destroy, sub_0210EA08, sub_0207B7B0, sub_0207D4F4, alloc_count_dec, heap_free, thunk_02088148, sub_0207FB50
+@   - Calls: obj_destroy, sub_0210EA08, sub_0207B7B0, gfx_draw_clipped, alloc_count_dec, heap_free, thunk_02088148, sub_0207FB50
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0210E708:
@@ -560,7 +560,7 @@ loc_0210E72C:
     stmib    sp, {r5, r6}             @ 0210E764 60008de9
     mov      r2, r6                   @ 0210E768 0620a0e1
     mov      r3, r6                   @ 0210E76C 0630a0e1
-    bl       sub_0207D4F4             @ 0210E770 5fbbfdeb
+    bl       gfx_draw_clipped         @ 0210E770 5fbbfdeb
     mov      r4, #1                   @ 0210E774 0140a0e3
     str      r7, [sp]                 @ 0210E778 00708de5
     mov      r0, r6                   @ 0210E77C 0600a0e1
@@ -574,7 +574,7 @@ loc_0210E72C:
     mov      r0, r6                   @ 0210E79C 0600a0e1
     mov      r2, r6                   @ 0210E7A0 0620a0e1
     mov      r3, r6                   @ 0210E7A4 0630a0e1
-    bl       sub_0207D4F4             @ 0210E7A8 51bbfdeb
+    bl       gfx_draw_clipped         @ 0210E7A8 51bbfdeb
     mov      r4, #2                   @ 0210E7AC 0240a0e3
     str      r7, [sp]                 @ 0210E7B0 00708de5
     mov      r0, r6                   @ 0210E7B4 0600a0e1
@@ -588,7 +588,7 @@ loc_0210E72C:
     mov      r0, r6                   @ 0210E7D4 0600a0e1
     mov      r2, r6                   @ 0210E7D8 0620a0e1
     mov      r3, r6                   @ 0210E7DC 0630a0e1
-    bl       sub_0207D4F4             @ 0210E7E0 43bbfdeb
+    bl       gfx_draw_clipped         @ 0210E7E0 43bbfdeb
     ldr      r4, [r8, #0xbc]          @ 0210E7E4 bc4098e5
     cmp      r4, #0                   @ 0210E7E8 000054e3
     beq      loc_0210E7F4             @ 0210E7EC 0000000a
@@ -774,7 +774,7 @@ sub_0210EA1C:
 @ ======================================================================
 @ sub_0210EA4C  [arm]  addr=0x0210EA4C size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0210EA4C:
@@ -785,7 +785,7 @@ sub_0210EA4C:
     cmp      r0, #0                   @ 0210EA58 000050e3
     moveq    r0, #0                   @ 0210EA5C 0000a003
     popeq    {r3, pc}                 @ 0210EA60 0880bd08
-    bl       sub_0207915C             @ 0210EA64 bca9fdeb
+    bl       task_find_by_id          @ 0210EA64 bca9fdeb
     pop      {r3, pc}                 @ 0210EA68 0880bde8
     .word    0x0223BB80          @ 0210EA6C
 
@@ -1437,7 +1437,7 @@ loc_0210F2A8:
 @ ======================================================================
 @ sub_0210F2C8  [arm]  addr=0x0210F2C8 size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210F2C8:
@@ -1448,7 +1448,7 @@ sub_0210F2C8:
     cmp      r0, #0                   @ 0210F2D4 000050e3
     moveq    r0, #0                   @ 0210F2D8 0000a003
     popeq    {r3, pc}                 @ 0210F2DC 0880bd08
-    bl       sub_0207915C             @ 0210F2E0 9da7fdeb
+    bl       task_find_by_id          @ 0210F2E0 9da7fdeb
     pop      {r3, pc}                 @ 0210F2E4 0880bde8
     .word    0x0223BB84          @ 0210F2E8
 

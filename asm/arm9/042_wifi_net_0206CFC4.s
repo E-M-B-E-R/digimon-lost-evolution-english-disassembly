@@ -211,7 +211,7 @@ loc_0206D264:
     bl       thunk_0206ED94           @ 0206D264 ca0600eb
     mov      r1, #2                   @ 0206D268 0210a0e3
     str      r1, [r0, #0x5e4]         @ 0206D26C e41580e5
-    bl       timer_02006A3C           @ 0206D270 f165feeb
+    bl       os_get_tick              @ 0206D270 f165feeb
     mov      r4, r0                   @ 0206D274 0040a0e1
     mov      r5, r1                   @ 0206D278 0150a0e1
     bl       thunk_0206ED94           @ 0206D27C c40600eb
@@ -456,7 +456,7 @@ loc_0206D5A8:
     bl       thunk_0206ED94           @ 0206D5A8 f90500eb
     mov      r1, #2                   @ 0206D5AC 0210a0e3
     str      r1, [r0, #0x5e4]         @ 0206D5B0 e41580e5
-    bl       timer_02006A3C           @ 0206D5B4 2065feeb
+    bl       os_get_tick              @ 0206D5B4 2065feeb
     mov      r4, r0                   @ 0206D5B8 0040a0e1
     mov      r5, r1                   @ 0206D5BC 0150a0e1
     bl       thunk_0206ED94           @ 0206D5C0 f30500eb

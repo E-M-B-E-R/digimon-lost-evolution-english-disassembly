@@ -5,14 +5,14 @@
 @ ======================================================================
 @ sub_02076F64  [arm]  addr=0x02076F64 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4
+@   - Calls: os_disable_irq
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02076F64:
     .arm
     push     {r4, r5, r6, lr}         @ 02076F64 70402de9
     mov      r5, r0                   @ 02076F68 0050a0e1
-    bl       sub_020072F4             @ 02076F6C e040feeb
+    bl       os_disable_irq           @ 02076F6C e040feeb
     mov      lr, #0                   @ 02076F70 00e0a0e3
     ldr      r6, [pc, #0xbc]          @ 02076F74 bc609fe5
     ldr      r1, [pc, #0xbc]          @ 02076F78 bc109fe5
@@ -22,7 +22,7 @@ sub_02076F64:
 @ ======================================================================
 @ sub_02076F84  [arm]  addr=0x02076F84 size=0xA4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02076F84, sub_02007308, sub_02077028, sub_02005764
+@   - Calls: sub_02076F84, os_restore_irq, sub_02077028, sub_02005764
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02076F84:
@@ -37,7 +37,7 @@ sub_02076F84:
     strbgt   r3, [ip, #0x5a]          @ 02076FA0 5a30ccc5
     cmp      lr, #4                   @ 02076FA4 04005ee3
     blt      sub_02076F84             @ 02076FA8 f5ffffba
-    bl       sub_02007308             @ 02076FAC d540feeb
+    bl       os_restore_irq           @ 02076FAC d540feeb
     ldr      r0, [pc, #0x88]          @ 02076FB0 88009fe5 | ptr 0x0215C1E0
     ldr      r4, [r0, #8]             @ 02076FB4 084090e5
     cmp      r4, #0                   @ 02076FB8 000054e3
@@ -3122,7 +3122,7 @@ sub_02079118:
 @ ======================================================================
 @ sub_02079128  [arm]  addr=0x02079128 size=0x18  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C, sub_02079118
+@   - Calls: task_find_by_id, sub_02079118
 @   - Called from 5 known site(s)
 @ ======================================================================
 sub_02079128:
@@ -3130,7 +3130,7 @@ sub_02079128:
     push     {r3, lr}                 @ 02079128 08402de9
     cmp      r0, #1                   @ 0207912C 010050e3
     popls    {r3, pc}                 @ 02079130 0880bd98
-    bl       sub_0207915C             @ 02079134 080000eb
+    bl       task_find_by_id          @ 02079134 080000eb
     bl       sub_02079118             @ 02079138 f6ffffeb
     pop      {r3, pc}                 @ 0207913C 0880bde8
 
@@ -3158,12 +3158,12 @@ thunk_02079150:
     .word    0x02169F00          @ 02079158
 
 @ ======================================================================
-@ sub_0207915C  [arm]  addr=0x0207915C size=0x40  category=unknown
+@ task_find_by_id  [arm]  addr=0x0207915C size=0x40  category=unknown
 @   - Contains a loop
 @   - Calls: thunk_02079150
 @   - Called from 132 known site(s)
 @ ======================================================================
-sub_0207915C:
+task_find_by_id:
     .arm
     push     {r4, lr}                 @ 0207915C 10402de9
     mov      r4, r0                   @ 02079160 0040a0e1
@@ -3199,13 +3199,13 @@ sub_0207919C:
 @ ======================================================================
 @ sub_020791AC  [arm]  addr=0x020791AC size=0x18  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020791AC:
     .arm
     push     {r3, lr}                 @ 020791AC 08402de9
-    bl       sub_0207915C             @ 020791B0 e9ffffeb
+    bl       task_find_by_id          @ 020791B0 e9ffffeb
     cmp      r0, #0                   @ 020791B4 000050e3
     moveq    r0, #1                   @ 020791B8 0100a003
     movne    r0, #0                   @ 020791BC 0000a013
@@ -3985,7 +3985,7 @@ loc_02079968:
 @ ======================================================================
 @ gx3d_02079980  [arm]  addr=0x02079980 size=0x7C  category=gx3d (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C, sub_02079118, gx3d_0207979C, sub_020797C4
+@   - Calls: task_find_by_id, sub_02079118, gx3d_0207979C, sub_020797C4
 @   - Called from 2 known site(s)
 @ ======================================================================
 gx3d_02079980:
@@ -4000,7 +4000,7 @@ loc_02079994:
     ldr      r0, [r4]                 @ 02079998 000094e5
     cmp      r0, #0                   @ 0207999C 000050e3
     beq      loc_020799B4             @ 020799A0 0300000a
-    bl       sub_0207915C             @ 020799A4 ecfdffeb
+    bl       task_find_by_id          @ 020799A4 ecfdffeb
     bl       sub_02079118             @ 020799A8 dafdffeb
     mov      r0, #0                   @ 020799AC 0000a0e3
     str      r0, [r4]                 @ 020799B0 000084e5
@@ -4017,7 +4017,7 @@ loc_020799CC:
     ldr      r0, [r4, #4]             @ 020799D0 040094e5
     cmp      r0, #0                   @ 020799D4 000050e3
     beq      loc_020799EC             @ 020799D8 0300000a
-    bl       sub_0207915C             @ 020799DC defdffeb
+    bl       task_find_by_id          @ 020799DC defdffeb
     bl       sub_02079118             @ 020799E0 ccfdffeb
     mov      r0, #0                   @ 020799E4 0000a0e3
     str      r0, [r4, #4]             @ 020799E8 040084e5
@@ -4158,11 +4158,11 @@ sub_02079B20:
     .word    0x02173604          @ 02079B3C
 
 @ ======================================================================
-@ sub_02079B40  [arm]  addr=0x02079B40 size=0x4  category=unknown
+@ rect_clip  [arm]  addr=0x02079B40 size=0x4  category=unknown
 @   - General logic (not yet identified)
 @   - Called from 3 known site(s)
 @ ======================================================================
-sub_02079B40:
+rect_clip:
     .arm
     push     {r0, r1, r2, r3}         @ 02079B40 0f002de9
 

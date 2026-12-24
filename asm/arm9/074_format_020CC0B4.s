@@ -87,7 +87,7 @@ sub_020CC144:
 @ ======================================================================
 @ sub_020CC194  [arm]  addr=0x020CC194 size=0xC4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_02089218, sub_0207D4F4
+@   - Calls: sub_020892D0, sub_02089218, gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CC194:
@@ -130,7 +130,7 @@ loc_020CC200:
     mov      r3, r4                   @ 020CC21C 0430a0e1
     str      r4, [sp, #8]             @ 020CC220 08408de5
     mov      r1, #1                   @ 020CC224 0110a0e3
-    bl       sub_0207D4F4             @ 020CC228 b1c4feeb
+    bl       gfx_draw_clipped         @ 020CC228 b1c4feeb
     str      r6, [sp]                 @ 020CC22C 00608de5
     str      r5, [sp, #4]             @ 020CC230 04508de5
     mov      r0, r4                   @ 020CC234 0400a0e1
@@ -138,7 +138,7 @@ loc_020CC200:
     mov      r2, r4                   @ 020CC23C 0420a0e1
     mov      r3, r4                   @ 020CC240 0430a0e1
     str      r4, [sp, #8]             @ 020CC244 08408de5
-    bl       sub_0207D4F4             @ 020CC248 a9c4feeb
+    bl       gfx_draw_clipped         @ 020CC248 a9c4feeb
     add      sp, sp, #0xc             @ 020CC24C 0cd08de2
     pop      {r3, r4, r5, r6, pc}     @ 020CC250 7880bde8
     .word    0x0223AFF0          @ 020CC254
@@ -2164,7 +2164,7 @@ loc_020CDAF0:
 @ ======================================================================
 @ sub_020CDB24  [arm]  addr=0x020CDB24 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CDB54, sub_020AD0DC
+@   - Calls: sub_020CDB54, event_flag_test
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CDB24:
@@ -2178,7 +2178,7 @@ sub_020CDB24:
     strh     r2, [fp, r1]             @ 020CDB3C b1208be1
     strhlt   r5, [r4, r1]             @ 020CDB40 b15084b1
     blt      sub_020CDB54             @ 020CDB44 020000ba
-    bl       sub_020AD0DC             @ 020CDB48 637dffeb
+    bl       event_flag_test          @ 020CDB48 637dffeb
     lsl      r1, sb, #1               @ 020CDB4C 8910a0e1
     strh     r0, [r4, r1]             @ 020CDB50 b10084e1
 
@@ -3213,7 +3213,7 @@ loc_020CE87C:
 @ ======================================================================
 @ sub_020CE8C8  [arm]  addr=0x020CE8C8 size=0xD4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA888, sub_020892D0, sub_02089218, sub_0207D4F4
+@   - Calls: sub_020CA888, sub_020892D0, sub_02089218, gfx_draw_clipped
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020CE8C8:
@@ -3261,14 +3261,14 @@ loc_020CE93C:
     mov      r2, r6                   @ 020CE964 0620a0e1
     mov      r3, r6                   @ 020CE968 0630a0e1
     mov      r1, #1                   @ 020CE96C 0110a0e3
-    bl       sub_0207D4F4             @ 020CE970 dfbafeeb
+    bl       gfx_draw_clipped         @ 020CE970 dfbafeeb
     str      r5, [sp]                 @ 020CE974 00508de5
     mov      r0, r6                   @ 020CE978 0600a0e1
     mov      r1, r6                   @ 020CE97C 0610a0e1
     mov      r2, r6                   @ 020CE980 0620a0e1
     mov      r3, r6                   @ 020CE984 0630a0e1
     stmib    sp, {r4, r6}             @ 020CE988 50008de9
-    bl       sub_0207D4F4             @ 020CE98C d8bafeeb
+    bl       gfx_draw_clipped         @ 020CE98C d8bafeeb
     add      sp, sp, #0xc             @ 020CE990 0cd08de2
     pop      {r3, r4, r5, r6, pc}     @ 020CE994 7880bde8
     .word    0x0223AFF0          @ 020CE998
@@ -3370,7 +3370,7 @@ sub_020CEA44:
 @ ======================================================================
 @ sub_020CEAA8  [arm]  addr=0x020CEAA8 size=0x19C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207D4F4, thunk_02088128, sub_02087A48, sub_020881FC, thunk_02088E5C, sub_020D5F58
+@   - Calls: gfx_draw_clipped, thunk_02088128, sub_02087A48, sub_020881FC, thunk_02088E5C, sub_020D5F58
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CEAA8:
@@ -3394,14 +3394,14 @@ sub_020CEAA8:
     mov      r1, r7                   @ 020CEAE8 0710a0e1
     mov      r2, r8                   @ 020CEAEC 0820a0e1
     mov      r3, r8                   @ 020CEAF0 0830a0e1
-    bl       sub_0207D4F4             @ 020CEAF4 7ebafeeb
+    bl       gfx_draw_clipped         @ 020CEAF4 7ebafeeb
     str      sb, [sp]                 @ 020CEAF8 00908de5
     mov      r0, r8                   @ 020CEAFC 0800a0e1
     mov      r1, r8                   @ 020CEB00 0810a0e1
     mov      r2, r8                   @ 020CEB04 0820a0e1
     mov      r3, r8                   @ 020CEB08 0830a0e1
     stmib    sp, {r5, r8}             @ 020CEB0C 20018de9
-    bl       sub_0207D4F4             @ 020CEB10 77bafeeb
+    bl       gfx_draw_clipped         @ 020CEB10 77bafeeb
     mov      r6, #0x3d                @ 020CEB14 3d60a0e3
     mov      r0, r6                   @ 020CEB18 0600a0e1
     bl       thunk_02088128           @ 020CEB1C 81e5feeb
@@ -3834,7 +3834,7 @@ sub_020CF0A4:
 @ ======================================================================
 @ sub_020CF0C0  [arm]  addr=0x020CF0C0 size=0xD8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA888, sub_020892D0, sub_02089218, sub_0207D4F4
+@   - Calls: sub_020CA888, sub_020892D0, sub_02089218, gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CF0C0:
@@ -3883,14 +3883,14 @@ loc_020CF138:
     mov      r2, r6                   @ 020CF160 0620a0e1
     mov      r3, r6                   @ 020CF164 0630a0e1
     mov      r1, #1                   @ 020CF168 0110a0e3
-    bl       sub_0207D4F4             @ 020CF16C e0b8feeb
+    bl       gfx_draw_clipped         @ 020CF16C e0b8feeb
     str      r5, [sp]                 @ 020CF170 00508de5
     mov      r0, r6                   @ 020CF174 0600a0e1
     mov      r1, r6                   @ 020CF178 0610a0e1
     mov      r2, r6                   @ 020CF17C 0620a0e1
     mov      r3, r6                   @ 020CF180 0630a0e1
     stmib    sp, {r4, r6}             @ 020CF184 50008de9
-    bl       sub_0207D4F4             @ 020CF188 d9b8feeb
+    bl       gfx_draw_clipped         @ 020CF188 d9b8feeb
     add      sp, sp, #0xc             @ 020CF18C 0cd08de2
     pop      {r3, r4, r5, r6, pc}     @ 020CF190 7880bde8
     .word    0x0223AFF0          @ 020CF194
@@ -3994,7 +3994,7 @@ sub_020CF244:
 @ ======================================================================
 @ sub_020CF2AC  [arm]  addr=0x020CF2AC size=0x178  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207D4F4, thunk_02088128, sub_02087A48, sub_020881FC, thunk_02088E5C, sub_020D5F58
+@   - Calls: gfx_draw_clipped, thunk_02088128, sub_02087A48, sub_020881FC, thunk_02088E5C, sub_020D5F58
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CF2AC:
@@ -4018,14 +4018,14 @@ sub_020CF2AC:
     mov      r1, r7                   @ 020CF2EC 0710a0e1
     mov      r2, r8                   @ 020CF2F0 0820a0e1
     mov      r3, r8                   @ 020CF2F4 0830a0e1
-    bl       sub_0207D4F4             @ 020CF2F8 7db8feeb
+    bl       gfx_draw_clipped         @ 020CF2F8 7db8feeb
     str      sb, [sp]                 @ 020CF2FC 00908de5
     mov      r0, r8                   @ 020CF300 0800a0e1
     mov      r1, r8                   @ 020CF304 0810a0e1
     mov      r2, r8                   @ 020CF308 0820a0e1
     mov      r3, r8                   @ 020CF30C 0830a0e1
     stmib    sp, {r5, r8}             @ 020CF310 20018de9
-    bl       sub_0207D4F4             @ 020CF314 76b8feeb
+    bl       gfx_draw_clipped         @ 020CF314 76b8feeb
     mov      r6, #0x3d                @ 020CF318 3d60a0e3
     mov      r0, r6                   @ 020CF31C 0600a0e1
     bl       thunk_02088128           @ 020CF320 80e3feeb

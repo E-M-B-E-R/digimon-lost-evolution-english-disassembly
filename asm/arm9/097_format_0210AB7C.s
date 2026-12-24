@@ -3205,7 +3205,7 @@ sub_0210CF74:
 @ ======================================================================
 @ sub_0210CF9C  [arm]  addr=0x0210CF9C size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0210CF9C:
@@ -3216,7 +3216,7 @@ sub_0210CF9C:
     cmp      r0, #0                   @ 0210CFA8 000050e3
     moveq    r0, #0                   @ 0210CFAC 0000a003
     popeq    {r3, pc}                 @ 0210CFB0 0880bd08
-    bl       sub_0207915C             @ 0210CFB4 68b0fdeb
+    bl       task_find_by_id          @ 0210CFB4 68b0fdeb
     pop      {r3, pc}                 @ 0210CFB8 0880bde8
     .word    0x0223BB78          @ 0210CFBC
 
@@ -4390,7 +4390,7 @@ sub_0210DE94:
 @ ======================================================================
 @ sub_0210DEBC  [arm]  addr=0x0210DEBC size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0210DEBC:
@@ -4401,7 +4401,7 @@ sub_0210DEBC:
     cmp      r0, #0                   @ 0210DEC8 000050e3
     moveq    r0, #0                   @ 0210DECC 0000a003
     popeq    {r3, pc}                 @ 0210DED0 0880bd08
-    bl       sub_0207915C             @ 0210DED4 a0acfdeb
+    bl       task_find_by_id          @ 0210DED4 a0acfdeb
     pop      {r3, pc}                 @ 0210DED8 0880bde8
     .word    0x0223BB7C          @ 0210DEDC
 

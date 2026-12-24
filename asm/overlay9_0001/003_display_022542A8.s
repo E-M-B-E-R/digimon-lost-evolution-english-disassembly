@@ -3371,7 +3371,7 @@ sub_02256578:
     add      r1, r0, #0x1000          @ 02256594 011a80e2
     str      r0, [r5]                 @ 02256598 000085e5
     str      r4, [r1, #0x370]         @ 0225659C 704381e5
-    bl       timer_02006A3C           @ 022565A0 25c1f6eb
+    bl       os_get_tick              @ 022565A0 25c1f6eb
     ldr      r3, [r5]                 @ 022565A4 003095e5
     mov      r2, #3                   @ 022565A8 0320a0e3
     add      r3, r3, #0x1000          @ 022565AC 013a83e2
@@ -3824,7 +3824,7 @@ sub_02256B0C:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 02256B0C f84f2de9
     str      r0, [sp]                 @ 02256B10 00008de5
-    bl       timer_02006A3C           @ 02256B14 c8bff6eb
+    bl       os_get_tick              @ 02256B14 c8bff6eb
     ldr      r2, [pc, #0x110]         @ 02256B18 10219fe5
     ldr      r3, [pc, #0x110]         @ 02256B1C 10319fe5
     ldr      sl, [r2]                 @ 02256B20 00a092e5
@@ -5081,7 +5081,7 @@ sub_022579A0:
     popne    {r3, r4, r5, pc}         @ 022579B8 3880bd18
     mvn      r0, r5, lsl r4           @ 022579BC 1504e0e1
     lsl      r5, r0, #0x10            @ 022579C0 0058a0e1
-    bl       sub_020072F4             @ 022579C4 4abef6eb
+    bl       os_disable_irq           @ 022579C4 4abef6eb
     ldr      r1, [pc, #0x6c]          @ 022579C8 6c109fe5
     ldr      r3, [r1]                 @ 022579CC 003091e5
     ldrh     r2, [r3, #2]             @ 022579D0 b220d3e1
@@ -5107,7 +5107,7 @@ sub_022579A0:
     ldrh     r1, [r2, #0xc]           @ 02257A20 bc10d2e1
     and      r1, r1, r5, lsr #16      @ 02257A24 251801e0
     strh     r1, [r2, #0xc]           @ 02257A28 bc10c2e1
-    bl       sub_02007308             @ 02257A2C 35bef6eb
+    bl       os_restore_irq           @ 02257A2C 35bef6eb
     mov      r0, r4                   @ 02257A30 0400a0e1
     bl       sub_020184C8             @ 02257A34 a302f7eb
     pop      {r3, r4, r5, pc}         @ 02257A38 3880bde8
@@ -5129,7 +5129,7 @@ sub_02257A40:
     mov      r0, #1                   @ 02257A58 0100a0e3
     mvn      r0, r0, lsl r4           @ 02257A5C 1004e0e1
     lsl      r5, r0, #0x10            @ 02257A60 0058a0e1
-    bl       sub_020072F4             @ 02257A64 22bef6eb
+    bl       os_disable_irq           @ 02257A64 22bef6eb
     ldr      r1, [pc, #0xa8]          @ 02257A68 a8109fe5
     ldr      r3, [r1]                 @ 02257A6C 003091e5
     ldrh     r2, [r3, #2]             @ 02257A70 b220d3e1
@@ -5155,12 +5155,12 @@ sub_02257A40:
     ldrh     r1, [r2, #0xc]           @ 02257AC0 bc10d2e1
     and      r1, r1, r5, lsr #16      @ 02257AC4 251801e0
     strh     r1, [r2, #0xc]           @ 02257AC8 bc10c2e1
-    bl       sub_02007308             @ 02257ACC 0dbef6eb
+    bl       os_restore_irq           @ 02257ACC 0dbef6eb
     mov      r0, r4                   @ 02257AD0 0400a0e1
     bl       sub_020184C8             @ 02257AD4 7b02f7eb
     pop      {r3, r4, r5, pc}         @ 02257AD8 3880bde8
 loc_02257ADC:
-    bl       sub_020072F4             @ 02257ADC 04bef6eb
+    bl       os_disable_irq           @ 02257ADC 04bef6eb
     ldr      r2, [pc, #0x30]          @ 02257AE0 30209fe5
     mov      r1, #1                   @ 02257AE4 0110a0e3
     ldr      r5, [r2]                 @ 02257AE8 005092e5
@@ -5173,7 +5173,7 @@ loc_02257ADC:
     ldrh     r2, [r3, #2]             @ 02257B04 b220d3e1
     and      r1, r2, r1, lsr #16      @ 02257B08 211802e0
     strh     r1, [r3, #2]             @ 02257B0C b210c3e1
-    bl       sub_02007308             @ 02257B10 fcbdf6eb
+    bl       os_restore_irq           @ 02257B10 fcbdf6eb
     pop      {r3, r4, r5, pc}         @ 02257B14 3880bde8
     .word    0x0226405C          @ 02257B18
 
@@ -5193,7 +5193,7 @@ sub_02257B1C:
     mov      r0, #1                   @ 02257B34 0100a0e3
     mvn      r0, r0, lsl r4           @ 02257B38 1004e0e1
     lsl      r5, r0, #0x10            @ 02257B3C 0058a0e1
-    bl       sub_020072F4             @ 02257B40 ebbdf6eb
+    bl       os_disable_irq           @ 02257B40 ebbdf6eb
     ldr      r1, [pc, #0xb0]          @ 02257B44 b0109fe5
     ldr      r3, [r1]                 @ 02257B48 003091e5
     ldrh     r2, [r3, #2]             @ 02257B4C b220d3e1
@@ -5219,12 +5219,12 @@ sub_02257B1C:
     ldrh     r1, [r2, #0xc]           @ 02257B9C bc10d2e1
     and      r1, r1, r5, lsr #16      @ 02257BA0 251801e0
     strh     r1, [r2, #0xc]           @ 02257BA4 bc10c2e1
-    bl       sub_02007308             @ 02257BA8 d6bdf6eb
+    bl       os_restore_irq           @ 02257BA8 d6bdf6eb
     mov      r0, r4                   @ 02257BAC 0400a0e1
     bl       sub_020184C8             @ 02257BB0 4402f7eb
     pop      {r3, r4, r5, pc}         @ 02257BB4 3880bde8
 loc_02257BB8:
-    bl       sub_020072F4             @ 02257BB8 cdbdf6eb
+    bl       os_disable_irq           @ 02257BB8 cdbdf6eb
     mov      ip, #1                   @ 02257BBC 01c0a0e3
     ldr      r2, [pc, #0x34]          @ 02257BC0 34209fe5
     mvn      r1, ip, lsl r4           @ 02257BC4 1c14e0e1
@@ -5239,7 +5239,7 @@ loc_02257BB8:
     ldrh     r2, [r3, #8]             @ 02257BE8 b820d3e1
     orr      r1, r2, r1, lsr #16      @ 02257BEC 211882e1
     strh     r1, [r3, #8]             @ 02257BF0 b810c3e1
-    bl       sub_02007308             @ 02257BF4 c3bdf6eb
+    bl       os_restore_irq           @ 02257BF4 c3bdf6eb
     pop      {r3, r4, r5, pc}         @ 02257BF8 3880bde8
     .word    0x0226405C          @ 02257BFC
 
@@ -5278,7 +5278,7 @@ sub_02257C18:
     bne      loc_02257CBC             @ 02257C3C 1e00001a
     mvn      r0, r4, lsl r5           @ 02257C40 1405e0e1
     lsl      r6, r0, #0x10            @ 02257C44 0068a0e1
-    bl       sub_020072F4             @ 02257C48 a9bdf6eb
+    bl       os_disable_irq           @ 02257C48 a9bdf6eb
     ldr      r2, [r7]                 @ 02257C4C 002097e5
     ldrh     r1, [r2, #2]             @ 02257C50 b210d2e1
     and      r1, r1, r6, lsr #16      @ 02257C54 261801e0
@@ -5303,7 +5303,7 @@ sub_02257C18:
     ldrh     r1, [r2, #0xc]           @ 02257CA0 bc10d2e1
     and      r1, r1, r6, lsr #16      @ 02257CA4 261801e0
     strh     r1, [r2, #0xc]           @ 02257CA8 bc10c2e1
-    bl       sub_02007308             @ 02257CAC 95bdf6eb
+    bl       os_restore_irq           @ 02257CAC 95bdf6eb
     mov      r0, r5                   @ 02257CB0 0500a0e1
     bl       sub_020184C8             @ 02257CB4 0302f7eb
     b        loc_02257CC4             @ 02257CB8 010000ea
@@ -5399,7 +5399,7 @@ sub_02257D60:
     bne      loc_02257E08             @ 02257D8C 1d00001a
     mvn      r0, sb                   @ 02257D90 0900e0e1
     lsl      sb, r0, #0x10            @ 02257D94 0098a0e1
-    bl       sub_020072F4             @ 02257D98 55bdf6eb
+    bl       os_disable_irq           @ 02257D98 55bdf6eb
     ldr      r2, [r4]                 @ 02257D9C 002094e5
     ldrh     r1, [r2, #2]             @ 02257DA0 b210d2e1
     and      r1, r1, sb, lsr #16      @ 02257DA4 291801e0
@@ -5424,7 +5424,7 @@ sub_02257D60:
     ldrh     r1, [r2, #0xc]           @ 02257DF0 bc10d2e1
     and      r1, r1, sb, lsr #16      @ 02257DF4 291801e0
     strh     r1, [r2, #0xc]           @ 02257DF8 bc10c2e1
-    bl       sub_02007308             @ 02257DFC 41bdf6eb
+    bl       os_restore_irq           @ 02257DFC 41bdf6eb
     mov      r0, r7                   @ 02257E00 0700a0e1
     bl       sub_020184C8             @ 02257E04 af01f7eb
 loc_02257E08:
@@ -5744,7 +5744,7 @@ sub_02258220:
     push     {r4, r5, r6, lr}         @ 02258220 70402de9
     sub      sp, sp, #0x10            @ 02258224 10d04de2
     mov      r5, r0                   @ 02258228 0050a0e1
-    bl       sub_020072F4             @ 0225822C 30bcf6eb
+    bl       os_disable_irq           @ 0225822C 30bcf6eb
     ldr      r1, [pc, #0xac]          @ 02258230 ac109fe5
     mov      r4, #1                   @ 02258234 0140a0e3
     ldr      r2, [r1]                 @ 02258238 002091e5
@@ -5754,7 +5754,7 @@ sub_02258220:
     mov      r6, r0                   @ 02258248 0060a0e1
     tst      r1, r5, lsr #16          @ 0225824C 250811e1
     bne      loc_02258264             @ 02258250 0300001a
-    bl       sub_02007308             @ 02258254 2bbcf6eb
+    bl       os_restore_irq           @ 02258254 2bbcf6eb
     add      sp, sp, #0x10            @ 02258258 10d08de2
     mov      r0, #0                   @ 0225825C 0000a0e3
     pop      {r4, r5, r6, pc}         @ 02258260 7080bde8
@@ -5764,7 +5764,7 @@ loc_02258264:
     mov      r2, #0xe                 @ 0225826C 0e20a0e3
     bl       mi_cpu_copy8             @ 02258270 a2bff6eb
     mov      r0, r6                   @ 02258274 0600a0e1
-    bl       sub_02007308             @ 02258278 22bcf6eb
+    bl       os_restore_irq           @ 02258278 22bcf6eb
     ldrh     r0, [sp, #4]             @ 0225827C b400dde1
     tst      r0, r5, lsr #16          @ 02258280 250810e1
     addne    sp, sp, #0x10            @ 02258284 10d08d12

@@ -2719,7 +2719,7 @@ loc_020941AC:
 @ ======================================================================
 @ sub_02094268  [arm]  addr=0x02094268 size=0x140  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA888, sub_0207D4F4
+@   - Calls: sub_020CA888, gfx_draw_clipped
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02094268:
@@ -2748,7 +2748,7 @@ sub_02094268:
     ldr      r0, [r1, #0xa8]          @ 020942BC a80091e5
     ldr      r1, [r1, #0xac]          @ 020942C0 ac1091e5
     mov      r2, r4                   @ 020942C4 0420a0e1
-    bl       sub_0207D4F4             @ 020942C8 89a4ffeb
+    bl       gfx_draw_clipped         @ 020942C8 89a4ffeb
     ldr      r0, [r5, #4]             @ 020942CC 040095e5
     mov      r2, r7                   @ 020942D0 0720a0e1
     ldr      r1, [r0, #0x1c]          @ 020942D4 1c1090e5

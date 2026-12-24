@@ -5,7 +5,7 @@
 @ ======================================================================
 @ filesys_02038F4C  [arm]  addr=0x02038F4C size=0xA8  category=filesys
 @   - References strings: "\authadd\" | "\sesskey\" | "\fromprofileid\"
-@   - Calls: sub_0203B09C, sub_0203B0CC
+@   - Calls: text_draw_cstr, sub_0203B0CC
 @   - Called from 1 known site(s)
 @ ======================================================================
 filesys_02038F4C:
@@ -16,11 +16,11 @@ filesys_02038F4C:
     ldr      r2, [pc, #0x80]          @ 02038F58 80209fe5 | string "\authadd\"
     mov      r5, r1                   @ 02038F5C 0150a0e1
     add      r1, r4, #0x210           @ 02038F60 211e84e2
-    bl       sub_0203B09C             @ 02038F64 4c0800eb
+    bl       text_draw_cstr           @ 02038F64 4c0800eb
     ldr      r2, [pc, #0x74]          @ 02038F68 74209fe5 | string "\sesskey\"
     mov      r0, r6                   @ 02038F6C 0600a0e1
     add      r1, r4, #0x210           @ 02038F70 211e84e2
-    bl       sub_0203B09C             @ 02038F74 480800eb
+    bl       text_draw_cstr           @ 02038F74 480800eb
     ldr      r2, [r4, #0x198]         @ 02038F78 982194e5
     mov      r0, r6                   @ 02038F7C 0600a0e1
     add      r1, r4, #0x210           @ 02038F80 211e84e2
@@ -28,7 +28,7 @@ filesys_02038F4C:
     ldr      r2, [pc, #0x58]          @ 02038F88 58209fe5 | string "\fromprofileid\"
     mov      r0, r6                   @ 02038F8C 0600a0e1
     add      r1, r4, #0x210           @ 02038F90 211e84e2
-    bl       sub_0203B09C             @ 02038F94 400800eb
+    bl       text_draw_cstr           @ 02038F94 400800eb
     mov      r0, r6                   @ 02038F98 0600a0e1
     add      r1, r4, #0x210           @ 02038F9C 211e84e2
     ldr      r2, [r5]                 @ 02038FA0 002095e5
@@ -36,15 +36,15 @@ filesys_02038F4C:
     mov      r0, r6                   @ 02038FA8 0600a0e1
     add      r1, r4, #0x210           @ 02038FAC 211e84e2
     ldr      r2, [pc, #0x34]          @ 02038FB0 34209fe5 | string "\sig\"
-    bl       sub_0203B09C             @ 02038FB4 380800eb
+    bl       text_draw_cstr           @ 02038FB4 380800eb
     ldr      r2, [r5, #0x14]          @ 02038FB8 142095e5
     mov      r0, r6                   @ 02038FBC 0600a0e1
     add      r1, r4, #0x210           @ 02038FC0 211e84e2
-    bl       sub_0203B09C             @ 02038FC4 340800eb
+    bl       text_draw_cstr           @ 02038FC4 340800eb
     mov      r0, r6                   @ 02038FC8 0600a0e1
     add      r1, r4, #0x210           @ 02038FCC 211e84e2
     ldr      r2, [pc, #0x18]          @ 02038FD0 18209fe5 | string "\final\"
-    bl       sub_0203B09C             @ 02038FD4 300800eb
+    bl       text_draw_cstr           @ 02038FD4 300800eb
     mov      r0, #0                   @ 02038FD8 0000a0e3
     pop      {r4, r5, r6, pc}         @ 02038FDC 7080bde8
     .word    0x0214CC30          @ 02038FE0 | ptr to string "\authadd\"
@@ -1477,7 +1477,7 @@ loc_0203A4C0:
 @ ======================================================================
 @ sub_0203A518  [arm]  addr=0x0203A518 size=0xE0  category=unknown
 @   - References strings: "\bm\" | "\sesskey\" | "\msg\"
-@   - Calls: sub_020446D4, sub_0203B09C, sub_0203B0CC
+@   - Calls: sub_020446D4, text_draw_cstr, sub_0203B0CC
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0203A518:
@@ -1496,7 +1496,7 @@ sub_0203A518:
     ldr      r2, [pc, #0x98]          @ 0203A544 98209fe5 | string "\bm\"
     mov      r0, r8                   @ 0203A548 0800a0e1
     add      r1, r5, #0x210           @ 0203A54C 211e85e2
-    bl       sub_0203B09C             @ 0203A550 d10200eb
+    bl       text_draw_cstr           @ 0203A550 d10200eb
     mov      r2, r6                   @ 0203A554 0620a0e1
     mov      r0, r8                   @ 0203A558 0800a0e1
     add      r1, r5, #0x210           @ 0203A55C 211e85e2
@@ -1504,7 +1504,7 @@ sub_0203A518:
     ldr      r2, [pc, #0x7c]          @ 0203A564 7c209fe5 | string "\sesskey\"
     mov      r0, r8                   @ 0203A568 0800a0e1
     add      r1, r5, #0x210           @ 0203A56C 211e85e2
-    bl       sub_0203B09C             @ 0203A570 c90200eb
+    bl       text_draw_cstr           @ 0203A570 c90200eb
     ldr      r2, [r5, #0x198]         @ 0203A574 982195e5
     mov      r0, r8                   @ 0203A578 0800a0e1
     add      r1, r5, #0x210           @ 0203A57C 211e85e2
@@ -1512,7 +1512,7 @@ sub_0203A518:
     ldr      r2, [pc, #0x60]          @ 0203A584 60209fe5 | ptr 0x0214CDA4
     mov      r0, r8                   @ 0203A588 0800a0e1
     add      r1, r5, #0x210           @ 0203A58C 211e85e2
-    bl       sub_0203B09C             @ 0203A590 c10200eb
+    bl       text_draw_cstr           @ 0203A590 c10200eb
     mov      r2, r7                   @ 0203A594 0720a0e1
     mov      r0, r8                   @ 0203A598 0800a0e1
     add      r1, r5, #0x210           @ 0203A59C 211e85e2
@@ -1520,15 +1520,15 @@ sub_0203A518:
     ldr      r2, [pc, #0x44]          @ 0203A5A4 44209fe5 | string "\msg\"
     mov      r0, r8                   @ 0203A5A8 0800a0e1
     add      r1, r5, #0x210           @ 0203A5AC 211e85e2
-    bl       sub_0203B09C             @ 0203A5B0 b90200eb
+    bl       text_draw_cstr           @ 0203A5B0 b90200eb
     mov      r2, r4                   @ 0203A5B4 0420a0e1
     mov      r0, r8                   @ 0203A5B8 0800a0e1
     add      r1, r5, #0x210           @ 0203A5BC 211e85e2
-    bl       sub_0203B09C             @ 0203A5C0 b50200eb
+    bl       text_draw_cstr           @ 0203A5C0 b50200eb
     ldr      r2, [pc, #0x28]          @ 0203A5C4 28209fe5 | string "\final\"
     mov      r0, r8                   @ 0203A5C8 0800a0e1
     add      r1, r5, #0x210           @ 0203A5CC 211e85e2
-    bl       sub_0203B09C             @ 0203A5D0 b10200eb
+    bl       text_draw_cstr           @ 0203A5D0 b10200eb
     mov      r0, #0                   @ 0203A5D4 0000a0e3
     add      sp, sp, #0xdb0           @ 0203A5D8 dbde8de2
     pop      {r4, r5, r6, r7, r8, pc} @ 0203A5DC f081bde8
@@ -2086,7 +2086,7 @@ loc_0203ACF0:
 @ ======================================================================
 @ sub_0203AD38  [arm]  addr=0x0203AD38 size=0x244  category=unknown
 @   - References strings: "Invalid profile." | "\delbuddy\" | "\sesskey\"
-@   - Calls: sub_020418B8, sub_02044AEC, sub_0203B09C, sub_0203B0CC, sub_02035FE4, sub_02041C5C, sub_02041A40, sub_02041B18 ...
+@   - Calls: sub_020418B8, sub_02044AEC, text_draw_cstr, sub_0203B0CC, sub_02035FE4, sub_02041C5C, sub_02041A40, sub_02041B18 ...
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0203AD38:
@@ -2110,11 +2110,11 @@ loc_0203AD6C:
     ldr      r2, [pc, #0x1ec]         @ 0203AD74 ec219fe5 | string "\delbuddy\"
     mov      r0, r7                   @ 0203AD78 0700a0e1
     add      r1, r5, #0x210           @ 0203AD7C 211e85e2
-    bl       sub_0203B09C             @ 0203AD80 c50000eb
+    bl       text_draw_cstr           @ 0203AD80 c50000eb
     ldr      r2, [pc, #0x1e0]         @ 0203AD84 e0219fe5 | string "\sesskey\"
     mov      r0, r7                   @ 0203AD88 0700a0e1
     add      r1, r5, #0x210           @ 0203AD8C 211e85e2
-    bl       sub_0203B09C             @ 0203AD90 c10000eb
+    bl       text_draw_cstr           @ 0203AD90 c10000eb
     ldr      r2, [r5, #0x198]         @ 0203AD94 982195e5
     mov      r0, r7                   @ 0203AD98 0700a0e1
     add      r1, r5, #0x210           @ 0203AD9C 211e85e2
@@ -2122,7 +2122,7 @@ loc_0203AD6C:
     ldr      r2, [pc, #0x1c4]         @ 0203ADA4 c4219fe5 | string "\delprofileid\"
     mov      r0, r7                   @ 0203ADA8 0700a0e1
     add      r1, r5, #0x210           @ 0203ADAC 211e85e2
-    bl       sub_0203B09C             @ 0203ADB0 b90000eb
+    bl       text_draw_cstr           @ 0203ADB0 b90000eb
     mov      r0, r7                   @ 0203ADB4 0700a0e1
     add      r1, r5, #0x210           @ 0203ADB8 211e85e2
     ldr      r2, [sp]                 @ 0203ADBC 00209de5
@@ -2131,7 +2131,7 @@ loc_0203AD6C:
     mov      r0, r7                   @ 0203ADC8 0700a0e1
     add      r1, r5, #0x210           @ 0203ADCC 211e85e2
     ldr      r2, [pc, #0x19c]         @ 0203ADD0 9c219fe5 | string "\final\"
-    bl       sub_0203B09C             @ 0203ADD4 b00000eb
+    bl       text_draw_cstr           @ 0203ADD4 b00000eb
 loc_0203ADD8:
     ldr      r0, [sp]                 @ 0203ADD8 00009de5
     ldr      r1, [r0, #8]             @ 0203ADDC 081090e5
@@ -2286,12 +2286,12 @@ loc_0203AFC8:
     .word    0x0214CE08          @ 0203AFF4 | ptr to string "Out of memory."
 
 @ ======================================================================
-@ sub_0203AFF8  [arm]  addr=0x0203AFF8 size=0xA4  category=unknown
+@ text_draw_n  [arm]  addr=0x0203AFF8 size=0xA4  category=unknown
 @   - References strings: "Out of memory."
 @   - Calls: sub_02035FCC, sub_02044AEC, memcpy_0201C5C0
 @   - Called from 3 known site(s)
 @ ======================================================================
-sub_0203AFF8:
+text_draw_n:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, lr} @ 0203AFF8 f0472de9
     movs     r8, r2                   @ 0203AFFC 0280b0e1
@@ -2337,12 +2337,12 @@ loc_0203B064:
     .word    0x0214CE08          @ 0203B098 | ptr to string "Out of memory."
 
 @ ======================================================================
-@ sub_0203B09C  [arm]  addr=0x0203B09C size=0x30  category=unknown
+@ text_draw_cstr  [arm]  addr=0x0203B09C size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen, sub_0203AFF8
+@   - Calls: strlen, text_draw_n
 @   - Called from 22 known site(s)
 @ ======================================================================
-sub_0203B09C:
+text_draw_cstr:
     .arm
     push     {r4, r5, r6, lr}         @ 0203B09C 70402de9
     mov      r4, r2                   @ 0203B0A0 0240a0e1
@@ -2354,13 +2354,13 @@ sub_0203B09C:
     mov      r0, r6                   @ 0203B0B8 0600a0e1
     mov      r1, r5                   @ 0203B0BC 0510a0e1
     mov      r2, r4                   @ 0203B0C0 0420a0e1
-    bl       sub_0203AFF8             @ 0203B0C4 cbffffeb
+    bl       text_draw_n              @ 0203B0C4 cbffffeb
     pop      {r4, r5, r6, pc}         @ 0203B0C8 7080bde8
 
 @ ======================================================================
 @ sub_0203B0CC  [arm]  addr=0x0203B0CC size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02004F4C, sub_0203B09C
+@   - Calls: sub_02004F4C, text_draw_cstr
 @   - Called from 16 known site(s)
 @ ======================================================================
 sub_0203B0CC:
@@ -2376,7 +2376,7 @@ sub_0203B0CC:
     mov      r0, r6                   @ 0203B0EC 0600a0e1
     mov      r1, r5                   @ 0203B0F0 0510a0e1
     mov      r2, r4                   @ 0203B0F4 0420a0e1
-    bl       sub_0203B09C             @ 0203B0F8 e7ffffeb
+    bl       text_draw_cstr           @ 0203B0F8 e7ffffeb
     add      sp, sp, #0x10            @ 0203B0FC 10d08de2
     pop      {r4, r5, r6, pc}         @ 0203B100 7080bde8
     .word    0x0214CE18          @ 0203B104
@@ -2560,7 +2560,7 @@ loc_0203B310:
 @ ======================================================================
 @ wifi_net_0203B34C  [arm]  addr=0x0203B34C size=0x34  category=wifi_net (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_0203AFF8
+@   - Calls: text_draw_n
 @   - Called from 1 known site(s)
 @ ======================================================================
 wifi_net_0203B34C:
@@ -2571,7 +2571,7 @@ wifi_net_0203B34C:
     mov      r3, r7                   @ 0203B358 0730a0e1
     add      r1, sb, #0x2c            @ 0203B35C 2c1089e2
     add      r2, r8, r6               @ 0203B360 062088e0
-    bl       sub_0203AFF8             @ 0203B364 23ffffeb
+    bl       text_draw_n              @ 0203B364 23ffffeb
     cmp      r0, #0                   @ 0203B368 000050e3
     addne    sp, sp, #8               @ 0203B36C 08d08d12
     popne    {r4, r5, r6, r7, r8, sb, sl, pc} @ 0203B370 f087bd18

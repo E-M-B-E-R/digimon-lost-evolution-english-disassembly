@@ -4350,7 +4350,7 @@ loc_020C348C:
 @ ======================================================================
 @ sub_020C3568  [arm]  addr=0x020C3568 size=0xAC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA470, sub_0207D4F4, sub_020B802C
+@   - Calls: sub_020CA470, gfx_draw_clipped, sub_020B802C
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_020C3568:
@@ -4379,7 +4379,7 @@ sub_020C3568:
     ldr      r1, [r5, #0x24]          @ 020C35BC 241095e5
     ldr      r0, [r5, #0x20]          @ 020C35C0 200095e5
     sub      r1, r1, #1               @ 020C35C4 011041e2
-    bl       sub_0207D4F4             @ 020C35C8 c9e7feeb
+    bl       gfx_draw_clipped         @ 020C35C8 c9e7feeb
 loc_020C35CC:
     add      r0, r4, #2               @ 020C35CC 020084e2
     bl       sub_020CA470             @ 020C35D0 a61b00eb
@@ -6383,7 +6383,7 @@ sub_020C4DA4:
 @ ======================================================================
 @ sub_020C4DC4  [arm]  addr=0x020C4DC4 size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA470, sub_0207D4F4, sub_020C4DC4
+@   - Calls: sub_020CA470, gfx_draw_clipped, sub_020C4DC4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C4DC4:
@@ -6405,7 +6405,7 @@ sub_020C4DC4:
     ldr      r1, [r6, #0x24]          @ 020C4DFC 241096e5
     ldr      r0, [r6, #0x20]          @ 020C4E00 200096e5
     sub      r1, r1, #1               @ 020C4E04 011041e2
-    bl       sub_0207D4F4             @ 020C4E08 b9e1feeb
+    bl       gfx_draw_clipped         @ 020C4E08 b9e1feeb
     add      r0, r4, #1               @ 020C4E0C 010084e2
     lsl      r0, r0, #0x10            @ 020C4E10 0008a0e1
     asr      r4, r0, #0x10            @ 020C4E14 4048a0e1
@@ -6454,7 +6454,7 @@ loc_020C4E7C:
 @ ======================================================================
 @ sub_020C4E94  [arm]  addr=0x020C4E94 size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA470, sub_0207D4F4, sub_020C4E94
+@   - Calls: sub_020CA470, gfx_draw_clipped, sub_020C4E94
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C4E94:
@@ -6476,7 +6476,7 @@ sub_020C4E94:
     ldr      r1, [r6, #0x24]          @ 020C4ECC 241096e5
     ldr      r0, [r6, #0x20]          @ 020C4ED0 200096e5
     sub      r1, r1, #1               @ 020C4ED4 011041e2
-    bl       sub_0207D4F4             @ 020C4ED8 85e1feeb
+    bl       gfx_draw_clipped         @ 020C4ED8 85e1feeb
     add      r0, r4, #1               @ 020C4EDC 010084e2
     lsl      r0, r0, #0x10            @ 020C4EE0 0008a0e1
     asr      r4, r0, #0x10            @ 020C4EE4 4048a0e1

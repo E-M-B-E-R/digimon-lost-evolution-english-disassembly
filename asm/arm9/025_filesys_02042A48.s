@@ -5,7 +5,7 @@
 @ ======================================================================
 @ filesys_02042A48  [arm]  addr=0x02042A48 size=0x10C  category=filesys
 @   - References strings: "\gamename\" | "\final\" | "There was an error reading from the serv"
-@   - Calls: sub_0203B09C, sub_0203B3B0, sub_02044AC8, sub_0203B9A8, timer_020358B4, filesys_02042B54
+@   - Calls: text_draw_cstr, sub_0203B3B0, sub_02044AC8, sub_0203B9A8, timer_020358B4, filesys_02042B54
 @   - Called from 1 known site(s)
 @ ======================================================================
 filesys_02042A48:
@@ -13,15 +13,15 @@ filesys_02042A48:
     ldr      r2, [pc, #0x540]         @ 02042A48 40259fe5 | string "\gamename\"
     mov      r0, r5                   @ 02042A4C 0500a0e1
     add      r1, r4, #0x18            @ 02042A50 181084e2
-    bl       sub_0203B09C             @ 02042A54 90e1ffeb
+    bl       text_draw_cstr           @ 02042A54 90e1ffeb
     ldr      r2, [pc, #0x534]         @ 02042A58 34259fe5
     mov      r0, r5                   @ 02042A5C 0500a0e1
     add      r1, r4, #0x18            @ 02042A60 181084e2
-    bl       sub_0203B09C             @ 02042A64 8ce1ffeb
+    bl       text_draw_cstr           @ 02042A64 8ce1ffeb
     ldr      r2, [pc, #0x528]         @ 02042A68 28259fe5 | string "\final\"
     mov      r0, r5                   @ 02042A6C 0500a0e1
     add      r1, r4, #0x18            @ 02042A70 181084e2
-    bl       sub_0203B09C             @ 02042A74 88e1ffeb
+    bl       text_draw_cstr           @ 02042A74 88e1ffeb
     ldr      r0, [sp, #0x1c]          @ 02042A78 1c009de5
     mov      r1, #4                   @ 02042A7C 0410a0e3
     str      r1, [r0, #0x14]          @ 02042A80 141080e5

@@ -8569,7 +8569,7 @@ loc_022562C4:
     mov      r2, r1                   @ 022562F4 0120a0e1
     mov      r3, r1                   @ 022562F8 0130a0e1
     str      r4, [sp, #8]             @ 022562FC 08408de5
-    bl       sub_0207D4F4             @ 02256300 7b9cf8eb
+    bl       gfx_draw_clipped         @ 02256300 7b9cf8eb
     str      r6, [sp]                 @ 02256304 00608de5
     mov      r2, r4                   @ 02256308 0420a0e1
     str      r5, [sp, #4]             @ 0225630C 04508de5
@@ -8578,7 +8578,7 @@ loc_022562C4:
     mov      r0, fp                   @ 02256318 0b00a0e1
     mov      r1, fp                   @ 0225631C 0b10a0e1
     mov      r3, r2                   @ 02256320 0230a0e1
-    bl       sub_0207D4F4             @ 02256324 729cf8eb
+    bl       gfx_draw_clipped         @ 02256324 729cf8eb
     str      r6, [sp]                 @ 02256328 00608de5
     mov      r0, r4                   @ 0225632C 0400a0e1
     str      r5, [sp, #4]             @ 02256330 04508de5
@@ -8588,7 +8588,7 @@ loc_022562C4:
     mov      r0, fp                   @ 02256340 0b00a0e1
     mov      r1, r4                   @ 02256344 0410a0e1
     mov      r3, r2                   @ 02256348 0230a0e1
-    bl       sub_0207D4F4             @ 0225634C 689cf8eb
+    bl       gfx_draw_clipped         @ 0225634C 689cf8eb
     str      r6, [sp]                 @ 02256350 00608de5
     mov      r2, #0                   @ 02256354 0020a0e3
     str      r5, [sp, #4]             @ 02256358 04508de5
@@ -8597,7 +8597,7 @@ loc_022562C4:
     mov      r0, fp                   @ 02256364 0b00a0e1
     mov      r1, r8                   @ 02256368 0810a0e1
     mov      r3, r2                   @ 0225636C 0230a0e1
-    bl       sub_0207D4F4             @ 02256370 5f9cf8eb
+    bl       gfx_draw_clipped         @ 02256370 5f9cf8eb
     mov      r0, #0                   @ 02256374 0000a0e3
     str      r6, [sp]                 @ 02256378 00608de5
     str      r5, [sp, #4]             @ 0225637C 04508de5
@@ -8605,7 +8605,7 @@ loc_022562C4:
     mov      r1, r0                   @ 02256384 0010a0e1
     mov      r2, r0                   @ 02256388 0020a0e1
     mov      r3, r0                   @ 0225638C 0030a0e1
-    bl       sub_0207D4F4             @ 02256390 579cf8eb
+    bl       gfx_draw_clipped         @ 02256390 579cf8eb
     mov      r0, #0                   @ 02256394 0000a0e3
     str      r6, [sp]                 @ 02256398 00608de5
     str      r5, [sp, #4]             @ 0225639C 04508de5
@@ -8613,7 +8613,7 @@ loc_022562C4:
     str      r0, [sp, #8]             @ 022563A4 08008de5
     mov      r2, r0                   @ 022563A8 0020a0e1
     mov      r3, r0                   @ 022563AC 0030a0e1
-    bl       sub_0207D4F4             @ 022563B0 4f9cf8eb
+    bl       gfx_draw_clipped         @ 022563B0 4f9cf8eb
     mov      r0, #0                   @ 022563B4 0000a0e3
     str      r6, [sp]                 @ 022563B8 00608de5
     str      r5, [sp, #4]             @ 022563BC 04508de5
@@ -8621,7 +8621,7 @@ loc_022562C4:
     str      r0, [sp, #8]             @ 022563C4 08008de5
     mov      r2, r0                   @ 022563C8 0020a0e1
     mov      r3, r0                   @ 022563CC 0030a0e1
-    bl       sub_0207D4F4             @ 022563D0 479cf8eb
+    bl       gfx_draw_clipped         @ 022563D0 479cf8eb
     mov      r0, #0                   @ 022563D4 0000a0e3
     str      r6, [sp]                 @ 022563D8 00608de5
     str      r5, [sp, #4]             @ 022563DC 04508de5
@@ -8629,7 +8629,7 @@ loc_022562C4:
     mov      r2, r0                   @ 022563E4 0020a0e1
     mov      r3, r0                   @ 022563E8 0030a0e1
     str      r0, [sp, #8]             @ 022563EC 08008de5
-    bl       sub_0207D4F4             @ 022563F0 3f9cf8eb
+    bl       gfx_draw_clipped         @ 022563F0 3f9cf8eb
     mov      r0, #4                   @ 022563F4 0400a0e3
     bl       sub_0208BFE0             @ 022563F8 f8d6f8eb
     ldr      r0, [r7, #0x1c]          @ 022563FC 1c0097e5

@@ -995,7 +995,7 @@ loc_02069FE0:
     addne    sp, sp, #0x170           @ 0206A010 17de8d12
     movne    r0, r4                   @ 0206A014 0400a011
     popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 0206A018 f88fbd18
-    bl       timer_02006A3C           @ 0206A01C 8672feeb
+    bl       os_get_tick              @ 0206A01C 8672feeb
     mov      r4, r0                   @ 0206A020 0040a0e1
     mov      r5, r1                   @ 0206A024 0150a0e1
     bl       thunk_0206ED94           @ 0206A028 591300eb
@@ -1065,12 +1065,12 @@ loc_0206A0DC:
 @ ======================================================================
 @ sub_0206A11C  [arm]  addr=0x0206A11C size=0x108  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, thunk_0206ED94, sub_02068604, timer_0206CB68, sub_0206F204, sub_0206EE10, sub_0206E71C, sub_02067EEC
+@   - Calls: os_get_tick, thunk_0206ED94, sub_02068604, timer_0206CB68, sub_0206F204, sub_0206EE10, sub_0206E71C, sub_02067EEC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0206A11C:
     .arm
-    bl       timer_02006A3C           @ 0206A11C 4672feeb
+    bl       os_get_tick              @ 0206A11C 4672feeb
     mov      r4, r0                   @ 0206A120 0040a0e1
     mov      r5, r1                   @ 0206A124 0150a0e1
     bl       thunk_0206ED94           @ 0206A128 191300eb
@@ -1124,7 +1124,7 @@ loc_0206A19C:
     mov      r2, #0x1f40              @ 0206A1D8 7d2da0e3
     str      r2, [r0, #0x7cc]         @ 0206A1DC cc2780e5
     str      r4, [r0, #0x7d0]         @ 0206A1E0 d04780e5
-    bl       timer_02006A3C           @ 0206A1E4 1472feeb
+    bl       os_get_tick              @ 0206A1E4 1472feeb
     mov      r4, r0                   @ 0206A1E8 0040a0e1
     mov      r5, r1                   @ 0206A1EC 0150a0e1
     bl       thunk_0206ED94           @ 0206A1F0 e71200eb
@@ -1158,7 +1158,7 @@ sub_0206A224:
 @ ======================================================================
 @ sub_0206A234  [arm]  addr=0x0206A234 size=0x158  category=unknown
 @   - Contains a loop
-@   - Calls: thunk_0206ED94, sub_0206EE10, sub_0206F358, sub_0206F6C8, sub_0206F19C, timer_02006A3C, sub_0206A38C
+@   - Calls: thunk_0206ED94, sub_0206EE10, sub_0206F358, sub_0206F6C8, sub_0206F19C, os_get_tick, sub_0206A38C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0206A234:
@@ -1222,7 +1222,7 @@ loc_0206A2D4:
     bge      loc_0206A380             @ 0206A308 1c0000aa
 loc_0206A30C:
     mov      r5, #2                   @ 0206A30C 0250a0e3
-    bl       timer_02006A3C           @ 0206A310 c971feeb
+    bl       os_get_tick              @ 0206A310 c971feeb
     mov      r4, r0                   @ 0206A314 0040a0e1
     mov      r6, r1                   @ 0206A318 0160a0e1
     bl       thunk_0206ED94           @ 0206A31C 9c1200eb
@@ -1634,7 +1634,7 @@ loc_0206A830:
 @ ======================================================================
 @ sub_0206A838  [arm]  addr=0x0206A838 size=0x238  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, timer_02006A3C, sub_020381F4, sub_0206F19C, timer_020615C8, sub_02068D94
+@   - Calls: thunk_0206ED94, os_get_tick, sub_020381F4, sub_0206F19C, timer_020615C8, sub_02068D94
 @   - Called from 5 known site(s)
 @ ======================================================================
 sub_0206A838:
@@ -1659,7 +1659,7 @@ loc_0206A878:
     bl       thunk_0206ED94           @ 0206A878 451100eb
     mov      r1, #1                   @ 0206A87C 0110a0e3
     str      r1, [r0, #0x638]         @ 0206A880 381680e5
-    bl       timer_02006A3C           @ 0206A884 6c70feeb
+    bl       os_get_tick              @ 0206A884 6c70feeb
     mov      r4, r0                   @ 0206A888 0040a0e1
     mov      r5, r1                   @ 0206A88C 0150a0e1
     bl       thunk_0206ED94           @ 0206A890 3f1100eb
@@ -1728,7 +1728,7 @@ loc_0206A968:
     ldr      r1, [pc, #0xec]          @ 0206A978 ec109fe5
 loc_0206A97C:
     str      r1, [r0, #0x644]         @ 0206A97C 441680e5
-    bl       timer_02006A3C           @ 0206A980 2d70feeb
+    bl       os_get_tick              @ 0206A980 2d70feeb
     mov      r4, r0                   @ 0206A984 0040a0e1
     mov      r7, r1                   @ 0206A988 0170a0e1
     bl       thunk_0206ED94           @ 0206A98C 001100eb
@@ -1917,7 +1917,7 @@ loc_0206ABD8:
 @ ======================================================================
 @ timer_0206AC14  [arm]  addr=0x0206AC14 size=0x88  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_0206F394, thunk_0206ED94, sub_0206A838, timer_02006A3C
+@   - Calls: sub_0206F394, thunk_0206ED94, sub_0206A838, os_get_tick
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_0206AC14:
@@ -1944,7 +1944,7 @@ loc_0206AC5C:
     bl       thunk_0206ED94           @ 0206AC5C 4c1000eb
     ldr      r1, [pc, #0x30]          @ 0206AC60 30109fe5
     str      r1, [r0, #0x644]         @ 0206AC64 441680e5
-    bl       timer_02006A3C           @ 0206AC68 736ffeeb
+    bl       os_get_tick              @ 0206AC68 736ffeeb
     mov      r4, r0                   @ 0206AC6C 0040a0e1
     mov      r5, r1                   @ 0206AC70 0150a0e1
     bl       thunk_0206ED94           @ 0206AC74 461000eb
@@ -1961,7 +1961,7 @@ loc_0206AC5C:
 @ ======================================================================
 @ sub_0206AC9C  [arm]  addr=0x0206AC9C size=0x134  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, timer_02006A3C, sub_0206F394, timer_0206EDA4, sub_02068604, sub_0206CC08, timer_0206AA70, sub_0206A80C ...
+@   - Calls: thunk_0206ED94, os_get_tick, sub_0206F394, timer_0206EDA4, sub_02068604, sub_0206CC08, timer_0206AA70, sub_0206A80C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0206AC9C:
@@ -1973,7 +1973,7 @@ sub_0206AC9C:
     str      r5, [r0, #0x67c]         @ 0206ACAC 7c5680e5
     bl       thunk_0206ED94           @ 0206ACB0 371000eb
     strb     r5, [r0, #0x628]         @ 0206ACB4 2856c0e5
-    bl       timer_02006A3C           @ 0206ACB8 5f6ffeeb
+    bl       os_get_tick              @ 0206ACB8 5f6ffeeb
     mov      r4, r0                   @ 0206ACBC 0040a0e1
     mov      r6, r1                   @ 0206ACC0 0160a0e1
     bl       thunk_0206ED94           @ 0206ACC4 321000eb
@@ -2005,7 +2005,7 @@ loc_0206AD08:
     bl       thunk_0206ED94           @ 0206AD28 191000eb
     mov      r1, #1                   @ 0206AD2C 0110a0e3
     str      r1, [r0, #0x5e4]         @ 0206AD30 e41580e5
-    bl       timer_02006A3C           @ 0206AD34 406ffeeb
+    bl       os_get_tick              @ 0206AD34 406ffeeb
     mov      r4, r0                   @ 0206AD38 0040a0e1
     mov      r5, r1                   @ 0206AD3C 0150a0e1
     bl       thunk_0206ED94           @ 0206AD40 131000eb
@@ -2606,7 +2606,7 @@ sub_0206B458:
 @ ======================================================================
 @ sub_0206B470  [arm]  addr=0x0206B470 size=0xEC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, timer_0206EDA4, sub_0206F4CC, sub_0206EE94, timer_02006A3C, sub_0204C144, sub_0206B580
+@   - Calls: thunk_0206ED94, timer_0206EDA4, sub_0206F4CC, sub_0206EE94, os_get_tick, sub_0204C144, sub_0206B580
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0206B470:
@@ -2644,7 +2644,7 @@ loc_0206B4C0:
     bl       sub_0206EE94             @ 0206B4E0 6b0e00eb
     cmp      r0, #1                   @ 0206B4E4 010050e3
     bne      loc_0206B504             @ 0206B4E8 0500001a
-    bl       timer_02006A3C           @ 0206B4EC 526dfeeb
+    bl       os_get_tick              @ 0206B4EC 526dfeeb
     mov      r5, r0                   @ 0206B4F0 0050a0e1
     mov      r6, r1                   @ 0206B4F4 0160a0e1
     bl       thunk_0206ED94           @ 0206B4F8 250e00eb
@@ -3631,7 +3631,7 @@ sub_0206C06C:
 @ ======================================================================
 @ timer_0206C0E4  [arm]  addr=0x0206C0E4 size=0x80  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, sub_0206FCD4, sub_02061338, timer_02006A3C
+@   - Calls: thunk_0206ED94, sub_0206FCD4, sub_02061338, os_get_tick
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_0206C0E4:
@@ -3664,7 +3664,7 @@ loc_0206C114:
     mov      r2, #0                   @ 0206C13C 0020a0e3
     bl       sub_02061338             @ 0206C140 7cd4ffeb
 loc_0206C144:
-    bl       timer_02006A3C           @ 0206C144 3c6afeeb
+    bl       os_get_tick              @ 0206C144 3c6afeeb
     mov      r4, r0                   @ 0206C148 0040a0e1
     mov      r5, r1                   @ 0206C14C 0150a0e1
     bl       thunk_0206ED94           @ 0206C150 0f0b00eb
@@ -3676,7 +3676,7 @@ loc_0206C144:
 @ ======================================================================
 @ sub_0206C164  [arm]  addr=0x0206C164 size=0x170  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, timer_02006A3C, thunk_02023F00, sub_0206C384, sub_0206EE94, sub_0206F1B0, sub_0206AF8C, sub_0206C2D4 ...
+@   - Calls: thunk_0206ED94, os_get_tick, thunk_02023F00, sub_0206C384, sub_0206EE94, sub_0206F1B0, sub_0206AF8C, sub_0206C2D4 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0206C164:
@@ -3700,7 +3700,7 @@ sub_0206C164:
     cmp      r0, #0x14                @ 0206C1A4 140050e3
     bne      loc_0206C1F4             @ 0206C1A8 1100001a
 loc_0206C1AC:
-    bl       timer_02006A3C           @ 0206C1AC 226afeeb
+    bl       os_get_tick              @ 0206C1AC 226afeeb
     mov      r5, r0                   @ 0206C1B0 0050a0e1
     mov      r7, r1                   @ 0206C1B4 0170a0e1
     bl       thunk_0206ED94           @ 0206C1B8 f50a00eb
@@ -3771,7 +3771,7 @@ loc_0206C27C:
     bls      sub_0206C2D4             @ 0206C2A8 0900009a
     bl       thunk_0206ED94           @ 0206C2AC b80a00eb
     strb     r6, [r0, #0x62c]         @ 0206C2B0 2c66c0e5
-    bl       timer_02006A3C           @ 0206C2B4 e069feeb
+    bl       os_get_tick              @ 0206C2B4 e069feeb
     mov      r4, r0                   @ 0206C2B8 0040a0e1
     mov      r5, r1                   @ 0206C2BC 0150a0e1
     bl       thunk_0206ED94           @ 0206C2C0 b30a00eb
@@ -3870,7 +3870,7 @@ sub_0206C384:
 @ ======================================================================
 @ sub_0206C398  [arm]  addr=0x0206C398 size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, sub_0206BD18, sub_0206EE94, sub_0206F3AC, timer_02006A3C, timer_0206EDA4, sub_0206AF40
+@   - Calls: thunk_0206ED94, sub_0206BD18, sub_0206EE94, sub_0206F3AC, os_get_tick, timer_0206EDA4, sub_0206AF40
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0206C398:
@@ -3889,7 +3889,7 @@ sub_0206C398:
     cmp      r0, #0                   @ 0206C3C4 000050e3
     beq      loc_0206C3F0             @ 0206C3C8 0800000a
 loc_0206C3CC:
-    bl       timer_02006A3C           @ 0206C3CC 9a69feeb
+    bl       os_get_tick              @ 0206C3CC 9a69feeb
     mov      r4, r0                   @ 0206C3D0 0040a0e1
     mov      r5, r1                   @ 0206C3D4 0150a0e1
     bl       thunk_0206ED94           @ 0206C3D8 6d0a00eb
@@ -3968,7 +3968,7 @@ loc_0206C474:
 @ ======================================================================
 @ sub_0206C480  [arm]  addr=0x0206C480 size=0x98  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, sub_0206F204, sub_02068D94, sub_0206A80C, timer_02006A3C
+@   - Calls: thunk_0206ED94, sub_0206F204, sub_02068D94, sub_0206A80C, os_get_tick
 @   - Called from 6 known site(s)
 @ ======================================================================
 sub_0206C480:
@@ -4003,7 +4003,7 @@ loc_0206C4AC:
     addne    sp, sp, #0xc             @ 0206C4E8 0cd08d12
     movne    r0, #0                   @ 0206C4EC 0000a013
     popne    {r3, r4, r5, r6, pc}     @ 0206C4F0 7880bd18
-    bl       timer_02006A3C           @ 0206C4F4 5069feeb
+    bl       os_get_tick              @ 0206C4F4 5069feeb
     mov      r4, r0                   @ 0206C4F8 0040a0e1
     mov      r5, r1                   @ 0206C4FC 0150a0e1
     bl       thunk_0206ED94           @ 0206C500 230a00eb
@@ -4016,7 +4016,7 @@ loc_0206C4AC:
 @ ======================================================================
 @ sub_0206C518  [arm]  addr=0x0206C518 size=0x168  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02064794, thunk_0206ED94, timer_0206EDA4, sub_0206F394, sub_0206C480, timer_02006A3C, thunk_02023F00, sub_0206C680
+@   - Calls: sub_02064794, thunk_0206ED94, timer_0206EDA4, sub_0206F394, sub_0206C480, os_get_tick, thunk_02023F00, sub_0206C680
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0206C518:
@@ -4067,7 +4067,7 @@ loc_0206C5B0:
     ldr      r0, [r0, #0x61c]         @ 0206C5B4 1c0690e5
     cmp      r0, #0x11                @ 0206C5B8 110050e3
     bne      loc_0206C718             @ 0206C5BC 5500001a
-    bl       timer_02006A3C           @ 0206C5C0 1d69feeb
+    bl       os_get_tick              @ 0206C5C0 1d69feeb
     mov      r5, r0                   @ 0206C5C4 0050a0e1
     mov      r7, r1                   @ 0206C5C8 0170a0e1
     bl       thunk_0206ED94           @ 0206C5CC f00900eb
@@ -4204,7 +4204,7 @@ loc_0206C74C:
 @ ======================================================================
 @ sub_0206C758  [arm]  addr=0x0206C758 size=0x154  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, timer_02006A3C, thunk_02023F00, sub_0206C934, sub_0206F1D4, sub_0206C480, sub_0206C8B0, sub_0206BD18 ...
+@   - Calls: thunk_0206ED94, os_get_tick, thunk_02023F00, sub_0206C934, sub_0206F1D4, sub_0206C480, sub_0206C8B0, sub_0206BD18 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0206C758:
@@ -4223,7 +4223,7 @@ sub_0206C758:
     cmp      r0, #0x12                @ 0206C784 120050e3
     bne      loc_0206C7D4             @ 0206C788 1100001a
 loc_0206C78C:
-    bl       timer_02006A3C           @ 0206C78C aa68feeb
+    bl       os_get_tick              @ 0206C78C aa68feeb
     mov      r4, r0                   @ 0206C790 0040a0e1
     mov      r6, r1                   @ 0206C794 0160a0e1
     bl       thunk_0206ED94           @ 0206C798 7d0900eb
@@ -4292,7 +4292,7 @@ loc_0206C834:
     ble      thunk_0206C8AC           @ 0206C884 080000da
     bl       thunk_0206ED94           @ 0206C888 410900eb
     strb     r5, [r0, #0x62d]         @ 0206C88C 2d56c0e5
-    bl       timer_02006A3C           @ 0206C890 6968feeb
+    bl       os_get_tick              @ 0206C890 6968feeb
     mov      r4, r0                   @ 0206C894 0040a0e1
     mov      r5, r1                   @ 0206C898 0150a0e1
     bl       thunk_0206ED94           @ 0206C89C 3c0900eb
@@ -4631,7 +4631,7 @@ loc_0206CB60:
 @ ======================================================================
 @ timer_0206CB68  [arm]  addr=0x0206CB68 size=0x2C  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, timer_02006A3C
+@   - Calls: thunk_0206ED94, os_get_tick
 @   - Called from 3 known site(s)
 @ ======================================================================
 timer_0206CB68:
@@ -4640,7 +4640,7 @@ timer_0206CB68:
     bl       thunk_0206ED94           @ 0206CB6C 880800eb
     mov      r1, #0                   @ 0206CB70 0010a0e3
     strb     r1, [r0, #0x62e]         @ 0206CB74 2e16c0e5
-    bl       timer_02006A3C           @ 0206CB78 af67feeb
+    bl       os_get_tick              @ 0206CB78 af67feeb
     mov      r4, r0                   @ 0206CB7C 0040a0e1
     mov      r5, r1                   @ 0206CB80 0150a0e1
     bl       thunk_0206ED94           @ 0206CB84 820800eb
@@ -4930,7 +4930,7 @@ loc_0206CEB8:
 @ ======================================================================
 @ sub_0206CEC4  [arm]  addr=0x0206CEC4 size=0xC0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0206ED94, timer_02006A3C, sub_0206D5F8, thunk_02031208, wifi_net_0206CFC4
+@   - Calls: thunk_0206ED94, os_get_tick, sub_0206D5F8, thunk_02031208, wifi_net_0206CFC4
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0206CEC4:
@@ -4959,7 +4959,7 @@ sub_0206CEC4:
     str      r6, [r0, #0x5f4]         @ 0206CF18 f46580e5
     b        loc_0206CF44             @ 0206CF1C 080000ea
 loc_0206CF20:
-    bl       timer_02006A3C           @ 0206CF20 c566feeb
+    bl       os_get_tick              @ 0206CF20 c566feeb
     mov      r5, r0                   @ 0206CF24 0050a0e1
     mov      r8, r1                   @ 0206CF28 0180a0e1
     bl       thunk_0206ED94           @ 0206CF2C 980700eb

@@ -43,7 +43,7 @@ cache_mpu_020A5A10:
 @ ======================================================================
 @ sub_020A5A84  [arm]  addr=0x020A5A84 size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A5A84:
@@ -56,7 +56,7 @@ sub_020A5A84:
     cmp      r0, #0                   @ 020A5A98 000050e3
     moveq    r0, #0                   @ 020A5A9C 0000a003
     popeq    {r3, r4, r5, pc}         @ 020A5AA0 3880bd08
-    bl       sub_0207915C             @ 020A5AA4 ac4dffeb
+    bl       task_find_by_id          @ 020A5AA4 ac4dffeb
     cmp      r0, #0                   @ 020A5AA8 000050e3
     moveq    r0, #0                   @ 020A5AAC 0000a003
     popeq    {r3, r4, r5, pc}         @ 020A5AB0 3880bd08

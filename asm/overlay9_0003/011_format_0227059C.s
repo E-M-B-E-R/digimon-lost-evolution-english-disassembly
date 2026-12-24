@@ -2062,7 +2062,7 @@ sub_02271F10:
     str      r1, [r4, #0x4c]          @ 02271F58 4c1084e5
     mov      r0, #0x64                @ 02271F5C 6400a0e3
     str      r1, [r4, #0x50]          @ 02271F60 501084e5
-    bl       sub_020AD0DC             @ 02271F64 5cecf8eb
+    bl       event_flag_test          @ 02271F64 5cecf8eb
     cmp      r0, #0                   @ 02271F68 000050e3
     movne    r5, #1                   @ 02271F6C 0150a013
     str      r5, [r4, #0x34]          @ 02271F70 345084e5

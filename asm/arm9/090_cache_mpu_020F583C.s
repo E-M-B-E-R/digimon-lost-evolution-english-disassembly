@@ -763,7 +763,7 @@ thunk_020F60B4:
 @ ======================================================================
 @ sub_020F60C4  [arm]  addr=0x020F60C4 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F60C4:
@@ -774,7 +774,7 @@ sub_020F60C4:
     cmp      r0, #0                   @ 020F60D0 000050e3
     moveq    r0, #0                   @ 020F60D4 0000a003
     popeq    {r3, pc}                 @ 020F60D8 0880bd08
-    bl       sub_0207915C             @ 020F60DC 1e0cfeeb
+    bl       task_find_by_id          @ 020F60DC 1e0cfeeb
     pop      {r3, pc}                 @ 020F60E0 0880bde8
 
 @ ======================================================================
@@ -2136,7 +2136,7 @@ loc_020F711C:
 @ ======================================================================
 @ sub_020F7124  [arm]  addr=0x020F7124 size=0x90  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02089218, sub_020F7124, alloc_count_dec, heap_free, sub_0207B7B0, sub_0207D4F4, resource_ref_release
+@   - Calls: sub_02089218, sub_020F7124, alloc_count_dec, heap_free, sub_0207B7B0, gfx_draw_clipped, resource_ref_release
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F7124:
@@ -2171,7 +2171,7 @@ loc_020F714C:
     ldr      r1, [r5, #0x20]          @ 020F718C 201095e5
     mov      r2, r4                   @ 020F7190 0420a0e1
     mov      r3, r4                   @ 020F7194 0430a0e1
-    bl       sub_0207D4F4             @ 020F7198 d518feeb
+    bl       gfx_draw_clipped         @ 020F7198 d518feeb
     mov      r0, r4                   @ 020F719C 0400a0e1
     bl       resource_ref_release     @ 020F71A0 ff46feeb
     mov      r0, #1                   @ 020F71A4 0100a0e3

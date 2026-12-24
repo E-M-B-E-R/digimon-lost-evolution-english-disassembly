@@ -864,14 +864,14 @@ sub_022687F8:
     push     {r4, r5, r6, lr}         @ 022687F8 70402de9
     mov      r6, r1                   @ 022687FC 0160a0e1
     mov      r4, r2                   @ 02268800 0240a0e1
-    bl       sub_020072F4             @ 02268804 ba7af6eb
+    bl       os_disable_irq           @ 02268804 ba7af6eb
     mov      r5, r0                   @ 02268808 0050a0e1
     mov      r0, r6                   @ 0226880C 0600a0e1
     mov      r1, r4                   @ 02268810 0410a0e1
     bl       sub_02267070             @ 02268814 15faffeb
     mov      r4, r0                   @ 02268818 0040a0e1
     mov      r0, r5                   @ 0226881C 0500a0e1
-    bl       sub_02007308             @ 02268820 b87af6eb
+    bl       os_restore_irq           @ 02268820 b87af6eb
     mov      r0, r4                   @ 02268824 0400a0e1
     pop      {r4, r5, r6, pc}         @ 02268828 7080bde8
 
@@ -886,12 +886,12 @@ sub_0226882C:
     push     {r3, r4, r5, lr}         @ 0226882C 38402de9
     movs     r5, r1                   @ 02268830 0150b0e1
     popeq    {r3, r4, r5, pc}         @ 02268834 3880bd08
-    bl       sub_020072F4             @ 02268838 ad7af6eb
+    bl       os_disable_irq           @ 02268838 ad7af6eb
     mov      r4, r0                   @ 0226883C 0040a0e1
     mov      r0, r5                   @ 02268840 0500a0e1
     bl       sub_022670C8             @ 02268844 1ffaffeb
     mov      r0, r4                   @ 02268848 0400a0e1
-    bl       sub_02007308             @ 0226884C ad7af6eb
+    bl       os_restore_irq           @ 0226884C ad7af6eb
     pop      {r3, r4, r5, pc}         @ 02268850 3880bde8
 
 @ ======================================================================
@@ -2839,7 +2839,7 @@ sub_0226A0C4:
     cmp      r0, #0                   @ 0226A0D0 000050e3
     moveq    r0, #0                   @ 0226A0D4 0000a003
     popeq    {r3, r4, r5, pc}         @ 0226A0D8 3880bd08
-    bl       sub_0207915C             @ 0226A0DC 1e3cf8eb
+    bl       task_find_by_id          @ 0226A0DC 1e3cf8eb
     mov      r5, r0                   @ 0226A0E0 0050a0e1
     ldr      r0, [r5, #0x1c]          @ 0226A0E4 1c0095e5
     mvn      r4, #0                   @ 0226A0E8 0040e0e3
@@ -2870,7 +2870,7 @@ sub_0226A11C:
     ldr      r0, [r1]                 @ 0226A128 000091e5
     cmp      r0, #0                   @ 0226A12C 000050e3
     popeq    {r4, pc}                 @ 0226A130 1080bd08
-    bl       sub_0207915C             @ 0226A134 083cf8eb
+    bl       task_find_by_id          @ 0226A134 083cf8eb
     ldr      r0, [r0, #0x1c]          @ 0226A138 1c0090e5
     cmn      r0, #1                   @ 0226A13C 010070e3
     popeq    {r4, pc}                 @ 0226A140 1080bd08
@@ -2998,7 +2998,7 @@ sub_0226A290:
     ldr      r0, [r0]                 @ 0226A298 000090e5
     cmp      r0, #0                   @ 0226A29C 000050e3
     popeq    {r3, r4, r5, pc}         @ 0226A2A0 3880bd08
-    bl       sub_0207915C             @ 0226A2A4 ac3bf8eb
+    bl       task_find_by_id          @ 0226A2A4 ac3bf8eb
     mov      r5, r0                   @ 0226A2A8 0050a0e1
     mov      r4, #0                   @ 0226A2AC 0040a0e3
 
@@ -3039,7 +3039,7 @@ sub_0226A2E4:
     mov      r4, r2                   @ 0226A2F8 0240a0e1
     cmp      r0, #0                   @ 0226A2FC 000050e3
     popeq    {r4, r5, r6, pc}         @ 0226A300 7080bd08
-    bl       sub_0207915C             @ 0226A304 943bf8eb
+    bl       task_find_by_id          @ 0226A304 943bf8eb
     str      r6, [r0, #0x34]          @ 0226A308 346080e5
     str      r5, [r0, #0x38]          @ 0226A30C 385080e5
     str      r4, [r0, #0x3c]          @ 0226A310 3c4080e5
@@ -3061,7 +3061,7 @@ sub_0226A328:
     ldr      r0, [r0]                 @ 0226A330 000090e5
     cmp      r0, #0                   @ 0226A334 000050e3
     popeq    {r4, r5, r6, pc}         @ 0226A338 7080bd08
-    bl       sub_0207915C             @ 0226A33C 863bf8eb
+    bl       task_find_by_id          @ 0226A33C 863bf8eb
     mov      r5, r0                   @ 0226A340 0050a0e1
     mov      r6, #0                   @ 0226A344 0060a0e3
     mov      r4, #2                   @ 0226A348 0240a0e3
@@ -3098,7 +3098,7 @@ sub_0226A378:
     ldr      r0, [r0]                 @ 0226A380 000090e5
     cmp      r0, #0                   @ 0226A384 000050e3
     popeq    {r4, r5, r6, pc}         @ 0226A388 7080bd08
-    bl       sub_0207915C             @ 0226A38C 723bf8eb
+    bl       task_find_by_id          @ 0226A38C 723bf8eb
     mov      r5, r0                   @ 0226A390 0050a0e1
     mov      r6, #0                   @ 0226A394 0060a0e3
     mov      r4, #2                   @ 0226A398 0240a0e3
@@ -3145,7 +3145,7 @@ sub_0226A3EC:
     cmp      r0, #0                   @ 0226A3F8 000050e3
     moveq    r0, #0                   @ 0226A3FC 0000a003
     popeq    {r3, pc}                 @ 0226A400 0880bd08
-    bl       sub_0207915C             @ 0226A404 543bf8eb
+    bl       task_find_by_id          @ 0226A404 543bf8eb
     ldr      r1, [r0, #0x24]          @ 0226A408 241090e5
     cmp      r1, #0                   @ 0226A40C 000051e3
     moveq    r0, #0                   @ 0226A410 0000a003
@@ -3309,7 +3309,7 @@ sub_0226A5CC:
     cmp      r0, #0                   @ 0226A5D8 000050e3
     moveq    r0, #0                   @ 0226A5DC 0000a003
     popeq    {r3, pc}                 @ 0226A5E0 0880bd08
-    bl       sub_0207915C             @ 0226A5E4 dc3af8eb
+    bl       task_find_by_id          @ 0226A5E4 dc3af8eb
     add      r0, r0, #0x34            @ 0226A5E8 340080e2
     pop      {r3, pc}                 @ 0226A5EC 0880bde8
     .word    0x02278358          @ 0226A5F0
@@ -3327,7 +3327,7 @@ sub_0226A5F4:
     cmp      r0, #0                   @ 0226A600 000050e3
     moveq    r0, #0                   @ 0226A604 0000a003
     popeq    {r3, pc}                 @ 0226A608 0880bd08
-    bl       sub_0207915C             @ 0226A60C d23af8eb
+    bl       task_find_by_id          @ 0226A60C d23af8eb
     add      r0, r0, #0x8c            @ 0226A610 8c0080e2
     pop      {r3, pc}                 @ 0226A614 0880bde8
     .word    0x02278358          @ 0226A618

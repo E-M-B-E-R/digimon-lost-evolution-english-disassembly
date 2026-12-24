@@ -1310,7 +1310,7 @@ loc_02050C20:
 @ sub_02050C38  [arm]  addr=0x02050C38 size=0x218  category=unknown
 @   - References strings: "[SDK+UBIQUITOUS:CPS]"
 @   - Uses multiply instructions
-@   - Calls: thunk_02000B64, timer_02006A3C, sub_0200747C, sub_020053CC, sub_02005764, sub_02006BC0
+@   - Calls: thunk_02000B64, os_get_tick, sub_0200747C, sub_020053CC, sub_02005764, sub_02006BC0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02050C38:
@@ -1327,7 +1327,7 @@ sub_02050C38:
     cmpeq    r0, #0                   @ 02050C5C 00005003
     mov      r6, #0                   @ 02050C60 0060a0e3
     bne      loc_02050C6C             @ 02050C64 0000001a
-    bl       timer_02006A3C           @ 02050C68 73d7feeb
+    bl       os_get_tick              @ 02050C68 73d7feeb
 loc_02050C6C:
     str      r0, [r5, #0x78]          @ 02050C6C 780085e5
     str      r1, [r5, #0x7c]          @ 02050C70 7c1085e5
@@ -1454,13 +1454,13 @@ loc_02050C6C:
 @ ======================================================================
 @ sub_02050E50  [arm]  addr=0x02050E50 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4, sub_02005698, sub_02005764, sub_02007308
+@   - Calls: os_disable_irq, sub_02005698, sub_02005764, os_restore_irq
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02050E50:
     .arm
     push     {r4, r5, r6, lr}         @ 02050E50 70402de9
-    bl       sub_020072F4             @ 02050E54 26d9feeb
+    bl       os_disable_irq           @ 02050E54 26d9feeb
     ldr      r4, [pc, #0x3c]          @ 02050E58 3c409fe5
     mov      r5, r0                   @ 02050E5C 0050a0e1
     mov      r0, r4                   @ 02050E60 0400a0e1
@@ -1476,7 +1476,7 @@ sub_02050E50:
     bl       sub_02005764             @ 02050E88 35d2feeb
 loc_02050E8C:
     mov      r0, r5                   @ 02050E8C 0500a0e1
-    bl       sub_02007308             @ 02050E90 1cd9feeb
+    bl       os_restore_irq           @ 02050E90 1cd9feeb
     mov      r0, r6                   @ 02050E94 0600a0e1
     pop      {r4, r5, r6, pc}         @ 02050E98 7080bde8
     .word    0x02165300          @ 02050E9C
@@ -1497,7 +1497,7 @@ thunk_02050EA4:
 @ ======================================================================
 @ sub_02050EB4  [arm]  addr=0x02050EB4 size=0x88  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02050E50, sub_0200565C, sub_020055C8, timer_02006D64, sub_020072F4, sub_02005698, sub_02005764, sub_02007308 ...
+@   - Calls: sub_02050E50, sub_0200565C, sub_020055C8, timer_02006D64, os_disable_irq, sub_02005698, sub_02005764, os_restore_irq ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02050EB4:
@@ -1510,7 +1510,7 @@ sub_02050EB4:
     bl       sub_020055C8             @ 02050EC8 bed1feeb
     ldr      r0, [pc, #0x5c]          @ 02050ECC 5c009fe5
     bl       timer_02006D64           @ 02050ED0 a3d7feeb
-    bl       sub_020072F4             @ 02050ED4 06d9feeb
+    bl       os_disable_irq           @ 02050ED4 06d9feeb
     ldr      r4, [pc, #0x54]          @ 02050ED8 54409fe5
     mov      r5, r0                   @ 02050EDC 0050a0e1
     mov      r0, r4                   @ 02050EE0 0400a0e1
@@ -1521,7 +1521,7 @@ sub_02050EB4:
     bl       sub_02005764             @ 02050EF4 1ad2feeb
 loc_02050EF8:
     mov      r0, r5                   @ 02050EF8 0500a0e1
-    bl       sub_02007308             @ 02050EFC 01d9feeb
+    bl       os_restore_irq           @ 02050EFC 01d9feeb
     ldr      r0, [pc, #0x2c]          @ 02050F00 2c009fe5
     bl       sub_0200565C             @ 02050F04 d4d1feeb
     mov      r5, #0                   @ 02050F08 0050a0e3
@@ -2088,7 +2088,7 @@ sub_0205149C:
 @ ======================================================================
 @ sub_020514F0  [arm]  addr=0x020514F0 size=0xCC  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020072F4, sub_020056AC, sub_02007308
+@   - Calls: os_disable_irq, sub_020056AC, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020514F0:
@@ -2096,7 +2096,7 @@ sub_020514F0:
     push     {r3, r4, r5, r6, r7, r8, lr} @ 020514F0 f8412de9
     sub      sp, sp, #4               @ 020514F4 04d04de2
     mov      r5, r0                   @ 020514F8 0050a0e1
-    bl       sub_020072F4             @ 020514FC 7cd7feeb
+    bl       os_disable_irq           @ 020514FC 7cd7feeb
     ldr      r7, [pc, #0xac]          @ 02051500 ac709fe5
     mov      r4, r0                   @ 02051504 0040a0e1
     ldr      r1, [r7, #0x64]          @ 02051508 641097e5
@@ -2119,7 +2119,7 @@ loc_02051520:
     beq      loc_02051520             @ 02051548 f4ffff0a
 loc_0205154C:
     mov      r0, r4                   @ 0205154C 0400a0e1
-    bl       sub_02007308             @ 02051550 6cd7feeb
+    bl       os_restore_irq           @ 02051550 6cd7feeb
     ldr      r0, [pc, #0x58]          @ 02051554 58009fe5
     mov      r3, #0                   @ 02051558 0030a0e3
     ldr      r6, [r0, #0x20]          @ 0205155C 206090e5
@@ -2151,13 +2151,13 @@ loc_02051564:
 @ ======================================================================
 @ sub_020515BC  [arm]  addr=0x020515BC size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4, sub_02007308
+@   - Calls: os_disable_irq, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020515BC:
     .arm
     push     {r3, lr}                 @ 020515BC 08402de9
-    bl       sub_020072F4             @ 020515C0 4bd7feeb
+    bl       os_disable_irq           @ 020515C0 4bd7feeb
     ldr      r1, [pc, #0x30]          @ 020515C4 30109fe5
     ldr      ip, [r1, #0x64]          @ 020515C8 64c091e5
     ldr      r3, [r1, #0x20]          @ 020515CC 203091e5
@@ -2170,21 +2170,21 @@ sub_020515BC:
     cmp      r3, r2                   @ 020515E8 020053e1
     movhs    r2, #0                   @ 020515EC 0020a023
     strhs    r2, [r1, #0x64]          @ 020515F0 64208125
-    bl       sub_02007308             @ 020515F4 43d7feeb
+    bl       os_restore_irq           @ 020515F4 43d7feeb
     pop      {r3, pc}                 @ 020515F8 0880bde8
     .word    0x02164F88          @ 020515FC
 
 @ ======================================================================
 @ sub_02051600  [arm]  addr=0x02051600 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4, sub_02051160, sub_0205119C
+@   - Calls: os_disable_irq, sub_02051160, sub_0205119C
 @   - Called from 5 known site(s)
 @ ======================================================================
 sub_02051600:
     .arm
     push     {r4, r5, r6, r7, r8, lr} @ 02051600 f0412de9
     mov      r8, r0                   @ 02051604 0080a0e1
-    bl       sub_020072F4             @ 02051608 39d7feeb
+    bl       os_disable_irq           @ 02051608 39d7feeb
     ldr      r1, [pc, #0x9c]          @ 0205160C 9c109fe5
     mov      r5, r0                   @ 02051610 0050a0e1
     cmp      r8, r1                   @ 02051614 010058e1
@@ -2213,7 +2213,7 @@ loc_02051658:
 @ ======================================================================
 @ timer_02051664  [arm]  addr=0x02051664 size=0x64  category=timer (inferred)
 @   - Uses multiply instructions
-@   - Calls: timer_02006A3C, timer_02051664, sub_02007308
+@   - Calls: os_get_tick, timer_02051664, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_02051664:
@@ -2223,7 +2223,7 @@ timer_02051664:
     add      r6, r2, r7               @ 0205166C 076082e0
     cmp      r8, r1                   @ 02051670 010058e1
     bne      loc_02051694             @ 02051674 0600001a
-    bl       timer_02006A3C           @ 02051678 efd4feeb
+    bl       os_get_tick              @ 02051678 efd4feeb
     lsr      r2, r0, #0x10            @ 0205167C 2028a0e1
     ldr      r0, [pc, #0x3c]          @ 02051680 3c009fe5
     orr      r2, r2, r1, lsl #16      @ 02051684 012882e1
@@ -2236,7 +2236,7 @@ loc_02051694:
     blo      timer_02051664           @ 0205169C f0ffff3a
 loc_020516A0:
     mov      r0, r5                   @ 020516A0 0500a0e1
-    bl       sub_02007308             @ 020516A4 17d7feeb
+    bl       os_restore_irq           @ 020516A4 17d7feeb
     mov      r0, r4                   @ 020516A8 0400a0e1
     pop      {r4, r5, r6, r7, r8, pc} @ 020516AC f081bde8
     .word    0x7F000001          @ 020516B0
@@ -2390,7 +2390,7 @@ loc_0205184C:
 @ ======================================================================
 @ timer_0205186C  [arm]  addr=0x0205186C size=0x68  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_020510FC, sub_0205119C, timer_02006A3C
+@   - Calls: sub_020510FC, sub_0205119C, os_get_tick
 @   - Called from 2 known site(s)
 @ ======================================================================
 timer_0205186C:
@@ -2413,7 +2413,7 @@ timer_0205186C:
     bl       sub_0205119C             @ 020518A8 3bfeffeb
     cmp      r0, #0                   @ 020518AC 000050e3
     popne    {r3, r4, r5, r6, r7, pc} @ 020518B0 f880bd18
-    bl       timer_02006A3C           @ 020518B4 60d4feeb
+    bl       os_get_tick              @ 020518B4 60d4feeb
     lsr      r0, r0, #0x10            @ 020518B8 2008a0e1
     orr      r0, r0, r1, lsl #16      @ 020518BC 010880e1
     lsl      r0, r0, #0x10            @ 020518C0 0008a0e1
@@ -2562,7 +2562,7 @@ loc_02051A4C:
 @ ======================================================================
 @ sub_02051A78  [arm]  addr=0x02051A78 size=0x128  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02051090, sub_020519A8, sub_0205119C, sub_02008260, sub_020072F4, sub_020512B8, sub_02007308
+@   - Calls: sub_02051090, sub_020519A8, sub_0205119C, sub_02008260, os_disable_irq, sub_020512B8, os_restore_irq
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_02051A78:
@@ -2626,7 +2626,7 @@ loc_02051B4C:
     sub      r1, r8, #0x1c            @ 02051B50 1c1048e2
     mov      r2, #8                   @ 02051B54 0820a0e3
     bl       sub_02008260             @ 02051B58 c0d9feeb
-    bl       sub_020072F4             @ 02051B5C e4d5feeb
+    bl       os_disable_irq           @ 02051B5C e4d5feeb
     mov      r4, r0                   @ 02051B60 0040a0e1
     ldr      r0, [pc, #0x30]          @ 02051B64 30009fe5
     str      r6, [sp]                 @ 02051B68 00608de5
@@ -2636,7 +2636,7 @@ loc_02051B4C:
     add      r3, r7, #0x1c            @ 02051B78 1c3087e2
     bl       sub_020512B8             @ 02051B7C cdfdffeb
     mov      r0, r4                   @ 02051B80 0400a0e1
-    bl       sub_02007308             @ 02051B84 dfd5feeb
+    bl       os_restore_irq           @ 02051B84 dfd5feeb
     add      sp, sp, #8               @ 02051B88 08d08de2
     pop      {r4, r5, r6, r7, r8, pc} @ 02051B8C f081bde8
     .word    0x7F000001          @ 02051B90
@@ -2955,7 +2955,7 @@ sub_02051E4C:
 @ ======================================================================
 @ sub_02051F88  [arm]  addr=0x02051F88 size=0xB4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020072F4, sub_0205203C
+@   - Calls: os_disable_irq, sub_0205203C
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02051F88:
@@ -2992,7 +2992,7 @@ sub_02051F88:
     mvn      r4, #0                   @ 02051FFC 0040e0e3
     mov      r5, r4                   @ 02052000 0450a0e1
     mov      r6, #0                   @ 02052004 0060a0e3
-    bl       sub_020072F4             @ 02052008 b9d4feeb
+    bl       os_disable_irq           @ 02052008 b9d4feeb
 loc_0205200C:
     mov      r1, #0xc                 @ 0205200C 0c10a0e3
     mla      sb, r4, r1, r8           @ 02052010 948129e0
@@ -3101,12 +3101,12 @@ loc_02052074:
 @ ======================================================================
 @ sub_02052150  [arm]  addr=0x02052150 size=0x2DC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007308, timer_02006A3C, sub_02050F74, sub_0205107C, sub_02051BA0
+@   - Calls: os_restore_irq, os_get_tick, sub_02050F74, sub_0205107C, sub_02051BA0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02052150:
     .arm
-    bl       sub_02007308             @ 02052150 6cd4feeb
+    bl       os_restore_irq           @ 02052150 6cd4feeb
     lsl      r0, r6, #3               @ 02052154 8601a0e1
     ldr      r1, [pc, #0x2c0]         @ 02052158 c0129fe5
     add      r2, r0, #2               @ 0205215C 022080e2
@@ -3251,7 +3251,7 @@ loc_02052378:
     mov      r0, #0                   @ 0205237C 0000a0e3
     beq      loc_02052390             @ 02052380 0200000a
     strb     r0, [r8, #0x32]          @ 02052384 3200c8e5
-    bl       timer_02006A3C           @ 02052388 abd1feeb
+    bl       os_get_tick              @ 02052388 abd1feeb
     str      r0, [r8, #0x2c]          @ 0205238C 2c0088e5
 loc_02052390:
     sub      r0, r7, #0xc             @ 02052390 0c0047e2
@@ -3507,7 +3507,7 @@ loc_02052690:
 @ ======================================================================
 @ sub_020526F8  [arm]  addr=0x020526F8 size=0x100  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020072F4, sub_02008260, sub_02005764, sub_02007308
+@   - Calls: os_disable_irq, sub_02008260, sub_02005764, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020526F8:
@@ -3516,7 +3516,7 @@ sub_020526F8:
     mov      r8, r0                   @ 020526FC 0080a0e1
     mov      r7, r1                   @ 02052700 0170a0e1
     mov      r6, r2                   @ 02052704 0260a0e1
-    bl       sub_020072F4             @ 02052708 f9d2feeb
+    bl       os_disable_irq           @ 02052708 f9d2feeb
     ldr      r1, [pc, #0xe0]          @ 0205270C e0109fe5 | ptr 0x0215C1E0
     mov      r5, r0                   @ 02052710 0050a0e1
     ldr      r1, [r1, #8]             @ 02052714 081091e5
@@ -3576,7 +3576,7 @@ loc_020527DC:
     bne      loc_02052720             @ 020527E4 cdffff1a
 loc_020527E8:
     mov      r0, r5                   @ 020527E8 0500a0e1
-    bl       sub_02007308             @ 020527EC c5d2feeb
+    bl       os_restore_irq           @ 020527EC c5d2feeb
     pop      {r4, r5, r6, r7, r8, pc} @ 020527F0 f081bde8
     .word    0x0215C1E0          @ 020527F4
 
@@ -3960,7 +3960,7 @@ loc_02052C60:
 @ ======================================================================
 @ timer_02052C78  [arm]  addr=0x02052C78 size=0x90  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, timer_020552EC, sub_02052C1C
+@   - Calls: os_get_tick, timer_020552EC, sub_02052C1C
 @   - Called from 8 known site(s)
 @ ======================================================================
 timer_02052C78:
@@ -3989,7 +3989,7 @@ loc_02052CB4:
     strb     r1, [r4, #0x32]          @ 02052CC8 3210c4e5
     cmp      r0, #2                   @ 02052CCC 020050e3
     bhs      loc_02052CF4             @ 02052CD0 0700002a
-    bl       timer_02006A3C           @ 02052CD4 58cffeeb
+    bl       os_get_tick              @ 02052CD4 58cffeeb
     ldr      r2, [r4, #0x2c]          @ 02052CD8 2c2094e5
     ldr      r1, [pc, #0x20]          @ 02052CDC 20109fe5
     sub      r0, r0, r2               @ 02052CE0 020040e0
@@ -4100,7 +4100,7 @@ loc_02052DDC:
 @ ======================================================================
 @ timer_02052E34  [arm]  addr=0x02052E34 size=0xE8  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, memcpy_02052B1C, sub_02052C1C
+@   - Calls: os_get_tick, memcpy_02052B1C, sub_02052C1C
 @   - Called from 2 known site(s)
 @ ======================================================================
 timer_02052E34:
@@ -4111,7 +4111,7 @@ timer_02052E34:
     mov      r6, r0                   @ 02052E40 0060a0e1
     mov      r5, r1                   @ 02052E44 0150a0e1
     strb     r2, [r4, #8]             @ 02052E48 0820c4e5
-    bl       timer_02006A3C           @ 02052E4C facefeeb
+    bl       os_get_tick              @ 02052E4C facefeeb
     lsr      r0, r0, #0x10            @ 02052E50 2008a0e1
     orr      r0, r0, r1, lsl #16      @ 02052E54 010880e1
     str      r0, [r4, #0x10]          @ 02052E58 100084e5
@@ -4528,7 +4528,7 @@ loc_020532E0:
 @ ======================================================================
 @ sub_020532F4  [arm]  addr=0x020532F4 size=0xF8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02052AB8, sub_02052D18, sub_020072F4
+@   - Calls: sub_02052AB8, sub_02052D18, os_disable_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020532F4:
@@ -4574,7 +4574,7 @@ loc_02053328:
     lsr      r2, r0, #0x10            @ 02053388 2028a0e1
     lsr      r0, r1, #0x10            @ 0205338C 2108a0e1
     orr      sb, r0, r2, lsl #16      @ 02053390 029880e1
-    bl       sub_020072F4             @ 02053394 d6cffeeb
+    bl       os_disable_irq           @ 02053394 d6cffeeb
     ldrb     r1, [r6, #8]             @ 02053398 0810d6e5
     str      r0, [sp]                 @ 0205339C 00008de5
     cmp      r1, #4                   @ 020533A0 040051e3
@@ -4701,13 +4701,13 @@ loc_02053530:
 @ ======================================================================
 @ timer_0205353C  [arm]  addr=0x0205353C size=0x2D8  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007308, timer_02052C78, sub_020057D4
+@   - Calls: os_restore_irq, timer_02052C78, sub_020057D4
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_0205353C:
     .arm
     ldr      r0, [sp]                 @ 0205353C 00009de5
-    bl       sub_02007308             @ 02053540 70cffeeb
+    bl       os_restore_irq           @ 02053540 70cffeeb
     mov      r0, r6                   @ 02053544 0600a0e1
     mov      r1, #2                   @ 02053548 0210a0e3
     bl       timer_02052C78           @ 0205354C c9fdffeb
@@ -4880,7 +4880,7 @@ loc_02053554:
     .word    0xEAFFFFD1          @ 020537E4
 loc_020537E8:
     ldr      r0, [sp]                 @ 020537E8 00009de5
-    bl       sub_02007308             @ 020537EC c5cefeeb
+    bl       os_restore_irq           @ 020537EC c5cefeeb
     tst      r8, #1                   @ 020537F0 010018e3
     ldrne    r0, [r6, #0x24]          @ 020537F4 24009615
     mov      r1, #2                   @ 020537F8 0210a0e3
@@ -4894,7 +4894,7 @@ loc_020537E8:
 @ ======================================================================
 @ sub_02053814  [arm]  addr=0x02053814 size=0xE4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02052AB8, sub_020072F4, sub_02007308, timer_02052C78, sub_02005764, thunk_02052D08, sub_02052D18
+@   - Calls: sub_02052AB8, os_disable_irq, os_restore_irq, timer_02052C78, sub_02005764, thunk_02052D08, sub_02052D18
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02053814:
@@ -4906,7 +4906,7 @@ sub_02053814:
     bl       sub_02052AB8             @ 02053824 a3fcffeb
     movs     r4, r0                   @ 02053828 0040b0e1
     popeq    {r3, r4, r5, r6, r7, pc} @ 0205382C f880bd08
-    bl       sub_020072F4             @ 02053830 afcefeeb
+    bl       os_disable_irq           @ 02053830 afcefeeb
     ldrb     r1, [r4, #8]             @ 02053834 0810d4e5
     cmp      r1, #4                   @ 02053838 040051e3
     beq      loc_020538BC             @ 0205383C 1e00000a
@@ -4921,7 +4921,7 @@ loc_02053854:
     add      r2, r2, #1               @ 0205385C 012082e2
     str      r2, [r4, #0x24]          @ 02053860 242084e5
     strb     r1, [r4, #8]             @ 02053864 0810c4e5
-    bl       sub_02007308             @ 02053868 a6cefeeb
+    bl       os_restore_irq           @ 02053868 a6cefeeb
     mov      r0, r4                   @ 0205386C 0400a0e1
     mov      r1, #2                   @ 02053870 0210a0e3
     bl       timer_02052C78           @ 02053874 fffcffeb
@@ -4930,7 +4930,7 @@ loc_0205387C:
     ldr      r1, [r4, #0x24]          @ 0205387C 241094e5
     add      r1, r1, #1               @ 02053880 011081e2
     str      r1, [r4, #0x24]          @ 02053884 241084e5
-    bl       sub_02007308             @ 02053888 9ecefeeb
+    bl       os_restore_irq           @ 02053888 9ecefeeb
     mov      r0, r4                   @ 0205388C 0400a0e1
     mov      r1, #2                   @ 02053890 0210a0e3
     bl       timer_02052C78           @ 02053894 f7fcffeb
@@ -4949,12 +4949,12 @@ loc_020538BC:
     add      r2, r2, #1               @ 020538C4 012082e2
     str      r2, [r4, #0x24]          @ 020538C8 242084e5
     strb     r1, [r4, #8]             @ 020538CC 0810c4e5
-    bl       sub_02007308             @ 020538D0 8ccefeeb
+    bl       os_restore_irq           @ 020538D0 8ccefeeb
     mov      r0, r4                   @ 020538D4 0400a0e1
     bl       thunk_02052D08           @ 020538D8 0afdffeb
     pop      {r3, r4, r5, r6, r7, pc} @ 020538DC f880bde8
 loc_020538E0:
-    bl       sub_02007308             @ 020538E0 88cefeeb
+    bl       os_restore_irq           @ 020538E0 88cefeeb
     mov      r0, r7                   @ 020538E4 0700a0e1
     mov      r1, r6                   @ 020538E8 0610a0e1
     mov      r2, r5                   @ 020538EC 0520a0e1
@@ -5089,7 +5089,7 @@ loc_02053A5C:
 @ ======================================================================
 @ sub_02053A68  [arm]  addr=0x02053A68 size=0x214  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020510AC, sub_020072F4, sub_02008260, sub_02005764, sub_02007308
+@   - Calls: sub_020510AC, os_disable_irq, sub_02008260, sub_02005764, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02053A68:
@@ -5111,7 +5111,7 @@ sub_02053A68:
     cmp      r0, #0                   @ 02053AA0 000050e3
     popne    {r3, r4, r5, r6, r7, r8, sb, pc} @ 02053AA4 f883bd18
 loc_02053AA8:
-    bl       sub_020072F4             @ 02053AA8 11cefeeb
+    bl       os_disable_irq           @ 02053AA8 11cefeeb
     ldr      r1, [pc, #0x1c4]         @ 02053AAC c4119fe5 | ptr 0x0215C1E0
     mov      r5, r0                   @ 02053AB0 0050a0e1
     ldr      r1, [r1, #8]             @ 02053AB4 081091e5
@@ -5232,7 +5232,7 @@ loc_02053C60:
     bne      loc_02053AC4             @ 02053C68 95ffff1a
 loc_02053C6C:
     mov      r0, r5                   @ 02053C6C 0500a0e1
-    bl       sub_02007308             @ 02053C70 a4cdfeeb
+    bl       os_restore_irq           @ 02053C70 a4cdfeeb
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 02053C74 f883bde8
     .word    0x0215C1E0          @ 02053C78
 
@@ -5328,7 +5328,7 @@ loc_02053D84:
 @ ======================================================================
 @ timer_02053D90  [arm]  addr=0x02053D90 size=0xA8  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, sub_02008260, sub_02053E38
+@   - Calls: os_get_tick, sub_02008260, sub_02053E38
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_02053D90:
@@ -5347,7 +5347,7 @@ timer_02053D90:
     str      sb, [r6]                 @ 02053DBC 009086e5
     strh     r4, [r6, #6]             @ 02053DC0 b640c6e1
     strh     r0, [r6, #8]             @ 02053DC4 b800c6e1
-    bl       timer_02006A3C           @ 02053DC8 1bcbfeeb
+    bl       os_get_tick              @ 02053DC8 1bcbfeeb
     lsr      r0, r0, #0x10            @ 02053DCC 2008a0e1
     orr      r0, r0, r1, lsl #16      @ 02053DD0 010880e1
     str      r0, [r6, #0x2c]          @ 02053DD4 2c0086e5
@@ -5920,21 +5920,21 @@ sub_020543DC:
 @ ======================================================================
 @ sub_02054400  [arm]  addr=0x02054400 size=0x8C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, sub_02052C1C, sub_020072F4, sub_020056AC, sub_02007308, sub_02054400
+@   - Calls: os_get_tick, sub_02052C1C, os_disable_irq, sub_020056AC, os_restore_irq, sub_02054400
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02054400:
     .arm
     str      r8, [sl, #0x34]          @ 02054400 34808ae5
     strb     r6, [sl, #8]             @ 02054404 0860cae5
-    bl       timer_02006A3C           @ 02054408 8bc9feeb
+    bl       os_get_tick              @ 02054408 8bc9feeb
     lsr      r2, r0, #0x10            @ 0205440C 2028a0e1
     orr      r2, r2, r1, lsl #16      @ 02054410 012882e1
     mov      r0, sl                   @ 02054414 0a00a0e1
     mov      r1, r6                   @ 02054418 0610a0e1
     str      r2, [sl, #0x10]          @ 0205441C 10208ae5
     bl       sub_02052C1C             @ 02054420 fdf9ffeb
-    bl       sub_020072F4             @ 02054424 b2cbfeeb
+    bl       os_disable_irq           @ 02054424 b2cbfeeb
     ldrb     r1, [sl, #8]             @ 02054428 0810dae5
     mov      sb, r0                   @ 0205442C 0090a0e1
     cmp      r1, #2                   @ 02054430 020051e3
@@ -5947,7 +5947,7 @@ sub_02054400:
     bl       sub_020056AC             @ 0205444C 96c4feeb
 loc_02054450:
     mov      r0, sb                   @ 02054450 0900a0e1
-    bl       sub_02007308             @ 02054454 abcbfeeb
+    bl       os_restore_irq           @ 02054454 abcbfeeb
     ldrb     r0, [sl, #8]             @ 02054458 0800dae5
     cmp      r0, #4                   @ 0205445C 040050e3
     moveq    r0, #0                   @ 02054460 0000a003
@@ -5993,7 +5993,7 @@ loc_020544C0:
 @ ======================================================================
 @ sub_020544CC  [arm]  addr=0x020544CC size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020057D4, sub_020072F4, sub_02007308, thunk_02052D08, timer_02052C78
+@   - Calls: sub_020057D4, os_disable_irq, os_restore_irq, thunk_02052D08, timer_02052C78
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020544CC:
@@ -6001,7 +6001,7 @@ sub_020544CC:
     push     {r4, lr}                 @ 020544CC 10402de9
     mov      r4, r0                   @ 020544D0 0040a0e1
     bl       sub_020057D4             @ 020544D4 bec4feeb
-    bl       sub_020072F4             @ 020544D8 85cbfeeb
+    bl       os_disable_irq           @ 020544D8 85cbfeeb
     ldrb     r2, [r4, #8]             @ 020544DC 0820d4e5
     add      r1, r2, #0xfd            @ 020544E0 fd1082e2
     and      r1, r1, #0xff            @ 020544E4 ff1001e2
@@ -6009,20 +6009,20 @@ sub_020544CC:
     bhi      loc_02054508             @ 020544EC 0500008a
     mov      r1, #7                   @ 020544F0 0710a0e3
     strb     r1, [r4, #8]             @ 020544F4 0810c4e5
-    bl       sub_02007308             @ 020544F8 82cbfeeb
+    bl       os_restore_irq           @ 020544F8 82cbfeeb
     mov      r0, r4                   @ 020544FC 0400a0e1
     bl       thunk_02052D08           @ 02054500 00faffeb
     pop      {r4, pc}                 @ 02054504 1080bde8
 loc_02054508:
     cmp      r2, #0                   @ 02054508 000052e3
     beq      loc_02054524             @ 0205450C 0400000a
-    bl       sub_02007308             @ 02054510 7ccbfeeb
+    bl       os_restore_irq           @ 02054510 7ccbfeeb
     mov      r0, r4                   @ 02054514 0400a0e1
     mov      r1, #2                   @ 02054518 0210a0e3
     bl       timer_02052C78           @ 0205451C d5f9ffeb
     pop      {r4, pc}                 @ 02054520 1080bde8
 loc_02054524:
-    bl       sub_02007308             @ 02054524 77cbfeeb
+    bl       os_restore_irq           @ 02054524 77cbfeeb
     pop      {r4, pc}                 @ 02054528 1080bde8
 
 @ ======================================================================
@@ -6053,7 +6053,7 @@ loc_02054558:
 @ ======================================================================
 @ timer_02054568  [arm]  addr=0x02054568 size=0x40  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02076EFC, timer_02006A3C
+@   - Calls: sub_02076EFC, os_get_tick
 @   - Called from 4 known site(s)
 @ ======================================================================
 timer_02054568:
@@ -6070,7 +6070,7 @@ timer_02054568:
     mov      r0, r4                   @ 0205458C 0400a0e1
     bl       sub_02076EFC             @ 02054590 598a00eb
 loc_02054594:
-    bl       timer_02006A3C           @ 02054594 28c9feeb
+    bl       os_get_tick              @ 02054594 28c9feeb
     lsr      r6, r0, #0x10            @ 02054598 2068a0e1
     orr      r6, r6, r1, lsl #16      @ 0205459C 016886e1
     ldr      r5, [pc, #0x44]          @ 020545A0 44509fe5
@@ -6079,7 +6079,7 @@ loc_02054594:
 @ ======================================================================
 @ timer_020545A8  [arm]  addr=0x020545A8 size=0x48  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02050C04, timer_02006A3C, timer_020545A8
+@   - Calls: sub_02050C04, os_get_tick, timer_020545A8
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_020545A8:
@@ -6092,7 +6092,7 @@ loc_020545AC:
     ldrbne   r0, [r4, #8]             @ 020545B8 0800d415
     cmpne    r0, #0                   @ 020545BC 00005013
     beq      loc_020545DC             @ 020545C0 0500000a
-    bl       timer_02006A3C           @ 020545C4 1cc9feeb
+    bl       os_get_tick              @ 020545C4 1cc9feeb
     lsr      r0, r0, #0x10            @ 020545C8 2008a0e1
     orr      r0, r0, r1, lsl #16      @ 020545CC 010880e1
     sub      r0, r0, r6               @ 020545D0 060040e0
@@ -6108,7 +6108,7 @@ loc_020545DC:
 @ ======================================================================
 @ sub_020545F0  [arm]  addr=0x020545F0 size=0x54  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020072F4, sub_020056AC, sub_02007308
+@   - Calls: os_disable_irq, sub_020056AC, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020545F0:
@@ -6116,7 +6116,7 @@ sub_020545F0:
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 020545F0 f8432de9
     mov      r8, r1                   @ 020545F4 0180a0e1
     mov      sb, r0                   @ 020545F8 0090a0e1
-    bl       sub_020072F4             @ 020545FC 3ccbfeeb
+    bl       os_disable_irq           @ 020545FC 3ccbfeeb
     ldr      r6, [r8, #0x50]          @ 02054600 506098e5
     mov      r7, r0                   @ 02054604 0070a0e1
     cmp      r6, #0                   @ 02054608 000056e3
@@ -6132,7 +6132,7 @@ loc_02054618:
     beq      loc_02054618             @ 0205462C f9ffff0a
 loc_02054630:
     mov      r0, r7                   @ 02054630 0700a0e1
-    bl       sub_02007308             @ 02054634 33cbfeeb
+    bl       os_restore_irq           @ 02054634 33cbfeeb
     str      r6, [sb]                 @ 02054638 006089e5
     ldr      r0, [r8, #0x4c]          @ 0205463C 4c0098e5
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 02054640 f883bde8
@@ -6140,7 +6140,7 @@ loc_02054630:
 @ ======================================================================
 @ sub_02054644  [arm]  addr=0x02054644 size=0x98  category=unknown
 @   - Contains a loop
-@   - Calls: timer_02052C78, sub_020072F4, sub_020056AC, sub_02007308, sub_020057D4
+@   - Calls: timer_02052C78, os_disable_irq, sub_020056AC, os_restore_irq, sub_020057D4
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_02054644:
@@ -6160,7 +6160,7 @@ loc_02054668:
     ldrbeq   r0, [r4, #8]             @ 02054670 0800d405
     cmpeq    r0, #4                   @ 02054674 04005003
     bne      loc_020546C0             @ 02054678 1000001a
-    bl       sub_020072F4             @ 0205467C 1ccbfeeb
+    bl       os_disable_irq           @ 0205467C 1ccbfeeb
     mov      r8, r0                   @ 02054680 0080a0e1
     mov      r7, #2                   @ 02054684 0270a0e3
     mov      r6, #0                   @ 02054688 0060a0e3
@@ -6178,7 +6178,7 @@ loc_0205469C:
     beq      loc_02054690             @ 020546B0 f6ffff0a
 loc_020546B4:
     mov      r0, r8                   @ 020546B4 0800a0e1
-    bl       sub_02007308             @ 020546B8 12cbfeeb
+    bl       os_restore_irq           @ 020546B8 12cbfeeb
     b        loc_020546C4             @ 020546BC 000000ea
 loc_020546C0:
     bl       sub_020057D4             @ 020546C0 43c4feeb
@@ -6231,7 +6231,7 @@ loc_0205472C:
 @ timer_02054740  [arm]  addr=0x02054740 size=0x100  category=timer (inferred)
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_020072F4, sub_02008550, timer_02054840
+@   - Calls: os_disable_irq, sub_02008550, timer_02054840
 @   - Called from 3 known site(s)
 @ ======================================================================
 timer_02054740:
@@ -6240,7 +6240,7 @@ timer_02054740:
     mov      r7, r1                   @ 02054744 0170a0e1
     mov      sb, r0                   @ 02054748 0090a0e1
     mov      r8, #0                   @ 0205474C 0080a0e3
-    bl       sub_020072F4             @ 02054750 e7cafeeb
+    bl       os_disable_irq           @ 02054750 e7cafeeb
     ldr      r6, [r7, #0x50]          @ 02054754 506097e5
     ldr      r1, [r7, #0x48]          @ 02054758 481097e5
     mov      r4, r0                   @ 0205475C 0040a0e1
@@ -6311,7 +6311,7 @@ loc_02054824:
 @ ======================================================================
 @ timer_02054840  [arm]  addr=0x02054840 size=0x50  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: mi_cpu_fill8, cache_mpu_020076A4, sub_02007308, timer_02052C78
+@   - Calls: mi_cpu_fill8, cache_mpu_020076A4, os_restore_irq, timer_02052C78
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_02054840:
@@ -6323,7 +6323,7 @@ timer_02054840:
     bl       cache_mpu_020076A4       @ 02054850 93cbfeeb
 loc_02054854:
     mov      r0, r4                   @ 02054854 0400a0e1
-    bl       sub_02007308             @ 02054858 aacafeeb
+    bl       os_restore_irq           @ 02054858 aacafeeb
     ldrb     r0, [r7, #8]             @ 0205485C 0800d7e5
     cmp      r0, #0xa                 @ 02054860 0a0050e3
     cmpne    r0, #0xb                 @ 02054864 0b005013

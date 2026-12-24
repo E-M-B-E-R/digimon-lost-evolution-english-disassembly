@@ -11,16 +11,16 @@ ov5_all_flags_clear:
     .arm
     push     {r4, lr}                 @ 02264100 10402de9
     ldr      r0, [pc, #0x3c]          @ 02264104 3c009fe5
-    bl       sub_020AD0DC             @ 02264108 f323f9eb
+    bl       event_flag_test          @ 02264108 f323f9eb
     cmp      r0, #0                   @ 0226410C 000050e3
     bne      loc_02264138             @ 02264110 0800001a
     ldr      r4, [pc, #0x30]          @ 02264114 30409fe5
     mov      r0, r4                   @ 02264118 0400a0e1
-    bl       sub_020AD0DC             @ 0226411C ee23f9eb
+    bl       event_flag_test          @ 0226411C ee23f9eb
     cmp      r0, #0                   @ 02264120 000050e3
     bne      loc_02264138             @ 02264124 0300001a
     sub      r0, r4, #0xbc0           @ 02264128 2f0d44e2
-    bl       sub_020AD0DC             @ 0226412C ea23f9eb
+    bl       event_flag_test          @ 0226412C ea23f9eb
     cmp      r0, #0                   @ 02264130 000050e3
     beq      loc_02264140             @ 02264134 0100000a
 loc_02264138:

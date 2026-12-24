@@ -511,7 +511,7 @@ sub_020CFA00:
 @ ======================================================================
 @ sub_020CFA58  [arm]  addr=0x020CFA58 size=0x7C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D5F58, sub_020AD0DC, sub_020C8144, sub_0208927C, sub_020892A4
+@   - Calls: sub_020D5F58, event_flag_test, sub_020C8144, sub_0208927C, sub_020892A4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CFA58:
@@ -529,7 +529,7 @@ sub_020CFA58:
     bl       sub_020D5F58             @ 020CFA80 341900eb
     mov      r5, r0                   @ 020CFA84 0050a0e1
     ldr      r0, [r5, #0x38]          @ 020CFA88 380095e5
-    bl       sub_020AD0DC             @ 020CFA8C 9275ffeb
+    bl       event_flag_test          @ 020CFA8C 9275ffeb
     mov      r8, #0                   @ 020CFA90 0080a0e3
     ldr      r2, [r5, #4]             @ 020CFA94 042095e5
     mov      r0, sl                   @ 020CFA98 0a00a0e1
@@ -573,7 +573,7 @@ sub_020CFAD4:
 @ ======================================================================
 @ sub_020CFB08  [arm]  addr=0x020CFB08 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CFB28, sub_020AD0DC
+@   - Calls: sub_020CFB28, event_flag_test
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CFB08:
@@ -582,7 +582,7 @@ sub_020CFB08:
     ldr      r0, [r0, #0xe8]          @ 020CFB0C e80090e5
     cmp      r0, #0                   @ 020CFB10 000050e3
     ble      sub_020CFB28             @ 020CFB14 030000da
-    bl       sub_020AD0DC             @ 020CFB18 6f75ffeb
+    bl       event_flag_test          @ 020CFB18 6f75ffeb
     cmp      r0, #0                   @ 020CFB1C 000050e3
     moveq    r4, #1                   @ 020CFB20 0140a003
     beq      loc_020CFB3C             @ 020CFB24 0400000a
@@ -654,7 +654,7 @@ loc_020CFB94:
 @ ======================================================================
 @ sub_020CFBB4  [arm]  addr=0x020CFBB4 size=0xDC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: obj_flags_set, sub_020CFBB4, sub_020CFC90, sub_020C8144, sub_0208927C, sub_020892A4, obj_flags_clear, sub_020AD0DC ...
+@   - Calls: obj_flags_set, sub_020CFBB4, sub_020CFC90, sub_020C8144, sub_0208927C, sub_020892A4, obj_flags_clear, event_flag_test ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CFBB4:
@@ -705,7 +705,7 @@ loc_020CFBFC:
     bl       obj_flags_clear          @ 020CFC5C 12d5feeb
     add      r0, r6, sb, lsl #2       @ 020CFC60 090186e0
     ldr      r0, [r0, #0xe8]          @ 020CFC64 e80090e5
-    bl       sub_020AD0DC             @ 020CFC68 1b75ffeb
+    bl       event_flag_test          @ 020CFC68 1b75ffeb
     cmp      r0, #1                   @ 020CFC6C 010050e3
     ldr      r0, [sl, #0x8c]          @ 020CFC70 8c009ae5
     bne      loc_020CFC80             @ 020CFC74 0100001a

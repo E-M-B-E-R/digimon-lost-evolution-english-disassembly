@@ -344,14 +344,14 @@ loc_02010D04:
 @ ======================================================================
 @ card_02010D5C  [arm]  addr=0x02010D5C size=0x7C  category=card
 @   - Accesses hardware: Game card data
-@   - Calls: sub_020072F4, sub_020048B4, irq_02004AE0, irq_02004A80, sub_02007308, card_02010A00
+@   - Calls: os_disable_irq, sub_020048B4, irq_02004AE0, irq_02004A80, os_restore_irq, card_02010A00
 @   - Called from 1 known site(s)
 @ ======================================================================
 card_02010D5C:
     .arm
     push     {r4, r5, r6, lr}         @ 02010D5C 70402de9
     mov      r6, r0                   @ 02010D60 0060a0e1
-    bl       sub_020072F4             @ 02010D64 62d9ffeb
+    bl       os_disable_irq           @ 02010D64 62d9ffeb
     ldr      r2, [pc, #0x58]          @ 02010D68 58209fe5
     mov      r4, #0x80000             @ 02010D6C 0247a0e3
     mov      r5, r0                   @ 02010D70 0050a0e1
@@ -364,7 +364,7 @@ card_02010D5C:
     mov      r0, r4                   @ 02010D8C 0400a0e1
     bl       irq_02004A80             @ 02010D90 3acfffeb
     mov      r0, r5                   @ 02010D94 0500a0e1
-    bl       sub_02007308             @ 02010D98 5ad9ffeb
+    bl       os_restore_irq           @ 02010D98 5ad9ffeb
     ldr      r2, [pc, #0x2c]          @ 02010D9C 2c209fe5
     ldr      r1, [pc, #0x2c]          @ 02010DA0 2c109fe5 | HW: Game card data
     ldr      r0, [r2, #0x508]         @ 02010DA4 080592e5
@@ -507,7 +507,7 @@ card_02010EBC:
 @ ======================================================================
 @ sub_02010F08  [arm]  addr=0x02010F08 size=0x188  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: cache_mpu_0200FBE8, sub_0200FDF8, cache_mpu_020076A4, sub_0200FFF0, cache_mpu_020100B4, cache_mpu_02010E08, sub_020072F4, cache_mpu_020100F0 ...
+@   - Calls: cache_mpu_0200FBE8, sub_0200FDF8, cache_mpu_020076A4, sub_0200FFF0, cache_mpu_020100B4, cache_mpu_02010E08, os_disable_irq, cache_mpu_020100F0 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02010F08:
@@ -567,7 +567,7 @@ loc_02010F7C:
     bl       cache_mpu_02010E08       @ 02010FD0 8cffffeb
     cmp      r0, #0                   @ 02010FD4 000050e3
     beq      loc_02011044             @ 02010FD8 1900000a
-    bl       sub_020072F4             @ 02010FDC c4d8ffeb
+    bl       os_disable_irq           @ 02010FDC c4d8ffeb
     ldr      r1, [r8, #4]             @ 02010FE0 041098e5
     mov      r5, r0                   @ 02010FE4 0050a0e1
     cmp      r1, #0                   @ 02010FE8 000051e3
@@ -587,7 +587,7 @@ loc_02011000:
     bl       cache_mpu_0201010C       @ 0201101C 3afcffeb
 loc_02011020:
     mov      r0, r5                   @ 02011020 0500a0e1
-    bl       sub_02007308             @ 02011024 b7d8ffeb
+    bl       os_restore_irq           @ 02011024 b7d8ffeb
     ldr      r0, [pc, #0x58]          @ 02011028 58009fe5
     bl       card_02010D5C            @ 0201102C 4affffeb
     ldr      r0, [sp, #0x28]          @ 02011030 28009de5
@@ -787,7 +787,7 @@ loc_02011210:
 @ ======================================================================
 @ cache_mpu_0201122C  [arm]  addr=0x0201122C size=0x50  category=cache_mpu (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4, cache_mpu_02011154, sub_02007308
+@   - Calls: os_disable_irq, cache_mpu_02011154, os_restore_irq
 @   - Called from 4 known site(s)
 @ ======================================================================
 cache_mpu_0201122C:
@@ -801,14 +801,14 @@ cache_mpu_0201122C:
     cmp      r0, r1                   @ 02011244 010050e1
     addeq    sp, sp, #4               @ 02011248 04d08d02
     popeq    {r3, r4, pc}             @ 0201124C 1880bd08
-    bl       sub_020072F4             @ 02011250 27d8ffeb
+    bl       os_disable_irq           @ 02011250 27d8ffeb
     mov      r4, r0                   @ 02011254 0040a0e1
     mov      r0, #0xe                 @ 02011258 0e00a0e3
     mov      r1, #0x11                @ 0201125C 1110a0e3
     mov      r2, #0                   @ 02011260 0020a0e3
     bl       cache_mpu_02011154       @ 02011264 baffffeb
     mov      r0, r4                   @ 02011268 0400a0e1
-    bl       sub_02007308             @ 0201126C 25d8ffeb
+    bl       os_restore_irq           @ 0201126C 25d8ffeb
     add      sp, sp, #4               @ 02011270 04d08de2
     pop      {r3, r4, pc}             @ 02011274 1880bde8
     .word    0x02FFFC00          @ 02011278
@@ -865,7 +865,7 @@ sub_020112CC:
 @ ======================================================================
 @ sub_020112F4  [arm]  addr=0x020112F4 size=0x94  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4, sub_02007308, sub_020065C4, sub_02011388
+@   - Calls: os_disable_irq, os_restore_irq, sub_020065C4, sub_02011388
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020112F4:
@@ -875,20 +875,20 @@ sub_020112F4:
     mov      r8, r0                   @ 020112FC 0080a0e1
     mov      r7, r1                   @ 02011300 0170a0e1
     mov      r5, r2                   @ 02011304 0250a0e1
-    bl       sub_020072F4             @ 02011308 f9d7ffeb
+    bl       os_disable_irq           @ 02011308 f9d7ffeb
     ldr      sb, [pc, #0x1f8]         @ 0201130C f8919fe5
     mov      r6, r0                   @ 02011310 0060a0e1
     ldrh     r1, [sb]                 @ 02011314 b010d9e1
     cmp      r1, #0                   @ 02011318 000051e3
     beq      loc_02011330             @ 0201131C 0300000a
-    bl       sub_02007308             @ 02011320 f8d7ffeb
+    bl       os_restore_irq           @ 02011320 f8d7ffeb
     add      sp, sp, #4               @ 02011324 04d08de2
     mov      r0, #3                   @ 02011328 0300a0e3
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 0201132C f887bde8
 loc_02011330:
     cmp      r8, #0                   @ 02011330 000058e3
     bne      loc_02011348             @ 02011334 0300001a
-    bl       sub_02007308             @ 02011338 f2d7ffeb
+    bl       os_restore_irq           @ 02011338 f2d7ffeb
     add      sp, sp, #4               @ 0201133C 04d08de2
     mov      r0, #6                   @ 02011340 0600a0e3
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 02011344 f887bde8
@@ -898,7 +898,7 @@ loc_02011348:
     cmp      r0, #0                   @ 02011350 000050e3
     beq      loc_0201136C             @ 02011354 0400000a
     mov      r0, r6                   @ 02011358 0600a0e1
-    bl       sub_02007308             @ 0201135C e9d7ffeb
+    bl       os_restore_irq           @ 0201135C e9d7ffeb
     add      sp, sp, #4               @ 02011360 04d08de2
     mov      r0, #6                   @ 02011364 0600a0e3
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 02011368 f887bde8
@@ -906,7 +906,7 @@ loc_0201136C:
     cmp      r7, #3                   @ 0201136C 030057e3
     bls      sub_02011388             @ 02011370 0400009a
     mov      r0, r6                   @ 02011374 0600a0e1
-    bl       sub_02007308             @ 02011378 e2d7ffeb
+    bl       os_restore_irq           @ 02011378 e2d7ffeb
     add      sp, sp, #4               @ 0201137C 04d08de2
     mov      r0, #6                   @ 02011380 0600a0e3
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 02011384 f887bde8
@@ -914,7 +914,7 @@ loc_0201136C:
 @ ======================================================================
 @ sub_02011388  [arm]  addr=0x02011388 size=0xD8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007308, thunk_02009CE0, sub_02009E34, cache_mpu_0200611C, memcpy_020077F8, sub_02011C0C
+@   - Calls: os_restore_irq, thunk_02009CE0, sub_02009E34, cache_mpu_0200611C, memcpy_020077F8, sub_02011C0C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02011388:
@@ -922,7 +922,7 @@ sub_02011388:
     tst      r8, #0x1f                @ 02011388 1f0018e3
     beq      loc_020113A4             @ 0201138C 0400000a
     mov      r0, r6                   @ 02011390 0600a0e1
-    bl       sub_02007308             @ 02011394 dbd7ffeb
+    bl       os_restore_irq           @ 02011394 dbd7ffeb
     add      sp, sp, #4               @ 02011398 04d08de2
     mov      r0, #6                   @ 0201139C 0600a0e3
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 020113A0 f887bde8
@@ -935,7 +935,7 @@ loc_020113A4:
     cmp      r0, #0                   @ 020113B8 000050e3
     bne      loc_020113D4             @ 020113BC 0400001a
     mov      r0, r6                   @ 020113C0 0600a0e1
-    bl       sub_02007308             @ 020113C4 cfd7ffeb
+    bl       os_restore_irq           @ 020113C4 cfd7ffeb
     add      sp, sp, #4               @ 020113C8 04d08de2
     mov      r0, #4                   @ 020113CC 0400a0e3
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 020113D0 f887bde8
@@ -1009,7 +1009,7 @@ loc_0201147C:
 @ ======================================================================
 @ sub_020114B0  [arm]  addr=0x020114B0 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: cache_mpu_02006138, sub_02005C20, sub_020114B0, sub_02009DE8, sub_02007308
+@   - Calls: cache_mpu_02006138, sub_02005C20, sub_020114B0, sub_02009DE8, os_restore_irq
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020114B0:
@@ -1034,7 +1034,7 @@ loc_020114D8:
     mov      r2, #1                   @ 020114F0 0120a0e3
     mov      r0, r6                   @ 020114F4 0600a0e1
     strh     r2, [r1]                 @ 020114F8 b020c1e1
-    bl       sub_02007308             @ 020114FC 81d7ffeb
+    bl       os_restore_irq           @ 020114FC 81d7ffeb
     mov      r0, #0                   @ 02011500 0000a0e3
     add      sp, sp, #4               @ 02011504 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 02011508 f887bde8
@@ -1047,19 +1047,19 @@ loc_020114D8:
 @ ======================================================================
 @ sub_02011520  [arm]  addr=0x02011520 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020072F4, sub_02011734, sub_02007308, sub_02011794, sub_02011C0C, sub_02009DE8
+@   - Calls: os_disable_irq, sub_02011734, os_restore_irq, sub_02011794, sub_02011C0C, sub_02009DE8
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02011520:
     .arm
     push     {r3, r4, r5, lr}         @ 02011520 38402de9
-    bl       sub_020072F4             @ 02011524 72d7ffeb
+    bl       os_disable_irq           @ 02011524 72d7ffeb
     mov      r5, r0                   @ 02011528 0050a0e1
     bl       sub_02011734             @ 0201152C 800000eb
     cmp      r0, #0                   @ 02011530 000050e3
     beq      loc_02011548             @ 02011534 0300000a
     mov      r0, r5                   @ 02011538 0500a0e1
-    bl       sub_02007308             @ 0201153C 71d7ffeb
+    bl       os_restore_irq           @ 0201153C 71d7ffeb
     mov      r0, #3                   @ 02011540 0300a0e3
     pop      {r3, r4, r5, pc}         @ 02011544 3880bde8
 loc_02011548:
@@ -1077,7 +1077,7 @@ loc_02011548:
     mov      r0, r5                   @ 02011574 0500a0e1
     str      r4, [r1, #4]             @ 02011578 044081e5
     strh     r4, [r1]                 @ 0201157C b040c1e1
-    bl       sub_02007308             @ 02011580 60d7ffeb
+    bl       os_restore_irq           @ 02011580 60d7ffeb
     mov      r0, r4                   @ 02011584 0400a0e1
     pop      {r3, r4, r5, pc}         @ 02011588 3880bde8
     .word    0x0215EDCC          @ 0201158C

@@ -1197,7 +1197,7 @@ loc_0226F9B8:
     mov      r0, r6                   @ 0226F9C8 0600a0e1
     bl       sub_0226A11C             @ 0226F9CC d2e9ffeb
     mov      r0, #0x69                @ 0226F9D0 6900a0e3
-    bl       sub_020AD0DC             @ 0226F9D4 c0f5f8eb
+    bl       event_flag_test          @ 0226F9D4 c0f5f8eb
     cmp      r0, #0                   @ 0226F9D8 000050e3
     addne    r0, r5, #0x7d0           @ 0226F9DC 7d0e8512
     strne    r0, [r7, #0x1c]          @ 0226F9E0 1c008715

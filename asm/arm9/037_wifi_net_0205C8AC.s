@@ -682,7 +682,7 @@ loc_0205D16C:
     str      r1, [r7, #4]             @ 0205D1C4 041087e5
     add      r0, r1, r0               @ 0205D1C8 000081e0
     str      r0, [r7, #8]             @ 0205D1CC 080087e5
-    bl       timer_02006A3C           @ 0205D1D0 19a6feeb
+    bl       os_get_tick              @ 0205D1D0 19a6feeb
     str      r0, [sp, #8]             @ 0205D1D4 08008de5
     add      r0, sl, #0xa70           @ 0205D1D8 a70e8ae2
     str      r1, [sp, #4]             @ 0205D1DC 04108de5
@@ -702,7 +702,7 @@ loc_0205D1EC:
     cmp      r0, #0                   @ 0205D210 000050e3
     blt      timer_0205D338           @ 0205D214 470000ba
     ble      timer_0205D2BC           @ 0205D218 270000da
-    bl       timer_02006A3C           @ 0205D21C 06a6feeb
+    bl       os_get_tick              @ 0205D21C 06a6feeb
     str      r0, [sp, #8]             @ 0205D220 08008de5
     add      r0, sp, #0x10            @ 0205D224 10008de2
     str      r1, [sp, #4]             @ 0205D228 04108de5
@@ -772,12 +772,12 @@ timer_0205D2BC:
 @ ======================================================================
 @ timer_0205D2D4  [arm]  addr=0x0205D2D4 size=0x64  category=timer (inferred)
 @   - General logic (not yet identified)
-@   - Calls: timer_02006A3C, thunk_02023F00, sub_0205CEA8
+@   - Calls: os_get_tick, thunk_02023F00, sub_0205CEA8
 @   - Called from 1 known site(s)
 @ ======================================================================
 timer_0205D2D4:
     .arm
-    bl       timer_02006A3C           @ 0205D2D4 d8a5feeb
+    bl       os_get_tick              @ 0205D2D4 d8a5feeb
     ldr      r2, [sp, #8]             @ 0205D2D8 08209de5
     mov      r3, #0                   @ 0205D2DC 0030a0e3
     subs     r2, r0, r2               @ 0205D2E0 022050e0

@@ -117,7 +117,7 @@ loc_020BB130:
 @ ======================================================================
 @ sub_020BB180  [arm]  addr=0x020BB180 size=0x114  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020BBA38, sub_020BBA1C, sub_0207915C, sub_02079118, task_get_current, sub_020BB084
+@   - Calls: sub_020BBA38, sub_020BBA1C, task_find_by_id, sub_02079118, task_get_current, sub_020BB084
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020BB180:
@@ -169,7 +169,7 @@ loc_020BB1EC:
     ldr      r0, [r0, #4]             @ 020BB228 040090e5
     cmp      r0, #0                   @ 020BB22C 000050e3
     beq      loc_020BB240             @ 020BB230 0200000a
-    bl       sub_0207915C             @ 020BB234 c8f7feeb
+    bl       task_find_by_id          @ 020BB234 c8f7feeb
     bl       sub_02079118             @ 020BB238 b6f7feeb
     pop      {r4, r5, r6, pc}         @ 020BB23C 7080bde8
 loc_020BB240:
@@ -872,7 +872,7 @@ sub_020BBA1C:
 @ ======================================================================
 @ sub_020BBA38  [arm]  addr=0x020BBA38 size=0x1C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C, sub_02079118
+@   - Calls: task_find_by_id, sub_02079118
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BBA38:
@@ -880,7 +880,7 @@ sub_020BBA38:
     push     {r3, lr}                 @ 020BBA38 08402de9
     ldr      r1, [pc, #0xc]           @ 020BBA3C 0c109fe5
     ldr      r0, [r1, r0, lsl #2]     @ 020BBA40 000191e7
-    bl       sub_0207915C             @ 020BBA44 c4f5feeb
+    bl       task_find_by_id          @ 020BBA44 c4f5feeb
     bl       sub_02079118             @ 020BBA48 b2f5feeb
     pop      {r3, pc}                 @ 020BBA4C 0880bde8
     .word    0x0223AFE4          @ 020BBA50
@@ -897,7 +897,7 @@ sub_020BBA54:
 @ ======================================================================
 @ sub_020BBA58  [arm]  addr=0x020BBA58 size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020BBA58:
@@ -905,7 +905,7 @@ sub_020BBA58:
     push     {r3, lr}                 @ 020BBA58 08402de9
     ldr      r1, [pc, #0x3c]          @ 020BBA5C 3c109fe5
     ldr      r0, [r1, r0, lsl #2]     @ 020BBA60 000191e7
-    bl       sub_0207915C             @ 020BBA64 bcf5feeb
+    bl       task_find_by_id          @ 020BBA64 bcf5feeb
     add      r1, sp, #0xc             @ 020BBA68 0c108de2
     mov      ip, r0                   @ 020BBA6C 00c0a0e1
     sub      lr, sp, #0xc             @ 020BBA70 0ce04de2
@@ -935,7 +935,7 @@ sub_020BBAA8:
     ldr      r0, [r1, r0, lsl #2]     @ 020BBAB0 000191e7
     bx       ip                       @ 020BBAB4 1cff2fe1
     .word    0x0223AFE4          @ 020BBAB8
-    .word    0x0207915C          @ 020BBABC | func pointer -> sub_0207915C
+    .word    0x0207915C          @ 020BBABC | func pointer -> task_find_by_id
 
 @ ======================================================================
 @ sub_020BBAC0  [arm]  addr=0x020BBAC0 size=0x34  category=unknown
@@ -962,7 +962,7 @@ sub_020BBAC0:
 @ ======================================================================
 @ sub_020BBAF4  [arm]  addr=0x020BBAF4 size=0x2B4  category=unknown
 @   - Contains a loop
-@   - Calls: task_get_current, sub_020BB568, sub_020C8050, sub_0207D4F4, sub_02080EC0, sub_02080ED8, alloc_count_dec, heap_free
+@   - Calls: task_get_current, sub_020BB568, sub_020C8050, gfx_draw_clipped, sub_02080EC0, sub_02080ED8, alloc_count_dec, heap_free
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020BBAF4:
@@ -1013,7 +1013,7 @@ loc_020BBB58:
     mov      r1, r5                   @ 020BBB9C 0510a0e1
     mov      r2, r5                   @ 020BBBA0 0520a0e1
     mov      r3, r5                   @ 020BBBA4 0530a0e1
-    bl       sub_0207D4F4             @ 020BBBA8 5106ffeb
+    bl       gfx_draw_clipped         @ 020BBBA8 5106ffeb
     str      r7, [sp]                 @ 020BBBAC 00708de5
     str      r7, [sp, #4]             @ 020BBBB0 04708de5
     str      r5, [sp, #8]             @ 020BBBB4 08508de5
@@ -1021,14 +1021,14 @@ loc_020BBB58:
     mov      r2, r5                   @ 020BBBBC 0520a0e1
     mov      r3, r5                   @ 020BBBC0 0530a0e1
     mov      r1, #1                   @ 020BBBC4 0110a0e3
-    bl       sub_0207D4F4             @ 020BBBC8 4906ffeb
+    bl       gfx_draw_clipped         @ 020BBBC8 4906ffeb
     b        loc_020BBC04             @ 020BBBCC 0c0000ea
 loc_020BBBD0:
     ldr      r0, [r6, #0x20]          @ 020BBBD0 200096e5
     mov      r2, r5                   @ 020BBBD4 0520a0e1
     mov      r3, r5                   @ 020BBBD8 0530a0e1
     mov      r1, #1                   @ 020BBBDC 0110a0e3
-    bl       sub_0207D4F4             @ 020BBBE0 4306ffeb
+    bl       gfx_draw_clipped         @ 020BBBE0 4306ffeb
     str      r7, [sp]                 @ 020BBBE4 00708de5
     str      r7, [sp, #4]             @ 020BBBE8 04708de5
     str      r5, [sp, #8]             @ 020BBBEC 08508de5
@@ -1036,7 +1036,7 @@ loc_020BBBD0:
     mov      r2, r5                   @ 020BBBF4 0520a0e1
     mov      r3, r5                   @ 020BBBF8 0530a0e1
     mov      r1, #2                   @ 020BBBFC 0210a0e3
-    bl       sub_0207D4F4             @ 020BBC00 3b06ffeb
+    bl       gfx_draw_clipped         @ 020BBC00 3b06ffeb
 loc_020BBC04:
     ldr      r0, [r6, #0x40]          @ 020BBC04 400096e5
     ldrh     r0, [r0]                 @ 020BBC08 b000d0e1
@@ -1049,7 +1049,7 @@ loc_020BBC04:
     ldr      r0, [r6, #0x20]          @ 020BBC24 200096e5
     mov      r3, r2                   @ 020BBC28 0230a0e1
     mov      r1, #3                   @ 020BBC2C 0310a0e3
-    bl       sub_0207D4F4             @ 020BBC30 2f06ffeb
+    bl       gfx_draw_clipped         @ 020BBC30 2f06ffeb
 loc_020BBC34:
     ldr      r0, [r6, #0x24]          @ 020BBC34 240096e5
     ldr      r1, [r6, #0x8c]          @ 020BBC38 8c1096e5

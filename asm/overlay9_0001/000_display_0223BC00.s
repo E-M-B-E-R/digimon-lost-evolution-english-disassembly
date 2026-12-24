@@ -5210,11 +5210,11 @@ loc_0223DF4E:
     mvns     r0, r0                   @ 0223DF50 c043
     pop      {r3, r4, r5, r6, r7, pc} @ 0223DF52 f8bd
 loc_0223DF54:
-    blx      sub_020072F4             @ 0223DF54 c9f5cee9
+    blx      os_disable_irq           @ 0223DF54 c9f5cee9
     ldr      r1, [pc, #0x90]          @ 0223DF58 2449
     str      r5, [r1]                 @ 0223DF5A 0d60
     str      r6, [r1, #0xc]           @ 0223DF5C ce60
-    blx      sub_02007308             @ 0223DF5E c9f5d4e9
+    blx      os_restore_irq           @ 0223DF5E c9f5d4e9
     ldr      r1, [pc, #0x88]          @ 0223DF62 2249
     ldr      r0, [pc, #0x88]          @ 0223DF64 2248
     ldr      r1, [r1]                 @ 0223DF66 0968
@@ -5339,12 +5339,12 @@ loc_0223E06C:
     movs     r4, #0                   @ 0223E06C 0024
     cmp      r4, #0                   @ 0223E06E 002c
     bne      loc_0223E01A             @ 0223E070 d3d1
-    blx      sub_020072F4             @ 0223E072 c9f540e9
+    blx      os_disable_irq           @ 0223E072 c9f540e9
     ldr      r1, [pc, #0x10]          @ 0223E076 0449
     movs     r2, #0                   @ 0223E078 0022
     str      r2, [r1]                 @ 0223E07A 0a60
     str      r2, [r1, #0xc]           @ 0223E07C ca60
-    blx      sub_02007308             @ 0223E07E c9f544e9
+    blx      os_restore_irq           @ 0223E07E c9f544e9
     adds     r0, r5, #0               @ 0223E082 281c
     pop      {r3, r4, r5, r6, r7, pc} @ 0223E084 f8bd
     .hword   0x46C0              @ 0223E086
@@ -6077,7 +6077,7 @@ sub_0223E790:
     adds     r5, r0, #0               @ 0223E794 051c
     adds     r4, r1, #0               @ 0223E796 0c1c
     adds     r6, r2, #0               @ 0223E798 161c
-    blx      sub_020072F4             @ 0223E79A c8f5aced
+    blx      os_disable_irq           @ 0223E79A c8f5aced
     adds     r7, r0, #0               @ 0223E79E 071c
     ldr      r1, [pc, #0xc8]          @ 0223E7A0 3249
     ldr      r0, [sp]                 @ 0223E7A2 0098
@@ -6204,7 +6204,7 @@ loc_0223E822:
     movs     r1, #6                   @ 0223E83A 0621
     str      r1, [r0, #0x18]          @ 0223E83C 8161
     adds     r0, r7, #0               @ 0223E83E 381c
-    blx      sub_02007308             @ 0223E840 c8f562ed
+    blx      os_restore_irq           @ 0223E840 c8f562ed
     movs     r0, #1                   @ 0223E844 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223E846 f8bd
 loc_0223E848:
@@ -6215,12 +6215,12 @@ loc_0223E848:
     movs     r1, #6                   @ 0223E852 0621
     str      r1, [r0, #0x18]          @ 0223E854 8161
     adds     r0, r7, #0               @ 0223E856 381c
-    blx      sub_02007308             @ 0223E858 c8f556ed
+    blx      os_restore_irq           @ 0223E858 c8f556ed
     movs     r0, #1                   @ 0223E85C 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223E85E f8bd
 loc_0223E860:
     adds     r0, r7, #0               @ 0223E860 381c
-    blx      sub_02007308             @ 0223E862 c8f552ed
+    blx      os_restore_irq           @ 0223E862 c8f552ed
     movs     r0, #0                   @ 0223E866 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223E868 f8bd
     .hword   0x46C0              @ 0223E86A
@@ -6238,7 +6238,7 @@ loc_0223E860:
 sub_0223E880:
     .thumb
     push     {r4, lr}                 @ 0223E880 10b5
-    blx      sub_020072F4             @ 0223E882 c8f538ed
+    blx      os_disable_irq           @ 0223E882 c8f538ed
     adds     r4, r0, #0               @ 0223E886 041c
     ldr      r0, [pc, #0x2c]          @ 0223E888 0b48
     ldr      r0, [r0, #0x18]          @ 0223E88A 8069
@@ -6254,12 +6254,12 @@ sub_0223E880:
     movs     r1, #4                   @ 0223E8A0 0421
     str      r1, [r0, #0x18]          @ 0223E8A2 8161
     adds     r0, r4, #0               @ 0223E8A4 201c
-    blx      sub_02007308             @ 0223E8A6 c8f530ed
+    blx      os_restore_irq           @ 0223E8A6 c8f530ed
     movs     r0, #1                   @ 0223E8AA 0120
     pop      {r4, pc}                 @ 0223E8AC 10bd
 loc_0223E8AE:
     adds     r0, r4, #0               @ 0223E8AE 201c
-    blx      sub_02007308             @ 0223E8B0 c8f52aed
+    blx      os_restore_irq           @ 0223E8B0 c8f52aed
     movs     r0, #0                   @ 0223E8B4 0020
     pop      {r4, pc}                 @ 0223E8B6 10bd
     .word    0x02262980          @ 0223E8B8
@@ -6272,7 +6272,7 @@ loc_0223E8AE:
 sub_0223E8BC:
     .thumb
     push     {r4, lr}                 @ 0223E8BC 10b5
-    blx      sub_020072F4             @ 0223E8BE c8f51aed
+    blx      os_disable_irq           @ 0223E8BE c8f51aed
     adds     r4, r0, #0               @ 0223E8C2 041c
     ldr      r0, [pc, #0x28]          @ 0223E8C4 0a48
     ldr      r0, [r0, #0x18]          @ 0223E8C6 8069
@@ -6285,12 +6285,12 @@ sub_0223E8BC:
     movs     r1, #4                   @ 0223E8D6 0421
     str      r1, [r0, #0x18]          @ 0223E8D8 8161
     adds     r0, r4, #0               @ 0223E8DA 201c
-    blx      sub_02007308             @ 0223E8DC c8f514ed
+    blx      os_restore_irq           @ 0223E8DC c8f514ed
     movs     r0, #1                   @ 0223E8E0 0120
     pop      {r4, pc}                 @ 0223E8E2 10bd
 loc_0223E8E4:
     adds     r0, r4, #0               @ 0223E8E4 201c
-    blx      sub_02007308             @ 0223E8E6 c8f510ed
+    blx      os_restore_irq           @ 0223E8E6 c8f510ed
     movs     r0, #0                   @ 0223E8EA 0020
     pop      {r4, pc}                 @ 0223E8EC 10bd
     .hword   0x46C0              @ 0223E8EE
@@ -6305,7 +6305,7 @@ loc_0223E8E4:
 sub_0223E8F4:
     .thumb
     push     {r4, lr}                 @ 0223E8F4 10b5
-    blx      sub_020072F4             @ 0223E8F6 c8f5feec
+    blx      os_disable_irq           @ 0223E8F6 c8f5feec
     adds     r4, r0, #0               @ 0223E8FA 041c
     ldr      r0, [pc, #0x48]          @ 0223E8FC 1248
     ldr      r0, [r0, #0x18]          @ 0223E8FE 8069
@@ -6315,7 +6315,7 @@ sub_0223E8F4:
     cmp      r0, #3                   @ 0223E908 0328
     beq      loc_0223E916             @ 0223E90A 04d0
     adds     r0, r4, #0               @ 0223E90C 201c
-    blx      sub_02007308             @ 0223E90E c8f5fcec
+    blx      os_restore_irq           @ 0223E90E c8f5fcec
     movs     r0, #0                   @ 0223E912 0020
     pop      {r4, pc}                 @ 0223E914 10bd
 loc_0223E916:
@@ -6323,7 +6323,7 @@ loc_0223E916:
     movs     r1, #2                   @ 0223E918 0221
     str      r1, [r0, #0x18]          @ 0223E91A 8161
     adds     r0, r4, #0               @ 0223E91C 201c
-    blx      sub_02007308             @ 0223E91E c8f5f4ec
+    blx      os_restore_irq           @ 0223E91E c8f5f4ec
     movs     r0, #1                   @ 0223E922 0120
     pop      {r4, pc}                 @ 0223E924 10bd
 loc_0223E926:
@@ -6334,12 +6334,12 @@ loc_0223E926:
     movs     r1, #2                   @ 0223E930 0221
     str      r1, [r0, #0x18]          @ 0223E932 8161
     adds     r0, r4, #0               @ 0223E934 201c
-    blx      sub_02007308             @ 0223E936 c8f5e8ec
+    blx      os_restore_irq           @ 0223E936 c8f5e8ec
     movs     r0, #1                   @ 0223E93A 0120
     pop      {r4, pc}                 @ 0223E93C 10bd
 loc_0223E93E:
     adds     r0, r4, #0               @ 0223E93E 201c
-    blx      sub_02007308             @ 0223E940 c8f5e2ec
+    blx      os_restore_irq           @ 0223E940 c8f5e2ec
     movs     r0, #0                   @ 0223E944 0020
     pop      {r4, pc}                 @ 0223E946 10bd
     .word    0x02262980          @ 0223E948
@@ -6356,7 +6356,7 @@ sub_0223E94C:
     adds     r7, r0, #0               @ 0223E94E 071c
     adds     r5, r1, #0               @ 0223E950 0d1c
     adds     r6, r2, #0               @ 0223E952 161c
-    blx      sub_020072F4             @ 0223E954 c8f5ceec
+    blx      os_disable_irq           @ 0223E954 c8f5ceec
     ldr      r1, [pc, #0x70]          @ 0223E958 1c49
     adds     r4, r0, #0               @ 0223E95A 041c
     str      r6, [r1, #0xc]           @ 0223E95C ce60
@@ -6385,7 +6385,7 @@ loc_0223E978:
     movs     r1, #8                   @ 0223E98E 0821
     str      r1, [r0, #0x18]          @ 0223E990 8161
     adds     r0, r4, #0               @ 0223E992 201c
-    blx      sub_02007308             @ 0223E994 c8f5b8ec
+    blx      os_restore_irq           @ 0223E994 c8f5b8ec
     movs     r0, #1                   @ 0223E998 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223E99A f8bd
 loc_0223E99C:
@@ -6403,12 +6403,12 @@ loc_0223E99C:
     movs     r1, #8                   @ 0223E9B4 0821
     str      r1, [r0, #0x18]          @ 0223E9B6 8161
     adds     r0, r4, #0               @ 0223E9B8 201c
-    blx      sub_02007308             @ 0223E9BA c8f5a6ec
+    blx      os_restore_irq           @ 0223E9BA c8f5a6ec
     movs     r0, #1                   @ 0223E9BE 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223E9C0 f8bd
 loc_0223E9C2:
     adds     r0, r4, #0               @ 0223E9C2 201c
-    blx      sub_02007308             @ 0223E9C4 c8f5a0ec
+    blx      os_restore_irq           @ 0223E9C4 c8f5a0ec
     movs     r0, #0                   @ 0223E9C8 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223E9CA f8bd
     .word    0x02262980          @ 0223E9CC
@@ -6424,7 +6424,7 @@ sub_0223E9D0:
     adds     r5, r1, #0               @ 0223E9D2 0d1c
     adds     r7, r0, #0               @ 0223E9D4 071c
     str      r2, [sp]                 @ 0223E9D6 0092
-    blx      sub_020072F4             @ 0223E9D8 c8f58cec
+    blx      os_disable_irq           @ 0223E9D8 c8f58cec
     adds     r4, r0, #0               @ 0223E9DC 041c
     adds     r0, r5, #0               @ 0223E9DE 281c
     ldr      r2, [pc, #0x98]          @ 0223E9E0 264a
@@ -6468,7 +6468,7 @@ sub_0223E9D0:
     cmp      r0, #0                   @ 0223EA2E 0028
     beq      loc_0223EA3C             @ 0223EA30 04d0
     adds     r0, r4, #0               @ 0223EA32 201c
-    blx      sub_02007308             @ 0223EA34 c8f568ec
+    blx      os_restore_irq           @ 0223EA34 c8f568ec
     movs     r0, #0                   @ 0223EA38 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223EA3A f8bd
 loc_0223EA3C:
@@ -6486,7 +6486,7 @@ loc_0223EA42:
     cmp      r0, #3                   @ 0223EA52 0328
     beq      loc_0223EA60             @ 0223EA54 04d0
     adds     r0, r4, #0               @ 0223EA56 201c
-    blx      sub_02007308             @ 0223EA58 c8f556ec
+    blx      os_restore_irq           @ 0223EA58 c8f556ec
     movs     r0, #0                   @ 0223EA5C 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223EA5E f8bd
 loc_0223EA60:
@@ -6494,12 +6494,12 @@ loc_0223EA60:
     movs     r1, #4                   @ 0223EA62 0421
     str      r1, [r0, #0x18]          @ 0223EA64 8161
     adds     r0, r4, #0               @ 0223EA66 201c
-    blx      sub_02007308             @ 0223EA68 c8f54eec
+    blx      os_restore_irq           @ 0223EA68 c8f54eec
     movs     r0, #1                   @ 0223EA6C 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223EA6E f8bd
 loc_0223EA70:
     adds     r0, r4, #0               @ 0223EA70 201c
-    blx      sub_02007308             @ 0223EA72 c8f54aec
+    blx      os_restore_irq           @ 0223EA72 c8f54aec
     movs     r0, #0                   @ 0223EA76 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223EA78 f8bd
     .hword   0x46C0              @ 0223EA7A
@@ -6844,7 +6844,7 @@ sub_0223EE40:
     adds     r5, r0, #0               @ 0223EE44 051c
     adds     r4, r1, #0               @ 0223EE46 0c1c
     adds     r6, r2, #0               @ 0223EE48 161c
-    blx      sub_020072F4             @ 0223EE4A c8f554ea
+    blx      os_disable_irq           @ 0223EE4A c8f554ea
     adds     r7, r0, #0               @ 0223EE4E 071c
     ldr      r1, [pc, #0xc0]          @ 0223EE50 3049
     ldr      r0, [sp]                 @ 0223EE52 0098
@@ -6966,7 +6966,7 @@ loc_0223EECA:
     movs     r1, #6                   @ 0223EEE2 0621
     str      r1, [r0, #0x2c]          @ 0223EEE4 c162
     adds     r0, r7, #0               @ 0223EEE6 381c
-    blx      sub_02007308             @ 0223EEE8 c8f50eea
+    blx      os_restore_irq           @ 0223EEE8 c8f50eea
     movs     r0, #1                   @ 0223EEEC 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223EEEE f8bd
 loc_0223EEF0:
@@ -6977,12 +6977,12 @@ loc_0223EEF0:
     movs     r1, #6                   @ 0223EEFA 0621
     str      r1, [r0, #0x2c]          @ 0223EEFC c162
     adds     r0, r7, #0               @ 0223EEFE 381c
-    blx      sub_02007308             @ 0223EF00 c8f502ea
+    blx      os_restore_irq           @ 0223EF00 c8f502ea
     movs     r0, #1                   @ 0223EF04 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223EF06 f8bd
 loc_0223EF08:
     adds     r0, r7, #0               @ 0223EF08 381c
-    blx      sub_02007308             @ 0223EF0A c8f5fee9
+    blx      os_restore_irq           @ 0223EF0A c8f5fee9
     movs     r0, #0                   @ 0223EF0E 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223EF10 f8bd
     .hword   0x46C0              @ 0223EF12
@@ -7000,7 +7000,7 @@ loc_0223EF08:
 sub_0223EF28:
     .thumb
     push     {r4, lr}                 @ 0223EF28 10b5
-    blx      sub_020072F4             @ 0223EF2A c8f5e4e9
+    blx      os_disable_irq           @ 0223EF2A c8f5e4e9
     adds     r4, r0, #0               @ 0223EF2E 041c
     ldr      r0, [pc, #0x28]          @ 0223EF30 0a48
     ldr      r0, [r0, #0x2c]          @ 0223EF32 c06a
@@ -7013,12 +7013,12 @@ sub_0223EF28:
     movs     r1, #4                   @ 0223EF42 0421
     str      r1, [r0, #0x2c]          @ 0223EF44 c162
     adds     r0, r4, #0               @ 0223EF46 201c
-    blx      sub_02007308             @ 0223EF48 c8f5dee9
+    blx      os_restore_irq           @ 0223EF48 c8f5dee9
     movs     r0, #1                   @ 0223EF4C 0120
     pop      {r4, pc}                 @ 0223EF4E 10bd
 loc_0223EF50:
     adds     r0, r4, #0               @ 0223EF50 201c
-    blx      sub_02007308             @ 0223EF52 c8f5dae9
+    blx      os_restore_irq           @ 0223EF52 c8f5dae9
     movs     r0, #0                   @ 0223EF56 0020
     pop      {r4, pc}                 @ 0223EF58 10bd
     .hword   0x46C0              @ 0223EF5A
@@ -7033,7 +7033,7 @@ loc_0223EF50:
 sub_0223EF60:
     .thumb
     push     {r4, lr}                 @ 0223EF60 10b5
-    blx      sub_020072F4             @ 0223EF62 c8f5c8e9
+    blx      os_disable_irq           @ 0223EF62 c8f5c8e9
     adds     r4, r0, #0               @ 0223EF66 041c
     ldr      r0, [pc, #0x48]          @ 0223EF68 1248
     ldr      r0, [r0, #0x2c]          @ 0223EF6A c06a
@@ -7043,7 +7043,7 @@ sub_0223EF60:
     cmp      r0, #3                   @ 0223EF74 0328
     beq      loc_0223EF82             @ 0223EF76 04d0
     adds     r0, r4, #0               @ 0223EF78 201c
-    blx      sub_02007308             @ 0223EF7A c8f5c6e9
+    blx      os_restore_irq           @ 0223EF7A c8f5c6e9
     movs     r0, #0                   @ 0223EF7E 0020
     pop      {r4, pc}                 @ 0223EF80 10bd
 loc_0223EF82:
@@ -7051,7 +7051,7 @@ loc_0223EF82:
     movs     r1, #2                   @ 0223EF84 0221
     str      r1, [r0, #0x2c]          @ 0223EF86 c162
     adds     r0, r4, #0               @ 0223EF88 201c
-    blx      sub_02007308             @ 0223EF8A c8f5bee9
+    blx      os_restore_irq           @ 0223EF8A c8f5bee9
     movs     r0, #1                   @ 0223EF8E 0120
     pop      {r4, pc}                 @ 0223EF90 10bd
 loc_0223EF92:
@@ -7062,12 +7062,12 @@ loc_0223EF92:
     movs     r1, #2                   @ 0223EF9C 0221
     str      r1, [r0, #0x2c]          @ 0223EF9E c162
     adds     r0, r4, #0               @ 0223EFA0 201c
-    blx      sub_02007308             @ 0223EFA2 c8f5b2e9
+    blx      os_restore_irq           @ 0223EFA2 c8f5b2e9
     movs     r0, #1                   @ 0223EFA6 0120
     pop      {r4, pc}                 @ 0223EFA8 10bd
 loc_0223EFAA:
     adds     r0, r4, #0               @ 0223EFAA 201c
-    blx      sub_02007308             @ 0223EFAC c8f5ace9
+    blx      os_restore_irq           @ 0223EFAC c8f5ace9
     movs     r0, #0                   @ 0223EFB0 0020
     pop      {r4, pc}                 @ 0223EFB2 10bd
     .word    0x022629D0          @ 0223EFB4
@@ -7084,7 +7084,7 @@ sub_0223EFB8:
     adds     r7, r0, #0               @ 0223EFBA 071c
     adds     r5, r1, #0               @ 0223EFBC 0d1c
     adds     r6, r2, #0               @ 0223EFBE 161c
-    blx      sub_020072F4             @ 0223EFC0 c8f598e9
+    blx      os_disable_irq           @ 0223EFC0 c8f598e9
     ldr      r1, [pc, #0x70]          @ 0223EFC4 1c49
     adds     r4, r0, #0               @ 0223EFC6 041c
     str      r6, [r1, #0x58]          @ 0223EFC8 8e65
@@ -7113,7 +7113,7 @@ loc_0223EFE4:
     movs     r1, #8                   @ 0223EFFA 0821
     str      r1, [r0, #0x2c]          @ 0223EFFC c162
     adds     r0, r4, #0               @ 0223EFFE 201c
-    blx      sub_02007308             @ 0223F000 c8f582e9
+    blx      os_restore_irq           @ 0223F000 c8f582e9
     movs     r0, #1                   @ 0223F004 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223F006 f8bd
 loc_0223F008:
@@ -7131,12 +7131,12 @@ loc_0223F008:
     movs     r1, #8                   @ 0223F020 0821
     str      r1, [r0, #0x2c]          @ 0223F022 c162
     adds     r0, r4, #0               @ 0223F024 201c
-    blx      sub_02007308             @ 0223F026 c8f570e9
+    blx      os_restore_irq           @ 0223F026 c8f570e9
     movs     r0, #1                   @ 0223F02A 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223F02C f8bd
 loc_0223F02E:
     adds     r0, r4, #0               @ 0223F02E 201c
-    blx      sub_02007308             @ 0223F030 c8f56ae9
+    blx      os_restore_irq           @ 0223F030 c8f56ae9
     movs     r0, #0                   @ 0223F034 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223F036 f8bd
     .word    0x022629D0          @ 0223F038
@@ -7152,7 +7152,7 @@ sub_0223F03C:
     adds     r5, r1, #0               @ 0223F03E 0d1c
     adds     r7, r0, #0               @ 0223F040 071c
     str      r2, [sp]                 @ 0223F042 0092
-    blx      sub_020072F4             @ 0223F044 c8f556e9
+    blx      os_disable_irq           @ 0223F044 c8f556e9
     adds     r4, r0, #0               @ 0223F048 041c
     adds     r0, r5, #0               @ 0223F04A 281c
     ldr      r2, [pc, #0x98]          @ 0223F04C 264a
@@ -7197,7 +7197,7 @@ sub_0223F03C:
     cmp      r0, #0                   @ 0223F09C 0028
     beq      loc_0223F0AA             @ 0223F09E 04d0
     adds     r0, r4, #0               @ 0223F0A0 201c
-    blx      sub_02007308             @ 0223F0A2 c8f532e9
+    blx      os_restore_irq           @ 0223F0A2 c8f532e9
     movs     r0, #0                   @ 0223F0A6 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223F0A8 f8bd
 loc_0223F0AA:
@@ -7215,7 +7215,7 @@ loc_0223F0B0:
     cmp      r0, #3                   @ 0223F0C0 0328
     beq      loc_0223F0CE             @ 0223F0C2 04d0
     adds     r0, r4, #0               @ 0223F0C4 201c
-    blx      sub_02007308             @ 0223F0C6 c8f520e9
+    blx      os_restore_irq           @ 0223F0C6 c8f520e9
     movs     r0, #0                   @ 0223F0CA 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223F0CC f8bd
 loc_0223F0CE:
@@ -7223,12 +7223,12 @@ loc_0223F0CE:
     movs     r1, #4                   @ 0223F0D0 0421
     str      r1, [r0, #0x2c]          @ 0223F0D2 c162
     adds     r0, r4, #0               @ 0223F0D4 201c
-    blx      sub_02007308             @ 0223F0D6 c8f518e9
+    blx      os_restore_irq           @ 0223F0D6 c8f518e9
     movs     r0, #1                   @ 0223F0DA 0120
     pop      {r3, r4, r5, r6, r7, pc} @ 0223F0DC f8bd
 loc_0223F0DE:
     adds     r0, r4, #0               @ 0223F0DE 201c
-    blx      sub_02007308             @ 0223F0E0 c8f512e9
+    blx      os_restore_irq           @ 0223F0E0 c8f512e9
     movs     r0, #0                   @ 0223F0E4 0020
     pop      {r3, r4, r5, r6, r7, pc} @ 0223F0E6 f8bd
     .word    0x022629D0          @ 0223F0E8
@@ -7317,7 +7317,7 @@ sub_0223F152:
 sub_0223F15C:
     .thumb
     push     {r3, lr}                 @ 0223F15C 08b5
-    blx      sub_020072F4             @ 0223F15E c8f5cae8
+    blx      os_disable_irq           @ 0223F15E c8f5cae8
     ldr      r1, [pc, #0x18]          @ 0223F162 0649
     movs     r2, #0                   @ 0223F164 0022
     str      r2, [r1, #0x68]          @ 0223F166 8a66
@@ -7337,7 +7337,7 @@ sub_0223F16E:
     stm      r3!, {r1}                @ 0223F170 02c3
     cmp      r2, #4                   @ 0223F172 042a
     blt      sub_0223F16E             @ 0223F174 fbdb
-    blx      sub_02007308             @ 0223F176 c8f5c8e8
+    blx      os_restore_irq           @ 0223F176 c8f5c8e8
     pop      {r3, pc}                 @ 0223F17A 08bd
     .word    0x022629D0          @ 0223F17C
     .word    0x02262A54          @ 0223F180
@@ -7351,7 +7351,7 @@ sub_0223F16E:
 sub_0223F184:
     .thumb
     push     {r3, r4, r5, lr}         @ 0223F184 38b5
-    blx      sub_020072F4             @ 0223F186 c8f5b6e8
+    blx      os_disable_irq           @ 0223F186 c8f5b6e8
     ldr      r1, [pc, #0x28]          @ 0223F18A 0a49
     ldr      r5, [r1, #0x6c]          @ 0223F18C cd6e
     ldr      r2, [r1, #0x68]          @ 0223F18E 8a6e
@@ -7377,7 +7377,7 @@ loc_0223F198:
 @ ======================================================================
 sub_0223F1AA:
     .thumb
-    blx      sub_02007308             @ 0223F1AA c8f5aee8
+    blx      os_restore_irq           @ 0223F1AA c8f5aee8
     adds     r0, r4, #0               @ 0223F1AE 201c
     pop      {r3, r4, r5, pc}         @ 0223F1B0 38bd
     .hword   0x46C0              @ 0223F1B2
@@ -13393,7 +13393,7 @@ sub_02241FAC:
 sub_02241FD4:
     .thumb
     push     {r3, lr}                 @ 02241FD4 08b5
-    blx      timer_02006A3C           @ 02241FD6 c4f532ed
+    blx      os_get_tick              @ 02241FD6 c4f532ed
     lsrs     r2, r0, #0x1a            @ 02241FDA 820e
     lsls     r1, r1, #6               @ 02241FDC 8901
     orrs     r1, r2                   @ 02241FDE 1143

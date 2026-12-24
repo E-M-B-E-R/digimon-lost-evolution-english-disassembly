@@ -1712,7 +1712,7 @@ sub_020F2064:
 @ ======================================================================
 @ sub_020F2084  [arm]  addr=0x020F2084 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F2084:
@@ -1723,7 +1723,7 @@ sub_020F2084:
     cmp      r0, #0                   @ 020F2090 000050e3
     moveq    r0, #0                   @ 020F2094 0000a003
     popeq    {r3, pc}                 @ 020F2098 0880bd08
-    bl       sub_0207915C             @ 020F209C 2e1cfeeb
+    bl       task_find_by_id          @ 020F209C 2e1cfeeb
     pop      {r3, pc}                 @ 020F20A0 0880bde8
 
 @ ======================================================================
@@ -3214,7 +3214,7 @@ loc_020F3096:
 @ ======================================================================
 @ sub_020F31FC  [arm]  addr=0x020F31FC size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207915C
+@   - Calls: task_find_by_id
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F31FC:
@@ -3225,7 +3225,7 @@ sub_020F31FC:
     cmp      r0, #0                   @ 020F3208 000050e3
     moveq    r0, #0                   @ 020F320C 0000a003
     popeq    {r3, pc}                 @ 020F3210 0880bd08
-    bl       sub_0207915C             @ 020F3214 d017feeb
+    bl       task_find_by_id          @ 020F3214 d017feeb
     pop      {r3, pc}                 @ 020F3218 0880bde8
 
 @ ======================================================================

@@ -2025,7 +2025,7 @@ loc_02037D08:
 @ sub_02037D14  [arm]  addr=0x02037D14 size=0x17C  category=unknown
 @   - References strings: "The connection has already been disconne" | "Invalid reason." | "\addbuddy\"
 @   - Contains a loop
-@   - Calls: sub_02044AEC, sub_020446D4, sub_0203B09C, sub_0203B0CC
+@   - Calls: sub_02044AEC, sub_020446D4, text_draw_cstr, sub_0203B0CC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02037D14:
@@ -2088,11 +2088,11 @@ loc_02037DE0:
     ldr      r2, [pc, #0x94]          @ 02037DE0 94209fe5 | string "\addbuddy\"
     mov      r0, r7                   @ 02037DE4 0700a0e1
     add      r1, r5, #0x210           @ 02037DE8 211e85e2
-    bl       sub_0203B09C             @ 02037DEC aa0c00eb
+    bl       text_draw_cstr           @ 02037DEC aa0c00eb
     ldr      r2, [pc, #0x88]          @ 02037DF0 88209fe5 | string "\sesskey\"
     mov      r0, r7                   @ 02037DF4 0700a0e1
     add      r1, r5, #0x210           @ 02037DF8 211e85e2
-    bl       sub_0203B09C             @ 02037DFC a60c00eb
+    bl       text_draw_cstr           @ 02037DFC a60c00eb
     ldr      r2, [r5, #0x198]         @ 02037E00 982195e5
     mov      r0, r7                   @ 02037E04 0700a0e1
     add      r1, r5, #0x210           @ 02037E08 211e85e2
@@ -2100,7 +2100,7 @@ loc_02037DE0:
     ldr      r2, [pc, #0x6c]          @ 02037E10 6c209fe5 | string "\newprofileid\"
     mov      r0, r7                   @ 02037E14 0700a0e1
     add      r1, r5, #0x210           @ 02037E18 211e85e2
-    bl       sub_0203B09C             @ 02037E1C 9e0c00eb
+    bl       text_draw_cstr           @ 02037E1C 9e0c00eb
     mov      r2, r6                   @ 02037E20 0620a0e1
     mov      r0, r7                   @ 02037E24 0700a0e1
     add      r1, r5, #0x210           @ 02037E28 211e85e2
@@ -2108,15 +2108,15 @@ loc_02037DE0:
     ldr      r2, [pc, #0x50]          @ 02037E30 50209fe5 | string "\reason\"
     mov      r0, r7                   @ 02037E34 0700a0e1
     add      r1, r5, #0x210           @ 02037E38 211e85e2
-    bl       sub_0203B09C             @ 02037E3C 960c00eb
+    bl       text_draw_cstr           @ 02037E3C 960c00eb
     mov      r0, r7                   @ 02037E40 0700a0e1
     add      r1, r5, #0x210           @ 02037E44 211e85e2
     add      r2, sp, #0               @ 02037E48 00208de2
-    bl       sub_0203B09C             @ 02037E4C 920c00eb
+    bl       text_draw_cstr           @ 02037E4C 920c00eb
     ldr      r2, [pc, #0x34]          @ 02037E50 34209fe5 | string "\final\"
     mov      r0, r7                   @ 02037E54 0700a0e1
     add      r1, r5, #0x210           @ 02037E58 211e85e2
-    bl       sub_0203B09C             @ 02037E5C 8e0c00eb
+    bl       text_draw_cstr           @ 02037E5C 8e0c00eb
     mov      r0, #0                   @ 02037E60 0000a0e3
     add      sp, sp, #4               @ 02037E64 04d08de2
     add      sp, sp, #0x400           @ 02037E68 01db8de2
@@ -2496,7 +2496,7 @@ loc_020382B0:
 @ sub_020382C8  [arm]  addr=0x020382C8 size=0x250  category=unknown
 @   - References strings: "The connection has already been disconne" | "Invalid statusString." | "Invalid locationString."
 @   - Contains a loop
-@   - Calls: sub_02044AEC, sub_020446D4, sub_0201EB5C, sub_0203B09C, sub_0203B0CC
+@   - Calls: sub_02044AEC, sub_020446D4, sub_0201EB5C, text_draw_cstr, sub_0203B0CC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020382C8:
@@ -2613,7 +2613,7 @@ loc_02038428:
     ldr      r2, [pc, #0xa0]          @ 0203845C a0209fe5 | string "\status\"
     mov      r0, r8                   @ 02038460 0800a0e1
     add      r1, r5, #0x210           @ 02038464 211e85e2
-    bl       sub_0203B09C             @ 02038468 0b0b00eb
+    bl       text_draw_cstr           @ 02038468 0b0b00eb
     mov      r2, r7                   @ 0203846C 0720a0e1
     mov      r0, r8                   @ 02038470 0800a0e1
     add      r1, r5, #0x210           @ 02038474 211e85e2
@@ -2621,7 +2621,7 @@ loc_02038428:
     ldr      r2, [pc, #0x84]          @ 0203847C 84209fe5 | string "\sesskey\"
     mov      r0, r8                   @ 02038480 0800a0e1
     add      r1, r5, #0x210           @ 02038484 211e85e2
-    bl       sub_0203B09C             @ 02038488 030b00eb
+    bl       text_draw_cstr           @ 02038488 030b00eb
     ldr      r2, [r5, #0x198]         @ 0203848C 982195e5
     mov      r0, r8                   @ 02038490 0800a0e1
     add      r1, r5, #0x210           @ 02038494 211e85e2
@@ -2629,23 +2629,23 @@ loc_02038428:
     ldr      r2, [pc, #0x68]          @ 0203849C 68209fe5 | string "\statstring\"
     mov      r0, r8                   @ 020384A0 0800a0e1
     add      r1, r5, #0x210           @ 020384A4 211e85e2
-    bl       sub_0203B09C             @ 020384A8 fb0a00eb
+    bl       text_draw_cstr           @ 020384A8 fb0a00eb
     mov      r2, sb                   @ 020384AC 0920a0e1
     mov      r0, r8                   @ 020384B0 0800a0e1
     add      r1, r5, #0x210           @ 020384B4 211e85e2
-    bl       sub_0203B09C             @ 020384B8 f70a00eb
+    bl       text_draw_cstr           @ 020384B8 f70a00eb
     ldr      r2, [pc, #0x4c]          @ 020384BC 4c209fe5 | string "\locstring\"
     mov      r0, r8                   @ 020384C0 0800a0e1
     add      r1, r5, #0x210           @ 020384C4 211e85e2
-    bl       sub_0203B09C             @ 020384C8 f30a00eb
+    bl       text_draw_cstr           @ 020384C8 f30a00eb
     mov      r2, r4                   @ 020384CC 0420a0e1
     mov      r0, r8                   @ 020384D0 0800a0e1
     add      r1, r5, #0x210           @ 020384D4 211e85e2
-    bl       sub_0203B09C             @ 020384D8 ef0a00eb
+    bl       text_draw_cstr           @ 020384D8 ef0a00eb
     ldr      r2, [pc, #0x30]          @ 020384DC 30209fe5 | string "\final\"
     mov      r0, r8                   @ 020384E0 0800a0e1
     add      r1, r5, #0x210           @ 020384E4 211e85e2
-    bl       sub_0203B09C             @ 020384E8 eb0a00eb
+    bl       text_draw_cstr           @ 020384E8 eb0a00eb
     mov      r0, #0                   @ 020384EC 0000a0e3
     add      sp, sp, #0x200           @ 020384F0 02dc8de2
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 020384F4 f883bde8
@@ -3293,7 +3293,7 @@ loc_02038D60:
     ldr      r2, [pc, #0x50]          @ 02038D7C 50209fe5 | string "\ka\\final\"
     mov      r0, r4                   @ 02038D80 0400a0e1
     add      r1, sb, #0x210           @ 02038D84 211e89e2
-    bl       sub_0203B09C             @ 02038D88 c30800eb
+    bl       text_draw_cstr           @ 02038D88 c30800eb
     str      sl, [sb, #0x630]         @ 02038D8C 30a689e5
 
 @ ======================================================================

@@ -37,7 +37,7 @@ display_020E1574:
 @ ======================================================================
 @ sub_020E15D0  [arm]  addr=0x020E15D0 size=0xE0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020E1838, sub_020CA888, sub_0207D4F4, sub_020892D0, sub_02089218, alloc_count_dec, heap_free, resource_ref_release ...
+@   - Calls: sub_020E1838, sub_020CA888, gfx_draw_clipped, sub_020892D0, sub_02089218, alloc_count_dec, heap_free, resource_ref_release ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020E15D0:
@@ -61,7 +61,7 @@ sub_020E15D0:
     mov      r2, r4                   @ 020E1610 0420a0e1
     mov      r3, r4                   @ 020E1614 0430a0e1
     mov      r0, #1                   @ 020E1618 0100a0e3
-    bl       sub_0207D4F4             @ 020E161C b46ffeeb
+    bl       gfx_draw_clipped         @ 020E161C b46ffeeb
     ldr      r0, [r5, #0x1c]          @ 020E1620 1c0095e5
     ldr      r1, [r0, #0x1c]          @ 020E1624 1c1090e5
     add      r0, r1, #0x200           @ 020E1628 020c81e2
@@ -213,7 +213,7 @@ loc_020E17F4:
 @ ======================================================================
 @ sub_020E1838  [arm]  addr=0x020E1838 size=0x84  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_02089218, sub_0207D4F4
+@   - Calls: sub_020892D0, sub_02089218, gfx_draw_clipped
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020E1838:
@@ -247,7 +247,7 @@ sub_020E1838:
     mov      r3, r0                   @ 020E18A0 0030a0e1
     mov      r1, #1                   @ 020E18A4 0110a0e3
     str      r0, [sp, #8]             @ 020E18A8 08008de5
-    bl       sub_0207D4F4             @ 020E18AC 106ffeeb
+    bl       gfx_draw_clipped         @ 020E18AC 106ffeeb
     add      sp, sp, #0xc             @ 020E18B0 0cd08de2
     pop      {r3, r4, pc}             @ 020E18B4 1880bde8
     .word    0x0223B3C4          @ 020E18B8
@@ -1144,7 +1144,7 @@ loc_020E253C:
 @ ======================================================================
 @ sub_020E2580  [arm]  addr=0x020E2580 size=0xC4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA8EC, sub_020892D0, sub_02089218, sub_020CA888, sub_0207D4F4
+@   - Calls: sub_020CA8EC, sub_020892D0, sub_02089218, sub_020CA888, gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020E2580:
@@ -1190,7 +1190,7 @@ loc_020E25E4:
     mov      r2, sb                   @ 020E2610 0920a0e1
     mov      r3, sb                   @ 020E2614 0930a0e1
     mov      r0, #1                   @ 020E2618 0100a0e3
-    bl       sub_0207D4F4             @ 020E261C b46bfeeb
+    bl       gfx_draw_clipped         @ 020E261C b46bfeeb
     ldr      r0, [r4, #0x1c]          @ 020E2620 1c0094e5
     mov      r1, #9                   @ 020E2624 0910a0e3
     ldr      r0, [r0, #0x1c]          @ 020E2628 1c0090e5
@@ -4296,7 +4296,7 @@ sub_020E4D24:
 @ ======================================================================
 @ sub_020E4D34  [arm]  addr=0x020E4D34 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B8308, sub_020E4D34, msg_free_slot, sub_020C6B4C, sub_0207D4F4
+@   - Calls: sub_020B8308, sub_020E4D34, msg_free_slot, sub_020C6B4C, gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020E4D34:
@@ -4323,7 +4323,7 @@ sub_020E4D34:
     ldr      r0, [r4, #0x20]          @ 020E4D80 200094e5
     mov      r3, r2                   @ 020E4D84 0230a0e1
     sub      r1, r1, #1               @ 020E4D88 011041e2
-    bl       sub_0207D4F4             @ 020E4D8C d861feeb
+    bl       gfx_draw_clipped         @ 020E4D8C d861feeb
     add      sp, sp, #0xc             @ 020E4D90 0cd08de2
     pop      {r4, r5, pc}             @ 020E4D94 3080bde8
 
@@ -4461,7 +4461,7 @@ sub_020E4F0C:
 @ ======================================================================
 @ sub_020E4F1C  [arm]  addr=0x020E4F1C size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B8308, sub_020E4F1C, sub_020C6B4C, sub_020C812C, sub_0207D4F4
+@   - Calls: sub_020B8308, sub_020E4F1C, sub_020C6B4C, sub_020C812C, gfx_draw_clipped
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020E4F1C:
@@ -4493,7 +4493,7 @@ sub_020E4F1C:
     mov      r2, r5                   @ 020E4F7C 0520a0e1
     sub      r1, r1, #1               @ 020E4F80 011041e2
     mov      r3, r5                   @ 020E4F84 0530a0e1
-    bl       sub_0207D4F4             @ 020E4F88 5961feeb
+    bl       gfx_draw_clipped         @ 020E4F88 5961feeb
     add      sp, sp, #0xc             @ 020E4F8C 0cd08de2
     pop      {r4, r5, pc}             @ 020E4F90 3080bde8
 
