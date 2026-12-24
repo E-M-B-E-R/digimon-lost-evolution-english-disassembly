@@ -43,6 +43,14 @@ make setup   # venv with capstone
 make         # extract, disassemble, verify, rebuild ROM and check SHA-1
 ```
 
+## Building a ROM from the asm
+`make build` reassembles `asm/` into `build/asm_rom.nds` (an unmodified tree gives a
+ROM identical to the original: SHA-1 in `rom.sha1`). Edit `.word`/`.hword`/`.byte` values
+directly; to change an instruction, edit its text and delete the hex bytes after the address
+(`; 02000222`) - it is then assembled with keystone and must keep its size (pad with `nop`).
+Labels may be used as operands. Edited modules are written back uncompressed. See
+`tools/build_asm.py`. ARM7 is not rebuilt from asm yet.
+
 ## Notes / next steps
 Local labels are `loc_XXXXXXXX`; refining names, functions, splitting the ARM9 by
 module and building with a real ARM toolchain are future work. The first 0x800 bytes of

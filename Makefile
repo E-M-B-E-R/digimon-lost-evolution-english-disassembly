@@ -2,7 +2,7 @@ ROM     ?= Digimon Story - Lost Evolution Patched.nds
 PY      ?= .venv/bin/python
 OUT     := build/rebuilt.nds
 
-.PHONY: all setup extract asm verify rom check clean pak scripts patched tables
+.PHONY: build all setup extract asm verify rom check clean pak scripts patched tables
 all: extract asm verify rom check
 
 setup:
@@ -39,6 +39,11 @@ rom:
 
 check: rom
 	@echo "$$(cat rom.sha1)  $(OUT)" | sha1sum -c -
+
+# Build a ROM from the (possibly edited) asm/ sources -> build/asm_rom.nds
+build:
+	@mkdir -p build
+	$(PY) tools/build_asm.py "$(ROM)" build/asm_rom.nds
 
 # Apply patches/*.py (those with ENABLED = True) to the original ROM -> build/patched.nds
 patched:
