@@ -29,3 +29,22 @@
 # ---- script ops -----------------------------------------------------------------------------------
 020A3214 script op 142 scan_rate_set(species_id, percent): dex_set_scan_rate.  Scripts call it just before give_digimon so the new Digimon is created with that scan rate (100 = normal stats).
 020A3234 script op 143 give_digimon(species_id, level): creates the Digimon with party_create_digimon using the species' stored scan rate and stores the new uid in the script result registers (0x022328F0+0x20 / +0x24).  Used by the Farm Island friends (ToyAgumon/Kudamon/Palmon or Dorumon/Falcomon...), the partner scripts and the debug scripts.
+
+# ---- most-called helpers named in the second pass (see tools/auto_name.py) ----
+0206ED94 Returns the main game context pointer (the object stored at global+4).  Called from ~170 places.
+0206EE94 Returns game_get_context()->field_0x50 (purpose not yet identified).
+0206EDA4 Stores a new value at game context +0x61C and runs the transition handler when it changed (inferred: scene/mode id).
+020C6B4C mode 0: marks all 0x30 object slots of the UI list at ctx+0x8C as empty (-1); mode 1: destroys every slot that is in use.
+020C80DC Allocates a message slot, stores it in the UI context table (ctx+0x8C)[+0x18C + index*4], then loads a message pack into it.  Returns 0, or -1 when no slot is free.
+020C8144 Gets string msg_id from the message slot of UI entry `index` (tail call to msg_get_string).
+020C812C Frees the message slot of UI entry `index` (tail call to msg_free_slot).
+02106474 Gets string msg_id (0..0xA6F, otherwise 0) from message bank 7 via msg_get_string.  Called from ~80 places.
+02033BF0 Returns the element count (first word) of a counted array header.
+02033BF8 array_get_element(array, index): returns &data[index] using the header's element size (+8) and data pointer (+0x14), or 0 when index is out of range.
+0200611C dcache_invalidate_range(addr, size): invalidates the data cache line by line (0x20 bytes each) with CP15.
+02023F68 Software signed 32-bit divide (shift/subtract loop), used where the hardware divider is not.
+02079920 screen_effect_is_idle(screens): screens 0=main,1=sub,3=both (inferred).  True when no effect task is active on those screens.
+020797EC screen_effect_start(screens, a, b, frames): applies an effect to the selected screens, immediately when frames==0 or through a task otherwise (inferred: fade).
+020CA964 ui_obj_set_flag2(handle_ptr, clear, ...): sets or clears flag 2 on the object a UI handle refers to (the handle holds -1 when empty).
+02089218 Frees the buffer at +0x40 of a graphics resource, releases its slot and decrements the live-resource counter.
+0209CB10 Clears bit 4 (0x10) of the script context flags at +0x20.  Called after a wait op rewinds the pc.

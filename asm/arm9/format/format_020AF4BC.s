@@ -1207,7 +1207,7 @@ DigimonInitRecord::
 ; (scan_rate-100)% using the species' growth class, clamping to the stat
 ; maximums.  The nickname is the species name.
 ; arm at 0x020B0100, 0x3D4 bytes
-; calls: SpeciesGetInfo, DigimonUidGenerate, Sub_02106474, Memcpy_0201AD98, Sub_020E9B74, Sub_020B0A08, Sub_020791F4, MiCpuFill8 ...
+; calls: SpeciesGetInfo, DigimonUidGenerate, MsgGetStringBank7, Memcpy_0201AD98, Sub_020E9B74, Sub_020B0A08, Sub_020791F4, MiCpuFill8 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020B0100 f0472de9
@@ -1229,7 +1229,7 @@ DigimonInitRecord::
 	strh     sl, [r4, #0xc]           ; 020B0140 bca0c4e1
 	ldr      r0, [r8, #4]             ; 020B0144 040098e5
 	ldrsh    r0, [r0, #0xe]           ; 020B0148 fe00d0e1
-	bl       Sub_02106474             ; 020B014C c85801eb
+	bl       MsgGetStringBank7        ; 020B014C c85801eb
 	movs     sl, r0                   ; 020B0150 00a0b0e1
 	beq      .loc_020B0164            ; 020B0154 0200000a
 	bl       Memcpy_0201AD98          ; 020B0158 0eabfdeb
@@ -1237,7 +1237,7 @@ DigimonInitRecord::
 	bne      .loc_020B0170            ; 020B0160 0200001a
 .loc_020B0164:
 	mov      r0, #0                   ; 020B0164 0000a0e3
-	bl       Sub_02106474             ; 020B0168 c15801eb
+	bl       MsgGetStringBank7        ; 020B0168 c15801eb
 	mov      sl, r0                   ; 020B016C 00a0a0e1
 .loc_020B0170:
 	mov      r6, #0                   ; 020B0170 0060a0e3
@@ -3453,7 +3453,7 @@ Sub_020B1C88::
 Sub_020B1CB4::
 ; General logic (not yet identified)
 ; arm at 0x020B1CB4, 0xEC bytes
-; calls: Sub_0208D7D4, Sub_020B1CB4, Sub_020892D0, Sub_02089218
+; calls: Sub_0208D7D4, Sub_020B1CB4, Sub_020892D0, GfxResourceFree
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r6]                 ; 020B1CB4 000096e5
@@ -3484,7 +3484,7 @@ Sub_020B1CB4::
 	ldr      r0, [r4]                 ; 020B1D14 000094e5
 	ldr      r0, [r0, #0x1c]          ; 020B1D18 1c0090e5
 	add      r0, r0, #0x8c            ; 020B1D1C 8c0080e2
-	bl       Sub_02089218             ; 020B1D20 3c5dffeb
+	bl       GfxResourceFree          ; 020B1D20 3c5dffeb
 	ldr      r0, [r4]                 ; 020B1D24 000094e5
 	mov      r1, #0                   ; 020B1D28 0010a0e3
 	ldr      r0, [r0, #0x1c]          ; 020B1D2C 1c0090e5

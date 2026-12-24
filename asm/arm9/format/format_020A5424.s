@@ -23,7 +23,7 @@ ScriptSub_020A5424::
 ScriptSub_020A5444::
 ; General logic (not yet identified)
 ; arm at 0x020A5444, 0x50 bytes
-; calls: Sub_020AC8E4, Sub_02106474, MsgExpandEscapes, Sub_020A51B8
+; calls: Sub_020AC8E4, MsgGetStringBank7, MsgExpandEscapes, Sub_020A51B8
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020A5444 18402de9
@@ -31,7 +31,7 @@ ScriptSub_020A5444::
 	mov      r4, r1                   ; 020A544C 0140a0e1
 	bl       Sub_020AC8E4             ; 020A5450 231d00eb
 	ldrsh    r0, [r0, #4]             ; 020A5454 f400d0e1
-	bl       Sub_02106474             ; 020A5458 058401eb
+	bl       MsgGetStringBank7        ; 020A5458 058401eb
 	ldr      r1, [pc, #0x28]          ; 020A545C 28109fe5
 	mov      r2, #0x14                ; 020A5460 1420a0e3
 	bl       MsgExpandEscapes         ; 020A5464 35fdffeb

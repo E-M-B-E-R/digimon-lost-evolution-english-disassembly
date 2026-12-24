@@ -32,7 +32,7 @@ Sub_020C9A0C::
 Sub_020C9A4C::
 ; General logic (not yet identified)
 ; arm at 0x020C9A4C, 0x34 bytes
-; calls: TaskGetCurrent, Sub_020B8308, ResourceRefRelease, Thunk_02092F3C, Sub_020C6B4C
+; calls: TaskGetCurrent, Sub_020B8308, ResourceRefRelease, Thunk_02092F3C, UiObjSlotsResetOrFree
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020C9A4C 38402de9
@@ -47,13 +47,13 @@ Sub_020C9A4C::
 	bl       Thunk_02092F3C           ; 020C9A70 3125ffeb
 	mov      r0, r4                   ; 020C9A74 0400a0e1
 	mov      r1, #1                   ; 020C9A78 0110a0e3
-	bl       Sub_020C6B4C             ; 020C9A7C 32f4ffeb
+	bl       UiObjSlotsResetOrFree    ; 020C9A7C 32f4ffeb
 
 
 Sub_020C9A80::
 ; General logic (not yet identified)
 ; arm at 0x020C9A80, 0x44 bytes
-; calls: Thunk_020B8F48, Sub_020C9A80, Sub_020C7EFC, Sub_020C812C
+; calls: Thunk_020B8F48, Sub_020C9A80, Sub_020C7EFC, UiMsgSlotFree
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4, #0x8c]          ; 020C9A80 8c0094e5
@@ -71,7 +71,7 @@ Sub_020C9A80::
 	bl       Sub_020C7EFC             ; 020C9AB0 11f9ffeb
 	mov      r0, r4                   ; 020C9AB4 0400a0e1
 	mov      r1, r5                   ; 020C9AB8 0510a0e1
-	bl       Sub_020C812C             ; 020C9ABC 9af9ffeb
+	bl       UiMsgSlotFree            ; 020C9ABC 9af9ffeb
 	pop      {r3, r4, r5, pc}         ; 020C9AC0 3880bde8
 
 
@@ -79,7 +79,7 @@ Sub_020C9AC4::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020C9AC4, 0x1E4 bytes
-; calls: Sub_020B8A98, Sub_0209310C, Sub_020936E4, Sub_020C9CA8, Sub_020AC8E4, Sub_02106474, Sub_02093398, Sub_020C6D98 ...
+; calls: Sub_020B8A98, Sub_0209310C, Sub_020936E4, Sub_020C9CA8, Sub_020AC8E4, MsgGetStringBank7, Sub_02093398, Sub_020C6D98 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020C9AC4 f84f2de9
@@ -143,7 +143,7 @@ Sub_020C9AC4::
 	bl       Sub_020AC8E4             ; 020C9B9C 508bffeb
 	mov      r7, r0                   ; 020C9BA0 0070a0e1
 	ldrsh    r0, [r7, #4]             ; 020C9BA4 f400d7e1
-	bl       Sub_02106474             ; 020C9BA8 31f200eb
+	bl       MsgGetStringBank7        ; 020C9BA8 31f200eb
 	str      r0, [sp]                 ; 020C9BAC 00008de5
 	mov      r0, r8                   ; 020C9BB0 0800a0e1
 	mov      r1, r4                   ; 020C9BB4 0410a0e1
@@ -1381,7 +1381,7 @@ Sub_020CA5B8::
 Sub_020CA5C0::
 ; Contains a loop
 ; arm at 0x020CA5C0, 0xB4 bytes
-; calls: Thunk_0207B390, TouchGetX, TouchGetY, Sub_020CA690, Sub_02023F68, Sub_020CA674
+; calls: Thunk_0207B390, TouchGetX, TouchGetY, Sub_020CA690, MathSdivSoft, Sub_020CA674
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020CA5C0 f0472de9
@@ -1412,7 +1412,7 @@ Sub_020CA5C0::
 	mov      r0, r7                   ; 020CA624 0700a0e1
 	mov      r1, r8                   ; 020CA628 0810a0e1
 	mov      r4, #0                   ; 020CA62C 0040a0e3
-	bl       Sub_02023F68             ; 020CA630 4c66fdeb
+	bl       MathSdivSoft             ; 020CA630 4c66fdeb
 	mov      r1, r4                   ; 020CA634 0410a0e1
 	cmp      r8, #0                   ; 020CA638 000058e3
 	lsl      r2, r0, #0x10            ; 020CA63C 0028a0e1
@@ -1740,8 +1740,9 @@ Sub_020CA930::
 	pop      {r3, r4, r5, pc}         ; 020CA960 3880bde8
 
 
-Sub_020CA964::
-; General logic (not yet identified)
+UiObjSetFlag2::
+; ui_obj_set_flag2(handle_ptr, clear, ...): sets or clears flag 2 on the
+; object a UI handle refers to (the handle holds -1 when empty).
 ; arm at 0x020CA964, 0x30 bytes
 ; calls: ObjFlagsSet, ObjFlagsClear
 ; called from 33 known site(s)

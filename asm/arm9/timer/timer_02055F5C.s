@@ -290,7 +290,7 @@ Sub_02056258::
 Sub_0205626C::
 ; General logic (not yet identified)
 ; arm at 0x0205626C, 0x44 bytes
-; calls: CacheMpu_0200611C, Sub_0205650C
+; calls: DcacheInvalidateRange, Sub_0205650C
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 0205626C f0472de9
@@ -300,7 +300,7 @@ Sub_0205626C::
 	ldr      r0, [r7]                 ; 0205627C 000097e5
 	mov      r1, #0x400               ; 02056280 011ba0e3
 	add      r0, r0, #0xf00           ; 02056284 0f0c80e2
-	bl       CacheMpu_0200611C        ; 02056288 a3bffeeb
+	bl       DcacheInvalidateRange    ; 02056288 a3bffeeb
 	ldrh     r0, [r6, #2]             ; 0205628C b200d6e1
 	cmp      r0, #0                   ; 02056290 000050e3
 	ldrheq   r0, [r6, #8]             ; 02056294 b800d601
@@ -2806,7 +2806,7 @@ Sub_02057EEC::
 WifiNet_02057F00::
 ; General logic (not yet identified)
 ; arm at 0x02057F00, 0x60 bytes, class: wifi_net
-; calls: Sub_02057FE0, Sub_0204F124, CacheMpu_0200611C, WifiNet_02059F40
+; calls: Sub_02057FE0, Sub_0204F124, DcacheInvalidateRange, WifiNet_02059F40
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02057F00 38402de9
@@ -2826,7 +2826,7 @@ WifiNet_02057F00::
 	movs     r5, r0                   ; 02057F34 0050b0e1
 	beq      .loc_02057F54            ; 02057F38 0500000a
 	mov      r1, #0x20                ; 02057F3C 2010a0e3
-	bl       CacheMpu_0200611C        ; 02057F40 75b8feeb
+	bl       DcacheInvalidateRange    ; 02057F40 75b8feeb
 	ldr      r1, [r4, #0xc]           ; 02057F44 0c1094e5
 	mov      r0, r5                   ; 02057F48 0500a0e1
 	add      r1, r1, #0x18            ; 02057F4C 181081e2
@@ -9453,7 +9453,7 @@ Sub_0205C6D8::
 	bl       Sub_0204F0E0             ; 0205C7B0 4acaffeb
 	mov      r8, r0                   ; 0205C7B4 0080a0e1
 	mov      r1, #6                   ; 0205C7B8 0610a0e3
-	bl       CacheMpu_0200611C        ; 0205C7BC 56a6feeb
+	bl       DcacheInvalidateRange    ; 0205C7BC 56a6feeb
 	cmp      r8, #0                   ; 0205C7C0 000058e3
 	bne      .loc_0205C7DC            ; 0205C7C4 0400001a
 	mov      r0, r7                   ; 0205C7C8 0700a0e1
@@ -9492,7 +9492,7 @@ Sub_0205C7E4::
 Sub_0205C81C::
 ; References strings: "%02d:0000000-00"
 ; arm at 0x0205C81C, 0x90 bytes
-; calls: Sub_02004F8C, Sub_0204F124, CacheMpu_0200611C, OsRestoreIrq, MiCpuCopy8, Sub_02057A2C
+; calls: Sub_02004F8C, Sub_0204F124, DcacheInvalidateRange, OsRestoreIrq, MiCpuCopy8, Sub_02057A2C
 ; called from 1 known site(s)
 	.arm
 	; string "%02d:0000000-00"
@@ -9505,7 +9505,7 @@ Sub_0205C81C::
 	mov      r4, #0x20                ; 0205C834 2040a0e3
 	mov      r6, r0                   ; 0205C838 0060a0e1
 	mov      r1, r4                   ; 0205C83C 0410a0e1
-	bl       CacheMpu_0200611C        ; 0205C840 35a6feeb
+	bl       DcacheInvalidateRange    ; 0205C840 35a6feeb
 	cmp      r6, #0                   ; 0205C844 000056e3
 	bne      .loc_0205C860            ; 0205C848 0400001a
 	mov      r0, r7                   ; 0205C84C 0700a0e1

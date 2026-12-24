@@ -90,7 +90,7 @@ Sub_0210A0BC::
 Sub_0210A0FC::
 ; General logic (not yet identified)
 ; arm at 0x0210A0FC, 0x268 bytes
-; calls: TaskGetCurrent, Sub_0210A364, Sub_0210A574, CacheMpu_02106774, Sub_02079920, Thunk_020930A8, Sub_020931C0, Sub_0210A634 ...
+; calls: TaskGetCurrent, Sub_0210A364, Sub_0210A574, CacheMpu_02106774, ScreenEffectIsIdle, Thunk_020930A8, Sub_020931C0, Sub_0210A634 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0210A0FC f8402de9
@@ -148,7 +148,7 @@ Sub_0210A0FC::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0210A1BC f880bde8
 .loc_0210A1C0:
 	mov      r0, #3                   ; 0210A1C0 0300a0e3
-	bl       Sub_02079920             ; 0210A1C4 d5bdfdeb
+	bl       ScreenEffectIsIdle       ; 0210A1C4 d5bdfdeb
 	cmp      r0, #0                   ; 0210A1C8 000050e3
 	addeq    sp, sp, #0x10            ; 0210A1CC 10d08d02
 	popeq    {r3, r4, r5, r6, r7, pc} ; 0210A1D0 f880bd08
@@ -536,7 +536,7 @@ Sub_0210A6A0::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x0210A6A0, 0x9C bytes
-; calls: Sub_02093754, Sub_0209310C, Thunk_0209320C, Sub_02106474, Sub_02093398
+; calls: Sub_02093754, Sub_0209310C, Thunk_0209320C, MsgGetStringBank7, Sub_02093398
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 0210A6A0 f0432de9
@@ -564,7 +564,7 @@ Sub_0210A6A0::
 	ldrsh    r1, [sb, #4]             ; 0210A6F4 f410d9e1
 	bl       Thunk_0209320C           ; 0210A6F8 c322feeb
 	ldrsh    r0, [sb, #2]             ; 0210A6FC f200d9e1
-	bl       Sub_02106474             ; 0210A700 5befffeb
+	bl       MsgGetStringBank7        ; 0210A700 5befffeb
 	str      r0, [sp]                 ; 0210A704 00008de5
 	mov      r0, r6                   ; 0210A708 0600a0e1
 	mov      r1, r5                   ; 0210A70C 0510a0e1

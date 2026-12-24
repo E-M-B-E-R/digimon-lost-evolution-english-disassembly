@@ -332,7 +332,7 @@ Sub_0224FB0C::
 	ble      Sub_0224FB80             ; 0224FB34 110000da
 	mov      r1, fp                   ; 0224FB38 0b10a0e1
 	add      r0, r0, sl, lsl #2       ; 0224FB3C 0a0180e0
-	bl       Sub_020CA964             ; 0224FB40 87ebf9eb
+	bl       UiObjSetFlag2            ; 0224FB40 87ebf9eb
 	add      r0, sb, #0x600           ; 0224FB44 060c89e2
 	ldrsb    r1, [r0, #0xe6]          ; 0224FB48 d61ed0e1
 	ldrsb    r0, [r0, #0xe7]          ; 0224FB4C d70ed0e1
@@ -358,7 +358,7 @@ Sub_0224FB80::
 	.arm
 	mov      r1, #0                   ; 0224FB80 0010a0e3
 	add      r0, r0, sl, lsl #2       ; 0224FB84 0a0180e0
-	bl       Sub_020CA964             ; 0224FB88 75ebf9eb
+	bl       UiObjSetFlag2            ; 0224FB88 75ebf9eb
 .loc_0224FB8C:
 	add      r0, sl, #1               ; 0224FB8C 01008ae2
 	lsl      r0, r0, #0x10            ; 0224FB90 0008a0e1
@@ -1843,7 +1843,7 @@ Sub_02250B08::
 	mov      r0, #0x64                ; 02250B5C 6400a0e3
 	mul      r0, r7, r0               ; 02250B60 970000e0
 	mov      r1, r8                   ; 02250B64 0810a0e1
-	bl       Sub_02023F68             ; 02250B68 fe4cf7eb
+	bl       MathSdivSoft             ; 02250B68 fe4cf7eb
 	cmp      r6, r0                   ; 02250B6C 000056e1
 	lslgt    r0, r0, #0x10            ; 02250B70 0008a0c1
 	movgt    r5, fp                   ; 02250B74 0b50a0c1
@@ -5783,7 +5783,7 @@ Sub_02253E6C::
 	bl       Sub_020791F4             ; 02253EC8 c994f8eb
 .loc_02253ECC:
 	mov      r1, r5                   ; 02253ECC 0510a0e1
-	bl       Sub_02023F68             ; 02253ED0 2440f7eb
+	bl       MathSdivSoft             ; 02253ED0 2440f7eb
 	ldrb     r0, [r4, r1]             ; 02253ED4 0100d4e7
 	strb     r0, [sl]                 ; 02253ED8 0000cae5
 	mov      r0, #1                   ; 02253EDC 0100a0e3
@@ -8324,7 +8324,7 @@ Sub_022551F0::
 	mov      r2, r1                   ; 02256158 0120a0e1
 	mov      r0, r8                   ; 0225615C 0800a0e1
 	mov      r3, #0x3c                ; 02256160 3c30a0e3
-	bl       Sub_020797EC             ; 02256164 a08df8eb
+	bl       ScreenEffectStart        ; 02256164 a08df8eb
 	ldr      r0, [r7, #0x1c]          ; 02256168 1c0097e5
 	add      sp, sp, #0xc             ; 0225616C 0cd08de2
 	add      r0, r0, #1               ; 02256170 010080e2
@@ -8332,7 +8332,7 @@ Sub_022551F0::
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02256178 f08fbde8
 .loc_0225617C:
 	mov      r0, r8                   ; 0225617C 0800a0e1
-	bl       Sub_02079920             ; 02256180 e68df8eb
+	bl       ScreenEffectIsIdle       ; 02256180 e68df8eb
 	cmp      r0, #0                   ; 02256184 000050e3
 	addeq    sp, sp, #0xc             ; 02256188 0cd08d02
 	popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225618C f08fbd08
@@ -8352,7 +8352,7 @@ Sub_022551F0::
 	mov      r1, fp                   ; 022561C0 0b10a0e1
 	mov      r2, #0                   ; 022561C4 0020a0e3
 	mov      r3, #0x3c                ; 022561C8 3c30a0e3
-	bl       Sub_020797EC             ; 022561CC 868df8eb
+	bl       ScreenEffectStart        ; 022561CC 868df8eb
 	ldr      r0, [r4, #0xc]           ; 022561D0 0c0094e5
 	tst      r0, #4                   ; 022561D4 040010e3
 	bne      .loc_022561E0            ; 022561D8 0000001a
@@ -8376,7 +8376,7 @@ Sub_022551F0::
 	bl       Sub_02241BDC             ; 02256218 6faeffeb
 .loc_0225621C:
 	mov      r0, #3                   ; 0225621C 0300a0e3
-	bl       Sub_02079920             ; 02256220 be8df8eb
+	bl       ScreenEffectIsIdle       ; 02256220 be8df8eb
 	cmp      r0, #0                   ; 02256224 000050e3
 	addeq    sp, sp, #0xc             ; 02256228 0cd08d02
 	popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225622C f08fbd08
@@ -8408,7 +8408,7 @@ Sub_022551F0::
 	mov      r1, fp                   ; 02256280 0b10a0e1
 	mov      r2, #0                   ; 02256284 0020a0e3
 	mov      r3, #0xf                 ; 02256288 0f30a0e3
-	bl       Sub_020797EC             ; 0225628C 568df8eb
+	bl       ScreenEffectStart        ; 0225628C 568df8eb
 	ldr      r0, [r7, #0x1c]          ; 02256290 1c0097e5
 	add      sp, sp, #0xc             ; 02256294 0cd08de2
 	add      r0, r0, #1               ; 02256298 010080e2
@@ -8416,7 +8416,7 @@ Sub_022551F0::
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022562A0 f08fbde8
 .loc_022562A4:
 	mov      r0, r8                   ; 022562A4 0800a0e1
-	bl       Sub_02079920             ; 022562A8 9c8df8eb
+	bl       ScreenEffectIsIdle       ; 022562A8 9c8df8eb
 	cmp      r0, #0                   ; 022562AC 000050e3
 	ldrne    r0, [r7, #0x1c]          ; 022562B0 1c009715
 	add      sp, sp, #0xc             ; 022562B4 0cd08de2
@@ -8519,7 +8519,7 @@ Sub_022551F0::
 	mov      r0, r8                   ; 02256430 0800a0e1
 	mov      r2, r1                   ; 02256434 0120a0e1
 	mov      r3, #0xf                 ; 02256438 0f30a0e3
-	bl       Sub_020797EC             ; 0225643C ea8cf8eb
+	bl       ScreenEffectStart        ; 0225643C ea8cf8eb
 	ldr      r0, [r7, #0x1c]          ; 02256440 1c0097e5
 	add      sp, sp, #0xc             ; 02256444 0cd08de2
 	add      r0, r0, #1               ; 02256448 010080e2
@@ -8527,7 +8527,7 @@ Sub_022551F0::
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02256450 f08fbde8
 .loc_02256454:
 	mov      r0, #3                   ; 02256454 0300a0e3
-	bl       Sub_02079920             ; 02256458 308df8eb
+	bl       ScreenEffectIsIdle       ; 02256458 308df8eb
 	cmp      r0, #0                   ; 0225645C 000050e3
 	ldrne    r0, [r7, #0x1c]          ; 02256460 1c009715
 	add      sp, sp, #0xc             ; 02256464 0cd08de2

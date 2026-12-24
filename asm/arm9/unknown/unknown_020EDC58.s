@@ -989,7 +989,7 @@ Sub_020EE588::
 Sub_020EE64C::
 ; General logic (not yet identified)
 ; arm at 0x020EE64C, 0xBC bytes
-; calls: Sub_020EEA84, Sub_020F8F1C, Sub_02089218, Sub_0207B7B0, GfxDrawClipped, MsgFreeSlot, AllocCountDec, HeapFree ...
+; calls: Sub_020EEA84, Sub_020F8F1C, GfxResourceFree, Sub_0207B7B0, GfxDrawClipped, MsgFreeSlot, AllocCountDec, HeapFree ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 020EE64C 78402de9
@@ -1001,7 +1001,7 @@ Sub_020EE64C::
 	mov      r0, r6                   ; 020EE664 0600a0e1
 	bl       Sub_020F8F1C             ; 020EE668 2b2a00eb
 	add      r0, r6, #0x5c            ; 020EE66C 5c0086e2
-	bl       Sub_02089218             ; 020EE670 e86afeeb
+	bl       GfxResourceFree          ; 020EE670 e86afeeb
 	mov      r5, #0                   ; 020EE674 0050a0e3
 	mov      r0, #0x20                ; 020EE678 2000a0e3
 	str      r0, [sp]                 ; 020EE67C 00008de5

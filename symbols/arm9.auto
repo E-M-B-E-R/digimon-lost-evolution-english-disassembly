@@ -33,6 +33,7 @@
 020208F4 float_sub_020208F4  # only called from float_* (1 caller(s))
 02021130 float_fmt_02021130  # string '179769313486231580793728714053'
 02022B78 gamespy_sub_02022B78  # only called from gamespy_* (1 caller(s))
+02024160 math_sub_02024160  # only called from math_* (1 caller(s))
 02028190 heap_sub_02028190  # only called from heap_* (2 caller(s))
 020281BC heap_sub_020281BC  # only called from heap_* (4 caller(s))
 020282B4 heap_sub_020282B4  # only called from heap_* (2 caller(s))
@@ -63,6 +64,8 @@
 02031CF4 gamespy_sub_02031CF4  # only called from gamespy_* (1 caller(s))
 02031D20 gamespy_sub_02031D20  # only called from gamespy_* (1 caller(s))
 02031D48 gamespy_02031D48  # string '%s.ms%d.gs.nintendowifi.net'
+02033C0C array_sub_02033C0C  # only called from array_* (1 caller(s))
+02033C14 array_sub_02033C14  # only called from array_* (1 caller(s))
 020355CC socket_020355CC  # string 'blocking'
 020356E4 socket_020356E4  # string 'localhost'
 02035F98 gamespy_sub_02035F98  # only called from gamespy_* (1 caller(s))
@@ -151,7 +154,11 @@
 02061130 gamespy_02061130  # string 'gamestats.gs.nintendowifi.net'
 020612A4 gamespy_sub_020612A4  # only called from gamespy_* (1 caller(s))
 020612E0 gamespy_sub_020612E0  # only called from gamespy_* (1 caller(s))
+0206F8E4 game_sub_0206F8E4  # only called from game_* (1 caller(s))
 02073A18 socket_sub_02073A18  # only called from socket_* (1 caller(s))
+0207972C screen_sub_0207972C  # only called from screen_* (1 caller(s))
+02079754 screen_sub_02079754  # only called from screen_* (2 caller(s))
+02079A2C screen_sub_02079A2C  # only called from screen_* (1 caller(s))
 0207A400 script_sub_0207A400  # only called from script_* (1 caller(s))
 0207E6C8 gfx_sub_0207E6C8  # only called from gfx_* (1 caller(s))
 0207E90C gfx_sub_0207E90C  # only called from gfx_* (1 caller(s))

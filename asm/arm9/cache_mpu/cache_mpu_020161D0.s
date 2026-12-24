@@ -1672,7 +1672,7 @@ Sub_02017704::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x02017704, 0x4B0 bytes
-; calls: CacheMpu_0200611C, CacheMpu_020079A4, Sub_02017704, MiCpuCopy8, Sub_02007EA8, Sub_02017608, Sub_02016A78, Sub_020183FC ...
+; calls: DcacheInvalidateRange, CacheMpu_020079A4, Sub_02017704, MiCpuCopy8, Sub_02007EA8, Sub_02017608, Sub_02016A78, Sub_020183FC ...
 ; called from 1 known site(s)
 	.arm
 	mov      r1, #0x180               ; 02017704 061da0e3
@@ -1744,7 +1744,7 @@ Sub_02017704::
 	mla      r0, r6, r7, r0           ; 020177F8 960720e0
 	mov      r5, #0xc0                ; 020177FC c050a0e3
 	mov      r1, r5                   ; 02017800 0510a0e1
-	bl       CacheMpu_0200611C        ; 02017804 44baffeb
+	bl       DcacheInvalidateRange    ; 02017804 44baffeb
 	add      r1, fp, #0x600           ; 02017808 061c8be2
 	mla      r2, r6, r7, r1           ; 0201780C 961722e0
 	ldr      r0, [pc, #0x588]         ; 02017810 88059fe5
@@ -1797,7 +1797,7 @@ Sub_02017704::
 	mov      r5, #0xc0                ; 020178C4 c050a0e3
 	mla      r0, r6, r7, r0           ; 020178C8 960720e0
 	mov      r1, r5                   ; 020178CC 0510a0e1
-	bl       CacheMpu_0200611C        ; 020178D0 11baffeb
+	bl       DcacheInvalidateRange    ; 020178D0 11baffeb
 	add      r2, fp, #0x600           ; 020178D4 062c8be2
 	ldrh     r0, [r8]                 ; 020178D8 b000d8e1
 	mla      r2, r6, r7, r2           ; 020178DC 962722e0
@@ -3500,7 +3500,7 @@ Sub_02018CD4::
 Sub_02018D1C::
 ; General logic (not yet identified)
 ; arm at 0x02018D1C, 0x2C bytes
-; calls: Sub_02023F68
+; calls: MathSdivSoft
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02018D1C 38402de9
@@ -3509,7 +3509,7 @@ Sub_02018D1C::
 	mov      r5, #0x1e                ; 02018D28 1e50a0e3
 	mov      r0, r5                   ; 02018D2C 0500a0e1
 	str      r1, [r4, #8]             ; 02018D30 081084e5
-	bl       Sub_02023F68             ; 02018D34 8b2c00eb
+	bl       MathSdivSoft             ; 02018D34 8b2c00eb
 	str      r0, [r4, #0xc]           ; 02018D38 0c0084e5
 	str      r5, [r4, #0x10]          ; 02018D3C 105084e5
 	pop      {r3, r4, r5, pc}         ; 02018D40 3880bde8
@@ -4120,7 +4120,7 @@ Sub_0201934C::
 Power_020193FC::
 ; Accesses hardware: POSTFLG/POWCNT
 ; arm at 0x020193FC, 0x108 bytes, class: power
-; calls: Irq_02004A54, Sub_020191EC, Memctrl_02019170, CacheMpu_0200611C, CacheMpu_020079A4, Memctrl_020191B8, Sub_02019248
+; calls: Irq_02004A54, Sub_020191EC, Memctrl_02019170, DcacheInvalidateRange, CacheMpu_020079A4, Memctrl_020191B8, Sub_02019248
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020193FC f04f2de9
@@ -4162,7 +4162,7 @@ Power_020193FC::
 	bic      r0, r0, #0x8000          ; 02019484 0209c0e3
 	strh     r0, [r6]                 ; 02019488 b000c6e1
 	add      r0, r5, #0x80            ; 0201948C 800085e2
-	bl       CacheMpu_0200611C        ; 02019490 21b3ffeb
+	bl       DcacheInvalidateRange    ; 02019490 21b3ffeb
 	ldr      r1, [pc, #0x12c]         ; 02019494 2c119fe5
 	add      r2, r5, #0x80            ; 02019498 802085e2
 	mov      r3, #0x40                ; 0201949C 4030a0e3

@@ -2098,12 +2098,12 @@ Sub_020F70D0::
 Sub_020F7124::
 ; Uses multiply instructions
 ; arm at 0x020F7124, 0x90 bytes
-; calls: Sub_02089218, Sub_020F7124, AllocCountDec, HeapFree, Sub_0207B7B0, GfxDrawClipped, ResourceRefRelease
+; calls: GfxResourceFree, Sub_020F7124, AllocCountDec, HeapFree, Sub_0207B7B0, GfxDrawClipped, ResourceRefRelease
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4, #4]             ; 020F7124 040094e5
 	mla      r0, r7, r6, r0           ; 020F7128 970620e0
-	bl       Sub_02089218             ; 020F712C 3948feeb
+	bl       GfxResourceFree          ; 020F712C 3948feeb
 	add      r7, r7, #1               ; 020F7130 017087e2
 	cmp      r7, #7                   ; 020F7134 070057e3
 	blt      Sub_020F7124             ; 020F7138 f9ffffba
@@ -4422,7 +4422,7 @@ Sub_020F8F30::
 Sub_020F8FB8::
 ; General logic (not yet identified)
 ; arm at 0x020F8FB8, 0x54 bytes
-; calls: Sub_020F9090, Sub_020F900C, SpeciesGetInfo, Sub_02106474
+; calls: Sub_020F9090, Sub_020F900C, SpeciesGetInfo, MsgGetStringBank7
 ; called from 6 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020F8FB8 f84f2de9
@@ -4445,7 +4445,7 @@ Sub_020F8FB8::
 	bl       SpeciesGetInfo           ; 020F8FF8 f6cdfeeb
 	ldr      r0, [r0, #4]             ; 020F8FFC 040090e5
 	ldrsh    r0, [r0, #0xe]           ; 020F9000 fe00d0e1
-	bl       Sub_02106474             ; 020F9004 1a3500eb
+	bl       MsgGetStringBank7        ; 020F9004 1a3500eb
 	str      r0, [sp]                 ; 020F9008 00008de5
 
 

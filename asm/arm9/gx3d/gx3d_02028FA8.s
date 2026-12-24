@@ -912,7 +912,7 @@ Sub_02029A80::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x02029A80, 0x144 bytes
-; calls: CacheMpu_0200611C, Memcpy_020077F8, Sub_02007EC4
+; calls: DcacheInvalidateRange, Memcpy_020077F8, Sub_02007EC4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 02029A80 78402de9
@@ -949,7 +949,7 @@ Sub_02029A80::
 	mov      r1, r4                   ; 02029AF4 0410a0e1
 	add      r6, r2, r0, lsl #3       ; 02029AF8 806182e0
 	mov      r0, r6                   ; 02029AFC 0600a0e1
-	bl       CacheMpu_0200611C        ; 02029B00 8571ffeb
+	bl       DcacheInvalidateRange    ; 02029B00 8571ffeb
 	; ptr 0x021460E4
 	ldr      r0, [pc, #0xb4]          ; 02029B04 b4009fe5
 	mvn      r1, #0                   ; 02029B08 0010e0e3

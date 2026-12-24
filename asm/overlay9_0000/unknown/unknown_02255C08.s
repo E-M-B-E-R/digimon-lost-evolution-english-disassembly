@@ -4640,13 +4640,13 @@ Sub_0225913C::
 	add      r1, r2, r1, lsr #30      ; 02259148 211f82e0
 	asr      r1, r1, #2               ; 0225914C 4111a0e1
 	str      r1, [sp]                 ; 02259150 00108de5
-	bl       Sub_02023F68             ; 02259154 832bf7eb
+	bl       MathSdivSoft             ; 02259154 832bf7eb
 	add      r1, fp, r8               ; 02259158 08108be0
 	strh     r5, [r1, #2]             ; 0225915C b250c1e1
 	mov      r5, r0                   ; 02259160 0050a0e1
 	ldr      r1, [sp]                 ; 02259164 00109de5
 	mov      r0, r7                   ; 02259168 0700a0e1
-	bl       Sub_02023F68             ; 0225916C 7d2bf7eb
+	bl       MathSdivSoft             ; 0225916C 7d2bf7eb
 	cmp      r5, r0                   ; 02259170 000055e1
 	beq      .loc_022591E8            ; 02259174 1b00000a
 	ldrh     r0, [r6, #4]             ; 02259178 b400d6e1
@@ -4752,7 +4752,7 @@ Sub_0225925C::
 	asr      r1, r2, #1               ; 02259298 c210a0e1
 	add      r1, r2, r1, lsr #30      ; 0225929C 211f82e0
 	asr      r1, r1, #2               ; 022592A0 4111a0e1
-	bl       Sub_02023F68             ; 022592A4 2f2bf7eb
+	bl       MathSdivSoft             ; 022592A4 2f2bf7eb
 	lsl      r0, r0, #1               ; 022592A8 8000a0e1
 	ldrsh    r3, [fp, r0]             ; 022592AC f0309be1
 	mov      r0, sl                   ; 022592B0 0a00a0e1
@@ -5882,14 +5882,14 @@ Sub_02259B5C::
 	mov      r1, #1                   ; 02259F9C 0110a0e3
 	mov      r2, #0                   ; 02259FA0 0020a0e3
 	mov      r3, #0x3c                ; 02259FA4 3c30a0e3
-	bl       Sub_020797EC             ; 02259FA8 0f7ef8eb
+	bl       ScreenEffectStart        ; 02259FA8 0f7ef8eb
 	ldr      r0, [r6, #0x20]          ; 02259FAC 200096e5
 	add      r0, r0, #1               ; 02259FB0 010080e2
 	str      r0, [r6, #0x24]          ; 02259FB4 240086e5
 	pop      {r4, r5, r6, pc}         ; 02259FB8 7080bde8
 .loc_02259FBC:
 	mov      r0, #3                   ; 02259FBC 0300a0e3
-	bl       Sub_02079920             ; 02259FC0 567ef8eb
+	bl       ScreenEffectIsIdle       ; 02259FC0 567ef8eb
 	cmp      r0, #0                   ; 02259FC4 000050e3
 	popeq    {r4, r5, r6, pc}         ; 02259FC8 7080bd08
 	ldr      r0, [r6, #0x5c]          ; 02259FCC 5c0096e5

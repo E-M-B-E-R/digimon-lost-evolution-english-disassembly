@@ -166,7 +166,7 @@ Sub_020B3AB0::
 Sub_020B3AC8::
 ; General logic (not yet identified)
 ; arm at 0x020B3AC8, 0x80 bytes
-; calls: ObjDestroy, Sub_020B3AC8, Sub_020892D0, Sub_02089218
+; calls: ObjDestroy, Sub_020B3AC8, Sub_020892D0, GfxResourceFree
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4]                 ; 020B3AC8 000094e5
@@ -196,7 +196,7 @@ Sub_020B3AC8::
 	ldr      r0, [r4]                 ; 020B3B24 000094e5
 	ldr      r0, [r0, #0x1c]          ; 020B3B28 1c0090e5
 	add      r0, r0, #0x50            ; 020B3B2C 500080e2
-	bl       Sub_02089218             ; 020B3B30 b855ffeb
+	bl       GfxResourceFree          ; 020B3B30 b855ffeb
 	ldr      r0, [r4]                 ; 020B3B34 000094e5
 	ldr      r0, [r0, #0x1c]          ; 020B3B38 1c0090e5
 	strh     r6, [r0, #0xc2]          ; 020B3B3C b26cc0e1
@@ -362,7 +362,7 @@ Sub_020B3BF0::
 Sub_020B3D58::
 ; Contains a loop
 ; arm at 0x020B3D58, 0x46C bytes
-; calls: Sub_020B3D58, Sub_020B41C4, Sub_020AC828, ObjCreate, Sub_020B4200, Sub_0208D780, Sub_0208D8E0, Sub_02106474 ...
+; calls: Sub_020B3D58, Sub_020B41C4, Sub_020AC828, ObjCreate, Sub_020B4200, Sub_0208D780, Sub_0208D8E0, MsgGetStringBank7 ...
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [sp, #0x24]          ; 020B3D58 24009de5
@@ -633,7 +633,7 @@ Sub_020B3D58::
 	ldr      r0, [sp, #0x28]          ; 020B416C 28009de5
 	ldr      r0, [r0]                 ; 020B4170 000090e5
 	ldrsh    r0, [r0, #0x1a]          ; 020B4174 fa01d0e1
-	bl       Sub_02106474             ; 020B4178 bd4801eb
+	bl       MsgGetStringBank7        ; 020B4178 bd4801eb
 	ldr      r7, [r4]                 ; 020B417C 007094e5
 	ldr      r1, [sp, #8]             ; 020B4180 08109de5
 	ldr      r8, [r7, #0x1c]          ; 020B4184 1c8097e5
@@ -960,7 +960,7 @@ Sub_020B4498::
 Sub_020B44DC::
 ; Uses multiply instructions
 ; arm at 0x020B44DC, 0x104 bytes
-; calls: Sub_020892D0, Sub_02089218, Sub_020B44DC, GfxDrawClipped, AllocCountDec, HeapFree
+; calls: Sub_020892D0, GfxResourceFree, Sub_020B44DC, GfxDrawClipped, AllocCountDec, HeapFree
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r7, #4]             ; 020B44DC 040097e5
@@ -973,7 +973,7 @@ Sub_020B44DC::
 	ldr      r0, [r0, #0x1c]          ; 020B44F8 1c0090e5
 	add      r0, r0, #0x3c            ; 020B44FC 3c0080e2
 	add      r0, r0, r5               ; 020B4500 050080e0
-	bl       Sub_02089218             ; 020B4504 4353ffeb
+	bl       GfxResourceFree          ; 020B4504 4353ffeb
 	add      r0, r4, #1               ; 020B4508 010084e2
 	lsl      r0, r0, #0x10            ; 020B450C 0008a0e1
 	asr      r4, r0, #0x10            ; 020B4510 4048a0e1
@@ -1560,7 +1560,7 @@ Sub_020B4D08::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020B4D08, 0x140 bytes
-; calls: Sub_020B4E48, Sub_020AC828, Sub_02106474, Sub_0208927C, Sub_020892A4, Sub_020A51B8
+; calls: Sub_020B4E48, Sub_020AC828, MsgGetStringBank7, Sub_0208927C, Sub_020892A4, Sub_020A51B8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020B4D08 f04f2de9
@@ -1584,7 +1584,7 @@ Sub_020B4D08::
 	mov      r8, r0                   ; 020B4D4C 0080a0e1
 	ldr      r0, [r8]                 ; 020B4D50 000098e5
 	ldrsh    r0, [r0, #0x1a]          ; 020B4D54 fa01d0e1
-	bl       Sub_02106474             ; 020B4D58 c54501eb
+	bl       MsgGetStringBank7        ; 020B4D58 c54501eb
 	mov      r1, #0x50                ; 020B4D5C 5010a0e3
 	mul      sl, sb, r1               ; 020B4D60 99010ae0
 	ldr      r2, [r4, #4]             ; 020B4D64 042094e5
@@ -2240,7 +2240,7 @@ Sub_020B5538::
 Sub_020B556C::
 ; Uses multiply instructions
 ; arm at 0x020B556C, 0x1D0 bytes
-; calls: Sub_020AC608, Sub_020B834C, Sub_020B6E38, Sub_020B556C, Sub_020AC530, Sub_020B573C, Sub_02023F68, Sub_020AC61C
+; calls: Sub_020AC608, Sub_020B834C, Sub_020B6E38, Sub_020B556C, Sub_020AC530, Sub_020B573C, MathSdivSoft, Sub_020AC61C
 ; called from 1 known site(s)
 	.arm
 	mov      r0, #0xa                 ; 020B556C 0a00a0e3
@@ -2330,12 +2330,12 @@ Sub_020B556C::
 	bgt      Sub_020B573C             ; 020B56B4 200000ca
 	mov      r1, r7                   ; 020B56B8 0710a0e1
 	sub      r0, sl, r5               ; 020B56BC 05004ae0
-	bl       Sub_02023F68             ; 020B56C0 28bafdeb
+	bl       MathSdivSoft             ; 020B56C0 28bafdeb
 	lsl      r0, r0, #0x10            ; 020B56C4 0008a0e1
 	asr      r5, r0, #0x10            ; 020B56C8 4058a0e1
 	mov      r1, r6                   ; 020B56CC 0610a0e1
 	sub      r0, sb, r4               ; 020B56D0 040049e0
-	bl       Sub_02023F68             ; 020B56D4 23bafdeb
+	bl       MathSdivSoft             ; 020B56D4 23bafdeb
 	add      r1, r5, #2               ; 020B56D8 021085e2
 	lsl      r1, r1, #0x10            ; 020B56DC 0118a0e1
 	lsl      r0, r0, #0x10            ; 020B56E0 0008a0e1
@@ -6007,14 +6007,14 @@ Sub_020B820C::
 Sub_020B8308::
 ; General logic (not yet identified)
 ; arm at 0x020B8308, 0x18 bytes
-; calls: Sub_020892D0, Sub_02089218
+; calls: Sub_020892D0, GfxResourceFree
 ; called from 52 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020B8308 10402de9
 	mov      r4, r0                   ; 020B830C 0040a0e1
 	bl       Sub_020892D0             ; 020B8310 ee43ffeb
 	mov      r0, r4                   ; 020B8314 0400a0e1
-	bl       Sub_02089218             ; 020B8318 be43ffeb
+	bl       GfxResourceFree          ; 020B8318 be43ffeb
 	pop      {r4, pc}                 ; 020B831C 1080bde8
 
 
@@ -7321,7 +7321,7 @@ Sub_020B8FB4::
 Sub_020B9050::
 ; General logic (not yet identified)
 ; arm at 0x020B9050, 0x58 bytes
-; calls: ModeChange, Sub_020B9124, Sub_020B91C4, Sub_020797EC, Sub_020B713C, Sub_020B937C
+; calls: ModeChange, Sub_020B9124, Sub_020B91C4, ScreenEffectStart, Sub_020B713C, Sub_020B937C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020B9050 38402de9
@@ -7335,12 +7335,12 @@ Sub_020B9050::
 	mov      r1, r5                   ; 020B9070 0510a0e1
 	mov      r2, r5                   ; 020B9074 0520a0e1
 	mov      r3, r4                   ; 020B9078 0430a0e1
-	bl       Sub_020797EC             ; 020B907C da01ffeb
+	bl       ScreenEffectStart        ; 020B907C da01ffeb
 	mov      r3, r4                   ; 020B9080 0430a0e1
 	mov      r0, #1                   ; 020B9084 0100a0e3
 	mov      r1, r5                   ; 020B9088 0510a0e1
 	mov      r2, r5                   ; 020B908C 0520a0e1
-	bl       Sub_020797EC             ; 020B9090 d501ffeb
+	bl       ScreenEffectStart        ; 020B9090 d501ffeb
 	mov      r0, r5                   ; 020B9094 0500a0e1
 	bl       Sub_020B713C             ; 020B9098 27f8ffeb
 	mov      r0, r5                   ; 020B909C 0500a0e1

@@ -943,7 +943,7 @@ Sub_020112F4::
 Sub_02011388::
 ; General logic (not yet identified)
 ; arm at 0x02011388, 0xD8 bytes
-; calls: OsRestoreIrq, Thunk_02009CE0, Sub_02009E34, CacheMpu_0200611C, Memcpy_020077F8, Sub_02011C0C
+; calls: OsRestoreIrq, Thunk_02009CE0, Sub_02009E34, DcacheInvalidateRange, Memcpy_020077F8, Sub_02011C0C
 ; called from 1 known site(s)
 	.arm
 	tst      r8, #0x1f                ; 02011388 1f0018e3
@@ -969,7 +969,7 @@ Sub_02011388::
 .loc_020113D4:
 	mov      r0, r8                   ; 020113D4 0800a0e1
 	mov      r1, r5                   ; 020113D8 0510a0e1
-	bl       CacheMpu_0200611C        ; 020113DC 4ed3ffeb
+	bl       DcacheInvalidateRange    ; 020113DC 4ed3ffeb
 	mov      r4, #0                   ; 020113E0 0040a0e3
 	mov      r0, r7                   ; 020113E4 0700a0e1
 	mov      r1, r8                   ; 020113E8 0810a0e1
@@ -1125,7 +1125,7 @@ Sub_02011590::
 Sub_020115A8::
 ; General logic (not yet identified)
 ; arm at 0x020115A8, 0x60 bytes
-; calls: Sub_02005CB4, CacheMpu_0200611C, Sub_02005D54
+; calls: Sub_02005CB4, DcacheInvalidateRange, Sub_02005D54
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020115A8 38402de9
@@ -1140,7 +1140,7 @@ Sub_020115A8::
 	popeq    {r3, r4, r5, pc}         ; 020115CC 3880bd08
 	ldr      r0, [sp]                 ; 020115D0 00009de5
 	mov      r1, #2                   ; 020115D4 0210a0e3
-	bl       CacheMpu_0200611C        ; 020115D8 cfd2ffeb
+	bl       DcacheInvalidateRange    ; 020115D8 cfd2ffeb
 	ldr      r1, [sp]                 ; 020115DC 00109de5
 	ldrh     r0, [r1]                 ; 020115E0 b000d1e1
 	tst      r0, #0x8000              ; 020115E4 020910e3
@@ -1292,7 +1292,7 @@ Sub_02011734::
 Sub_02011750::
 ; General logic (not yet identified)
 ; arm at 0x02011750, 0x44 bytes
-; calls: Sub_02011734, CacheMpu_0200611C
+; calls: Sub_02011734, DcacheInvalidateRange
 ; called from 5 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02011750 10402de9
@@ -1303,7 +1303,7 @@ Sub_02011750::
 	mov      r1, #2                   ; 02011764 0210a0e3
 	ldr      r0, [r4, #4]             ; 02011768 040094e5
 	ldr      r0, [r0, #4]             ; 0201176C 040090e5
-	bl       CacheMpu_0200611C        ; 02011770 69d2ffeb
+	bl       DcacheInvalidateRange    ; 02011770 69d2ffeb
 	ldr      r0, [r4, #4]             ; 02011774 040094e5
 	ldr      r0, [r0, #4]             ; 02011778 040090e5
 	ldrh     r0, [r0]                 ; 0201177C b000d0e1
@@ -1325,7 +1325,7 @@ Sub_02011794::
 Sub_02011798::
 ; Contains a loop
 ; arm at 0x02011798, 0x8C bytes
-; calls: Sub_02011734, CacheMpu_0200611C
+; calls: Sub_02011734, DcacheInvalidateRange
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02011798 10402de9
@@ -1338,7 +1338,7 @@ Sub_02011798::
 	mov      r1, #2                   ; 020117B4 0210a0e3
 	ldr      r0, [r4, #4]             ; 020117B8 040094e5
 	ldr      r0, [r0, #4]             ; 020117BC 040090e5
-	bl       CacheMpu_0200611C        ; 020117C0 55d2ffeb
+	bl       DcacheInvalidateRange    ; 020117C0 55d2ffeb
 	ldr      r1, [r4, #4]             ; 020117C4 041094e5
 	add      r0, sp, #8               ; 020117C8 08008de2
 	ldr      r1, [r1, #4]             ; 020117CC 041091e5

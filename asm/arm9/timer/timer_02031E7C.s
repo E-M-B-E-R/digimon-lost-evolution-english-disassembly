@@ -472,7 +472,7 @@ Sub_020323D8::
 Sub_020323E4::
 ; General logic (not yet identified)
 ; arm at 0x020323E4, 0x24 bytes
-; calls: Thunk_02033BF0, Sub_02032434
+; calls: ArrayGetCount, Sub_02032434
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020323E4 38402de9
@@ -481,7 +481,7 @@ Sub_020323E4::
 	cmp      r0, #0                   ; 020323F0 000050e3
 	popeq    {r3, r4, r5, pc}         ; 020323F4 3880bd08
 	mov      r4, #0                   ; 020323F8 0040a0e3
-	bl       Thunk_02033BF0           ; 020323FC fb0500eb
+	bl       ArrayGetCount            ; 020323FC fb0500eb
 	cmp      r0, #0                   ; 02032400 000050e3
 	ble      Sub_02032434             ; 02032404 0a0000da
 
@@ -489,18 +489,18 @@ Sub_020323E4::
 Sub_02032408::
 ; General logic (not yet identified)
 ; arm at 0x02032408, 0x2C bytes
-; calls: Sub_02033BF8, Sub_02031AC0, Thunk_02033BF0, Sub_02032408
+; calls: ArrayGetElement, Sub_02031AC0, ArrayGetCount, Sub_02032408
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r5, #8]             ; 02032408 080095e5
 	mov      r1, r4                   ; 0203240C 0410a0e1
-	bl       Sub_02033BF8             ; 02032410 f80500eb
+	bl       ArrayGetElement          ; 02032410 f80500eb
 	ldr      r1, [r0]                 ; 02032414 001090e5
 	mov      r0, r5                   ; 02032418 0500a0e1
 	bl       Sub_02031AC0             ; 0203241C a7fdffeb
 	ldr      r0, [r5, #8]             ; 02032420 080095e5
 	add      r4, r4, #1               ; 02032424 014084e2
-	bl       Thunk_02033BF0           ; 02032428 f00500eb
+	bl       ArrayGetCount            ; 02032428 f00500eb
 	cmp      r4, r0                   ; 0203242C 000054e1
 	blt      Sub_02032408             ; 02032430 f4ffffba
 
@@ -597,12 +597,12 @@ Sub_020324E0::
 Sub_0203250C::
 ; Uses multiply instructions
 ; arm at 0x0203250C, 0x5C bytes
-; calls: Sub_02023F68, Sub_0203250C
+; calls: MathSdivSoft, Sub_0203250C
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r4                   ; 0203250C 0400a0e1
 	mov      r1, r5                   ; 02032510 0510a0e1
-	bl       Sub_02023F68             ; 02032514 93c6ffeb
+	bl       MathSdivSoft             ; 02032514 93c6ffeb
 	ldrsb    r1, [r6, r1]             ; 02032518 d11096e1
 	lsr      r2, r4, #0x1f            ; 0203251C a42fa0e1
 	rsb      r0, r2, r4, lsl #29      ; 02032520 840e62e0
@@ -709,7 +709,7 @@ Sub_0203260C::
 Sub_0203262C::
 ; General logic (not yet identified)
 ; arm at 0x0203262C, 0x2C bytes
-; calls: Thunk_02033BF0, Sub_020326FC
+; calls: ArrayGetCount, Sub_020326FC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0203262C f8432de9
@@ -717,7 +717,7 @@ Sub_0203262C::
 	ldr      r0, [r8, #8]             ; 02032634 080098e5
 	mov      r7, r1                   ; 02032638 0170a0e1
 	mov      r6, r2                   ; 0203263C 0260a0e1
-	bl       Thunk_02033BF0           ; 02032640 6a0500eb
+	bl       ArrayGetCount            ; 02032640 6a0500eb
 	mov      r4, r0                   ; 02032644 0040a0e1
 	cmp      r4, #0                   ; 02032648 000054e3
 	mov      r5, #0                   ; 0203264C 0050a0e3
@@ -728,12 +728,12 @@ Sub_0203262C::
 Sub_02032658::
 ; General logic (not yet identified)
 ; arm at 0x02032658, 0xA4 bytes
-; calls: Sub_02033BF8, Sub_02031B18, Sub_02032658
+; calls: ArrayGetElement, Sub_02031B18, Sub_02032658
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r8, #8]             ; 02032658 080098e5
 	mov      r1, r5                   ; 0203265C 0510a0e1
-	bl       Sub_02033BF8             ; 02032660 640500eb
+	bl       ArrayGetElement          ; 02032660 640500eb
 	ldr      r0, [r0, #4]             ; 02032664 040090e5
 	cmp      r0, #0                   ; 02032668 000050e3
 	beq      .loc_0203269C            ; 0203266C 0a00000a
@@ -827,7 +827,7 @@ Sub_02032704::
 Sub_02032774::
 ; General logic (not yet identified)
 ; arm at 0x02032774, 0x11C bytes
-; calls: Thunk_02030B98, Thunk_02030BA0, Thunk_02030BAC, Thunk_02033BF0, Sub_02032980
+; calls: Thunk_02030B98, Thunk_02030BA0, Thunk_02030BAC, ArrayGetCount, Sub_02032980
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02032774 f04f2de9
@@ -899,7 +899,7 @@ Sub_02032774::
 	tst      r5, #0x40                ; 02032870 400015e3
 	beq      .loc_02032998            ; 02032874 4700000a
 	ldr      r0, [sl, #8]             ; 02032878 08009ae5
-	bl       Thunk_02033BF0           ; 0203287C db0400eb
+	bl       ArrayGetCount            ; 0203287C db0400eb
 	mov      fp, r0                   ; 02032880 00b0a0e1
 	cmp      fp, #0                   ; 02032884 00005be3
 	mov      r4, #0                   ; 02032888 0040a0e3
@@ -909,12 +909,12 @@ Sub_02032774::
 Sub_02032890::
 ; General logic (not yet identified)
 ; arm at 0x02032890, 0xF0 bytes
-; calls: Sub_02033BF8, Sub_02030270, Sub_02030208, Strlen, Sub_02032890
+; calls: ArrayGetElement, Sub_02030270, Sub_02030208, Strlen, Sub_02032890
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [sl, #8]             ; 02032890 08009ae5
 	mov      r1, r4                   ; 02032894 0410a0e1
-	bl       Sub_02033BF8             ; 02032898 d60400eb
+	bl       ArrayGetElement          ; 02032898 d60400eb
 	ldr      r1, [r0, #4]             ; 0203289C 041090e5
 	cmp      r1, #0                   ; 020328A0 000051e3
 	beq      .loc_02032920            ; 020328A4 1d00000a
@@ -2331,7 +2331,7 @@ Sub_02033A90::
 Sub_02033ADC::
 ; General logic (not yet identified)
 ; arm at 0x02033ADC, 0x24 bytes
-; calls: Sub_02033BF8
+; calls: ArrayGetElement
 ; called from 3 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02033ADC 10402de9
@@ -2339,7 +2339,7 @@ Sub_02033ADC::
 	ldr      r2, [r4, #0x10]          ; 02033AE4 102094e5
 	cmp      r2, #0                   ; 02033AE8 000052e3
 	popeq    {r4, pc}                 ; 02033AEC 1080bd08
-	bl       Sub_02033BF8             ; 02033AF0 400000eb
+	bl       ArrayGetElement          ; 02033AF0 400000eb
 	ldr      r1, [r4, #0x10]          ; 02033AF4 101094e5
 	blx      r1                       ; 02033AF8 31ff2fe1
 	pop      {r4, pc}                 ; 02033AFC 1080bde8
@@ -2368,14 +2368,14 @@ Sub_02033B00::
 Sub_02033B30::
 ; General logic (not yet identified)
 ; arm at 0x02033B30, 0x24 bytes
-; calls: Sub_02033BF8, Memcpy_0201C5C0
+; calls: ArrayGetElement, Memcpy_0201C5C0
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02033B30 38402de9
 	mov      r4, r1                   ; 02033B34 0140a0e1
 	mov      r5, r0                   ; 02033B38 0050a0e1
 	mov      r1, r2                   ; 02033B3C 0210a0e1
-	bl       Sub_02033BF8             ; 02033B40 2c0000eb
+	bl       ArrayGetElement          ; 02033B40 2c0000eb
 	ldr      r2, [r5, #8]             ; 02033B44 082095e5
 	mov      r1, r4                   ; 02033B48 0410a0e1
 	bl       Memcpy_0201C5C0          ; 02033B4C 9ba2ffeb
@@ -2454,8 +2454,8 @@ Sub_02033BDC::
 	pop      {r3, r4, r5, pc}         ; 02033BEC 3880bde8
 
 
-Thunk_02033BF0::
-; Thunk/veneer: forwards control to another routine
+ArrayGetCount::
+; Returns the element count (first word) of a counted array header.
 ; arm at 0x02033BF0, 0x8 bytes
 ; called from 44 known site(s)
 	.arm
@@ -2463,20 +2463,21 @@ Thunk_02033BF0::
 	bx       lr                       ; 02033BF4 1eff2fe1
 
 
-Sub_02033BF8::
-; General logic (not yet identified)
+ArrayGetElement::
+; array_get_element(array, index): returns &data[index] using the header's
+; element size (+8) and data pointer (+0x14), or 0 when index is out of range.
 ; arm at 0x02033BF8, 0x14 bytes
-; calls: Thunk_02033C0C, Sub_02033C14
+; calls: ArraySub_02033C0C, ArraySub_02033C14
 ; called from 49 known site(s)
 	.arm
 	cmp      r1, #0                   ; 02033BF8 000051e3
-	blt      Thunk_02033C0C           ; 02033BFC 020000ba
+	blt      ArraySub_02033C0C        ; 02033BFC 020000ba
 	ldr      r2, [r0]                 ; 02033C00 002090e5
 	cmp      r1, r2                   ; 02033C04 020051e1
-	blt      Sub_02033C14             ; 02033C08 010000ba
+	blt      ArraySub_02033C14        ; 02033C08 010000ba
 
 
-Thunk_02033C0C::
+ArraySub_02033C0C::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02033C0C, 0x8 bytes
 ; called from 1 known site(s)
@@ -2485,7 +2486,7 @@ Thunk_02033C0C::
 	bx       lr                       ; 02033C10 1eff2fe1
 
 
-Sub_02033C14::
+ArraySub_02033C14::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x02033C14, 0x10 bytes
@@ -2514,7 +2515,7 @@ Sub_02033C24::
 Sub_02033C3C::
 ; Uses multiply instructions
 ; arm at 0x02033C3C, 0x84 bytes
-; calls: Sub_02033B00, Sub_02033BF8, Sub_0201C5E0, Sub_02033B30
+; calls: Sub_02033B00, ArrayGetElement, Sub_0201C5E0, Sub_02033B30
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02033C3C f0412de9
@@ -2535,11 +2536,11 @@ Sub_02033C3C::
 	bge      .loc_02033CAC            ; 02033C74 0c0000aa
 	mov      r0, r6                   ; 02033C78 0600a0e1
 	add      r1, r4, #1               ; 02033C7C 011084e2
-	bl       Sub_02033BF8             ; 02033C80 dcffffeb
+	bl       ArrayGetElement          ; 02033C80 dcffffeb
 	mov      r7, r0                   ; 02033C84 0070a0e1
 	mov      r0, r6                   ; 02033C88 0600a0e1
 	mov      r1, r4                   ; 02033C8C 0410a0e1
-	bl       Sub_02033BF8             ; 02033C90 d8ffffeb
+	bl       ArrayGetElement          ; 02033C90 d8ffffeb
 	mov      r1, r0                   ; 02033C94 0010a0e1
 	ldr      r3, [r6, #8]             ; 02033C98 083096e5
 	sub      r0, r8, r4               ; 02033C9C 040048e0
@@ -2557,7 +2558,7 @@ Sub_02033C3C::
 Sub_02033CC0::
 ; General logic (not yet identified)
 ; arm at 0x02033CC0, 0x54 bytes
-; calls: Sub_02033F9C, Sub_02023F68, Sub_02033C3C
+; calls: Sub_02033F9C, MathSdivSoft, Sub_02033C3C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, lr}             ; 02033CC0 30402de9
@@ -2574,7 +2575,7 @@ Sub_02033CC0::
 	ldr      r2, [r5, #0x14]          ; 02033CEC 142095e5
 	ldr      r1, [r5, #8]             ; 02033CF0 081095e5
 	sub      r0, r0, r2               ; 02033CF4 020040e0
-	bl       Sub_02023F68             ; 02033CF8 9ac0ffeb
+	bl       MathSdivSoft             ; 02033CF8 9ac0ffeb
 	mov      r2, r0                   ; 02033CFC 0020a0e1
 	mov      r0, r5                   ; 02033D00 0500a0e1
 	mov      r1, r4                   ; 02033D04 0410a0e1
@@ -2670,7 +2671,7 @@ Sub_02033DB8::
 Sub_02033DD8::
 ; General logic (not yet identified)
 ; arm at 0x02033DD8, 0xB8 bytes
-; calls: Sub_02033BF8, Sub_02033F9C, Sub_02033F48, Sub_02023F68
+; calls: ArrayGetElement, Sub_02033F9C, Sub_02033F48, MathSdivSoft
 ; called from 14 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 02033DD8 f8412de9
@@ -2690,7 +2691,7 @@ Sub_02033DD8::
 	cmp      r1, #0                   ; 02033E10 000051e3
 	mov      r1, r4                   ; 02033E14 0410a0e1
 	beq      .loc_02033E44            ; 02033E18 0900000a
-	bl       Sub_02033BF8             ; 02033E1C 75ffffeb
+	bl       ArrayGetElement          ; 02033E1C 75ffffeb
 	add      r1, sp, #8               ; 02033E20 08108de2
 	str      r5, [sp]                 ; 02033E24 00508de5
 	str      r1, [sp, #4]             ; 02033E28 04108de5
@@ -2701,7 +2702,7 @@ Sub_02033DD8::
 	bl       Sub_02033F9C             ; 02033E3C 560000eb
 	b        .loc_02033E60            ; 02033E40 060000ea
 .loc_02033E44:
-	bl       Sub_02033BF8             ; 02033E44 6bffffeb
+	bl       ArrayGetElement          ; 02033E44 6bffffeb
 	str      r5, [sp]                 ; 02033E48 00508de5
 	mov      r1, r0                   ; 02033E4C 0010a0e1
 	ldr      r3, [r7, #8]             ; 02033E50 083097e5
@@ -2718,7 +2719,7 @@ Sub_02033DD8::
 	ldr      r2, [r7, #0x14]          ; 02033E78 142097e5
 	ldr      r1, [r7, #8]             ; 02033E7C 081097e5
 	sub      r0, r0, r2               ; 02033E80 020040e0
-	bl       Sub_02023F68             ; 02033E84 37c0ffeb
+	bl       MathSdivSoft             ; 02033E84 37c0ffeb
 	add      sp, sp, #0xc             ; 02033E88 0cd08de2
 	pop      {r3, r4, r5, r6, r7, r8, pc} ; 02033E8C f881bde8
 
@@ -2726,7 +2727,7 @@ Sub_02033DD8::
 Sub_02033E90::
 ; Contains a loop
 ; arm at 0x02033E90, 0x3C bytes
-; calls: Sub_02033BF8
+; calls: ArrayGetElement
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02033E90 f8402de9
@@ -2739,7 +2740,7 @@ Sub_02033E90::
 .loc_02033EAC:
 	mov      r0, r7                   ; 02033EAC 0700a0e1
 	mov      r1, r4                   ; 02033EB0 0410a0e1
-	bl       Sub_02033BF8             ; 02033EB4 4fffffeb
+	bl       ArrayGetElement          ; 02033EB4 4fffffeb
 	mov      r1, r5                   ; 02033EB8 0510a0e1
 	blx      r6                       ; 02033EBC 36ff2fe1
 	subs     r4, r4, #1               ; 02033EC0 014054e2
@@ -2750,7 +2751,7 @@ Sub_02033E90::
 Sub_02033ECC::
 ; Contains a loop
 ; arm at 0x02033ECC, 0x50 bytes
-; calls: Sub_02033BF8
+; calls: ArrayGetElement
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02033ECC f0412de9
@@ -2763,7 +2764,7 @@ Sub_02033ECC::
 .loc_02033EE8:
 	mov      r0, r8                   ; 02033EE8 0800a0e1
 	mov      r1, r5                   ; 02033EEC 0510a0e1
-	bl       Sub_02033BF8             ; 02033EF0 40ffffeb
+	bl       ArrayGetElement          ; 02033EF0 40ffffeb
 	mov      r1, r6                   ; 02033EF4 0610a0e1
 	mov      r4, r0                   ; 02033EF8 0040a0e1
 	blx      r7                       ; 02033EFC 37ff2fe1
@@ -2780,12 +2781,12 @@ Sub_02033ECC::
 Sub_02033F1C::
 ; Contains a loop
 ; arm at 0x02033F1C, 0x2C bytes
-; calls: Thunk_02033BF0, Sub_02033D6C
+; calls: ArrayGetCount, Sub_02033D6C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02033F1C 38402de9
 	mov      r5, r0                   ; 02033F20 0050a0e1
-	bl       Thunk_02033BF0           ; 02033F24 31ffffeb
+	bl       ArrayGetCount            ; 02033F24 31ffffeb
 	subs     r4, r0, #1               ; 02033F28 014050e2
 	popmi    {r3, r4, r5, pc}         ; 02033F2C 3880bd48
 .loc_02033F30:
@@ -3012,12 +3013,12 @@ Sub_020340F0::
 Sub_02034114::
 ; General logic (not yet identified)
 ; arm at 0x02034114, 0x20 bytes
-; calls: Thunk_02033BF0, Sub_02034114
+; calls: ArrayGetCount, Sub_02034114
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r6]                 ; 02034114 000096e5
 	ldr      r0, [r0, r4, lsl #2]     ; 02034118 040190e7
-	bl       Thunk_02033BF0           ; 0203411C b3feffeb
+	bl       ArrayGetCount            ; 0203411C b3feffeb
 	ldr      r1, [r6, #4]             ; 02034120 041096e5
 	add      r4, r4, #1               ; 02034124 014084e2
 	cmp      r4, r1                   ; 02034128 010054e1
@@ -3112,7 +3113,7 @@ Sub_020341AC::
 Sub_0203421C::
 ; General logic (not yet identified)
 ; arm at 0x0203421C, 0x70 bytes
-; calls: Sub_02033DD8, Sub_02033BF8
+; calls: Sub_02033DD8, ArrayGetElement
 ; called from 6 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0203421C f8402de9
@@ -3140,7 +3141,7 @@ Sub_0203421C::
 	beq      .loc_02034284            ; 02034270 0300000a
 	ldr      r0, [r7]                 ; 02034274 000097e5
 	ldr      r0, [r0, r4, lsl #2]     ; 02034278 040190e7
-	bl       Sub_02033BF8             ; 0203427C 5dfeffeb
+	bl       ArrayGetElement          ; 0203427C 5dfeffeb
 	mov      r5, r0                   ; 02034280 0050a0e1
 .loc_02034284:
 	mov      r0, r5                   ; 02034284 0500a0e1

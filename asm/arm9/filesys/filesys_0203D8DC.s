@@ -2075,7 +2075,7 @@ Sub_0203F3AC::
 Sub_0203F434::
 ; References strings: "Invalid key name"
 ; arm at 0x0203F434, 0xA8 bytes
-; calls: Sub_02044AEC, Sub_02035838, Sub_02033DD8, Sub_02033BF8, Sub_02035FE4
+; calls: Sub_02044AEC, Sub_02035838, Sub_02033DD8, ArrayGetElement, Sub_02035FE4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 0203F434 78402de9
@@ -2108,7 +2108,7 @@ Sub_0203F434::
 	cmp      r1, r0                   ; 0203F494 000051e1
 	beq      .loc_0203F4BC            ; 0203F498 0700000a
 	mov      r0, r6                   ; 0203F49C 0600a0e1
-	bl       Sub_02033BF8             ; 0203F4A0 d4d1ffeb
+	bl       ArrayGetElement          ; 0203F4A0 d4d1ffeb
 	mov      r4, r0                   ; 0203F4A4 0040a0e1
 	ldr      r0, [r4, #4]             ; 0203F4A8 040094e5
 	bl       Sub_02035FE4             ; 0203F4AC ccdaffeb
@@ -2130,7 +2130,7 @@ Sub_0203F434::
 Sub_0203F4DC::
 ; References strings: "Invalid key name"
 ; arm at 0x0203F4DC, 0x98 bytes
-; calls: Sub_02044AEC, Sub_02035838, Sub_02033DD8, Sub_02033BF8, Sub_02035FE4
+; calls: Sub_02044AEC, Sub_02035838, Sub_02033DD8, ArrayGetElement, Sub_02035FE4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 0203F4DC 78402de9
@@ -2163,7 +2163,7 @@ Sub_0203F4DC::
 	cmp      r1, r0                   ; 0203F53C 000051e1
 	beq      .loc_0203F554            ; 0203F540 0300000a
 	mov      r0, r6                   ; 0203F544 0600a0e1
-	bl       Sub_02033BF8             ; 0203F548 aad1ffeb
+	bl       ArrayGetElement          ; 0203F548 aad1ffeb
 	ldr      r0, [r0, #4]             ; 0203F54C 040090e5
 	str      r0, [r5]                 ; 0203F550 000085e5
 .loc_0203F554:
@@ -2181,7 +2181,7 @@ Sub_0203F4DC::
 Format_0203F574::
 ; References strings: "\keys\%d"
 ; arm at 0x0203F574, 0x4C bytes, class: format
-; calls: Thunk_02033BF0, Sub_02004F4C, Sub_0203F6BC
+; calls: ArrayGetCount, Sub_02004F4C, Sub_0203F6BC
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0203F574 f04f2de9
@@ -2193,7 +2193,7 @@ Format_0203F574::
 	ldr      r0, [r0, #0x3b4]         ; 0203F58C b40390e5
 	mov      r5, #3                   ; 0203F590 0350a0e3
 	mov      r8, #0                   ; 0203F594 0080a0e3
-	bl       Thunk_02033BF0           ; 0203F598 94d1ffeb
+	bl       ArrayGetCount            ; 0203F598 94d1ffeb
 	mov      fp, r0                   ; 0203F59C 00b0a0e1
 	; string "\keys\%d"
 	ldr      r1, [pc, #0x2f8]         ; 0203F5A0 f8129fe5
@@ -2209,13 +2209,13 @@ Format_0203F574::
 Sub_0203F5C0::
 ; Uses multiply instructions
 ; arm at 0x0203F5C0, 0xFC bytes
-; calls: Sub_02033BF8, Strlen, Sub_0203F5C0
+; calls: ArrayGetElement, Strlen, Sub_0203F5C0
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [sp, #8]             ; 0203F5C0 08009de5
 	mov      r1, sb                   ; 0203F5C4 0910a0e1
 	ldr      r0, [r0, #0x3b4]         ; 0203F5C8 b40390e5
-	bl       Sub_02033BF8             ; 0203F5CC 89d1ffeb
+	bl       ArrayGetElement          ; 0203F5CC 89d1ffeb
 	mov      r7, r0                   ; 0203F5D0 0070a0e1
 	ldr      sl, [r7]                 ; 0203F5D4 00a097e5
 	mov      r0, sl                   ; 0203F5D8 0a00a0e1
@@ -2327,13 +2327,13 @@ Sub_0203F6BC::
 Sub_0203F73C::
 ; Uses multiply instructions
 ; arm at 0x0203F73C, 0x158 bytes
-; calls: Sub_02033BF8, Memcpy_0201EB2C, Strlen, Sub_02035C48, Sub_0203F73C
+; calls: ArrayGetElement, Memcpy_0201EB2C, Strlen, Sub_02035C48, Sub_0203F73C
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [sp, #8]             ; 0203F73C 08009de5
 	mov      r1, sl                   ; 0203F740 0a10a0e1
 	ldr      r0, [r0, #0x3b4]         ; 0203F744 b40390e5
-	bl       Sub_02033BF8             ; 0203F748 2ad1ffeb
+	bl       ArrayGetElement          ; 0203F748 2ad1ffeb
 	mov      r8, r0                   ; 0203F74C 0080a0e1
 	; ptr 0x0214D734
 	ldr      r1, [pc, #0x158]         ; 0203F750 58119fe5
@@ -3317,7 +3317,7 @@ Gamespy_02040208::
 WifiNet_02040448::
 ; Contains a loop
 ; arm at 0x02040448, 0xCC bytes, class: wifi_net
-; calls: Thunk_02033BF0, Sub_02033BF8, WifiNet_0203B6AC, Sub_02033D6C
+; calls: ArrayGetCount, ArrayGetElement, WifiNet_0203B6AC, Sub_02033D6C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 02040448 f8412de9
@@ -3333,7 +3333,7 @@ WifiNet_02040448::
 	movne    r0, #0                   ; 02040470 0000a013
 	popne    {r3, r4, r5, r6, r7, r8, pc} ; 02040474 f881bd18
 	ldr      r0, [r5, #0x3c]          ; 02040478 3c0095e5
-	bl       Thunk_02033BF0           ; 0204047C dbcdffeb
+	bl       ArrayGetCount            ; 0204047C dbcdffeb
 	cmp      r0, #0                   ; 02040480 000050e3
 	beq      .loc_02040508            ; 02040484 1f00000a
 	mov      r4, #0                   ; 02040488 0040a0e3
@@ -3341,7 +3341,7 @@ WifiNet_02040448::
 .loc_02040490:
 	ldr      r0, [r5, #0x3c]          ; 02040490 3c0095e5
 	mov      r1, r4                   ; 02040494 0410a0e1
-	bl       Sub_02033BF8             ; 02040498 d6cdffeb
+	bl       ArrayGetElement          ; 02040498 d6cdffeb
 	mov      r8, r0                   ; 0204049C 0080a0e1
 	str      r7, [sp]                 ; 020404A0 00708de5
 	str      r4, [sp, #4]             ; 020404A4 04408de5
@@ -3366,7 +3366,7 @@ WifiNet_02040448::
 	mov      r1, r4                   ; 020404F0 0410a0e1
 	bl       Sub_02033D6C             ; 020404F4 1cceffeb
 	ldr      r0, [r5, #0x3c]          ; 020404F8 3c0095e5
-	bl       Thunk_02033BF0           ; 020404FC bbcdffeb
+	bl       ArrayGetCount            ; 020404FC bbcdffeb
 	cmp      r0, #0                   ; 02040500 000050e3
 	bne      .loc_02040490            ; 02040504 e1ffff1a
 .loc_02040508:
@@ -3799,7 +3799,7 @@ Sub_02040A30::
 ; References strings: "Tried to remove peer not in list."
 ; Contains a loop
 ; arm at 0x02040A30, 0xE8 bytes
-; calls: Sub_02035E3C, Thunk_02033BF0, Sub_02033BF8, Gamespy_0203A518, Sub_02033D6C, Sub_020409EC
+; calls: Sub_02035E3C, ArrayGetCount, ArrayGetElement, Gamespy_0203A518, Sub_02033D6C, Sub_020409EC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02040A30 f8402de9
@@ -3836,7 +3836,7 @@ Sub_02040A30::
 	str      r0, [r2, #0x4c]          ; 02040A9C 4c0082e5
 .loc_02040AA0:
 	ldr      r0, [r4, #0x3c]          ; 02040AA0 3c0094e5
-	bl       Thunk_02033BF0           ; 02040AA4 51ccffeb
+	bl       ArrayGetCount            ; 02040AA4 51ccffeb
 	cmp      r0, #0                   ; 02040AA8 000050e3
 	beq      .loc_02040B04            ; 02040AAC 1400000a
 	mov      r6, #0                   ; 02040AB0 0060a0e3
@@ -3844,7 +3844,7 @@ Sub_02040A30::
 .loc_02040AB8:
 	ldr      r0, [r4, #0x3c]          ; 02040AB8 3c0094e5
 	mov      r1, r7                   ; 02040ABC 0710a0e1
-	bl       Sub_02033BF8             ; 02040AC0 4cccffeb
+	bl       ArrayGetElement          ; 02040AC0 4cccffeb
 	ldr      r2, [r0, #0x10]          ; 02040AC4 102090e5
 	cmp      r2, #0x64                ; 02040AC8 640052e3
 	bge      .loc_02040AE8            ; 02040ACC 050000aa
@@ -3859,7 +3859,7 @@ Sub_02040A30::
 	mov      r1, r6                   ; 02040AEC 0610a0e1
 	bl       Sub_02033D6C             ; 02040AF0 9dccffeb
 	ldr      r0, [r4, #0x3c]          ; 02040AF4 3c0094e5
-	bl       Thunk_02033BF0           ; 02040AF8 3cccffeb
+	bl       ArrayGetCount            ; 02040AF8 3cccffeb
 	cmp      r0, #0                   ; 02040AFC 000050e3
 	bne      .loc_02040AB8            ; 02040B00 ecffff1a
 .loc_02040B04:
@@ -4725,12 +4725,12 @@ Sub_0204142C::
 Sub_02041524::
 ; General logic (not yet identified)
 ; arm at 0x02041524, 0x24 bytes
-; calls: Sub_02023F68
+; calls: MathSdivSoft
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02041524 08402de9
 	ldr      r0, [r0]                 ; 02041528 000090e5
-	bl       Sub_02023F68             ; 0204152C 8d8affeb
+	bl       MathSdivSoft             ; 0204152C 8d8affeb
 	mov      r0, r1                   ; 02041530 0100a0e1
 	pop      {r3, pc}                 ; 02041534 0880bde8
 	.word    0xE5902000          ; 02041538

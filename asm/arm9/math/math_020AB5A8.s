@@ -6393,7 +6393,7 @@ Sub_020AF1BC::
 Sub_020AF204::
 ; Uses multiply instructions
 ; arm at 0x020AF204, 0x44 bytes
-; calls: Sub_020B3260, Sub_02023F68, Sub_020AF248
+; calls: Sub_020B3260, MathSdivSoft, Sub_020AF248
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020AF204 10402de9
@@ -6409,7 +6409,7 @@ Sub_020AF204::
 	mov      r0, #0x64                ; 020AF228 6400a0e3
 	mul      r0, r4, r0               ; 020AF22C 940000e0
 	ldr      r1, [sp]                 ; 020AF230 00109de5
-	bl       Sub_02023F68             ; 020AF234 4bd3fdeb
+	bl       MathSdivSoft             ; 020AF234 4bd3fdeb
 	cmp      r4, #0                   ; 020AF238 000054e3
 	ble      Sub_020AF248             ; 020AF23C 010000da
 	cmp      r0, #0                   ; 020AF240 000050e3

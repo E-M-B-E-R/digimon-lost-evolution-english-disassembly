@@ -8,7 +8,7 @@ Display_0210DFB4::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 ; Contains a loop
 ; arm at 0x0210DFB4, 0x364 bytes, class: display
-; calls: TaskGetCurrent, Sub_0210F2EC, Sub_02079920, Sub_0208C1D4, Sub_02087A8C, Sub_0208AEC0, Sub_0208C2DC, Sub_0208AF4C ...
+; calls: TaskGetCurrent, Sub_0210F2EC, ScreenEffectIsIdle, Sub_0208C1D4, Sub_02087A8C, Sub_0208AEC0, Sub_0208C2DC, Sub_0208AF4C ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0210DFB4 f8432de9
@@ -99,7 +99,7 @@ Display_0210DFB4::
 	b        .loc_0210E484            ; 0210E0E4 e60000ea
 .loc_0210E0E8:
 	mov      r0, #3                   ; 0210E0E8 0300a0e3
-	bl       Sub_02079920             ; 0210E0EC 0baefdeb
+	bl       ScreenEffectIsIdle       ; 0210E0EC 0baefdeb
 	cmp      r0, #0                   ; 0210E0F0 000050e3
 	bne      .loc_0210E484            ; 0210E0F4 e200001a
 	sub      r0, r5, #0x7d0           ; 0210E0F8 7d0e45e2
@@ -929,7 +929,7 @@ Sub_0210EB74::
 Sub_0210EBB4::
 ; General logic (not yet identified)
 ; arm at 0x0210EBB4, 0x480 bytes
-; calls: TaskGetCurrent, Sub_0210F034, Sub_0210F1EC, Sub_02079920, Sub_020E2DB4, 0x020E01E0, Sub_020E2DDC, Thunk_020E2EF4 ...
+; calls: TaskGetCurrent, Sub_0210F034, Sub_0210F1EC, ScreenEffectIsIdle, Sub_020E2DB4, 0x020E01E0, Sub_020E2DDC, Thunk_020E2EF4 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0210EBB4 f0412de9
@@ -977,7 +977,7 @@ Sub_0210EBB4::
 	pop      {r4, r5, r6, r7, r8, pc} ; 0210EC4C f081bde8
 .loc_0210EC50:
 	mov      r0, #3                   ; 0210EC50 0300a0e3
-	bl       Sub_02079920             ; 0210EC54 31abfdeb
+	bl       ScreenEffectIsIdle       ; 0210EC54 31abfdeb
 	cmp      r0, #0                   ; 0210EC58 000050e3
 	addeq    sp, sp, #0x50            ; 0210EC5C 50d08d02
 	popeq    {r4, r5, r6, r7, r8, pc} ; 0210EC60 f081bd08

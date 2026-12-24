@@ -7,7 +7,7 @@
 Format_0204B49C::
 ; Contains a loop
 ; arm at 0x0204B49C, 0x5C bytes, class: format
-; calls: Thunk_02033BF0, Format_0204B144, Sub_02033BF8
+; calls: ArrayGetCount, Format_0204B144, ArrayGetElement
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0204B49C 38402de9
@@ -15,7 +15,7 @@ Format_0204B49C::
 	ldr      r0, [r4]                 ; 0204B4A4 000094e5
 	cmp      r0, #0                   ; 0204B4A8 000050e3
 	beq      .loc_0204B4BC            ; 0204B4AC 0200000a
-	bl       Thunk_02033BF0           ; 0204B4B0 cea1ffeb
+	bl       ArrayGetCount            ; 0204B4B0 cea1ffeb
 	cmp      r0, #0                   ; 0204B4B4 000050e3
 	bne      .loc_0204B4C8            ; 0204B4B8 0200001a
 .loc_0204B4BC:
@@ -24,13 +24,13 @@ Format_0204B49C::
 	pop      {r3, r4, r5, pc}         ; 0204B4C4 3880bde8
 .loc_0204B4C8:
 	ldr      r0, [r4]                 ; 0204B4C8 000094e5
-	bl       Thunk_02033BF0           ; 0204B4CC c7a1ffeb
+	bl       ArrayGetCount            ; 0204B4CC c7a1ffeb
 	subs     r5, r0, #1               ; 0204B4D0 015050e2
 	popmi    {r3, r4, r5, pc}         ; 0204B4D4 3880bd48
 .loc_0204B4D8:
 	ldr      r0, [r4]                 ; 0204B4D8 000094e5
 	mov      r1, r5                   ; 0204B4DC 0510a0e1
-	bl       Sub_02033BF8             ; 0204B4E0 c4a1ffeb
+	bl       ArrayGetElement          ; 0204B4E0 c4a1ffeb
 	bl       Format_0204B144          ; 0204B4E4 16ffffeb
 	subs     r5, r5, #1               ; 0204B4E8 015055e2
 	bpl      .loc_0204B4D8            ; 0204B4EC f9ffff5a
@@ -1493,7 +1493,7 @@ Sub_0204C5C0::
 Sub_0204C5E8::
 ; General logic (not yet identified)
 ; arm at 0x0204C5E8, 0xF4 bytes
-; calls: Sub_02023F68, Sub_0204C484, Sub_0204C5E8
+; calls: MathSdivSoft, Sub_0204C484, Sub_0204C5E8
 ; called from 1 known site(s)
 	.arm
 	ldrb     r3, [fp, r6]             ; 0204C5E8 0630dbe7
@@ -1506,7 +1506,7 @@ Sub_0204C5E8::
 	rsb      r2, r3, r2, lsl #24      ; 0204C604 022c63e0
 	add      r2, r3, r2, ror #24      ; 0204C608 622c83e0
 	and      r5, r2, #0xff            ; 0204C60C ff5002e2
-	bl       Sub_02023F68             ; 0204C610 545effeb
+	bl       MathSdivSoft             ; 0204C610 545effeb
 	and      r4, r1, #0xff            ; 0204C614 ff4001e2
 	add      r0, fp, r6               ; 0204C618 06008be0
 	add      r1, fp, r5               ; 0204C61C 05108be0

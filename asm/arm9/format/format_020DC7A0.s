@@ -1265,7 +1265,7 @@ Sub_020DD6A4::
 Sub_020DD7B0::
 ; Contains a loop
 ; arm at 0x020DD7B0, 0x8D8 bytes
-; calls: Sub_020797EC, Sub_020DFD58, Sub_020DF324, Sub_020DF4B8, Sub_0208F134, Thunk_020DF970, Sub_020930F4, Sub_020DF2E8 ...
+; calls: ScreenEffectStart, Sub_020DFD58, Sub_020DF324, Sub_020DF4B8, Sub_0208F134, Thunk_020DF970, Sub_020930F4, Sub_020DF2E8 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020DD7B0 f84f2de9
@@ -1421,7 +1421,7 @@ Sub_020DD7B0::
 	mov      r2, r4                   ; 020DD9D0 0420a0e1
 	mov      r0, #3                   ; 020DD9D4 0300a0e3
 	mov      r3, #0x14                ; 020DD9D8 1430a0e3
-	bl       Sub_020797EC             ; 020DD9DC 826ffeeb
+	bl       ScreenEffectStart        ; 020DD9DC 826ffeeb
 	ldr      r0, [sb]                 ; 020DD9E0 000099e5
 	mov      r1, #0x12c               ; 020DD9E4 4b1fa0e3
 	ldr      r0, [r0, #0x1c]          ; 020DD9E8 1c0090e5
@@ -1598,7 +1598,7 @@ Sub_020DD7B0::
 	mov      r2, r1                   ; 020DDC88 0120a0e1
 	mov      r0, #3                   ; 020DDC8C 0300a0e3
 	mov      r3, #0xa                 ; 020DDC90 0a30a0e3
-	bl       Sub_020797EC             ; 020DDC94 d46efeeb
+	bl       ScreenEffectStart        ; 020DDC94 d46efeeb
 	ldr      r1, [r8]                 ; 020DDC98 001098e5
 	mov      r0, #1                   ; 020DDC9C 0100a0e3
 	ldr      r1, [r1, #0x1c]          ; 020DDCA0 1c1091e5
@@ -1611,7 +1611,7 @@ Sub_020DD7B0::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DDCBC f88fbde8
 .loc_020DDCC0:
 	mov      r0, #0                   ; 020DDCC0 0000a0e3
-	bl       Sub_02079920             ; 020DDCC4 156ffeeb
+	bl       ScreenEffectIsIdle       ; 020DDCC4 156ffeeb
 	cmp      r0, #0                   ; 020DDCC8 000050e3
 	addeq    sp, sp, #0xc0            ; 020DDCCC c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DDCD0 f88fbd08
@@ -1735,7 +1735,7 @@ Sub_020DD7B0::
 	mov      r0, #3                   ; 020DDE88 0300a0e3
 	mov      r2, #0                   ; 020DDE8C 0020a0e3
 	mov      r3, #0xa                 ; 020DDE90 0a30a0e3
-	bl       Sub_020797EC             ; 020DDE94 546efeeb
+	bl       ScreenEffectStart        ; 020DDE94 546efeeb
 	ldr      r1, [r8]                 ; 020DDE98 001098e5
 	mov      r0, sl                   ; 020DDE9C 0a00a0e1
 	ldr      r1, [r1, #0x1c]          ; 020DDEA0 1c1091e5
@@ -1796,7 +1796,7 @@ Sub_020DD7B0::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DDF74 f88fbde8
 .loc_020DDF78:
 	mov      r0, r4                   ; 020DDF78 0400a0e1
-	bl       Sub_02079920             ; 020DDF7C 676efeeb
+	bl       ScreenEffectIsIdle       ; 020DDF7C 676efeeb
 	cmp      r0, #0                   ; 020DDF80 000050e3
 	addeq    sp, sp, #0xc0            ; 020DDF84 c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DDF88 f88fbd08
@@ -1869,7 +1869,7 @@ Sub_020DD7B0::
 Sub_020DE088::
 ; General logic (not yet identified)
 ; thumb at 0x020DE088, 0x32C bytes
-; calls: Sub_02079920, Sub_020E2E70, Sub_020E3354, Sub_020DF2E8, Sub_020CA4BC, Sub_0208C1D4, Thunk_0207A3C0, Sub_020930F4 ...
+; calls: ScreenEffectIsIdle, Sub_020E2E70, Sub_020E3354, Sub_020DF2E8, Sub_020CA4BC, Sub_0208C1D4, Thunk_0207A3C0, Sub_020930F4 ...
 ; called from 0 known site(s)
 	.thumb
 	push     {r0, r1, r2, r3, r4, r5, r6, lr} ; 020DE088 7fb5
@@ -1991,7 +1991,7 @@ Sub_020DE088::
 	.arm
 .loc_020DE254:
 	mov      r0, r4                   ; 020DE254 0400a0e1
-	bl       Sub_02079920             ; 020DE258 b06dfeeb
+	bl       ScreenEffectIsIdle       ; 020DE258 b06dfeeb
 	cmp      r0, #0                   ; 020DE25C 000050e3
 	addeq    sp, sp, #0xc0            ; 020DE260 c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DE264 f88fbd08
@@ -2200,7 +2200,7 @@ Sub_020DE4D6::
 Sub_020DE4E2::
 ; General logic (not yet identified)
 ; thumb at 0x020DE4E2, 0x410 bytes
-; calls: Thunk_020EA1C4, Sub_020936E4, Sub_020DD1FC, Sub_020E3354, Sub_020E2E70, Sub_020797EC, Thunk_020930A8, Sub_020E2E3C ...
+; calls: Thunk_020EA1C4, Sub_020936E4, Sub_020DD1FC, Sub_020E3354, Sub_020E2E70, ScreenEffectStart, Thunk_020930A8, Sub_020E2E3C ...
 ; called from 0 known site(s)
 	.thumb
 	push     {r0, r1, r2, r3, r4, r7, lr} ; 020DE4E2 9fb5
@@ -2259,7 +2259,7 @@ Sub_020DE4E2::
 	mov      r0, #3                   ; 020DE59C 0300a0e3
 	mov      r2, #0                   ; 020DE5A0 0020a0e3
 	mov      r3, #0xa                 ; 020DE5A4 0a30a0e3
-	bl       Sub_020797EC             ; 020DE5A8 8f6cfeeb
+	bl       ScreenEffectStart        ; 020DE5A8 8f6cfeeb
 	mov      r0, r6                   ; 020DE5AC 0600a0e1
 	bl       Thunk_020930A8           ; 020DE5B0 bcd2feeb
 	mov      r0, r6                   ; 020DE5B4 0600a0e1
@@ -2275,7 +2275,7 @@ Sub_020DE4E2::
 .loc_020DE5DC:
 	bl       Sub_020E2E3C             ; 020DE5DC 161200eb
 	mov      r0, r4                   ; 020DE5E0 0400a0e1
-	bl       Sub_02079920             ; 020DE5E4 cd6cfeeb
+	bl       ScreenEffectIsIdle       ; 020DE5E4 cd6cfeeb
 	cmp      r0, #0                   ; 020DE5E8 000050e3
 	addeq    sp, sp, #0xc0            ; 020DE5EC c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DE5F0 f88fbd08
@@ -2406,7 +2406,7 @@ Sub_020DE4E2::
 	mov      r2, r1                   ; 020DE7CC 0120a0e1
 	mov      r0, #3                   ; 020DE7D0 0300a0e3
 	mov      r3, #0xa                 ; 020DE7D4 0a30a0e3
-	bl       Sub_020797EC             ; 020DE7D8 036cfeeb
+	bl       ScreenEffectStart        ; 020DE7D8 036cfeeb
 	ldr      r0, [r5]                 ; 020DE7DC 000095e5
 	add      sp, sp, #0xc0            ; 020DE7E0 c0d08de2
 	ldr      r0, [r0, #0x1c]          ; 020DE7E4 1c0090e5
@@ -2417,7 +2417,7 @@ Sub_020DE4E2::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DE7F8 f88fbde8
 .loc_020DE7FC:
 	mov      r0, r4                   ; 020DE7FC 0400a0e1
-	bl       Sub_02079920             ; 020DE800 466cfeeb
+	bl       ScreenEffectIsIdle       ; 020DE800 466cfeeb
 	cmp      r0, #0                   ; 020DE804 000050e3
 	addeq    sp, sp, #0xc0            ; 020DE808 c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DE80C f88fbd08
@@ -2516,7 +2516,7 @@ Sub_020DE8FE::
 Sub_020DE90A::
 ; General logic (not yet identified)
 ; thumb at 0x020DE90A, 0x122 bytes
-; calls: Sub_020797EC, Thunk_020930A8, Thunk_020EA1C4
+; calls: ScreenEffectStart, Thunk_020930A8, Thunk_020EA1C4
 ; called from 0 known site(s)
 	.thumb
 	push     {r0, r1, r2, r3, r4, lr} ; 020DE90A 1fb5
@@ -2590,7 +2590,7 @@ Sub_020DE90A::
 	mov      r0, #3                   ; 020DE9F4 0300a0e3
 	mov      r2, #0                   ; 020DE9F8 0020a0e3
 	mov      r3, #0xa                 ; 020DE9FC 0a30a0e3
-	bl       Sub_020797EC             ; 020DEA00 796bfeeb
+	bl       ScreenEffectStart        ; 020DEA00 796bfeeb
 	ldr      r1, [r7]                 ; 020DEA04 001097e5
 	mov      r0, fp                   ; 020DEA08 0b00a0e1
 	ldr      r1, [r1, #0x1c]          ; 020DEA0C 1c1091e5
@@ -2606,7 +2606,7 @@ Sub_020DE90A::
 Sub_020DEA2C::
 ; General logic (not yet identified)
 ; thumb at 0x020DEA2C, 0x2C8 bytes
-; calls: Sub_02079920, Sub_020DF2E8, Sub_020E2D64, Sub_020B1C14, Sub_0208F2F8, Thunk_020EA1A4, Sub_020DFD58, Sub_020DF324 ...
+; calls: ScreenEffectIsIdle, Sub_020DF2E8, Sub_020E2D64, Sub_020B1C14, Sub_0208F2F8, Thunk_020EA1A4, Sub_020DFD58, Sub_020DF324 ...
 ; called from 0 known site(s)
 	.thumb
 	push     {r3, r5, r6, r7, lr}     ; 020DEA2C e8b5
@@ -2616,7 +2616,7 @@ Sub_020DEA2C::
 	.arm
 .loc_020DEA38:
 	mov      r0, r4                   ; 020DEA38 0400a0e1
-	bl       Sub_02079920             ; 020DEA3C b76bfeeb
+	bl       ScreenEffectIsIdle       ; 020DEA3C b76bfeeb
 	cmp      r0, #0                   ; 020DEA40 000050e3
 	addeq    sp, sp, #0xc0            ; 020DEA44 c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DEA48 f88fbd08
@@ -2641,7 +2641,7 @@ Sub_020DEA2C::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DEA94 f88fbde8
 .loc_020DEA98:
 	mov      r0, r4                   ; 020DEA98 0400a0e1
-	bl       Sub_02079920             ; 020DEA9C 9f6bfeeb
+	bl       ScreenEffectIsIdle       ; 020DEA9C 9f6bfeeb
 	cmp      r0, #0                   ; 020DEAA0 000050e3
 	addeq    sp, sp, #0xc0            ; 020DEAA4 c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DEAA8 f88fbd08
@@ -2696,7 +2696,7 @@ Sub_020DEA2C::
 	mov      r1, r4                   ; 020DEB50 0410a0e1
 	mov      r2, r4                   ; 020DEB54 0420a0e1
 	mov      r3, #0xa                 ; 020DEB58 0a30a0e3
-	bl       Sub_020797EC             ; 020DEB5C 226bfeeb
+	bl       ScreenEffectStart        ; 020DEB5C 226bfeeb
 	bl       Sub_020930F4             ; 020DEB60 63d1feeb
 	cmp      r0, #0                   ; 020DEB64 000050e3
 	mov      r0, r4                   ; 020DEB68 0400a0e1
@@ -2770,7 +2770,7 @@ Sub_020DEA2C::
 	.arm
 .loc_020DEC4C:
 	mov      r0, r4                   ; 020DEC4C 0400a0e1
-	bl       Sub_02079920             ; 020DEC50 326bfeeb
+	bl       ScreenEffectIsIdle       ; 020DEC50 326bfeeb
 	cmp      r0, #0                   ; 020DEC54 000050e3
 	addeq    sp, sp, #0xc0            ; 020DEC58 c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DEC5C f88fbd08
@@ -2829,7 +2829,7 @@ Sub_020DECF4::
 Sub_020DECFC::
 ; General logic (not yet identified)
 ; thumb at 0x020DECFC, 0xBC bytes
-; calls: Thunk_0207A3C0, Sub_02093710, Sub_02090830, Sub_020931C0, Sub_020797EC, Thunk_020930A8
+; calls: Thunk_0207A3C0, Sub_02093710, Sub_02090830, Sub_020931C0, ScreenEffectStart, Thunk_020930A8
 ; called from 0 known site(s)
 	.thumb
 	push     {r2, r4, r5, lr}         ; 020DECFC 34b5
@@ -2884,7 +2884,7 @@ Sub_020DECFC::
 	mov      r0, #3                   ; 020DED9C 0300a0e3
 	mov      r2, #0                   ; 020DEDA0 0020a0e3
 	mov      r3, #0xa                 ; 020DEDA4 0a30a0e3
-	bl       Sub_020797EC             ; 020DEDA8 8f6afeeb
+	bl       ScreenEffectStart        ; 020DEDA8 8f6afeeb
 	mov      r0, fp                   ; 020DEDAC 0b00a0e1
 	bl       Thunk_020930A8           ; 020DEDB0 bcd0feeb
 	mov      r0, fp                   ; 020DEDB4 0b00a0e1
@@ -2893,7 +2893,7 @@ Sub_020DECFC::
 Sub_020DEDB8::
 ; General logic (not yet identified)
 ; thumb at 0x020DEDB8, 0x1D4 bytes
-; calls: Sub_020797EC, Thunk_020930A8, Sub_0208C1D4, Sub_020DFD58, Sub_02092F8C, Sub_020930F4, Sub_020DF2E8, Sub_02079920 ...
+; calls: ScreenEffectStart, Thunk_020930A8, Sub_0208C1D4, Sub_020DFD58, Sub_02092F8C, Sub_020930F4, Sub_020DF2E8, ScreenEffectIsIdle ...
 ; called from 0 known site(s)
 	.thumb
 	push     {r0, r2, lr}             ; 020DEDB8 05b5
@@ -2914,7 +2914,7 @@ Sub_020DEDB8::
 	mov      r0, #3                   ; 020DEDE8 0300a0e3
 	mov      r2, #0                   ; 020DEDEC 0020a0e3
 	mov      r3, #0xa                 ; 020DEDF0 0a30a0e3
-	bl       Sub_020797EC             ; 020DEDF4 7c6afeeb
+	bl       ScreenEffectStart        ; 020DEDF4 7c6afeeb
 	mov      r0, fp                   ; 020DEDF8 0b00a0e1
 	bl       Thunk_020930A8           ; 020DEDFC a9d0feeb
 	mov      r0, #2                   ; 020DEE00 0200a0e3
@@ -2980,7 +2980,7 @@ Sub_020DEDB8::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DEED4 f88fbde8
 .loc_020DEED8:
 	mov      r0, r4                   ; 020DEED8 0400a0e1
-	bl       Sub_02079920             ; 020DEEDC 8f6afeeb
+	bl       ScreenEffectIsIdle       ; 020DEEDC 8f6afeeb
 	cmp      r0, #0                   ; 020DEEE0 000050e3
 	addeq    sp, sp, #0xc0            ; 020DEEE4 c0d08d02
 	.thumb
@@ -3007,7 +3007,7 @@ Sub_020DEDB8::
 	.arm
 .loc_020DEF30:
 	mov      r0, r4                   ; 020DEF30 0400a0e1
-	bl       Sub_02079920             ; 020DEF34 796afeeb
+	bl       ScreenEffectIsIdle       ; 020DEF34 796afeeb
 	cmp      r0, #0                   ; 020DEF38 000050e3
 	addeq    sp, sp, #0xc0            ; 020DEF3C c0d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DEF40 f88fbd08
@@ -3308,7 +3308,7 @@ Thunk_020DF2E4::
 Sub_020DF2E8::
 ; General logic (not yet identified)
 ; arm at 0x020DF2E8, 0x3C bytes
-; calls: Sub_020CA964, Sub_020CA930
+; calls: UiObjSetFlag2, Sub_020CA930
 ; called from 5 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020DF2E8 70402de9
@@ -3318,7 +3318,7 @@ Sub_020DF2E8::
 	mov      r6, r2                   ; 020DF2F8 0260a0e1
 	add      r0, r0, #0x2e4           ; 020DF2FC b90f80e2
 	add      r0, r0, r5, lsl #2       ; 020DF300 050180e0
-	bl       Sub_020CA964             ; 020DF304 96adffeb
+	bl       UiObjSetFlag2            ; 020DF304 96adffeb
 	ldr      r0, [r4]                 ; 020DF308 000094e5
 	mov      r1, r6                   ; 020DF30C 0610a0e1
 	add      r0, r0, #0x2e4           ; 020DF310 b90f80e2

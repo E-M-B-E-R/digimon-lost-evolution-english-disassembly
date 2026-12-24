@@ -669,7 +669,7 @@ Timer_02050350::
 Timer_02050410::
 ; General logic (not yet identified)
 ; arm at 0x02050410, 0x108 bytes, class: timer
-; calls: Thunk_0204E678, Timer_0204E8FC, Timer_0204FAC8, Sub_0204E864, Sub_0204F48C, CacheMpu_0200611C, Sub_0204F0B4
+; calls: Thunk_0204E678, Timer_0204E8FC, Timer_0204FAC8, Sub_0204E864, Sub_0204F48C, DcacheInvalidateRange, Sub_0204F0B4
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02050410 38402de9
@@ -713,7 +713,7 @@ Timer_02050410::
 	bl       Sub_0204F48C             ; 0205049C fafbffeb
 	ldr      r0, [r4, #8]             ; 020504A0 080094e5
 	mov      r1, #0x620               ; 020504A4 621ea0e3
-	bl       CacheMpu_0200611C        ; 020504A8 1bd7feeb
+	bl       DcacheInvalidateRange    ; 020504A8 1bd7feeb
 	ldr      r2, [r4, #8]             ; 020504AC 082094e5
 	ldrh     r3, [r2, #6]             ; 020504B0 b630d2e1
 	add      r0, r2, #0x1e            ; 020504B4 1e0082e2

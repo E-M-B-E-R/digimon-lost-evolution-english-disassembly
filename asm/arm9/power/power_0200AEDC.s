@@ -786,7 +786,7 @@ Sub_0200B714::
 Sub_0200B730::
 ; General logic (not yet identified)
 ; arm at 0x0200B730, 0x3C bytes
-; calls: CacheMpu_02006190, CacheMpu_0200611C, MiCpuFill8
+; calls: CacheMpu_02006190, DcacheInvalidateRange, MiCpuFill8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0200B730 70402de9
@@ -798,7 +798,7 @@ Sub_0200B730::
 	bl       CacheMpu_02006190        ; 0200B748 90eaffeb
 	mov      r0, r4                   ; 0200B74C 0400a0e1
 	mov      r1, r6                   ; 0200B750 0610a0e1
-	bl       CacheMpu_0200611C        ; 0200B754 70eaffeb
+	bl       DcacheInvalidateRange    ; 0200B754 70eaffeb
 	add      r0, r4, r5               ; 0200B758 050084e0
 	sub      r2, r6, r5               ; 0200B75C 052046e0
 	mov      r1, #0                   ; 0200B760 0010a0e3
@@ -7327,7 +7327,7 @@ CacheMpu_0201010C::
 CacheMpu_02010128::
 ; General logic (not yet identified)
 ; arm at 0x02010128, 0x40 bytes, class: cache_mpu
-; calls: CacheMpu_02006138, CacheMpu_0200611C, Thunk_02006178
+; calls: CacheMpu_02006138, DcacheInvalidateRange, Thunk_02006178
 ; called from 1 known site(s)
 	.arm
 	ands     r0, r6, #0x1f            ; 02010128 1f0016e2
@@ -7344,7 +7344,7 @@ CacheMpu_02010128::
 .loc_02010154:
 	mov      r0, r6                   ; 02010154 0600a0e1
 	mov      r1, r5                   ; 02010158 0510a0e1
-	bl       CacheMpu_0200611C        ; 0201015C eed7ffeb
+	bl       DcacheInvalidateRange    ; 0201015C eed7ffeb
 	bl       Thunk_02006178           ; 02010160 04d8ffeb
 	pop      {r4, r5, r6, pc}         ; 02010164 7080bde8
 
@@ -7445,7 +7445,7 @@ Ipc_02010244::
 Sub_02010268::
 ; Contains a loop
 ; arm at 0x02010268, 0x84 bytes
-; calls: Ipc_02009E58, Sub_02010268, OsDisableIrq, Sub_020056AC, OsRestoreIrq, CacheMpu_0200611C
+; calls: Ipc_02009E58, Sub_02010268, OsDisableIrq, Sub_020056AC, OsRestoreIrq, DcacheInvalidateRange
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r5                   ; 02010268 0500a0e1
@@ -7471,7 +7471,7 @@ Sub_02010268::
 	bl       OsRestoreIrq             ; 020102AC 15dcffeb
 	ldr      r0, [sl]                 ; 020102B0 00009ae5
 	mov      r1, #0x60                ; 020102B4 6010a0e3
-	bl       CacheMpu_0200611C        ; 020102B8 97d7ffeb
+	bl       DcacheInvalidateRange    ; 020102B8 97d7ffeb
 	ldr      r0, [sl]                 ; 020102BC 00009ae5
 	ldr      r0, [r0]                 ; 020102C0 000090e5
 	cmp      r0, #4                   ; 020102C4 040050e3

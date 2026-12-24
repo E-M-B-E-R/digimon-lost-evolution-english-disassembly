@@ -328,13 +328,13 @@ NetStepWlA::
 	mov      r3, r4                   ; 0226CD3C 0430a0e1
 	mov      r0, #3                   ; 0226CD40 0300a0e3
 	mov      r2, r1                   ; 0226CD44 0120a0e1
-	bl       Sub_020797EC             ; 0226CD48 a732f8eb
+	bl       ScreenEffectStart        ; 0226CD48 a732f8eb
 	mov      r0, #0x3e8               ; 0226CD4C fa0fa0e3
 .loc_0226CD50:
 	b        .loc_0226D0E4            ; 0226CD50 e30000ea
 .loc_0226CD54:
 	mov      r0, r6                   ; 0226CD54 0600a0e1
-	bl       Sub_02079920             ; 0226CD58 f032f8eb
+	bl       ScreenEffectIsIdle       ; 0226CD58 f032f8eb
 	cmp      r0, #0                   ; 0226CD5C 000050e3
 	beq      .loc_0226D928            ; 0226CD60 f002000a
 	ldr      r0, [sl, #0x40]          ; 0226CD64 40009ae5
@@ -1171,11 +1171,11 @@ Sub_0226D70C::
 	mov      r2, sb                   ; 0226D8C0 0920a0e1
 	sub      r3, r1, #2               ; 0226D8C4 023041e2
 	mov      r0, #3                   ; 0226D8C8 0300a0e3
-	bl       Sub_020797EC             ; 0226D8CC c62ff8eb
+	bl       ScreenEffectStart        ; 0226D8CC c62ff8eb
 	b        .loc_0226D0E0            ; 0226D8D0 02feffea
 .loc_0226D8D4:
 	mov      r0, #3                   ; 0226D8D4 0300a0e3
-	bl       Sub_02079920             ; 0226D8D8 1030f8eb
+	bl       ScreenEffectIsIdle       ; 0226D8D8 1030f8eb
 	cmp      r0, #0                   ; 0226D8DC 000050e3
 	beq      .loc_0226D928            ; 0226D8E0 1000000a
 	ldr      r0, [sl, #0x40]          ; 0226D8E4 40009ae5
@@ -1382,7 +1382,7 @@ Sub_0226DB08::
 	ldrh     r0, [r4, #0x18]          ; 0226DB5C b801d4e1
 	add      r0, r0, #0x55            ; 0226DB60 550080e2
 	add      r0, r0, #0xa00           ; 0226DB64 0a0c80e2
-	bl       Sub_02106474             ; 0226DB68 4162faeb
+	bl       MsgGetStringBank7        ; 0226DB68 4162faeb
 	ldr      r8, [r7, #0x58]          ; 0226DB6C 588097e5
 	mov      r1, #0x40                ; 0226DB70 4010a0e3
 	str      sl, [sp]                 ; 0226DB74 00a08de5
@@ -1431,7 +1431,7 @@ Sub_0226DBE8::
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r4                   ; 0226DBE8 0400a0e1
-	bl       Sub_02106474             ; 0226DBEC 2062faeb
+	bl       MsgGetStringBank7        ; 0226DBEC 2062faeb
 	ldr      r8, [r7, #0x58]          ; 0226DBF0 588097e5
 	lsl      r6, r5, #4               ; 0226DBF4 0562a0e1
 	str      sl, [sp]                 ; 0226DBF8 00a08de5
@@ -1444,7 +1444,7 @@ Sub_0226DBE8::
 	add      r0, r8, #0x50            ; 0226DC14 500088e2
 	bl       Sub_020892A4             ; 0226DC18 a16df8eb
 	mov      r0, fp                   ; 0226DC1C 0b00a0e1
-	bl       Sub_02106474             ; 0226DC20 1362faeb
+	bl       MsgGetStringBank7        ; 0226DC20 1362faeb
 	ldr      r8, [r7, #0x58]          ; 0226DC24 588097e5
 	mov      r1, #0x40                ; 0226DC28 4010a0e3
 	str      sl, [sp]                 ; 0226DC2C 00a08de5
@@ -1456,7 +1456,7 @@ Sub_0226DBE8::
 	add      r0, r8, #0x50            ; 0226DC44 500088e2
 	bl       Sub_020892A4             ; 0226DC48 956df8eb
 	mov      r0, #0x3a                ; 0226DC4C 3a00a0e3
-	bl       Sub_02106474             ; 0226DC50 0762faeb
+	bl       MsgGetStringBank7        ; 0226DC50 0762faeb
 	mov      r2, r6                   ; 0226DC54 0620a0e1
 	ldr      r6, [r7, #0x58]          ; 0226DC58 586097e5
 	mov      r1, #0xa8                ; 0226DC5C a810a0e3
@@ -1502,10 +1502,10 @@ Sub_0226DC94::
 	str      r5, [sp, #8]             ; 0226DCE0 08508de5
 	bl       GfxDrawClipped           ; 0226DCE4 023ef8eb
 	ldr      r0, [r7, #0x58]          ; 0226DCE8 580097e5
-	bl       Sub_02089218             ; 0226DCEC 496df8eb
+	bl       GfxResourceFree          ; 0226DCEC 496df8eb
 	ldr      r0, [r7, #0x58]          ; 0226DCF0 580097e5
 	add      r0, r0, #0x50            ; 0226DCF4 500080e2
-	bl       Sub_02089218             ; 0226DCF8 466df8eb
+	bl       GfxResourceFree          ; 0226DCF8 466df8eb
 	mov      r0, r5                   ; 0226DCFC 0500a0e1
 	bl       ResourceRefRelease       ; 0226DD00 276cf8eb
 	mov      r0, #6                   ; 0226DD04 0600a0e3

@@ -3982,7 +3982,7 @@ Sub_02005C20::
 Sub_02005C4C::
 ; General logic (not yet identified)
 ; arm at 0x02005C4C, 0x68 bytes
-; calls: OsRestoreIrq, Sub_020056AC, Sub_02005C4C, Sub_02023F68, Sub_020056FC
+; calls: OsRestoreIrq, Sub_020056AC, Sub_02005C4C, MathSdivSoft, Sub_020056FC
 ; called from 1 known site(s)
 	.arm
 	cmp      r7, #0                   ; 02005C4C 000057e3
@@ -4001,7 +4001,7 @@ Sub_02005C4C::
 .loc_02005C7C:
 	ldr      r0, [r5, #0x18]          ; 02005C7C 180095e5
 	add      r0, r0, r2               ; 02005C80 020080e0
-	bl       Sub_02023F68             ; 02005C84 b77800eb
+	bl       MathSdivSoft             ; 02005C84 b77800eb
 	ldr      r2, [r5, #0x10]          ; 02005C88 102095e5
 	add      r0, r5, #8               ; 02005C8C 080085e2
 	str      r4, [r2, r1, lsl #2]     ; 02005C90 014182e7
@@ -4018,7 +4018,7 @@ Sub_02005C4C::
 Sub_02005CB4::
 ; Contains a loop
 ; arm at 0x02005CB4, 0xA0 bytes
-; calls: OsDisableIrq, OsRestoreIrq, Sub_020056AC, Sub_02023F68, Sub_020056FC
+; calls: OsDisableIrq, OsRestoreIrq, Sub_020056AC, MathSdivSoft, Sub_020056FC
 ; called from 6 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02005CB4 f8402de9
@@ -4053,7 +4053,7 @@ Sub_02005CB4::
 	ldr      r0, [r6, #0x18]          ; 02005D1C 180096e5
 	ldr      r1, [r6, #0x14]          ; 02005D20 141096e5
 	add      r0, r0, #1               ; 02005D24 010080e2
-	bl       Sub_02023F68             ; 02005D28 8e7800eb
+	bl       MathSdivSoft             ; 02005D28 8e7800eb
 	ldr      r2, [r6, #0x1c]          ; 02005D2C 1c2096e5
 	mov      r0, r6                   ; 02005D30 0600a0e1
 	sub      r2, r2, #1               ; 02005D34 012042e2
@@ -4088,7 +4088,7 @@ Sub_02005D54::
 Sub_02005D80::
 ; General logic (not yet identified)
 ; arm at 0x02005D80, 0x70 bytes
-; calls: OsRestoreIrq, Sub_020056AC, Sub_02005D80, Sub_02023F68, Sub_020056FC
+; calls: OsRestoreIrq, Sub_020056AC, Sub_02005D80, MathSdivSoft, Sub_020056FC
 ; called from 1 known site(s)
 	.arm
 	cmp      r7, #0                   ; 02005D80 000057e3
@@ -4108,7 +4108,7 @@ Sub_02005D80::
 	ldr      r0, [r6, #0x18]          ; 02005DB0 180096e5
 	add      r0, r0, r1               ; 02005DB4 010080e0
 	sub      r0, r0, #1               ; 02005DB8 010040e2
-	bl       Sub_02023F68             ; 02005DBC 697800eb
+	bl       MathSdivSoft             ; 02005DBC 697800eb
 	ldr      r0, [r6, #0x10]          ; 02005DC0 100096e5
 	str      r1, [r6, #0x18]          ; 02005DC4 181086e5
 	str      r5, [r0, r1, lsl #2]     ; 02005DC8 015180e7
@@ -4432,8 +4432,9 @@ CacheMpu_020060F4::
 	bx       lr                       ; 02006118 1eff2fe1
 
 
-CacheMpu_0200611C::
-; General logic (not yet identified)
+DcacheInvalidateRange::
+; dcache_invalidate_range(addr, size): invalidates the data cache line by line
+; (0x20 bytes each) with CP15.
 ; arm at 0x0200611C, 0x8 bytes, class: cache_mpu
 ; called from 35 known site(s)
 	.arm
@@ -9880,7 +9881,7 @@ Sub_02009770::
 Sub_020097B4::
 ; General logic (not yet identified)
 ; arm at 0x020097B4, 0x28 bytes
-; calls: CacheMpu_0200611C
+; calls: DcacheInvalidateRange
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020097B4 10402de9
@@ -9888,7 +9889,7 @@ Sub_020097B4::
 	mov      r1, #4                   ; 020097BC 0410a0e3
 	ldr      r0, [r4]                 ; 020097C0 000094e5
 	add      r0, r0, #4               ; 020097C4 040080e2
-	bl       CacheMpu_0200611C        ; 020097C8 53f2ffeb
+	bl       DcacheInvalidateRange    ; 020097C8 53f2ffeb
 	ldr      r0, [r4]                 ; 020097CC 000094e5
 	ldr      r0, [r0, #4]             ; 020097D0 040090e5
 	pop      {r4, pc}                 ; 020097D4 1080bde8
@@ -9898,14 +9899,14 @@ Sub_020097B4::
 Sub_020097DC::
 ; General logic (not yet identified)
 ; arm at 0x020097DC, 0x24 bytes
-; calls: CacheMpu_0200611C
+; calls: DcacheInvalidateRange
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020097DC 10402de9
 	ldr      r4, [pc, #0x14]          ; 020097E0 14409fe5
 	mov      r1, #4                   ; 020097E4 0410a0e3
 	ldr      r0, [r4]                 ; 020097E8 000094e5
-	bl       CacheMpu_0200611C        ; 020097EC 4af2ffeb
+	bl       DcacheInvalidateRange    ; 020097EC 4af2ffeb
 	ldr      r0, [r4]                 ; 020097F0 000094e5
 	ldr      r0, [r0]                 ; 020097F4 000090e5
 	pop      {r4, pc}                 ; 020097F8 1080bde8

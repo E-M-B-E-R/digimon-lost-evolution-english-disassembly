@@ -316,7 +316,7 @@ Sub_02112BA4::
 Sub_02112C08::
 ; General logic (not yet identified)
 ; arm at 0x02112C08, 0x338 bytes
-; calls: TaskGetCurrent, Sub_021131D8, Sub_020797EC, Sub_02079920, Sub_0207FE74, Thunk_02113FD8, Sub_02113E20, Sub_021137A4 ...
+; calls: TaskGetCurrent, Sub_021131D8, ScreenEffectStart, ScreenEffectIsIdle, Sub_0207FE74, Thunk_02113FD8, Sub_02113E20, Sub_021137A4 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02112C08 70402de9
@@ -382,14 +382,14 @@ Sub_02112C08::
 .loc_02112CE8:
 	mov      r2, r1                   ; 02112CE8 0120a0e1
 .loc_02112CEC:
-	bl       Sub_020797EC             ; 02112CEC be9afdeb
+	bl       ScreenEffectStart        ; 02112CEC be9afdeb
 	ldr      r0, [r4, #0x20]          ; 02112CF0 200094e5
 	add      r0, r0, #1               ; 02112CF4 010080e2
 	str      r0, [r4, #0x24]          ; 02112CF8 240084e5
 	pop      {r4, r5, r6, pc}         ; 02112CFC 7080bde8
 .loc_02112D00:
 	mov      r0, r6                   ; 02112D00 0600a0e1
-	bl       Sub_02079920             ; 02112D04 059bfdeb
+	bl       ScreenEffectIsIdle       ; 02112D04 059bfdeb
 	cmp      r0, #0                   ; 02112D08 000050e3
 	popeq    {r4, r5, r6, pc}         ; 02112D0C 7080bd08
 	mov      r0, r6                   ; 02112D10 0600a0e1
@@ -515,14 +515,14 @@ Sub_02112C08::
 .loc_02112EC4:
 	mov      r2, #0                   ; 02112EC4 0020a0e3
 .loc_02112EC8:
-	bl       Sub_020797EC             ; 02112EC8 479afdeb
+	bl       ScreenEffectStart        ; 02112EC8 479afdeb
 	ldr      r0, [r4, #0x20]          ; 02112ECC 200094e5
 	add      r0, r0, #1               ; 02112ED0 010080e2
 	str      r0, [r4, #0x24]          ; 02112ED4 240084e5
 	pop      {r4, r5, r6, pc}         ; 02112ED8 7080bde8
 .loc_02112EDC:
 	mov      r0, r6                   ; 02112EDC 0600a0e1
-	bl       Sub_02079920             ; 02112EE0 8e9afdeb
+	bl       ScreenEffectIsIdle       ; 02112EE0 8e9afdeb
 	cmp      r0, #0                   ; 02112EE4 000050e3
 	popeq    {r4, r5, r6, pc}         ; 02112EE8 7080bd08
 	mov      r0, r4                   ; 02112EEC 0400a0e1
@@ -668,7 +668,7 @@ Sub_02112F40::
 Sub_021130E4::
 ; General logic (not yet identified)
 ; arm at 0x021130E4, 0xF4 bytes
-; calls: Sub_02089218, Sub_0207FF4C, GfxDrawClipped, Sub_0207EC24, Sub_0207FB50, ObjDestroy
+; calls: GfxResourceFree, Sub_0207FF4C, GfxDrawClipped, Sub_0207EC24, Sub_0207FB50, ObjDestroy
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 021130E4 f8412de9
@@ -678,7 +678,7 @@ Sub_021130E4::
 	cmn      r0, #1                   ; 021130F4 010070e3
 	beq      .loc_02113104            ; 021130F8 0100000a
 	add      r0, r4, #0x30            ; 021130FC 300084e2
-	bl       Sub_02089218             ; 02113100 44d8fdeb
+	bl       GfxResourceFree          ; 02113100 44d8fdeb
 .loc_02113104:
 	mov      r8, #1                   ; 02113104 0180a0e3
 	mov      r0, r8                   ; 02113108 0800a0e1

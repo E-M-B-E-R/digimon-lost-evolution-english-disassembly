@@ -60,7 +60,7 @@ Display_02266000::
 	mov      r2, r5                   ; 022660B4 0520a0e1
 	mov      r3, r6                   ; 022660B8 0630a0e1
 	mov      r0, #3                   ; 022660BC 0300a0e3
-	bl       Sub_020797EC             ; 022660C0 c94df8eb
+	bl       ScreenEffectStart        ; 022660C0 c94df8eb
 	mov      r0, #0xc8                ; 022660C4 c800a0e3
 	str      r0, [r4, #0x1c]          ; 022660C8 1c0084e5
 	pop      {r4, r5, r6, pc}         ; 022660CC 7080bde8

@@ -2797,14 +2797,14 @@ Sub_0208B1A8::
 Sub_0208B1EC::
 ; General logic (not yet identified)
 ; arm at 0x0208B1EC, 0x34 bytes
-; calls: Sub_02023F68, Sub_0208B1EC
+; calls: MathSdivSoft, Sub_0208B1EC
 ; called from 1 known site(s)
 	.arm
 	ldr      r2, [r8, #0x54]          ; 0208B1EC 542098e5
 	add      r0, r7, r3               ; 0208B1F0 030087e0
 	mov      r1, r3                   ; 0208B1F4 0310a0e1
 	add      r0, r2, r0               ; 0208B1F8 000082e0
-	bl       Sub_02023F68             ; 0208B1FC 5963feeb
+	bl       MathSdivSoft             ; 0208B1FC 5963feeb
 	lsl      r0, r7, #1               ; 0208B200 8700a0e1
 	ldrh     r2, [r5, r0]             ; 0208B204 b02095e1
 	lsl      r0, r1, #1               ; 0208B208 8100a0e1
@@ -2993,14 +2993,14 @@ Sub_0208B3D0::
 Sub_0208B414::
 ; General logic (not yet identified)
 ; arm at 0x0208B414, 0x34 bytes
-; calls: Sub_02023F68, Sub_0208B414
+; calls: MathSdivSoft, Sub_0208B414
 ; called from 1 known site(s)
 	.arm
 	ldr      r2, [r8, #0x54]          ; 0208B414 542098e5
 	add      r0, r7, r3               ; 0208B418 030087e0
 	mov      r1, r3                   ; 0208B41C 0310a0e1
 	add      r0, r2, r0               ; 0208B420 000082e0
-	bl       Sub_02023F68             ; 0208B424 cf62feeb
+	bl       MathSdivSoft             ; 0208B424 cf62feeb
 	lsl      r0, r7, #1               ; 0208B428 8700a0e1
 	ldrh     r2, [r5, r0]             ; 0208B42C b02095e1
 	lsl      r0, r1, #1               ; 0208B430 8100a0e1
@@ -6006,7 +6006,7 @@ Sub_0208D45C::
 Sub_0208D4B0::
 ; Uses multiply instructions
 ; arm at 0x0208D4B0, 0x48 bytes
-; calls: Sub_02023F68
+; calls: MathSdivSoft
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0208D4B0 f84f2de9
@@ -6014,7 +6014,7 @@ Sub_0208D4B0::
 	mov      r0, #0x100               ; 0208D4B8 010ca0e3
 	mov      r7, r1                   ; 0208D4BC 0170a0e1
 	lsl      r8, r2, #0xc             ; 0208D4C0 0286a0e1
-	bl       Sub_02023F68             ; 0208D4C4 a75afeeb
+	bl       MathSdivSoft             ; 0208D4C4 a75afeeb
 	add      r0, r0, #1               ; 0208D4C8 010080e2
 	mul      r6, r0, r7               ; 0208D4CC 900706e0
 	mov      r4, #0                   ; 0208D4D0 0040a0e3
@@ -6024,7 +6024,7 @@ Sub_0208D4B0::
 	mov      r1, r7                   ; 0208D4E0 0710a0e1
 	mov      r0, #0x168               ; 0208D4E4 5a0fa0e3
 	asr      r7, r8, #0x1f            ; 0208D4E8 c87fa0e1
-	bl       Sub_02023F68             ; 0208D4EC 9d5afeeb
+	bl       MathSdivSoft             ; 0208D4EC 9d5afeeb
 	; ptr 0x0211C428
 	ldr      r2, [pc, #0x74]          ; 0208D4F0 74209fe5
 	ldr      r1, [pc, #0x74]          ; 0208D4F4 74109fe5

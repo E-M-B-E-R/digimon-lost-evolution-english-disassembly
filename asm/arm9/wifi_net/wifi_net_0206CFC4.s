@@ -7,10 +7,10 @@
 WifiNet_0206CFC4::
 ; General logic (not yet identified)
 ; arm at 0x0206CFC4, 0x50 bytes, class: wifi_net
-; calls: Thunk_0206ED94, Sub_0206D5CC, Thunk_02031208, WifiNet_0206D098
+; calls: GameGetContext, Sub_0206D5CC, Thunk_02031208, WifiNet_0206D098
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206CFC4 720700eb
+	bl       GameGetContext           ; 0206CFC4 720700eb
 	ldr      r0, [r0, #0x61c]         ; 0206CFC8 1c0690e5
 	cmp      r0, #0xc                 ; 0206CFCC 0c0050e3
 	bgt      .loc_0206CFF8            ; 0206CFD0 080000ca
@@ -36,30 +36,30 @@ WifiNet_0206CFC4::
 WifiNet_0206D014::
 ; General logic (not yet identified)
 ; arm at 0x0206D014, 0x84 bytes, class: wifi_net
-; calls: Thunk_020311F8, Thunk_0206ED94, Thunk_020303D8, Sub_020303E0, Thunk_02031208, WifiNet_0206D014
+; calls: Thunk_020311F8, GameGetContext, Thunk_020303D8, Sub_020303E0, Thunk_02031208, WifiNet_0206D014
 ; called from 1 known site(s)
 	.arm
 	mov      r0, sl                   ; 0206D014 0a00a0e1
 	mov      r1, r5                   ; 0206D018 0510a0e1
 	bl       Thunk_020311F8           ; 0206D01C 7510ffeb
 	mov      r4, r0                   ; 0206D020 0040a0e1
-	bl       Thunk_0206ED94           ; 0206D024 5a0700eb
+	bl       GameGetContext           ; 0206D024 5a0700eb
 	ldr      r0, [r0, #0x5d8]         ; 0206D028 d80590e5
 	cmp      r0, #0                   ; 0206D02C 000050e3
 	beq      .loc_0206D084            ; 0206D030 1300000a
-	bl       Thunk_0206ED94           ; 0206D034 560700eb
+	bl       GameGetContext           ; 0206D034 560700eb
 	mov      r6, r0                   ; 0206D038 0060a0e1
 	mov      r0, r4                   ; 0206D03C 0400a0e1
 	bl       Thunk_020303D8           ; 0206D040 e40cffeb
 	ldr      r1, [r6, #0x5d8]         ; 0206D044 d81596e5
 	cmp      r1, r0                   ; 0206D048 000051e1
 	bne      .loc_0206D084            ; 0206D04C 0c00001a
-	bl       Thunk_0206ED94           ; 0206D050 4f0700eb
+	bl       GameGetContext           ; 0206D050 4f0700eb
 	add      r0, r0, #0x500           ; 0206D054 050c80e2
 	ldrh     r0, [r0, #0xd4]          ; 0206D058 b40dd0e1
 	cmp      r0, #0                   ; 0206D05C 000050e3
 	beq      .loc_0206D084            ; 0206D060 0700000a
-	bl       Thunk_0206ED94           ; 0206D064 4a0700eb
+	bl       GameGetContext           ; 0206D064 4a0700eb
 	mov      r6, r0                   ; 0206D068 0060a0e1
 	mov      r0, r4                   ; 0206D06C 0400a0e1
 	bl       Sub_020303E0             ; 0206D070 da0cffeb
@@ -79,7 +79,7 @@ WifiNet_0206D098::
 ; References strings: "dwc_pid" | "numplayers"
 ; Contains a loop
 ; arm at 0x0206D098, 0x378 bytes, class: wifi_net
-; calls: Thunk_02031208, Sub_0206D5FC, WifiNet_0206D79C, Thunk_020311F8, Sub_0206F394, Thunk_0206ED94, Sub_0203030C, Thunk_020303D8 ...
+; calls: Thunk_02031208, Sub_0206D5FC, WifiNet_0206D79C, Thunk_020311F8, Sub_0206F394, GameGetContext, Sub_0203030C, Thunk_020303D8 ...
 ; called from 1 known site(s)
 	.arm
 	mov      r0, sl                   ; 0206D098 0a00a0e1
@@ -164,7 +164,7 @@ WifiNet_0206D098::
 	bl       Thunk_020311F8           ; 0206D1B4 0f10ffeb
 	mov      r4, r0                   ; 0206D1B8 0040a0e1
 	bl       Sub_0206F394             ; 0206D1BC 740800eb
-	bl       Thunk_0206ED94           ; 0206D1C0 f30600eb
+	bl       GameGetContext           ; 0206D1C0 f30600eb
 	mov      r5, r0                   ; 0206D1C4 0050a0e1
 	; string "dwc_pid"
 	ldr      r1, [pc, #0x41c]         ; 0206D1C8 1c149fe5
@@ -172,48 +172,48 @@ WifiNet_0206D098::
 	mov      r2, r6                   ; 0206D1D0 0620a0e1
 	bl       Sub_0203030C             ; 0206D1D4 4c0cffeb
 	str      r0, [r5, #0x554]         ; 0206D1D8 540585e5
-	bl       Thunk_0206ED94           ; 0206D1DC ec0600eb
+	bl       GameGetContext           ; 0206D1DC ec0600eb
 	mov      r1, #0xff                ; 0206D1E0 ff10a0e3
 	strb     r1, [r0, #0x56a]         ; 0206D1E4 6a15c0e5
-	bl       Thunk_0206ED94           ; 0206D1E8 e90600eb
+	bl       GameGetContext           ; 0206D1E8 e90600eb
 	mov      r5, r0                   ; 0206D1EC 0050a0e1
 	mov      r0, r4                   ; 0206D1F0 0400a0e1
 	bl       Thunk_020303D8           ; 0206D1F4 770cffeb
 	str      r0, [r5, #0x558]         ; 0206D1F8 580585e5
-	bl       Thunk_0206ED94           ; 0206D1FC e40600eb
+	bl       GameGetContext           ; 0206D1FC e40600eb
 	mov      r5, r0                   ; 0206D200 0050a0e1
 	mov      r0, r4                   ; 0206D204 0400a0e1
 	bl       Sub_020303E0             ; 0206D208 740cffeb
 	add      r1, r5, #0x500           ; 0206D20C 051c85e2
 	strh     r0, [r1, #0x60]          ; 0206D210 b006c1e1
-	bl       Thunk_0206ED94           ; 0206D214 de0600eb
+	bl       GameGetContext           ; 0206D214 de0600eb
 	mov      r5, r0                   ; 0206D218 0050a0e1
 	mov      r0, r4                   ; 0206D21C 0400a0e1
 	bl       Thunk_02030424           ; 0206D220 7f0cffeb
 	str      r0, [r5, #0x55c]         ; 0206D224 5c0585e5
-	bl       Thunk_0206ED94           ; 0206D228 d90600eb
+	bl       GameGetContext           ; 0206D228 d90600eb
 	mov      r5, r0                   ; 0206D22C 0050a0e1
 	mov      r0, r4                   ; 0206D230 0400a0e1
 	bl       Sub_0203042C             ; 0206D234 7c0cffeb
 	add      r1, r5, #0x500           ; 0206D238 051c85e2
 	strh     r0, [r1, #0x62]          ; 0206D23C b206c1e1
-	bl       Thunk_0206ED94           ; 0206D240 d30600eb
+	bl       GameGetContext           ; 0206D240 d30600eb
 	mov      r5, r0                   ; 0206D244 0050a0e1
 	mov      r0, r4                   ; 0206D248 0400a0e1
 	bl       Sub_0203040C             ; 0206D24C 6e0cffeb
 	strb     r0, [r5, #0x56b]         ; 0206D250 6b05c5e5
-	bl       Thunk_0206ED94           ; 0206D254 ce0600eb
+	bl       GameGetContext           ; 0206D254 ce0600eb
 	ldr      r0, [r0, #0x554]         ; 0206D258 540590e5
 	bl       Sub_0206E4F0             ; 0206D25C a30400eb
 	b        Sub_0206D5CC             ; 0206D260 d90000ea
 .loc_0206D264:
-	bl       Thunk_0206ED94           ; 0206D264 ca0600eb
+	bl       GameGetContext           ; 0206D264 ca0600eb
 	mov      r1, #2                   ; 0206D268 0210a0e3
 	str      r1, [r0, #0x5e4]         ; 0206D26C e41580e5
 	bl       OsGetTick                ; 0206D270 f165feeb
 	mov      r4, r0                   ; 0206D274 0040a0e1
 	mov      r5, r1                   ; 0206D278 0150a0e1
-	bl       Thunk_0206ED94           ; 0206D27C c40600eb
+	bl       GameGetContext           ; 0206D27C c40600eb
 	str      r4, [r0, #0x5e8]         ; 0206D280 e84580e5
 	str      r5, [r0, #0x5ec]         ; 0206D284 ec5580e5
 	bl       Sub_0206F394             ; 0206D288 410800eb
@@ -230,14 +230,14 @@ WifiNet_0206D098::
 	mov      r4, r0                   ; 0206D2AC 0040a0e1
 	bl       Thunk_020303D8           ; 0206D2B0 480cffeb
 	mov      r5, r0                   ; 0206D2B4 0050a0e1
-	bl       Thunk_0206ED94           ; 0206D2B8 b50600eb
+	bl       GameGetContext           ; 0206D2B8 b50600eb
 	ldr      r0, [r0, #0x558]         ; 0206D2BC 580590e5
 	cmp      r5, r0                   ; 0206D2C0 000055e1
 	bne      .loc_0206D2E8            ; 0206D2C4 0700001a
 	mov      r0, r4                   ; 0206D2C8 0400a0e1
 	bl       Sub_020303E0             ; 0206D2CC 430cffeb
 	mov      r5, r0                   ; 0206D2D0 0050a0e1
-	bl       Thunk_0206ED94           ; 0206D2D4 ae0600eb
+	bl       GameGetContext           ; 0206D2D4 ae0600eb
 	add      r0, r0, #0x500           ; 0206D2D8 050c80e2
 	ldrh     r0, [r0, #0x60]          ; 0206D2DC b006d0e1
 	cmp      r5, r0                   ; 0206D2E0 000055e1
@@ -263,12 +263,12 @@ WifiNet_0206D098::
 	mov      r2, r6                   ; 0206D324 0620a0e1
 	bl       Sub_0203030C             ; 0206D328 f70bffeb
 	mov      r4, r0                   ; 0206D32C 0040a0e1
-	bl       Thunk_0206ED94           ; 0206D330 970600eb
+	bl       GameGetContext           ; 0206D330 970600eb
 	ldrb     r0, [r0, #0x15]          ; 0206D334 1500d0e5
 	cmp      r0, #1                   ; 0206D338 010050e3
 	bne      .loc_0206D3A8            ; 0206D33C 1900001a
-	bl       Thunk_0206ED94           ; 0206D340 930600eb
-	bl       Thunk_0206ED94           ; 0206D344 920600eb
+	bl       GameGetContext           ; 0206D340 930600eb
+	bl       GameGetContext           ; 0206D344 920600eb
 	ldr      r0, [r0, #0x67c]         ; 0206D348 7c0690e5
 	cmp      r4, r0                   ; 0206D34C 000054e1
 	bne      .loc_0206D364            ; 0206D350 0300001a
@@ -277,16 +277,16 @@ WifiNet_0206D098::
 	cmp      r0, #0                   ; 0206D35C 000050e3
 	bne      .loc_0206D3A8            ; 0206D360 1000001a
 .loc_0206D364:
-	bl       Thunk_0206ED94           ; 0206D364 8a0600eb
+	bl       GameGetContext           ; 0206D364 8a0600eb
 	ldr      r0, [r0, #0x67c]         ; 0206D368 7c0690e5
 	bl       Sub_0206ADD0             ; 0206D36C 97f6ffeb
 	bl       Sub_0206A80C             ; 0206D370 25f5ffeb
 	cmp      r0, #0                   ; 0206D374 000050e3
 	bne      Sub_0206D5CC             ; 0206D378 9300001a
 	mov      r0, #3                   ; 0206D37C 0300a0e3
-	bl       Timer_0206EDA4           ; 0206D380 870600eb
+	bl       GameSetScene             ; 0206D380 870600eb
 	bl       Sub_0206F394             ; 0206D384 020800eb
-	bl       Thunk_0206ED94           ; 0206D388 810600eb
+	bl       GameGetContext           ; 0206D388 810600eb
 	mov      r1, r0                   ; 0206D38C 0010a0e1
 	mov      r0, #0                   ; 0206D390 0000a0e3
 	ldr      r2, [r1, #0x67c]         ; 0206D394 7c2691e5
@@ -296,11 +296,11 @@ WifiNet_0206D098::
 	b        Sub_0206D5CC             ; 0206D3A4 880000ea
 .loc_0206D3A8:
 	mov      r0, #5                   ; 0206D3A8 0500a0e3
-	bl       Timer_0206EDA4           ; 0206D3AC 7c0600eb
+	bl       GameSetScene             ; 0206D3AC 7c0600eb
 	mov      r0, sl                   ; 0206D3B0 0a00a0e1
 	mov      r1, r6                   ; 0206D3B4 0610a0e1
 	bl       Thunk_020311F8           ; 0206D3B8 8e0fffeb
-	bl       Thunk_0206ED94           ; 0206D3BC 740600eb
+	bl       GameGetContext           ; 0206D3BC 740600eb
 	add      r2, r0, #0x154           ; 0206D3C0 552f80e2
 	mov      r0, r6                   ; 0206D3C4 0600a0e1
 	mov      r1, r6                   ; 0206D3C8 0610a0e1
@@ -363,11 +363,11 @@ Sub_0206D448::
 WifiNet_0206D458::
 ; References strings: "dwc_pid" | "dwc_mtype"
 ; arm at 0x0206D458, 0x174 bytes, class: wifi_net
-; calls: Sub_0206F394, Thunk_0206ED94, Sub_0203030C, Thunk_020303D8, Sub_020303E0, Thunk_02030424, Sub_0203042C, Sub_0203040C ...
+; calls: Sub_0206F394, GameGetContext, Sub_0203030C, Thunk_020303D8, Sub_020303E0, Thunk_02030424, Sub_0203042C, Sub_0203040C ...
 ; called from 1 known site(s)
 	.arm
 	bl       Sub_0206F394             ; 0206D458 cd0700eb
-	bl       Thunk_0206ED94           ; 0206D45C 4c0600eb
+	bl       GameGetContext           ; 0206D45C 4c0600eb
 	; string "dwc_pid"
 	ldr      r6, [pc, #0x184]         ; 0206D460 84619fe5
 	mov      r5, #0                   ; 0206D464 0050a0e3
@@ -377,37 +377,37 @@ WifiNet_0206D458::
 	mov      r2, r5                   ; 0206D474 0520a0e1
 	bl       Sub_0203030C             ; 0206D478 a30bffeb
 	str      r0, [r4, #0x554]         ; 0206D47C 540584e5
-	bl       Thunk_0206ED94           ; 0206D480 430600eb
+	bl       GameGetContext           ; 0206D480 430600eb
 	mov      r4, #0xff                ; 0206D484 ff40a0e3
 	strb     r4, [r0, #0x56a]         ; 0206D488 6a45c0e5
-	bl       Thunk_0206ED94           ; 0206D48C 400600eb
+	bl       GameGetContext           ; 0206D48C 400600eb
 	mov      r8, r0                   ; 0206D490 0080a0e1
 	mov      r0, r7                   ; 0206D494 0700a0e1
 	bl       Thunk_020303D8           ; 0206D498 ce0bffeb
 	str      r0, [r8, #0x558]         ; 0206D49C 580588e5
-	bl       Thunk_0206ED94           ; 0206D4A0 3b0600eb
+	bl       GameGetContext           ; 0206D4A0 3b0600eb
 	mov      r8, r0                   ; 0206D4A4 0080a0e1
 	mov      r0, r7                   ; 0206D4A8 0700a0e1
 	bl       Sub_020303E0             ; 0206D4AC cb0bffeb
 	add      r1, r8, #0x500           ; 0206D4B0 051c88e2
 	strh     r0, [r1, #0x60]          ; 0206D4B4 b006c1e1
-	bl       Thunk_0206ED94           ; 0206D4B8 350600eb
+	bl       GameGetContext           ; 0206D4B8 350600eb
 	mov      r8, r0                   ; 0206D4BC 0080a0e1
 	mov      r0, r7                   ; 0206D4C0 0700a0e1
 	bl       Thunk_02030424           ; 0206D4C4 d60bffeb
 	str      r0, [r8, #0x55c]         ; 0206D4C8 5c0588e5
-	bl       Thunk_0206ED94           ; 0206D4CC 300600eb
+	bl       GameGetContext           ; 0206D4CC 300600eb
 	mov      r8, r0                   ; 0206D4D0 0080a0e1
 	mov      r0, r7                   ; 0206D4D4 0700a0e1
 	bl       Sub_0203042C             ; 0206D4D8 d30bffeb
 	add      r1, r8, #0x500           ; 0206D4DC 051c88e2
 	strh     r0, [r1, #0x62]          ; 0206D4E0 b206c1e1
-	bl       Thunk_0206ED94           ; 0206D4E4 2a0600eb
+	bl       GameGetContext           ; 0206D4E4 2a0600eb
 	mov      r8, r0                   ; 0206D4E8 0080a0e1
 	mov      r0, r7                   ; 0206D4EC 0700a0e1
 	bl       Sub_0203040C             ; 0206D4F0 c50bffeb
 	strb     r0, [r8, #0x56b]         ; 0206D4F4 6b05c8e5
-	bl       Thunk_0206ED94           ; 0206D4F8 250600eb
+	bl       GameGetContext           ; 0206D4F8 250600eb
 	sub      r2, r4, #0x100           ; 0206D4FC 012c44e2
 	mov      r4, r0                   ; 0206D500 0040a0e1
 	mov      r0, r7                   ; 0206D504 0700a0e1
@@ -422,19 +422,19 @@ WifiNet_0206D458::
 	mov      r0, r7                   ; 0206D524 0700a0e1
 	bl       Sub_0203030C             ; 0206D528 770bffeb
 	mov      sl, r0                   ; 0206D52C 00a0a0e1
-	bl       Thunk_0206ED94           ; 0206D530 170600eb
+	bl       GameGetContext           ; 0206D530 170600eb
 	mov      sb, r0                   ; 0206D534 0090a0e1
-	bl       Thunk_0206ED94           ; 0206D538 150600eb
+	bl       GameGetContext           ; 0206D538 150600eb
 	mov      r8, r0                   ; 0206D53C 0080a0e1
-	bl       Thunk_0206ED94           ; 0206D540 130600eb
+	bl       GameGetContext           ; 0206D540 130600eb
 	mov      r7, r0                   ; 0206D544 0070a0e1
-	bl       Thunk_0206ED94           ; 0206D548 110600eb
+	bl       GameGetContext           ; 0206D548 110600eb
 	mov      r6, r0                   ; 0206D54C 0060a0e1
-	bl       Thunk_0206ED94           ; 0206D550 0f0600eb
+	bl       GameGetContext           ; 0206D550 0f0600eb
 	mov      r5, r0                   ; 0206D554 0050a0e1
-	bl       Thunk_0206ED94           ; 0206D558 0d0600eb
+	bl       GameGetContext           ; 0206D558 0d0600eb
 	mov      r4, r0                   ; 0206D55C 0040a0e1
-	bl       Thunk_0206ED94           ; 0206D560 0b0600eb
+	bl       GameGetContext           ; 0206D560 0b0600eb
 	ldr      r2, [r7, #0x778]         ; 0206D564 782797e5
 	add      r1, r4, #0x3bc           ; 0206D568 ef1f84e2
 	str      r2, [sp]                 ; 0206D56C 00208de5
@@ -453,13 +453,13 @@ WifiNet_0206D458::
 	bl       Sub_02066114             ; 0206D5A0 dbe2ffeb
 	b        Sub_0206D5CC             ; 0206D5A4 080000ea
 .loc_0206D5A8:
-	bl       Thunk_0206ED94           ; 0206D5A8 f90500eb
+	bl       GameGetContext           ; 0206D5A8 f90500eb
 	mov      r1, #2                   ; 0206D5AC 0210a0e3
 	str      r1, [r0, #0x5e4]         ; 0206D5B0 e41580e5
 	bl       OsGetTick                ; 0206D5B4 2065feeb
 	mov      r4, r0                   ; 0206D5B8 0040a0e1
 	mov      r5, r1                   ; 0206D5BC 0150a0e1
-	bl       Thunk_0206ED94           ; 0206D5C0 f30500eb
+	bl       GameGetContext           ; 0206D5C0 f30500eb
 	str      r4, [r0, #0x5e8]         ; 0206D5C4 e84580e5
 	.thumb
 .loc_0206D5C8:
@@ -627,21 +627,21 @@ Sub_0206D5FC::
 WifiNet_0206D79C::
 ; References strings: "dwc_eval"
 ; arm at 0x0206D79C, 0x4C bytes, class: wifi_net
-; calls: Thunk_0206ED94, Thunk_02031208, Sub_0206D82C
+; calls: GameGetContext, Thunk_02031208, Sub_0206D82C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0206D79C f84f2de9
 	sub      sp, sp, #0x18            ; 0206D7A0 18d04de2
 	mov      r7, #0                   ; 0206D7A4 0070a0e3
 	mov      r8, r7                   ; 0206D7A8 0780a0e1
-	bl       Thunk_0206ED94           ; 0206D7AC 780500eb
+	bl       GameGetContext           ; 0206D7AC 780500eb
 	ldr      r0, [r0, #0x5e0]         ; 0206D7B0 e00590e5
 	bl       Thunk_02031208           ; 0206D7B4 930effeb
 	cmp      r0, #1                   ; 0206D7B8 010050e3
 	addle    sp, sp, #0x18            ; 0206D7BC 18d08dd2
 	pople    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0206D7C0 f88fbdd8
 	mov      sb, r7                   ; 0206D7C4 0790a0e1
-	bl       Thunk_0206ED94           ; 0206D7C8 710500eb
+	bl       GameGetContext           ; 0206D7C8 710500eb
 	ldr      r0, [r0, #0x5e0]         ; 0206D7CC e00590e5
 	bl       Thunk_02031208           ; 0206D7D0 8c0effeb
 	cmp      r0, #0                   ; 0206D7D4 000050e3
@@ -656,10 +656,10 @@ WifiNet_0206D79C::
 Sub_0206D7E8::
 ; General logic (not yet identified)
 ; arm at 0x0206D7E8, 0x44 bytes
-; calls: Thunk_0206ED94, Thunk_020311F8, Sub_0203030C, Thunk_02031208, Sub_0206D7E8
+; calls: GameGetContext, Thunk_020311F8, Sub_0203030C, Thunk_02031208, Sub_0206D7E8
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206D7E8 690500eb
+	bl       GameGetContext           ; 0206D7E8 690500eb
 	ldr      r0, [r0, #0x5e0]         ; 0206D7EC e00590e5
 	mov      r1, sb                   ; 0206D7F0 0910a0e1
 	bl       Thunk_020311F8           ; 0206D7F4 7f0effeb
@@ -671,7 +671,7 @@ Sub_0206D7E8::
 	ldr      r0, [r4, sb, lsl #2]     ; 0206D80C 090194e7
 	add      sb, sb, #1               ; 0206D810 019089e2
 	add      r8, r8, r0               ; 0206D814 008088e0
-	bl       Thunk_0206ED94           ; 0206D818 5d0500eb
+	bl       GameGetContext           ; 0206D818 5d0500eb
 	ldr      r0, [r0, #0x5e0]         ; 0206D81C e00590e5
 	bl       Thunk_02031208           ; 0206D820 780effeb
 	cmp      sb, r0                   ; 0206D824 000059e1
@@ -681,14 +681,14 @@ Sub_0206D7E8::
 Sub_0206D82C::
 ; General logic (not yet identified)
 ; arm at 0x0206D82C, 0x30 bytes
-; calls: Timer_020615C8, Thunk_0206ED94, Thunk_02031208, WifiNet_0206D8BC
+; calls: Timer_020615C8, GameGetContext, Thunk_02031208, WifiNet_0206D8BC
 ; called from 1 known site(s)
 	.arm
 	mov      r0, #0x64                ; 0206D82C 6400a0e3
 	bl       Timer_020615C8           ; 0206D830 64cfffeb
 	mov      r6, r0                   ; 0206D834 0060a0e1
 	mov      sb, #0                   ; 0206D838 0090a0e3
-	bl       Thunk_0206ED94           ; 0206D83C 540500eb
+	bl       GameGetContext           ; 0206D83C 540500eb
 	ldr      r0, [r0, #0x5e0]         ; 0206D840 e00590e5
 	bl       Thunk_02031208           ; 0206D844 6f0effeb
 	cmp      r0, #0                   ; 0206D848 000050e3
@@ -702,10 +702,10 @@ Sub_0206D82C::
 Sub_0206D85C::
 ; Uses multiply instructions
 ; arm at 0x0206D85C, 0x60 bytes
-; calls: Thunk_0206ED94, Thunk_02031208, Sub_02023F68, WifiNet_0206D8BC, Sub_0206D85C
+; calls: GameGetContext, Thunk_02031208, MathSdivSoft, WifiNet_0206D8BC, Sub_0206D85C
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206D85C 4c0500eb
+	bl       GameGetContext           ; 0206D85C 4c0500eb
 	ldr      r0, [r0, #0x5e0]         ; 0206D860 e00590e5
 	bl       Thunk_02031208           ; 0206D864 670effeb
 	sub      r0, r0, #1               ; 0206D868 010040e2
@@ -718,13 +718,13 @@ Sub_0206D85C::
 	mul      r0, r2, fp               ; 0206D884 920b00e0
 	movle    sl, #0                   ; 0206D888 00a0a0d3
 	mov      r1, r8                   ; 0206D88C 0810a0e1
-	bl       Sub_02023F68             ; 0206D890 b4d9feeb
+	bl       MathSdivSoft             ; 0206D890 b4d9feeb
 	add      r0, r0, sl               ; 0206D894 0a0080e0
 	str      r0, [r5, sb, lsl #2]     ; 0206D898 090185e7
 	cmp      r6, r0                   ; 0206D89C 000056e1
 	blo      WifiNet_0206D8BC         ; 0206D8A0 0500003a
 	add      sb, sb, #1               ; 0206D8A4 019089e2
-	bl       Thunk_0206ED94           ; 0206D8A8 390500eb
+	bl       GameGetContext           ; 0206D8A8 390500eb
 	ldr      r0, [r0, #0x5e0]         ; 0206D8AC e00590e5
 	bl       Thunk_02031208           ; 0206D8B0 540effeb
 	cmp      sb, r0                   ; 0206D8B4 000059e1

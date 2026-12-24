@@ -7,7 +7,7 @@
 Timer_020487C0::
 ; General logic (not yet identified)
 ; arm at 0x020487C0, 0x74 bytes, class: timer
-; calls: Timer_020358B4, Thunk_02033BF0, Sub_02033C24
+; calls: Timer_020358B4, ArrayGetCount, Sub_02033C24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020487C0 f8402de9
@@ -26,13 +26,13 @@ Timer_020487C0::
 	bl       Timer_020358B4           ; 020487F4 2eb4ffeb
 	str      r0, [sp, #0xc]           ; 020487F8 0c008de5
 	ldr      r0, [r7, #0x60]          ; 020487FC 600097e5
-	bl       Thunk_02033BF0           ; 02048800 faacffeb
+	bl       ArrayGetCount            ; 02048800 faacffeb
 	mov      r4, r0                   ; 02048804 0040a0e1
 	ldr      r0, [r7, #0x60]          ; 02048808 600097e5
 	mov      r1, r5                   ; 0204880C 0510a0e1
 	bl       Sub_02033C24             ; 02048810 03adffeb
 	ldr      r0, [r7, #0x60]          ; 02048814 600097e5
-	bl       Thunk_02033BF0           ; 02048818 f4acffeb
+	bl       ArrayGetCount            ; 02048818 f4acffeb
 	add      r1, r4, #1               ; 0204881C 011084e2
 	cmp      r1, r0                   ; 02048820 000051e1
 	moveq    r6, #1                   ; 02048824 0160a003
@@ -117,17 +117,17 @@ Timer_02048834::
 Timer_02048928::
 ; General logic (not yet identified)
 ; arm at 0x02048928, 0x48 bytes, class: timer
-; calls: Thunk_02033BF0, Sub_02033BF8, Timer_02046B08
+; calls: ArrayGetCount, ArrayGetElement, Timer_02046B08
 ; called from 8 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02048928 10402de9
 	mov      r4, r0                   ; 0204892C 0040a0e1
 	ldr      r0, [r4, #0x60]          ; 02048930 600094e5
-	bl       Thunk_02033BF0           ; 02048934 adacffeb
+	bl       ArrayGetCount            ; 02048934 adacffeb
 	mov      r1, r0                   ; 02048938 0010a0e1
 	ldr      r0, [r4, #0x60]          ; 0204893C 600094e5
 	sub      r1, r1, #1               ; 02048940 011041e2
-	bl       Sub_02033BF8             ; 02048944 abacffeb
+	bl       ArrayGetElement          ; 02048944 abacffeb
 	ldm      r0, {r1, r2}             ; 02048948 060090e8
 	ldr      r3, [r4, #0x50]          ; 0204894C 503094e5
 	mov      r0, r4                   ; 02048950 0400a0e1
@@ -1177,7 +1177,7 @@ Sub_02049640::
 Sub_02049644::
 ; General logic (not yet identified)
 ; arm at 0x02049644, 0x54 bytes
-; calls: Thunk_02033BF0
+; calls: ArrayGetCount
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02049644 70402de9
@@ -1194,7 +1194,7 @@ Sub_02049644::
 	ldr      r0, [r1, #8]             ; 02049670 080091e5
 	bne      .loc_020496EC            ; 02049674 1c00001a
 	ldr      r0, [r0, #0x10]          ; 02049678 100090e5
-	bl       Thunk_02033BF0           ; 0204967C 5ba9ffeb
+	bl       ArrayGetCount            ; 0204967C 5ba9ffeb
 	mov      r4, r0                   ; 02049680 0040a0e1
 	mov      r5, #0                   ; 02049684 0050a0e3
 	cmp      r4, #0                   ; 02049688 000054e3
@@ -1206,14 +1206,14 @@ Sub_02049644::
 Sub_02049698::
 ; General logic (not yet identified)
 ; arm at 0x02049698, 0x6C bytes
-; calls: Sub_02033BF8, Sub_02033D6C, Sub_02049698, Sub_020341AC
+; calls: ArrayGetElement, Sub_02033D6C, Sub_02049698, Sub_020341AC
 ; called from 1 known site(s)
 	.arm
 	ldr      r6, [sp, #0x10]          ; 02049698 10609de5
 	mov      r1, r5                   ; 0204969C 0510a0e1
 	ldr      r0, [r6, #8]             ; 020496A0 080096e5
 	ldr      r0, [r0, #0x10]          ; 020496A4 100090e5
-	bl       Sub_02033BF8             ; 020496A8 52a9ffeb
+	bl       ArrayGetElement          ; 020496A8 52a9ffeb
 	ldr      r0, [r0]                 ; 020496AC 000090e5
 	cmp      r6, r0                   ; 020496B0 000056e1
 	bne      .loc_020496D4            ; 020496B4 0600001a
@@ -1453,19 +1453,19 @@ Timer_02049970::
 Sub_020499AC::
 ; Contains a loop
 ; arm at 0x020499AC, 0x38 bytes
-; calls: Thunk_02033BF0, Sub_02033BF8, Sub_02049640
+; calls: ArrayGetCount, ArrayGetElement, Sub_02049640
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020499AC 38402de9
 	mov      r5, r0                   ; 020499B0 0050a0e1
 	ldr      r0, [r5, #0x10]          ; 020499B4 100095e5
-	bl       Thunk_02033BF0           ; 020499B8 8ca8ffeb
+	bl       ArrayGetCount            ; 020499B8 8ca8ffeb
 	subs     r4, r0, #1               ; 020499BC 014050e2
 	popmi    {r3, r4, r5, pc}         ; 020499C0 3880bd48
 .loc_020499C4:
 	ldr      r0, [r5, #0x10]          ; 020499C4 100095e5
 	mov      r1, r4                   ; 020499C8 0410a0e1
-	bl       Sub_02033BF8             ; 020499CC 89a8ffeb
+	bl       ArrayGetElement          ; 020499CC 89a8ffeb
 	ldr      r0, [r0]                 ; 020499D0 000090e5
 	bl       Sub_02049640             ; 020499D4 19ffffeb
 	subs     r4, r4, #1               ; 020499D8 014054e2

@@ -75,7 +75,7 @@ Format_02109AB4::
 Format_02109B98::
 ; General logic (not yet identified)
 ; arm at 0x02109B98, 0x1F8 bytes, class: format
-; calls: Thunk_02088138, Sub_02087A48, Sub_02088154, Sub_020881FC, Sub_0208D780, ObjCreate, Sub_020CF544, Sub_02106474 ...
+; calls: Thunk_02088138, Sub_02087A48, Sub_02088154, Sub_020881FC, Sub_0208D780, ObjCreate, Sub_020CF544, MsgGetStringBank7 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02109B98 f0472de9
@@ -186,7 +186,7 @@ Format_02109B98::
 	ldrsh    r0, [r0, #4]             ; 02109D34 f400d0e1
 	cmp      r0, #0                   ; 02109D38 000050e3
 	movlt    r0, sb                   ; 02109D3C 0900a0b1
-	bl       Sub_02106474             ; 02109D40 cbf1ffeb
+	bl       MsgGetStringBank7        ; 02109D40 cbf1ffeb
 	mov      r1, r0                   ; 02109D44 0010a0e1
 	ldr      r0, [r4, #0x58]          ; 02109D48 580094e5
 	bl       Sub_0208D950             ; 02109D4C ff0efeeb
@@ -212,7 +212,7 @@ Format_02109D90::
 ; References strings: "%d%%"
 ; Uses multiply instructions
 ; arm at 0x02109D90, 0x1E0 bytes, class: format
-; calls: SpeciesGetInfo, Sub_020AC8E4, Sub_0208D848, Sub_02106474, Sub_0208D950, Sub_020AD690, Sub_0208D814, Sub_0208D8E0
+; calls: SpeciesGetInfo, Sub_020AC8E4, Sub_0208D848, MsgGetStringBank7, Sub_0208D950, Sub_020AD690, Sub_0208D814, Sub_0208D8E0
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02109D90 f04f2de9
@@ -268,7 +268,7 @@ Format_02109D90::
 	b        .loc_02109E60            ; 02109E48 040000ea
 .loc_02109E4C:
 	mov      r0, r6                   ; 02109E4C 0600a0e1
-	bl       Sub_02106474             ; 02109E50 87f1ffeb
+	bl       MsgGetStringBank7        ; 02109E50 87f1ffeb
 	mov      r1, r0                   ; 02109E54 0010a0e1
 	ldr      r0, [r4, #0x5c]          ; 02109E58 5c0094e5
 	bl       Sub_0208D950             ; 02109E5C bb0efeeb

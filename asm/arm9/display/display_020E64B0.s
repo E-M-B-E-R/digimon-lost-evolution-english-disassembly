@@ -573,7 +573,7 @@ Sub_020E6C50::
 	add      r0, r0, #0x20            ; 020E6C64 200080e2
 	bx       ip                       ; 020E6C68 1cff2fe1
 	.word    0x0223B42C          ; 020E6C6C
-	; func pointer -> Sub_020CA964
+	; func pointer -> UiObjSetFlag2
 	.word    0x020CA964          ; 020E6C70
 
 
@@ -694,7 +694,7 @@ Sub_020E6C74::
 Sub_020E6E18::
 ; Contains a loop
 ; arm at 0x020E6E18, 0x2A6 bytes
-; calls: Sub_020E6C74, MsgCopyStringPack1, Sub_020797EC, Thunk_020930A8, Sub_020E2E8C, SaveDigimonFindSlot, Thunk_020F799C, Sub_02079920 ...
+; calls: Sub_020E6C74, MsgCopyStringPack1, ScreenEffectStart, Thunk_020930A8, Sub_020E2E8C, SaveDigimonFindSlot, Thunk_020F799C, ScreenEffectIsIdle ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E6E18 f84f2de9
@@ -746,7 +746,7 @@ Sub_020E6E18::
 	mov      r2, r1                   ; 020E6EB4 0120a0e1
 	mov      r0, #3                   ; 020E6EB8 0300a0e3
 	mov      r3, #0x1e                ; 020E6EBC 1e30a0e3
-	bl       Sub_020797EC             ; 020E6EC0 494afeeb
+	bl       ScreenEffectStart        ; 020E6EC0 494afeeb
 	ldr      r0, [sb]                 ; 020E6EC4 000099e5
 	ldr      r1, [r0, #0x1c]          ; 020E6EC8 1c1090e5
 	mov      r0, #1                   ; 020E6ECC 0100a0e3
@@ -793,7 +793,7 @@ Sub_020E6E18::
 	cmp      r0, #2                   ; 020E6F3C 020050e3
 	bne      .loc_020E6F74            ; 020E6F40 0b00001a
 	mov      r0, r6                   ; 020E6F44 0600a0e1
-	bl       Sub_02079920             ; 020E6F48 744afeeb
+	bl       ScreenEffectIsIdle       ; 020E6F48 744afeeb
 	cmp      r0, #0                   ; 020E6F4C 000050e3
 	beq      .loc_020E8A68            ; 020E6F50 c406000a
 	ldr      r1, [sb]                 ; 020E6F54 001099e5
@@ -1059,7 +1059,7 @@ Sub_020E70D6::
 	mov      r0, #3                   ; 020E7270 0300a0e3
 	mov      r1, #1                   ; 020E7274 0110a0e3
 	mov      r3, #0x1e                ; 020E7278 1e30a0e3
-	bl       Sub_020797EC             ; 020E727C 5a49feeb
+	bl       ScreenEffectStart        ; 020E727C 5a49feeb
 	ldr      r0, [sb]                 ; 020E7280 000099e5
 	mov      r1, #0xb                 ; 020E7284 0b10a0e3
 .loc_020E7288:
@@ -1070,7 +1070,7 @@ Sub_020E70D6::
 	cmp      r0, #0xb                 ; 020E7294 0b0050e3
 	bne      .loc_020E72C4            ; 020E7298 0900001a
 	mov      r0, r6                   ; 020E729C 0600a0e1
-	bl       Sub_02079920             ; 020E72A0 9e49feeb
+	bl       ScreenEffectIsIdle       ; 020E72A0 9e49feeb
 	cmp      r0, #0                   ; 020E72A4 000050e3
 	beq      .loc_020E8A68            ; 020E72A8 ee05000a
 	bl       Sub_020E2D64             ; 020E72AC aceeffeb
@@ -2295,7 +2295,7 @@ Sub_020E7746::
 Sub_020E8324::
 ; Contains a loop
 ; arm at 0x020E8324, 0x3C0 bytes
-; calls: SaveDigimonGet, DigimonUidValid, Sub_020AE11C, Sub_020E8324, Sub_02093198, Sub_020E6588, Sub_0209310C, Sub_020797EC ...
+; calls: SaveDigimonGet, DigimonUidValid, Sub_020AE11C, Sub_020E8324, Sub_02093198, Sub_020E6588, Sub_0209310C, ScreenEffectStart ...
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 020E8324 0600a0e1
@@ -2342,7 +2342,7 @@ Sub_020E8324::
 	mov      r0, r5                   ; 020E83BC 0500a0e1
 	mov      r1, #1                   ; 020E83C0 0110a0e3
 	mov      r3, #0x1e                ; 020E83C4 1e30a0e3
-	bl       Sub_020797EC             ; 020E83C8 0745feeb
+	bl       ScreenEffectStart        ; 020E83C8 0745feeb
 	ldr      r0, [sb]                 ; 020E83CC 000099e5
 	mov      r1, #0x65                ; 020E83D0 6510a0e3
 	b        .loc_020E7288            ; 020E83D4 abfbffea
@@ -2350,7 +2350,7 @@ Sub_020E8324::
 	cmp      r0, #0x65                ; 020E83D8 650050e3
 	bne      .loc_020E83F4            ; 020E83DC 0400001a
 	mov      r0, r6                   ; 020E83E0 0600a0e1
-	bl       Sub_02079920             ; 020E83E4 4d45feeb
+	bl       ScreenEffectIsIdle       ; 020E83E4 4d45feeb
 	cmp      r0, #0                   ; 020E83E8 000050e3
 	beq      .loc_020E8A68            ; 020E83EC 9d01000a
 	b        .loc_020E8944            ; 020E83F0 530100ea
@@ -2521,7 +2521,7 @@ Sub_020E8324::
 	mov      r2, r1                   ; 020E8630 0120a0e1
 	mov      r0, #3                   ; 020E8634 0300a0e3
 	mov      r3, #0x1e                ; 020E8638 1e30a0e3
-	bl       Sub_020797EC             ; 020E863C 6a44feeb
+	bl       ScreenEffectStart        ; 020E863C 6a44feeb
 .loc_020E8640:
 	ldr      r0, [sb]                 ; 020E8640 000099e5
 	ldr      r0, [r0, #0x1c]          ; 020E8644 1c0090e5
@@ -2734,14 +2734,14 @@ Sub_020E8788::
 	mov      r0, r5                   ; 020E8914 0500a0e1
 	mov      r1, #1                   ; 020E8918 0110a0e3
 	mov      r3, #0x1e                ; 020E891C 1e30a0e3
-	bl       Sub_020797EC             ; 020E8920 b143feeb
+	bl       ScreenEffectStart        ; 020E8920 b143feeb
 	b        .loc_020E6F38            ; 020E8924 83f9ffea
 .loc_020E8928:
 	ldr      r2, [pc, #0x194]         ; 020E8928 94219fe5
 	cmp      r0, r2                   ; 020E892C 020050e1
 	bne      .loc_020E8968            ; 020E8930 0c00001a
 	mov      r0, r6                   ; 020E8934 0600a0e1
-	bl       Sub_02079920             ; 020E8938 f843feeb
+	bl       ScreenEffectIsIdle       ; 020E8938 f843feeb
 	cmp      r0, #0                   ; 020E893C 000050e3
 	beq      .loc_020E8A68            ; 020E8940 4800000a
 .loc_020E8944:
@@ -2823,7 +2823,7 @@ Sub_020E8788::
 	bne      .loc_020E8A68            ; 020E8A48 0600001a
 .loc_020E8A4C:
 	mov      r0, r6                   ; 020E8A4C 0600a0e1
-	bl       Sub_02079920             ; 020E8A50 b243feeb
+	bl       ScreenEffectIsIdle       ; 020E8A50 b243feeb
 	cmp      r0, #0                   ; 020E8A54 000050e3
 	ldrne    r0, [sb]                 ; 020E8A58 00009915
 	ldrne    r0, [r0, #0x1c]          ; 020E8A5C 1c009015
@@ -4020,7 +4020,7 @@ Sub_020E9938::
 Sub_020E9AF0::
 ; General logic (not yet identified)
 ; arm at 0x020E9AF0, 0x84 bytes
-; calls: Sub_020892D0, Sub_02089218, GfxDrawClipped
+; calls: Sub_020892D0, GfxResourceFree, GfxDrawClipped
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020E9AF0 18402de9
@@ -4039,7 +4039,7 @@ Sub_020E9AF0::
 	ldr      r0, [r0, #0x1c]          ; 020E9B24 1c0090e5
 	add      r0, r0, #0xf8            ; 020E9B28 f80080e2
 	add      r0, r0, #0x800           ; 020E9B2C 020b80e2
-	bl       Sub_02089218             ; 020E9B30 b87dfeeb
+	bl       GfxResourceFree          ; 020E9B30 b87dfeeb
 	ldr      r0, [r4]                 ; 020E9B34 000094e5
 	mov      r2, #0                   ; 020E9B38 0020a0e3
 	ldr      r1, [r0, #0x1c]          ; 020E9B3C 1c1090e5

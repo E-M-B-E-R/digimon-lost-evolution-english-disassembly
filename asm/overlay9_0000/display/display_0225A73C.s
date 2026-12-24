@@ -884,7 +884,7 @@ Sub_0225AFC8::
 	add      r1, r4, r1               ; 0225B0BC 011084e0
 	add      r1, r3, r1               ; 0225B0C0 011083e0
 	add      r1, r2, r1               ; 0225B0C4 011082e0
-	bl       Sub_02023F68             ; 0225B0C8 a623f7eb
+	bl       MathSdivSoft             ; 0225B0C8 a623f7eb
 	strh     r0, [r5, #0x1c]          ; 0225B0CC bc01c5e1
 	ldrsh    r0, [r5, #0x1c]          ; 0225B0D0 fc01d5e1
 	cmp      r0, #0                   ; 0225B0D4 000050e3
@@ -1005,7 +1005,7 @@ Sub_0225B168::
 	str      r1, [sp, #0xc]           ; 0225B25C 0c108de5
 	add      r1, r1, r7, lsl #1       ; 0225B260 871081e0
 	str      r1, [sp, #8]             ; 0225B264 08108de5
-	bl       Sub_02023F68             ; 0225B268 3e23f7eb
+	bl       MathSdivSoft             ; 0225B268 3e23f7eb
 	cmp      r5, r0                   ; 0225B26C 000055e1
 	ble      Sub_0225B2B0             ; 0225B270 0e0000da
 	ldr      r0, [sp, #8]             ; 0225B274 08009de5
@@ -1037,7 +1037,7 @@ Sub_0225B2B0::
 	ldr      r1, [sp, #4]             ; 0225B2B8 04109de5
 	add      r1, r1, r8               ; 0225B2BC 081081e0
 	str      r1, [sp]                 ; 0225B2C0 00108de5
-	bl       Sub_02023F68             ; 0225B2C4 2723f7eb
+	bl       MathSdivSoft             ; 0225B2C4 2723f7eb
 	cmp      r5, r0                   ; 0225B2C8 000055e1
 	ldr      r1, [pc, #0x13c]         ; 0225B2CC 3c119fe5
 	ble      Sub_0225B30C             ; 0225B2D0 0d0000da
@@ -1700,7 +1700,7 @@ Sub_0225B9D8::
 	ldr      r6, [sl, #0x54]          ; 0225B9F0 54609ae5
 	mov      r8, r1                   ; 0225B9F4 0180a0e1
 	mov      r1, r6                   ; 0225B9F8 0610a0e1
-	bl       Sub_02023F68             ; 0225B9FC 5921f7eb
+	bl       MathSdivSoft             ; 0225B9FC 5921f7eb
 	ldr      r1, [sl, #0x58]          ; 0225BA00 58109ae5
 	rsb      r5, r0, #0x3c            ; 0225BA04 3c5060e2
 	mul      r0, r1, r4               ; 0225BA08 910400e0
@@ -2108,7 +2108,7 @@ Sub_0225BEB0::
 	mov      r0, #0x3c                ; 0225BEF4 3c00a0e3
 	mul      r0, r5, r0               ; 0225BEF8 950000e0
 	mov      r1, r4                   ; 0225BEFC 0410a0e1
-	bl       Sub_02023F68             ; 0225BF00 1820f7eb
+	bl       MathSdivSoft             ; 0225BF00 1820f7eb
 	rsb      r0, r0, #0x3c            ; 0225BF04 3c0060e2
 	bl       Sub_0225BDB8             ; 0225BF08 aaffffeb
 	pop      {r3, r4, r5, pc}         ; 0225BF0C 3880bde8
@@ -2222,7 +2222,7 @@ Sub_0225C07C::
 	mov      r4, r0                   ; 0225C080 0040a0e1
 	ldr      r0, [r4, #0x74]          ; 0225C084 740094e5
 	add      r0, r0, #0x30            ; 0225C088 300080e2
-	bl       Sub_02089218             ; 0225C08C 61b4f8eb
+	bl       GfxResourceFree          ; 0225C08C 61b4f8eb
 	ldr      r0, [r4, #0x74]          ; 0225C090 740094e5
 	ldr      r0, [r0, #4]             ; 0225C094 040090e5
 	bl       ObjDestroy               ; 0225C098 41a3f8eb
@@ -2739,7 +2739,7 @@ Sub_0225C68C::
 	mov      r0, #0x64                ; 0225C6A4 6400a0e3
 	mul      r0, r1, r0               ; 0225C6A8 910000e0
 	ldr      r1, [r6, #0x64]          ; 0225C6AC 641096e5
-	bl       Sub_02023F68             ; 0225C6B0 2c1ef7eb
+	bl       MathSdivSoft             ; 0225C6B0 2c1ef7eb
 	cmp      r0, #0x3c                ; 0225C6B4 3c0050e3
 	movgt    r4, #0                   ; 0225C6B8 0040a0c3
 	movgt    r5, r4                   ; 0225C6BC 0450a0c1

@@ -298,7 +298,7 @@ Sub_020F3EB4::
 Sub_020F3F00::
 ; General logic (not yet identified)
 ; arm at 0x020F3F00, 0x94 bytes
-; calls: Thunk_0207A3C0, Sub_020F3F94, Sub_02023F68
+; calls: Thunk_0207A3C0, Sub_020F3F94, MathSdivSoft
 ; called from 1 known site(s)
 	.arm
 	bl       Thunk_0207A3C0           ; 020F3F00 2e19feeb
@@ -340,7 +340,7 @@ Sub_020F3F00::
 	add      r0, r0, r1               ; 020F3F84 010080e0
 	add      r0, r0, #1               ; 020F3F88 010080e2
 .loc_020F3F8C:
-	bl       Sub_02023F68             ; 020F3F8C f5bffceb
+	bl       MathSdivSoft             ; 020F3F8C f5bffceb
 	str      r1, [r4]                 ; 020F3F90 001084e5
 
 
@@ -547,7 +547,7 @@ Sub_020F41F0::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020F41F0, 0x7F4 bytes
-; calls: Sub_020E01AC, Sub_020DFF58, Sub_020F41F0, Sub_020F4CD0, Sub_020F4C2C, Thunk_020F28BC, Sub_020F4D68, Sub_02079920 ...
+; calls: Sub_020E01AC, Sub_020DFF58, Sub_020F41F0, Sub_020F4CD0, Sub_020F4C2C, Thunk_020F28BC, Sub_020F4D68, ScreenEffectIsIdle ...
 ; called from 1 known site(s)
 	.arm
 	add      r1, sb, #6               ; 020F41F0 061089e2
@@ -598,7 +598,7 @@ Sub_020F41F0::
 	str      r0, [r8, #0x34]          ; 020F42A0 340088e5
 .loc_020F42A4:
 	mov      r0, #3                   ; 020F42A4 0300a0e3
-	bl       Sub_02079920             ; 020F42A8 9c15feeb
+	bl       ScreenEffectIsIdle       ; 020F42A8 9c15feeb
 	cmp      r0, #0                   ; 020F42AC 000050e3
 	beq      .loc_020F4948            ; 020F42B0 a401000a
 	ldr      r0, [pc, #0x708]         ; 020F42B4 08079fe5
@@ -696,7 +696,7 @@ Sub_020F41F0::
 	bl       MsgGetString             ; 020F4404 18c5feeb
 	str      r0, [sp, #0x1c]          ; 020F4408 1c008de5
 	mov      r0, r7                   ; 020F440C 0700a0e1
-	bl       Sub_02106474             ; 020F4410 174800eb
+	bl       MsgGetStringBank7        ; 020F4410 174800eb
 	str      r0, [sp, #0x20]          ; 020F4414 20008de5
 	ldrsb    r0, [r8, #0x64]          ; 020F4418 d406d8e1
 	cmp      r0, #0                   ; 020F441C 000050e3
@@ -774,12 +774,12 @@ Sub_020F41F0::
 	mov      r2, r7                   ; 020F452C 0720a0e1
 	mov      r1, r0                   ; 020F4530 0010a0e1
 	sub      r3, r2, #1               ; 020F4534 013042e2
-	bl       Sub_020797EC             ; 020F4538 ab14feeb
+	bl       ScreenEffectStart        ; 020F4538 ab14feeb
 	sub      r0, r6, #0x14            ; 020F453C 140046e2
 	b        .loc_020F4834            ; 020F4540 bb0000ea
 .loc_020F4544:
 	mov      r0, sl                   ; 020F4544 0a00a0e1
-	bl       Sub_02079920             ; 020F4548 f414feeb
+	bl       ScreenEffectIsIdle       ; 020F4548 f414feeb
 	cmp      r0, #0                   ; 020F454C 000050e3
 	beq      .loc_020F4948            ; 020F4550 fc00000a
 	bl       Sub_020F2920             ; 020F4554 f1f8ffeb
@@ -798,12 +798,12 @@ Sub_020F41F0::
 	mov      r2, r1                   ; 020F4584 0120a0e1
 	sub      r3, r1, #1               ; 020F4588 013041e2
 	mov      r0, sl                   ; 020F458C 0a00a0e1
-	bl       Sub_020797EC             ; 020F4590 9514feeb
+	bl       ScreenEffectStart        ; 020F4590 9514feeb
 	str      r6, [r8, #0x34]          ; 020F4594 346088e5
 	b        .loc_020F4948            ; 020F4598 ea0000ea
 .loc_020F459C:
 	mov      r0, sl                   ; 020F459C 0a00a0e1
-	bl       Sub_02079920             ; 020F45A0 de14feeb
+	bl       ScreenEffectIsIdle       ; 020F45A0 de14feeb
 	cmp      r0, #0                   ; 020F45A4 000050e3
 	beq      .loc_020F4948            ; 020F45A8 e600000a
 	add      r0, r6, #0x46            ; 020F45AC 460086e2
@@ -857,13 +857,13 @@ Sub_020F41F0::
 	b        .loc_020F4684            ; 020F4660 070000ea
 .loc_020F4664:
 	mov      r0, r7                   ; 020F4664 0700a0e1
-	bl       Sub_02106474             ; 020F4668 814700eb
+	bl       MsgGetStringBank7        ; 020F4668 814700eb
 	mov      r4, r0                   ; 020F466C 0040a0e1
 	mov      r0, r7                   ; 020F4670 0700a0e1
-	bl       Sub_02106474             ; 020F4674 7e4700eb
+	bl       MsgGetStringBank7        ; 020F4674 7e4700eb
 	str      r0, [sp, #0x10]          ; 020F4678 10008de5
 	mov      r0, r7                   ; 020F467C 0700a0e1
-	bl       Sub_02106474             ; 020F4680 7b4700eb
+	bl       MsgGetStringBank7        ; 020F4680 7b4700eb
 .loc_020F4684:
 	str      r0, [sp, #0x14]          ; 020F4684 14008de5
 	ldr      r1, [sp, #0x9c]          ; 020F4688 9c109de5
@@ -950,13 +950,13 @@ Sub_020F41F0::
 	b        .loc_020F47D4            ; 020F47B0 070000ea
 .loc_020F47B4:
 	mov      r0, r7                   ; 020F47B4 0700a0e1
-	bl       Sub_02106474             ; 020F47B8 2d4700eb
+	bl       MsgGetStringBank7        ; 020F47B8 2d4700eb
 	mov      r4, r0                   ; 020F47BC 0040a0e1
 	mov      r0, r7                   ; 020F47C0 0700a0e1
-	bl       Sub_02106474             ; 020F47C4 2a4700eb
+	bl       MsgGetStringBank7        ; 020F47C4 2a4700eb
 	str      r0, [sp, #4]             ; 020F47C8 04008de5
 	mov      r0, r7                   ; 020F47CC 0700a0e1
-	bl       Sub_02106474             ; 020F47D0 274700eb
+	bl       MsgGetStringBank7        ; 020F47D0 274700eb
 .loc_020F47D4:
 	str      r0, [sp, #8]             ; 020F47D4 08008de5
 	ldr      r1, [sp, #0x50]          ; 020F47D8 50109de5
@@ -991,12 +991,12 @@ Sub_020F41F0::
 	mov      r2, r7                   ; 020F4840 0720a0e1
 	mov      r1, r0                   ; 020F4844 0010a0e1
 	sub      r3, r2, #1               ; 020F4848 013042e2
-	bl       Sub_020797EC             ; 020F484C e613feeb
+	bl       ScreenEffectStart        ; 020F484C e613feeb
 	add      r0, r5, #0xa             ; 020F4850 0a0085e2
 	b        .loc_020F4834            ; 020F4854 f6ffffea
 .loc_020F4858:
 	mov      r0, sl                   ; 020F4858 0a00a0e1
-	bl       Sub_02079920             ; 020F485C 2f14feeb
+	bl       ScreenEffectIsIdle       ; 020F485C 2f14feeb
 	cmp      r0, #0                   ; 020F4860 000050e3
 	beq      .loc_020F4948            ; 020F4864 3700000a
 	bl       Sub_020F6BC0             ; 020F4868 d40800eb
@@ -1012,7 +1012,7 @@ Sub_020F41F0::
 	mov      r2, r1                   ; 020F488C 0120a0e1
 	sub      r3, r1, #1               ; 020F4890 013041e2
 	mov      r0, sl                   ; 020F4894 0a00a0e1
-	bl       Sub_020797EC             ; 020F4898 d313feeb
+	bl       ScreenEffectStart        ; 020F4898 d313feeb
 .loc_020F489C:
 	mov      r0, #0x3e8               ; 020F489C fa0fa0e3
 	b        .loc_020F4834            ; 020F48A0 e3ffffea

@@ -573,12 +573,12 @@ Sub_0223BF1A::
 	str      r0, [sp, #0x60]          ; 0223C026 1890
 	ldr      r0, [sp, #0xc]           ; 0223C028 0398
 	lsls     r1, r1, #2               ; 0223C02A 8900
-	blx      Sub_02023F68             ; 0223C02C e7f59cef
+	blx      MathSdivSoft             ; 0223C02C e7f59cef
 	str      r0, [sp, #0x14]          ; 0223C030 0590
 	movs     r1, #0xfa                ; 0223C032 fa21
 	ldr      r0, [sp, #0xc]           ; 0223C034 0398
 	lsls     r1, r1, #2               ; 0223C036 8900
-	blx      Sub_02023F68             ; 0223C038 e7f596ef
+	blx      MathSdivSoft             ; 0223C038 e7f596ef
 	movs     r0, #0xfa                ; 0223C03C fa20
 	lsls     r0, r0, #2               ; 0223C03E 8000
 	muls     r0, r1, r0               ; 0223C040 4843
@@ -4383,7 +4383,7 @@ Sub_0223DB34::
 	asrs     r4, r1, #1               ; 0223DB3E 4c10
 	adds     r1, r6, #0               ; 0223DB40 311c
 	adds     r7, r3, #0               ; 0223DB42 1f1c
-	blx      Sub_02023F68             ; 0223DB44 e6f510ea
+	blx      MathSdivSoft             ; 0223DB44 e6f510ea
 	movs     r0, #0                   ; 0223DB48 0020
 	cmp      r4, #0                   ; 0223DB4A 002c
 	ble      Sub_0223DB66             ; 0223DB4C 0bdd

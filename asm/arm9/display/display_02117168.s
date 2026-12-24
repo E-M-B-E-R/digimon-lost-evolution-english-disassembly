@@ -7,7 +7,7 @@
 Sub_02117168::
 ; General logic (not yet identified)
 ; arm at 0x02117168, 0x148 bytes
-; calls: TaskGetCurrent, Sub_0207EC24, Sub_020797EC, Sub_02111110, Sub_02111140, Sub_021111B0, Sub_02111304, Sub_020AD398 ...
+; calls: TaskGetCurrent, Sub_0207EC24, ScreenEffectStart, Sub_02111110, Sub_02111140, Sub_021111B0, Sub_02111304, Sub_020AD398 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02117168 f8402de9
@@ -46,7 +46,7 @@ Sub_02117168::
 	mov      r1, r5                   ; 021171DC 0510a0e1
 	mov      r2, r5                   ; 021171E0 0520a0e1
 	mov      r3, r5                   ; 021171E4 0530a0e1
-	bl       Sub_020797EC             ; 021171E8 7f89fdeb
+	bl       ScreenEffectStart        ; 021171E8 7f89fdeb
 	bl       #0x226adf8               ; 021171EC 014f05eb
 	mov      r0, #0x3e8               ; 021171F0 fa0fa0e3
 	str      r0, [r4, #0x1c]          ; 021171F4 1c0084e5
@@ -81,7 +81,7 @@ Sub_02117168::
 	mov      r2, r6                   ; 02117258 0620a0e1
 	mov      r3, r6                   ; 0211725C 0630a0e1
 	mov      r1, #1                   ; 02117260 0110a0e3
-	bl       Sub_020797EC             ; 02117264 6089fdeb
+	bl       ScreenEffectStart        ; 02117264 6089fdeb
 	mov      r0, r7                   ; 02117268 0700a0e1
 	mov      r1, r6                   ; 0211726C 0610a0e1
 	bl       Sub_0207EC24             ; 02117270 6b9efdeb

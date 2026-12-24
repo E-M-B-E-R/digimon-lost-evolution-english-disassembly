@@ -75,12 +75,12 @@ Sub_0210F814::
 Sub_0210F878::
 ; Uses multiply instructions
 ; arm at 0x0210F878, 0x90 bytes
-; calls: Sub_02089218, Sub_0210F878, AllocCountDec, HeapFree, Sub_0207B7B0, GfxDrawClipped, ResourceRefRelease
+; calls: GfxResourceFree, Sub_0210F878, AllocCountDec, HeapFree, Sub_0207B7B0, GfxDrawClipped, ResourceRefRelease
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4, #4]             ; 0210F878 040094e5
 	mla      r0, r7, r6, r0           ; 0210F87C 970620e0
-	bl       Sub_02089218             ; 0210F880 64e6fdeb
+	bl       GfxResourceFree          ; 0210F880 64e6fdeb
 	add      r7, r7, #1               ; 0210F884 017087e2
 	cmp      r7, #6                   ; 0210F888 060057e3
 	blt      Sub_0210F878             ; 0210F88C f9ffffba
@@ -997,7 +997,7 @@ Sub_02110394::
 Sub_02110460::
 ; General logic (not yet identified)
 ; arm at 0x02110460, 0x94 bytes
-; calls: Sub_020892D0, Sub_02089218, GfxDrawClipped, ResourceRefRelease, AllocCountDec, HeapFree
+; calls: Sub_020892D0, GfxResourceFree, GfxDrawClipped, ResourceRefRelease, AllocCountDec, HeapFree
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 02110460 18402de9
@@ -1008,7 +1008,7 @@ Sub_02110460::
 	bl       Sub_020892D0             ; 02110474 95e3fdeb
 	ldr      r0, [r4]                 ; 02110478 000094e5
 	ldr      r0, [r0, #0x1c]          ; 0211047C 1c0090e5
-	bl       Sub_02089218             ; 02110480 64e3fdeb
+	bl       GfxResourceFree          ; 02110480 64e3fdeb
 	mov      r0, #0                   ; 02110484 0000a0e3
 	mov      r1, #0x20                ; 02110488 2010a0e3
 	str      r1, [sp]                 ; 0211048C 00108de5
@@ -1492,7 +1492,7 @@ Sub_021108E8::
 Sub_02110AF4::
 ; Uses multiply instructions
 ; arm at 0x02110AF4, 0xAC bytes
-; calls: GfxDrawClipped, Sub_02089218, AllocCountDec, HeapFree, ResourceRefRelease
+; calls: GfxDrawClipped, GfxResourceFree, AllocCountDec, HeapFree, ResourceRefRelease
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 02110AF4 18402de9
@@ -1524,7 +1524,7 @@ Sub_02110AF4::
 	ldm      r4, {r0, r1}             ; 02110B4C 030094e8
 	bl       GfxDrawClipped           ; 02110B50 67b2fdeb
 	add      r0, r4, #0x14            ; 02110B54 140084e2
-	bl       Sub_02089218             ; 02110B58 aee1fdeb
+	bl       GfxResourceFree          ; 02110B58 aee1fdeb
 	cmp      r4, #0                   ; 02110B5C 000054e3
 	beq      .loc_02110B68            ; 02110B60 0000000a
 	bl       AllocCountDec            ; 02110B64 71a5fdeb
@@ -1730,7 +1730,7 @@ Sub_02110CD0::
 Sub_02110D94::
 ; General logic (not yet identified)
 ; arm at 0x02110D94, 0xD8 bytes
-; calls: Sub_02111110, Sub_02111140, Sub_02106474, Sub_021111B0, Thunk_021111A0
+; calls: Sub_02111110, Sub_02111140, MsgGetStringBank7, Sub_021111B0, Thunk_021111A0
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02110D94 38402de9
@@ -1744,7 +1744,7 @@ Sub_02110D94::
 	add      r0, r5, #0x38            ; 02110DB4 380085e2
 	bl       Sub_02111140             ; 02110DB8 e00000eb
 	mov      r0, #0x28                ; 02110DBC 2800a0e3
-	bl       Sub_02106474             ; 02110DC0 abd5ffeb
+	bl       MsgGetStringBank7        ; 02110DC0 abd5ffeb
 	str      r0, [sp]                 ; 02110DC4 00008de5
 	ldr      r0, [r5, #0x2c]          ; 02110DC8 2c0095e5
 	ldr      r1, [r5, #0x30]          ; 02110DCC 301095e5
@@ -1763,7 +1763,7 @@ Sub_02110D94::
 	bl       Sub_02111140             ; 02110DFC cf0000eb
 	mov      r4, #0x29                ; 02110E00 2940a0e3
 	mov      r0, r4                   ; 02110E04 0400a0e1
-	bl       Sub_02106474             ; 02110E08 99d5ffeb
+	bl       MsgGetStringBank7        ; 02110E08 99d5ffeb
 	str      r0, [sp]                 ; 02110E0C 00008de5
 	ldr      r0, [r5, #0x2c]          ; 02110E10 2c0095e5
 	ldr      r1, [r5, #0x30]          ; 02110E14 301095e5
@@ -1781,7 +1781,7 @@ Sub_02110D94::
 	mov      r0, r4                   ; 02110E40 0400a0e1
 	bl       Thunk_021111A0           ; 02110E44 d50000eb
 	mov      r0, #0x2a                ; 02110E48 2a00a0e3
-	bl       Sub_02106474             ; 02110E4C 88d5ffeb
+	bl       MsgGetStringBank7        ; 02110E4C 88d5ffeb
 	str      r0, [sp]                 ; 02110E50 00008de5
 	ldr      r0, [r5, #0x2c]          ; 02110E54 2c0095e5
 	ldr      r1, [r5, #0x30]          ; 02110E58 301095e5

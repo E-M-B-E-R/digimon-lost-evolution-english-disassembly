@@ -170,7 +170,7 @@ Sub_0204A238::
 Sub_0204A458::
 ; General logic (not yet identified)
 ; arm at 0x0204A458, 0x2C bytes
-; calls: Thunk_02033BF0, Sub_0204A4B0
+; calls: ArrayGetCount, Sub_0204A4B0
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0204A458 70402de9
@@ -181,7 +181,7 @@ Sub_0204A458::
 	moveq    r0, #0                   ; 0204A46C 0000a003
 	popeq    {r4, r5, r6, pc}         ; 0204A470 7080bd08
 	mov      r5, #0                   ; 0204A474 0050a0e3
-	bl       Thunk_02033BF0           ; 0204A478 dca5ffeb
+	bl       ArrayGetCount            ; 0204A478 dca5ffeb
 	cmp      r0, #0                   ; 0204A47C 000050e3
 	ble      Sub_0204A4B0             ; 0204A480 0a0000da
 
@@ -189,18 +189,18 @@ Sub_0204A458::
 Sub_0204A484::
 ; General logic (not yet identified)
 ; arm at 0x0204A484, 0x2C bytes
-; calls: Sub_02033BF8, Thunk_02033BF0, Sub_0204A484
+; calls: ArrayGetElement, ArrayGetCount, Sub_0204A484
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4]                 ; 0204A484 000094e5
 	mov      r1, r5                   ; 0204A488 0510a0e1
-	bl       Sub_02033BF8             ; 0204A48C d9a5ffeb
+	bl       ArrayGetElement          ; 0204A48C d9a5ffeb
 	ldr      r1, [r0, #8]             ; 0204A490 081090e5
 	cmp      r1, r6                   ; 0204A494 060051e1
 	popeq    {r4, r5, r6, pc}         ; 0204A498 7080bd08
 	ldr      r0, [r4]                 ; 0204A49C 000094e5
 	add      r5, r5, #1               ; 0204A4A0 015085e2
-	bl       Thunk_02033BF0           ; 0204A4A4 d1a5ffeb
+	bl       ArrayGetCount            ; 0204A4A4 d1a5ffeb
 	cmp      r5, r0                   ; 0204A4A8 000055e1
 	blt      Sub_0204A484             ; 0204A4AC f4ffffba
 
@@ -218,7 +218,7 @@ Sub_0204A4B0::
 Sub_0204A4BC::
 ; General logic (not yet identified)
 ; arm at 0x0204A4BC, 0x90 bytes
-; calls: Sub_02033B54, Sub_02033C24, Thunk_02033BF0, Sub_02033BF8
+; calls: Sub_02033B54, Sub_02033C24, ArrayGetCount, ArrayGetElement
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 0204A4BC 78402de9
@@ -250,11 +250,11 @@ Sub_0204A4BC::
 	add      r1, sp, #0               ; 0204A520 00108de2
 	bl       Sub_02033C24             ; 0204A524 bea5ffeb
 	mov      r0, r6                   ; 0204A528 0600a0e1
-	bl       Thunk_02033BF0           ; 0204A52C afa5ffeb
+	bl       ArrayGetCount            ; 0204A52C afa5ffeb
 	mov      r1, r0                   ; 0204A530 0010a0e1
 	mov      r0, r5                   ; 0204A534 0500a0e1
 	sub      r1, r1, #1               ; 0204A538 011041e2
-	bl       Sub_02033BF8             ; 0204A53C ada5ffeb
+	bl       ArrayGetElement          ; 0204A53C ada5ffeb
 	add      sp, sp, #0x54            ; 0204A540 54d08de2
 	pop      {r3, r4, r5, r6, pc}     ; 0204A544 7880bde8
 	.word    0x02164AD8          ; 0204A548
@@ -263,7 +263,7 @@ Sub_0204A4BC::
 Sub_0204A54C::
 ; General logic (not yet identified)
 ; arm at 0x0204A54C, 0x20 bytes
-; calls: Thunk_02033BF0
+; calls: ArrayGetCount
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0204A54C 70402de9
@@ -271,7 +271,7 @@ Sub_0204A54C::
 	mov      r6, r0                   ; 0204A554 0060a0e1
 	ldr      r0, [r4]                 ; 0204A558 000094e5
 	mov      r5, #0                   ; 0204A55C 0050a0e3
-	bl       Thunk_02033BF0           ; 0204A560 a2a5ffeb
+	bl       ArrayGetCount            ; 0204A560 a2a5ffeb
 	cmp      r0, #0                   ; 0204A564 000050e3
 	pople    {r4, r5, r6, pc}         ; 0204A568 7080bdd8
 
@@ -279,12 +279,12 @@ Sub_0204A54C::
 Sub_0204A56C::
 ; General logic (not yet identified)
 ; arm at 0x0204A56C, 0x44 bytes
-; calls: Sub_02033BF8, Thunk_02033D14, Thunk_02033BF0, Sub_0204A56C
+; calls: ArrayGetElement, Thunk_02033D14, ArrayGetCount, Sub_0204A56C
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4]                 ; 0204A56C 000094e5
 	mov      r1, r5                   ; 0204A570 0510a0e1
-	bl       Sub_02033BF8             ; 0204A574 9fa5ffeb
+	bl       ArrayGetElement          ; 0204A574 9fa5ffeb
 	cmp      r6, r0                   ; 0204A578 000056e1
 	bne      .loc_0204A594            ; 0204A57C 0400001a
 	ldr      r0, [pc, #0x24]          ; 0204A580 24009fe5
@@ -295,7 +295,7 @@ Sub_0204A56C::
 .loc_0204A594:
 	ldr      r0, [r4]                 ; 0204A594 000094e5
 	add      r5, r5, #1               ; 0204A598 015085e2
-	bl       Thunk_02033BF0           ; 0204A59C 93a5ffeb
+	bl       ArrayGetCount            ; 0204A59C 93a5ffeb
 	cmp      r5, r0                   ; 0204A5A0 000055e1
 	blt      Sub_0204A56C             ; 0204A5A4 f0ffffba
 	pop      {r4, r5, r6, pc}         ; 0204A5A8 7080bde8

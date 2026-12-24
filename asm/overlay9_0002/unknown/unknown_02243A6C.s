@@ -2536,12 +2536,12 @@ Sub_02245920::
 	add      r0, r0, #0x1ac           ; 022459BC 6b0f80e2
 	add      r0, r0, sb               ; 022459C0 090080e0
 	mov      r1, r7                   ; 022459C4 0710a0e1
-	bl       Sub_020CA964             ; 022459C8 e513faeb
+	bl       UiObjSetFlag2            ; 022459C8 e513faeb
 	ldr      r0, [r4]                 ; 022459CC 000094e5
 	mov      r1, r7                   ; 022459D0 0710a0e1
 	add      r0, r0, #0x1b0           ; 022459D4 1b0e80e2
 	add      r0, r0, sb               ; 022459D8 090080e0
-	bl       Sub_020CA964             ; 022459DC e013faeb
+	bl       UiObjSetFlag2            ; 022459DC e013faeb
 	b        Sub_02245B2C             ; 022459E0 510000ea
 
 
@@ -2553,12 +2553,12 @@ Sub_022459E4::
 	add      r0, r0, #0x1ac           ; 022459E4 6b0f80e2
 	add      r0, r0, sb               ; 022459E8 090080e0
 	mov      r1, r5                   ; 022459EC 0510a0e1
-	bl       Sub_020CA964             ; 022459F0 db13faeb
+	bl       UiObjSetFlag2            ; 022459F0 db13faeb
 	ldr      r0, [r4]                 ; 022459F4 000094e5
 	mov      r1, r5                   ; 022459F8 0510a0e1
 	add      r0, r0, #0x1b0           ; 022459FC 1b0e80e2
 	add      r0, r0, sb               ; 02245A00 090080e0
-	bl       Sub_020CA964             ; 02245A04 d613faeb
+	bl       UiObjSetFlag2            ; 02245A04 d613faeb
 	ldr      r0, [r4]                 ; 02245A08 000094e5
 	add      r0, r0, sb               ; 02245A0C 090080e0
 	add      r0, r0, #0x100           ; 02245A10 010c80e2
@@ -2869,7 +2869,7 @@ Sub_02245D68::
 	bl       Sub_020892D0             ; 02245D9C 4b0df9eb
 	ldr      r0, [r4]                 ; 02245DA0 000094e5
 	add      r0, r0, #0xb20           ; 02245DA4 b20e80e2
-	bl       Sub_02089218             ; 02245DA8 1a0df9eb
+	bl       GfxResourceFree          ; 02245DA8 1a0df9eb
 	ldr      r0, [r4]                 ; 02245DAC 000094e5
 	strb     r5, [r0, #0xbbc]         ; 02245DB0 bc5bc0e5
 	pop      {r3, r4, r5, pc}         ; 02245DB4 3880bde8
@@ -4025,7 +4025,7 @@ Sub_02246E84::
 	ldr      r0, [r5]                 ; 02246EC0 000095e5
 	add      r0, r0, #0x274           ; 02246EC4 9d0f80e2
 	add      r0, r0, #0x800           ; 02246EC8 020b80e2
-	bl       Sub_02089218             ; 02246ECC d108f9eb
+	bl       GfxResourceFree          ; 02246ECC d108f9eb
 	mov      r4, #0                   ; 02246ED0 0040a0e3
 	mov      r0, #0x40                ; 02246ED4 4000a0e3
 	str      r0, [sp]                 ; 02246ED8 00008de5

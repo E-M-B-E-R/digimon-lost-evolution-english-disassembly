@@ -55,7 +55,7 @@ WHStateOutStartScan::
 	beq      .loc_02264AD4            ; 02264AC4 0200000a
 	ldr      r0, [pc, #0x204]         ; 02264AC8 04029fe5
 	mov      r1, #0x400               ; 02264ACC 011ba0e3
-	bl       CacheMpu_0200611C        ; 02264AD0 9185f6eb
+	bl       DcacheInvalidateRange    ; 02264AD0 9185f6eb
 .loc_02264AD4:
 	mov      r8, #0                   ; 02264AD4 0080a0e3
 	str      r8, [sp, #0xc]           ; 02264AD8 0c808de5

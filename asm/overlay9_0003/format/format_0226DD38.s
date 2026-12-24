@@ -219,12 +219,12 @@ NetStepWlB::
 	mov      r0, #3                   ; 0226DFE4 0300a0e3
 	mov      r1, r5                   ; 0226DFE8 0510a0e1
 	mov      r2, r5                   ; 0226DFEC 0520a0e1
-	bl       Sub_020797EC             ; 0226DFF0 fd2df8eb
+	bl       ScreenEffectStart        ; 0226DFF0 fd2df8eb
 	mov      r0, #0xa                 ; 0226DFF4 0a00a0e3
 	b        .loc_0226E2E0            ; 0226DFF8 b80000ea
 .loc_0226DFFC:
 	mov      r0, r7                   ; 0226DFFC 0700a0e1
-	bl       Sub_02079920             ; 0226E000 462ef8eb
+	bl       ScreenEffectIsIdle       ; 0226E000 462ef8eb
 	cmp      r0, #0                   ; 0226E004 000050e3
 	beq      .loc_0226E2E4            ; 0226E008 b500000a
 	ldr      r0, [sl, #0x50]          ; 0226E00C 50009ae5
@@ -390,12 +390,12 @@ NetStepWlB::
 	mov      r2, fp                   ; 0226E244 0b20a0e1
 	sub      r3, r1, #2               ; 0226E248 023041e2
 	mov      r0, r7                   ; 0226E24C 0700a0e1
-	bl       Sub_020797EC             ; 0226E250 652df8eb
+	bl       ScreenEffectStart        ; 0226E250 652df8eb
 	str      r5, [sl, #0x1c]          ; 0226E254 1c508ae5
 	b        .loc_0226E2E4            ; 0226E258 210000ea
 .loc_0226E25C:
 	mov      r0, r7                   ; 0226E25C 0700a0e1
-	bl       Sub_02079920             ; 0226E260 ae2df8eb
+	bl       ScreenEffectIsIdle       ; 0226E260 ae2df8eb
 	cmp      r0, #0                   ; 0226E264 000050e3
 	beq      .loc_0226E2E4            ; 0226E268 1d00000a
 	ldr      r0, [sl, #0x44]          ; 0226E26C 44009ae5
@@ -428,7 +428,7 @@ NetSub_0226E284::
 	mov      r0, fp                   ; 0226E2B4 0b00a0e1
 	bl       Thunk_021111A0           ; 0226E2B8 b88bfaeb
 	mov      r0, #0x2a                ; 0226E2BC 2a00a0e3
-	bl       Sub_02106474             ; 0226E2C0 6b60faeb
+	bl       MsgGetStringBank7        ; 0226E2C0 6b60faeb
 	str      r0, [sp]                 ; 0226E2C4 00008de5
 	mov      r0, fp                   ; 0226E2C8 0b00a0e1
 	mov      r1, fp                   ; 0226E2CC 0b10a0e1

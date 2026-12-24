@@ -7,7 +7,7 @@
 ScriptOp078WaitActorIdle::
 ; General logic (not yet identified)
 ; arm at 0x0209F224, 0x54 bytes
-; calls: ScriptGetContext, ScriptReadArg, ActorExists, ActorIsIdle, Sub_0209CB10
+; calls: ScriptGetContext, ScriptReadArg, ActorExists, ActorIsIdle, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0209F224 70402de9
@@ -29,7 +29,7 @@ ScriptOp078WaitActorIdle::
 	ldr      r0, [r6, #0x54]          ; 0209F264 540096e5
 	sub      r0, r0, #0xc             ; 0209F268 0c0040e2
 	str      r0, [r6, #0x54]          ; 0209F26C 540086e5
-	bl       Sub_0209CB10             ; 0209F270 26f6ffeb
+	bl       ScriptClearRunFlag       ; 0209F270 26f6ffeb
 	pop      {r4, r5, r6, pc}         ; 0209F274 7080bde8
 
 
@@ -62,7 +62,7 @@ ScriptOp079ActorSetFrame::
 ScriptOp080::
 ; General logic (not yet identified)
 ; arm at 0x0209F2BC, 0x3C bytes
-; calls: ScriptGetContext, ScriptReadArg, ScriptSub_020AB548, Sub_0209CB10
+; calls: ScriptGetContext, ScriptReadArg, ScriptSub_020AB548, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0209F2BC 38402de9
@@ -78,7 +78,7 @@ ScriptOp080::
 	ldr      r0, [r5, #0x54]          ; 0209F2E4 540095e5
 	sub      r0, r0, #0xc             ; 0209F2E8 0c0040e2
 	str      r0, [r5, #0x54]          ; 0209F2EC 540085e5
-	bl       Sub_0209CB10             ; 0209F2F0 06f6ffeb
+	bl       ScriptClearRunFlag       ; 0209F2F0 06f6ffeb
 	pop      {r3, r4, r5, pc}         ; 0209F2F4 3880bde8
 
 
@@ -103,7 +103,7 @@ ScriptOp081::
 ScriptOp082::
 ; General logic (not yet identified)
 ; arm at 0x0209F320, 0x38 bytes
-; calls: ScriptReadArg, ScriptSub_020AB750, ScriptGetContext, Sub_0209CB10
+; calls: ScriptReadArg, ScriptSub_020AB750, ScriptGetContext, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0209F320 10402de9
@@ -118,7 +118,7 @@ ScriptOp082::
 	ldr      r1, [r0, #0x54]          ; 0209F344 541090e5
 	sub      r1, r1, #0xc             ; 0209F348 0c1041e2
 	str      r1, [r0, #0x54]          ; 0209F34C 541080e5
-	bl       Sub_0209CB10             ; 0209F350 eef5ffeb
+	bl       ScriptClearRunFlag       ; 0209F350 eef5ffeb
 	pop      {r4, pc}                 ; 0209F354 1080bde8
 
 
@@ -170,7 +170,7 @@ ScriptOp178::
 ScriptOp179::
 ; General logic (not yet identified)
 ; arm at 0x0209F3CC, 0x3C bytes
-; calls: ScriptReadArg, ScriptSub_020AB8C8, ScriptGetContext, Sub_0209CB10
+; calls: ScriptReadArg, ScriptSub_020AB8C8, ScriptGetContext, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0209F3CC 10402de9
@@ -186,7 +186,7 @@ ScriptOp179::
 	ldr      r1, [r0, #0x54]          ; 0209F3F4 541090e5
 	sub      r1, r1, #0xc             ; 0209F3F8 0c1041e2
 	str      r1, [r0, #0x54]          ; 0209F3FC 541080e5
-	bl       Sub_0209CB10             ; 0209F400 c2f5ffeb
+	bl       ScriptClearRunFlag       ; 0209F400 c2f5ffeb
 	pop      {r4, pc}                 ; 0209F404 1080bde8
 
 
@@ -282,26 +282,26 @@ ScriptOp086ScreenFade::
 ScriptOp087WaitFade::
 ; General logic (not yet identified)
 ; arm at 0x0209F50C, 0x2C bytes
-; calls: ScriptReadArg, Sub_02079920, ScriptGetContext, Sub_0209CB10
+; calls: ScriptReadArg, ScreenEffectIsIdle, ScriptGetContext, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0209F50C 08402de9
 	bl       ScriptReadArg            ; 0209F510 6bf5ffeb
-	bl       Sub_02079920             ; 0209F514 0169ffeb
+	bl       ScreenEffectIsIdle       ; 0209F514 0169ffeb
 	cmp      r0, #0                   ; 0209F518 000050e3
 	popne    {r3, pc}                 ; 0209F51C 0880bd18
 	bl       ScriptGetContext         ; 0209F520 76f5ffeb
 	ldr      r1, [r0, #0x54]          ; 0209F524 541090e5
 	sub      r1, r1, #8               ; 0209F528 081041e2
 	str      r1, [r0, #0x54]          ; 0209F52C 541080e5
-	bl       Sub_0209CB10             ; 0209F530 76f5ffeb
+	bl       ScriptClearRunFlag       ; 0209F530 76f5ffeb
 	pop      {r3, pc}                 ; 0209F534 0880bde8
 
 
 ScriptOp088::
 ; General logic (not yet identified)
 ; arm at 0x0209F538, 0x88 bytes
-; calls: ScriptReadArg, Sub_020797EC, Sub_0207FE3C
+; calls: ScriptReadArg, ScreenEffectStart, Sub_0207FE3C
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0209F538 38402de9
@@ -320,7 +320,7 @@ ScriptOp088::
 	mov      r2, r0                   ; 0209F568 0020a0e1
 	mov      r3, r0                   ; 0209F56C 0030a0e1
 	mov      r1, #1                   ; 0209F570 0110a0e3
-	bl       Sub_020797EC             ; 0209F574 9c68ffeb
+	bl       ScreenEffectStart        ; 0209F574 9c68ffeb
 .loc_0209F578:
 	mov      r1, r5                   ; 0209F578 0510a0e1
 	mov      r0, #0                   ; 0209F57C 0000a0e3
@@ -337,7 +337,7 @@ ScriptOp088::
 	mov      r2, #0                   ; 0209F5A0 0020a0e3
 	mov      r1, r0                   ; 0209F5A4 0010a0e1
 	mov      r3, r2                   ; 0209F5A8 0230a0e1
-	bl       Sub_020797EC             ; 0209F5AC 8e68ffeb
+	bl       ScreenEffectStart        ; 0209F5AC 8e68ffeb
 .loc_0209F5B0:
 	mov      r1, r5                   ; 0209F5B0 0510a0e1
 	mov      r0, #1                   ; 0209F5B4 0100a0e3
@@ -619,7 +619,7 @@ ScriptOp090TextboxOpen::
 Sub_0209F984::
 ; General logic (not yet identified)
 ; arm at 0x0209F984, 0x20 bytes
-; calls: ScriptGetContext, ScriptReadArg, Sub_0209FB48, Sub_0209CB10
+; calls: ScriptGetContext, ScriptReadArg, Sub_0209FB48, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0209F984 10402de9
@@ -628,14 +628,14 @@ Sub_0209F984::
 	bl       ScriptReadArg            ; 0209F990 4bf4ffeb
 	ldr      r0, [r4, #0xb8]          ; 0209F994 b80094e5
 	bl       Sub_0209FB48             ; 0209F998 6a0000eb
-	bl       Sub_0209CB10             ; 0209F99C 5bf4ffeb
+	bl       ScriptClearRunFlag       ; 0209F99C 5bf4ffeb
 	pop      {r4, pc}                 ; 0209F9A0 1080bde8
 
 
 ScriptOp092TextboxClose::
 ; General logic (not yet identified)
 ; arm at 0x0209F9A4, 0x50 bytes
-; calls: ScriptGetContext, Sub_0209F9F4, AllocCountDec, HeapFree, Sub_0209CB10
+; calls: ScriptGetContext, Sub_0209F9F4, AllocCountDec, HeapFree, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0209F9A4 38402de9
@@ -656,7 +656,7 @@ ScriptOp092TextboxClose::
 	bl       HeapFree                 ; 0209F9DC 4623feeb
 	mov      r0, #0                   ; 0209F9E0 0000a0e3
 	str      r0, [r4, #0xb8]          ; 0209F9E4 b80084e5
-	bl       Sub_0209CB10             ; 0209F9E8 48f4ffeb
+	bl       ScriptClearRunFlag       ; 0209F9E8 48f4ffeb
 	pop      {r3, r4, r5, pc}         ; 0209F9EC 3880bde8
 	.word    0x02173614          ; 0209F9F0
 
@@ -664,7 +664,7 @@ ScriptOp092TextboxClose::
 Sub_0209F9F4::
 ; General logic (not yet identified)
 ; arm at 0x0209F9F4, 0x154 bytes
-; calls: Sub_020A508C, Sub_0209FB48, Sub_020A4898, Sub_02089218, Sub_02080EC0, Sub_02080ED8, AllocCountDec, HeapFree ...
+; calls: Sub_020A508C, Sub_0209FB48, Sub_020A4898, GfxResourceFree, Sub_02080EC0, Sub_02080ED8, AllocCountDec, HeapFree ...
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0209F9F4 70402de9
@@ -683,12 +683,12 @@ Sub_0209F9F4::
 	tst      r1, #2                   ; 0209FA28 020011e3
 	beq      .loc_0209FA74            ; 0209FA2C 1000000a
 	ldr      r0, [r4, #0x24]          ; 0209FA30 240094e5
-	bl       Sub_02089218             ; 0209FA34 f7a5ffeb
+	bl       GfxResourceFree          ; 0209FA34 f7a5ffeb
 	ldr      r0, [r4]                 ; 0209FA38 000094e5
 	tst      r0, #4                   ; 0209FA3C 040010e3
 	beq      .loc_0209FA4C            ; 0209FA40 0100000a
 	ldr      r0, [r4, #0x28]          ; 0209FA44 280094e5
-	bl       Sub_02089218             ; 0209FA48 f2a5ffeb
+	bl       GfxResourceFree          ; 0209FA48 f2a5ffeb
 .loc_0209FA4C:
 	ldr      r2, [r4, #8]             ; 0209FA4C 082094e5
 	ldr      r1, [r4, #0x2c]          ; 0209FA50 2c1094e5
@@ -847,7 +847,7 @@ Sub_0209FBA4::
 Sub_0209FC40::
 ; General logic (not yet identified)
 ; arm at 0x0209FC40, 0x6C bytes
-; calls: Sub_0209FBA4, Sub_02089218, Sub_02080EC0, Sub_02080ED8
+; calls: Sub_0209FBA4, GfxResourceFree, Sub_02080EC0, Sub_02080ED8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0209FC40 10402de9
@@ -857,12 +857,12 @@ Sub_0209FC40::
 	popeq    {r4, pc}                 ; 0209FC50 1080bd08
 	bl       Sub_0209FBA4             ; 0209FC54 d2ffffeb
 	ldr      r0, [r4, #0x24]          ; 0209FC58 240094e5
-	bl       Sub_02089218             ; 0209FC5C 6da5ffeb
+	bl       GfxResourceFree          ; 0209FC5C 6da5ffeb
 	ldr      r0, [r4]                 ; 0209FC60 000094e5
 	tst      r0, #4                   ; 0209FC64 040010e3
 	beq      .loc_0209FC74            ; 0209FC68 0100000a
 	ldr      r0, [r4, #0x28]          ; 0209FC6C 280094e5
-	bl       Sub_02089218             ; 0209FC70 68a5ffeb
+	bl       GfxResourceFree          ; 0209FC70 68a5ffeb
 .loc_0209FC74:
 	ldr      r2, [r4, #8]             ; 0209FC74 082094e5
 	ldr      r1, [r4, #0x2c]          ; 0209FC78 2c1094e5
@@ -885,7 +885,7 @@ Sub_0209FC40::
 ScriptOp093Say::
 ; General logic (not yet identified)
 ; arm at 0x0209FCAC, 0x50 bytes
-; calls: ScriptGetContext, ScriptReadArg, ScriptSub_0209FCFC, Sub_0209CB10
+; calls: ScriptGetContext, ScriptReadArg, ScriptSub_0209FCFC, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0209FCAC 70402de9
@@ -905,7 +905,7 @@ ScriptOp093Say::
 	str      ip, [sp]                 ; 0209FCE4 00c08de5
 	str      ip, [sp, #4]             ; 0209FCE8 04c08de5
 	bl       ScriptSub_0209FCFC       ; 0209FCEC 020000eb
-	bl       Sub_0209CB10             ; 0209FCF0 86f3ffeb
+	bl       ScriptClearRunFlag       ; 0209FCF0 86f3ffeb
 	add      sp, sp, #8               ; 0209FCF4 08d08de2
 	pop      {r4, r5, r6, pc}         ; 0209FCF8 7080bde8
 
@@ -913,7 +913,7 @@ ScriptOp093Say::
 ScriptSub_0209FCFC::
 ; General logic (not yet identified)
 ; arm at 0x0209FCFC, 0x4A0 bytes
-; calls: Sub_020A4898, Sub_02080E98, Sub_02080EAC, Thunk_02088E5C, Sub_020892E4, Sub_020892D0, SpeciesGetInfo, Sub_02106474 ...
+; calls: Sub_020A4898, Sub_02080E98, Sub_02080EAC, Thunk_02088E5C, Sub_020892E4, Sub_020892D0, SpeciesGetInfo, MsgGetStringBank7 ...
 ; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} ; 0209FCFC f8472de9
@@ -1090,7 +1090,7 @@ ScriptSub_0209FCFC::
 	bne      .loc_0209FFC0            ; 0209FF84 0d00001a
 	ldr      r0, [r6, #4]             ; 0209FF88 040096e5
 	ldrsh    r0, [r0, #0xe]           ; 0209FF8C fe00d0e1
-	bl       Sub_02106474             ; 0209FF90 379901eb
+	bl       MsgGetStringBank7        ; 0209FF90 379901eb
 	ldr      r2, [r5, #0xb8]          ; 0209FF94 b82095e5
 	mov      r1, #0                   ; 0209FF98 0010a0e3
 	ldr      sb, [r2, #0x28]          ; 0209FF9C 289092e5
@@ -1315,7 +1315,7 @@ Sub_020A019C::
 ScriptOp094::
 ; General logic (not yet identified)
 ; arm at 0x020A029C, 0x94 bytes
-; calls: ScriptGetContext, Sub_0209FBA4, Sub_02089218, Sub_02080EC0, Sub_02080ED8
+; calls: ScriptGetContext, Sub_0209FBA4, GfxResourceFree, Sub_02080EC0, Sub_02080ED8
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A029C 10402de9
@@ -1328,13 +1328,13 @@ ScriptOp094::
 	tst      r0, #2                   ; 020A02B8 020010e3
 	popeq    {r4, pc}                 ; 020A02BC 1080bd08
 	ldr      r0, [r1, #0x24]          ; 020A02C0 240091e5
-	bl       Sub_02089218             ; 020A02C4 d3a3ffeb
+	bl       GfxResourceFree          ; 020A02C4 d3a3ffeb
 	ldr      r1, [r4, #0xb8]          ; 020A02C8 b81094e5
 	ldr      r0, [r1]                 ; 020A02CC 000091e5
 	tst      r0, #4                   ; 020A02D0 040010e3
 	beq      .loc_020A02F0            ; 020A02D4 0500000a
 	ldr      r0, [r1, #0x28]          ; 020A02D8 280091e5
-	bl       Sub_02089218             ; 020A02DC cda3ffeb
+	bl       GfxResourceFree          ; 020A02DC cda3ffeb
 	ldr      r1, [r4, #0xb8]          ; 020A02E0 b81094e5
 	ldr      r0, [r1]                 ; 020A02E4 000091e5
 	bic      r0, r0, #4               ; 020A02E8 0400c0e3
@@ -1391,7 +1391,7 @@ ScriptOp150::
 ScriptOp096SpawnTask::
 ; General logic (not yet identified)
 ; arm at 0x020A0360, 0xB0 bytes
-; calls: ScriptGetContext, ObjDestroy, ScriptSub_020A0410, TaskCreate, Sub_0209CB28, Sub_0209CB10
+; calls: ScriptGetContext, ObjDestroy, ScriptSub_020A0410, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A0360 38402de9
@@ -1436,7 +1436,7 @@ ScriptOp096SpawnTask::
 	mov      r1, #1                   ; 020A03E8 0110a0e3
 	str      r3, [r2, #0x18]          ; 020A03EC 183082e5
 	bl       Sub_0209CB28             ; 020A03F0 ccf1ffeb
-	bl       Sub_0209CB10             ; 020A03F4 c5f1ffeb
+	bl       ScriptClearRunFlag       ; 020A03F4 c5f1ffeb
 	pop      {r3, r4, r5, pc}         ; 020A03F8 3880bde8
 	.word    0x022328F0          ; 020A03FC
 	; func pointer -> Sub_020A052C
@@ -1711,7 +1711,7 @@ Sub_020A0594::
 	mov      r1, r7                   ; 020A0728 0710a0e1
 	mov      r2, r7                   ; 020A072C 0720a0e1
 	mov      r3, #0x3c                ; 020A0730 3c30a0e3
-	bl       Sub_020797EC             ; 020A0734 2c64ffeb
+	bl       ScreenEffectStart        ; 020A0734 2c64ffeb
 	ldr      r0, [r5, #0x20]          ; 020A0738 200095e5
 	add      sp, sp, #0x24            ; 020A073C 24d08de2
 	add      r0, r0, #1               ; 020A0740 010080e2
@@ -2339,7 +2339,7 @@ ScriptOp106::
 ScriptOp109SpawnTask::
 ; General logic (not yet identified)
 ; arm at 0x020A0E74, 0x74 bytes
-; calls: ScriptGetContext, TaskCreate, Sub_0209CB28, Sub_0209CB10
+; calls: ScriptGetContext, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020A0E74 08402de9
@@ -2367,7 +2367,7 @@ ScriptOp109SpawnTask::
 	mov      r1, #1                   ; 020A0EC0 0110a0e3
 	str      r3, [r2, #0x18]          ; 020A0EC4 183082e5
 	bl       Sub_0209CB28             ; 020A0EC8 16efffeb
-	bl       Sub_0209CB10             ; 020A0ECC 0fefffeb
+	bl       ScriptClearRunFlag       ; 020A0ECC 0fefffeb
 	pop      {r3, pc}                 ; 020A0ED0 0880bde8
 	; func pointer -> Sub_020A0EE8
 	.word    0x020A0EE8          ; 020A0ED4
@@ -2407,7 +2407,7 @@ Sub_020A0EE8::
 Sub_020A0F34::
 ; General logic (not yet identified)
 ; arm at 0x020A0F34, 0x1D4 bytes
-; calls: ActorGetPos, Sub_020ABA78, Sub_0208CB9C, Sub_0208D020, Sub_0208D04C, Sub_020797EC, Sub_0208D080, Sub_02079118
+; calls: ActorGetPos, Sub_020ABA78, Sub_0208CB9C, Sub_0208D020, Sub_0208D04C, ScreenEffectStart, Sub_0208D080, Sub_02079118
 ; called from 1 known site(s)
 	.arm
 	cmp      r1, #0                   ; 020A0F34 000051e3
@@ -2470,7 +2470,7 @@ Sub_020A0F34::
 	mov      r0, r6                   ; 020A100C 0600a0e1
 	mov      r1, r6                   ; 020A1010 0610a0e1
 	mov      r2, r6                   ; 020A1014 0620a0e1
-	bl       Sub_020797EC             ; 020A1018 f361ffeb
+	bl       ScreenEffectStart        ; 020A1018 f361ffeb
 	mov      r0, #0xc8                ; 020A101C c800a0e3
 	add      sp, sp, #0x14            ; 020A1020 14d08de2
 	str      r0, [r4, #0x24]          ; 020A1024 240084e5
@@ -2657,7 +2657,7 @@ ScriptOp110MsgSetup::
 	ldr      r0, [pc, #0x10]          ; 020A12B0 10009fe5
 	mov      r1, #1                   ; 020A12B4 0110a0e3
 	bl       Sub_0209CB28             ; 020A12B8 1aeeffeb
-	bl       Sub_0209CB10             ; 020A12BC 13eeffeb
+	bl       ScriptClearRunFlag       ; 020A12BC 13eeffeb
 	add      sp, sp, #0x50            ; 020A12C0 50d08de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020A12C4 f88fbde8
 	; func pointer -> Sub_0209AB68
@@ -2912,7 +2912,7 @@ ScriptOp115::
 ScriptOp119SpawnTask::
 ; General logic (not yet identified)
 ; arm at 0x020A15D4, 0x90 bytes
-; calls: ScriptReadArg, ScriptGetContext, TaskCreate, Sub_0209CB28, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A15D4 38402de9
@@ -2947,7 +2947,7 @@ ScriptOp119SpawnTask::
 	mov      r1, #1                   ; 020A163C 0110a0e3
 	str      r3, [r2, #0x18]          ; 020A1640 183082e5
 	bl       Sub_0209CB28             ; 020A1644 37edffeb
-	bl       Sub_0209CB10             ; 020A1648 30edffeb
+	bl       ScriptClearRunFlag       ; 020A1648 30edffeb
 	pop      {r3, r4, r5, pc}         ; 020A164C 3880bde8
 	; func pointer -> Sub_020A1664
 	.word    0x020A1664          ; 020A1650
@@ -3085,7 +3085,7 @@ Sub_020A17A4::
 ScriptOp116SpawnTask::
 ; General logic (not yet identified)
 ; arm at 0x020A17DC, 0xB8 bytes
-; calls: ScriptReadArg, ScriptGetContext, ObjDestroy, TaskCreate, Sub_0209CB28, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, ObjDestroy, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020A17DC f8402de9
@@ -3131,7 +3131,7 @@ ScriptOp116SpawnTask::
 	mov      r1, #1                   ; 020A186C 0110a0e3
 	str      r3, [r2, #0x18]          ; 020A1870 183082e5
 	bl       Sub_0209CB28             ; 020A1874 abecffeb
-	bl       Sub_0209CB10             ; 020A1878 a4ecffeb
+	bl       ScriptClearRunFlag       ; 020A1878 a4ecffeb
 	pop      {r3, r4, r5, r6, r7, pc} ; 020A187C f880bde8
 	; func pointer -> Sub_020A1894
 	.word    0x020A1894          ; 020A1880
@@ -3349,7 +3349,7 @@ ScriptOp117::
 ScriptOp120SpawnTask::
 ; General logic (not yet identified)
 ; arm at 0x020A1B30, 0xA0 bytes
-; calls: ScriptGetContext, ScriptReadArg, ObjDestroy, TaskCreate, Sub_0209CB28, Sub_0209CB10
+; calls: ScriptGetContext, ScriptReadArg, ObjDestroy, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A1B30 70402de9
@@ -3389,7 +3389,7 @@ ScriptOp120SpawnTask::
 	mov      r1, #1                   ; 020A1BA8 0110a0e3
 	str      r3, [r2, #0x18]          ; 020A1BAC 183082e5
 	bl       Sub_0209CB28             ; 020A1BB0 dcebffeb
-	bl       Sub_0209CB10             ; 020A1BB4 d5ebffeb
+	bl       ScriptClearRunFlag       ; 020A1BB4 d5ebffeb
 	pop      {r4, r5, r6, pc}         ; 020A1BB8 7080bde8
 	; func pointer -> Sub_020A1BD0
 	.word    0x020A1BD0          ; 020A1BBC
@@ -3403,7 +3403,7 @@ ScriptOp120SpawnTask::
 Sub_020A1BD0::
 ; General logic (not yet identified)
 ; arm at 0x020A1BD0, 0x1DC bytes
-; calls: TaskGetCurrent, HeapAlloc, AllocCountInc, Sub_020AAE84, Sub_020797EC, Sub_02079920, Sub_020AB088, Sub_020AAE68 ...
+; calls: TaskGetCurrent, HeapAlloc, AllocCountInc, Sub_020AAE84, ScreenEffectStart, ScreenEffectIsIdle, Sub_020AB088, Sub_020AAE68 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A1BD0 70402de9
@@ -3457,14 +3457,14 @@ Sub_020A1BD0::
 	mov      r2, r5                   ; 020A1C80 0520a0e1
 	mov      r1, #1                   ; 020A1C84 0110a0e3
 	mov      r3, #0x3c                ; 020A1C88 3c30a0e3
-	bl       Sub_020797EC             ; 020A1C8C d65effeb
+	bl       ScreenEffectStart        ; 020A1C8C d65effeb
 	ldr      r0, [r4, #0x20]          ; 020A1C90 200094e5
 	add      r0, r0, #1               ; 020A1C94 010080e2
 	str      r0, [r4, #0x24]          ; 020A1C98 240084e5
 	pop      {r4, r5, r6, pc}         ; 020A1C9C 7080bde8
 .loc_020A1CA0:
 	mov      r0, r5                   ; 020A1CA0 0500a0e1
-	bl       Sub_02079920             ; 020A1CA4 1d5fffeb
+	bl       ScreenEffectIsIdle       ; 020A1CA4 1d5fffeb
 	cmp      r0, #0                   ; 020A1CA8 000050e3
 	popeq    {r4, r5, r6, pc}         ; 020A1CAC 7080bd08
 	mov      r0, r5                   ; 020A1CB0 0500a0e1
@@ -3519,14 +3519,14 @@ Sub_020A1BD0::
 	mov      r1, r5                   ; 020A1D5C 0510a0e1
 	mov      r2, r5                   ; 020A1D60 0520a0e1
 	mov      r3, #0x3c                ; 020A1D64 3c30a0e3
-	bl       Sub_020797EC             ; 020A1D68 9f5effeb
+	bl       ScreenEffectStart        ; 020A1D68 9f5effeb
 	ldr      r0, [r4, #0x20]          ; 020A1D6C 200094e5
 	add      r0, r0, #1               ; 020A1D70 010080e2
 	str      r0, [r4, #0x24]          ; 020A1D74 240084e5
 	pop      {r4, r5, r6, pc}         ; 020A1D78 7080bde8
 .loc_020A1D7C:
 	mov      r0, #0                   ; 020A1D7C 0000a0e3
-	bl       Sub_02079920             ; 020A1D80 e65effeb
+	bl       ScreenEffectIsIdle       ; 020A1D80 e65effeb
 	cmp      r0, #0                   ; 020A1D84 000050e3
 	ldrne    r0, [pc, #0x10]          ; 020A1D88 10009f15
 	strne    r0, [r4, #0x24]          ; 020A1D8C 24008415
@@ -3764,7 +3764,7 @@ ScriptOp125::
 ScriptOp151::
 ; General logic (not yet identified)
 ; arm at 0x020A1FE4, 0x58 bytes
-; calls: ScriptReadArg, ScriptSub_020AF198, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptReadArg, ScriptSub_020AF198, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 020A1FE4 00402de9
@@ -3785,7 +3785,7 @@ ScriptOp151::
 	mov      r0, #0                   ; 020A2018 0000a0e3
 	mov      r3, #6                   ; 020A201C 0630a0e3
 	bl       ScriptSub_020A3658       ; 020A2020 8c0500eb
-	bl       Sub_0209CB10             ; 020A2024 b9eaffeb
+	bl       ScriptClearRunFlag       ; 020A2024 b9eaffeb
 	add      sp, sp, #0xc             ; 020A2028 0cd08de2
 	ldm      sp!, {pc}                ; 020A202C 0080bde8
 	; func pointer -> Sub_020A203C
@@ -3813,7 +3813,7 @@ Sub_020A203C::
 ScriptOp152::
 ; General logic (not yet identified)
 ; arm at 0x020A205C, 0x60 bytes
-; calls: ScriptReadArg, ScriptSub_02112598, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptReadArg, ScriptSub_02112598, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020A205C 18402de9
@@ -3836,7 +3836,7 @@ ScriptOp152::
 	mov      r3, #0xe                 ; 020A2098 0e30a0e3
 	bl       ScriptSub_020A3658       ; 020A209C 6d0500eb
 	str      r4, [r0, #0x50]          ; 020A20A0 504080e5
-	bl       Sub_0209CB10             ; 020A20A4 99eaffeb
+	bl       ScriptClearRunFlag       ; 020A20A4 99eaffeb
 	add      sp, sp, #0xc             ; 020A20A8 0cd08de2
 	pop      {r3, r4, pc}             ; 020A20AC 1880bde8
 	; func pointer -> Sub_020A20BC
@@ -3866,7 +3866,7 @@ Sub_020A20BC::
 ScriptOp185::
 ; General logic (not yet identified)
 ; arm at 0x020A20E4, 0x54 bytes
-; calls: ScriptSub_02112598, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptSub_02112598, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 020A20E4 00402de9
@@ -3886,7 +3886,7 @@ ScriptOp185::
 	mov      r3, #0xc                 ; 020A2114 0c30a0e3
 	str      ip, [sp, #8]             ; 020A2118 08c08de5
 	bl       ScriptSub_020A3658       ; 020A211C 4d0500eb
-	bl       Sub_0209CB10             ; 020A2120 7aeaffeb
+	bl       ScriptClearRunFlag       ; 020A2120 7aeaffeb
 	add      sp, sp, #0xc             ; 020A2124 0cd08de2
 	ldm      sp!, {pc}                ; 020A2128 0080bde8
 	; func pointer -> Sub_020A2138
@@ -3929,7 +3929,7 @@ Sub_020A2150::
 ScriptOp153::
 ; General logic (not yet identified)
 ; arm at 0x020A2170, 0x5C bytes
-; calls: ScriptReadArg, ScriptSub_020A21CC, Sub_0209CB10
+; calls: ScriptReadArg, ScriptSub_020A21CC, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A2170 10402de9
@@ -3952,7 +3952,7 @@ ScriptOp153::
 	.word    0xE3A01001          ; 020A21B4
 	.word    0xEBFFEA5A          ; 020A21B8
 .loc_020A21BC:
-	bl       Sub_0209CB10             ; 020A21BC 53eaffeb
+	bl       ScriptClearRunFlag       ; 020A21BC 53eaffeb
 	pop      {r4, pc}                 ; 020A21C0 1080bde8
 	.word    0x020A2214          ; 020A21C4
 	.word    0x020A2224          ; 020A21C8
@@ -4040,7 +4040,7 @@ ScriptOp130::
 ScriptSub_020A22C4::
 ; Uses multiply instructions
 ; arm at 0x020A22C4, 0x158 bytes
-; calls: Sub_0207FB88, Math_0200144C, TaskCreate, Sub_0209CB28, Sub_0209CB10
+; calls: Sub_0207FB88, Math_0200144C, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 020A22C4 f8412de9
@@ -4124,7 +4124,7 @@ ScriptSub_020A22C4::
 	mov      r1, #1                   ; 020A23F0 0110a0e3
 	str      r3, [r2, #0x18]          ; 020A23F4 183082e5
 	bl       Sub_0209CB28             ; 020A23F8 cae9ffeb
-	bl       Sub_0209CB10             ; 020A23FC c3e9ffeb
+	bl       ScriptClearRunFlag       ; 020A23FC c3e9ffeb
 	add      sp, sp, #0x14            ; 020A2400 14d08de2
 	pop      {r3, r4, r5, r6, r7, r8, pc} ; 020A2404 f881bde8
 	; func pointer -> Sub_020A241C
@@ -4610,7 +4610,7 @@ ScriptOp171FlagTest::
 ScriptOp172::
 ; General logic (not yet identified)
 ; arm at 0x020A2A18, 0x108 bytes
-; calls: ScriptGetContext, ScriptReadArg, Sub_020D5F70, Sub_020D5EC8, Sub_020D5F58, ScriptSub_020A2B20, ScriptSub_0209FCFC, Sub_0209CB10
+; calls: ScriptGetContext, ScriptReadArg, Sub_020D5F70, Sub_020D5EC8, Sub_020D5F58, ScriptSub_020A2B20, ScriptSub_0209FCFC, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020A2A18 f8402de9
@@ -4679,7 +4679,7 @@ ScriptOp172::
 	mov      r3, r7                   ; 020A2B10 0730a0e1
 	str      r1, [sp, #4]             ; 020A2B14 04108de5
 	bl       ScriptSub_0209FCFC       ; 020A2B18 77f4ffeb
-	bl       Sub_0209CB10             ; 020A2B1C fbe7ffeb
+	bl       ScriptClearRunFlag       ; 020A2B1C fbe7ffeb
 
 
 ScriptSub_020A2B20::
@@ -4698,7 +4698,7 @@ ScriptSub_020A2B20::
 Sub_020A2B34::
 ; Contains a loop
 ; arm at 0x020A2B34, 0xC0 bytes
-; calls: Sub_020AD3AC, Sub_020AC8E4, Sub_02106474, MsgNameSlotPtr, MsgExpandEscapes, Sub_020A5168
+; calls: Sub_020AD3AC, Sub_020AC8E4, MsgGetStringBank7, MsgNameSlotPtr, MsgExpandEscapes, Sub_020A5168
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020A2B34 f8402de9
@@ -4726,7 +4726,7 @@ Sub_020A2B34::
 	mov      r0, r5                   ; 020A2B84 0500a0e1
 	bl       Sub_020AC8E4             ; 020A2B88 552700eb
 	ldrsh    r0, [r0, #4]             ; 020A2B8C f400d0e1
-	bl       Sub_02106474             ; 020A2B90 378e01eb
+	bl       MsgGetStringBank7        ; 020A2B90 378e01eb
 	mov      r5, #0                   ; 020A2B94 0050a0e3
 	mov      r6, r0                   ; 020A2B98 0060a0e1
 	mov      r0, r5                   ; 020A2B9C 0500a0e1
@@ -4793,7 +4793,7 @@ ScriptOp173::
 ScriptOp175::
 ; General logic (not yet identified)
 ; arm at 0x020A2C48, 0x6C bytes
-; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 020A2C48 00402de9
@@ -4821,7 +4821,7 @@ ScriptOp175::
 	mov      r3, r0                   ; 020A2C8C 0030a0e1
 	str      ip, [sp, #8]             ; 020A2C90 08c08de5
 	bl       ScriptSub_020A3658       ; 020A2C94 6f0200eb
-	bl       Sub_0209CB10             ; 020A2C98 9ce7ffeb
+	bl       ScriptClearRunFlag       ; 020A2C98 9ce7ffeb
 	add      sp, sp, #0xc             ; 020A2C9C 0cd08de2
 	ldm      sp!, {pc}                ; 020A2CA0 0080bde8
 	; func pointer -> Display_020DC758
@@ -4857,7 +4857,7 @@ Sub_020A2CB4::
 ScriptOp176::
 ; General logic (not yet identified)
 ; arm at 0x020A2CE4, 0x6C bytes
-; calls: EventFlagSet, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10, EventFlagClear
+; calls: EventFlagSet, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag, EventFlagClear
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020A2CE4 18402de9
@@ -4881,7 +4881,7 @@ ScriptOp176::
 	mov      r0, #0                   ; 020A2D24 0000a0e3
 	str      r3, [sp, #8]             ; 020A2D28 08308de5
 	bl       ScriptSub_020A3658       ; 020A2D2C 490200eb
-	bl       Sub_0209CB10             ; 020A2D30 76e7ffeb
+	bl       ScriptClearRunFlag       ; 020A2D30 76e7ffeb
 	mov      r0, r4                   ; 020A2D34 0400a0e1
 	bl       EventFlagClear           ; 020A2D38 d72800eb
 	add      sp, sp, #0xc             ; 020A2D3C 0cd08de2
@@ -5090,7 +5090,7 @@ ScriptOp139::
 ScriptOp140SpawnTask::
 ; General logic (not yet identified)
 ; arm at 0x020A2F14, 0x90 bytes
-; calls: ScriptGetContext, ObjDestroy, TaskCreate, Sub_0209CB28, Sub_0209CB10
+; calls: ScriptGetContext, ObjDestroy, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A2F14 38402de9
@@ -5126,7 +5126,7 @@ ScriptOp140SpawnTask::
 	mov      r1, #1                   ; 020A2F7C 0110a0e3
 	str      r3, [r2, #0x18]          ; 020A2F80 183082e5
 	bl       Sub_0209CB28             ; 020A2F84 e7e6ffeb
-	bl       Sub_0209CB10             ; 020A2F88 e0e6ffeb
+	bl       ScriptClearRunFlag       ; 020A2F88 e0e6ffeb
 	pop      {r3, r4, r5, pc}         ; 020A2F8C 3880bde8
 	; func pointer -> Sub_020A2FA4
 	.word    0x020A2FA4          ; 020A2F90
@@ -5140,7 +5140,7 @@ ScriptOp140SpawnTask::
 Sub_020A2FA4::
 ; General logic (not yet identified)
 ; arm at 0x020A2FA4, 0xF4 bytes
-; calls: TaskGetCurrent, HeapAlloc, AllocCountInc, Sub_020AAE84, Sub_020797EC, Sub_02079920, Sub_020AB088, Sub_020A1EE0
+; calls: TaskGetCurrent, HeapAlloc, AllocCountInc, Sub_020AAE84, ScreenEffectStart, ScreenEffectIsIdle, Sub_020AB088, Sub_020A1EE0
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A2FA4 70402de9
@@ -5194,14 +5194,14 @@ Sub_020A2FA4::
 	mov      r2, r5                   ; 020A3054 0520a0e1
 	mov      r1, #1                   ; 020A3058 0110a0e3
 	mov      r3, #0x3c                ; 020A305C 3c30a0e3
-	bl       Sub_020797EC             ; 020A3060 e159ffeb
+	bl       ScreenEffectStart        ; 020A3060 e159ffeb
 	ldr      r0, [r4, #0x20]          ; 020A3064 200094e5
 	add      r0, r0, #1               ; 020A3068 010080e2
 	str      r0, [r4, #0x24]          ; 020A306C 240084e5
 	pop      {r4, r5, r6, pc}         ; 020A3070 7080bde8
 .loc_020A3074:
 	mov      r0, r5                   ; 020A3074 0500a0e1
-	bl       Sub_02079920             ; 020A3078 285affeb
+	bl       ScreenEffectIsIdle       ; 020A3078 285affeb
 	cmp      r0, #0                   ; 020A307C 000050e3
 	popeq    {r4, r5, r6, pc}         ; 020A3080 7080bd08
 	mov      r0, r5                   ; 020A3084 0500a0e1
@@ -5260,14 +5260,14 @@ Sub_020A3098::
 	mov      r1, r5                   ; 020A312C 0510a0e1
 	mov      r2, r5                   ; 020A3130 0520a0e1
 	mov      r3, #0x3c                ; 020A3134 3c30a0e3
-	bl       Sub_020797EC             ; 020A3138 ab59ffeb
+	bl       ScreenEffectStart        ; 020A3138 ab59ffeb
 	ldr      r0, [r4, #0x20]          ; 020A313C 200094e5
 	add      r0, r0, #1               ; 020A3140 010080e2
 	str      r0, [r4, #0x24]          ; 020A3144 240084e5
 	pop      {r4, r5, r6, pc}         ; 020A3148 7080bde8
 .loc_020A314C:
 	mov      r0, #0                   ; 020A314C 0000a0e3
-	bl       Sub_02079920             ; 020A3150 f259ffeb
+	bl       ScreenEffectIsIdle       ; 020A3150 f259ffeb
 	cmp      r0, #0                   ; 020A3154 000050e3
 	ldrne    r0, [pc, #0x10]          ; 020A3158 10009f15
 	strne    r0, [r4, #0x24]          ; 020A315C 24008415
@@ -5440,7 +5440,7 @@ Sub_020A3284::
 ScriptOp144::
 ; General logic (not yet identified)
 ; arm at 0x020A330C, 0x58 bytes
-; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020A330C 18402de9
@@ -5461,7 +5461,7 @@ ScriptOp144::
 	str      r0, [sp, #8]             ; 020A3340 08008de5
 	bl       ScriptSub_020A3658       ; 020A3344 c30000eb
 	str      r4, [r0, #0x50]          ; 020A3348 504080e5
-	bl       Sub_0209CB10             ; 020A334C efe5ffeb
+	bl       ScriptClearRunFlag       ; 020A334C efe5ffeb
 	add      sp, sp, #0xc             ; 020A3350 0cd08de2
 	pop      {r3, r4, pc}             ; 020A3354 1880bde8
 	; func pointer -> Sub_020A3364
@@ -5530,14 +5530,14 @@ Sub_020A3364::
 	str      r0, [sp, #0x74]          ; 020A3420 74008de5
 	ldr      r0, [r5, #4]             ; 020A3424 040095e5
 	ldrsh    r0, [r0, #0xe]           ; 020A3428 fe00d0e1
-	bl       Sub_02106474             ; 020A342C 108c01eb
+	bl       MsgGetStringBank7        ; 020A342C 108c01eb
 	mov      r6, #9                   ; 020A3430 0960a0e3
 	add      r1, sp, #0x78            ; 020A3434 78108de2
 	mov      r2, r6                   ; 020A3438 0620a0e1
 	bl       MsgExpandEscapes         ; 020A343C 3f0500eb
 	ldr      r0, [r5, #4]             ; 020A3440 040095e5
 	ldrsh    r0, [r0, #0xe]           ; 020A3444 fe00d0e1
-	bl       Sub_02106474             ; 020A3448 098c01eb
+	bl       MsgGetStringBank7        ; 020A3448 098c01eb
 	add      r1, sp, #0xb0            ; 020A344C b0108de2
 	mov      r2, r6                   ; 020A3450 0620a0e1
 	bl       MsgExpandEscapes         ; 020A3454 390500eb
@@ -5611,7 +5611,7 @@ Sub_020A349C::
 ScriptOp181::
 ; General logic (not yet identified)
 ; arm at 0x020A3530, 0x58 bytes
-; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020A3530 18402de9
@@ -5632,7 +5632,7 @@ ScriptOp181::
 	str      r0, [sp, #8]             ; 020A3564 08008de5
 	bl       ScriptSub_020A3658       ; 020A3568 3a0000eb
 	str      r4, [r0, #0x50]          ; 020A356C 504080e5
-	bl       Sub_0209CB10             ; 020A3570 66e5ffeb
+	bl       ScriptClearRunFlag       ; 020A3570 66e5ffeb
 	add      sp, sp, #0xc             ; 020A3574 0cd08de2
 	pop      {r3, r4, pc}             ; 020A3578 1880bde8
 	; func pointer -> Sub_020A3588
@@ -5789,7 +5789,7 @@ ScriptSub_020A3658::
 Sub_020A3720::
 ; General logic (not yet identified)
 ; arm at 0x020A3720, 0x174 bytes
-; calls: TaskGetCurrent, Sub_0208C118, Sub_0208C0D0, Sub_02079920, Sub_0208C15C, Sub_020AB088, Sub_020A1EE0
+; calls: TaskGetCurrent, Sub_0208C118, Sub_0208C0D0, ScreenEffectIsIdle, Sub_0208C15C, Sub_020AB088, Sub_020A1EE0
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A3720 70402de9
@@ -5876,7 +5876,7 @@ Sub_020A3720::
 	.arm
 .loc_020A384C:
 	mov      r0, #0                   ; 020A384C 0000a0e3
-	bl       Sub_02079920             ; 020A3850 3258ffeb
+	bl       ScreenEffectIsIdle       ; 020A3850 3258ffeb
 	cmp      r0, #0                   ; 020A3854 000050e3
 	popeq    {r4, r5, r6, pc}         ; 020A3858 7080bd08
 	ldr      r0, [r5, #0x28]          ; 020A385C 280095e5
@@ -5972,7 +5972,7 @@ Sub_020A3894::
 	mov      r1, r4                   ; 020A3988 0410a0e1
 	mov      r2, r4                   ; 020A398C 0420a0e1
 	mov      r3, #0x1e                ; 020A3990 1e30a0e3
-	bl       Sub_020797EC             ; 020A3994 9457ffeb
+	bl       ScreenEffectStart        ; 020A3994 9457ffeb
 	ldr      r0, [r5, #0x20]          ; 020A3998 200095e5
 	add      r0, r0, #1               ; 020A399C 010080e2
 	str      r0, [r5, #0x24]          ; 020A39A0 240085e5
@@ -5990,7 +5990,7 @@ Sub_020A3894::
 	pop      {r4, r5, r6, pc}         ; 020A39C4 7080bde8
 .loc_020A39C8:
 	mov      r0, #0                   ; 020A39C8 0000a0e3
-	bl       Sub_02079920             ; 020A39CC d357ffeb
+	bl       ScreenEffectIsIdle       ; 020A39CC d357ffeb
 	cmp      r0, #0                   ; 020A39D0 000050e3
 	strne    r6, [r5, #0x24]          ; 020A39D4 24608515
 	pop      {r4, r5, r6, pc}         ; 020A39D8 7080bde8
@@ -6215,7 +6215,7 @@ Sub_020A3B9C::
 ScriptOp146::
 ; General logic (not yet identified)
 ; arm at 0x020A3C04, 0x50 bytes
-; calls: ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 020A3C04 00402de9
@@ -6234,7 +6234,7 @@ ScriptOp146::
 	mov      r3, #0xc                 ; 020A3C30 0c30a0e3
 	str      ip, [sp, #8]             ; 020A3C34 08c08de5
 	bl       ScriptSub_020A3658       ; 020A3C38 86feffeb
-	bl       Sub_0209CB10             ; 020A3C3C b3e3ffeb
+	bl       ScriptClearRunFlag       ; 020A3C3C b3e3ffeb
 	add      sp, sp, #0xc             ; 020A3C40 0cd08de2
 	ldm      sp!, {pc}                ; 020A3C44 0080bde8
 	; func pointer -> Sub_020A3C54
@@ -6406,7 +6406,7 @@ ScriptOp148::
 ScriptOp183::
 ; General logic (not yet identified)
 ; arm at 0x020A3E28, 0x50 bytes
-; calls: ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 020A3E28 00402de9
@@ -6425,7 +6425,7 @@ ScriptOp183::
 	mov      ip, #1                   ; 020A3E54 01c0a0e3
 	str      ip, [sp, #8]             ; 020A3E58 08c08de5
 	bl       ScriptSub_020A3658       ; 020A3E5C fdfdffeb
-	bl       Sub_0209CB10             ; 020A3E60 2ae3ffeb
+	bl       ScriptClearRunFlag       ; 020A3E60 2ae3ffeb
 	add      sp, sp, #0xc             ; 020A3E64 0cd08de2
 	ldm      sp!, {pc}                ; 020A3E68 0080bde8
 	; func pointer -> Sub_020F9A98
@@ -6437,7 +6437,7 @@ ScriptOp183::
 ScriptOp149::
 ; General logic (not yet identified)
 ; arm at 0x020A3E78, 0x70 bytes
-; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, Display_02083B54, ScriptSub_020FBCE4, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, Display_02083B54, ScriptSub_020FBCE4, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A3E78 38402de9
@@ -6464,7 +6464,7 @@ ScriptOp149::
 	bl       Display_02083B54         ; 020A3EC4 227fffeb
 	add      r0, r4, #0x50            ; 020A3EC8 500084e2
 	bl       ScriptSub_020FBCE4       ; 020A3ECC 845f01eb
-	bl       Sub_0209CB10             ; 020A3ED0 0ee3ffeb
+	bl       ScriptClearRunFlag       ; 020A3ED0 0ee3ffeb
 	add      sp, sp, #0x10            ; 020A3ED4 10d08de2
 	pop      {r3, r4, r5, pc}         ; 020A3ED8 3880bde8
 	; func pointer -> Display_020FBCA8
@@ -6533,7 +6533,7 @@ ScriptOp154::
 ScriptOp155::
 ; General logic (not yet identified)
 ; arm at 0x020A3F80, 0x58 bytes
-; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020A3F80 18402de9
@@ -6554,7 +6554,7 @@ ScriptOp155::
 	str      r0, [sp, #8]             ; 020A3FB4 08008de5
 	bl       ScriptSub_020A3658       ; 020A3FB8 a6fdffeb
 	str      r4, [r0, #0x50]          ; 020A3FBC 504080e5
-	bl       Sub_0209CB10             ; 020A3FC0 d2e2ffeb
+	bl       ScriptClearRunFlag       ; 020A3FC0 d2e2ffeb
 	add      sp, sp, #0xc             ; 020A3FC4 0cd08de2
 	pop      {r3, r4, pc}             ; 020A3FC8 1880bde8
 	; func pointer -> Sub_020A3FD8
@@ -6704,7 +6704,7 @@ ScriptOp157::
 ScriptOp159::
 ; General logic (not yet identified)
 ; arm at 0x020A4180, 0x90 bytes
-; calls: ScriptGetContext, Sub_020A4898, ScriptReadArg, DigimonFindByUid, ScriptSub_0209FCFC, Sub_0209CB10
+; calls: ScriptGetContext, Sub_020A4898, ScriptReadArg, DigimonFindByUid, ScriptSub_0209FCFC, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020A4180 f0412de9
@@ -6741,7 +6741,7 @@ ScriptOp159::
 	mov      r2, r5                   ; 020A41F4 0520a0e1
 	mov      r3, r6                   ; 020A41F8 0630a0e1
 	bl       ScriptSub_0209FCFC       ; 020A41FC beeeffeb
-	bl       Sub_0209CB10             ; 020A4200 42e2ffeb
+	bl       ScriptClearRunFlag       ; 020A4200 42e2ffeb
 	add      sp, sp, #8               ; 020A4204 08d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 020A4208 f081bde8
 	.word    0x02153068          ; 020A420C
@@ -6750,7 +6750,7 @@ ScriptOp159::
 ScriptOp160::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 ; arm at 0x020A4210, 0x38 bytes, class: display
-; calls: ScriptReadArg, ScriptSub_02113F4C, Sub_0209CB28, Sub_0209CB10
+; calls: ScriptReadArg, ScriptSub_02113F4C, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020A4210 08402de9
@@ -6768,7 +6768,7 @@ ScriptOp160::
 	ldr      r0, [pc, #0xc]           ; 020A4230 0c009fe5
 	mov      r1, #1                   ; 020A4234 0110a0e3
 	bl       Sub_0209CB28             ; 020A4238 3ae2ffeb
-	bl       Sub_0209CB10             ; 020A423C 33e2ffeb
+	bl       ScriptClearRunFlag       ; 020A423C 33e2ffeb
 	pop      {r3, pc}                 ; 020A4240 0880bde8
 	.word    0x02113F6C          ; 020A4244
 
@@ -6776,7 +6776,7 @@ ScriptOp160::
 ScriptOp161::
 ; General logic (not yet identified)
 ; arm at 0x020A4248, 0x34 bytes
-; calls: ScriptReadArg, ScriptSub_02113F4C, Sub_0209CB10
+; calls: ScriptReadArg, ScriptSub_02113F4C, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020A4248 08402de9
@@ -6789,7 +6789,7 @@ ScriptOp161::
 	mov      r0, #0x1000000           ; 020A4260 0104a0e3
 .loc_020A4264:
 	bl       ScriptSub_02113F4C       ; 020A4264 38bf01eb
-	bl       Sub_0209CB10             ; 020A4268 28e2ffeb
+	bl       ScriptClearRunFlag       ; 020A4268 28e2ffeb
 	pop      {r3, pc}                 ; 020A426C 0880bde8
 	.word    0xE59FC000          ; 020A4270
 	.word    0xE12FFF1C          ; 020A4274
@@ -7068,7 +7068,7 @@ ScriptSub_020A45B8::
 ScriptOp189::
 ; General logic (not yet identified)
 ; arm at 0x020A45C4, 0x58 bytes
-; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptReadArg, ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020A45C4 18402de9
@@ -7089,7 +7089,7 @@ ScriptOp189::
 	mov      r3, #3                   ; 020A45F8 0330a0e3
 	bl       ScriptSub_020A3658       ; 020A45FC 15fcffeb
 	str      r4, [r0, #0x50]          ; 020A4600 504080e5
-	bl       Sub_0209CB10             ; 020A4604 41e1ffeb
+	bl       ScriptClearRunFlag       ; 020A4604 41e1ffeb
 	add      sp, sp, #0xc             ; 020A4608 0cd08de2
 	pop      {r3, r4, pc}             ; 020A460C 1880bde8
 	; func pointer -> Sub_020A461C
@@ -7145,7 +7145,7 @@ Sub_020A4664::
 ScriptOp198::
 ; General logic (not yet identified)
 ; arm at 0x020A4688, 0x4C bytes
-; calls: ScriptGetContext, ScriptSub_020A3658, Sub_0209CB10
+; calls: ScriptGetContext, ScriptSub_020A3658, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 020A4688 00402de9
@@ -7163,7 +7163,7 @@ ScriptOp198::
 	mov      r3, r0                   ; 020A46B0 0030a0e1
 	str      r0, [sp, #8]             ; 020A46B4 08008de5
 	bl       ScriptSub_020A3658       ; 020A46B8 e6fbffeb
-	bl       Sub_0209CB10             ; 020A46BC 13e1ffeb
+	bl       ScriptClearRunFlag       ; 020A46BC 13e1ffeb
 	add      sp, sp, #0xc             ; 020A46C0 0cd08de2
 	ldm      sp!, {pc}                ; 020A46C4 0080bde8
 	; func pointer -> CacheMpu_020A46D4
@@ -7277,7 +7277,7 @@ ScriptOp194::
 ScriptOp195::
 ; General logic (not yet identified)
 ; arm at 0x020A47E4, 0x50 bytes
-; calls: ScriptGetContext, ScriptReadArg, Sub_0208AF4C, Sub_0209CB10
+; calls: ScriptGetContext, ScriptReadArg, Sub_0208AF4C, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A47E4 38402de9
@@ -7298,7 +7298,7 @@ ScriptOp195::
 	ldr      r0, [r5, #0x54]          ; 020A4820 540095e5
 	sub      r0, r0, #8               ; 020A4824 080040e2
 	str      r0, [r5, #0x54]          ; 020A4828 540085e5
-	bl       Sub_0209CB10             ; 020A482C b7e0ffeb
+	bl       ScriptClearRunFlag       ; 020A482C b7e0ffeb
 	pop      {r3, r4, r5, pc}         ; 020A4830 3880bde8
 
 

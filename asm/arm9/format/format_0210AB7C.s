@@ -3284,7 +3284,7 @@ Sub_0210D10C::
 Sub_0210D14C::
 ; General logic (not yet identified)
 ; arm at 0x0210D14C, 0x994 bytes
-; calls: TaskGetCurrent, Sub_0210DAE0, Sub_0210DC60, Sub_0210DD90, Sub_02079920, Sub_020E2DB4, Sub_020E2DDC, 0x020E01E0 ...
+; calls: TaskGetCurrent, Sub_0210DAE0, Sub_0210DC60, Sub_0210DD90, ScreenEffectIsIdle, Sub_020E2DB4, Sub_020E2DDC, 0x020E01E0 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0210D14C f0412de9
@@ -3403,7 +3403,7 @@ Sub_0210D14C::
 	pop      {r4, r5, r6, r7, r8, pc} ; 0210D2E4 f081bde8
 .loc_0210D2E8:
 	mov      r0, #3                   ; 0210D2E8 0300a0e3
-	bl       Sub_02079920             ; 0210D2EC 8bb1fdeb
+	bl       ScreenEffectIsIdle       ; 0210D2EC 8bb1fdeb
 	cmp      r0, #0                   ; 0210D2F0 000050e3
 	addeq    sp, sp, #0x118           ; 0210D2F4 46df8d02
 	popeq    {r4, r5, r6, r7, r8, pc} ; 0210D2F8 f081bd08
@@ -3629,7 +3629,7 @@ Sub_0210D14C::
 	cmp      r0, #0                   ; 0210D614 000050e3
 	bne      .loc_0210D628            ; 0210D618 0200001a
 	mov      r0, #0                   ; 0210D61C 0000a0e3
-	bl       Sub_02106474             ; 0210D620 93e3ffeb
+	bl       MsgGetStringBank7        ; 0210D620 93e3ffeb
 	str      r0, [sp, #0x10]          ; 0210D624 10008de5
 .loc_0210D628:
 	mov      r0, #0x10                ; 0210D628 1000a0e3
@@ -3685,14 +3685,14 @@ Sub_0210D14C::
 	mov      r1, r0                   ; 0210D6D0 0010a0e1
 	mov      r2, r8                   ; 0210D6D4 0820a0e1
 	mvn      r3, #0                   ; 0210D6D8 0030e0e3
-	bl       Sub_020797EC             ; 0210D6DC 42b0fdeb
+	bl       ScreenEffectStart        ; 0210D6DC 42b0fdeb
 	sub      r0, r6, #0xc8            ; 0210D6E0 c80046e2
 	add      sp, sp, #0x118           ; 0210D6E4 46df8de2
 	str      r0, [r4, #0x34]          ; 0210D6E8 340084e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 0210D6EC f081bde8
 .loc_0210D6F0:
 	mov      r0, r7                   ; 0210D6F0 0700a0e1
-	bl       Sub_02079920             ; 0210D6F4 89b0fdeb
+	bl       ScreenEffectIsIdle       ; 0210D6F4 89b0fdeb
 	cmp      r0, #0                   ; 0210D6F8 000050e3
 	addeq    sp, sp, #0x118           ; 0210D6FC 46df8d02
 	popeq    {r4, r5, r6, r7, r8, pc} ; 0210D700 f081bd08
@@ -3732,13 +3732,13 @@ Sub_0210D14C::
 	mov      r1, r8                   ; 0210D784 0810a0e1
 	mov      r2, r8                   ; 0210D788 0820a0e1
 	sub      r3, r8, #1               ; 0210D78C 013048e2
-	bl       Sub_020797EC             ; 0210D790 15b0fdeb
+	bl       ScreenEffectStart        ; 0210D790 15b0fdeb
 	add      sp, sp, #0x118           ; 0210D794 46df8de2
 	str      r6, [r4, #0x34]          ; 0210D798 346084e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 0210D79C f081bde8
 .loc_0210D7A0:
 	mov      r0, r7                   ; 0210D7A0 0700a0e1
-	bl       Sub_02079920             ; 0210D7A4 5db0fdeb
+	bl       ScreenEffectIsIdle       ; 0210D7A4 5db0fdeb
 	cmp      r0, #0                   ; 0210D7A8 000050e3
 	addeq    sp, sp, #0x118           ; 0210D7AC 46df8d02
 	popeq    {r4, r5, r6, r7, r8, pc} ; 0210D7B0 f081bd08
@@ -3875,14 +3875,14 @@ Sub_0210D14C::
 	mov      r1, r0                   ; 0210D9A8 0010a0e1
 	mov      r2, r8                   ; 0210D9AC 0820a0e1
 	mvn      r3, #0                   ; 0210D9B0 0030e0e3
-	bl       Sub_020797EC             ; 0210D9B4 8caffdeb
+	bl       ScreenEffectStart        ; 0210D9B4 8caffdeb
 	add      r0, r5, #0x64            ; 0210D9B8 640085e2
 	add      sp, sp, #0x118           ; 0210D9BC 46df8de2
 	str      r0, [r4, #0x34]          ; 0210D9C0 340084e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 0210D9C4 f081bde8
 .loc_0210D9C8:
 	mov      r0, r7                   ; 0210D9C8 0700a0e1
-	bl       Sub_02079920             ; 0210D9CC d3affdeb
+	bl       ScreenEffectIsIdle       ; 0210D9CC d3affdeb
 	cmp      r0, #0                   ; 0210D9D0 000050e3
 	addeq    sp, sp, #0x118           ; 0210D9D4 46df8d02
 	popeq    {r4, r5, r6, r7, r8, pc} ; 0210D9D8 f081bd08
@@ -3902,7 +3902,7 @@ Sub_0210D14C::
 	mov      r2, r1                   ; 0210DA0C 0120a0e1
 	mov      r0, r7                   ; 0210DA10 0700a0e1
 	mvn      r3, #0                   ; 0210DA14 0030e0e3
-	bl       Sub_020797EC             ; 0210DA18 73affdeb
+	bl       ScreenEffectStart        ; 0210DA18 73affdeb
 	ldr      r1, [r4, #0x20]          ; 0210DA1C 201094e5
 	mov      r0, #0x3e8               ; 0210DA20 fa0fa0e3
 	orr      r1, r1, #8               ; 0210DA24 081081e3

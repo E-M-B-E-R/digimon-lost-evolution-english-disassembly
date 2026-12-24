@@ -983,7 +983,7 @@ Sub_020CBE7C::
 Sub_020CBEC0::
 ; General logic (not yet identified)
 ; arm at 0x020CBEC0, 0x30 bytes
-; calls: Sub_020D5F58, SpeciesGetInfo, Sub_02106474
+; calls: Sub_020D5F58, SpeciesGetInfo, MsgGetStringBank7
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020CBEC0 08402de9
@@ -996,7 +996,7 @@ Sub_020CBEC0::
 	bl       SpeciesGetInfo           ; 020CBED8 3e82ffeb
 	ldr      r0, [r0, #4]             ; 020CBEDC 040090e5
 	ldrsh    r0, [r0, #0xe]           ; 020CBEE0 fe00d0e1
-	bl       Sub_02106474             ; 020CBEE4 62e900eb
+	bl       MsgGetStringBank7        ; 020CBEE4 62e900eb
 	pop      {r3, pc}                 ; 020CBEE8 0880bde8
 	.word    0x0215AAFB          ; 020CBEEC
 

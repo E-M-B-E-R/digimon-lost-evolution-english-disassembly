@@ -2871,7 +2871,7 @@ Sub_0224DDD8::
 	bl       Sub_020892D0             ; 0224DE14 2dedf8eb
 	ldr      r0, [r4]                 ; 0224DE18 000094e5
 	add      r0, r0, #0xb20           ; 0224DE1C b20e80e2
-	bl       Sub_02089218             ; 0224DE20 fcecf8eb
+	bl       GfxResourceFree          ; 0224DE20 fcecf8eb
 	ldr      r0, [r4]                 ; 0224DE24 000094e5
 	mov      r1, #0                   ; 0224DE28 0010a0e3
 	strb     r1, [r0, #0xbbc]         ; 0224DE2C bc1bc0e5
@@ -2984,7 +2984,7 @@ Sub_0224DF3C::
 	bl       Sub_020892D0             ; 0224DF74 d5ecf8eb
 	ldr      r0, [r4]                 ; 0224DF78 000094e5
 	add      r0, r0, #0xb20           ; 0224DF7C b20e80e2
-	bl       Sub_02089218             ; 0224DF80 a4ecf8eb
+	bl       GfxResourceFree          ; 0224DF80 a4ecf8eb
 	ldr      r0, [r4]                 ; 0224DF84 000094e5
 	strb     r5, [r0, #0xbbc]         ; 0224DF88 bc5bc0e5
 .loc_0224DF8C:

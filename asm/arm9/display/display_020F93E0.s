@@ -2404,14 +2404,14 @@ Sub_020FADBC::
 	mov      r2, r0                   ; 020FAFA4 0020a0e1
 	mov      r1, r5                   ; 020FAFA8 0510a0e1
 	mov      r3, #8                   ; 020FAFAC 0830a0e3
-	bl       Sub_020797EC             ; 020FAFB0 0dfafdeb
+	bl       ScreenEffectStart        ; 020FAFB0 0dfafdeb
 	mov      r0, #0x118               ; 020FAFB4 460fa0e3
 	add      sp, sp, #0x10            ; 020FAFB8 10d08de2
 	str      r0, [r6, #0xd0]          ; 020FAFBC d00086e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 020FAFC0 f081bde8
 .loc_020FAFC4:
 	mov      r0, r7                   ; 020FAFC4 0700a0e1
-	bl       Sub_02079920             ; 020FAFC8 54fafdeb
+	bl       ScreenEffectIsIdle       ; 020FAFC8 54fafdeb
 	cmp      r0, #1                   ; 020FAFCC 010050e3
 	moveq    r0, #0x190               ; 020FAFD0 190ea003
 	add      sp, sp, #0x10            ; 020FAFD4 10d08de2
@@ -2457,12 +2457,12 @@ Sub_020FADBC::
 	mov      r1, r5                   ; 020FB064 0510a0e1
 	mov      r2, r7                   ; 020FB068 0720a0e1
 	mov      r3, r4                   ; 020FB06C 0430a0e1
-	bl       Sub_020797EC             ; 020FB070 ddf9fdeb
+	bl       ScreenEffectStart        ; 020FB070 ddf9fdeb
 	mov      r0, r5                   ; 020FB074 0500a0e1
 	mov      r1, r5                   ; 020FB078 0510a0e1
 	mov      r2, r7                   ; 020FB07C 0720a0e1
 	mov      r3, r4                   ; 020FB080 0430a0e1
-	bl       Sub_020797EC             ; 020FB084 d8f9fdeb
+	bl       ScreenEffectStart        ; 020FB084 d8f9fdeb
 	mov      r0, r4                   ; 020FB088 0400a0e1
 	bl       Sub_0208C0D0             ; 020FB08C 0f44feeb
 	mov      r0, #0x1b8               ; 020FB090 6e0fa0e3
@@ -2471,7 +2471,7 @@ Sub_020FADBC::
 	pop      {r4, r5, r6, r7, r8, pc} ; 020FB09C f081bde8
 .loc_020FB0A0:
 	mov      r0, r7                   ; 020FB0A0 0700a0e1
-	bl       Sub_02079920             ; 020FB0A4 1dfafdeb
+	bl       ScreenEffectIsIdle       ; 020FB0A4 1dfafdeb
 	cmp      r0, #1                   ; 020FB0A8 010050e3
 	addne    sp, sp, #0x10            ; 020FB0AC 10d08d12
 	.thumb
@@ -2835,7 +2835,7 @@ Sub_020FB42C::
 Sub_020FB500::
 ; General logic (not yet identified)
 ; arm at 0x020FB500, 0xD4 bytes
-; calls: Thunk_02111084, Thunk_020B805C, Sub_020FB500, Sub_020B8A78, MsgAllocSlot, MsgLoadPack, Sub_020797EC, GfxDrawClipped ...
+; calls: Thunk_02111084, Thunk_020B805C, Sub_020FB500, Sub_020B8A78, MsgAllocSlot, MsgLoadPack, ScreenEffectStart, GfxDrawClipped ...
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 020FB500 0600a0e1
@@ -2866,12 +2866,12 @@ Sub_020FB500::
 	mov      r1, r4                   ; 020FB564 0410a0e1
 	mov      r2, r4                   ; 020FB568 0420a0e1
 	mov      r3, r5                   ; 020FB56C 0530a0e1
-	bl       Sub_020797EC             ; 020FB570 9df8fdeb
+	bl       ScreenEffectStart        ; 020FB570 9df8fdeb
 	mov      r3, r5                   ; 020FB574 0530a0e1
 	mov      r0, r6                   ; 020FB578 0600a0e1
 	mov      r1, r4                   ; 020FB57C 0410a0e1
 	mov      r2, r4                   ; 020FB580 0420a0e1
-	bl       Sub_020797EC             ; 020FB584 98f8fdeb
+	bl       ScreenEffectStart        ; 020FB584 98f8fdeb
 	mov      r0, #0x20                ; 020FB588 2000a0e3
 	str      r0, [sp]                 ; 020FB58C 00008de5
 	mov      r0, #0x40                ; 020FB590 4000a0e3
@@ -3229,7 +3229,7 @@ Sub_020FB928::
 Sub_020FB978::
 ; General logic (not yet identified)
 ; arm at 0x020FB978, 0x64 bytes
-; calls: ObjFlagsSet, Sub_020FB978, Sub_020797EC
+; calls: ObjFlagsSet, Sub_020FB978, ScreenEffectStart
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r5, r6, lsl #2]     ; 020FB978 060195e7
@@ -3245,7 +3245,7 @@ Sub_020FB978::
 	mov      r1, r5                   ; 020FB9A0 0510a0e1
 	mov      r2, r5                   ; 020FB9A4 0520a0e1
 	mov      r3, #8                   ; 020FB9A8 0830a0e3
-	bl       Sub_020797EC             ; 020FB9AC 8ef7fdeb
+	bl       ScreenEffectStart        ; 020FB9AC 8ef7fdeb
 	mov      r0, #4                   ; 020FB9B0 0400a0e3
 	mov      r2, #1                   ; 020FB9B4 0120a0e3
 	mov      r1, #5                   ; 020FB9B8 0510a0e3

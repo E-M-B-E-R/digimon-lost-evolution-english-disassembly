@@ -2264,7 +2264,7 @@ Sub_02088B70::
 ; called from 1 known site(s)
 	.thumb
 	lsls     r1, r4, #1               ; 02088B70 6100
-	b        Sub_02089218             ; 02088B72 51e3
+	b        GfxResourceFree          ; 02088B72 51e3
 	.word    0x3A000001          ; 02088B74
 	.word    0xE3510066          ; 02088B78
 	.word    0x92410057          ; 02088B7C
@@ -2834,8 +2834,9 @@ Sub_02088F52::
 	.word    0x02231134          ; 02089214
 
 
-Sub_02089218::
-; General logic (not yet identified)
+GfxResourceFree::
+; Frees the buffer at +0x40 of a graphics resource, releases its slot and
+; decrements the live-resource counter.
 ; arm at 0x02089218, 0x50 bytes
 ; calls: AllocCountDec, HeapFree, Sub_0207D22C
 ; called from 34 known site(s)

@@ -119,7 +119,7 @@ Sub_020921A0::
 Sub_02092204::
 ; General logic (not yet identified)
 ; arm at 0x02092204, 0x204 bytes
-; calls: Sub_02106474, Sub_0208F448, Sub_020A51B8, Sub_0208F584, Sub_02092204, Sub_0208F194, Sub_0208F32C, MsgFreeSlot_021065F0
+; calls: MsgGetStringBank7, Sub_0208F448, Sub_020A51B8, Sub_0208F584, Sub_02092204, Sub_0208F194, Sub_0208F32C, MsgFreeSlot_021065F0
 ; called from 1 known site(s)
 	.arm
 	add      r0, r4, r4, lsr #31      ; 02092204 a40f84e0
@@ -129,7 +129,7 @@ Sub_02092204::
 	add      r0, r4, #0x25            ; 02092214 250084e2
 	beq      .loc_020922BC            ; 02092218 2700000a
 	add      r0, r0, #0xa00           ; 0209221C 0a0c80e2
-	bl       Sub_02106474             ; 02092220 93d001eb
+	bl       MsgGetStringBank7        ; 02092220 93d001eb
 	mov      r3, r0                   ; 02092224 0030a0e1
 	mov      r0, r8                   ; 02092228 0800a0e1
 	mov      r1, sl                   ; 0209222C 0a10a0e1
@@ -175,7 +175,7 @@ Sub_02092204::
 	and.w    ip, r0, sl               ; 020922BA 00ea0a0c
 	b        .loc_020927C2            ; 020922BE 80e2
 	.arm
-	bl       Sub_02106474             ; 020922C0 6bd001eb
+	bl       MsgGetStringBank7        ; 020922C0 6bd001eb
 	mov      r3, r0                   ; 020922C4 0030a0e1
 	mov      r0, #0x10                ; 020922C8 1000a0e3
 	mov      r1, sl                   ; 020922CC 0a10a0e1
@@ -264,7 +264,7 @@ Sub_02092204::
 Sub_02092408::
 ; General logic (not yet identified)
 ; arm at 0x02092408, 0x110 bytes
-; calls: MiCpuFill8, Sub_0208F35C, MsgSetupPack4, Sub_0208F584, Sub_020AC8E4, Sub_02106474, Sub_0208F448, Format_0210659C ...
+; calls: MiCpuFill8, Sub_0208F35C, MsgSetupPack4, Sub_0208F584, Sub_020AC8E4, MsgGetStringBank7, Sub_0208F448, Format_0210659C ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02092408 f8402de9
@@ -292,7 +292,7 @@ Sub_02092408::
 	mov      r0, r7                   ; 02092460 0700a0e1
 	bl       Sub_020AC8E4             ; 02092464 1e6900eb
 	ldrsh    r0, [r0, #4]             ; 02092468 f400d0e1
-	bl       Sub_02106474             ; 0209246C 00d001eb
+	bl       MsgGetStringBank7        ; 0209246C 00d001eb
 	mov      r3, r0                   ; 02092470 0030a0e1
 	mov      r0, #0x10                ; 02092474 1000a0e3
 	mov      r1, r6                   ; 02092478 0610a0e1
@@ -1984,7 +1984,7 @@ Sub_0209376C::
 Sub_02093938::
 ; General logic (not yet identified)
 ; arm at 0x02093938, 0x148 bytes
-; calls: Sub_020CA964
+; calls: UiObjSetFlag2
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02093938 70402de9
@@ -1996,7 +1996,7 @@ Sub_02093938::
 	ldr      r0, [r6, #4]             ; 02093950 040096e5
 	ldr      r0, [r0, #0x1c]          ; 02093954 1c0090e5
 	add      r0, r0, #0x6c            ; 02093958 6c0080e2
-	bl       Sub_020CA964             ; 0209395C 00dc00eb
+	bl       UiObjSetFlag2            ; 0209395C 00dc00eb
 .loc_02093960:
 	tst      r5, #2                   ; 02093960 020015e3
 	beq      .loc_0209397C            ; 02093964 0400000a
@@ -2004,7 +2004,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 0209396C 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 02093970 1c0090e5
 	add      r0, r0, #0x70            ; 02093974 700080e2
-	bl       Sub_020CA964             ; 02093978 f9db00eb
+	bl       UiObjSetFlag2            ; 02093978 f9db00eb
 .loc_0209397C:
 	tst      r5, #4                   ; 0209397C 040015e3
 	beq      .loc_02093998            ; 02093980 0400000a
@@ -2012,7 +2012,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 02093988 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 0209398C 1c0090e5
 	add      r0, r0, #0x74            ; 02093990 740080e2
-	bl       Sub_020CA964             ; 02093994 f2db00eb
+	bl       UiObjSetFlag2            ; 02093994 f2db00eb
 .loc_02093998:
 	tst      r5, #8                   ; 02093998 080015e3
 	beq      .loc_020939B4            ; 0209399C 0400000a
@@ -2020,7 +2020,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 020939A4 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 020939A8 1c0090e5
 	add      r0, r0, #0x78            ; 020939AC 780080e2
-	bl       Sub_020CA964             ; 020939B0 ebdb00eb
+	bl       UiObjSetFlag2            ; 020939B0 ebdb00eb
 .loc_020939B4:
 	tst      r5, #0x10                ; 020939B4 100015e3
 	beq      .loc_020939D0            ; 020939B8 0400000a
@@ -2028,7 +2028,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 020939C0 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 020939C4 1c0090e5
 	add      r0, r0, #0x7c            ; 020939C8 7c0080e2
-	bl       Sub_020CA964             ; 020939CC e4db00eb
+	bl       UiObjSetFlag2            ; 020939CC e4db00eb
 .loc_020939D0:
 	tst      r5, #0x20                ; 020939D0 200015e3
 	beq      .loc_020939EC            ; 020939D4 0400000a
@@ -2048,7 +2048,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 020939F8 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 020939FC 1c0090e5
 	add      r0, r0, #0x84            ; 02093A00 840080e2
-	bl       Sub_020CA964             ; 02093A04 d6db00eb
+	bl       UiObjSetFlag2            ; 02093A04 d6db00eb
 .loc_02093A08:
 	tst      r5, #0x80                ; 02093A08 800015e3
 	beq      .loc_02093A24            ; 02093A0C 0400000a
@@ -2056,7 +2056,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 02093A14 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 02093A18 1c0090e5
 	add      r0, r0, #0x88            ; 02093A1C 880080e2
-	bl       Sub_020CA964             ; 02093A20 cfdb00eb
+	bl       UiObjSetFlag2            ; 02093A20 cfdb00eb
 .loc_02093A24:
 	tst      r5, #0x100               ; 02093A24 010c15e3
 	beq      .loc_02093A40            ; 02093A28 0400000a
@@ -2064,7 +2064,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 02093A30 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 02093A34 1c0090e5
 	add      r0, r0, #0x8c            ; 02093A38 8c0080e2
-	bl       Sub_020CA964             ; 02093A3C c8db00eb
+	bl       UiObjSetFlag2            ; 02093A3C c8db00eb
 .loc_02093A40:
 	tst      r5, #0x200               ; 02093A40 020c15e3
 	beq      .loc_02093A5C            ; 02093A44 0400000a
@@ -2072,7 +2072,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 02093A4C 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 02093A50 1c0090e5
 	add      r0, r0, #0x90            ; 02093A54 900080e2
-	bl       Sub_020CA964             ; 02093A58 c1db00eb
+	bl       UiObjSetFlag2            ; 02093A58 c1db00eb
 .loc_02093A5C:
 	tst      r5, #0x400               ; 02093A5C 010b15e3
 	popeq    {r4, r5, r6, pc}         ; 02093A60 7080bd08
@@ -2080,7 +2080,7 @@ Sub_02093938::
 	mov      r1, r4                   ; 02093A68 0410a0e1
 	ldr      r0, [r0, #0x1c]          ; 02093A6C 1c0090e5
 	add      r0, r0, #0x94            ; 02093A70 940080e2
-	bl       Sub_020CA964             ; 02093A74 badb00eb
+	bl       UiObjSetFlag2            ; 02093A74 badb00eb
 	pop      {r4, r5, r6, pc}         ; 02093A78 7080bde8
 	.word    0x0223275C          ; 02093A7C
 
@@ -2488,7 +2488,7 @@ Sub_02093FBC::
 Sub_02093FD0::
 ; Uses multiply instructions
 ; arm at 0x02093FD0, 0xAC bytes
-; calls: Sub_020892D0, Sub_02089218, Sub_02093FD0
+; calls: Sub_020892D0, GfxResourceFree, Sub_02093FD0
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r8, #4]             ; 02093FD0 040098e5
@@ -2509,7 +2509,7 @@ Sub_02093FD0::
 	ldr      r0, [r0, #0x1c]          ; 0209400C 1c0090e5
 	add      r0, r0, #0xe0            ; 02094010 e00080e2
 	add      r0, r0, r6               ; 02094014 060080e0
-	bl       Sub_02089218             ; 02094018 7ed4ffeb
+	bl       GfxResourceFree          ; 02094018 7ed4ffeb
 .loc_0209401C:
 	add      r0, r5, #1               ; 0209401C 010085e2
 	lsl      r0, r0, #0x10            ; 02094020 0008a0e1
@@ -2769,7 +2769,7 @@ Sub_02094268::
 Sub_020943A8::
 ; General logic (not yet identified)
 ; arm at 0x020943A8, 0xA40 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020CA7AC, Sub_020CA7D4, Sub_020CA964
+; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020CA7AC, Sub_020CA7D4, UiObjSetFlag2
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020943A8 f04f2de9
@@ -2941,7 +2941,7 @@ Sub_020943A8::
 	ldr      r0, [sb, #4]             ; 02094630 040099e5
 	mov      r1, r7                   ; 02094634 0710a0e1
 	ldr      r0, [r0, #0x1c]          ; 02094638 1c0090e5
-	bl       Sub_020CA964             ; 0209463C c8d800eb
+	bl       UiObjSetFlag2            ; 0209463C c8d800eb
 	ldr      r0, [sb, #4]             ; 02094640 040099e5
 	mov      r4, #0x48                ; 02094644 4840a0e3
 	ldr      r1, [r0, #0x1c]          ; 02094648 1c1090e5

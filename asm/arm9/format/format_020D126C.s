@@ -7,7 +7,7 @@
 Format_020D126C::
 ; General logic (not yet identified)
 ; arm at 0x020D126C, 0x74 bytes, class: format
-; calls: ObjFlagsSet, Sub_020AC8E4, Sub_02106474, Format_0210659C
+; calls: ObjFlagsSet, Sub_020AC8E4, MsgGetStringBank7, Format_0210659C
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020D126C f0472de9
@@ -27,7 +27,7 @@ Format_020D126C::
 	bl       Sub_020AC8E4             ; 020D12A4 8e6dffeb
 	mov      r5, r0                   ; 020D12A8 0050a0e1
 	ldrsh    r0, [r5, #4]             ; 020D12AC f400d5e1
-	bl       Sub_02106474             ; 020D12B0 6fd400eb
+	bl       MsgGetStringBank7        ; 020D12B0 6fd400eb
 	ldr      r2, [r7, #0x8c]          ; 020D12B4 8c2097e5
 	mov      r4, r0                   ; 020D12B8 0040a0e1
 	ldrsh    r1, [r5, #6]             ; 020D12BC f610d5e1
@@ -186,7 +186,7 @@ Sub_020D1420::
 	bl       Sub_020892D0             ; 020D14DC 7bdffeeb
 	mov      r0, r7                   ; 020D14E0 0700a0e1
 	mov      r1, r5                   ; 020D14E4 0510a0e1
-	bl       Format_020C80DC          ; 020D14E8 fbdaffeb
+	bl       UiMsgSlotLoad            ; 020D14E8 fbdaffeb
 	mov      r2, r4                   ; 020D14EC 0420a0e1
 	mov      r0, r7                   ; 020D14F0 0700a0e1
 	mov      r1, #6                   ; 020D14F4 0610a0e3
@@ -197,7 +197,7 @@ Sub_020D1420::
 	strh     r0, [r2, #0x10]          ; 020D1508 b001c2e1
 	mov      r0, r7                   ; 020D150C 0700a0e1
 	mov      r2, #0x47                ; 020D1510 4720a0e3
-	bl       Sub_020C8144             ; 020D1514 0adbffeb
+	bl       UiMsgSlotGetString       ; 020D1514 0adbffeb
 	ldr      r2, [r7, #0x8c]          ; 020D1518 8c2097e5
 	mov      r1, #4                   ; 020D151C 0410a0e3
 	add      r2, r2, #0x200           ; 020D1520 022c82e2
@@ -222,7 +222,7 @@ Sub_020D1420::
 	mov      r6, #0                   ; 020D1564 0060a0e3
 	mov      r0, r7                   ; 020D1568 0700a0e1
 	mov      r1, r6                   ; 020D156C 0610a0e1
-	bl       Sub_020C6B4C             ; 020D1570 75d5ffeb
+	bl       UiObjSlotsResetOrFree    ; 020D1570 75d5ffeb
 	mov      r5, #2                   ; 020D1574 0250a0e3
 	mov      r0, r5                   ; 020D1578 0500a0e1
 	bl       Thunk_020D5BC8           ; 020D157C 911100eb
@@ -236,7 +236,7 @@ Sub_020D1420::
 	mov      r2, r0                   ; 020D159C 0020a0e1
 	mov      r0, r7                   ; 020D15A0 0700a0e1
 	mov      r1, r4                   ; 020D15A4 0410a0e1
-	bl       Sub_020C8144             ; 020D15A8 e5daffeb
+	bl       UiMsgSlotGetString       ; 020D15A8 e5daffeb
 	sub      r4, r4, #2               ; 020D15AC 024044e2
 	ldr      r2, [r7, #0x8c]          ; 020D15B0 8c2097e5
 	mov      r1, r6                   ; 020D15B4 0610a0e1
@@ -285,7 +285,7 @@ Sub_020D161C::
 Sub_020D1638::
 ; General logic (not yet identified)
 ; arm at 0x020D1638, 0x50 bytes
-; calls: TaskGetCurrent, Sub_020B8308, ResourceRefRelease, Thunk_02092F3C, Sub_020C6B4C, Sub_020C7EFC, Sub_020C812C
+; calls: TaskGetCurrent, Sub_020B8308, ResourceRefRelease, Thunk_02092F3C, UiObjSlotsResetOrFree, Sub_020C7EFC, UiMsgSlotFree
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020D1638 38402de9
@@ -300,13 +300,13 @@ Sub_020D1638::
 	mov      r4, #1                   ; 020D165C 0140a0e3
 	mov      r0, r5                   ; 020D1660 0500a0e1
 	mov      r1, r4                   ; 020D1664 0410a0e1
-	bl       Sub_020C6B4C             ; 020D1668 37d5ffeb
+	bl       UiObjSlotsResetOrFree    ; 020D1668 37d5ffeb
 	mov      r0, r5                   ; 020D166C 0500a0e1
 	mov      r1, r4                   ; 020D1670 0410a0e1
 	bl       Sub_020C7EFC             ; 020D1674 20daffeb
 	mov      r0, r5                   ; 020D1678 0500a0e1
 	mov      r1, r4                   ; 020D167C 0410a0e1
-	bl       Sub_020C812C             ; 020D1680 a9daffeb
+	bl       UiMsgSlotFree            ; 020D1680 a9daffeb
 	pop      {r3, r4, r5, pc}         ; 020D1684 3880bde8
 
 
@@ -378,7 +378,7 @@ Sub_020D175C::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020D175C, 0x120 bytes
-; calls: Sub_020B8A98, Sub_0209310C, Sub_020936E4, Sub_020D187C, Sub_020AC8E4, Sub_02106474, Sub_02093398, Sub_020D1954 ...
+; calls: Sub_020B8A98, Sub_0209310C, Sub_020936E4, Sub_020D187C, Sub_020AC8E4, MsgGetStringBank7, Sub_02093398, Sub_020D1954 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020D175C f84f2de9
@@ -432,7 +432,7 @@ Sub_020D175C::
 	ldrsh    r0, [sb, r1]             ; 020D1814 f10099e1
 	bl       Sub_020AC8E4             ; 020D1818 316cffeb
 	ldrsh    r0, [r0, #4]             ; 020D181C f400d0e1
-	bl       Sub_02106474             ; 020D1820 13d300eb
+	bl       MsgGetStringBank7        ; 020D1820 13d300eb
 	mov      r1, #0                   ; 020D1824 0010a0e3
 	str      r0, [sp]                 ; 020D1828 00008de5
 	mov      r0, r8                   ; 020D182C 0800a0e1
@@ -668,7 +668,7 @@ Sub_020D1A64::
 Sub_020D1B1C::
 ; General logic (not yet identified)
 ; arm at 0x020D1B1C, 0x114 bytes
-; calls: Thunk_020D5C58, Sub_020B8320, Sub_020892D0, Sub_020D1B1C, Sub_020C83D8, MsgAllocSlot, MsgSetupPack4, Sub_020C6B4C ...
+; calls: Thunk_020D5C58, Sub_020B8320, Sub_020892D0, Sub_020D1B1C, Sub_020C83D8, MsgAllocSlot, MsgSetupPack4, UiObjSlotsResetOrFree ...
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r7                   ; 020D1B1C 0700a0e1
@@ -712,7 +712,7 @@ Sub_020D1B1C::
 	bl       MsgSetupPack4            ; 020D1BB0 67d200eb
 	mov      r0, r5                   ; 020D1BB4 0500a0e1
 	mov      r1, r4                   ; 020D1BB8 0410a0e1
-	bl       Sub_020C6B4C             ; 020D1BBC e2d3ffeb
+	bl       UiObjSlotsResetOrFree    ; 020D1BBC e2d3ffeb
 	mov      r0, r4                   ; 020D1BC0 0400a0e1
 	bl       Thunk_020D5C34           ; 020D1BC4 1a1000eb
 	mov      r1, r0                   ; 020D1BC8 0010a0e1
@@ -721,13 +721,13 @@ Sub_020D1B1C::
 	bl       Sub_020C6D20             ; 020D1BD4 51d4ffeb
 	mov      r0, r5                   ; 020D1BD8 0500a0e1
 	mov      r1, sb                   ; 020D1BDC 0910a0e1
-	bl       Format_020C80DC          ; 020D1BE0 3dd9ffeb
+	bl       UiMsgSlotLoad            ; 020D1BE0 3dd9ffeb
 	lsl      r0, r8, #1               ; 020D1BE4 8800a0e1
 	bl       Sub_020D5C44             ; 020D1BE8 151000eb
 	mov      r2, r0                   ; 020D1BEC 0020a0e1
 	mov      r0, r5                   ; 020D1BF0 0500a0e1
 	mov      r1, sb                   ; 020D1BF4 0910a0e1
-	bl       Sub_020C8144             ; 020D1BF8 51d9ffeb
+	bl       UiMsgSlotGetString       ; 020D1BF8 51d9ffeb
 	ldr      r1, [r5, #0x8c]          ; 020D1BFC 8c1095e5
 	sub      r8, sb, #2               ; 020D1C00 028049e2
 	ldr      r7, [r1, #8]             ; 020D1C04 087091e5
@@ -746,7 +746,7 @@ Sub_020D1B1C::
 Sub_020D1C30::
 ; General logic (not yet identified)
 ; arm at 0x020D1C30, 0xF0 bytes
-; calls: Sub_020D5C44, Sub_020C8144, Sub_0208927C, Sub_020892A4, Sub_020D1C30, ObjDestroy, Thunk_020D5C34, Sub_020B806C ...
+; calls: Sub_020D5C44, UiMsgSlotGetString, Sub_0208927C, Sub_020892A4, Sub_020D1C30, ObjDestroy, Thunk_020D5C34, Sub_020B806C ...
 ; called from 1 known site(s)
 	.arm
 	cmp      r4, #0                   ; 020D1C30 000054e3
@@ -765,7 +765,7 @@ Sub_020D1C30::
 	mov      r2, r0                   ; 020D1C5C 0020a0e1
 	mov      r0, r5                   ; 020D1C60 0500a0e1
 	mov      r1, sb                   ; 020D1C64 0910a0e1
-	bl       Sub_020C8144             ; 020D1C68 35d9ffeb
+	bl       UiMsgSlotGetString       ; 020D1C68 35d9ffeb
 	ldr      r2, [r5, #0x8c]          ; 020D1C6C 8c2095e5
 	mov      r1, r6                   ; 020D1C70 0610a0e1
 	ldr      sl, [r2, #0xc]           ; 020D1C74 0ca092e5
@@ -830,7 +830,7 @@ Sub_020D1D20::
 Sub_020D1D30::
 ; General logic (not yet identified)
 ; arm at 0x020D1D30, 0x98 bytes
-; calls: Sub_020B8308, Sub_020D1D30, ResourceRefRelease, MsgFreeSlot_021065F0, Sub_020C6B4C, Sub_020C7EFC, Sub_020C812C, Sub_0207FB50
+; calls: Sub_020B8308, Sub_020D1D30, ResourceRefRelease, MsgFreeSlot_021065F0, UiObjSlotsResetOrFree, Sub_020C7EFC, UiMsgSlotFree, Sub_0207FB50
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4, #0x8c]          ; 020D1D30 8c0094e5
@@ -852,13 +852,13 @@ Sub_020D1D30::
 	mov      r0, r4                   ; 020D1D70 0400a0e1
 	mov      r5, #1                   ; 020D1D74 0150a0e3
 	mov      r1, r5                   ; 020D1D78 0510a0e1
-	bl       Sub_020C6B4C             ; 020D1D7C 72d3ffeb
+	bl       UiObjSlotsResetOrFree    ; 020D1D7C 72d3ffeb
 	mov      r0, r4                   ; 020D1D80 0400a0e1
 	mov      r1, r5                   ; 020D1D84 0510a0e1
 	bl       Sub_020C7EFC             ; 020D1D88 5bd8ffeb
 	mov      r1, r5                   ; 020D1D8C 0510a0e1
 	mov      r0, r4                   ; 020D1D90 0400a0e1
-	bl       Sub_020C812C             ; 020D1D94 e4d8ffeb
+	bl       UiMsgSlotFree            ; 020D1D94 e4d8ffeb
 	ldr      r0, [r4, #0x20]          ; 020D1D98 200094e5
 	ldr      r1, [r4, #0x24]          ; 020D1D9C 241094e5
 	mov      r2, r6                   ; 020D1DA0 0620a0e1
@@ -905,7 +905,7 @@ Sub_020D1DC8::
 Sub_020D1E18::
 ; General logic (not yet identified)
 ; arm at 0x020D1E18, 0x21C bytes
-; calls: Sub_020892D0, Sub_0208927C, Sub_020892A4, Sub_020D1E18, Sub_020C7620, Sub_020AC8E4, Sub_020D5C44, Sub_02106474 ...
+; calls: Sub_020892D0, Sub_0208927C, Sub_020892A4, Sub_020D1E18, Sub_020C7620, Sub_020AC8E4, Sub_020D5C44, MsgGetStringBank7 ...
 ; called from 1 known site(s)
 	.arm
 	cmp      r7, #2                   ; 020D1E18 020057e3
@@ -960,7 +960,7 @@ Sub_020D1E18::
 	mov      r0, r8                   ; 020D1ED8 0800a0e1
 	bl       Sub_020D5C44             ; 020D1EDC 580f00eb
 	str      r0, [sp, #0x10]          ; 020D1EE0 10008de5
-	bl       Sub_02106474             ; 020D1EE4 62d100eb
+	bl       MsgGetStringBank7        ; 020D1EE4 62d100eb
 	sub      r3, r8, #0xd             ; 020D1EE8 0d3048e2
 	ldr      r2, [sl, #0x8c]          ; 020D1EEC 8c209ae5
 	mov      r1, r7                   ; 020D1EF0 0710a0e1
@@ -989,7 +989,7 @@ Sub_020D1E18::
 	beq      .loc_020D1FB0            ; 020D1F48 1800000a
 	ldr      r0, [r0, #4]             ; 020D1F4C 040090e5
 	ldrsh    r0, [r0, #0xe]           ; 020D1F50 fe00d0e1
-	bl       Sub_02106474             ; 020D1F54 46d100eb
+	bl       MsgGetStringBank7        ; 020D1F54 46d100eb
 	ldr      r2, [sl, #0x8c]          ; 020D1F58 8c209ae5
 	mov      r1, #0                   ; 020D1F5C 0010a0e3
 	ldr      r7, [r2]                 ; 020D1F60 007092e5
@@ -1001,7 +1001,7 @@ Sub_020D1E18::
 .loc_020D1F78:
 	ldr      r0, [sp, #8]             ; 020D1F78 08009de5
 	ldrsh    r0, [r0, #4]             ; 020D1F7C f400d0e1
-	bl       Sub_02106474             ; 020D1F80 3bd100eb
+	bl       MsgGetStringBank7        ; 020D1F80 3bd100eb
 	ldr      r1, [sl, #0x8c]          ; 020D1F84 8c109ae5
 	ldr      r7, [r1]                 ; 020D1F88 007091e5
 	mov      r1, #0                   ; 020D1F8C 0010a0e3
@@ -1055,7 +1055,7 @@ Sub_020D1E18::
 Sub_020D2034::
 ; Contains a loop
 ; arm at 0x020D2034, 0x4C8 bytes
-; calls: Sub_020D5C44, Sub_020C8144, Sub_0208927C, Sub_020892A4, Sub_020D2034, ObjFlagsClear, Sub_0210CF30, Sub_020C6E30 ...
+; calls: Sub_020D5C44, UiMsgSlotGetString, Sub_0208927C, Sub_020892A4, Sub_020D2034, ObjFlagsClear, Sub_0210CF30, Sub_020C6E30 ...
 ; called from 1 known site(s)
 	.arm
 	cmp      r8, #0                   ; 020D2034 000058e3
@@ -1074,7 +1074,7 @@ Sub_020D2034::
 	mov      r2, r0                   ; 020D2060 0020a0e1
 	mov      r0, sl                   ; 020D2064 0a00a0e1
 	mov      r1, r4                   ; 020D2068 0410a0e1
-	bl       Sub_020C8144             ; 020D206C 34d8ffeb
+	bl       UiMsgSlotGetString       ; 020D206C 34d8ffeb
 	ldr      r2, [sl, #0x8c]          ; 020D2070 8c209ae5
 	mov      r1, r5                   ; 020D2074 0510a0e1
 	ldr      r7, [r2, #0xc]           ; 020D2078 0c7092e5
@@ -1164,7 +1164,7 @@ Sub_020D2034::
 	mov      r2, r0                   ; 020D21AC 0020a0e1
 	mov      r0, sl                   ; 020D21B0 0a00a0e1
 	mov      r1, #1                   ; 020D21B4 0110a0e3
-	bl       Sub_020C8144             ; 020D21B8 e1d7ffeb
+	bl       UiMsgSlotGetString       ; 020D21B8 e1d7ffeb
 	mov      r5, r0                   ; 020D21BC 0050a0e1
 	cmp      fp, #1                   ; 020D21C0 01005be3
 	ldr      r0, [sl, #0x8c]          ; 020D21C4 8c009ae5
@@ -1295,7 +1295,7 @@ Sub_020D2034::
 	mov      r0, r4                   ; 020D239C 0400a0e1
 	bl       Sub_020D5C44             ; 020D23A0 270e00eb
 	str      r0, [sp, #0x10]          ; 020D23A4 10008de5
-	bl       Sub_02106474             ; 020D23A8 31d000eb
+	bl       MsgGetStringBank7        ; 020D23A8 31d000eb
 	ldr      r2, [sl, #0x8c]          ; 020D23AC 8c209ae5
 	mov      r1, #0                   ; 020D23B0 0010a0e3
 	ldr      r5, [r2, #0x10]          ; 020D23B4 105092e5
@@ -1319,7 +1319,7 @@ Sub_020D2034::
 	bl       Sub_020D5C44             ; 020D23F4 120e00eb
 	str      r0, [sp, #0x10]          ; 020D23F8 10008de5
 .loc_020D23FC:
-	bl       Sub_02106474             ; 020D23FC 1cd000eb
+	bl       MsgGetStringBank7        ; 020D23FC 1cd000eb
 	ldr      r2, [sl, #0x8c]          ; 020D2400 8c209ae5
 	mov      r1, #0                   ; 020D2404 0010a0e3
 	ldr      r4, [r2, #0x10]          ; 020D2408 104092e5
@@ -1528,7 +1528,7 @@ Sub_020D25A8::
 	bl       Sub_020892D0             ; 020D26A8 08dbfeeb
 	mov      r0, r7                   ; 020D26AC 0700a0e1
 	mov      r1, r4                   ; 020D26B0 0410a0e1
-	bl       Format_020C80DC          ; 020D26B4 88d6ffeb
+	bl       UiMsgSlotLoad            ; 020D26B4 88d6ffeb
 	mov      r1, #5                   ; 020D26B8 0510a0e3
 	cmp      r6, #1                   ; 020D26BC 010056e3
 	moveq    r1, #4                   ; 020D26C0 0410a003
@@ -1551,13 +1551,13 @@ Sub_020D25A8::
 Sub_020D26FC::
 ; General logic (not yet identified)
 ; arm at 0x020D26FC, 0x224 bytes
-; calls: Sub_020C8144, Sub_020C67B0, Thunk_020930A8, Sub_020C6B4C, Thunk_020D5C34, Sub_020C6D20, Sub_020D5C8C, Sub_020B8E74 ...
+; calls: UiMsgSlotGetString, Sub_020C67B0, Thunk_020930A8, UiObjSlotsResetOrFree, Thunk_020D5C34, Sub_020C6D20, Sub_020D5C8C, Sub_020B8E74 ...
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r7                   ; 020D26FC 0700a0e1
 	mov      r1, r4                   ; 020D2700 0410a0e1
 	mov      r2, #0x47                ; 020D2704 4720a0e3
-	bl       Sub_020C8144             ; 020D2708 8dd6ffeb
+	bl       UiMsgSlotGetString       ; 020D2708 8dd6ffeb
 	ldr      r1, [r7, #0x8c]          ; 020D270C 8c1097e5
 	mov      r2, r5                   ; 020D2710 0520a0e1
 	add      r1, r1, #0x200           ; 020D2714 021c81e2
@@ -1581,7 +1581,7 @@ Sub_020D26FC::
 	bl       Thunk_020930A8           ; 020D2754 5302ffeb
 	mov      r0, r7                   ; 020D2758 0700a0e1
 	mov      r1, r5                   ; 020D275C 0510a0e1
-	bl       Sub_020C6B4C             ; 020D2760 f9d0ffeb
+	bl       UiObjSlotsResetOrFree    ; 020D2760 f9d0ffeb
 	mov      r8, #3                   ; 020D2764 0380a0e3
 	mov      r0, r8                   ; 020D2768 0800a0e1
 	bl       Thunk_020D5C34           ; 020D276C 300d00eb
@@ -1604,7 +1604,7 @@ Sub_020D26FC::
 	str      r0, [r2, #0x124]         ; 020D27B0 240182e5
 	mov      r0, r7                   ; 020D27B4 0700a0e1
 	mov      r2, #0x37                ; 020D27B8 3720a0e3
-	bl       Sub_020C8144             ; 020D27BC 60d6ffeb
+	bl       UiMsgSlotGetString       ; 020D27BC 60d6ffeb
 	mov      r1, r0                   ; 020D27C0 0010a0e1
 	ldr      r0, [r7, #0x8c]          ; 020D27C4 8c0097e5
 	cmp      r6, #0                   ; 020D27C8 000056e3
@@ -1622,7 +1622,7 @@ Sub_020D26FC::
 	ldrsh    r2, [sp, #8]             ; 020D27F0 f820dde1
 	mov      r0, r7                   ; 020D27F4 0700a0e1
 	mov      r1, r4                   ; 020D27F8 0410a0e1
-	bl       Sub_020C8144             ; 020D27FC 50d6ffeb
+	bl       UiMsgSlotGetString       ; 020D27FC 50d6ffeb
 	ldr      r2, [r7, #0x8c]          ; 020D2800 8c2097e5
 	sub      r3, r4, #2               ; 020D2804 023044e2
 	ldr      r4, [r2]                 ; 020D2808 004092e5
@@ -1733,7 +1733,7 @@ Sub_020D2920::
 Sub_020D2974::
 ; General logic (not yet identified)
 ; arm at 0x020D2974, 0x5C bytes
-; calls: TaskGetCurrent, Sub_020B8308, ResourceRefRelease, Thunk_02092F3C, Sub_020C6B4C, Thunk_020B8F48, Sub_020C7EFC, Sub_020C812C
+; calls: TaskGetCurrent, Sub_020B8308, ResourceRefRelease, Thunk_02092F3C, UiObjSlotsResetOrFree, Thunk_020B8F48, Sub_020C7EFC, UiMsgSlotFree
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020D2974 38402de9
@@ -1748,7 +1748,7 @@ Sub_020D2974::
 	mov      r4, #1                   ; 020D2998 0140a0e3
 	mov      r0, r5                   ; 020D299C 0500a0e1
 	mov      r1, r4                   ; 020D29A0 0410a0e1
-	bl       Sub_020C6B4C             ; 020D29A4 68d0ffeb
+	bl       UiObjSlotsResetOrFree    ; 020D29A4 68d0ffeb
 	ldr      r0, [r5, #0x8c]          ; 020D29A8 8c0095e5
 	ldr      r0, [r0, #0x124]         ; 020D29AC 240190e5
 	bl       Thunk_020B8F48           ; 020D29B0 6499ffeb
@@ -1757,7 +1757,7 @@ Sub_020D2974::
 	bl       Sub_020C7EFC             ; 020D29BC 4ed5ffeb
 	mov      r0, r5                   ; 020D29C0 0500a0e1
 	mov      r1, r4                   ; 020D29C4 0410a0e1
-	bl       Sub_020C812C             ; 020D29C8 d7d5ffeb
+	bl       UiMsgSlotFree            ; 020D29C8 d7d5ffeb
 	pop      {r3, r4, r5, pc}         ; 020D29CC 3880bde8
 
 
@@ -1765,7 +1765,7 @@ Sub_020D29D0::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020D29D0, 0x1DC bytes
-; calls: Sub_020B8A98, Sub_0209310C, Sub_020936E4, Sub_020D2BAC, Sub_020AC8E4, Sub_02106474, Sub_02093398, Sub_0210CF30 ...
+; calls: Sub_020B8A98, Sub_0209310C, Sub_020936E4, Sub_020D2BAC, Sub_020AC8E4, MsgGetStringBank7, Sub_02093398, Sub_0210CF30 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020D29D0 f84f2de9
@@ -1829,7 +1829,7 @@ Sub_020D29D0::
 .loc_020D2AB0:
 	ldrsh    r0, [r0, #4]             ; 020D2AB0 f400d0e1
 .loc_020D2AB4:
-	bl       Sub_02106474             ; 020D2AB4 6ece00eb
+	bl       MsgGetStringBank7        ; 020D2AB4 6ece00eb
 	mov      r1, #0                   ; 020D2AB8 0010a0e3
 	str      r0, [sp]                 ; 020D2ABC 00008de5
 	mov      r0, r7                   ; 020D2AC0 0700a0e1

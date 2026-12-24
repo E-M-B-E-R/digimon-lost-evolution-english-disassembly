@@ -1281,7 +1281,7 @@ Sub_0226F96E::
 	mov      r0, r6                   ; 0226FB04 0600a0e1
 	bl       Thunk_021111A0           ; 0226FB08 a485faeb
 	mov      r0, #0x2a                ; 0226FB0C 2a00a0e3
-	bl       Sub_02106474             ; 0226FB10 575afaeb
+	bl       MsgGetStringBank7        ; 0226FB10 575afaeb
 	str      r0, [sp]                 ; 0226FB14 00008de5
 	mov      r0, r6                   ; 0226FB18 0600a0e1
 	mov      r1, r6                   ; 0226FB1C 0610a0e1
@@ -1370,13 +1370,13 @@ NetSub_0226FBFC::
 	sub      r3, r2, #1               ; 0226FC28 013042e2
 	mov      r0, #3                   ; 0226FC2C 0300a0e3
 	mov      r1, #1                   ; 0226FC30 0110a0e3
-	bl       Sub_020797EC             ; 0226FC34 ec26f8eb
+	bl       ScreenEffectStart        ; 0226FC34 ec26f8eb
 	add      r0, r5, #0x64            ; 0226FC38 640085e2
 	str      r0, [r4, #0x1c]          ; 0226FC3C 1c0084e5
 	b        .loc_0226FCAC            ; 0226FC40 190000ea
 .loc_0226FC44:
 	mov      r0, #3                   ; 0226FC44 0300a0e3
-	bl       Sub_02079920             ; 0226FC48 3427f8eb
+	bl       ScreenEffectIsIdle       ; 0226FC48 3427f8eb
 	cmp      r0, #0                   ; 0226FC4C 000050e3
 	beq      .loc_0226FCAC            ; 0226FC50 1500000a
 	bl       Sub_0226A0C4             ; 0226FC54 1ae9ffeb

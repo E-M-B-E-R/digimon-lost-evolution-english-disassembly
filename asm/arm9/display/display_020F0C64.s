@@ -850,7 +850,7 @@ Sub_020F16B4::
 ; References strings: "%03d"
 ; Uses multiply instructions
 ; arm at 0x020F16B4, 0x18C bytes
-; calls: Sub_02093754, Sub_0209310C, SpeciesGetInfo, Thunk_0209320C, Sub_02106474, Sub_02093398, Sub_0201B7F0, Sub_020E9B74
+; calls: Sub_02093754, Sub_0209310C, SpeciesGetInfo, Thunk_0209320C, MsgGetStringBank7, Sub_02093398, Sub_0201B7F0, Sub_020E9B74
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020F16B4 f84f2de9
@@ -891,7 +891,7 @@ Sub_020F16B4::
 	bl       Thunk_0209320C           ; 020F1740 b186feeb
 	ldr      r0, [sb, #4]             ; 020F1744 040099e5
 	ldrsh    r0, [r0, #0xe]           ; 020F1748 fe00d0e1
-	bl       Sub_02106474             ; 020F174C 485300eb
+	bl       MsgGetStringBank7        ; 020F174C 485300eb
 	str      r0, [sp]                 ; 020F1750 00008de5
 	mov      r0, r5                   ; 020F1754 0500a0e1
 	mov      r1, #0                   ; 020F1758 0010a0e3
@@ -1870,7 +1870,7 @@ Sub_020F2228::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020F2228, 0x3A0 bytes
-; calls: TaskGetCurrent, Sub_020DFEAC, Sub_020E01AC, Sub_020DFF38, Sub_020DFF58, Sub_02079920, Thunk_0207A3C0, Thunk_0207B370 ...
+; calls: TaskGetCurrent, Sub_020DFEAC, Sub_020E01AC, Sub_020DFF38, Sub_020DFF58, ScreenEffectIsIdle, Thunk_0207A3C0, Thunk_0207B370 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020F2228 f84f2de9
@@ -1943,7 +1943,7 @@ Sub_020F2228::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020F231C f88fbde8
 .loc_020F2320:
 	mov      r0, #3                   ; 020F2320 0300a0e3
-	bl       Sub_02079920             ; 020F2324 7d1dfeeb
+	bl       ScreenEffectIsIdle       ; 020F2324 7d1dfeeb
 	cmp      r0, #0                   ; 020F2328 000050e3
 	addeq    sp, sp, #0x58            ; 020F232C 58d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020F2330 f88fbd08
@@ -2847,7 +2847,7 @@ Sub_020F2D4C::
 Sub_020F2DE8::
 ; General logic (not yet identified)
 ; arm at 0x020F2DE8, 0x4C bytes
-; calls: Sub_020F2ED4, Sub_020F8F1C, Sub_02089218, AllocCountDec, HeapFree
+; calls: Sub_020F2ED4, Sub_020F8F1C, GfxResourceFree, AllocCountDec, HeapFree
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 020F2DE8 78402de9
@@ -2858,7 +2858,7 @@ Sub_020F2DE8::
 	add      r0, r4, #0x48            ; 020F2DFC 480084e2
 	bl       Sub_020F8F1C             ; 020F2E00 451800eb
 	ldr      r0, [r4, #0x3c]          ; 020F2E04 3c0094e5
-	bl       Sub_02089218             ; 020F2E08 0259feeb
+	bl       GfxResourceFree          ; 020F2E08 0259feeb
 	ldr      r5, [r4, #0x3c]          ; 020F2E0C 3c5094e5
 	cmp      r5, #0                   ; 020F2E10 000055e3
 	beq      .loc_020F2E1C            ; 020F2E14 0000000a
@@ -2875,12 +2875,12 @@ Sub_020F2DE8::
 Sub_020F2E34::
 ; Uses multiply instructions
 ; arm at 0x020F2E34, 0xA0 bytes
-; calls: Sub_02089218, Sub_020F2E34, AllocCountDec, HeapFree
+; calls: GfxResourceFree, Sub_020F2E34, AllocCountDec, HeapFree
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4, #0x40]          ; 020F2E34 400094e5
 	mla      r0, r6, r5, r0           ; 020F2E38 960520e0
-	bl       Sub_02089218             ; 020F2E3C f558feeb
+	bl       GfxResourceFree          ; 020F2E3C f558feeb
 	add      r6, r6, #1               ; 020F2E40 016086e2
 	cmp      r6, #5                   ; 020F2E44 050056e3
 	blt      Sub_020F2E34             ; 020F2E48 f9ffffba

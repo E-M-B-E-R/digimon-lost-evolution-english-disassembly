@@ -7,7 +7,7 @@
 UdpEngine_02036414::
 ; References strings: "[Udp Engine] Socket error, passing to ap"
 ; arm at 0x02036414, 0x54 bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, Thunk_02033BF0
+; calls: Thunk_0203638C, Sub_02035E3C, ArrayGetCount
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02036414 f8402de9
@@ -27,7 +27,7 @@ UdpEngine_02036414::
 	blx      r2                       ; 02036448 32ff2fe1
 .loc_0203644C:
 	ldr      r0, [r7, #8]             ; 0203644C 080097e5
-	bl       Thunk_02033BF0           ; 02036450 e6f5ffeb
+	bl       ArrayGetCount            ; 02036450 e6f5ffeb
 	mov      r6, r0                   ; 02036454 0060a0e1
 	mov      r5, #0                   ; 02036458 0050a0e3
 	cmp      r6, #0                   ; 0203645C 000056e3
@@ -38,12 +38,12 @@ UdpEngine_02036414::
 WifiNet_02036468::
 ; General logic (not yet identified)
 ; arm at 0x02036468, 0x38 bytes, class: wifi_net
-; calls: Sub_02033BF8, WifiNet_02036468
+; calls: ArrayGetElement, WifiNet_02036468
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r7, #8]             ; 02036468 080097e5
 	mov      r1, r5                   ; 0203646C 0510a0e1
-	bl       Sub_02033BF8             ; 02036470 e0f5ffeb
+	bl       ArrayGetElement          ; 02036470 e0f5ffeb
 	ldr      r2, [r0, #0x34]          ; 02036474 342090e5
 	cmp      r2, #0                   ; 02036478 000052e3
 	beq      .loc_0203648C            ; 0203647C 0200000a
@@ -82,7 +82,7 @@ WifiNet_020364A0::
 UdpEngine_020364D0::
 ; References strings: "[Udp Engine] Connection closed to %s\n"
 ; arm at 0x020364D0, 0x58 bytes, class: wifi_net
-; calls: UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, Thunk_02033BF0, UdpEngine_02036590
+; calls: UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, ArrayGetCount, UdpEngine_02036590
 ; called from 1 known site(s)
 	.arm
 	mov      r0, sl                   ; 020364D0 0a00a0e1
@@ -103,7 +103,7 @@ UdpEngine_020364D0::
 	mov      r2, #0x10                ; 02036508 1020a0e3
 	bl       Sub_02035E3C             ; 0203650C 4afeffeb
 	ldr      r0, [r6, #8]             ; 02036510 080096e5
-	bl       Thunk_02033BF0           ; 02036514 b5f5ffeb
+	bl       ArrayGetCount            ; 02036514 b5f5ffeb
 	mov      r8, r0                   ; 02036518 0080a0e1
 	cmp      r8, #0                   ; 0203651C 000058e3
 	ble      UdpEngine_02036590       ; 02036520 1a0000da
@@ -113,12 +113,12 @@ UdpEngine_020364D0::
 UdpEngine_02036528::
 ; References strings: "[Udp Engine] Connection closed: passed t"
 ; arm at 0x02036528, 0x68 bytes, class: wifi_net
-; calls: Sub_02033BF8, Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C, UdpEngine_02036528
+; calls: ArrayGetElement, Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C, UdpEngine_02036528
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r6, #8]             ; 02036528 080096e5
 	mov      r1, r7                   ; 0203652C 0710a0e1
-	bl       Sub_02033BF8             ; 02036530 b0f5ffeb
+	bl       ArrayGetElement          ; 02036530 b0f5ffeb
 	mov      r5, r0                   ; 02036534 0050a0e1
 	ldr      r0, [r5, #0x24]          ; 02036538 240095e5
 	cmp      r0, #0                   ; 0203653C 000050e3
@@ -203,7 +203,7 @@ UdpEngine_02036590::
 UdpEngine_02036630::
 ; References strings: "[Udp Engine] Connect rejected by %s\n"
 ; arm at 0x02036630, 0x120 bytes, class: wifi_net
-; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Sub_02033DD8, Format_02049A20, Sub_02035E3C, Sub_02033D6C, Thunk_02033BF0 ...
+; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Sub_02033DD8, Format_02049A20, Sub_02035E3C, Sub_02033D6C, ArrayGetCount ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02036630 f04f2de9
@@ -275,7 +275,7 @@ UdpEngine_02036630::
 	bl       Sub_02033D6C             ; 0203672C 8ef5ffeb
 .loc_02036730:
 	ldr      r0, [r6, #8]             ; 02036730 080096e5
-	bl       Thunk_02033BF0           ; 02036734 2df5ffeb
+	bl       ArrayGetCount            ; 02036734 2df5ffeb
 	mov      r8, r0                   ; 02036738 0080a0e1
 	cmp      r8, #0                   ; 0203673C 000058e3
 	mov      r7, #0                   ; 02036740 0070a0e3
@@ -287,12 +287,12 @@ UdpEngine_02036630::
 UdpEngine_02036750::
 ; References strings: "[Udp Engine] Passing connect result to m"
 ; arm at 0x02036750, 0xC8 bytes, class: wifi_net
-; calls: Sub_02033BF8, UdpSub_02047204, UdpSub_0204720C, Sub_02033DD8, Sub_02035E3C, Sub_02033D6C, UdpEngine_02036750
+; calls: ArrayGetElement, UdpSub_02047204, UdpSub_0204720C, Sub_02033DD8, Sub_02035E3C, Sub_02033D6C, UdpEngine_02036750
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r6, #8]             ; 02036750 080096e5
 	mov      r1, r7                   ; 02036754 0710a0e1
-	bl       Sub_02033BF8             ; 02036758 26f5ffeb
+	bl       ArrayGetElement          ; 02036758 26f5ffeb
 	mov      sb, r0                   ; 0203675C 0090a0e1
 	mov      r0, r4                   ; 02036760 0400a0e1
 	bl       UdpSub_02047204          ; 02036764 a64200eb
@@ -399,7 +399,7 @@ UdpEngine_02036818::
 UdpEngine_020368AC::
 ; References strings: "[Udp Engine] Received ping from %s\n"
 ; arm at 0x020368AC, 0x6C bytes, class: wifi_net
-; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, Thunk_02033BF0, UdpEngine_02036988
+; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, ArrayGetCount, UdpEngine_02036988
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020368AC f0432de9
@@ -426,7 +426,7 @@ UdpEngine_020368AC::
 	mov      r2, #0x10                ; 020368FC 1020a0e3
 	bl       Sub_02035E3C             ; 02036900 4dfdffeb
 	ldr      r0, [r4, #8]             ; 02036904 080094e5
-	bl       Thunk_02033BF0           ; 02036908 b8f4ffeb
+	bl       ArrayGetCount            ; 02036908 b8f4ffeb
 	mov      sb, r0                   ; 0203690C 0090a0e1
 	cmp      sb, #0                   ; 02036910 000059e3
 	ble      UdpEngine_02036988       ; 02036914 1b0000da
@@ -435,12 +435,12 @@ UdpEngine_020368AC::
 UdpEngine_02036918::
 ; References strings: "[Udp Engine] Passed to message handler\n"
 ; arm at 0x02036918, 0x70 bytes, class: wifi_net
-; calls: Sub_02033BF8, Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C, UdpEngine_02036918
+; calls: ArrayGetElement, Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C, UdpEngine_02036918
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r4, #8]             ; 02036918 080094e5
 	mov      r1, r8                   ; 0203691C 0810a0e1
-	bl       Sub_02033BF8             ; 02036920 b4f4ffeb
+	bl       ArrayGetElement          ; 02036920 b4f4ffeb
 	mov      r7, r0                   ; 02036924 0070a0e1
 	ldr      r0, [r7, #0x30]          ; 02036928 300097e5
 	cmp      r0, #0                   ; 0203692C 000050e3
@@ -511,7 +511,7 @@ UdpEngine_020369EC::
 ; References strings: "[Udp Engine] Received data from %s\n" | "[Udp Engine] Passed to message handler\n"
 ; Contains a loop
 ; arm at 0x020369EC, 0x124 bytes, class: wifi_net
-; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, UdpEngine_02036B10, Sub_02033DD8, Sub_02033BF8
+; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, UdpEngine_02036B10, Sub_02033DD8, ArrayGetElement
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} ; 020369EC f8472de9
@@ -564,7 +564,7 @@ UdpEngine_020369EC::
 	cmp      r1, r0                   ; 02036A9C 000051e1
 	beq      UdpEngine_02036B10       ; 02036AA0 1a00000a
 	ldr      r0, [r6, #8]             ; 02036AA4 080096e5
-	bl       Sub_02033BF8             ; 02036AA8 52f4ffeb
+	bl       ArrayGetElement          ; 02036AA8 52f4ffeb
 	mov      r4, r0                   ; 02036AAC 0040a0e1
 	ldr      r0, [r4, #0x28]          ; 02036AB0 280094e5
 	cmp      r0, #0                   ; 02036AB4 000050e3
@@ -767,7 +767,7 @@ UdpEngine_02036C1C::
 UdpEngine_02036D1C::
 ; References strings: "[Udp Engine] Connection attempt from %s,"
 ; arm at 0x02036D1C, 0xB4 bytes, class: wifi_net
-; calls: Format_02049A20, Sub_02035E3C, Thunk_02046EF0, Thunk_02033BF0, Thunk_02033D14
+; calls: Format_02049A20, Sub_02035E3C, Thunk_02046EF0, ArrayGetCount, Thunk_02033D14
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r5, #0x20]          ; 02036D1C 200095e5
@@ -802,7 +802,7 @@ UdpEngine_02036D1C::
 	mov      r2, r1                   ; 02036D88 0120a0e1
 	bl       Thunk_02046EF0           ; 02036D8C 574000eb
 	ldr      r0, [r5, #4]             ; 02036D90 040095e5
-	bl       Thunk_02033BF0           ; 02036D94 95f3ffeb
+	bl       ArrayGetCount            ; 02036D94 95f3ffeb
 	mov      r1, r0                   ; 02036D98 0010a0e1
 	ldr      r0, [r5, #4]             ; 02036D9C 040095e5
 	sub      r1, r1, #1               ; 02036DA0 011041e2
@@ -973,7 +973,7 @@ UdpEngine_02036DE0::
 UdpEngine_02036F94::
 ; References strings: "[Udp Engine] Engine not initialized\n"
 ; arm at 0x02036F94, 0xBC bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, Sub_02033BF8, UdpSub_020471DC
+; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, ArrayGetElement, UdpSub_020471DC
 ; called from 4 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02036F94 f0412de9
@@ -1017,7 +1017,7 @@ UdpEngine_02036F94::
 	streq    r1, [r6]                 ; 02037020 00108605
 	popeq    {r4, r5, r6, r7, r8, pc} ; 02037024 f081bd08
 	ldr      r0, [r5, #4]             ; 02037028 040095e5
-	bl       Sub_02033BF8             ; 0203702C f1f2ffeb
+	bl       ArrayGetElement          ; 0203702C f1f2ffeb
 	ldr      r0, [r0, #8]             ; 02037030 080090e5
 	bl       UdpSub_020471DC          ; 02037034 684000eb
 	str      r0, [r6]                 ; 02037038 000086e5
@@ -1033,7 +1033,7 @@ UdpEngine_02037050::
 ; References strings: "[Udp Engine] Engine not initialized\n" | "[Udp Engine] Invalid parameter(s), check" | "[Udp Engine] Engine is already talking t"
 ; Contains a loop
 ; arm at 0x02037050, 0x288 bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, Sub_02033BF8, UdpSub_020471DC, Format_02049A20, Sub_02046EFC, Sub_02033C24 ...
+; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, ArrayGetElement, UdpSub_020471DC, Format_02049A20, Sub_02046EFC, Sub_02033C24 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02037050 f04f2de9
@@ -1088,7 +1088,7 @@ UdpEngine_02037050::
 	beq      .loc_020371AC            ; 02037100 2900000a
 	ldr      r0, [r6, #4]             ; 02037104 040096e5
 	mov      r7, r5                   ; 02037108 0570a0e1
-	bl       Sub_02033BF8             ; 0203710C b9f2ffeb
+	bl       ArrayGetElement          ; 0203710C b9f2ffeb
 	mov      r4, r0                   ; 02037110 0040a0e1
 	ldr      r0, [r4, #8]             ; 02037114 080094e5
 	bl       UdpSub_020471DC          ; 02037118 2f4000eb
@@ -1128,7 +1128,7 @@ UdpEngine_02037050::
 	cmp      r1, r0                   ; 02037190 000051e1
 	beq      .loc_020372A8            ; 02037194 4300000a
 	ldr      r0, [r6, #8]             ; 02037198 080096e5
-	bl       Sub_02033BF8             ; 0203719C 95f2ffeb
+	bl       ArrayGetElement          ; 0203719C 95f2ffeb
 	ldr      r0, [r0, #0x20]          ; 020371A0 200090e5
 	mov      r1, r4                   ; 020371A4 0410a0e1
 	b        .loc_020372A4            ; 020371A8 3d0000ea
@@ -1190,15 +1190,15 @@ UdpEngine_02037050::
 	streq    r0, [r6, #0x30]          ; 0203726C 30008605
 	beq      .loc_020372A8            ; 02037270 0c00000a
 	ldr      r0, [r6, #4]             ; 02037274 040096e5
-	bl       Thunk_02033BF0           ; 02037278 5cf2ffeb
+	bl       ArrayGetCount            ; 02037278 5cf2ffeb
 	mov      r1, r0                   ; 0203727C 0010a0e1
 	ldr      r0, [r6, #4]             ; 02037280 040096e5
 	sub      r1, r1, #1               ; 02037284 011041e2
-	bl       Sub_02033BF8             ; 02037288 5af2ffeb
+	bl       ArrayGetElement          ; 02037288 5af2ffeb
 	str      r0, [sp, #0x10]          ; 0203728C 10008de5
 	ldr      r0, [r6, #8]             ; 02037290 080096e5
 	mov      r1, r4                   ; 02037294 0410a0e1
-	bl       Sub_02033BF8             ; 02037298 56f2ffeb
+	bl       ArrayGetElement          ; 02037298 56f2ffeb
 	ldr      r0, [r0, #0x20]          ; 0203729C 200090e5
 	add      r1, sp, #0x10            ; 020372A0 10108de2
 .loc_020372A4:
@@ -1228,7 +1228,7 @@ UdpEngine_02037050::
 UdpEngine_020372D8::
 ; References strings: "[Udp Engine] Engine not initialized\n" | "[Udp Engine] address not found for sendi" | "[Udp Engine] Message Size too large, dro"
 ; arm at 0x020372D8, 0x114 bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, Format_02049A20, Sub_02033BF8, UdpSub_02047224, UdpSub_020373EC
+; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, Format_02049A20, ArrayGetElement, UdpSub_02047224, UdpSub_020373EC
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020372D8 f0472de9
@@ -1288,7 +1288,7 @@ UdpEngine_020372D8::
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 020373A0 f087bde8
 .loc_020373A4:
 	ldr      r0, [r5, #4]             ; 020373A4 040095e5
-	bl       Sub_02033BF8             ; 020373A8 12f2ffeb
+	bl       ArrayGetElement          ; 020373A8 12f2ffeb
 	mov      r5, r0                   ; 020373AC 0050a0e1
 	ldr      r0, [r5, #8]             ; 020373B0 080095e5
 	bl       UdpSub_02047224          ; 020373B4 9a3f00eb
@@ -1639,7 +1639,7 @@ UdpEngine_020376D4::
 UdpEngine_020377B8::
 ; References strings: "[Udp Engine] Engine not initialized\n"
 ; arm at 0x020377B8, 0x4C bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, Thunk_02033BF0
+; calls: Thunk_0203638C, Sub_02035E3C, ArrayGetCount
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020377B8 08402de9
@@ -1657,7 +1657,7 @@ UdpEngine_020377B8::
 	pop      {r3, pc}                 ; 020377E4 0880bde8
 .loc_020377E8:
 	ldr      r0, [r0, #8]             ; 020377E8 080090e5
-	bl       Thunk_02033BF0           ; 020377EC fff0ffeb
+	bl       ArrayGetCount            ; 020377EC fff0ffeb
 	cmp      r0, #0                   ; 020377F0 000050e3
 	moveq    r0, #1                   ; 020377F4 0100a003
 	movne    r0, #0                   ; 020377F8 0000a013
@@ -1710,7 +1710,7 @@ UdpEngine_02037804::
 UdpEngine_0203787C::
 ; References strings: "[Udp Engine] Engine not initialized\n"
 ; arm at 0x0203787C, 0xA0 bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, Sub_02033BF8, Sub_0204722C
+; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, ArrayGetElement, Sub_0204722C
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0203787C f8402de9
@@ -1749,7 +1749,7 @@ UdpEngine_0203787C::
 	moveq    r0, r4                   ; 020378F4 0400a001
 	popeq    {r3, r4, r5, r6, r7, pc} ; 020378F8 f880bd08
 	ldr      r0, [r5, #4]             ; 020378FC 040095e5
-	bl       Sub_02033BF8             ; 02037900 bcf0ffeb
+	bl       ArrayGetElement          ; 02037900 bcf0ffeb
 	ldr      r0, [r0, #8]             ; 02037904 080090e5
 	bl       Sub_0204722C             ; 02037908 473e00eb
 	add      sp, sp, #0x10            ; 0203790C 10d08de2

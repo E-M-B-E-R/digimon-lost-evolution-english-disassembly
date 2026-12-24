@@ -7,7 +7,7 @@
 Sub_02069108::
 ; General logic (not yet identified)
 ; arm at 0x02069108, 0x90 bytes
-; calls: Thunk_0206ED94, Sub_02064794, Sub_0206EE94, Sub_02069198, Sub_0206F1D4, Timer_0206CB68
+; calls: GameGetContext, Sub_02064794, GameGetContextField50, Sub_02069198, Sub_0206F1D4, Timer_0206CB68
 ; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02069108 f84f2de9
@@ -20,10 +20,10 @@ Sub_02069108::
 	ldr      r7, [sp, #0x198]         ; 02069124 98719de5
 	ldr      r6, [sp, #0x19c]         ; 02069128 9c619de5
 	mov      r5, r4                   ; 0206912C 0450a0e1
-	bl       Thunk_0206ED94           ; 02069130 171700eb
+	bl       GameGetContext           ; 02069130 171700eb
 	cmp      r0, #0                   ; 02069134 000050e3
 	beq      .loc_0206914C            ; 02069138 0300000a
-	bl       Thunk_0206ED94           ; 0206913C 141700eb
+	bl       GameGetContext           ; 0206913C 141700eb
 	ldr      r0, [r0, #0x61c]         ; 02069140 1c0690e5
 	cmp      r0, #0                   ; 02069144 000050e3
 	bne      .loc_02069158            ; 02069148 0200001a
@@ -35,11 +35,11 @@ Sub_02069108::
 	bl       Sub_02064794             ; 02069158 8dedffeb
 	cmp      r0, #4                   ; 0206915C 040050e3
 	bne      Sub_02069198             ; 02069160 0c00001a
-	bl       Thunk_0206ED94           ; 02069164 0a1700eb
+	bl       GameGetContext           ; 02069164 0a1700eb
 	ldr      r0, [r0, #0x61c]         ; 02069168 1c0690e5
 	cmp      r0, #1                   ; 0206916C 010050e3
 	bne      Sub_02069198             ; 02069170 0800001a
-	bl       Sub_0206EE94             ; 02069174 461700eb
+	bl       GameGetContextField50    ; 02069174 461700eb
 	cmp      r0, #0                   ; 02069178 000050e3
 	ble      Sub_02069198             ; 0206917C 050000da
 	mov      r0, r5                   ; 02069180 0500a0e1
@@ -53,7 +53,7 @@ Sub_02069108::
 Sub_02069198::
 ; General logic (not yet identified)
 ; arm at 0x02069198, 0xF84 bytes
-; calls: Sub_0206A224, Timer_0206EDA4, Sub_0206F3AC, Thunk_0206ED94, Sub_02068D94, Sub_0206A80C, Timer_0206E354, Sub_0206CAF0 ...
+; calls: Sub_0206A224, GameSetScene, Sub_0206F3AC, GameGetContext, Sub_02068D94, Sub_0206A80C, Timer_0206E354, Sub_0206CAF0 ...
 ; called from 1 known site(s)
 	.arm
 	cmp      sb, #0x53                ; 02069198 530059e3
@@ -455,7 +455,7 @@ Sub_02069198::
 	.word    0x1A000002          ; 020697B4
 	.word    0xE3A00001          ; 020697B8
 .loc_020697BC:
-	bl       Timer_0206EDA4           ; 020697BC 781500eb
+	bl       GameSetScene             ; 020697BC 781500eb
 	b        Sub_0206A224             ; 020697C0 970200ea
 	.word    0xEB001572          ; 020697C4
 	.word    0xE5900798          ; 020697C8
@@ -923,7 +923,7 @@ Sub_02069198::
 	bl       Sub_0206F3AC             ; 02069EFC 2a1500eb
 	cmp      r0, #0                   ; 02069F00 000050e3
 	beq      Sub_0206A224             ; 02069F04 c600000a
-	bl       Thunk_0206ED94           ; 02069F08 a11300eb
+	bl       GameGetContext           ; 02069F08 a11300eb
 	ldr      r0, [r0, #0x554]         ; 02069F0C 540590e5
 	cmp      r8, r0                   ; 02069F10 000058e1
 	bne      Sub_0206A224             ; 02069F14 c200001a
@@ -941,7 +941,7 @@ Sub_02069198::
 	mov      r0, r4                   ; 02069F44 0400a0e1
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02069F48 f88fbde8
 .loc_02069F4C:
-	bl       Thunk_0206ED94           ; 02069F4C 901300eb
+	bl       GameGetContext           ; 02069F4C 901300eb
 	ldrb     r0, [r0, #0xd]           ; 02069F50 0d00d0e5
 	cmp      r0, #0                   ; 02069F54 000050e3
 	beq      Sub_0206A224             ; 02069F58 b100000a
@@ -950,7 +950,7 @@ Sub_02069198::
 	addne    sp, sp, #0x170           ; 02069F64 17de8d12
 	movne    r0, #0                   ; 02069F68 0000a013
 	popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02069F6C f88fbd18
-	bl       Thunk_0206ED94           ; 02069F70 871300eb
+	bl       GameGetContext           ; 02069F70 871300eb
 	mov      r6, #1                   ; 02069F74 0160a0e3
 	ldr      r0, [r0, #0x678]         ; 02069F78 780690e5
 	mov      r1, r6                   ; 02069F7C 0610a0e1
@@ -973,7 +973,7 @@ Sub_02069198::
 	ldr      r0, [r0]                 ; 02069FC0 000090e5
 	cmp      r8, r0                   ; 02069FC4 000058e1
 	bne      .loc_02069FE0            ; 02069FC8 0400001a
-	bl       Thunk_0206ED94           ; 02069FCC 701300eb
+	bl       GameGetContext           ; 02069FCC 701300eb
 	ldr      r0, [r0, #0x788]         ; 02069FD0 880790e5
 	tst      r0, r6, lsl r5           ; 02069FD4 160510e1
 	moveq    r6, r7                   ; 02069FD8 0760a001
@@ -997,21 +997,21 @@ Sub_02069198::
 	bl       OsGetTick                ; 0206A01C 8672feeb
 	mov      r4, r0                   ; 0206A020 0040a0e1
 	mov      r5, r1                   ; 0206A024 0150a0e1
-	bl       Thunk_0206ED94           ; 0206A028 591300eb
+	bl       GameGetContext           ; 0206A028 591300eb
 	str      r4, [r0, #0x670]         ; 0206A02C 704680e5
 	str      r5, [r0, #0x674]         ; 0206A030 745680e5
 	cmp      r7, #0                   ; 0206A034 000057e3
 	beq      Sub_0206A224             ; 0206A038 7900000a
-	bl       Thunk_0206ED94           ; 0206A03C 541300eb
+	bl       GameGetContext           ; 0206A03C 541300eb
 	ldr      r0, [r0, #0x61c]         ; 0206A040 1c0690e5
 	cmp      r0, #0xa                 ; 0206A044 0a0050e3
 	bne      Sub_0206A224             ; 0206A048 7500001a
 	mov      r0, #1                   ; 0206A04C 0100a0e3
-	bl       Timer_0206EDA4           ; 0206A050 531300eb
+	bl       GameSetScene             ; 0206A050 531300eb
 	bl       Sub_0206EE3C             ; 0206A054 781300eb
 	b        Sub_0206A224             ; 0206A058 710000ea
 .loc_0206A05C:
-	bl       Thunk_0206ED94           ; 0206A05C 4c1300eb
+	bl       GameGetContext           ; 0206A05C 4c1300eb
 	ldrb     r0, [r0, #0xd]           ; 0206A060 0d00d0e5
 	cmp      r0, #0                   ; 0206A064 000050e3
 	beq      Sub_0206A224             ; 0206A068 6d00000a
@@ -1026,7 +1026,7 @@ Sub_02069198::
 	addeq    sp, sp, #0x170           ; 0206A08C 17de8d02
 	moveq    r0, #0                   ; 0206A090 0000a003
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0206A094 f88fbd08
-	bl       Thunk_0206ED94           ; 0206A098 3d1300eb
+	bl       GameGetContext           ; 0206A098 3d1300eb
 	ldr      r1, [r0, #0x788]         ; 0206A09C 881790e5
 	mov      r2, sl                   ; 0206A0A0 0a20a0e1
 	orr      r1, r1, r6, lsl r5       ; 0206A0A4 161581e1
@@ -1044,13 +1044,13 @@ Sub_02069198::
 	mov      r0, r4                   ; 0206A0D4 0400a0e1
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0206A0D8 f88fbde8
 .loc_0206A0DC:
-	bl       Thunk_0206ED94           ; 0206A0DC 2c1300eb
+	bl       GameGetContext           ; 0206A0DC 2c1300eb
 	ldrb     r0, [r0, #0xd]           ; 0206A0E0 0d00d0e5
 	cmp      r0, #0                   ; 0206A0E4 000050e3
 	beq      Sub_0206A224             ; 0206A0E8 4d00000a
-	bl       Sub_0206EE94             ; 0206A0EC 681300eb
+	bl       GameGetContextField50    ; 0206A0EC 681300eb
 	mov      r4, r0                   ; 0206A0F0 0040a0e1
-	bl       Thunk_0206ED94           ; 0206A0F4 261300eb
+	bl       GameGetContext           ; 0206A0F4 261300eb
 	ldrb     r2, [r0, #0x79d]         ; 0206A0F8 9d27d0e5
 	add      r1, r4, r4, lsl #2       ; 0206A0FC 041184e0
 	add      r3, r2, #1               ; 0206A100 013082e2
@@ -1065,18 +1065,18 @@ Sub_02069198::
 Sub_0206A11C::
 ; General logic (not yet identified)
 ; arm at 0x0206A11C, 0x108 bytes
-; calls: OsGetTick, Thunk_0206ED94, Sub_02068604, Timer_0206CB68, Sub_0206F204, Sub_0206EE10, Sub_0206E71C, Sub_02067EEC
+; calls: OsGetTick, GameGetContext, Sub_02068604, Timer_0206CB68, Sub_0206F204, Sub_0206EE10, Sub_0206E71C, Sub_02067EEC
 ; called from 1 known site(s)
 	.arm
 	bl       OsGetTick                ; 0206A11C 4672feeb
 	mov      r4, r0                   ; 0206A120 0040a0e1
 	mov      r5, r1                   ; 0206A124 0150a0e1
-	bl       Thunk_0206ED94           ; 0206A128 191300eb
+	bl       GameGetContext           ; 0206A128 191300eb
 	str      r4, [r0, #0x670]         ; 0206A12C 704680e5
 	str      r5, [r0, #0x674]         ; 0206A130 745680e5
 	b        Sub_0206A224             ; 0206A134 3a0000ea
 .loc_0206A138:
-	bl       Thunk_0206ED94           ; 0206A138 151300eb
+	bl       GameGetContext           ; 0206A138 151300eb
 	b        Sub_0206A224             ; 0206A13C 380000ea
 .loc_0206A140:
 	mov      r0, #0                   ; 0206A140 0000a0e3
@@ -1111,30 +1111,30 @@ Sub_0206A11C::
 	beq      Sub_0206A224             ; 0206A1AC 1c00000a
 	cmp      r6, #2                   ; 0206A1B0 020056e3
 	bne      .loc_0206A200            ; 0206A1B4 1100001a
-	bl       Thunk_0206ED94           ; 0206A1B8 f51200eb
+	bl       GameGetContext           ; 0206A1B8 f51200eb
 	ldrb     r0, [r0, #0x30]          ; 0206A1BC 3000d0e5
 	cmp      r0, #1                   ; 0206A1C0 010050e3
 	beq      Sub_0206A224             ; 0206A1C4 1600000a
-	bl       Thunk_0206ED94           ; 0206A1C8 f11200eb
+	bl       GameGetContext           ; 0206A1C8 f11200eb
 	mov      r1, #1                   ; 0206A1CC 0110a0e3
 	strb     r1, [r0, #0x30]          ; 0206A1D0 3010c0e5
-	bl       Thunk_0206ED94           ; 0206A1D4 ee1200eb
+	bl       GameGetContext           ; 0206A1D4 ee1200eb
 	mov      r2, #0x1f40              ; 0206A1D8 7d2da0e3
 	str      r2, [r0, #0x7cc]         ; 0206A1DC cc2780e5
 	str      r4, [r0, #0x7d0]         ; 0206A1E0 d04780e5
 	bl       OsGetTick                ; 0206A1E4 1472feeb
 	mov      r4, r0                   ; 0206A1E8 0040a0e1
 	mov      r5, r1                   ; 0206A1EC 0150a0e1
-	bl       Thunk_0206ED94           ; 0206A1F0 e71200eb
+	bl       GameGetContext           ; 0206A1F0 e71200eb
 	str      r4, [r0, #0x20]          ; 0206A1F4 204080e5
 	str      r5, [r0, #0x24]          ; 0206A1F8 245080e5
 	b        Sub_0206A224             ; 0206A1FC 080000ea
 .loc_0206A200:
-	bl       Thunk_0206ED94           ; 0206A200 e31200eb
+	bl       GameGetContext           ; 0206A200 e31200eb
 	mov      r1, #1                   ; 0206A204 0110a0e3
 	strb     r1, [r0, #0x30]          ; 0206A208 3010c0e5
 	ldr      r4, [r7, #0xc]           ; 0206A20C 0c4097e5
-	bl       Thunk_0206ED94           ; 0206A210 df1200eb
+	bl       GameGetContext           ; 0206A210 df1200eb
 	str      r4, [r0, #0x1c]          ; 0206A214 1c4080e5
 	b        Sub_0206A224             ; 0206A218 010000ea
 .loc_0206A21C:
@@ -1156,7 +1156,7 @@ Sub_0206A224::
 Sub_0206A234::
 ; Contains a loop
 ; arm at 0x0206A234, 0x158 bytes
-; calls: Thunk_0206ED94, Sub_0206EE10, Sub_0206F358, Sub_0206F6C8, Sub_0206F19C, OsGetTick, Sub_0206A38C
+; calls: GameGetContext, Sub_0206EE10, Sub_0206F358, Sub_0206F6C8, Sub_0206F19C, OsGetTick, Sub_0206A38C
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0206A234 f8432de9
@@ -1165,7 +1165,7 @@ Sub_0206A234::
 	mov      r8, r1                   ; 0206A240 0180a0e1
 	mov      r7, r2                   ; 0206A244 0270a0e1
 	mov      r6, r3                   ; 0206A248 0360a0e1
-	bl       Thunk_0206ED94           ; 0206A24C d01200eb
+	bl       GameGetContext           ; 0206A24C d01200eb
 	mov      r4, #1                   ; 0206A250 0140a0e3
 	strb     r4, [r0, #0x7b4]         ; 0206A254 b447c0e5
 	bl       Sub_0206EE10             ; 0206A258 ec1200eb
@@ -1181,20 +1181,20 @@ Sub_0206A234::
 	bl       Sub_0206F358             ; 0206A27C 351400eb
 	cmp      r0, #0                   ; 0206A280 000050e3
 	beq      .loc_0206A334            ; 0206A284 2a00000a
-	bl       Thunk_0206ED94           ; 0206A288 c11200eb
+	bl       GameGetContext           ; 0206A288 c11200eb
 	ldr      r0, [r0, #0x5a4]         ; 0206A28C a40590e5
 	cmp      r0, #0                   ; 0206A290 000050e3
 	bne      .loc_0206A2D4            ; 0206A294 0e00001a
-	bl       Thunk_0206ED94           ; 0206A298 bd1200eb
+	bl       GameGetContext           ; 0206A298 bd1200eb
 	ldr      r0, [r0, #0x61c]         ; 0206A29C 1c0690e5
 	cmp      r0, #1                   ; 0206A2A0 010050e3
 	bne      .loc_0206A2CC            ; 0206A2A4 0800001a
-	bl       Thunk_0206ED94           ; 0206A2A8 b91200eb
+	bl       GameGetContext           ; 0206A2A8 b91200eb
 	ldr      r0, [r0, #0x57c]         ; 0206A2AC 7c0590e5
 	cmp      r0, #0                   ; 0206A2B0 000050e3
 	movne    r5, #4                   ; 0206A2B4 0450a013
 	bne      .loc_0206A380            ; 0206A2B8 3000001a
-	bl       Thunk_0206ED94           ; 0206A2BC b41200eb
+	bl       GameGetContext           ; 0206A2BC b41200eb
 	str      r4, [r0, #0x5a4]         ; 0206A2C0 a44580e5
 	bl       Sub_0206F6C8             ; 0206A2C4 ff1400eb
 	b        .loc_0206A30C            ; 0206A2C8 0f0000ea
@@ -1202,13 +1202,13 @@ Sub_0206A234::
 	mov      r5, #4                   ; 0206A2CC 0450a0e3
 	b        .loc_0206A380            ; 0206A2D0 2a0000ea
 .loc_0206A2D4:
-	bl       Thunk_0206ED94           ; 0206A2D4 ae1200eb
+	bl       GameGetContext           ; 0206A2D4 ae1200eb
 	ldr      r0, [r0, #0x61c]         ; 0206A2D8 1c0690e5
 	cmp      r0, #3                   ; 0206A2DC 030050e3
 	bne      .loc_0206A330            ; 0206A2E0 1200001a
 	bl       Sub_0206F19C             ; 0206A2E4 ac1300eb
 	mov      r4, r0                   ; 0206A2E8 0040a0e1
-	bl       Thunk_0206ED94           ; 0206A2EC a81200eb
+	bl       GameGetContext           ; 0206A2EC a81200eb
 	ldr      r0, [r0, #0x554]         ; 0206A2F0 540590e5
 	cmp      sb, r0                   ; 0206A2F4 000059e1
 	bne      .loc_0206A32C            ; 0206A2F8 0b00001a
@@ -1221,7 +1221,7 @@ Sub_0206A234::
 	bl       OsGetTick                ; 0206A310 c971feeb
 	mov      r4, r0                   ; 0206A314 0040a0e1
 	mov      r6, r1                   ; 0206A318 0160a0e1
-	bl       Thunk_0206ED94           ; 0206A31C 9c1200eb
+	bl       GameGetContext           ; 0206A31C 9c1200eb
 	str      r4, [r0, #0x768]         ; 0206A320 684780e5
 	str      r6, [r0, #0x76c]         ; 0206A324 6c6780e5
 	b        .loc_0206A380            ; 0206A328 140000ea
@@ -1231,7 +1231,7 @@ Sub_0206A234::
 	b        .loc_0206A2CC            ; 0206A330 e5ffffea
 .loc_0206A334:
 	mov      r5, #3                   ; 0206A334 0350a0e3
-	bl       Thunk_0206ED94           ; 0206A338 951200eb
+	bl       GameGetContext           ; 0206A338 951200eb
 	mov      r1, #0x14                ; 0206A33C 1410a0e3
 	strb     r1, [r0, #0x7b4]         ; 0206A340 b417c0e5
 	b        .loc_0206A380            ; 0206A344 0d0000ea
@@ -1259,7 +1259,7 @@ Sub_0206A234::
 Sub_0206A38C::
 ; Contains a loop
 ; arm at 0x0206A38C, 0x360 bytes
-; calls: Sub_0206F64C, Thunk_0206ED94, Sub_020381F4, Sub_02061FE0, Sub_0206C9E0, Thunk_0206E5B8, Sub_020659B8, Sub_0206F204 ...
+; calls: Sub_0206F64C, GameGetContext, Sub_020381F4, Sub_02061FE0, Sub_0206C9E0, Thunk_0206E5B8, Sub_020659B8, Sub_0206F204 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206A38C f8402de9
@@ -1270,7 +1270,7 @@ Sub_0206A38C::
 	bl       Sub_0206F64C             ; 0206A3A0 a91400eb
 	cmp      r0, #0                   ; 0206A3A4 000050e3
 	beq      .loc_0206A3C0            ; 0206A3A8 0400000a
-	bl       Thunk_0206ED94           ; 0206A3AC 781200eb
+	bl       GameGetContext           ; 0206A3AC 781200eb
 	mov      r1, #0x13                ; 0206A3B0 1310a0e3
 	strb     r1, [r0, #0x7b4]         ; 0206A3B4 b417c0e5
 	mov      r0, #3                   ; 0206A3B8 0300a0e3
@@ -1279,7 +1279,7 @@ Sub_0206A38C::
 	ldr      r0, [sp, #0x24]          ; 0206A3C0 24009de5
 	cmp      r0, #0                   ; 0206A3C4 000050e3
 	beq      .loc_0206A3E0            ; 0206A3C8 0400000a
-	bl       Thunk_0206ED94           ; 0206A3CC 701200eb
+	bl       GameGetContext           ; 0206A3CC 701200eb
 	mov      r1, #0x18                ; 0206A3D0 1810a0e3
 	strb     r1, [r0, #0x7b4]         ; 0206A3D4 b417c0e5
 	mov      r0, #3                   ; 0206A3D8 0300a0e3
@@ -1290,36 +1290,36 @@ Sub_0206A38C::
 	bne      .loc_0206A4EC            ; 0206A3E8 3f00001a
 	cmp      r4, #0                   ; 0206A3EC 000054e3
 	bne      .loc_0206A404            ; 0206A3F0 0300001a
-	bl       Thunk_0206ED94           ; 0206A3F4 661200eb
+	bl       GameGetContext           ; 0206A3F4 661200eb
 	ldrb     r0, [r0, #0x15]          ; 0206A3F8 1500d0e5
 	cmp      r0, #0                   ; 0206A3FC 000050e3
 	bne      .loc_0206A434            ; 0206A400 0b00001a
 .loc_0206A404:
 	cmp      r4, #1                   ; 0206A404 010054e3
 	bne      .loc_0206A41C            ; 0206A408 0300001a
-	bl       Thunk_0206ED94           ; 0206A40C 601200eb
+	bl       GameGetContext           ; 0206A40C 601200eb
 	ldrb     r0, [r0, #0x15]          ; 0206A410 1500d0e5
 	cmp      r0, #1                   ; 0206A414 010050e3
 	bne      .loc_0206A434            ; 0206A418 0500001a
 .loc_0206A41C:
 	cmp      r4, #3                   ; 0206A41C 030054e3
 	bne      .loc_0206A448            ; 0206A420 0800001a
-	bl       Thunk_0206ED94           ; 0206A424 5a1200eb
+	bl       GameGetContext           ; 0206A424 5a1200eb
 	ldrb     r0, [r0, #0x15]          ; 0206A428 1500d0e5
 	cmp      r0, #2                   ; 0206A42C 020050e3
 	beq      .loc_0206A448            ; 0206A430 0400000a
 .loc_0206A434:
-	bl       Thunk_0206ED94           ; 0206A434 561200eb
+	bl       GameGetContext           ; 0206A434 561200eb
 	mov      r1, #0x12                ; 0206A438 1210a0e3
 	strb     r1, [r0, #0x7b4]         ; 0206A43C b417c0e5
 	mov      r0, #3                   ; 0206A440 0300a0e3
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206A444 f880bde8
 .loc_0206A448:
-	bl       Thunk_0206ED94           ; 0206A448 511200eb
+	bl       GameGetContext           ; 0206A448 511200eb
 	ldrb     r0, [r0, #0x15]          ; 0206A44C 1500d0e5
 	cmp      r0, #1                   ; 0206A450 010050e3
 	bne      .loc_0206A4AC            ; 0206A454 1400001a
-	bl       Thunk_0206ED94           ; 0206A458 4d1200eb
+	bl       GameGetContext           ; 0206A458 4d1200eb
 	ldr      r0, [r0]                 ; 0206A45C 000090e5
 	mov      r1, r7                   ; 0206A460 0710a0e1
 	bl       Sub_020381F4             ; 0206A464 6237ffeb
@@ -1337,17 +1337,17 @@ Sub_0206A38C::
 	bl       Sub_0206C9E0             ; 0206A48C 530900eb
 	cmp      r0, #0                   ; 0206A490 000050e3
 	bne      .loc_0206A4EC            ; 0206A494 1400001a
-	bl       Thunk_0206ED94           ; 0206A498 3d1200eb
+	bl       GameGetContext           ; 0206A498 3d1200eb
 	mov      r1, #0x15                ; 0206A49C 1510a0e3
 	strb     r1, [r0, #0x7b4]         ; 0206A4A0 b417c0e5
 	mov      r0, #3                   ; 0206A4A4 0300a0e3
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206A4A8 f880bde8
 .loc_0206A4AC:
-	bl       Thunk_0206ED94           ; 0206A4AC 381200eb
+	bl       GameGetContext           ; 0206A4AC 381200eb
 	ldrb     r0, [r0, #0x15]          ; 0206A4B0 1500d0e5
 	cmp      r0, #2                   ; 0206A4B4 020050e3
 	bne      .loc_0206A4EC            ; 0206A4B8 0b00001a
-	bl       Thunk_0206ED94           ; 0206A4BC 341200eb
+	bl       GameGetContext           ; 0206A4BC 341200eb
 	ldr      r0, [r0]                 ; 0206A4C0 000090e5
 	mov      r1, r7                   ; 0206A4C4 0710a0e1
 	bl       Sub_020381F4             ; 0206A4C8 4937ffeb
@@ -1361,7 +1361,7 @@ Sub_0206A38C::
 	mov      r0, #0xff                ; 0206A4E4 ff00a0e3
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206A4E8 f880bde8
 .loc_0206A4EC:
-	bl       Thunk_0206ED94           ; 0206A4EC 281200eb
+	bl       GameGetContext           ; 0206A4EC 281200eb
 	mov      r4, r0                   ; 0206A4F0 0040a0e1
 	bl       Thunk_0206E5B8           ; 0206A4F4 2f1000eb
 	ldrb     r1, [r4, #0x17]          ; 0206A4F8 1710d4e5
@@ -1369,13 +1369,13 @@ Sub_0206A38C::
 	cmp      r1, r0                   ; 0206A500 000051e1
 	bne      .loc_0206A51C            ; 0206A504 0400001a
 	mov      r4, #3                   ; 0206A508 0340a0e3
-	bl       Thunk_0206ED94           ; 0206A50C 201200eb
+	bl       GameGetContext           ; 0206A50C 201200eb
 	mov      r1, #0x10                ; 0206A510 1010a0e3
 .loc_0206A514:
 	strb     r1, [r0, #0x7b4]         ; 0206A514 b417c0e5
 	b        .loc_0206A67C            ; 0206A518 570000ea
 .loc_0206A51C:
-	bl       Thunk_0206ED94           ; 0206A51C 1c1200eb
+	bl       GameGetContext           ; 0206A51C 1c1200eb
 	ldr      r0, [r0, #0x61c]         ; 0206A520 1c0690e5
 	cmp      r0, #0x16                ; 0206A524 160050e3
 	moveq    r4, #4                   ; 0206A528 0440a003
@@ -1383,23 +1383,23 @@ Sub_0206A38C::
 	bl       Sub_020659B8             ; 0206A530 20edffeb
 	cmp      r0, #0                   ; 0206A534 000050e3
 	bne      .loc_0206A54C            ; 0206A538 0300001a
-	bl       Thunk_0206ED94           ; 0206A53C 141200eb
+	bl       GameGetContext           ; 0206A53C 141200eb
 	ldr      r0, [r0, #0x48]          ; 0206A540 480090e5
 	cmp      r0, #0                   ; 0206A544 000050e3
 	beq      .loc_0206A55C            ; 0206A548 0300000a
 .loc_0206A54C:
 	mov      r4, #3                   ; 0206A54C 0340a0e3
-	bl       Thunk_0206ED94           ; 0206A550 0f1200eb
+	bl       GameGetContext           ; 0206A550 0f1200eb
 	mov      r1, #0x11                ; 0206A554 1110a0e3
 	b        .loc_0206A514            ; 0206A558 edffffea
 .loc_0206A55C:
-	bl       Thunk_0206ED94           ; 0206A55C 0c1200eb
+	bl       GameGetContext           ; 0206A55C 0c1200eb
 	ldr      r1, [sp, #0x1c]          ; 0206A560 1c109de5
 	ldr      r0, [r0, #0x7b0]         ; 0206A564 b00790e5
 	cmp      r1, r0                   ; 0206A568 000051e1
 	beq      .loc_0206A580            ; 0206A56C 0300000a
 	mov      r4, #3                   ; 0206A570 0340a0e3
-	bl       Thunk_0206ED94           ; 0206A574 061200eb
+	bl       GameGetContext           ; 0206A574 061200eb
 	mov      r1, #0x12                ; 0206A578 1210a0e3
 	b        .loc_0206A514            ; 0206A57C e4ffffea
 .loc_0206A580:
@@ -1408,24 +1408,24 @@ Sub_0206A38C::
 	cmp      r0, #0                   ; 0206A588 000050e3
 	movne    r4, #0xff                ; 0206A58C ff40a013
 	bne      .loc_0206A67C            ; 0206A590 3900001a
-	bl       Thunk_0206ED94           ; 0206A594 fe1100eb
+	bl       GameGetContext           ; 0206A594 fe1100eb
 	ldr      r0, [r0, #0x61c]         ; 0206A598 1c0690e5
 	cmp      r0, #0xd                 ; 0206A59C 0d0050e3
 	beq      .loc_0206A5C4            ; 0206A5A0 0700000a
-	bl       Thunk_0206ED94           ; 0206A5A4 fa1100eb
+	bl       GameGetContext           ; 0206A5A4 fa1100eb
 	ldr      r0, [r0, #0x61c]         ; 0206A5A8 1c0690e5
 	cmp      r0, #2                   ; 0206A5AC 020050e3
 	beq      .loc_0206A5C4            ; 0206A5B0 0300000a
-	bl       Thunk_0206ED94           ; 0206A5B4 f61100eb
+	bl       GameGetContext           ; 0206A5B4 f61100eb
 	ldr      r0, [r0, #0x61c]         ; 0206A5B8 1c0690e5
 	cmp      r0, #3                   ; 0206A5BC 030050e3
 	bne      .loc_0206A5F4            ; 0206A5C0 0b00001a
 .loc_0206A5C4:
-	bl       Thunk_0206ED94           ; 0206A5C4 f21100eb
+	bl       GameGetContext           ; 0206A5C4 f21100eb
 	ldr      r0, [r0, #0x5d8]         ; 0206A5C8 d80590e5
 	cmp      r0, #0                   ; 0206A5CC 000050e3
 	bne      .loc_0206A5E8            ; 0206A5D0 0400001a
-	bl       Thunk_0206ED94           ; 0206A5D4 ee1100eb
+	bl       GameGetContext           ; 0206A5D4 ee1100eb
 	add      r0, r0, #0x500           ; 0206A5D8 050c80e2
 	ldrh     r0, [r0, #0xd4]          ; 0206A5DC b40dd0e1
 	cmp      r0, #0                   ; 0206A5E0 000050e3
@@ -1435,11 +1435,11 @@ Sub_0206A38C::
 	cmpeq    r5, #0                   ; 0206A5EC 00005503
 	bne      .loc_0206A620            ; 0206A5F0 0a00001a
 .loc_0206A5F4:
-	bl       Thunk_0206ED94           ; 0206A5F4 e61100eb
+	bl       GameGetContext           ; 0206A5F4 e61100eb
 	ldr      r0, [r0, #0x61c]         ; 0206A5F8 1c0690e5
 	cmp      r0, #0xe                 ; 0206A5FC 0e0050e3
 	bne      .loc_0206A618            ; 0206A600 0400001a
-	bl       Thunk_0206ED94           ; 0206A604 e21100eb
+	bl       GameGetContext           ; 0206A604 e21100eb
 	ldr      r0, [r0, #0x5dc]         ; 0206A608 dc0590e5
 	cmp      r7, r0                   ; 0206A60C 000057e1
 	moveq    r4, #0xff                ; 0206A610 ff40a003
@@ -1448,19 +1448,19 @@ Sub_0206A38C::
 	mov      r4, #4                   ; 0206A618 0440a0e3
 	b        .loc_0206A67C            ; 0206A61C 160000ea
 .loc_0206A620:
-	bl       Thunk_0206ED94           ; 0206A620 db1100eb
+	bl       GameGetContext           ; 0206A620 db1100eb
 	ldrb     r0, [r0, #0x14]          ; 0206A624 1400d0e5
 	cmp      r0, #2                   ; 0206A628 020050e3
 	beq      .loc_0206A678            ; 0206A62C 1100000a
-	bl       Thunk_0206ED94           ; 0206A630 d71100eb
+	bl       GameGetContext           ; 0206A630 d71100eb
 	ldr      r0, [r0, #0x67c]         ; 0206A634 7c0690e5
 	cmp      r0, #0                   ; 0206A638 000050e3
 	beq      .loc_0206A678            ; 0206A63C 0d00000a
-	bl       Thunk_0206ED94           ; 0206A640 d31100eb
+	bl       GameGetContext           ; 0206A640 d31100eb
 	ldr      r0, [r0, #0x67c]         ; 0206A644 7c0690e5
 	cmp      r7, r0                   ; 0206A648 000057e1
 	bne      .loc_0206A668            ; 0206A64C 0500001a
-	bl       Thunk_0206ED94           ; 0206A650 cf1100eb
+	bl       GameGetContext           ; 0206A650 cf1100eb
 	ldr      r0, [r0, #0x678]         ; 0206A654 780690e5
 	cmp      r0, r7                   ; 0206A658 070050e1
 	movlt    r4, #2                   ; 0206A65C 0240a0b3
@@ -1468,7 +1468,7 @@ Sub_0206A38C::
 	b        .loc_0206A67C            ; 0206A664 040000ea
 .loc_0206A668:
 	mov      r4, #3                   ; 0206A668 0340a0e3
-	bl       Thunk_0206ED94           ; 0206A66C c81100eb
+	bl       GameGetContext           ; 0206A66C c81100eb
 	mov      r1, #0x17                ; 0206A670 1710a0e3
 	b        .loc_0206A514            ; 0206A674 a6ffffea
 .loc_0206A678:
@@ -1476,13 +1476,13 @@ Sub_0206A38C::
 .loc_0206A67C:
 	cmp      r4, #2                   ; 0206A67C 020054e3
 	bne      .loc_0206A6E4            ; 0206A680 1700001a
-	bl       Thunk_0206ED94           ; 0206A684 c21100eb
+	bl       GameGetContext           ; 0206A684 c21100eb
 	ldr      r0, [r0, #0x7b8]         ; 0206A688 b80790e5
 	cmp      r0, #0                   ; 0206A68C 000050e3
 	beq      .loc_0206A6D0            ; 0206A690 0e00000a
-	bl       Thunk_0206ED94           ; 0206A694 be1100eb
+	bl       GameGetContext           ; 0206A694 be1100eb
 	mov      r5, r0                   ; 0206A698 0050a0e1
-	bl       Thunk_0206ED94           ; 0206A69C bc1100eb
+	bl       GameGetContext           ; 0206A69C bc1100eb
 	mov      r1, r0                   ; 0206A6A0 0010a0e1
 	ldr      r0, [sp, #0x20]          ; 0206A6A4 20009de5
 	ldr      r1, [r1, #0x7c0]         ; 0206A6A8 c01791e5
@@ -1490,7 +1490,7 @@ Sub_0206A38C::
 	blx      r2                       ; 0206A6B0 32ff2fe1
 	cmp      r0, #0                   ; 0206A6B4 000050e3
 	bne      .loc_0206A6D0            ; 0206A6B8 0400001a
-	bl       Thunk_0206ED94           ; 0206A6BC b41100eb
+	bl       GameGetContext           ; 0206A6BC b41100eb
 	mov      r1, #0x16                ; 0206A6C0 1610a0e3
 	strb     r1, [r0, #0x7b4]         ; 0206A6C4 b417c0e5
 	mov      r0, #3                   ; 0206A6C8 0300a0e3
@@ -1509,55 +1509,55 @@ Sub_0206A38C::
 Sub_0206A6EC::
 ; General logic (not yet identified)
 ; arm at 0x0206A6EC, 0xC8 bytes
-; calls: Thunk_0206ED94, Sub_0204C144, Sub_0206F2CC, Sub_0206F19C, Sub_0206EE94, Sub_0206A800
+; calls: GameGetContext, Sub_0204C144, Sub_0206F2CC, Sub_0206F19C, GameGetContextField50, Sub_0206A800
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0206A6EC f0412de9
 	sub      sp, sp, #0x48            ; 0206A6F0 48d04de2
 	mov      r4, r0                   ; 0206A6F4 0040a0e1
-	bl       Thunk_0206ED94           ; 0206A6F8 a51100eb
+	bl       GameGetContext           ; 0206A6F8 a51100eb
 	ldrb     r0, [r0, #0x18]          ; 0206A6FC 1800d0e5
 	cmp      r0, #0                   ; 0206A700 000050e3
 	beq      .loc_0206A720            ; 0206A704 0500000a
-	bl       Thunk_0206ED94           ; 0206A708 a11100eb
+	bl       GameGetContext           ; 0206A708 a11100eb
 	ldr      r0, [r0, #0x5dc]         ; 0206A70C dc0590e5
 	cmp      r4, r0                   ; 0206A710 000054e1
 	addeq    sp, sp, #0x48            ; 0206A714 48d08d02
 	moveq    r0, #0                   ; 0206A718 0000a003
 	popeq    {r4, r5, r6, r7, r8, pc} ; 0206A71C f081bd08
 .loc_0206A720:
-	bl       Thunk_0206ED94           ; 0206A720 9b1100eb
+	bl       GameGetContext           ; 0206A720 9b1100eb
 	mov      r1, #1                   ; 0206A724 0110a0e3
 	strb     r1, [r0, #0x18]          ; 0206A728 1810c0e5
-	bl       Thunk_0206ED94           ; 0206A72C 981100eb
+	bl       GameGetContext           ; 0206A72C 981100eb
 	str      r4, [r0, #0x5dc]         ; 0206A730 dc4580e5
-	bl       Thunk_0206ED94           ; 0206A734 961100eb
+	bl       GameGetContext           ; 0206A734 961100eb
 	mov      r4, #0                   ; 0206A738 0040a0e3
 	str      r4, [r0, #0x638]         ; 0206A73C 384680e5
-	bl       Thunk_0206ED94           ; 0206A740 931100eb
+	bl       GameGetContext           ; 0206A740 931100eb
 	str      r4, [r0, #0x644]         ; 0206A744 444680e5
-	bl       Thunk_0206ED94           ; 0206A748 911100eb
+	bl       GameGetContext           ; 0206A748 911100eb
 	ldr      r0, [r0, #0x10]          ; 0206A74C 100090e5
 	bl       Sub_0204C144             ; 0206A750 7b86ffeb
-	bl       Thunk_0206ED94           ; 0206A754 8e1100eb
+	bl       GameGetContext           ; 0206A754 8e1100eb
 	str      r4, [r0, #0x67c]         ; 0206A758 7c4680e5
 	bl       Sub_0206F2CC             ; 0206A75C da1200eb
 	mov      r5, r0                   ; 0206A760 0050a0e1
-	bl       Thunk_0206ED94           ; 0206A764 8a1100eb
+	bl       GameGetContext           ; 0206A764 8a1100eb
 	strb     r5, [r0, #0x56a]         ; 0206A768 6a55c0e5
-	bl       Thunk_0206ED94           ; 0206A76C 881100eb
+	bl       GameGetContext           ; 0206A76C 881100eb
 	ldr      r0, [r0, #0x5a4]         ; 0206A770 a40590e5
 	cmp      r0, #0                   ; 0206A774 000050e3
 	bne      Sub_0206A800             ; 0206A778 2000001a
-	bl       Thunk_0206ED94           ; 0206A77C 841100eb
+	bl       GameGetContext           ; 0206A77C 841100eb
 	ldr      r0, [r0, #0x554]         ; 0206A780 540590e5
 	str      r0, [sp, #8]             ; 0206A784 08008de5
-	bl       Thunk_0206ED94           ; 0206A788 811100eb
+	bl       GameGetContext           ; 0206A788 811100eb
 	ldrb     r0, [r0, #0x56a]         ; 0206A78C 6a05d0e5
 	str      r0, [sp, #0xc]           ; 0206A790 0c008de5
 	bl       Sub_0206F19C             ; 0206A794 801200eb
 	mov      r8, r0                   ; 0206A798 0080a0e1
-	bl       Sub_0206EE94             ; 0206A79C bc1100eb
+	bl       GameGetContextField50    ; 0206A79C bc1100eb
 	cmp      r0, #0                   ; 0206A7A0 000050e3
 	ble      Sub_0206A800             ; 0206A7A4 150000da
 	add      r7, sp, #8               ; 0206A7A8 08708de2
@@ -1568,7 +1568,7 @@ Sub_0206A6EC::
 Sub_0206A7B4::
 ; General logic (not yet identified)
 ; arm at 0x0206A7B4, 0x4C bytes
-; calls: Sub_0206F1D4, Sub_02068D94, Sub_0206EE94, Sub_0206A7B4
+; calls: Sub_0206F1D4, Sub_02068D94, GameGetContextField50, Sub_0206A7B4
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r4                   ; 0206A7B4 0400a0e1
@@ -1588,7 +1588,7 @@ Sub_0206A7B4::
 	popne    {r4, r5, r6, r7, r8, pc} ; 0206A7EC f081bd18
 .loc_0206A7F0:
 	add      r4, r4, #1               ; 0206A7F0 014084e2
-	bl       Sub_0206EE94             ; 0206A7F4 a61100eb
+	bl       GameGetContextField50    ; 0206A7F4 a61100eb
 	cmp      r4, r0                   ; 0206A7F8 000054e1
 	blt      Sub_0206A7B4             ; 0206A7FC ecffffba
 
@@ -1606,12 +1606,12 @@ Sub_0206A800::
 Sub_0206A80C::
 ; General logic (not yet identified)
 ; arm at 0x0206A80C, 0x2C bytes
-; calls: Thunk_0206ED94, Sub_0206CC08, Sub_0206CB94
+; calls: GameGetContext, Sub_0206CC08, Sub_0206CB94
 ; called from 17 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0206A80C 10402de9
 	mov      r4, r0                   ; 0206A810 0040a0e1
-	bl       Thunk_0206ED94           ; 0206A814 5e1100eb
+	bl       GameGetContext           ; 0206A814 5e1100eb
 	ldrb     r0, [r0, #0x15]          ; 0206A818 1500d0e5
 	cmp      r0, #0                   ; 0206A81C 000050e3
 	mov      r0, r4                   ; 0206A820 0400a0e1
@@ -1626,7 +1626,7 @@ Sub_0206A80C::
 Sub_0206A838::
 ; General logic (not yet identified)
 ; arm at 0x0206A838, 0x238 bytes
-; calls: Thunk_0206ED94, OsGetTick, Sub_020381F4, Sub_0206F19C, Timer_020615C8, Sub_02068D94
+; calls: GameGetContext, OsGetTick, Sub_020381F4, Sub_0206F19C, Timer_020615C8, Sub_02068D94
 ; called from 5 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0206A838 f0412de9
@@ -1636,100 +1636,100 @@ Sub_0206A838::
 	mov      r6, r5                   ; 0206A848 0560a0e1
 	cmp      r1, #0                   ; 0206A84C 000051e3
 	bne      .loc_0206A878            ; 0206A850 0800001a
-	bl       Thunk_0206ED94           ; 0206A854 4e1100eb
+	bl       GameGetContext           ; 0206A854 4e1100eb
 	ldr      r0, [r0, #0x5d8]         ; 0206A858 d80590e5
 	cmp      r0, #0                   ; 0206A85C 000050e3
 	bne      .loc_0206A8B4            ; 0206A860 1300001a
-	bl       Thunk_0206ED94           ; 0206A864 4a1100eb
+	bl       GameGetContext           ; 0206A864 4a1100eb
 	add      r0, r0, #0x500           ; 0206A868 050c80e2
 	ldrh     r0, [r0, #0xd4]          ; 0206A86C b40dd0e1
 	cmp      r0, #0                   ; 0206A870 000050e3
 	bne      .loc_0206A8B4            ; 0206A874 0e00001a
 .loc_0206A878:
-	bl       Thunk_0206ED94           ; 0206A878 451100eb
+	bl       GameGetContext           ; 0206A878 451100eb
 	mov      r1, #1                   ; 0206A87C 0110a0e3
 	str      r1, [r0, #0x638]         ; 0206A880 381680e5
 	bl       OsGetTick                ; 0206A884 6c70feeb
 	mov      r4, r0                   ; 0206A888 0040a0e1
 	mov      r5, r1                   ; 0206A88C 0150a0e1
-	bl       Thunk_0206ED94           ; 0206A890 3f1100eb
+	bl       GameGetContext           ; 0206A890 3f1100eb
 	str      r4, [r0, #0x63c]         ; 0206A894 3c4680e5
 	str      r5, [r0, #0x640]         ; 0206A898 405680e5
-	bl       Thunk_0206ED94           ; 0206A89C 3c1100eb
+	bl       GameGetContext           ; 0206A89C 3c1100eb
 	mov      r1, #0                   ; 0206A8A0 0010a0e3
 	str      r1, [r0, #0x67c]         ; 0206A8A4 7c1680e5
 	add      sp, sp, #0x48            ; 0206A8A8 48d08de2
 	mov      r0, r1                   ; 0206A8AC 0100a0e1
 	pop      {r4, r5, r6, r7, r8, pc} ; 0206A8B0 f081bde8
 .loc_0206A8B4:
-	bl       Thunk_0206ED94           ; 0206A8B4 361100eb
+	bl       GameGetContext           ; 0206A8B4 361100eb
 	ldrb     r0, [r0, #0x15]          ; 0206A8B8 1500d0e5
 	cmp      r0, #0                   ; 0206A8BC 000050e3
 	bne      .loc_0206A8E4            ; 0206A8C0 0700001a
-	bl       Thunk_0206ED94           ; 0206A8C4 321100eb
+	bl       GameGetContext           ; 0206A8C4 321100eb
 	ldr      r5, [r0, #0x558]         ; 0206A8C8 585590e5
-	bl       Thunk_0206ED94           ; 0206A8CC 301100eb
+	bl       GameGetContext           ; 0206A8CC 301100eb
 	add      r0, r0, #0x500           ; 0206A8D0 050c80e2
 	ldrh     r6, [r0, #0x60]          ; 0206A8D4 b066d0e1
-	bl       Thunk_0206ED94           ; 0206A8D8 2d1100eb
+	bl       GameGetContext           ; 0206A8D8 2d1100eb
 	str      r8, [r0, #0x67c]         ; 0206A8DC 7c8680e5
 	b        .loc_0206A918            ; 0206A8E0 0c0000ea
 .loc_0206A8E4:
-	bl       Thunk_0206ED94           ; 0206A8E4 2a1100eb
+	bl       GameGetContext           ; 0206A8E4 2a1100eb
 	str      r8, [r0, #0x67c]         ; 0206A8E8 7c8680e5
-	bl       Thunk_0206ED94           ; 0206A8EC 281100eb
+	bl       GameGetContext           ; 0206A8EC 281100eb
 	ldr      r0, [r0]                 ; 0206A8F0 000090e5
 	mov      r1, r8                   ; 0206A8F4 0810a0e1
 	bl       Sub_020381F4             ; 0206A8F8 3d36ffeb
 	cmp      r0, #0                   ; 0206A8FC 000050e3
 	bne      .loc_0206A918            ; 0206A900 0400001a
-	bl       Thunk_0206ED94           ; 0206A904 221100eb
+	bl       GameGetContext           ; 0206A904 221100eb
 	ldr      r5, [r0, #0x558]         ; 0206A908 585590e5
-	bl       Thunk_0206ED94           ; 0206A90C 201100eb
+	bl       GameGetContext           ; 0206A90C 201100eb
 	add      r0, r0, #0x500           ; 0206A910 050c80e2
 	ldrh     r6, [r0, #0x60]          ; 0206A914 b066d0e1
 .loc_0206A918:
-	bl       Thunk_0206ED94           ; 0206A918 1d1100eb
+	bl       GameGetContext           ; 0206A918 1d1100eb
 	ldrb     r0, [r0, #0x15]          ; 0206A91C 1500d0e5
 	cmp      r0, #3                   ; 0206A920 030050e3
 	beq      .loc_0206A950            ; 0206A924 0900000a
-	bl       Thunk_0206ED94           ; 0206A928 191100eb
+	bl       GameGetContext           ; 0206A928 191100eb
 	ldr      r0, [r0, #0x798]         ; 0206A92C 980790e5
 	cmp      r0, #0                   ; 0206A930 000050e3
 	beq      .loc_0206A968            ; 0206A934 0b00000a
-	bl       Thunk_0206ED94           ; 0206A938 151100eb
+	bl       GameGetContext           ; 0206A938 151100eb
 	ldr      r0, [r0]                 ; 0206A93C 000090e5
 	mov      r1, r8                   ; 0206A940 0810a0e1
 	bl       Sub_020381F4             ; 0206A944 2a36ffeb
 	cmp      r0, #0                   ; 0206A948 000050e3
 	beq      .loc_0206A968            ; 0206A94C 0500000a
 .loc_0206A950:
-	bl       Thunk_0206ED94           ; 0206A950 0f1100eb
+	bl       GameGetContext           ; 0206A950 0f1100eb
 	mov      r1, #0                   ; 0206A954 0010a0e3
 	strb     r1, [r0, #0x7b6]         ; 0206A958 b617c0e5
-	bl       Thunk_0206ED94           ; 0206A95C 0c1100eb
+	bl       GameGetContext           ; 0206A95C 0c1100eb
 	ldr      r1, [pc, #0x100]         ; 0206A960 00119fe5
 	b        .loc_0206A97C            ; 0206A964 040000ea
 .loc_0206A968:
-	bl       Thunk_0206ED94           ; 0206A968 091100eb
+	bl       GameGetContext           ; 0206A968 091100eb
 	mov      r1, #5                   ; 0206A96C 0510a0e3
 	strb     r1, [r0, #0x7b6]         ; 0206A970 b617c0e5
-	bl       Thunk_0206ED94           ; 0206A974 061100eb
+	bl       GameGetContext           ; 0206A974 061100eb
 	ldr      r1, [pc, #0xec]          ; 0206A978 ec109fe5
 .loc_0206A97C:
 	str      r1, [r0, #0x644]         ; 0206A97C 441680e5
 	bl       OsGetTick                ; 0206A980 2d70feeb
 	mov      r4, r0                   ; 0206A984 0040a0e1
 	mov      r7, r1                   ; 0206A988 0170a0e1
-	bl       Thunk_0206ED94           ; 0206A98C 001100eb
+	bl       GameGetContext           ; 0206A98C 001100eb
 	str      r4, [r0, #0x648]         ; 0206A990 484680e5
 	str      r7, [r0, #0x64c]         ; 0206A994 4c7680e5
-	bl       Thunk_0206ED94           ; 0206A998 fd1000eb
+	bl       GameGetContext           ; 0206A998 fd1000eb
 	mov      r7, #0                   ; 0206A99C 0070a0e3
 	str      r7, [r0, #0x638]         ; 0206A9A0 387680e5
 	bl       Sub_0206F19C             ; 0206A9A4 fc1100eb
 	mov      r4, r0                   ; 0206A9A8 0040a0e1
-	bl       Thunk_0206ED94           ; 0206A9AC f81000eb
+	bl       GameGetContext           ; 0206A9AC f81000eb
 	ldrb     r0, [r0, #0x15]          ; 0206A9B0 1500d0e5
 	str      r0, [sp, #8]             ; 0206A9B4 08008de5
 	ldr      r0, [r4, #4]             ; 0206A9B8 040094e5
@@ -1742,25 +1742,25 @@ Sub_0206A838::
 	str      r0, [sp, #0x18]          ; 0206A9D4 18008de5
 	ldrb     r0, [r4, #0x17]          ; 0206A9D8 1700d4e5
 	str      r0, [sp, #0x1c]          ; 0206A9DC 1c008de5
-	bl       Thunk_0206ED94           ; 0206A9E0 eb1000eb
+	bl       GameGetContext           ; 0206A9E0 eb1000eb
 	ldr      r0, [r0, #0x798]         ; 0206A9E4 980790e5
 	str      r0, [sp, #0x20]          ; 0206A9E8 20008de5
-	bl       Thunk_0206ED94           ; 0206A9EC e81000eb
+	bl       GameGetContext           ; 0206A9EC e81000eb
 	ldr      r0, [r0, #0x7b0]         ; 0206A9F0 b00790e5
 	str      r0, [sp, #0x24]          ; 0206A9F4 24008de5
-	bl       Thunk_0206ED94           ; 0206A9F8 e51000eb
+	bl       GameGetContext           ; 0206A9F8 e51000eb
 	ldr      r0, [r0, #0x7bc]         ; 0206A9FC bc0790e5
 	str      r0, [sp, #0x28]          ; 0206AA00 28008de5
-	bl       Thunk_0206ED94           ; 0206AA04 e21000eb
+	bl       GameGetContext           ; 0206AA04 e21000eb
 	mov      r4, r0                   ; 0206AA08 0040a0e1
 	sub      r0, r7, #2               ; 0206AA0C 020047e2
 	bl       Timer_020615C8           ; 0206AA10 ecdaffeb
 	add      r0, r0, #1               ; 0206AA14 010080e2
 	str      r0, [r4, #0x634]         ; 0206AA18 340684e5
-	bl       Thunk_0206ED94           ; 0206AA1C dc1000eb
+	bl       GameGetContext           ; 0206AA1C dc1000eb
 	ldr      r0, [r0, #0x634]         ; 0206AA20 340690e5
 	str      r0, [sp, #0x2c]          ; 0206AA24 2c008de5
-	bl       Thunk_0206ED94           ; 0206AA28 d91000eb
+	bl       GameGetContext           ; 0206AA28 d91000eb
 	ldr      r0, [r0, #0x5a4]         ; 0206AA2C a40590e5
 	mov      r1, r8                   ; 0206AA30 0810a0e1
 	cmp      r0, #0                   ; 0206AA34 000050e3
@@ -1783,7 +1783,7 @@ Sub_0206A838::
 Timer_0206AA70::
 ; General logic (not yet identified)
 ; arm at 0x0206AA70, 0x88 bytes, class: timer
-; calls: Thunk_0206ED94, Sub_02023F68, Timer_0206AC14
+; calls: GameGetContext, MathSdivSoft, Timer_0206AC14
 ; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0206AA70 f04f2de9
@@ -1794,26 +1794,26 @@ Timer_0206AA70::
 	cmp      r1, #0                   ; 0206AA84 000051e3
 	str      r0, [sp, #8]             ; 0206AA88 08008de5
 	bne      .loc_0206AAC8            ; 0206AA8C 0d00001a
-	bl       Thunk_0206ED94           ; 0206AA90 bf1000eb
+	bl       GameGetContext           ; 0206AA90 bf1000eb
 	ldrb     r1, [r0, #0x621]         ; 0206AA94 2116d0e5
 	add      r1, r1, #1               ; 0206AA98 011081e2
 	strb     r1, [r0, #0x621]         ; 0206AA9C 2116c0e5
-	bl       Thunk_0206ED94           ; 0206AAA0 bb1000eb
+	bl       GameGetContext           ; 0206AAA0 bb1000eb
 	mov      r6, r0                   ; 0206AAA4 0060a0e1
-	bl       Thunk_0206ED94           ; 0206AAA8 b91000eb
+	bl       GameGetContext           ; 0206AAA8 b91000eb
 	mov      r5, r0                   ; 0206AAAC 0050a0e1
-	bl       Thunk_0206ED94           ; 0206AAB0 b71000eb
+	bl       GameGetContext           ; 0206AAB0 b71000eb
 	mov      r1, r0                   ; 0206AAB4 0010a0e1
 	ldrb     r0, [r5, #0x621]         ; 0206AAB8 2106d5e5
 	ldr      r1, [r1, #0x6d4]         ; 0206AABC d41691e5
-	bl       Sub_02023F68             ; 0206AAC0 28e5feeb
+	bl       MathSdivSoft             ; 0206AAC0 28e5feeb
 	strb     r1, [r6, #0x621]         ; 0206AAC4 2116c6e5
 .loc_0206AAC8:
-	bl       Thunk_0206ED94           ; 0206AAC8 b11000eb
+	bl       GameGetContext           ; 0206AAC8 b11000eb
 	mov      r1, #3                   ; 0206AACC 0310a0e3
 	strb     r1, [r0, #0x14]          ; 0206AAD0 1410c0e5
 	mov      r5, #0                   ; 0206AAD4 0050a0e3
-	bl       Thunk_0206ED94           ; 0206AAD8 ad1000eb
+	bl       GameGetContext           ; 0206AAD8 ad1000eb
 	ldr      r0, [r0, #0x6d4]         ; 0206AADC d40690e5
 	cmp      r0, #0                   ; 0206AAE0 000050e3
 	ble      Timer_0206AC14           ; 0206AAE4 4a0000da
@@ -1826,16 +1826,16 @@ Timer_0206AA70::
 Timer_0206AAF8::
 ; Uses multiply instructions
 ; arm at 0x0206AAF8, 0x11C bytes, class: timer
-; calls: Sub_02063344, Thunk_0206ED94, Sub_0205B260, Thunk_0205B08C, Sub_0206F204, Sub_02038154, Sub_02037FD0, Sub_0206F7DC ...
+; calls: Sub_02063344, GameGetContext, Sub_0205B260, Thunk_0205B08C, Sub_0206F204, Sub_02038154, Sub_02037FD0, Sub_0206F7DC ...
 ; called from 1 known site(s)
 	.arm
 	bl       Sub_02063344             ; 0206AAF8 11e2ffeb
 	mov      sb, r0                   ; 0206AAFC 0090a0e1
-	bl       Thunk_0206ED94           ; 0206AB00 a31000eb
+	bl       GameGetContext           ; 0206AB00 a31000eb
 	mov      r8, r0                   ; 0206AB04 0080a0e1
-	bl       Thunk_0206ED94           ; 0206AB08 a11000eb
+	bl       GameGetContext           ; 0206AB08 a11000eb
 	mov      r4, r0                   ; 0206AB0C 0040a0e1
-	bl       Thunk_0206ED94           ; 0206AB10 9f1000eb
+	bl       GameGetContext           ; 0206AB10 9f1000eb
 	mov      r1, r0                   ; 0206AB14 0010a0e1
 	ldrb     r1, [r1, #0x621]         ; 0206AB18 2116d1e5
 	ldr      r3, [r8, #0x68c]         ; 0206AB1C 8c3698e5
@@ -1847,11 +1847,11 @@ Timer_0206AAF8::
 	movs     r4, r0                   ; 0206AB34 0040b0e1
 	cmpne    r4, r6                   ; 0206AB38 06005411
 	beq      .loc_0206ABD8            ; 0206AB3C 2500000a
-	bl       Thunk_0206ED94           ; 0206AB40 931000eb
+	bl       GameGetContext           ; 0206AB40 931000eb
 	mov      sb, r0                   ; 0206AB44 0090a0e1
-	bl       Thunk_0206ED94           ; 0206AB48 911000eb
+	bl       GameGetContext           ; 0206AB48 911000eb
 	mov      r8, r0                   ; 0206AB4C 0080a0e1
-	bl       Thunk_0206ED94           ; 0206AB50 8f1000eb
+	bl       GameGetContext           ; 0206AB50 8f1000eb
 	ldr      r2, [sb, #0x68c]         ; 0206AB54 8c2699e5
 	ldrb     r0, [r0, #0x621]         ; 0206AB58 2106d0e5
 	add      r0, r8, r0               ; 0206AB5C 000088e0
@@ -1864,13 +1864,13 @@ Timer_0206AAF8::
 	bl       Sub_0206F204             ; 0206AB78 a11100eb
 	cmp      r0, #0                   ; 0206AB7C 000050e3
 	bne      .loc_0206ABD8            ; 0206AB80 1400001a
-	bl       Thunk_0206ED94           ; 0206AB84 821000eb
+	bl       GameGetContext           ; 0206AB84 821000eb
 	ldr      r0, [r0]                 ; 0206AB88 000090e5
 	mov      r1, r4                   ; 0206AB8C 0410a0e1
 	add      r2, sp, #0xc             ; 0206AB90 0c208de2
 	bl       Sub_02038154             ; 0206AB94 6e35ffeb
 	mov      r8, r0                   ; 0206AB98 0080a0e1
-	bl       Thunk_0206ED94           ; 0206AB9C 7c1000eb
+	bl       GameGetContext           ; 0206AB9C 7c1000eb
 	ldr      r0, [r0]                 ; 0206ABA0 000090e5
 	ldr      r1, [sp, #0xc]           ; 0206ABA4 0c109de5
 	mov      r2, sl                   ; 0206ABA8 0a20a0e1
@@ -1887,17 +1887,17 @@ Timer_0206AAF8::
 	beq      Timer_0206AC14           ; 0206ABD4 0e00000a
 .loc_0206ABD8:
 	add      r5, r5, #1               ; 0206ABD8 015085e2
-	bl       Thunk_0206ED94           ; 0206ABDC 6c1000eb
+	bl       GameGetContext           ; 0206ABDC 6c1000eb
 	mov      sb, r0                   ; 0206ABE0 0090a0e1
-	bl       Thunk_0206ED94           ; 0206ABE4 6a1000eb
+	bl       GameGetContext           ; 0206ABE4 6a1000eb
 	mov      r8, r0                   ; 0206ABE8 0080a0e1
-	bl       Thunk_0206ED94           ; 0206ABEC 681000eb
+	bl       GameGetContext           ; 0206ABEC 681000eb
 	ldrb     r2, [r8, #0x621]         ; 0206ABF0 2126d8e5
 	ldr      r1, [r0, #0x6d4]         ; 0206ABF4 d41690e5
 	add      r0, r5, r2               ; 0206ABF8 020085e0
-	bl       Sub_02023F68             ; 0206ABFC d9e4feeb
+	bl       MathSdivSoft             ; 0206ABFC d9e4feeb
 	strb     r1, [sb, #0x621]         ; 0206AC00 2116c9e5
-	bl       Thunk_0206ED94           ; 0206AC04 621000eb
+	bl       GameGetContext           ; 0206AC04 621000eb
 	ldr      r0, [r0, #0x6d4]         ; 0206AC08 d40690e5
 	cmp      r5, r0                   ; 0206AC0C 000055e1
 	blt      Timer_0206AAF8           ; 0206AC10 b8ffffba
@@ -1906,7 +1906,7 @@ Timer_0206AAF8::
 Timer_0206AC14::
 ; General logic (not yet identified)
 ; arm at 0x0206AC14, 0x88 bytes, class: timer
-; calls: Sub_0206F394, Thunk_0206ED94, Sub_0206A838, OsGetTick
+; calls: Sub_0206F394, GameGetContext, Sub_0206A838, OsGetTick
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [sp, #8]             ; 0206AC14 08009de5
@@ -1917,10 +1917,10 @@ Timer_0206AC14::
 	moveq    r0, #1                   ; 0206AC28 0100a003
 	streq    r0, [sp]                 ; 0206AC2C 00008d05
 	bl       Sub_0206F394             ; 0206AC30 d71100eb
-	bl       Thunk_0206ED94           ; 0206AC34 561000eb
+	bl       GameGetContext           ; 0206AC34 561000eb
 	mov      r1, #0xff                ; 0206AC38 ff10a0e3
 	strb     r1, [r0, #0x56a]         ; 0206AC3C 6a15c0e5
-	bl       Thunk_0206ED94           ; 0206AC40 531000eb
+	bl       GameGetContext           ; 0206AC40 531000eb
 	str      r4, [r0, #0x554]         ; 0206AC44 544580e5
 	ldr      r1, [sp]                 ; 0206AC48 00109de5
 	mov      r0, r4                   ; 0206AC4C 0400a0e1
@@ -1928,16 +1928,16 @@ Timer_0206AC14::
 	add      sp, sp, #0x224           ; 0206AC54 89df8de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0206AC58 f08fbde8
 .loc_0206AC5C:
-	bl       Thunk_0206ED94           ; 0206AC5C 4c1000eb
+	bl       GameGetContext           ; 0206AC5C 4c1000eb
 	ldr      r1, [pc, #0x30]          ; 0206AC60 30109fe5
 	str      r1, [r0, #0x644]         ; 0206AC64 441680e5
 	bl       OsGetTick                ; 0206AC68 736ffeeb
 	mov      r4, r0                   ; 0206AC6C 0040a0e1
 	mov      r5, r1                   ; 0206AC70 0150a0e1
-	bl       Thunk_0206ED94           ; 0206AC74 461000eb
+	bl       GameGetContext           ; 0206AC74 461000eb
 	str      r4, [r0, #0x648]         ; 0206AC78 484680e5
 	str      r5, [r0, #0x64c]         ; 0206AC7C 4c5680e5
-	bl       Thunk_0206ED94           ; 0206AC80 431000eb
+	bl       GameGetContext           ; 0206AC80 431000eb
 	mov      r1, #0                   ; 0206AC84 0010a0e3
 	str      r1, [r0, #0x638]         ; 0206AC88 381680e5
 	mov      r0, r1                   ; 0206AC8C 0100a0e1
@@ -1949,29 +1949,29 @@ Timer_0206AC14::
 Sub_0206AC9C::
 ; General logic (not yet identified)
 ; arm at 0x0206AC9C, 0x134 bytes
-; calls: Thunk_0206ED94, OsGetTick, Sub_0206F394, Timer_0206EDA4, Sub_02068604, Sub_0206CC08, Timer_0206AA70, Sub_0206A80C ...
+; calls: GameGetContext, OsGetTick, Sub_0206F394, GameSetScene, Sub_02068604, Sub_0206CC08, Timer_0206AA70, Sub_0206A80C ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206AC9C f8402de9
 	mov      r7, r0                   ; 0206ACA0 0070a0e1
-	bl       Thunk_0206ED94           ; 0206ACA4 3a1000eb
+	bl       GameGetContext           ; 0206ACA4 3a1000eb
 	mov      r5, #0                   ; 0206ACA8 0050a0e3
 	str      r5, [r0, #0x67c]         ; 0206ACAC 7c5680e5
-	bl       Thunk_0206ED94           ; 0206ACB0 371000eb
+	bl       GameGetContext           ; 0206ACB0 371000eb
 	strb     r5, [r0, #0x628]         ; 0206ACB4 2856c0e5
 	bl       OsGetTick                ; 0206ACB8 5f6ffeeb
 	mov      r4, r0                   ; 0206ACBC 0040a0e1
 	mov      r6, r1                   ; 0206ACC0 0160a0e1
-	bl       Thunk_0206ED94           ; 0206ACC4 321000eb
+	bl       GameGetContext           ; 0206ACC4 321000eb
 	str      r4, [r0, #0x648]         ; 0206ACC8 484680e5
 	str      r6, [r0, #0x64c]         ; 0206ACCC 4c6680e5
 	bl       Sub_0206F394             ; 0206ACD0 af1100eb
-	bl       Thunk_0206ED94           ; 0206ACD4 2e1000eb
+	bl       GameGetContext           ; 0206ACD4 2e1000eb
 	ldr      r0, [r0, #0x798]         ; 0206ACD8 980790e5
 	cmp      r0, #0                   ; 0206ACDC 000050e3
 	beq      .loc_0206AD08            ; 0206ACE0 0800000a
 	mov      r0, #0xc                 ; 0206ACE4 0c00a0e3
-	bl       Timer_0206EDA4           ; 0206ACE8 2d1000eb
+	bl       GameSetScene             ; 0206ACE8 2d1000eb
 	mov      r0, r5                   ; 0206ACEC 0500a0e1
 	bl       Sub_02068604             ; 0206ACF0 43f6ffeb
 	bl       Sub_0206CC08             ; 0206ACF4 c30700eb
@@ -1980,21 +1980,21 @@ Sub_0206AC9C::
 	mov      r0, r5                   ; 0206AD00 0500a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206AD04 f880bde8
 .loc_0206AD08:
-	bl       Thunk_0206ED94           ; 0206AD08 211000eb
+	bl       GameGetContext           ; 0206AD08 211000eb
 	ldrb     r0, [r0, #0x15]          ; 0206AD0C 1500d0e5
 	cmp      r0, #0                   ; 0206AD10 000050e3
 	bne      .loc_0206AD6C            ; 0206AD14 1400001a
 	mov      r0, #2                   ; 0206AD18 0200a0e3
-	bl       Timer_0206EDA4           ; 0206AD1C 201000eb
+	bl       GameSetScene             ; 0206AD1C 201000eb
 	cmp      r7, #0                   ; 0206AD20 000057e3
 	beq      .loc_0206AD50            ; 0206AD24 0900000a
-	bl       Thunk_0206ED94           ; 0206AD28 191000eb
+	bl       GameGetContext           ; 0206AD28 191000eb
 	mov      r1, #1                   ; 0206AD2C 0110a0e3
 	str      r1, [r0, #0x5e4]         ; 0206AD30 e41580e5
 	bl       OsGetTick                ; 0206AD34 406ffeeb
 	mov      r4, r0                   ; 0206AD38 0040a0e1
 	mov      r5, r1                   ; 0206AD3C 0150a0e1
-	bl       Thunk_0206ED94           ; 0206AD40 131000eb
+	bl       GameGetContext           ; 0206AD40 131000eb
 	str      r4, [r0, #0x5e8]         ; 0206AD44 e84580e5
 	str      r5, [r0, #0x5ec]         ; 0206AD48 ec5580e5
 	b        .loc_0206ADC4            ; 0206AD4C 1c0000ea
@@ -2007,7 +2007,7 @@ Sub_0206AC9C::
 	mov      r0, r5                   ; 0206AD64 0500a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206AD68 f880bde8
 .loc_0206AD6C:
-	bl       Thunk_0206ED94           ; 0206AD6C 081000eb
+	bl       GameGetContext           ; 0206AD6C 081000eb
 	ldrb     r0, [r0, #0x15]          ; 0206AD70 1500d0e5
 	cmp      r0, #1                   ; 0206AD74 010050e3
 	bne      .loc_0206ADA0            ; 0206AD78 0800001a
@@ -2021,7 +2021,7 @@ Sub_0206AC9C::
 	mov      r0, r5                   ; 0206AD98 0500a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206AD9C f880bde8
 .loc_0206ADA0:
-	bl       Thunk_0206ED94           ; 0206ADA0 fb0f00eb
+	bl       GameGetContext           ; 0206ADA0 fb0f00eb
 	ldrb     r0, [r0, #0x15]          ; 0206ADA4 1500d0e5
 	cmp      r0, #3                   ; 0206ADA8 030050e3
 	bne      .loc_0206ADC4            ; 0206ADAC 0400001a
@@ -2039,7 +2039,7 @@ Sub_0206AC9C::
 Sub_0206ADD0::
 ; General logic (not yet identified)
 ; arm at 0x0206ADD0, 0x6C bytes
-; calls: Sub_0206F3AC, Thunk_0206ED94, Sub_02068D94
+; calls: Sub_0206F3AC, GameGetContext, Sub_02068D94
 ; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0206ADD0 70402de9
@@ -2049,11 +2049,11 @@ Sub_0206ADD0::
 	addeq    sp, sp, #8               ; 0206ADE0 08d08d02
 	moveq    r0, #0                   ; 0206ADE4 0000a003
 	popeq    {r4, r5, r6, pc}         ; 0206ADE8 7080bd08
-	bl       Thunk_0206ED94           ; 0206ADEC e80f00eb
+	bl       GameGetContext           ; 0206ADEC e80f00eb
 	mov      r6, r0                   ; 0206ADF0 0060a0e1
-	bl       Thunk_0206ED94           ; 0206ADF4 e60f00eb
+	bl       GameGetContext           ; 0206ADF4 e60f00eb
 	mov      r4, r0                   ; 0206ADF8 0040a0e1
-	bl       Thunk_0206ED94           ; 0206ADFC e40f00eb
+	bl       GameGetContext           ; 0206ADFC e40f00eb
 	mov      r5, #0                   ; 0206AE00 0050a0e3
 	str      r5, [sp]                 ; 0206AE04 00508de5
 	str      r5, [sp, #4]             ; 0206AE08 04508de5
@@ -2064,7 +2064,7 @@ Sub_0206ADD0::
 	mov      r0, #5                   ; 0206AE1C 0500a0e3
 	bl       Sub_02068D94             ; 0206AE20 dbf7ffeb
 	mov      r4, r0                   ; 0206AE24 0040a0e1
-	bl       Thunk_0206ED94           ; 0206AE28 d90f00eb
+	bl       GameGetContext           ; 0206AE28 d90f00eb
 	str      r5, [r0, #0x67c]         ; 0206AE2C 7c5680e5
 	mov      r0, r4                   ; 0206AE30 0400a0e1
 	add      sp, sp, #8               ; 0206AE34 08d08de2
@@ -2074,7 +2074,7 @@ Sub_0206ADD0::
 Sub_0206AE3C::
 ; General logic (not yet identified)
 ; arm at 0x0206AE3C, 0xB0 bytes
-; calls: Sub_0206F3AC, Sub_0206F394, Thunk_0206ED94, Format_0204B110, Sub_0206EE10, Timer_0206EDA4, Sub_0206BC84, Sub_0206EE94 ...
+; calls: Sub_0206F3AC, Sub_0206F394, GameGetContext, Format_0204B110, Sub_0206EE10, GameSetScene, Sub_0206BC84, GameGetContextField50 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0206AE3C 70402de9
@@ -2085,41 +2085,41 @@ Sub_0206AE3C::
 	beq      .loc_0206AE58            ; 0206AE50 0000000a
 	bl       Sub_0206F394             ; 0206AE54 4e1100eb
 .loc_0206AE58:
-	bl       Thunk_0206ED94           ; 0206AE58 cd0f00eb
+	bl       GameGetContext           ; 0206AE58 cd0f00eb
 	mov      r1, #0xff                ; 0206AE5C ff10a0e3
 	strb     r1, [r0, #0x6d8]         ; 0206AE60 d816c0e5
-	bl       Thunk_0206ED94           ; 0206AE64 ca0f00eb
+	bl       GameGetContext           ; 0206AE64 ca0f00eb
 	ldr      r0, [r0, #0x618]         ; 0206AE68 180690e5
 	cmp      r0, #0                   ; 0206AE6C 000050e3
 	beq      .loc_0206AE8C            ; 0206AE70 0500000a
-	bl       Thunk_0206ED94           ; 0206AE74 c60f00eb
+	bl       GameGetContext           ; 0206AE74 c60f00eb
 	ldr      r0, [r0, #0x618]         ; 0206AE78 180690e5
 	bl       Format_0204B110          ; 0206AE7C a380ffeb
-	bl       Thunk_0206ED94           ; 0206AE80 c30f00eb
+	bl       GameGetContext           ; 0206AE80 c30f00eb
 	mov      r1, #0                   ; 0206AE84 0010a0e3
 	str      r1, [r0, #0x618]         ; 0206AE88 181680e5
 .loc_0206AE8C:
-	bl       Thunk_0206ED94           ; 0206AE8C c00f00eb
+	bl       GameGetContext           ; 0206AE8C c00f00eb
 	mov      r5, #0                   ; 0206AE90 0050a0e3
 	str      r5, [r0, #0x67c]         ; 0206AE94 7c5680e5
 	bl       Sub_0206EE10             ; 0206AE98 dc0f00eb
 	cmp      r0, #2                   ; 0206AE9C 020050e3
 	bne      .loc_0206AF34            ; 0206AEA0 2300001a
-	bl       Thunk_0206ED94           ; 0206AEA4 ba0f00eb
+	bl       GameGetContext           ; 0206AEA4 ba0f00eb
 	strb     r5, [r0, #0x18]          ; 0206AEA8 1850c0e5
-	bl       Thunk_0206ED94           ; 0206AEAC b80f00eb
+	bl       GameGetContext           ; 0206AEAC b80f00eb
 	str      r5, [r0, #0x5dc]         ; 0206AEB0 dc5580e5
 	mov      r0, #0x11                ; 0206AEB4 1100a0e3
-	bl       Timer_0206EDA4           ; 0206AEB8 b90f00eb
-	bl       Thunk_0206ED94           ; 0206AEBC b40f00eb
+	bl       GameSetScene             ; 0206AEB8 b90f00eb
+	bl       GameGetContext           ; 0206AEBC b40f00eb
 	str      r5, [r0, #0x654]         ; 0206AEC0 545680e5
-	bl       Thunk_0206ED94           ; 0206AEC4 b20f00eb
+	bl       GameGetContext           ; 0206AEC4 b20f00eb
 	add      r1, r0, #0x600           ; 0206AEC8 061c80e2
 	mov      r0, r6                   ; 0206AECC 0600a0e1
 	strh     r5, [r1, #0x32]          ; 0206AED0 b253c1e1
 	bl       Sub_0206BC84             ; 0206AED4 6a0300eb
 	mov      r6, #1                   ; 0206AED8 0160a0e3
-	bl       Sub_0206EE94             ; 0206AEDC ec0f00eb
+	bl       GameGetContextField50    ; 0206AEDC ec0f00eb
 	cmp      r0, #1                   ; 0206AEE0 010050e3
 	ble      Sub_0206AF1C             ; 0206AEE4 0c0000da
 	mov      r5, #0xd                 ; 0206AEE8 0d50a0e3
@@ -2128,7 +2128,7 @@ Sub_0206AE3C::
 Sub_0206AEEC::
 ; General logic (not yet identified)
 ; arm at 0x0206AEEC, 0x30 bytes
-; calls: Sub_0206F1D4, Sub_0206C480, Sub_0206EE94, Sub_0206AEEC
+; calls: Sub_0206F1D4, Sub_0206C480, GameGetContextField50, Sub_0206AEEC
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 0206AEEC 0600a0e1
@@ -2140,7 +2140,7 @@ Sub_0206AEEC::
 	moveq    r0, #0                   ; 0206AF04 0000a003
 	popeq    {r4, r5, r6, pc}         ; 0206AF08 7080bd08
 	add      r6, r6, #1               ; 0206AF0C 016086e2
-	bl       Sub_0206EE94             ; 0206AF10 df0f00eb
+	bl       GameGetContextField50    ; 0206AF10 df0f00eb
 	cmp      r6, r0                   ; 0206AF14 000056e1
 	blt      Sub_0206AEEC             ; 0206AF18 f3ffffba
 
@@ -2148,10 +2148,10 @@ Sub_0206AEEC::
 Sub_0206AF1C::
 ; General logic (not yet identified)
 ; arm at 0x0206AF1C, 0x24 bytes
-; calls: Sub_0206EE94, Sub_0206BA24, Sub_0206F4CC
+; calls: GameGetContextField50, Sub_0206BA24, Sub_0206F4CC
 ; called from 1 known site(s)
 	.arm
-	bl       Sub_0206EE94             ; 0206AF1C dc0f00eb
+	bl       GameGetContextField50    ; 0206AF1C dc0f00eb
 	cmp      r0, #1                   ; 0206AF20 010050e3
 	bne      .loc_0206AF38            ; 0206AF24 0300001a
 	mov      r0, r4                   ; 0206AF28 0400a0e1
@@ -2167,22 +2167,22 @@ Sub_0206AF1C::
 Sub_0206AF40::
 ; General logic (not yet identified)
 ; arm at 0x0206AF40, 0x4C bytes
-; calls: Thunk_0206ED94, Sub_0206AE3C
+; calls: GameGetContext, Sub_0206AE3C
 ; called from 5 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0206AF40 38402de9
 	mov      r5, r0                   ; 0206AF44 0050a0e1
 	mov      r4, #2                   ; 0206AF48 0240a0e3
-	bl       Thunk_0206ED94           ; 0206AF4C 900f00eb
+	bl       GameGetContext           ; 0206AF4C 900f00eb
 	ldrb     r0, [r0, #0x15]          ; 0206AF50 1500d0e5
 	cmp      r0, #0                   ; 0206AF54 000050e3
 	beq      .loc_0206AF6C            ; 0206AF58 0300000a
-	bl       Thunk_0206ED94           ; 0206AF5C 8c0f00eb
+	bl       GameGetContext           ; 0206AF5C 8c0f00eb
 	ldrb     r0, [r0, #0x15]          ; 0206AF60 1500d0e5
 	cmp      r0, #1                   ; 0206AF64 010050e3
 	bne      .loc_0206AF7C            ; 0206AF68 0300001a
 .loc_0206AF6C:
-	bl       Thunk_0206ED94           ; 0206AF6C 880f00eb
+	bl       GameGetContext           ; 0206AF6C 880f00eb
 	ldrb     r0, [r0, #0xd]           ; 0206AF70 0d00d0e5
 	cmp      r0, #0                   ; 0206AF74 000050e3
 	moveq    r4, #1                   ; 0206AF78 0140a003
@@ -2196,21 +2196,21 @@ Sub_0206AF40::
 Sub_0206AF8C::
 ; General logic (not yet identified)
 ; arm at 0x0206AF8C, 0x38 bytes
-; calls: Thunk_0206ED94, Sub_0206EE94, Sub_0206AFC4, Sub_0206BCE8
+; calls: GameGetContext, GameGetContextField50, Sub_0206AFC4, Sub_0206BCE8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0206AF8C 10402de9
 	mov      r4, #1                   ; 0206AF90 0140a0e3
-	bl       Thunk_0206ED94           ; 0206AF94 7e0f00eb
+	bl       GameGetContext           ; 0206AF94 7e0f00eb
 	ldr      r0, [r0, #0x798]         ; 0206AF98 980790e5
 	cmp      r0, #0                   ; 0206AF9C 000050e3
 	bne      .loc_0206AFB4            ; 0206AFA0 0300001a
-	bl       Thunk_0206ED94           ; 0206AFA4 7a0f00eb
+	bl       GameGetContext           ; 0206AFA4 7a0f00eb
 	ldrb     r0, [r0, #0x15]          ; 0206AFA8 1500d0e5
 	cmp      r0, #3                   ; 0206AFAC 030050e3
 	bne      .loc_0206AFF0            ; 0206AFB0 0e00001a
 .loc_0206AFB4:
-	bl       Sub_0206EE94             ; 0206AFB4 b60f00eb
+	bl       GameGetContextField50    ; 0206AFB4 b60f00eb
 	cmp      r0, #1                   ; 0206AFB8 010050e3
 	ble      Sub_0206AFC4             ; 0206AFBC 000000da
 	bl       Sub_0206BCE8             ; 0206AFC0 480300eb
@@ -2219,10 +2219,10 @@ Sub_0206AF8C::
 Sub_0206AFC4::
 ; General logic (not yet identified)
 ; arm at 0x0206AFC4, 0xD4 bytes
-; calls: Thunk_0206ED94, Sub_020679FC, Sub_0206F4CC, Format_0204B110, Sub_0206F7B4, Sub_0206F3AC, Sub_020649DC, Sub_0206EE94 ...
+; calls: GameGetContext, Sub_020679FC, Sub_0206F4CC, Format_0204B110, Sub_0206F7B4, Sub_0206F3AC, Sub_020649DC, GameGetContextField50 ...
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206AFC4 720f00eb
+	bl       GameGetContext           ; 0206AFC4 720f00eb
 	ldr      r0, [r0, #0x798]         ; 0206AFC8 980790e5
 	cmp      r0, #0                   ; 0206AFCC 000050e3
 	mov      r0, #0x15                ; 0206AFD0 1500a0e3
@@ -2240,29 +2240,29 @@ Sub_0206AFC4::
 	cmp      r0, #1                   ; 0206AFF4 010050e3
 	moveq    r0, r4                   ; 0206AFF8 0400a001
 	popeq    {r4, pc}                 ; 0206AFFC 1080bd08
-	bl       Thunk_0206ED94           ; 0206B000 630f00eb
+	bl       GameGetContext           ; 0206B000 630f00eb
 	ldr      r0, [r0, #0x57c]         ; 0206B004 7c0590e5
 	cmp      r0, #0                   ; 0206B008 000050e3
 	beq      .loc_0206B01C            ; 0206B00C 0200000a
-	bl       Thunk_0206ED94           ; 0206B010 5f0f00eb
+	bl       GameGetContext           ; 0206B010 5f0f00eb
 	mov      r1, #0                   ; 0206B014 0010a0e3
 	str      r1, [r0, #0x57c]         ; 0206B018 7c1580e5
 .loc_0206B01C:
-	bl       Thunk_0206ED94           ; 0206B01C 5c0f00eb
+	bl       GameGetContext           ; 0206B01C 5c0f00eb
 	ldr      r0, [r0, #0x618]         ; 0206B020 180690e5
 	cmp      r0, #0                   ; 0206B024 000050e3
 	beq      .loc_0206B044            ; 0206B028 0500000a
-	bl       Thunk_0206ED94           ; 0206B02C 580f00eb
+	bl       GameGetContext           ; 0206B02C 580f00eb
 	ldr      r0, [r0, #0x618]         ; 0206B030 180690e5
 	bl       Format_0204B110          ; 0206B034 3580ffeb
-	bl       Thunk_0206ED94           ; 0206B038 550f00eb
+	bl       GameGetContext           ; 0206B038 550f00eb
 	mov      r1, #0                   ; 0206B03C 0010a0e3
 	str      r1, [r0, #0x618]         ; 0206B040 181680e5
 .loc_0206B044:
 	bl       Sub_0206F7B4             ; 0206B044 da1100eb
 	cmp      r0, #0                   ; 0206B048 000050e3
 	beq      .loc_0206B060            ; 0206B04C 0300000a
-	bl       Thunk_0206ED94           ; 0206B050 4f0f00eb
+	bl       GameGetContext           ; 0206B050 4f0f00eb
 	ldrb     r0, [r0, #0x62f]         ; 0206B054 2f06d0e5
 	cmp      r0, #0                   ; 0206B058 000050e3
 	bne      .loc_0206B090            ; 0206B05C 0b00001a
@@ -2270,14 +2270,14 @@ Sub_0206AFC4::
 	bl       Sub_0206F3AC             ; 0206B060 d11000eb
 	cmp      r0, #0                   ; 0206B064 000050e3
 	beq      .loc_0206B084            ; 0206B068 0500000a
-	bl       Thunk_0206ED94           ; 0206B06C 480f00eb
+	bl       GameGetContext           ; 0206B06C 480f00eb
 	ldr      r0, [r0, #0x554]         ; 0206B070 540590e5
 	mov      r1, #1                   ; 0206B074 0110a0e3
 	bl       Sub_020649DC             ; 0206B078 57e6ffeb
 	cmp      r0, #0                   ; 0206B07C 000050e3
 	bne      .loc_0206B090            ; 0206B080 0200001a
 .loc_0206B084:
-	bl       Sub_0206EE94             ; 0206B084 820f00eb
+	bl       GameGetContextField50    ; 0206B084 820f00eb
 	cmp      r0, #1                   ; 0206B088 010050e3
 	ble      Timer_0206B098           ; 0206B08C 010000da
 .loc_0206B090:
@@ -2288,11 +2288,11 @@ Sub_0206AFC4::
 Timer_0206B098::
 ; General logic (not yet identified)
 ; arm at 0x0206B098, 0x24 bytes, class: timer
-; calls: Timer_0206EDA4, Sub_0206AC9C
+; calls: GameSetScene, Sub_0206AC9C
 ; called from 1 known site(s)
 	.arm
 	mov      r0, #3                   ; 0206B098 0300a0e3
-	bl       Timer_0206EDA4           ; 0206B09C 400f00eb
+	bl       GameSetScene             ; 0206B09C 400f00eb
 	mov      r0, #0                   ; 0206B0A0 0000a0e3
 	bl       Sub_0206AC9C             ; 0206B0A4 fcfeffeb
 	mov      r4, r0                   ; 0206B0A8 0040a0e1
@@ -2306,7 +2306,7 @@ Timer_0206B098::
 Sub_0206B0BC::
 ; General logic (not yet identified)
 ; arm at 0x0206B0BC, 0x2C0 bytes
-; calls: Thunk_0206ED94, Sub_020311AC
+; calls: GameGetContext, Sub_020311AC
 ; called from 4 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 0206B0BC 78402de9
@@ -2472,15 +2472,15 @@ Sub_0206B0BC::
 	.word    0xE5C0462A          ; 0206B33C
 	.word    0xEB000EBD          ; 0206B340
 .loc_0206B344:
-	bl       Thunk_0206ED94           ; 0206B344 920e00eb
+	bl       GameGetContext           ; 0206B344 920e00eb
 	ldr      r0, [r0, #0x5e0]         ; 0206B348 e00590e5
 	cmp      r0, #0                   ; 0206B34C 000050e3
 	addeq    sp, sp, #0xc             ; 0206B350 0cd08d02
 	popeq    {r3, r4, r5, r6, pc}     ; 0206B354 7880bd08
-	bl       Thunk_0206ED94           ; 0206B358 8d0e00eb
+	bl       GameGetContext           ; 0206B358 8d0e00eb
 	ldr      r0, [r0, #0x5e0]         ; 0206B35C e00590e5
 	bl       Sub_020311AC             ; 0206B360 9117ffeb
-	bl       Thunk_0206ED94           ; 0206B364 8a0e00eb
+	bl       GameGetContext           ; 0206B364 8a0e00eb
 	mov      r2, #0                   ; 0206B368 0020a0e3
 	str      r2, [r0, #0x5f0]         ; 0206B36C f02580e5
 	str      r2, [r0, #0x5f4]         ; 0206B370 f42580e5
@@ -2491,11 +2491,11 @@ Sub_0206B0BC::
 Sub_0206B37C::
 ; General logic (not yet identified)
 ; arm at 0x0206B37C, 0x2C bytes
-; calls: Thunk_0206ED94, Sub_0206F7B4, Sub_0206B458, Sub_0206B3A8
+; calls: GameGetContext, Sub_0206F7B4, Sub_0206B458, Sub_0206B3A8
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0206B37C 08402de9
-	bl       Thunk_0206ED94           ; 0206B380 830e00eb
+	bl       GameGetContext           ; 0206B380 830e00eb
 	mov      r1, #0                   ; 0206B384 0010a0e3
 	strb     r1, [r0, #0x5f9]         ; 0206B388 f915c0e5
 	bl       Sub_0206F7B4             ; 0206B38C 081100eb
@@ -2511,35 +2511,35 @@ Sub_0206B37C::
 Sub_0206B3A8::
 ; General logic (not yet identified)
 ; arm at 0x0206B3A8, 0xB0 bytes
-; calls: Thunk_0206ED94, Sub_0206F3AC, Sub_0206EF54, Sub_0206F394, Sub_0206EE94, Sub_0206EEA4, Sub_0206F204, Sub_02064CA4 ...
+; calls: GameGetContext, Sub_0206F3AC, Sub_0206EF54, Sub_0206F394, GameGetContextField50, Sub_0206EEA4, Sub_0206F204, Sub_02064CA4 ...
 ; called from 2 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0206B3A8 10402de9
-	bl       Thunk_0206ED94           ; 0206B3AC 780e00eb
+	bl       GameGetContext           ; 0206B3AC 780e00eb
 	ldrb     r0, [r0, #0x14]          ; 0206B3B0 1400d0e5
 	cmp      r0, #2                   ; 0206B3B4 020050e3
 	bne      .loc_0206B3E0            ; 0206B3B8 0800001a
 	bl       Sub_0206F3AC             ; 0206B3BC fa0f00eb
 	cmp      r0, #0                   ; 0206B3C0 000050e3
 	popeq    {r4, pc}                 ; 0206B3C4 1080bd08
-	bl       Thunk_0206ED94           ; 0206B3C8 710e00eb
+	bl       GameGetContext           ; 0206B3C8 710e00eb
 	add      r0, r0, #0x154           ; 0206B3CC 550f80e2
 	add      r0, r0, #0x400           ; 0206B3D0 010b80e2
 	bl       Sub_0206EF54             ; 0206B3D4 de0e00eb
 	bl       Sub_0206F394             ; 0206B3D8 ed0f00eb
 	pop      {r4, pc}                 ; 0206B3DC 1080bde8
 .loc_0206B3E0:
-	bl       Sub_0206EE94             ; 0206B3E0 ab0e00eb
+	bl       GameGetContextField50    ; 0206B3E0 ab0e00eb
 	cmp      r0, #1                   ; 0206B3E4 010050e3
 	bne      .loc_0206B404            ; 0206B3E8 0500001a
-	bl       Thunk_0206ED94           ; 0206B3EC 680e00eb
+	bl       GameGetContext           ; 0206B3EC 680e00eb
 	add      r0, r0, #0x154           ; 0206B3F0 550f80e2
 	add      r0, r0, #0x400           ; 0206B3F4 010b80e2
 	bl       Sub_0206EEA4             ; 0206B3F8 a90e00eb
 	bl       Sub_0206F394             ; 0206B3FC e40f00eb
 	pop      {r4, pc}                 ; 0206B400 1080bde8
 .loc_0206B404:
-	bl       Thunk_0206ED94           ; 0206B404 620e00eb
+	bl       GameGetContext           ; 0206B404 620e00eb
 	add      r4, r0, #0x17c           ; 0206B408 5f4f80e2
 	ldr      r0, [r0, #0x57c]         ; 0206B40C 7c0590e5
 	cmp      r0, #0                   ; 0206B410 000050e3
@@ -2567,12 +2567,12 @@ Sub_0206B3A8::
 Sub_0206B458::
 ; General logic (not yet identified)
 ; arm at 0x0206B458, 0x18 bytes
-; calls: Sub_0206B3A8, Thunk_0206ED94
+; calls: Sub_0206B3A8, GameGetContext
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0206B458 08402de9
 	bl       Sub_0206B3A8             ; 0206B45C d1ffffeb
-	bl       Thunk_0206ED94           ; 0206B460 4b0e00eb
+	bl       GameGetContext           ; 0206B460 4b0e00eb
 	mov      r1, #0                   ; 0206B464 0010a0e3
 	strb     r1, [r0, #0x62f]         ; 0206B468 2f16c0e5
 	pop      {r3, pc}                 ; 0206B46C 0880bde8
@@ -2581,69 +2581,69 @@ Sub_0206B458::
 Sub_0206B470::
 ; General logic (not yet identified)
 ; arm at 0x0206B470, 0xEC bytes
-; calls: Thunk_0206ED94, Timer_0206EDA4, Sub_0206F4CC, Sub_0206EE94, OsGetTick, Sub_0204C144, Sub_0206B580
+; calls: GameGetContext, GameSetScene, Sub_0206F4CC, GameGetContextField50, OsGetTick, Sub_0204C144, Sub_0206B580
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0206B470 70402de9
 	mov      r4, #0                   ; 0206B474 0040a0e3
-	bl       Thunk_0206ED94           ; 0206B478 450e00eb
+	bl       GameGetContext           ; 0206B478 450e00eb
 	ldr      r0, [r0, #0x5a4]         ; 0206B47C a40590e5
 	cmp      r0, #0                   ; 0206B480 000050e3
 	bne      .loc_0206B498            ; 0206B484 0300001a
-	bl       Thunk_0206ED94           ; 0206B488 410e00eb
+	bl       GameGetContext           ; 0206B488 410e00eb
 	ldr      r0, [r0, #0x5a8]         ; 0206B48C a80590e5
 	cmp      r0, #0xf                 ; 0206B490 0f0050e3
 	bne      .loc_0206B4C0            ; 0206B494 0900001a
 .loc_0206B498:
-	bl       Thunk_0206ED94           ; 0206B498 3d0e00eb
+	bl       GameGetContext           ; 0206B498 3d0e00eb
 	mov      r4, #0                   ; 0206B49C 0040a0e3
 	strb     r4, [r0, #0x18]          ; 0206B4A0 1840c0e5
-	bl       Thunk_0206ED94           ; 0206B4A4 3a0e00eb
+	bl       GameGetContext           ; 0206B4A4 3a0e00eb
 	str      r4, [r0, #0x5dc]         ; 0206B4A8 dc4580e5
 	mov      r0, #1                   ; 0206B4AC 0100a0e3
-	bl       Timer_0206EDA4           ; 0206B4B0 3b0e00eb
+	bl       GameSetScene             ; 0206B4B0 3b0e00eb
 	bl       Sub_0206F4CC             ; 0206B4B4 041000eb
 	mov      r0, r4                   ; 0206B4B8 0400a0e1
 	pop      {r4, r5, r6, pc}         ; 0206B4BC 7080bde8
 .loc_0206B4C0:
-	bl       Thunk_0206ED94           ; 0206B4C0 330e00eb
+	bl       GameGetContext           ; 0206B4C0 330e00eb
 	strb     r4, [r0, #0x18]          ; 0206B4C4 1840c0e5
-	bl       Thunk_0206ED94           ; 0206B4C8 310e00eb
+	bl       GameGetContext           ; 0206B4C8 310e00eb
 	str      r4, [r0, #0x5dc]         ; 0206B4CC dc4580e5
-	bl       Thunk_0206ED94           ; 0206B4D0 2f0e00eb
+	bl       GameGetContext           ; 0206B4D0 2f0e00eb
 	ldrb     r0, [r0, #0xd]           ; 0206B4D4 0d00d0e5
 	cmp      r0, #0                   ; 0206B4D8 000050e3
 	bne      .loc_0206B504            ; 0206B4DC 0800001a
-	bl       Sub_0206EE94             ; 0206B4E0 6b0e00eb
+	bl       GameGetContextField50    ; 0206B4E0 6b0e00eb
 	cmp      r0, #1                   ; 0206B4E4 010050e3
 	bne      .loc_0206B504            ; 0206B4E8 0500001a
 	bl       OsGetTick                ; 0206B4EC 526dfeeb
 	mov      r5, r0                   ; 0206B4F0 0050a0e1
 	mov      r6, r1                   ; 0206B4F4 0160a0e1
-	bl       Thunk_0206ED94           ; 0206B4F8 250e00eb
+	bl       GameGetContext           ; 0206B4F8 250e00eb
 	str      r5, [r0, #0x7a0]         ; 0206B4FC a05780e5
 	str      r6, [r0, #0x7a4]         ; 0206B500 a46780e5
 .loc_0206B504:
-	bl       Thunk_0206ED94           ; 0206B504 220e00eb
+	bl       GameGetContext           ; 0206B504 220e00eb
 	ldr      r0, [r0, #0x10]          ; 0206B508 100090e5
 	bl       Sub_0204C144             ; 0206B50C 0c83ffeb
-	bl       Thunk_0206ED94           ; 0206B510 1f0e00eb
+	bl       GameGetContext           ; 0206B510 1f0e00eb
 	ldrb     r0, [r0, #0x14]          ; 0206B514 1400d0e5
 	cmp      r0, #2                   ; 0206B518 020050e3
 	bne      .loc_0206B534            ; 0206B51C 0400001a
-	bl       Thunk_0206ED94           ; 0206B520 1b0e00eb
+	bl       GameGetContext           ; 0206B520 1b0e00eb
 	mov      r5, r0                   ; 0206B524 0050a0e1
-	bl       Thunk_0206ED94           ; 0206B528 190e00eb
+	bl       GameGetContext           ; 0206B528 190e00eb
 	ldr      r0, [r0, #0x554]         ; 0206B52C 540590e5
 	str      r0, [r5, #0x680]         ; 0206B530 800685e5
 .loc_0206B534:
 	mov      r0, #0x13                ; 0206B534 1300a0e3
-	bl       Timer_0206EDA4           ; 0206B538 190e00eb
-	bl       Thunk_0206ED94           ; 0206B53C 140e00eb
+	bl       GameSetScene             ; 0206B538 190e00eb
+	bl       GameGetContext           ; 0206B53C 140e00eb
 	mov      r1, #0                   ; 0206B540 0010a0e3
 	str      r1, [r0, #0x650]         ; 0206B544 501680e5
 	mov      r6, #1                   ; 0206B548 0160a0e3
-	bl       Sub_0206EE94             ; 0206B54C 500e00eb
+	bl       GameGetContextField50    ; 0206B54C 500e00eb
 	cmp      r0, #1                   ; 0206B550 010050e3
 	ble      Sub_0206B580             ; 0206B554 090000da
 	mov      r5, #2                   ; 0206B558 0250a0e3
@@ -2652,7 +2652,7 @@ Sub_0206B470::
 Sub_0206B55C::
 ; General logic (not yet identified)
 ; arm at 0x0206B55C, 0x24 bytes
-; calls: Sub_0206F1D4, Sub_0206BED0, Sub_0206EE94, Sub_0206B55C
+; calls: Sub_0206F1D4, Sub_0206BED0, GameGetContextField50, Sub_0206B55C
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 0206B55C 0600a0e1
@@ -2661,7 +2661,7 @@ Sub_0206B55C::
 	mov      r1, r5                   ; 0206B568 0510a0e1
 	bl       Sub_0206BED0             ; 0206B56C 570200eb
 	add      r6, r6, #1               ; 0206B570 016086e2
-	bl       Sub_0206EE94             ; 0206B574 460e00eb
+	bl       GameGetContextField50    ; 0206B574 460e00eb
 	cmp      r6, r0                   ; 0206B578 000056e1
 	blt      Sub_0206B55C             ; 0206B57C f6ffffba
 
@@ -2669,14 +2669,14 @@ Sub_0206B55C::
 Sub_0206B580::
 ; General logic (not yet identified)
 ; arm at 0x0206B580, 0x28 bytes
-; calls: Thunk_0206ED94, Sub_0206BED0
+; calls: GameGetContext, Sub_0206BED0
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206B580 030e00eb
+	bl       GameGetContext           ; 0206B580 030e00eb
 	ldrb     r0, [r0, #0x56a]         ; 0206B584 6a05d0e5
 	mov      r1, #2                   ; 0206B588 0210a0e3
 	bl       Sub_0206BED0             ; 0206B58C 4f0200eb
-	bl       Thunk_0206ED94           ; 0206B590 ff0d00eb
+	bl       GameGetContext           ; 0206B590 ff0d00eb
 	ldrb     r0, [r0, #0x14]          ; 0206B594 1400d0e5
 	cmp      r0, #2                   ; 0206B598 020050e3
 	movne    r4, #1                   ; 0206B59C 0140a013
@@ -2687,13 +2687,13 @@ Sub_0206B580::
 Sub_0206B5A8::
 ; General logic (not yet identified)
 ; arm at 0x0206B5A8, 0x17C bytes
-; calls: Thunk_0206ED94, Thunk_0206F7D0, Timer_0206EDA4, Sub_0206F1D4, Sub_0206B470, Sub_02068D94, Sub_0206A80C
+; calls: GameGetContext, GameGetContextField50_0206F7D0, GameSetScene, Sub_0206F1D4, Sub_0206B470, Sub_02068D94, Sub_0206A80C
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206B5A8 f8402de9
 	sub      sp, sp, #0x70            ; 0206B5AC 70d04de2
 	mov      r4, #0                   ; 0206B5B0 0040a0e3
-	bl       Thunk_0206ED94           ; 0206B5B4 f60d00eb
+	bl       GameGetContext           ; 0206B5B4 f60d00eb
 	add      r0, r0, #0x154           ; 0206B5B8 550f80e2
 	add      r6, sp, #8               ; 0206B5BC 08608de2
 	add      r7, r0, #0x400           ; 0206B5C0 017b80e2
@@ -2704,22 +2704,22 @@ Sub_0206B5A8::
 	stm      r6!, {r0, r1, r2, r3}    ; 0206B5D4 0f00a6e8
 	ldm      r7, {r0, r1}             ; 0206B5D8 030097e8
 	stm      r6, {r0, r1}             ; 0206B5DC 030086e8
-	bl       Thunk_0206ED94           ; 0206B5E0 eb0d00eb
+	bl       GameGetContext           ; 0206B5E0 eb0d00eb
 	mov      r6, r0                   ; 0206B5E4 0060a0e1
-	bl       Thunk_0206F7D0           ; 0206B5E8 781000eb
+	bl       GameGetContextField50_0206F7D0 ; 0206B5E8 781000eb
 	ldrb     r1, [r6, #0x620]         ; 0206B5EC 2016d6e5
 	sub      r0, r0, #1               ; 0206B5F0 010040e2
 	cmp      r1, r0                   ; 0206B5F4 000051e1
 	bge      .loc_0206B670            ; 0206B5F8 1c0000aa
-	bl       Thunk_0206F7D0           ; 0206B5FC 731000eb
+	bl       GameGetContextField50_0206F7D0 ; 0206B5FC 731000eb
 	mov      r6, r0                   ; 0206B600 0060a0e1
-	bl       Thunk_0206ED94           ; 0206B604 e20d00eb
+	bl       GameGetContext           ; 0206B604 e20d00eb
 	ldrb     r1, [r0, #0x620]         ; 0206B608 2016d0e5
 	sub      r2, r6, #1               ; 0206B60C 012046e2
 	mov      r0, #0x10                ; 0206B610 1000a0e3
 	sub      r1, r2, r1               ; 0206B614 011042e0
 	and      r6, r1, #0xff            ; 0206B618 ff6001e2
-	bl       Timer_0206EDA4           ; 0206B61C e00d00eb
+	bl       GameSetScene             ; 0206B61C e00d00eb
 	mov      r0, r6                   ; 0206B620 0600a0e1
 	bl       Sub_0206F1D4             ; 0206B624 ea0e00eb
 	ldr      r1, [r0]                 ; 0206B628 001090e5
@@ -2741,13 +2741,13 @@ Sub_0206B5A8::
 	str      r0, [sp, #0x50]          ; 0206B668 50008de5
 	b        .loc_0206B684            ; 0206B66C 040000ea
 .loc_0206B670:
-	bl       Thunk_0206ED94           ; 0206B670 c70d00eb
+	bl       GameGetContext           ; 0206B670 c70d00eb
 	strb     r4, [r0, #0x620]         ; 0206B674 2046c0e5
 	bl       Sub_0206B470             ; 0206B678 7cffffeb
 	add      sp, sp, #0x70            ; 0206B67C 70d08de2
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206B680 f880bde8
 .loc_0206B684:
-	bl       Thunk_0206ED94           ; 0206B684 c20d00eb
+	bl       GameGetContext           ; 0206B684 c20d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B688 1c0690e5
 	cmp      r0, #0x13                ; 0206B68C 130050e3
 	beq      .loc_0206B718            ; 0206B690 2000000a
@@ -2782,7 +2782,7 @@ Sub_0206B5A8::
 	addne    sp, sp, #0x70            ; 0206B704 70d08d12
 	movne    r0, r4                   ; 0206B708 0400a011
 	popne    {r3, r4, r5, r6, r7, pc} ; 0206B70C f880bd18
-	bl       Thunk_0206ED94           ; 0206B710 9f0d00eb
+	bl       GameGetContext           ; 0206B710 9f0d00eb
 	strb     r4, [r0, #0x6d9]         ; 0206B714 d946c0e5
 .loc_0206B718:
 	mov      r0, #0                   ; 0206B718 0000a0e3
@@ -2793,15 +2793,15 @@ Sub_0206B5A8::
 Sub_0206B724::
 ; General logic (not yet identified)
 ; arm at 0x0206B724, 0x1A0 bytes
-; calls: Thunk_0206ED94, Sub_0206B8C4, Sub_0206496C, Format_0204B110, Sub_0204719C, Sub_0206ADD0, Sub_0206A80C, Sub_0206B974
+; calls: GameGetContext, Sub_0206B8C4, Sub_0206496C, Format_0204B110, Sub_0204719C, Sub_0206ADD0, Sub_0206A80C, Sub_0206B974
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0206B724 38402de9
 	mov      r4, #0                   ; 0206B728 0040a0e3
-	bl       Thunk_0206ED94           ; 0206B72C 980d00eb
+	bl       GameGetContext           ; 0206B72C 980d00eb
 	mov      r5, r4                   ; 0206B730 0450a0e1
 	str      r5, [r0, #0x680]         ; 0206B734 805680e5
-	bl       Thunk_0206ED94           ; 0206B738 950d00eb
+	bl       GameGetContext           ; 0206B738 950d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B73C 1c0690e5
 	cmp      r0, #0x16                ; 0206B740 160050e3
 	bne      .loc_0206B750            ; 0206B744 0100001a
@@ -2811,29 +2811,29 @@ Sub_0206B724::
 	bl       Sub_0206496C             ; 0206B750 85e4ffeb
 	cmp      r0, #0                   ; 0206B754 000050e3
 	movne    r5, #1                   ; 0206B758 0150a013
-	bl       Thunk_0206ED94           ; 0206B75C 8c0d00eb
+	bl       GameGetContext           ; 0206B75C 8c0d00eb
 	mov      r1, #1                   ; 0206B760 0110a0e3
 	strb     r1, [r0, #0x62a]         ; 0206B764 2a16c0e5
-	bl       Thunk_0206ED94           ; 0206B768 890d00eb
+	bl       GameGetContext           ; 0206B768 890d00eb
 	ldrb     r0, [r0, #0x14]          ; 0206B76C 1400d0e5
 	cmp      r0, #3                   ; 0206B770 030050e3
 	bne      .loc_0206B7E0            ; 0206B774 1900001a
-	bl       Thunk_0206ED94           ; 0206B778 850d00eb
+	bl       GameGetContext           ; 0206B778 850d00eb
 	ldr      r0, [r0, #0x618]         ; 0206B77C 180690e5
 	cmp      r0, #0                   ; 0206B780 000050e3
 	beq      .loc_0206B79C            ; 0206B784 0400000a
-	bl       Thunk_0206ED94           ; 0206B788 810d00eb
+	bl       GameGetContext           ; 0206B788 810d00eb
 	ldr      r0, [r0, #0x618]         ; 0206B78C 180690e5
 	bl       Format_0204B110          ; 0206B790 5e7effeb
-	bl       Thunk_0206ED94           ; 0206B794 7e0d00eb
+	bl       GameGetContext           ; 0206B794 7e0d00eb
 	str      r4, [r0, #0x618]         ; 0206B798 184680e5
 .loc_0206B79C:
-	bl       Thunk_0206ED94           ; 0206B79C 7c0d00eb
+	bl       GameGetContext           ; 0206B79C 7c0d00eb
 	mov      r1, #1                   ; 0206B7A0 0110a0e3
 	strb     r1, [r0, #0x62a]         ; 0206B7A4 2a16c0e5
 	cmp      r5, #0                   ; 0206B7A8 000055e3
 	beq      .loc_0206B7C4            ; 0206B7AC 0400000a
-	bl       Thunk_0206ED94           ; 0206B7B0 770d00eb
+	bl       GameGetContext           ; 0206B7B0 770d00eb
 	ldr      r0, [r0, #4]             ; 0206B7B4 040090e5
 	ldr      r0, [r0]                 ; 0206B7B8 000090e5
 	bl       Sub_0204719C             ; 0206B7BC 766effeb
@@ -2848,32 +2848,32 @@ Sub_0206B724::
 	bl       Sub_0206B8C4             ; 0206B7D8 390000eb
 	pop      {r3, r4, r5, pc}         ; 0206B7DC 3880bde8
 .loc_0206B7E0:
-	bl       Thunk_0206ED94           ; 0206B7E0 6b0d00eb
+	bl       GameGetContext           ; 0206B7E0 6b0d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B7E4 1c0690e5
 	cmp      r0, #3                   ; 0206B7E8 030050e3
 	beq      .loc_0206B840            ; 0206B7EC 1300000a
-	bl       Thunk_0206ED94           ; 0206B7F0 670d00eb
+	bl       GameGetContext           ; 0206B7F0 670d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B7F4 1c0690e5
 	cmp      r0, #4                   ; 0206B7F8 040050e3
 	beq      .loc_0206B840            ; 0206B7FC 0f00000a
-	bl       Thunk_0206ED94           ; 0206B800 630d00eb
+	bl       GameGetContext           ; 0206B800 630d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B804 1c0690e5
 	cmp      r0, #5                   ; 0206B808 050050e3
 	beq      .loc_0206B840            ; 0206B80C 0b00000a
-	bl       Thunk_0206ED94           ; 0206B810 5f0d00eb
+	bl       GameGetContext           ; 0206B810 5f0d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B814 1c0690e5
 	cmp      r0, #6                   ; 0206B818 060050e3
 	beq      .loc_0206B840            ; 0206B81C 0700000a
-	bl       Thunk_0206ED94           ; 0206B820 5b0d00eb
+	bl       GameGetContext           ; 0206B820 5b0d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B824 1c0690e5
 	cmp      r0, #0xe                 ; 0206B828 0e0050e3
 	beq      .loc_0206B840            ; 0206B82C 0300000a
-	bl       Thunk_0206ED94           ; 0206B830 570d00eb
+	bl       GameGetContext           ; 0206B830 570d00eb
 	ldr      r0, [r0, #0x61c]         ; 0206B834 1c0690e5
 	cmp      r0, #0xf                 ; 0206B838 0f0050e3
 	bne      .loc_0206B874            ; 0206B83C 0c00001a
 .loc_0206B840:
-	bl       Thunk_0206ED94           ; 0206B840 530d00eb
+	bl       GameGetContext           ; 0206B840 530d00eb
 	ldr      r0, [r0, #0x67c]         ; 0206B844 7c0690e5
 	cmp      r0, #0                   ; 0206B848 000050e3
 	beq      .loc_0206B864            ; 0206B84C 0400000a
@@ -2888,22 +2888,22 @@ Sub_0206B724::
 	cmp      r0, #0                   ; 0206B86C 000050e3
 	popne    {r3, r4, r5, pc}         ; 0206B870 3880bd18
 .loc_0206B874:
-	bl       Thunk_0206ED94           ; 0206B874 460d00eb
+	bl       GameGetContext           ; 0206B874 460d00eb
 	ldr      r0, [r0, #0x618]         ; 0206B878 180690e5
 	cmp      r0, #0                   ; 0206B87C 000050e3
 	beq      .loc_0206B898            ; 0206B880 0400000a
-	bl       Thunk_0206ED94           ; 0206B884 420d00eb
+	bl       GameGetContext           ; 0206B884 420d00eb
 	ldr      r0, [r0, #0x618]         ; 0206B888 180690e5
 	bl       Format_0204B110          ; 0206B88C 1f7effeb
-	bl       Thunk_0206ED94           ; 0206B890 3f0d00eb
+	bl       GameGetContext           ; 0206B890 3f0d00eb
 	str      r4, [r0, #0x618]         ; 0206B894 184680e5
 .loc_0206B898:
 	cmp      r5, #0                   ; 0206B898 000055e3
 	beq      .loc_0206B8BC            ; 0206B89C 0600000a
-	bl       Thunk_0206ED94           ; 0206B8A0 3b0d00eb
+	bl       GameGetContext           ; 0206B8A0 3b0d00eb
 	mov      r1, #1                   ; 0206B8A4 0110a0e3
 	strb     r1, [r0, #0x62a]         ; 0206B8A8 2a16c0e5
-	bl       Thunk_0206ED94           ; 0206B8AC 380d00eb
+	bl       GameGetContext           ; 0206B8AC 380d00eb
 	ldr      r0, [r0, #4]             ; 0206B8B0 040090e5
 	ldr      r0, [r0]                 ; 0206B8B4 000090e5
 	bl       Sub_0204719C             ; 0206B8B8 376effeb
@@ -2915,7 +2915,7 @@ Sub_0206B724::
 Sub_0206B8C4::
 ; General logic (not yet identified)
 ; arm at 0x0206B8C4, 0xB0 bytes
-; calls: Sub_020680A0, Sub_0206CB94, Sub_02068554, Thunk_0206ED94, Sub_02061FE0
+; calls: Sub_020680A0, Sub_0206CB94, Sub_02068554, GameGetContext, Sub_02061FE0
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206B8C4 f8402de9
@@ -2928,27 +2928,27 @@ Sub_0206B8C4::
 	addne    sp, sp, #8               ; 0206B8E0 08d08d12
 	popne    {r3, r4, r5, r6, r7, pc} ; 0206B8E4 f880bd18
 	bl       Sub_02068554             ; 0206B8E8 19f3ffeb
-	bl       Thunk_0206ED94           ; 0206B8EC 280d00eb
+	bl       GameGetContext           ; 0206B8EC 280d00eb
 	ldr      r0, [r0, #0x680]         ; 0206B8F0 800690e5
 	cmp      r0, #0                   ; 0206B8F4 000050e3
 	bne      .loc_0206B90C            ; 0206B8F8 0300001a
-	bl       Thunk_0206ED94           ; 0206B8FC 240d00eb
+	bl       GameGetContext           ; 0206B8FC 240d00eb
 	ldrb     r0, [r0, #0x14]          ; 0206B900 1400d0e5
 	cmp      r0, #2                   ; 0206B904 020050e3
 	movne    r6, #0                   ; 0206B908 0060a013
 .loc_0206B90C:
-	bl       Thunk_0206ED94           ; 0206B90C 200d00eb
+	bl       GameGetContext           ; 0206B90C 200d00eb
 	ldr      r0, [r0, #0x680]         ; 0206B910 800690e5
 	mov      r7, #1                   ; 0206B914 0170a0e3
 	cmp      r0, #0                   ; 0206B918 000050e3
 	movne    r7, #0                   ; 0206B91C 0070a013
-	bl       Thunk_0206ED94           ; 0206B920 1b0d00eb
+	bl       GameGetContext           ; 0206B920 1b0d00eb
 	mov      r5, r0                   ; 0206B924 0050a0e1
-	bl       Thunk_0206ED94           ; 0206B928 190d00eb
+	bl       GameGetContext           ; 0206B928 190d00eb
 	ldr      r0, [r0, #0x680]         ; 0206B92C 800690e5
 	bl       Sub_02061FE0             ; 0206B930 aad9ffeb
 	mov      r4, r0                   ; 0206B934 0040a0e1
-	bl       Thunk_0206ED94           ; 0206B938 150d00eb
+	bl       GameGetContext           ; 0206B938 150d00eb
 	str      r4, [sp]                 ; 0206B93C 00408de5
 	ldr      r0, [r0, #0x774]         ; 0206B940 740790e5
 	mov      r4, #0                   ; 0206B944 0040a0e3
@@ -2959,7 +2959,7 @@ Sub_0206B8C4::
 	mov      r0, r4                   ; 0206B958 0400a0e1
 	mov      r1, #1                   ; 0206B95C 0110a0e3
 	blx      ip                       ; 0206B960 3cff2fe1
-	bl       Thunk_0206ED94           ; 0206B964 0a0d00eb
+	bl       GameGetContext           ; 0206B964 0a0d00eb
 	strb     r4, [r0, #0x62a]         ; 0206B968 2a46c0e5
 	add      sp, sp, #8               ; 0206B96C 08d08de2
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206B970 f880bde8
@@ -2968,7 +2968,7 @@ Sub_0206B8C4::
 Sub_0206B974::
 ; General logic (not yet identified)
 ; arm at 0x0206B974, 0xB0 bytes
-; calls: Thunk_0206ED94, Sub_02068D94, Sub_0206F394
+; calls: GameGetContext, Sub_02068D94, Sub_0206F394
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 0206B974 78402de9
@@ -2976,26 +2976,26 @@ Sub_0206B974::
 	mov      r4, #0                   ; 0206B97C 0040a0e3
 	str      r4, [sp, #8]             ; 0206B980 08408de5
 	mov      r6, r4                   ; 0206B984 0460a0e1
-	bl       Thunk_0206ED94           ; 0206B988 010d00eb
+	bl       GameGetContext           ; 0206B988 010d00eb
 	ldrb     r0, [r0, #0x18]          ; 0206B98C 1800d0e5
 	cmp      r0, #0                   ; 0206B990 000050e3
 	beq      .loc_0206BA18            ; 0206B994 1f00000a
-	bl       Thunk_0206ED94           ; 0206B998 fd0c00eb
+	bl       GameGetContext           ; 0206B998 fd0c00eb
 	ldr      r0, [r0, #0x5dc]         ; 0206B99C dc0590e5
 	cmp      r0, #0                   ; 0206B9A0 000050e3
 	beq      .loc_0206BA18            ; 0206B9A4 1b00000a
-	bl       Thunk_0206ED94           ; 0206B9A8 f90c00eb
+	bl       GameGetContext           ; 0206B9A8 f90c00eb
 	mov      r5, r0                   ; 0206B9AC 0050a0e1
-	bl       Thunk_0206ED94           ; 0206B9B0 f70c00eb
+	bl       GameGetContext           ; 0206B9B0 f70c00eb
 	ldr      r1, [r5, #0x5dc]         ; 0206B9B4 dc1595e5
 	ldr      r0, [r0, #0x678]         ; 0206B9B8 780690e5
 	cmp      r1, r0                   ; 0206B9BC 000051e1
 	beq      .loc_0206BA18            ; 0206B9C0 1400000a
-	bl       Thunk_0206ED94           ; 0206B9C4 f20c00eb
+	bl       GameGetContext           ; 0206B9C4 f20c00eb
 	mov      r6, r0                   ; 0206B9C8 0060a0e1
-	bl       Thunk_0206ED94           ; 0206B9CC f00c00eb
+	bl       GameGetContext           ; 0206B9CC f00c00eb
 	mov      r5, r0                   ; 0206B9D0 0050a0e1
-	bl       Thunk_0206ED94           ; 0206B9D4 ee0c00eb
+	bl       GameGetContext           ; 0206B9D4 ee0c00eb
 	add      r2, sp, #8               ; 0206B9D8 08208de2
 	mov      r1, #1                   ; 0206B9DC 0110a0e3
 	str      r2, [sp]                 ; 0206B9E0 00208de5
@@ -3007,9 +3007,9 @@ Sub_0206B974::
 	mov      r0, #0xc                 ; 0206B9F8 0c00a0e3
 	bl       Sub_02068D94             ; 0206B9FC e4f4ffeb
 	mov      r6, r0                   ; 0206BA00 0060a0e1
-	bl       Thunk_0206ED94           ; 0206BA04 e20c00eb
+	bl       GameGetContext           ; 0206BA04 e20c00eb
 	strb     r4, [r0, #0x18]          ; 0206BA08 1840c0e5
-	bl       Thunk_0206ED94           ; 0206BA0C e00c00eb
+	bl       GameGetContext           ; 0206BA0C e00c00eb
 	str      r4, [r0, #0x5dc]         ; 0206BA10 dc4580e5
 	bl       Sub_0206F394             ; 0206BA14 5e0e00eb
 .loc_0206BA18:
@@ -3021,7 +3021,7 @@ Sub_0206B974::
 Sub_0206BA24::
 ; General logic (not yet identified)
 ; arm at 0x0206BA24, 0x1FC bytes
-; calls: Sub_0206B8C4, Sub_0206821C, Thunk_0206ED94, Sub_02061FE0, Sub_0206EDDC, Timer_0206EDA4, Sub_02068604, Sub_0206CC08
+; calls: Sub_0206B8C4, Sub_0206821C, GameGetContext, Sub_02061FE0, Sub_0206EDDC, GameSetScene, Sub_02068604, Sub_0206CC08
 ; called from 6 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0206BA24 f0412de9
@@ -3034,27 +3034,27 @@ Sub_0206BA24::
 	pop      {r4, r5, r6, r7, r8, pc} ; 0206BA40 f081bde8
 .loc_0206BA44:
 	bl       Sub_0206821C             ; 0206BA44 f4f1ffeb
-	bl       Thunk_0206ED94           ; 0206BA48 d10c00eb
+	bl       GameGetContext           ; 0206BA48 d10c00eb
 	ldrb     r0, [r0, #0x15]          ; 0206BA4C 1500d0e5
 	cmp      r0, #2                   ; 0206BA50 020050e3
 	beq      .loc_0206BA68            ; 0206BA54 0300000a
-	bl       Thunk_0206ED94           ; 0206BA58 cd0c00eb
+	bl       GameGetContext           ; 0206BA58 cd0c00eb
 	ldrb     r0, [r0, #0x15]          ; 0206BA5C 1500d0e5
 	cmp      r0, #3                   ; 0206BA60 030050e3
 	bne      .loc_0206BAC4            ; 0206BA64 1600001a
 .loc_0206BA68:
-	bl       Thunk_0206ED94           ; 0206BA68 c90c00eb
+	bl       GameGetContext           ; 0206BA68 c90c00eb
 	ldr      r0, [r0, #0x680]         ; 0206BA6C 800690e5
 	mov      r6, #1                   ; 0206BA70 0160a0e3
 	cmp      r0, #0                   ; 0206BA74 000050e3
 	movne    r6, #0                   ; 0206BA78 0060a013
-	bl       Thunk_0206ED94           ; 0206BA7C c40c00eb
+	bl       GameGetContext           ; 0206BA7C c40c00eb
 	mov      r5, r0                   ; 0206BA80 0050a0e1
-	bl       Thunk_0206ED94           ; 0206BA84 c20c00eb
+	bl       GameGetContext           ; 0206BA84 c20c00eb
 	ldr      r0, [r0, #0x680]         ; 0206BA88 800690e5
 	bl       Sub_02061FE0             ; 0206BA8C 53d9ffeb
 	mov      r4, r0                   ; 0206BA90 0040a0e1
-	bl       Thunk_0206ED94           ; 0206BA94 be0c00eb
+	bl       GameGetContext           ; 0206BA94 be0c00eb
 	str      r4, [sp]                 ; 0206BA98 00408de5
 	ldr      r1, [r0, #0x774]         ; 0206BA9C 741790e5
 	mov      r0, #0                   ; 0206BAA0 0000a0e3
@@ -3067,26 +3067,26 @@ Sub_0206BA24::
 	add      sp, sp, #8               ; 0206BABC 08d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 0206BAC0 f081bde8
 .loc_0206BAC4:
-	bl       Thunk_0206ED94           ; 0206BAC4 b20c00eb
+	bl       GameGetContext           ; 0206BAC4 b20c00eb
 	ldrb     r0, [r0, #0x15]          ; 0206BAC8 1500d0e5
 	cmp      r0, #0                   ; 0206BACC 000050e3
 	bne      .loc_0206BB6C            ; 0206BAD0 2500001a
-	bl       Thunk_0206ED94           ; 0206BAD4 ae0c00eb
+	bl       GameGetContext           ; 0206BAD4 ae0c00eb
 	ldrb     r0, [r0, #0xd]           ; 0206BAD8 0d00d0e5
 	cmp      r0, #0                   ; 0206BADC 000050e3
 	beq      .loc_0206BB38            ; 0206BAE0 1400000a
-	bl       Thunk_0206ED94           ; 0206BAE4 aa0c00eb
+	bl       GameGetContext           ; 0206BAE4 aa0c00eb
 	ldr      r0, [r0, #0x680]         ; 0206BAE8 800690e5
 	mov      r7, #1                   ; 0206BAEC 0170a0e3
 	cmp      r0, #0                   ; 0206BAF0 000050e3
 	movne    r7, r5                   ; 0206BAF4 0570a011
-	bl       Thunk_0206ED94           ; 0206BAF8 a50c00eb
+	bl       GameGetContext           ; 0206BAF8 a50c00eb
 	mov      r6, r0                   ; 0206BAFC 0060a0e1
-	bl       Thunk_0206ED94           ; 0206BB00 a30c00eb
+	bl       GameGetContext           ; 0206BB00 a30c00eb
 	ldr      r0, [r0, #0x680]         ; 0206BB04 800690e5
 	bl       Sub_02061FE0             ; 0206BB08 34d9ffeb
 	mov      r5, r0                   ; 0206BB0C 0050a0e1
-	bl       Thunk_0206ED94           ; 0206BB10 9f0c00eb
+	bl       GameGetContext           ; 0206BB10 9f0c00eb
 	str      r5, [sp]                 ; 0206BB14 00508de5
 	ldr      r1, [r0, #0x774]         ; 0206BB18 741790e5
 	mov      r0, #0                   ; 0206BB1C 0000a0e3
@@ -3103,35 +3103,35 @@ Sub_0206BA24::
 	mov      r0, #0                   ; 0206BB44 0000a0e3
 	bl       Sub_0206EDDC             ; 0206BB48 a30c00eb
 	mov      r0, #0x16                ; 0206BB4C 1600a0e3
-	bl       Timer_0206EDA4           ; 0206BB50 930c00eb
-	bl       Thunk_0206ED94           ; 0206BB54 8e0c00eb
+	bl       GameSetScene             ; 0206BB50 930c00eb
+	bl       GameGetContext           ; 0206BB54 8e0c00eb
 	ldr      r0, [r0, #0x678]         ; 0206BB58 780690e5
 	bl       Sub_02068604             ; 0206BB5C a8f2ffeb
 	bl       Sub_0206CC08             ; 0206BB60 280400eb
 	add      sp, sp, #8               ; 0206BB64 08d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 0206BB68 f081bde8
 .loc_0206BB6C:
-	bl       Thunk_0206ED94           ; 0206BB6C 880c00eb
+	bl       GameGetContext           ; 0206BB6C 880c00eb
 	ldrb     r0, [r0, #0x15]          ; 0206BB70 1500d0e5
 	cmp      r0, #1                   ; 0206BB74 010050e3
 	addne    sp, sp, #8               ; 0206BB78 08d08d12
 	popne    {r4, r5, r6, r7, r8, pc} ; 0206BB7C f081bd18
-	bl       Thunk_0206ED94           ; 0206BB80 830c00eb
+	bl       GameGetContext           ; 0206BB80 830c00eb
 	ldrb     r0, [r0, #0xd]           ; 0206BB84 0d00d0e5
 	cmp      r0, #0                   ; 0206BB88 000050e3
 	beq      .loc_0206BBE4            ; 0206BB8C 1400000a
-	bl       Thunk_0206ED94           ; 0206BB90 7f0c00eb
+	bl       GameGetContext           ; 0206BB90 7f0c00eb
 	ldr      r0, [r0, #0x680]         ; 0206BB94 800690e5
 	mov      r8, #1                   ; 0206BB98 0180a0e3
 	cmp      r0, #0                   ; 0206BB9C 000050e3
 	movne    r8, r5                   ; 0206BBA0 0580a011
-	bl       Thunk_0206ED94           ; 0206BBA4 7a0c00eb
+	bl       GameGetContext           ; 0206BBA4 7a0c00eb
 	mov      r7, r0                   ; 0206BBA8 0070a0e1
-	bl       Thunk_0206ED94           ; 0206BBAC 780c00eb
+	bl       GameGetContext           ; 0206BBAC 780c00eb
 	ldr      r0, [r0, #0x680]         ; 0206BBB0 800690e5
 	bl       Sub_02061FE0             ; 0206BBB4 09d9ffeb
 	mov      r6, r0                   ; 0206BBB8 0060a0e1
-	bl       Thunk_0206ED94           ; 0206BBBC 740c00eb
+	bl       GameGetContext           ; 0206BBBC 740c00eb
 	str      r6, [sp]                 ; 0206BBC0 00608de5
 	ldr      r1, [r0, #0x774]         ; 0206BBC4 741790e5
 	mov      r0, #0                   ; 0206BBC8 0000a0e3
@@ -3147,11 +3147,11 @@ Sub_0206BA24::
 	popne    {r4, r5, r6, r7, r8, pc} ; 0206BBEC f081bd18
 	mov      r0, r5                   ; 0206BBF0 0500a0e1
 	bl       Sub_0206EDDC             ; 0206BBF4 780c00eb
-	bl       Thunk_0206ED94           ; 0206BBF8 650c00eb
+	bl       GameGetContext           ; 0206BBF8 650c00eb
 	str      r5, [r0, #0x798]         ; 0206BBFC 985780e5
 	mov      r0, #0x16                ; 0206BC00 1600a0e3
-	bl       Timer_0206EDA4           ; 0206BC04 660c00eb
-	bl       Thunk_0206ED94           ; 0206BC08 610c00eb
+	bl       GameSetScene             ; 0206BC04 660c00eb
+	bl       GameGetContext           ; 0206BC08 610c00eb
 	ldr      r0, [r0, #0x678]         ; 0206BC0C 780690e5
 	bl       Sub_02068604             ; 0206BC10 7bf2ffeb
 	bl       Sub_0206CC08             ; 0206BC14 fb0300eb
@@ -3162,15 +3162,15 @@ Sub_0206BA24::
 Sub_0206BC20::
 ; General logic (not yet identified)
 ; arm at 0x0206BC20, 0x34 bytes
-; calls: Thunk_0206ED94, Sub_0206BCE8, Sub_0206BA24
+; calls: GameGetContext, Sub_0206BCE8, Sub_0206BA24
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0206BC20 08402de9
-	bl       Thunk_0206ED94           ; 0206BC24 5a0c00eb
+	bl       GameGetContext           ; 0206BC24 5a0c00eb
 	ldrb     r0, [r0, #0x15]          ; 0206BC28 1500d0e5
 	cmp      r0, #2                   ; 0206BC2C 020050e3
 	popeq    {r3, pc}                 ; 0206BC30 0880bd08
-	bl       Thunk_0206ED94           ; 0206BC34 560c00eb
+	bl       GameGetContext           ; 0206BC34 560c00eb
 	ldrb     r0, [r0, #0x15]          ; 0206BC38 1500d0e5
 	cmp      r0, #3                   ; 0206BC3C 030050e3
 	popeq    {r3, pc}                 ; 0206BC40 0880bd08
@@ -3183,16 +3183,16 @@ Sub_0206BC20::
 Sub_0206BC54::
 ; General logic (not yet identified)
 ; arm at 0x0206BC54, 0x30 bytes
-; calls: Thunk_0206ED94, Sub_0206BA24
+; calls: GameGetContext, Sub_0206BA24
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0206BC54 10402de9
-	bl       Thunk_0206ED94           ; 0206BC58 4d0c00eb
+	bl       GameGetContext           ; 0206BC58 4d0c00eb
 	mov      r4, #0                   ; 0206BC5C 0040a0e3
 	strb     r4, [r0, #0x18]          ; 0206BC60 1840c0e5
-	bl       Thunk_0206ED94           ; 0206BC64 4a0c00eb
+	bl       GameGetContext           ; 0206BC64 4a0c00eb
 	str      r4, [r0, #0x5dc]         ; 0206BC68 dc4580e5
-	bl       Thunk_0206ED94           ; 0206BC6C 480c00eb
+	bl       GameGetContext           ; 0206BC6C 480c00eb
 	strb     r4, [r0, #0x629]         ; 0206BC70 2946c0e5
 	mov      r0, #1                   ; 0206BC74 0100a0e3
 	bl       Sub_0206BA24             ; 0206BC78 69ffffeb
@@ -3203,12 +3203,12 @@ Sub_0206BC54::
 Sub_0206BC84::
 ; General logic (not yet identified)
 ; arm at 0x0206BC84, 0x64 bytes
-; calls: Thunk_0206ED94, Sub_020649DC, Thunk_0204717C, Sub_0206F0AC
+; calls: GameGetContext, Sub_020649DC, Thunk_0204717C, Sub_0206F0AC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206BC84 f8402de9
 	mov      r7, r0                   ; 0206BC88 0070a0e1
-	bl       Thunk_0206ED94           ; 0206BC8C 400c00eb
+	bl       GameGetContext           ; 0206BC8C 400c00eb
 	mov      r5, #0                   ; 0206BC90 0050a0e3
 	str      r7, [r0, #0x680]         ; 0206BC94 807680e5
 	mov      r0, r7                   ; 0206BC98 0700a0e1
@@ -3216,12 +3216,12 @@ Sub_0206BC84::
 	bl       Sub_020649DC             ; 0206BCA0 4de3ffeb
 	movs     r4, r0                   ; 0206BCA4 0040b0e1
 	beq      .loc_0206BCD4            ; 0206BCA8 0900000a
-	bl       Thunk_0206ED94           ; 0206BCAC 380c00eb
+	bl       GameGetContext           ; 0206BCAC 380c00eb
 	mov      r6, #1                   ; 0206BCB0 0160a0e3
 	strb     r6, [r0, #0x629]         ; 0206BCB4 2966c0e5
 	ldr      r0, [r4]                 ; 0206BCB8 000094e5
 	bl       Thunk_0204717C           ; 0206BCBC 2e6dffeb
-	bl       Thunk_0206ED94           ; 0206BCC0 330c00eb
+	bl       GameGetContext           ; 0206BCC0 330c00eb
 	strb     r5, [r0, #0x629]         ; 0206BCC4 2956c0e5
 	mov      r0, r7                   ; 0206BCC8 0700a0e1
 	bl       Sub_0206F0AC             ; 0206BCCC f60c00eb
@@ -3238,18 +3238,18 @@ Sub_0206BC84::
 Sub_0206BCE8::
 ; General logic (not yet identified)
 ; arm at 0x0206BCE8, 0x30 bytes
-; calls: Thunk_0206ED94, Sub_0204719C
+; calls: GameGetContext, Sub_0204719C
 ; called from 3 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0206BCE8 08402de9
-	bl       Thunk_0206ED94           ; 0206BCEC 280c00eb
+	bl       GameGetContext           ; 0206BCEC 280c00eb
 	mov      r1, #1                   ; 0206BCF0 0110a0e3
 	strb     r1, [r0, #0x629]         ; 0206BCF4 2916c0e5
-	bl       Thunk_0206ED94           ; 0206BCF8 250c00eb
+	bl       GameGetContext           ; 0206BCF8 250c00eb
 	ldr      r0, [r0, #4]             ; 0206BCFC 040090e5
 	ldr      r0, [r0]                 ; 0206BD00 000090e5
 	bl       Sub_0204719C             ; 0206BD04 246dffeb
-	bl       Thunk_0206ED94           ; 0206BD08 210c00eb
+	bl       GameGetContext           ; 0206BD08 210c00eb
 	mov      r1, #0                   ; 0206BD0C 0010a0e3
 	strb     r1, [r0, #0x629]         ; 0206BD10 2916c0e5
 	pop      {r3, pc}                 ; 0206BD14 0880bde8
@@ -3258,7 +3258,7 @@ Sub_0206BCE8::
 Sub_0206BD18::
 ; General logic (not yet identified)
 ; arm at 0x0206BD18, 0x38 bytes
-; calls: Sub_0206EE94, Sub_0206BD8C
+; calls: GameGetContextField50, Sub_0206BD8C
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0206BD18 f04f2de9
@@ -3269,7 +3269,7 @@ Sub_0206BD18::
 	mov      r7, r6                   ; 0206BD2C 0670a0e1
 	str      r6, [sp, #8]             ; 0206BD30 08608de5
 	mov      r8, sb                   ; 0206BD34 0980a0e1
-	bl       Sub_0206EE94             ; 0206BD38 550c00eb
+	bl       GameGetContextField50    ; 0206BD38 550c00eb
 	cmp      r0, #1                   ; 0206BD3C 010050e3
 	ble      Sub_0206BD8C             ; 0206BD40 110000da
 	mov      r5, sb                   ; 0206BD44 0950a0e1
@@ -3280,7 +3280,7 @@ Sub_0206BD18::
 Sub_0206BD50::
 ; General logic (not yet identified)
 ; arm at 0x0206BD50, 0x3C bytes
-; calls: Sub_0206F1D4, Sub_0206EE94, Sub_0206BD50
+; calls: Sub_0206F1D4, GameGetContextField50, Sub_0206BD50
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r8                   ; 0206BD50 0800a0e1
@@ -3296,7 +3296,7 @@ Sub_0206BD50::
 	addeq    r6, r6, #1               ; 0206BD78 01608602
 .loc_0206BD7C:
 	add      r8, r8, #1               ; 0206BD7C 018088e2
-	bl       Sub_0206EE94             ; 0206BD80 430c00eb
+	bl       GameGetContextField50    ; 0206BD80 430c00eb
 	cmp      r8, r0                   ; 0206BD84 000058e1
 	blt      Sub_0206BD50             ; 0206BD88 f0ffffba
 
@@ -3304,13 +3304,13 @@ Sub_0206BD50::
 Sub_0206BD8C::
 ; General logic (not yet identified)
 ; arm at 0x0206BD8C, 0x54 bytes
-; calls: Sub_0206F3AC, Thunk_0206ED94, Sub_0206BE5C
+; calls: Sub_0206F3AC, GameGetContext, Sub_0206BE5C
 ; called from 1 known site(s)
 	.arm
 	bl       Sub_0206F3AC             ; 0206BD8C 860d00eb
 	cmp      r0, #0                   ; 0206BD90 000050e3
 	beq      .loc_0206BDCC            ; 0206BD94 0c00000a
-	bl       Thunk_0206ED94           ; 0206BD98 fd0b00eb
+	bl       GameGetContext           ; 0206BD98 fd0b00eb
 	add      r0, r0, #0x154           ; 0206BD9C 550f80e2
 	ldrb     r1, [r0, #0x416]         ; 0206BDA0 1614d0e5
 	mov      r2, #1                   ; 0206BDA4 0120a0e3
@@ -3334,7 +3334,7 @@ Sub_0206BD8C::
 Sub_0206BDE0::
 ; General logic (not yet identified)
 ; arm at 0x0206BDE0, 0x7C bytes
-; calls: Sub_0206F204, Sub_0206F3AC, Thunk_0206ED94, Sub_02068D94, Sub_0206A80C, Sub_0206BDE0
+; calls: Sub_0206F204, Sub_0206F3AC, GameGetContext, Sub_02068D94, Sub_0206A80C, Sub_0206BDE0
 ; called from 1 known site(s)
 	.arm
 	ldr      r8, [r4, sl, lsl #2]     ; 0206BDE0 0a8194e7
@@ -3346,11 +3346,11 @@ Sub_0206BDE0::
 	beq      .loc_0206BE20            ; 0206BDF8 0800000a
 	cmp      r5, #0                   ; 0206BDFC 000055e3
 	bne      .loc_0206BE20            ; 0206BE00 0600001a
-	bl       Thunk_0206ED94           ; 0206BE04 e20b00eb
+	bl       GameGetContext           ; 0206BE04 e20b00eb
 	ldr      r0, [r0, #0x554]         ; 0206BE08 540590e5
 	cmp      r8, r0                   ; 0206BE0C 000058e1
 	bne      .loc_0206BE20            ; 0206BE10 0200001a
-	bl       Thunk_0206ED94           ; 0206BE14 de0b00eb
+	bl       GameGetContext           ; 0206BE14 de0b00eb
 	add      r0, r0, #0x154           ; 0206BE18 550f80e2
 	add      r5, r0, #0x400           ; 0206BE1C 015b80e2
 .loc_0206BE20:
@@ -3375,17 +3375,17 @@ Sub_0206BDE0::
 Sub_0206BE5C::
 ; General logic (not yet identified)
 ; arm at 0x0206BE5C, 0x3C bytes
-; calls: Thunk_0206ED94, Sub_02064CA4, Sub_0206F394, Sub_0206BEBC
+; calls: GameGetContext, Sub_02064CA4, Sub_0206F394, Sub_0206BEBC
 ; called from 1 known site(s)
 	.arm
 	mov      r4, #0                   ; 0206BE5C 0040a0e3
-	bl       Thunk_0206ED94           ; 0206BE60 cb0b00eb
+	bl       GameGetContext           ; 0206BE60 cb0b00eb
 	mov      r1, #1                   ; 0206BE64 0110a0e3
 	strb     r1, [r0, #0x629]         ; 0206BE68 2916c0e5
 	ldr      r0, [sp, #8]             ; 0206BE6C 08009de5
 	cmp      r0, #0                   ; 0206BE70 000050e3
 	beq      .loc_0206BE88            ; 0206BE74 0300000a
-	bl       Thunk_0206ED94           ; 0206BE78 c50b00eb
+	bl       GameGetContext           ; 0206BE78 c50b00eb
 	ldrb     r0, [r0, #0x56a]         ; 0206BE7C 6a05d0e5
 	bl       Sub_02064CA4             ; 0206BE80 87e3ffeb
 	bl       Sub_0206F394             ; 0206BE84 420d00eb
@@ -3417,10 +3417,10 @@ Sub_0206BE98::
 Sub_0206BEBC::
 ; General logic (not yet identified)
 ; arm at 0x0206BEBC, 0x14 bytes
-; calls: Thunk_0206ED94
+; calls: GameGetContext
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206BEBC b40b00eb
+	bl       GameGetContext           ; 0206BEBC b40b00eb
 	strb     r4, [r0, #0x629]         ; 0206BEC0 2946c0e5
 	mov      r0, sb                   ; 0206BEC4 0900a0e1
 	add      sp, sp, #0x10c           ; 0206BEC8 43df8de2
@@ -3430,7 +3430,7 @@ Sub_0206BEBC::
 Sub_0206BED0::
 ; Uses multiply instructions
 ; arm at 0x0206BED0, 0x19C bytes
-; calls: Sub_0206F3AC, Thunk_0206ED94, Thunk_020612F4, Sub_0206F7B4, Sub_0206EE94, Timer_0206C0E4
+; calls: Sub_0206F3AC, GameGetContext, Thunk_020612F4, Sub_0206F7B4, GameGetContextField50, Timer_0206C0E4
 ; called from 7 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0206BED0 f84f2de9
@@ -3451,7 +3451,7 @@ Sub_0206BED0::
 	bl       Sub_0206F3AC             ; 0206BF08 270d00eb
 	cmp      r0, #0                   ; 0206BF0C 000050e3
 	beq      .loc_0206BF2C            ; 0206BF10 0500000a
-	bl       Thunk_0206ED94           ; 0206BF14 9e0b00eb
+	bl       GameGetContext           ; 0206BF14 9e0b00eb
 	ldrb     r0, [r0, #0x56a]         ; 0206BF18 6a05d0e5
 	cmp      sl, r0                   ; 0206BF1C 00005ae1
 	moveq    r0, #1                   ; 0206BF20 0100a003
@@ -3466,7 +3466,7 @@ Sub_0206BED0::
 	addeq    sp, sp, #8               ; 0206BF40 08d08d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0206BF44 f88fbd08
 	str      r4, [r6]                 ; 0206BF48 004086e5
-	bl       Thunk_0206ED94           ; 0206BF4C 900b00eb
+	bl       GameGetContext           ; 0206BF4C 900b00eb
 	add      r1, r0, #0x154           ; 0206BF50 551f80e2
 	add      r1, r1, #0x400           ; 0206BF54 011b81e2
 	ldrb     r5, [r1, #0x17]          ; 0206BF58 1750d1e5
@@ -3490,11 +3490,11 @@ Sub_0206BED0::
 	str      r0, [r6, #0x18]          ; 0206BFA0 180086e5
 	b        .loc_0206C114            ; 0206BFA4 5a0000ea
 .loc_0206BFA8:
-	bl       Thunk_0206ED94           ; 0206BFA8 790b00eb
+	bl       GameGetContext           ; 0206BFA8 790b00eb
 	add      r0, r0, #0x600           ; 0206BFAC 060c80e2
 	ldrh     r0, [r0, #0x30]          ; 0206BFB0 b003d0e1
 	strb     r0, [r6]                 ; 0206BFB4 0000c6e5
-	bl       Thunk_0206ED94           ; 0206BFB8 750b00eb
+	bl       GameGetContext           ; 0206BFB8 750b00eb
 	add      r0, r0, #0x600           ; 0206BFBC 060c80e2
 	ldrh     r0, [r0, #0x30]          ; 0206BFC0 b003d0e1
 	asr      r0, r0, #8               ; 0206BFC4 4004a0e1
@@ -3504,7 +3504,7 @@ Sub_0206BED0::
 	bl       Sub_0206F3AC             ; 0206BFD0 f50c00eb
 	cmp      r0, #0                   ; 0206BFD4 000050e3
 	beq      .loc_0206C0F4            ; 0206BFD8 4500000a
-	bl       Thunk_0206ED94           ; 0206BFDC 6c0b00eb
+	bl       GameGetContext           ; 0206BFDC 6c0b00eb
 	ldrb     r0, [r0, #0x56a]         ; 0206BFE0 6a05d0e5
 	cmp      sl, r0                   ; 0206BFE4 00005ae1
 	bne      .loc_0206C0F4            ; 0206BFE8 4100001a
@@ -3512,7 +3512,7 @@ Sub_0206BED0::
 	cmp      r0, #0                   ; 0206BFF0 000050e3
 	movne    r8, r4                   ; 0206BFF4 0480a011
 	bne      .loc_0206C004            ; 0206BFF8 0100001a
-	bl       Sub_0206EE94             ; 0206BFFC a40b00eb
+	bl       GameGetContextField50    ; 0206BFFC a40b00eb
 	sub      r8, r0, #1               ; 0206C000 018040e2
 .loc_0206C004:
 	cmp      r8, #0                   ; 0206C004 000058e3
@@ -3521,7 +3521,7 @@ Sub_0206BED0::
 	strb     r4, [r6, #1]             ; 0206C010 0140c6e5
 	strb     r4, [r6, #2]             ; 0206C014 0240c6e5
 	strb     r4, [r6, #3]             ; 0206C018 0340c6e5
-	bl       Thunk_0206ED94           ; 0206C01C 5c0b00eb
+	bl       GameGetContext           ; 0206C01C 5c0b00eb
 	ldr      r0, [r0, #0x7c8]         ; 0206C020 c80790e5
 	mov      fp, #8                   ; 0206C024 08b0a0e3
 	b        .loc_0206C110            ; 0206C028 380000ea
@@ -3585,10 +3585,10 @@ Sub_0206C06C::
 Timer_0206C0E4::
 ; General logic (not yet identified)
 ; arm at 0x0206C0E4, 0x80 bytes, class: timer
-; calls: Thunk_0206ED94, Sub_0206FCD4, Sub_02061338, OsGetTick
+; calls: GameGetContext, Sub_0206FCD4, Sub_02061338, OsGetTick
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206C0E4 2a0b00eb
+	bl       GameGetContext           ; 0206C0E4 2a0b00eb
 	ldr      r0, [r0, #0x7c8]         ; 0206C0E8 c80790e5
 	str      r0, [r6, r7, lsl #2]     ; 0206C0EC 070186e7
 	b        .loc_0206C114            ; 0206C0F0 070000ea
@@ -3598,7 +3598,7 @@ Timer_0206C0E4::
 	strb     r4, [r6, #2]             ; 0206C0FC 0240c6e5
 	strb     r4, [r6, #3]             ; 0206C100 0340c6e5
 	mov      fp, #8                   ; 0206C104 08b0a0e3
-	bl       Thunk_0206ED94           ; 0206C108 210b00eb
+	bl       GameGetContext           ; 0206C108 210b00eb
 	ldr      r0, [r0, #0x7c8]         ; 0206C10C c80790e5
 .loc_0206C110:
 	str      r0, [r6, #4]             ; 0206C110 040086e5
@@ -3619,7 +3619,7 @@ Timer_0206C0E4::
 	bl       OsGetTick                ; 0206C144 3c6afeeb
 	mov      r4, r0                   ; 0206C148 0040a0e1
 	mov      r5, r1                   ; 0206C14C 0150a0e1
-	bl       Thunk_0206ED94           ; 0206C150 0f0b00eb
+	bl       GameGetContext           ; 0206C150 0f0b00eb
 	str      r4, [r0, #0x658]         ; 0206C154 584680e5
 	str      r5, [r0, #0x65c]         ; 0206C158 5c5680e5
 	add      sp, sp, #8               ; 0206C15C 08d08de2
@@ -3629,24 +3629,24 @@ Timer_0206C0E4::
 Sub_0206C164::
 ; General logic (not yet identified)
 ; arm at 0x0206C164, 0x170 bytes
-; calls: Thunk_0206ED94, OsGetTick, Thunk_02023F00, Sub_0206C384, Sub_0206EE94, Sub_0206F1B0, Sub_0206AF8C, Sub_0206C2D4 ...
+; calls: GameGetContext, OsGetTick, Thunk_02023F00, Sub_0206C384, GameGetContextField50, Sub_0206F1B0, Sub_0206AF8C, Sub_0206C2D4 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206C164 f8402de9
 	mov      r4, #1                   ; 0206C168 0140a0e3
-	bl       Thunk_0206ED94           ; 0206C16C 080b00eb
+	bl       GameGetContext           ; 0206C16C 080b00eb
 	ldr      r0, [r0, #0x61c]         ; 0206C170 1c0690e5
 	cmp      r0, #8                   ; 0206C174 080050e3
 	beq      .loc_0206C1AC            ; 0206C178 0b00000a
-	bl       Thunk_0206ED94           ; 0206C17C 040b00eb
+	bl       GameGetContext           ; 0206C17C 040b00eb
 	ldr      r0, [r0, #0x61c]         ; 0206C180 1c0690e5
 	cmp      r0, #0x13                ; 0206C184 130050e3
 	beq      .loc_0206C1AC            ; 0206C188 0700000a
-	bl       Thunk_0206ED94           ; 0206C18C 000b00eb
+	bl       GameGetContext           ; 0206C18C 000b00eb
 	ldr      r0, [r0, #0x61c]         ; 0206C190 1c0690e5
 	cmp      r0, #0x17                ; 0206C194 170050e3
 	beq      .loc_0206C1AC            ; 0206C198 0300000a
-	bl       Thunk_0206ED94           ; 0206C19C fc0a00eb
+	bl       GameGetContext           ; 0206C19C fc0a00eb
 	ldr      r0, [r0, #0x61c]         ; 0206C1A0 1c0690e5
 	cmp      r0, #0x14                ; 0206C1A4 140050e3
 	bne      .loc_0206C1F4            ; 0206C1A8 1100001a
@@ -3654,7 +3654,7 @@ Sub_0206C164::
 	bl       OsGetTick                ; 0206C1AC 226afeeb
 	mov      r5, r0                   ; 0206C1B0 0050a0e1
 	mov      r7, r1                   ; 0206C1B4 0170a0e1
-	bl       Thunk_0206ED94           ; 0206C1B8 f50a00eb
+	bl       GameGetContext           ; 0206C1B8 f50a00eb
 	ldr      r2, [r0, #0x658]         ; 0206C1BC 582690e5
 	mov      r6, #0                   ; 0206C1C0 0060a0e3
 	subs     r5, r5, r2               ; 0206C1C4 025055e0
@@ -3673,7 +3673,7 @@ Sub_0206C164::
 	mov      r0, r4                   ; 0206C1F4 0400a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206C1F8 f880bde8
 .loc_0206C1FC:
-	bl       Thunk_0206ED94           ; 0206C1FC e40a00eb
+	bl       GameGetContext           ; 0206C1FC e40a00eb
 	ldr      r0, [r0, #0x61c]         ; 0206C200 1c0690e5
 	cmp      r0, #8                   ; 0206C204 080050e3
 	bgt      .loc_0206C214            ; 0206C208 010000ca
@@ -3691,14 +3691,14 @@ Sub_0206C164::
 	beq      .loc_0206C34C            ; 0206C234 4400000a
 	b        Sub_0206C384             ; 0206C238 510000ea
 .loc_0206C23C:
-	bl       Thunk_0206ED94           ; 0206C23C d40a00eb
+	bl       GameGetContext           ; 0206C23C d40a00eb
 	ldr      r1, [r0, #0x674]         ; 0206C240 741690e5
 	ldr      r0, [r0, #0x670]         ; 0206C244 700690e5
 	cmp      r7, r1                   ; 0206C248 010057e1
 	cmpeq    r5, r0                   ; 0206C24C 00005501
 	bls      Sub_0206C384             ; 0206C250 4b00009a
-	bl       Sub_0206EE94             ; 0206C254 0e0b00eb
-	bl       Thunk_0206ED94           ; 0206C258 cd0a00eb
+	bl       GameGetContextField50    ; 0206C254 0e0b00eb
+	bl       GameGetContext           ; 0206C258 cd0a00eb
 	str      r6, [r0, #0x57c]         ; 0206C25C 7c6580e5
 	bl       Sub_0206F1B0             ; 0206C260 d20b00eb
 	ldr      r0, [r0]                 ; 0206C264 000090e5
@@ -3712,20 +3712,20 @@ Sub_0206C164::
 	cmp      r7, r6                   ; 0206C280 060057e1
 	cmpeq    r5, r0                   ; 0206C284 00005501
 	bls      Sub_0206C384             ; 0206C288 3d00009a
-	bl       Thunk_0206ED94           ; 0206C28C c00a00eb
+	bl       GameGetContext           ; 0206C28C c00a00eb
 	ldrb     r1, [r0, #0x62c]         ; 0206C290 2c16d0e5
 	add      r1, r1, #1               ; 0206C294 011081e2
 	strb     r1, [r0, #0x62c]         ; 0206C298 2c16c0e5
-	bl       Thunk_0206ED94           ; 0206C29C bc0a00eb
+	bl       GameGetContext           ; 0206C29C bc0a00eb
 	ldrb     r0, [r0, #0x62c]         ; 0206C2A0 2c06d0e5
 	cmp      r0, #5                   ; 0206C2A4 050050e3
 	bls      Sub_0206C2D4             ; 0206C2A8 0900009a
-	bl       Thunk_0206ED94           ; 0206C2AC b80a00eb
+	bl       GameGetContext           ; 0206C2AC b80a00eb
 	strb     r6, [r0, #0x62c]         ; 0206C2B0 2c66c0e5
 	bl       OsGetTick                ; 0206C2B4 e069feeb
 	mov      r4, r0                   ; 0206C2B8 0040a0e1
 	mov      r5, r1                   ; 0206C2BC 0150a0e1
-	bl       Thunk_0206ED94           ; 0206C2C0 b30a00eb
+	bl       GameGetContext           ; 0206C2C0 b30a00eb
 	str      r4, [r0, #0x658]         ; 0206C2C4 584680e5
 	str      r5, [r0, #0x65c]         ; 0206C2C8 5c5680e5
 	bl       Sub_0206C398             ; 0206C2CC 310000eb
@@ -3735,11 +3735,11 @@ Sub_0206C164::
 Sub_0206C2D4::
 ; General logic (not yet identified)
 ; arm at 0x0206C2D4, 0x14 bytes
-; calls: Sub_0206EE94, Sub_0206C320
+; calls: GameGetContextField50, Sub_0206C320
 ; called from 1 known site(s)
 	.arm
 	mov      r6, #1                   ; 0206C2D4 0160a0e3
-	bl       Sub_0206EE94             ; 0206C2D8 ed0a00eb
+	bl       GameGetContextField50    ; 0206C2D8 ed0a00eb
 	cmp      r0, #1                   ; 0206C2DC 010050e3
 	ble      Sub_0206C320             ; 0206C2E0 0e0000da
 	mov      r5, #2                   ; 0206C2E4 0250a0e3
@@ -3748,13 +3748,13 @@ Sub_0206C2D4::
 Sub_0206C2E8::
 ; General logic (not yet identified)
 ; arm at 0x0206C2E8, 0x38 bytes
-; calls: Sub_0206F1D4, Thunk_0206ED94, Sub_0206BED0, Sub_0206EE94, Sub_0206C2E8
+; calls: Sub_0206F1D4, GameGetContext, Sub_0206BED0, GameGetContextField50, Sub_0206C2E8
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 0206C2E8 0600a0e1
 	bl       Sub_0206F1D4             ; 0206C2EC b80b00eb
 	ldrb     r7, [r0, #0x16]          ; 0206C2F0 1670d0e5
-	bl       Thunk_0206ED94           ; 0206C2F4 a60a00eb
+	bl       GameGetContext           ; 0206C2F4 a60a00eb
 	ldr      r0, [r0, #0x650]         ; 0206C2F8 500690e5
 	tst      r0, r4, lsl r7           ; 0206C2FC 140710e1
 	bne      .loc_0206C310            ; 0206C300 0200001a
@@ -3763,7 +3763,7 @@ Sub_0206C2E8::
 	bl       Sub_0206BED0             ; 0206C30C effeffeb
 .loc_0206C310:
 	add      r6, r6, #1               ; 0206C310 016086e2
-	bl       Sub_0206EE94             ; 0206C314 de0a00eb
+	bl       GameGetContextField50    ; 0206C314 de0a00eb
 	cmp      r6, r0                   ; 0206C318 000056e1
 	blt      Sub_0206C2E8             ; 0206C31C f1ffffba
 
@@ -3771,13 +3771,13 @@ Sub_0206C2E8::
 Sub_0206C320::
 ; General logic (not yet identified)
 ; arm at 0x0206C320, 0x64 bytes
-; calls: Thunk_0206ED94, Sub_0206BED0, Sub_0206C384, Sub_0206C410, Sub_0206B0BC
+; calls: GameGetContext, Sub_0206BED0, Sub_0206C384, Sub_0206C410, Sub_0206B0BC
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206C320 9b0a00eb
+	bl       GameGetContext           ; 0206C320 9b0a00eb
 	add      r0, r0, #0x154           ; 0206C324 550f80e2
 	ldrb     r5, [r0, #0x416]         ; 0206C328 1654d0e5
-	bl       Thunk_0206ED94           ; 0206C32C 980a00eb
+	bl       GameGetContext           ; 0206C32C 980a00eb
 	ldr      r0, [r0, #0x650]         ; 0206C330 500690e5
 	tst      r0, r4, lsl r5           ; 0206C334 140510e1
 	bne      Sub_0206C384             ; 0206C338 1100001a
@@ -3793,7 +3793,7 @@ Sub_0206C320::
 	bl       Sub_0206C410             ; 0206C35C 2b0000eb
 	b        Sub_0206C384             ; 0206C360 070000ea
 .loc_0206C364:
-	bl       Thunk_0206ED94           ; 0206C364 8a0a00eb
+	bl       GameGetContext           ; 0206C364 8a0a00eb
 	add      r0, r0, #0x600           ; 0206C368 060c80e2
 	ldrh     r0, [r0, #0x30]          ; 0206C36C b003d0e1
 	cmp      r7, r0, asr #31          ; 0206C370 c00f57e1
@@ -3818,17 +3818,17 @@ Sub_0206C384::
 Sub_0206C398::
 ; General logic (not yet identified)
 ; arm at 0x0206C398, 0x78 bytes
-; calls: Thunk_0206ED94, Sub_0206BD18, Sub_0206EE94, Sub_0206F3AC, OsGetTick, Timer_0206EDA4, Sub_0206AF40
+; calls: GameGetContext, Sub_0206BD18, GameGetContextField50, Sub_0206F3AC, OsGetTick, GameSetScene, Sub_0206AF40
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0206C398 38402de9
-	bl       Thunk_0206ED94           ; 0206C39C 7c0a00eb
+	bl       GameGetContext           ; 0206C39C 7c0a00eb
 	ldr      r0, [r0, #0x650]         ; 0206C3A0 500690e5
 	bl       Sub_0206BD18             ; 0206C3A4 5bfeffeb
 	cmp      r0, #0                   ; 0206C3A8 000050e3
 	moveq    r0, #0                   ; 0206C3AC 0000a003
 	popeq    {r3, r4, r5, pc}         ; 0206C3B0 3880bd08
-	bl       Sub_0206EE94             ; 0206C3B4 b60a00eb
+	bl       GameGetContextField50    ; 0206C3B4 b60a00eb
 	cmp      r0, #1                   ; 0206C3B8 010050e3
 	bgt      .loc_0206C3CC            ; 0206C3BC 020000ca
 	bl       Sub_0206F3AC             ; 0206C3C0 f90b00eb
@@ -3838,14 +3838,14 @@ Sub_0206C398::
 	bl       OsGetTick                ; 0206C3CC 9a69feeb
 	mov      r4, r0                   ; 0206C3D0 0040a0e1
 	mov      r5, r1                   ; 0206C3D4 0150a0e1
-	bl       Thunk_0206ED94           ; 0206C3D8 6d0a00eb
+	bl       GameGetContext           ; 0206C3D8 6d0a00eb
 	str      r4, [r0, #0x658]         ; 0206C3DC 584680e5
 	str      r5, [r0, #0x65c]         ; 0206C3E0 5c5680e5
 	mov      r0, #0x17                ; 0206C3E4 1700a0e3
-	bl       Timer_0206EDA4           ; 0206C3E8 6d0a00eb
+	bl       GameSetScene             ; 0206C3E8 6d0a00eb
 	b        .loc_0206C408            ; 0206C3EC 050000ea
 .loc_0206C3F0:
-	bl       Thunk_0206ED94           ; 0206C3F0 670a00eb
+	bl       GameGetContext           ; 0206C3F0 670a00eb
 	ldr      r0, [r0, #0x680]         ; 0206C3F4 800690e5
 	bl       Sub_0206AF40             ; 0206C3F8 d0faffeb
 	cmp      r0, #0                   ; 0206C3FC 000050e3
@@ -3859,7 +3859,7 @@ Sub_0206C398::
 Sub_0206C410::
 ; General logic (not yet identified)
 ; arm at 0x0206C410, 0x24 bytes
-; calls: Sub_0206EE10, Sub_0206EE94, Timer_0206C458
+; calls: Sub_0206EE10, GameGetContextField50, Timer_0206C458
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0206C410 38402de9
@@ -3867,7 +3867,7 @@ Sub_0206C410::
 	cmp      r0, #2                   ; 0206C418 020050e3
 	popne    {r3, r4, r5, pc}         ; 0206C41C 3880bd18
 	mov      r5, #1                   ; 0206C420 0150a0e3
-	bl       Sub_0206EE94             ; 0206C424 9a0a00eb
+	bl       GameGetContextField50    ; 0206C424 9a0a00eb
 	cmp      r0, #1                   ; 0206C428 010050e3
 	ble      Timer_0206C458           ; 0206C42C 090000da
 	mov      r4, #4                   ; 0206C430 0440a0e3
@@ -3876,7 +3876,7 @@ Sub_0206C410::
 Sub_0206C434::
 ; General logic (not yet identified)
 ; arm at 0x0206C434, 0x24 bytes
-; calls: Sub_0206F1D4, Sub_0206BED0, Sub_0206EE94, Sub_0206C434
+; calls: Sub_0206F1D4, Sub_0206BED0, GameGetContextField50, Sub_0206C434
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r5                   ; 0206C434 0500a0e1
@@ -3885,7 +3885,7 @@ Sub_0206C434::
 	mov      r1, r4                   ; 0206C440 0410a0e1
 	bl       Sub_0206BED0             ; 0206C444 a1feffeb
 	add      r5, r5, #1               ; 0206C448 015085e2
-	bl       Sub_0206EE94             ; 0206C44C 900a00eb
+	bl       GameGetContextField50    ; 0206C44C 900a00eb
 	cmp      r5, r0                   ; 0206C450 000055e1
 	blt      Sub_0206C434             ; 0206C454 f6ffffba
 
@@ -3893,26 +3893,26 @@ Sub_0206C434::
 Timer_0206C458::
 ; General logic (not yet identified)
 ; arm at 0x0206C458, 0x28 bytes, class: timer
-; calls: Sub_0206F3AC, Thunk_0206ED94, Sub_0206BED0, Timer_0206EDA4
+; calls: Sub_0206F3AC, GameGetContext, Sub_0206BED0, GameSetScene
 ; called from 1 known site(s)
 	.arm
 	bl       Sub_0206F3AC             ; 0206C458 d30b00eb
 	cmp      r0, #0                   ; 0206C45C 000050e3
 	beq      .loc_0206C474            ; 0206C460 0300000a
-	bl       Thunk_0206ED94           ; 0206C464 4a0a00eb
+	bl       GameGetContext           ; 0206C464 4a0a00eb
 	ldrb     r0, [r0, #0x56a]         ; 0206C468 6a05d0e5
 	mov      r1, #4                   ; 0206C46C 0410a0e3
 	bl       Sub_0206BED0             ; 0206C470 96feffeb
 .loc_0206C474:
 	mov      r0, #0x14                ; 0206C474 1400a0e3
-	bl       Timer_0206EDA4           ; 0206C478 490a00eb
+	bl       GameSetScene             ; 0206C478 490a00eb
 	pop      {r3, r4, r5, pc}         ; 0206C47C 3880bde8
 
 
 Sub_0206C480::
 ; General logic (not yet identified)
 ; arm at 0x0206C480, 0x98 bytes
-; calls: Thunk_0206ED94, Sub_0206F204, Sub_02068D94, Sub_0206A80C, OsGetTick
+; calls: GameGetContext, Sub_0206F204, Sub_02068D94, Sub_0206A80C, OsGetTick
 ; called from 6 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 0206C480 78402de9
@@ -3922,7 +3922,7 @@ Sub_0206C480::
 	mov      r6, r0                   ; 0206C490 0060a0e1
 	movne    r4, #0                   ; 0206C494 0040a013
 	bne      .loc_0206C4AC            ; 0206C498 0300001a
-	bl       Thunk_0206ED94           ; 0206C49C 3c0a00eb
+	bl       GameGetContext           ; 0206C49C 3c0a00eb
 	ldr      r0, [r0, #0x680]         ; 0206C4A0 800690e5
 	mov      r4, #1                   ; 0206C4A4 0140a0e3
 	str      r0, [sp, #8]             ; 0206C4A8 08008de5
@@ -3948,7 +3948,7 @@ Sub_0206C480::
 	bl       OsGetTick                ; 0206C4F4 5069feeb
 	mov      r4, r0                   ; 0206C4F8 0040a0e1
 	mov      r5, r1                   ; 0206C4FC 0150a0e1
-	bl       Thunk_0206ED94           ; 0206C500 230a00eb
+	bl       GameGetContext           ; 0206C500 230a00eb
 	str      r4, [r0, #0x660]         ; 0206C504 604680e5
 	str      r5, [r0, #0x664]         ; 0206C508 645680e5
 	mov      r0, #1                   ; 0206C50C 0100a0e3
@@ -3959,7 +3959,7 @@ Sub_0206C480::
 Sub_0206C518::
 ; General logic (not yet identified)
 ; arm at 0x0206C518, 0x168 bytes
-; calls: Sub_02064794, Thunk_0206ED94, Timer_0206EDA4, Sub_0206F394, Sub_0206C480, OsGetTick, Thunk_02023F00, Sub_0206C680
+; calls: Sub_02064794, GameGetContext, GameSetScene, Sub_0206F394, Sub_0206C480, OsGetTick, Thunk_02023F00, Sub_0206C680
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0206C518 f8432de9
@@ -3979,19 +3979,19 @@ Sub_0206C518::
 	beq      .loc_0206C734            ; 0206C550 7700000a
 	b        .loc_0206C74C            ; 0206C554 7c0000ea
 .loc_0206C558:
-	bl       Thunk_0206ED94           ; 0206C558 0d0a00eb
+	bl       GameGetContext           ; 0206C558 0d0a00eb
 	ldr      r0, [r0, #0x61c]         ; 0206C55C 1c0690e5
 	cmp      r0, #7                   ; 0206C560 070050e3
 	beq      .loc_0206C594            ; 0206C564 0a00000a
 	mov      r0, #7                   ; 0206C568 0700a0e3
-	bl       Timer_0206EDA4           ; 0206C56C 0c0a00eb
-	bl       Thunk_0206ED94           ; 0206C570 070a00eb
+	bl       GameSetScene             ; 0206C56C 0c0a00eb
+	bl       GameGetContext           ; 0206C570 070a00eb
 	str      r4, [r0, #0x680]         ; 0206C574 804680e5
-	bl       Thunk_0206ED94           ; 0206C578 050a00eb
+	bl       GameGetContext           ; 0206C578 050a00eb
 	ldr      r0, [r0, #0x57c]         ; 0206C57C 7c0590e5
 	cmp      r0, #0                   ; 0206C580 000050e3
 	beq      .loc_0206C590            ; 0206C584 0100000a
-	bl       Thunk_0206ED94           ; 0206C588 010a00eb
+	bl       GameGetContext           ; 0206C588 010a00eb
 	str      r6, [r0, #0x57c]         ; 0206C58C 7c6580e5
 .loc_0206C590:
 	bl       Sub_0206F394             ; 0206C590 7f0b00eb
@@ -4004,14 +4004,14 @@ Sub_0206C518::
 	mov      r0, #0                   ; 0206C5A8 0000a0e3
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 0206C5AC f883bde8
 .loc_0206C5B0:
-	bl       Thunk_0206ED94           ; 0206C5B0 f70900eb
+	bl       GameGetContext           ; 0206C5B0 f70900eb
 	ldr      r0, [r0, #0x61c]         ; 0206C5B4 1c0690e5
 	cmp      r0, #0x11                ; 0206C5B8 110050e3
 	bne      .loc_0206C718            ; 0206C5BC 5500001a
 	bl       OsGetTick                ; 0206C5C0 1d69feeb
 	mov      r5, r0                   ; 0206C5C4 0050a0e1
 	mov      r7, r1                   ; 0206C5C8 0170a0e1
-	bl       Thunk_0206ED94           ; 0206C5CC f00900eb
+	bl       GameGetContext           ; 0206C5CC f00900eb
 	ldr      r2, [r0, #0x660]         ; 0206C5D0 602690e5
 	ldr      r1, [r0, #0x664]         ; 0206C5D4 641690e5
 	subs     r2, r5, r2               ; 0206C5D8 022055e0
@@ -4030,7 +4030,7 @@ Sub_0206C518::
 	cmpeq    r2, #0x12c               ; 0206C60C 4b0f5203
 	mov      sb, #0x12c               ; 0206C610 4b9fa0e3
 	bls      Sub_0206C680             ; 0206C614 1900009a
-	bl       Thunk_0206ED94           ; 0206C618 dd0900eb
+	bl       GameGetContext           ; 0206C618 dd0900eb
 	ldr      r2, [r0, #0x660]         ; 0206C61C 602690e5
 	ldr      r3, [r0, #0x664]         ; 0206C620 643690e5
 	subs     r5, r5, r2               ; 0206C624 025055e0
@@ -4047,13 +4047,13 @@ Sub_0206C518::
 	sub      r2, r6, #1               ; 0206C650 012046e2
 	adds     r5, r3, r0               ; 0206C654 005093e0
 	adc      r4, r2, r1, lsr #1       ; 0206C658 a140a2e0
-	bl       Thunk_0206ED94           ; 0206C65C cc0900eb
+	bl       GameGetContext           ; 0206C65C cc0900eb
 	add      r0, r0, #0x600           ; 0206C660 060c80e2
 	ldrh     r0, [r0, #0x32]          ; 0206C664 b203d0e1
 	cmp      r4, r0, asr #31          ; 0206C668 c00f54e1
 	cmpeq    r5, r0                   ; 0206C66C 00005501
 	bls      Sub_0206C680             ; 0206C670 0200009a
-	bl       Thunk_0206ED94           ; 0206C674 c60900eb
+	bl       GameGetContext           ; 0206C674 c60900eb
 	add      r0, r0, #0x600           ; 0206C678 060c80e2
 	strh     r5, [r0, #0x32]          ; 0206C67C b253c0e1
 
@@ -4061,7 +4061,7 @@ Sub_0206C518::
 Sub_0206C680::
 ; General logic (not yet identified)
 ; arm at 0x0206C680, 0x5C bytes
-; calls: Sub_0206CAF0, Thunk_0206ED94, Sub_0206CB08, Sub_0206EE94, Timer_0206C70C
+; calls: Sub_0206CAF0, GameGetContext, Sub_0206CB08, GameGetContextField50, Timer_0206C70C
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r8                   ; 0206C680 0800a0e1
@@ -4070,7 +4070,7 @@ Sub_0206C680::
 	mov      r4, r0                   ; 0206C68C 0040a0e1
 	cmp      r4, #0xff                ; 0206C690 ff0054e3
 	beq      .loc_0206C6AC            ; 0206C694 0400000a
-	bl       Thunk_0206ED94           ; 0206C698 bd0900eb
+	bl       GameGetContext           ; 0206C698 bd0900eb
 	ldr      r2, [r0, #0x654]         ; 0206C69C 542690e5
 	mov      r1, #1                   ; 0206C6A0 0110a0e3
 	orr      r1, r2, r1, lsl r4       ; 0206C6A4 111482e1
@@ -4080,11 +4080,11 @@ Sub_0206C680::
 	mov      r0, r5                   ; 0206C6B0 0500a0e1
 	bl       Sub_0206CB08             ; 0206C6B4 130100eb
 	mov      r4, r0                   ; 0206C6B8 0040a0e1
-	bl       Thunk_0206ED94           ; 0206C6BC b40900eb
+	bl       GameGetContext           ; 0206C6BC b40900eb
 	ldr      r0, [r0, #0x654]         ; 0206C6C0 540690e5
 	cmp      r4, r0                   ; 0206C6C4 000054e1
 	bne      .loc_0206C74C            ; 0206C6C8 1f00001a
-	bl       Sub_0206EE94             ; 0206C6CC f00900eb
+	bl       GameGetContextField50    ; 0206C6CC f00900eb
 	cmp      r0, #1                   ; 0206C6D0 010050e3
 	ble      Timer_0206C70C           ; 0206C6D4 0c0000da
 	mov      r4, #0xf                 ; 0206C6D8 0f40a0e3
@@ -4093,7 +4093,7 @@ Sub_0206C680::
 Sub_0206C6DC::
 ; General logic (not yet identified)
 ; arm at 0x0206C6DC, 0x30 bytes
-; calls: Sub_0206F1D4, Sub_0206C480, Sub_0206EE94, Sub_0206C6DC
+; calls: Sub_0206F1D4, Sub_0206C480, GameGetContextField50, Sub_0206C6DC
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r5                   ; 0206C6DC 0500a0e1
@@ -4105,7 +4105,7 @@ Sub_0206C6DC::
 	moveq    r0, #0                   ; 0206C6F4 0000a003
 	popeq    {r3, r4, r5, r6, r7, r8, sb, pc} ; 0206C6F8 f883bd08
 	add      r5, r5, #1               ; 0206C6FC 015085e2
-	bl       Sub_0206EE94             ; 0206C700 e30900eb
+	bl       GameGetContextField50    ; 0206C700 e30900eb
 	cmp      r5, r0                   ; 0206C704 000055e1
 	blt      Sub_0206C6DC             ; 0206C708 f3ffffba
 
@@ -4113,11 +4113,11 @@ Sub_0206C6DC::
 Timer_0206C70C::
 ; General logic (not yet identified)
 ; arm at 0x0206C70C, 0x4C bytes, class: timer
-; calls: Timer_0206EDA4, Sub_0206C480, Thunk_0206ED94, Sub_0206BA24
+; calls: GameSetScene, Sub_0206C480, GameGetContext, Sub_0206BA24
 ; called from 1 known site(s)
 	.arm
 	mov      r0, #0x12                ; 0206C70C 1200a0e3
-	bl       Timer_0206EDA4           ; 0206C710 a30900eb
+	bl       GameSetScene             ; 0206C710 a30900eb
 	b        .loc_0206C74C            ; 0206C714 0c0000ea
 .loc_0206C718:
 	mov      r0, r8                   ; 0206C718 0800a0e1
@@ -4128,7 +4128,7 @@ Timer_0206C70C::
 	mov      r0, r6                   ; 0206C72C 0600a0e1
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 0206C730 f883bde8
 .loc_0206C734:
-	bl       Thunk_0206ED94           ; 0206C734 960900eb
+	bl       GameGetContext           ; 0206C734 960900eb
 	ldr      r0, [r0, #0x61c]         ; 0206C738 1c0690e5
 	cmp      r0, #7                   ; 0206C73C 070050e3
 	bne      .loc_0206C74C            ; 0206C740 0100001a
@@ -4143,19 +4143,19 @@ Timer_0206C70C::
 Sub_0206C758::
 ; General logic (not yet identified)
 ; arm at 0x0206C758, 0x154 bytes
-; calls: Thunk_0206ED94, OsGetTick, Thunk_02023F00, Sub_0206C934, Sub_0206F1D4, Sub_0206C480, Sub_0206C8B0, Sub_0206BD18 ...
+; calls: GameGetContext, OsGetTick, Thunk_02023F00, Sub_0206C934, Sub_0206F1D4, Sub_0206C480, Sub_0206C8B0, Sub_0206BD18 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206C758 f8402de9
-	bl       Thunk_0206ED94           ; 0206C75C 8c0900eb
+	bl       GameGetContext           ; 0206C75C 8c0900eb
 	ldr      r0, [r0, #0x61c]         ; 0206C760 1c0690e5
 	cmp      r0, #7                   ; 0206C764 070050e3
 	beq      .loc_0206C78C            ; 0206C768 0700000a
-	bl       Thunk_0206ED94           ; 0206C76C 880900eb
+	bl       GameGetContext           ; 0206C76C 880900eb
 	ldr      r0, [r0, #0x61c]         ; 0206C770 1c0690e5
 	cmp      r0, #0x11                ; 0206C774 110050e3
 	beq      .loc_0206C78C            ; 0206C778 0300000a
-	bl       Thunk_0206ED94           ; 0206C77C 840900eb
+	bl       GameGetContext           ; 0206C77C 840900eb
 	ldr      r0, [r0, #0x61c]         ; 0206C780 1c0690e5
 	cmp      r0, #0x12                ; 0206C784 120050e3
 	bne      .loc_0206C7D4            ; 0206C788 1100001a
@@ -4163,7 +4163,7 @@ Sub_0206C758::
 	bl       OsGetTick                ; 0206C78C aa68feeb
 	mov      r4, r0                   ; 0206C790 0040a0e1
 	mov      r6, r1                   ; 0206C794 0160a0e1
-	bl       Thunk_0206ED94           ; 0206C798 7d0900eb
+	bl       GameGetContext           ; 0206C798 7d0900eb
 	ldr      r2, [r0, #0x660]         ; 0206C79C 602690e5
 	mov      r5, #0                   ; 0206C7A0 0050a0e3
 	ldr      r0, [r0, #0x664]         ; 0206C7A4 640690e5
@@ -4182,7 +4182,7 @@ Sub_0206C758::
 	mov      r0, #1                   ; 0206C7D4 0100a0e3
 	pop      {r3, r4, r5, r6, r7, pc} ; 0206C7D8 f880bde8
 .loc_0206C7DC:
-	bl       Thunk_0206ED94           ; 0206C7DC 6c0900eb
+	bl       GameGetContext           ; 0206C7DC 6c0900eb
 	ldr      r0, [r0, #0x61c]         ; 0206C7E0 1c0690e5
 	cmp      r0, #7                   ; 0206C7E4 070050e3
 	beq      .loc_0206C800            ; 0206C7E8 0400000a
@@ -4210,29 +4210,29 @@ Sub_0206C758::
 	cmp      r6, r5                   ; 0206C838 050056e1
 	cmpeq    r4, r0                   ; 0206C83C 00005401
 	bls      Sub_0206C934             ; 0206C840 3b00009a
-	bl       Thunk_0206ED94           ; 0206C844 520900eb
+	bl       GameGetContext           ; 0206C844 520900eb
 	ldrb     r1, [r0, #0x62d]         ; 0206C848 2d16d0e5
 	add      r1, r1, #1               ; 0206C84C 011081e2
 	strb     r1, [r0, #0x62d]         ; 0206C850 2d16c0e5
-	bl       Thunk_0206ED94           ; 0206C854 4e0900eb
+	bl       GameGetContext           ; 0206C854 4e0900eb
 	ldrb     r0, [r0, #0x62d]         ; 0206C858 2d06d0e5
 	cmp      r0, #5                   ; 0206C85C 050050e3
 	bls      Sub_0206C8B0             ; 0206C860 1200009a
-	bl       Thunk_0206ED94           ; 0206C864 4a0900eb
+	bl       GameGetContext           ; 0206C864 4a0900eb
 	ldr      r0, [r0, #0x654]         ; 0206C868 540690e5
 	bl       Sub_0206BD18             ; 0206C86C 29fdffeb
 	cmp      r0, #0                   ; 0206C870 000050e3
 	moveq    r0, r5                   ; 0206C874 0500a001
 	popeq    {r3, r4, r5, r6, r7, pc} ; 0206C878 f880bd08
-	bl       Sub_0206EE94             ; 0206C87C 840900eb
+	bl       GameGetContextField50    ; 0206C87C 840900eb
 	cmp      r0, #1                   ; 0206C880 010050e3
 	ble      Thunk_0206C8AC           ; 0206C884 080000da
-	bl       Thunk_0206ED94           ; 0206C888 410900eb
+	bl       GameGetContext           ; 0206C888 410900eb
 	strb     r5, [r0, #0x62d]         ; 0206C88C 2d56c0e5
 	bl       OsGetTick                ; 0206C890 6968feeb
 	mov      r4, r0                   ; 0206C894 0040a0e1
 	mov      r5, r1                   ; 0206C898 0150a0e1
-	bl       Thunk_0206ED94           ; 0206C89C 3c0900eb
+	bl       GameGetContext           ; 0206C89C 3c0900eb
 	str      r4, [r0, #0x660]         ; 0206C8A0 604680e5
 	str      r5, [r0, #0x664]         ; 0206C8A4 645680e5
 	b        Sub_0206C934             ; 0206C8A8 210000ea
@@ -4249,11 +4249,11 @@ Thunk_0206C8AC::
 Sub_0206C8B0::
 ; General logic (not yet identified)
 ; arm at 0x0206C8B0, 0x18 bytes
-; calls: Sub_0206EE94, Sub_0206C934
+; calls: GameGetContextField50, Sub_0206C934
 ; called from 1 known site(s)
 	.arm
 	mov      r7, #1                   ; 0206C8B0 0170a0e3
-	bl       Sub_0206EE94             ; 0206C8B4 760900eb
+	bl       GameGetContextField50    ; 0206C8B4 760900eb
 	cmp      r0, #1                   ; 0206C8B8 010050e3
 	ble      Sub_0206C934             ; 0206C8BC 1c0000da
 	mov      r4, #0xd                 ; 0206C8C0 0d40a0e3
@@ -4263,13 +4263,13 @@ Sub_0206C8B0::
 Sub_0206C8C8::
 ; General logic (not yet identified)
 ; arm at 0x0206C8C8, 0x6C bytes
-; calls: Sub_0206F1D4, Thunk_0206ED94, Sub_0206C480, Sub_0206EE94, Sub_0206C8C8, Sub_0206C934, Sub_0206BA24
+; calls: Sub_0206F1D4, GameGetContext, Sub_0206C480, GameGetContextField50, Sub_0206C8C8, Sub_0206C934, Sub_0206BA24
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r7                   ; 0206C8C8 0700a0e1
 	bl       Sub_0206F1D4             ; 0206C8CC 400a00eb
 	mov      r6, r0                   ; 0206C8D0 0060a0e1
-	bl       Thunk_0206ED94           ; 0206C8D4 2e0900eb
+	bl       GameGetContext           ; 0206C8D4 2e0900eb
 	ldrb     r1, [r6, #0x16]          ; 0206C8D8 1610d6e5
 	ldr      r0, [r0, #0x654]         ; 0206C8DC 540690e5
 	tst      r0, r5, lsl r1           ; 0206C8E0 150110e1
@@ -4282,12 +4282,12 @@ Sub_0206C8C8::
 	popeq    {r3, r4, r5, r6, r7, pc} ; 0206C8FC f880bd08
 .loc_0206C900:
 	add      r7, r7, #1               ; 0206C900 017087e2
-	bl       Sub_0206EE94             ; 0206C904 620900eb
+	bl       GameGetContextField50    ; 0206C904 620900eb
 	cmp      r7, r0                   ; 0206C908 000057e1
 	blt      Sub_0206C8C8             ; 0206C90C edffffba
 	b        Sub_0206C934             ; 0206C910 070000ea
 .loc_0206C914:
-	bl       Thunk_0206ED94           ; 0206C914 1e0900eb
+	bl       GameGetContext           ; 0206C914 1e0900eb
 	add      r0, r0, #0x600           ; 0206C918 060c80e2
 	ldrh     r0, [r0, #0x32]          ; 0206C91C b203d0e1
 	cmp      r6, r0, asr #31          ; 0206C920 c00f56e1
@@ -4382,18 +4382,18 @@ Sub_0206C99C::
 Sub_0206C9E0::
 ; General logic (not yet identified)
 ; arm at 0x0206C9E0, 0x30 bytes
-; calls: Thunk_0206ED94, Sub_0206CA48
+; calls: GameGetContext, Sub_0206CA48
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0206C9E0 38402de9
 	mov      r5, r0                   ; 0206C9E4 0050a0e1
-	bl       Thunk_0206ED94           ; 0206C9E8 e90800eb
+	bl       GameGetContext           ; 0206C9E8 e90800eb
 	ldr      r0, [r0, #0x68c]         ; 0206C9EC 8c0690e5
 	cmp      r0, #0                   ; 0206C9F0 000050e3
 	moveq    r0, #0                   ; 0206C9F4 0000a003
 	popeq    {r3, r4, r5, pc}         ; 0206C9F8 3880bd08
 	mov      r4, #0                   ; 0206C9FC 0040a0e3
-	bl       Thunk_0206ED94           ; 0206CA00 e30800eb
+	bl       GameGetContext           ; 0206CA00 e30800eb
 	ldr      r0, [r0, #0x6d4]         ; 0206CA04 d40690e5
 	cmp      r0, #0                   ; 0206CA08 000050e3
 	ble      Sub_0206CA48             ; 0206CA0C 0d0000da
@@ -4402,10 +4402,10 @@ Sub_0206C9E0::
 Sub_0206CA10::
 ; General logic (not yet identified)
 ; arm at 0x0206CA10, 0x24 bytes
-; calls: Thunk_0206ED94, Sub_02061F98, Sub_0206CA34
+; calls: GameGetContext, Sub_02061F98, Sub_0206CA34
 ; called from 1 known site(s)
 	.arm
-	bl       Thunk_0206ED94           ; 0206CA10 df0800eb
+	bl       GameGetContext           ; 0206CA10 df0800eb
 	add      r0, r0, r4               ; 0206CA14 040080e0
 	ldrb     r0, [r0, #0x694]         ; 0206CA18 9406d0e5
 	bl       Sub_02061F98             ; 0206CA1C 5dd5ffeb
@@ -4419,11 +4419,11 @@ Sub_0206CA10::
 Sub_0206CA34::
 ; General logic (not yet identified)
 ; arm at 0x0206CA34, 0x14 bytes
-; calls: Thunk_0206ED94, Sub_0206CA10
+; calls: GameGetContext, Sub_0206CA10
 ; called from 1 known site(s)
 	.arm
 	add      r4, r4, #1               ; 0206CA34 014084e2
-	bl       Thunk_0206ED94           ; 0206CA38 d50800eb
+	bl       GameGetContext           ; 0206CA38 d50800eb
 	ldr      r0, [r0, #0x6d4]         ; 0206CA3C d40690e5
 	cmp      r4, r0                   ; 0206CA40 000054e1
 	blt      Sub_0206CA10             ; 0206CA44 f1ffffba
@@ -4513,14 +4513,14 @@ Sub_0206CAF0::
 Sub_0206CB08::
 ; General logic (not yet identified)
 ; arm at 0x0206CB08, 0x20 bytes
-; calls: Sub_0206EE94, Sub_0206CB48
+; calls: GameGetContextField50, Sub_0206CB48
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0206CB08 f8402de9
 	mov      r7, r0                   ; 0206CB0C 0070a0e1
 	mov      r5, #0                   ; 0206CB10 0050a0e3
 	mov      r6, #1                   ; 0206CB14 0160a0e3
-	bl       Sub_0206EE94             ; 0206CB18 dd0800eb
+	bl       GameGetContextField50    ; 0206CB18 dd0800eb
 	cmp      r0, #1                   ; 0206CB1C 010050e3
 	ble      Sub_0206CB48             ; 0206CB20 080000da
 	mov      r4, r6                   ; 0206CB24 0640a0e1
@@ -4529,7 +4529,7 @@ Sub_0206CB08::
 Sub_0206CB28::
 ; General logic (not yet identified)
 ; arm at 0x0206CB28, 0x20 bytes
-; calls: Sub_0206F1D4, Sub_0206EE94, Sub_0206CB28
+; calls: Sub_0206F1D4, GameGetContextField50, Sub_0206CB28
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 0206CB28 0600a0e1
@@ -4537,7 +4537,7 @@ Sub_0206CB28::
 	ldrb     r0, [r0, #0x16]          ; 0206CB30 1600d0e5
 	add      r6, r6, #1               ; 0206CB34 016086e2
 	orr      r5, r5, r4, lsl r0       ; 0206CB38 145085e1
-	bl       Sub_0206EE94             ; 0206CB3C d40800eb
+	bl       GameGetContextField50    ; 0206CB3C d40800eb
 	cmp      r6, r0                   ; 0206CB40 000056e1
 	blt      Sub_0206CB28             ; 0206CB44 f7ffffba
 
@@ -4545,12 +4545,12 @@ Sub_0206CB28::
 Sub_0206CB48::
 ; General logic (not yet identified)
 ; arm at 0x0206CB48, 0x20 bytes
-; calls: Thunk_0206ED94
+; calls: GameGetContext
 ; called from 1 known site(s)
 	.arm
 	cmp      r7, #0                   ; 0206CB48 000057e3
 	bne      .loc_0206CB60            ; 0206CB4C 0300001a
-	bl       Thunk_0206ED94           ; 0206CB50 8f0800eb
+	bl       GameGetContext           ; 0206CB50 8f0800eb
 	ldrb     r0, [r0, #0x56a]         ; 0206CB54 6a05d0e5
 	mov      r1, #1                   ; 0206CB58 0110a0e3
 	orr      r5, r5, r1, lsl r0       ; 0206CB5C 115085e1
@@ -4562,17 +4562,17 @@ Sub_0206CB48::
 Timer_0206CB68::
 ; General logic (not yet identified)
 ; arm at 0x0206CB68, 0x2C bytes, class: timer
-; calls: Thunk_0206ED94, OsGetTick
+; calls: GameGetContext, OsGetTick
 ; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0206CB68 38402de9
-	bl       Thunk_0206ED94           ; 0206CB6C 880800eb
+	bl       GameGetContext           ; 0206CB6C 880800eb
 	mov      r1, #0                   ; 0206CB70 0010a0e3
 	strb     r1, [r0, #0x62e]         ; 0206CB74 2e16c0e5
 	bl       OsGetTick                ; 0206CB78 af67feeb
 	mov      r4, r0                   ; 0206CB7C 0040a0e1
 	mov      r5, r1                   ; 0206CB80 0150a0e1
-	bl       Thunk_0206ED94           ; 0206CB84 820800eb
+	bl       GameGetContext           ; 0206CB84 820800eb
 	str      r4, [r0, #0x670]         ; 0206CB88 704680e5
 	str      r5, [r0, #0x674]         ; 0206CB8C 745680e5
 	pop      {r3, r4, r5, pc}         ; 0206CB90 3880bde8
@@ -4854,7 +4854,7 @@ Sub_0206CE20::
 Sub_0206CEC4::
 ; General logic (not yet identified)
 ; arm at 0x0206CEC4, 0xC0 bytes
-; calls: Thunk_0206ED94, OsGetTick, Sub_0206D5F8, Thunk_02031208, WifiNet_0206CFC4
+; calls: GameGetContext, OsGetTick, Sub_0206D5F8, Thunk_02031208, WifiNet_0206CFC4
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0206CEC4 f04f2de9
@@ -4866,7 +4866,7 @@ Sub_0206CEC4::
 	add      r0, r0, #1               ; 0206CEDC 010080e2
 	str      r0, [r3, #0x14]          ; 0206CEE0 140083e5
 	mov      r4, r2                   ; 0206CEE4 0240a0e1
-	bl       Thunk_0206ED94           ; 0206CEE8 a90700eb
+	bl       GameGetContext           ; 0206CEE8 a90700eb
 	ldr      r1, [r0, #0x5f4]         ; 0206CEEC f41590e5
 	ldr      r0, [r0, #0x5f0]         ; 0206CEF0 f00590e5
 	cmp      r1, #0                   ; 0206CEF4 000051e3
@@ -4876,7 +4876,7 @@ Sub_0206CEC4::
 	sub      r0, sb, #4               ; 0206CF04 040049e2
 	cmp      r0, #1                   ; 0206CF08 010050e3
 	bhi      .loc_0206CF20            ; 0206CF0C 0300008a
-	bl       Thunk_0206ED94           ; 0206CF10 9f0700eb
+	bl       GameGetContext           ; 0206CF10 9f0700eb
 	str      r6, [r0, #0x5f0]         ; 0206CF14 f06580e5
 	str      r6, [r0, #0x5f4]         ; 0206CF18 f46580e5
 	b        .loc_0206CF44            ; 0206CF1C 080000ea
@@ -4884,7 +4884,7 @@ Sub_0206CEC4::
 	bl       OsGetTick                ; 0206CF20 c566feeb
 	mov      r5, r0                   ; 0206CF24 0050a0e1
 	mov      r8, r1                   ; 0206CF28 0180a0e1
-	bl       Thunk_0206ED94           ; 0206CF2C 980700eb
+	bl       GameGetContext           ; 0206CF2C 980700eb
 	ldr      r1, [pc, #0x6b0]         ; 0206CF30 b0169fe5
 	adds     r2, r5, r1               ; 0206CF34 012095e0
 	str      r2, [r0, #0x5f0]         ; 0206CF38 f02580e5
@@ -4901,7 +4901,7 @@ Sub_0206CEC4::
 	bl       Sub_0206D5F8             ; 0206CF5C a50100eb
 	b        Sub_0206D5CC             ; 0206CF60 990100ea
 .loc_0206CF64:
-	bl       Thunk_0206ED94           ; 0206CF64 8a0700eb
+	bl       GameGetContext           ; 0206CF64 8a0700eb
 	mov      r8, #0                   ; 0206CF68 0080a0e3
 	str      r8, [r0, #0x5f0]         ; 0206CF6C f08580e5
 	str      r8, [r0, #0x5f4]         ; 0206CF70 f48580e5

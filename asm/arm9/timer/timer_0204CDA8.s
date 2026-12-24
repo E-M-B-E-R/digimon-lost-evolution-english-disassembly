@@ -3315,10 +3315,10 @@ Sub_0204F464::
 Sub_0204F478::
 ; General logic (not yet identified)
 ; arm at 0x0204F478, 0x14 bytes
-; calls: Sub_02023F68
+; calls: MathSdivSoft
 ; called from 1 known site(s)
 	.arm
-	bl       Sub_02023F68             ; 0204F478 ba52ffeb
+	bl       MathSdivSoft             ; 0204F478 ba52ffeb
 .loc_0204F47C:
 	and      r0, r0, #0xff            ; 0204F47C ff0000e2
 	pop      {r3, pc}                 ; 0204F480 0880bde8
@@ -3491,7 +3491,7 @@ Timer_0204F624::
 Timer_0204F690::
 ; General logic (not yet identified)
 ; arm at 0x0204F690, 0x108 bytes, class: timer
-; calls: Thunk_0204E678, Sub_02050920, CacheMpu_0200611C, Sub_02012874, Timer_0204E8FC
+; calls: Thunk_0204E678, Sub_02050920, DcacheInvalidateRange, Sub_02012874, Timer_0204E8FC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0204F690 f8402de9
@@ -3535,7 +3535,7 @@ Timer_0204F690::
 	add      r0, r4, #0x2000          ; 0204F718 020a84e2
 	ldrh     r1, [r1, #0xa4]          ; 0204F71C b41ad1e1
 	ldr      r0, [r0, #0x2a0]         ; 0204F720 a00290e5
-	bl       CacheMpu_0200611C        ; 0204F724 7cdafeeb
+	bl       DcacheInvalidateRange    ; 0204F724 7cdafeeb
 	add      r2, r4, #0x2000          ; 0204F728 022a84e2
 	ldr      r0, [r2, #0x2e4]         ; 0204F72C e40292e5
 	add      r1, r4, #0x2a0           ; 0204F730 2a1e84e2
@@ -3672,7 +3672,7 @@ Timer_0204F844::
 Sub_0204F8B0::
 ; General logic (not yet identified)
 ; arm at 0x0204F8B0, 0xE8 bytes
-; calls: Thunk_0204E678, Sub_02011C30, CacheMpu_0200611C, Sub_02011520, Timer_0204E8FC, Sub_020124C4, Sub_0201254C, Sub_0201260C
+; calls: Thunk_0204E678, Sub_02011C30, DcacheInvalidateRange, Sub_02011520, Timer_0204E8FC, Sub_020124C4, Sub_0201254C, Sub_0201260C
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0204F8B0 38402de9
@@ -3681,7 +3681,7 @@ Sub_0204F8B0::
 	bl       Sub_02011C30             ; 0204F8BC db08ffeb
 	mov      r4, r0                   ; 0204F8C0 0040a0e1
 	mov      r1, #2                   ; 0204F8C4 0210a0e3
-	bl       CacheMpu_0200611C        ; 0204F8C8 13dafeeb
+	bl       DcacheInvalidateRange    ; 0204F8C8 13dafeeb
 	ldrh     r0, [r4]                 ; 0204F8CC b000d4e1
 	cmp      r0, #0                   ; 0204F8D0 000050e3
 	beq      .loc_0204F8EC            ; 0204F8D4 0400000a

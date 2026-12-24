@@ -1621,7 +1621,7 @@ Sub_020BA434::
 Sub_020BA4F0::
 ; General logic (not yet identified)
 ; arm at 0x020BA4F0, 0x12C bytes
-; calls: Sub_02084F48, Sub_020850D8, Sub_020BA434, Sub_0209AB68, Sub_020BA83C, Sub_020797EC
+; calls: Sub_02084F48, Sub_020850D8, Sub_020BA434, Sub_0209AB68, Sub_020BA83C, ScreenEffectStart
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020BA4F0 f8402de9
@@ -1677,12 +1677,12 @@ Sub_020BA4F0::
 	mov      r2, r6                   ; 020BA5B0 0620a0e1
 	mov      r3, r7                   ; 020BA5B4 0730a0e1
 	strh     r7, [ip, #0xac]          ; 020BA5B8 bc7acce1
-	bl       Sub_020797EC             ; 020BA5BC 8afcfeeb
+	bl       ScreenEffectStart        ; 020BA5BC 8afcfeeb
 	mov      r0, r5                   ; 020BA5C0 0500a0e1
 	mov      r1, r5                   ; 020BA5C4 0510a0e1
 	mov      r2, r6                   ; 020BA5C8 0620a0e1
 	mov      r3, r7                   ; 020BA5CC 0730a0e1
-	bl       Sub_020797EC             ; 020BA5D0 85fcfeeb
+	bl       ScreenEffectStart        ; 020BA5D0 85fcfeeb
 	pop      {r3, r4, r5, r6, r7, pc} ; 020BA5D4 f880bde8
 .loc_020BA5D8:
 	ldr      r0, [r4, #0x180]         ; 020BA5D8 800194e5
@@ -1759,7 +1759,7 @@ Sub_020BA61C::
 Sub_020BA6C8::
 ; General logic (not yet identified)
 ; arm at 0x020BA6C8, 0x70 bytes
-; calls: Sub_020797EC
+; calls: ScreenEffectStart
 ; called from 1 known site(s)
 	.arm
 	cmp      r7, #1                   ; 020BA6C8 010057e3
@@ -1780,12 +1780,12 @@ Sub_020BA6C8::
 	mov      r2, r6                   ; 020BA704 0620a0e1
 	mov      r3, r7                   ; 020BA708 0730a0e1
 	strh     r7, [r4, #0xac]          ; 020BA70C bc7ac4e1
-	bl       Sub_020797EC             ; 020BA710 35fcfeeb
+	bl       ScreenEffectStart        ; 020BA710 35fcfeeb
 	mov      r0, r5                   ; 020BA714 0500a0e1
 	mov      r1, r5                   ; 020BA718 0510a0e1
 	mov      r2, r6                   ; 020BA71C 0620a0e1
 	mov      r3, r7                   ; 020BA720 0730a0e1
-	bl       Sub_020797EC             ; 020BA724 30fcfeeb
+	bl       ScreenEffectStart        ; 020BA724 30fcfeeb
 	add      sp, sp, #8               ; 020BA728 08d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 020BA72C f081bde8
 	.word    0x0223AC94          ; 020BA730

@@ -45,7 +45,7 @@ Sub_02106DDC::
 Sub_02106E1C::
 ; Contains a loop
 ; arm at 0x02106E1C, 0x5EE bytes
-; calls: TaskGetCurrent, Thunk_0207A3C0, Sub_020815E0, Sub_02081558, Sub_02079920, Sub_020E0014, Thunk_0207B3A0, TouchGetX ...
+; calls: TaskGetCurrent, Thunk_0207A3C0, Sub_020815E0, Sub_02081558, ScreenEffectIsIdle, Sub_020E0014, Thunk_0207B3A0, TouchGetX ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02106E1C f04f2de9
@@ -180,7 +180,7 @@ Sub_02106E1C::
 .loc_02106FBC:
 	mov      r4, #3                   ; 02106FBC 0340a0e3
 	mov      r0, r4                   ; 02106FC0 0400a0e1
-	bl       Sub_02079920             ; 02106FC4 55cafdeb
+	bl       ScreenEffectIsIdle       ; 02106FC4 55cafdeb
 	cmp      r0, #0                   ; 02106FC8 000050e3
 	beq      .loc_02107D2C            ; 02106FCC 5603000a
 	.thumb
@@ -977,7 +977,7 @@ Sub_0210794C::
 Sub_02107A28::
 ; General logic (not yet identified)
 ; arm at 0x02107A28, 0x12C bytes
-; calls: Sub_02107A28, Sub_0208C438, Sub_02107B54, SpeciesGetInfo, Sub_021108E8, Thunk_02110CC8, Sub_02106474, Sub_020A513C ...
+; calls: Sub_02107A28, Sub_0208C438, Sub_02107B54, SpeciesGetInfo, Sub_021108E8, Thunk_02110CC8, MsgGetStringBank7, Sub_020A513C ...
 ; called from 1 known site(s)
 	.arm
 	lsl      r0, r8, #1               ; 02107A28 8800a0e1
@@ -1018,7 +1018,7 @@ Sub_02107A28::
 	bl       Thunk_02110CC8           ; 02107AB0 842400eb
 	ldr      r0, [r4, #4]             ; 02107AB4 040094e5
 	ldrsh    r0, [r0, #0xe]           ; 02107AB8 fe00d0e1
-	bl       Sub_02106474             ; 02107ABC 6cfaffeb
+	bl       MsgGetStringBank7        ; 02107ABC 6cfaffeb
 	mov      r1, r0                   ; 02107AC0 0010a0e1
 	mov      r0, r6                   ; 02107AC4 0600a0e1
 	bl       Sub_020A513C             ; 02107AC8 9b75feeb
@@ -1062,7 +1062,7 @@ Sub_02107A28::
 Sub_02107B54::
 ; General logic (not yet identified)
 ; arm at 0x02107B54, 0x234 bytes
-; calls: Sub_020AC8E4, Sub_021108E8, Thunk_02110CC8, Sub_02106474, Sub_020A513C, MsgGetString, MsgExpandEscapes, Sub_0208C1D4 ...
+; calls: Sub_020AC8E4, Sub_021108E8, Thunk_02110CC8, MsgGetStringBank7, Sub_020A513C, MsgGetString, MsgExpandEscapes, Sub_0208C1D4 ...
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r7, #0x28]          ; 02107B54 280097e5
@@ -1082,7 +1082,7 @@ Sub_02107B54::
 	str      r0, [r7, #0xa0]          ; 02107B8C a00087e5
 	bl       Thunk_02110CC8           ; 02107B90 4c2400eb
 	ldrsh    r0, [r5, #4]             ; 02107B94 f400d5e1
-	bl       Sub_02106474             ; 02107B98 35faffeb
+	bl       MsgGetStringBank7        ; 02107B98 35faffeb
 	mov      r1, r0                   ; 02107B9C 0010a0e1
 	mov      r0, r6                   ; 02107BA0 0600a0e1
 	bl       Sub_020A513C             ; 02107BA4 6475feeb
@@ -1345,7 +1345,7 @@ Sub_02107EC8::
 Sub_02107EDC::
 ; General logic (not yet identified)
 ; arm at 0x02107EDC, 0x190 bytes
-; calls: Thunk_02088138, Sub_02087A48, Sub_02088154, Sub_020881FC, Sub_0208D780, ObjCreate, Sub_020CF544, Sub_02106474 ...
+; calls: Thunk_02088138, Sub_02087A48, Sub_02088154, Sub_020881FC, Sub_0208D780, ObjCreate, Sub_020CF544, MsgGetStringBank7 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02107EDC f0472de9
@@ -1436,7 +1436,7 @@ Sub_02107EDC::
 	ldrsh    r0, [r0, #4]             ; 02108028 f400d0e1
 	cmp      r0, #0                   ; 0210802C 000050e3
 	movlt    r0, r4                   ; 02108030 0400a0b1
-	bl       Sub_02106474             ; 02108034 0ef9ffeb
+	bl       MsgGetStringBank7        ; 02108034 0ef9ffeb
 	mov      r1, r0                   ; 02108038 0010a0e1
 	ldr      r0, [r8, #0x84]          ; 0210803C 840098e5
 	bl       Sub_0208D950             ; 02108040 4216feeb
@@ -1455,7 +1455,7 @@ Sub_02107EDC::
 Sub_0210806C::
 ; General logic (not yet identified)
 ; arm at 0x0210806C, 0x40 bytes
-; calls: Sub_020AC8E4, Sub_02106474, Sub_0208D950
+; calls: Sub_020AC8E4, MsgGetStringBank7, Sub_0208D950
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [r8, #0x28]          ; 0210806C 280098e5
@@ -1464,7 +1464,7 @@ Sub_0210806C::
 	cmp      r0, #0                   ; 02108078 000050e3
 	ldrshne  r4, [r0, #4]             ; 0210807C f440d011
 	mov      r0, r4                   ; 02108080 0400a0e1
-	bl       Sub_02106474             ; 02108084 faf8ffeb
+	bl       MsgGetStringBank7        ; 02108084 faf8ffeb
 	mov      r1, r0                   ; 02108088 0010a0e1
 	ldr      r0, [r8, #0x88]          ; 0210808C 880098e5
 	bl       Sub_0208D950             ; 02108090 2e16feeb
@@ -2198,7 +2198,7 @@ Sub_0210895C::
 Sub_0210899C::
 ; General logic (not yet identified)
 ; arm at 0x0210899C, 0x2A0 bytes
-; calls: TaskGetCurrent, Sub_02108C3C, Sub_02079920, Thunk_020930A8, Sub_020DFF58, Sub_020931C0, Sub_02109134, Thunk_0207B370 ...
+; calls: TaskGetCurrent, Sub_02108C3C, ScreenEffectIsIdle, Thunk_020930A8, Sub_020DFF58, Sub_020931C0, Sub_02109134, Thunk_0207B370 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0210899C f0412de9
@@ -2235,7 +2235,7 @@ Sub_0210899C::
 	pop      {r4, r5, r6, r7, r8, pc} ; 02108A08 f081bde8
 .loc_02108A0C:
 	mov      r0, #3                   ; 02108A0C 0300a0e3
-	bl       Sub_02079920             ; 02108A10 c2c3fdeb
+	bl       ScreenEffectIsIdle       ; 02108A10 c2c3fdeb
 	cmp      r0, #0                   ; 02108A14 000050e3
 	popeq    {r4, r5, r6, r7, r8, pc} ; 02108A18 f081bd08
 	mov      r0, #0                   ; 02108A1C 0000a0e3
@@ -2675,7 +2675,7 @@ Sub_02108FBC::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x02108FBC, 0xA4 bytes
-; calls: Sub_02093754, Sub_0209310C, Sub_02093244, Sub_02106474, Sub_02093398
+; calls: Sub_02093754, Sub_0209310C, Sub_02093244, MsgGetStringBank7, Sub_02093398
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 02108FBC f0432de9
@@ -2705,7 +2705,7 @@ Sub_02108FBC::
 	ldrsb    r1, [sb, #4]             ; 02109018 d410d9e1
 	bl       Sub_02093244             ; 0210901C 8828feeb
 	ldrsh    r0, [sb, #2]             ; 02109020 f200d9e1
-	bl       Sub_02106474             ; 02109024 12f5ffeb
+	bl       MsgGetStringBank7        ; 02109024 12f5ffeb
 	str      r0, [sp]                 ; 02109028 00008de5
 	mov      r0, r6                   ; 0210902C 0600a0e1
 	mov      r1, r5                   ; 02109030 0510a0e1
@@ -3047,7 +3047,7 @@ Sub_0210937C::
 Sub_021093BC::
 ; General logic (not yet identified)
 ; arm at 0x021093BC, 0x3AA bytes
-; calls: TaskGetCurrent, Sub_02079920, Thunk_0207B3A0, TouchGetX, TouchGetY, Thunk_0207B370, Sub_020E00F0, TouchGetFlag ...
+; calls: TaskGetCurrent, ScreenEffectIsIdle, Thunk_0207B3A0, TouchGetX, TouchGetY, Thunk_0207B370, Sub_020E00F0, TouchGetFlag ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 021093BC f84f2de9
@@ -3068,7 +3068,7 @@ Sub_021093BC::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 021093F8 f88fbde8
 .loc_021093FC:
 	mov      r0, #3                   ; 021093FC 0300a0e3
-	bl       Sub_02079920             ; 02109400 46c1fdeb
+	bl       ScreenEffectIsIdle       ; 02109400 46c1fdeb
 	cmp      r0, #0                   ; 02109404 000050e3
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02109408 f88fbd08
 	mov      r0, #0x3e8               ; 0210940C fa0fa0e3

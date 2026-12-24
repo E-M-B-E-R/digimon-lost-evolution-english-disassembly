@@ -851,7 +851,7 @@ Sub_02254C08::
 	mov      r1, #0x400               ; 02254C1C 011ba0e3
 	add      r0, r2, #0xf00           ; 02254C20 0f0c82e2
 	add      r6, r2, #0x1300          ; 02254C24 136c82e2
-	bl       CacheMpu_0200611C        ; 02254C28 3bc5f6eb
+	bl       DcacheInvalidateRange    ; 02254C28 3bc5f6eb
 	ldr      r0, [sp]                 ; 02254C2C 00009de5
 	mov      sl, #0                   ; 02254C30 00a0a0e3
 	ldrh     r0, [r0, #0xe]           ; 02254C34 be00d0e1
@@ -3612,7 +3612,7 @@ Sub_022568C0::
 	add      r0, r0, fp, lsl #2       ; 022568C8 0b0180e0
 	ldr      r7, [r0, #0x10]          ; 022568CC 107090e5
 	mov      r0, r7                   ; 022568D0 0700a0e1
-	bl       CacheMpu_0200611C        ; 022568D4 10bef6eb
+	bl       DcacheInvalidateRange    ; 022568D4 10bef6eb
 	; string "NWCUSBAP"
 	ldr      r1, [pc, #0x114]         ; 022568D8 14119fe5
 	add      r0, r7, #0xc             ; 022568DC 0c0087e2
@@ -3732,7 +3732,7 @@ Sub_02256A00::
 .loc_02256A34:
 	add      r0, r2, #0xf00           ; 02256A34 0f0c82e2
 	mov      r1, #0x400               ; 02256A38 011ba0e3
-	bl       CacheMpu_0200611C        ; 02256A3C b6bdf6eb
+	bl       DcacheInvalidateRange    ; 02256A3C b6bdf6eb
 	ldrh     r0, [fp, #0xe]           ; 02256A40 be00dbe1
 	mov      r7, #0                   ; 02256A44 0070a0e3
 	str      r0, [sp]                 ; 02256A48 00008de5

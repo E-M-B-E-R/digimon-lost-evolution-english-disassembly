@@ -1299,7 +1299,7 @@ Sub_02027E08::
 Sub_02027E30::
 ; Uses multiply instructions
 ; arm at 0x02027E30, 0x34 bytes
-; calls: Sub_02023F68
+; calls: MathSdivSoft
 ; called from 4 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02027E30 10402de9
@@ -1312,7 +1312,7 @@ Sub_02027E30::
 	ldr      r0, [r0, #4]             ; 02027E4C 040090e5
 	sub      r0, r0, r4               ; 02027E50 040040e0
 	mul      r0, r2, r0               ; 02027E54 920000e0
-	bl       Sub_02023F68             ; 02027E58 42f0ffeb
+	bl       MathSdivSoft             ; 02027E58 42f0ffeb
 	add      r0, r4, r0               ; 02027E5C 000084e0
 	pop      {r4, pc}                 ; 02027E60 1080bde8
 

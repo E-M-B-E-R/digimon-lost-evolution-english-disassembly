@@ -3094,7 +3094,7 @@ Sub_02023D40::
 Sub_02023D50::
 ; Contains a loop
 ; arm at 0x02023D50, 0xC0 bytes
-; calls: Sub_02023F68, Sub_02023E10
+; calls: MathSdivSoft, Sub_02023E10
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, fp, ip, lr} ; 02023D50 f0582de9
@@ -3114,7 +3114,7 @@ Sub_02023D50::
 	orrs     r6, r5, r6               ; 02023D80 066095e1
 	bne      .loc_02023DA4            ; 02023D84 0600001a
 	mov      r1, r2                   ; 02023D88 0210a0e1
-	bl       Sub_02023F68             ; 02023D8C 750000eb
+	bl       MathSdivSoft             ; 02023D8C 750000eb
 	ands     r4, r4, #1               ; 02023D90 014014e2
 	movne    r0, r1                   ; 02023D94 0100a011
 	asr      r1, r0, #0x1f            ; 02023D98 c01fa0e1
@@ -3290,10 +3290,11 @@ Sub_02023F48::
 	bx       lr                       ; 02023F64 1eff2fe1
 
 
-Sub_02023F68::
-; General logic (not yet identified)
+MathSdivSoft::
+; Software signed 32-bit divide (shift/subtract loop), used where the hardware
+; divider is not.
 ; arm at 0x02023F68, 0x1F8 bytes
-; calls: Sub_02024160
+; calls: MathSub_02024160
 ; called from 30 known site(s)
 	.arm
 	eor      ip, r0, r1               ; 02023F68 01c020e0
@@ -3303,11 +3304,11 @@ Sub_02023F68::
 	addlt    ip, ip, #1               ; 02023F78 01c08cb2
 	cmp      r1, #0                   ; 02023F7C 000051e3
 	rsblt    r1, r1, #0               ; 02023F80 001061b2
-	beq      Sub_02024160             ; 02023F84 7500000a
+	beq      MathSub_02024160         ; 02023F84 7500000a
 	cmp      r0, r1                   ; 02023F88 010050e1
 	movlo    r1, r0                   ; 02023F8C 0010a031
 	movlo    r0, #0                   ; 02023F90 0000a033
-	blo      Sub_02024160             ; 02023F94 7100003a
+	blo      MathSub_02024160         ; 02023F94 7100003a
 	mov      r2, #0x1c                ; 02023F98 1c20a0e3
 	lsr      r3, r0, #4               ; 02023F9C 2032a0e1
 	cmp      r1, r3, lsr #12          ; 02023FA0 230651e1
@@ -3424,7 +3425,7 @@ Sub_02023F68::
 	.word    0xE1A01003          ; 0202415C
 
 
-Sub_02024160::
+MathSub_02024160::
 ; Leaf function (calls nothing)
 ; arm at 0x02024160, 0x14 bytes
 ; called from 1 known site(s)

@@ -217,13 +217,13 @@ Sub_020DF724::
 Sub_020DF73C::
 ; General logic (not yet identified)
 ; arm at 0x020DF73C, 0x50 bytes
-; calls: Sub_020AC8E4, Sub_02106474, Sub_02093398, Sub_020DF78C
+; calls: Sub_020AC8E4, MsgGetStringBank7, Sub_02093398, Sub_020DF78C
 ; called from 1 known site(s)
 	.arm
 	mov      r0, sl                   ; 020DF73C 0a00a0e1
 	bl       Sub_020AC8E4             ; 020DF740 6734ffeb
 	ldrsh    r0, [r0, #4]             ; 020DF744 f400d0e1
-	bl       Sub_02106474             ; 020DF748 499b00eb
+	bl       MsgGetStringBank7        ; 020DF748 499b00eb
 	str      r0, [sp]                 ; 020DF74C 00008de5
 	mov      r0, r4                   ; 020DF750 0400a0e1
 	mov      r1, r8                   ; 020DF754 0810a0e1
@@ -2784,7 +2784,7 @@ Sub_020E1014::
 Sub_020E1028::
 ; General logic (not yet identified)
 ; arm at 0x020E1028, 0x94 bytes
-; calls: Sub_020E124C, Sub_020C7E50, Sub_020C6B4C, Thunk_020E1260, Sub_020C6D20, Sub_020E10F8
+; calls: Sub_020E124C, Sub_020C7E50, UiObjSlotsResetOrFree, Thunk_020E1260, Sub_020C6D20, Sub_020E10F8
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020E1028 70402de9
@@ -2810,7 +2810,7 @@ Sub_020E1028::
 	bl       Sub_020C7E50             ; 020E1078 749bffeb
 	mov      r0, r4                   ; 020E107C 0400a0e1
 	mov      r1, r6                   ; 020E1080 0610a0e1
-	bl       Sub_020C6B4C             ; 020E1084 b096ffeb
+	bl       UiObjSlotsResetOrFree    ; 020E1084 b096ffeb
 	mov      r0, r6                   ; 020E1088 0600a0e1
 	bl       Thunk_020E1260           ; 020E108C 730000eb
 	mov      r2, r5                   ; 020E1090 0520a0e1
@@ -2841,7 +2841,7 @@ Sub_020E10BC::
 Sub_020E10CC::
 ; General logic (not yet identified)
 ; arm at 0x020E10CC, 0x2C bytes
-; calls: TaskGetCurrent, Sub_020C6B4C, Sub_020B3A28, Sub_020C7EFC
+; calls: TaskGetCurrent, UiObjSlotsResetOrFree, Sub_020B3A28, Sub_020C7EFC
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020E10CC 38402de9
@@ -2849,7 +2849,7 @@ Sub_020E10CC::
 	mov      r4, #1                   ; 020E10D4 0140a0e3
 	mov      r5, r0                   ; 020E10D8 0050a0e1
 	mov      r1, r4                   ; 020E10DC 0410a0e1
-	bl       Sub_020C6B4C             ; 020E10E0 9996ffeb
+	bl       UiObjSlotsResetOrFree    ; 020E10E0 9996ffeb
 	bl       Sub_020B3A28             ; 020E10E4 4f4affeb
 	mov      r0, r5                   ; 020E10E8 0500a0e1
 	mov      r1, r4                   ; 020E10EC 0410a0e1

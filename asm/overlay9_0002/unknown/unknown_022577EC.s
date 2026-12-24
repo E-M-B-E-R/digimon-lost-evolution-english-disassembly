@@ -8132,7 +8132,7 @@ Sub_0225E534::
 	beq      .loc_0225E5A0            ; 0225E568 0c00000a
 	bl       Sub_0224FC08             ; 0225E56C a5c5ffeb
 	mov      r1, r5                   ; 0225E570 0510a0e1
-	bl       Sub_02023F68             ; 0225E574 7b16f7eb
+	bl       MathSdivSoft             ; 0225E574 7b16f7eb
 	lsl      r0, r1, #0x10            ; 0225E578 0108a0e1
 	add      r1, sp, #0               ; 0225E57C 00108de2
 	asr      r0, r0, #0x10            ; 0225E580 4008a0e1

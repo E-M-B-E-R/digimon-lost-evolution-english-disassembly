@@ -2629,7 +2629,7 @@ Thunk_0203B274::
 WifiNet_0203B27C::
 ; General logic (not yet identified)
 ; arm at 0x0203B27C, 0xD0 bytes, class: wifi_net
-; calls: Thunk_02033BF0, UdpEngine_0203787C, UdpEngine_020372D8, WifiNet_0203B34C
+; calls: ArrayGetCount, UdpEngine_0203787C, UdpEngine_020372D8, WifiNet_0203B34C
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 0203B27C f0472de9
@@ -2649,7 +2649,7 @@ WifiNet_0203B27C::
 	subs     r0, r1, r0               ; 0203B2B4 000051e0
 	bne      WifiNet_0203B34C         ; 0203B2B8 2300001a
 	ldr      r0, [sb, #0x3c]          ; 0203B2BC 3c0099e5
-	bl       Thunk_02033BF0           ; 0203B2C0 4ae2ffeb
+	bl       ArrayGetCount            ; 0203B2C0 4ae2ffeb
 	cmp      r0, #0                   ; 0203B2C4 000050e3
 	bne      WifiNet_0203B34C         ; 0203B2C8 1f00001a
 	ldrh     r1, [sb, #0xc]           ; 0203B2CC bc10d9e1

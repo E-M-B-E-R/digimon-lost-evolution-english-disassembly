@@ -3683,7 +3683,7 @@ Irq_020796D0::
 	.word    0x04000208          ; 02079728
 
 
-Sub_0207972C::
+ScreenSub_0207972C::
 ; Leaf function (calls nothing)
 ; arm at 0x0207972C, 0x28 bytes
 ; called from 1 known site(s)
@@ -3701,7 +3701,7 @@ Sub_0207972C::
 	bx       lr                       ; 02079750 1eff2fe1
 
 
-Sub_02079754::
+ScreenSub_02079754::
 ; Leaf function (calls nothing)
 ; arm at 0x02079754, 0x28 bytes
 ; called from 2 known site(s)
@@ -3779,10 +3779,12 @@ Sub_020797C4::
 	.word    0x02173604          ; 020797E8
 
 
-Sub_020797EC::
-; General logic (not yet identified)
+ScreenEffectStart::
+; screen_effect_start(screens, a, b, frames): applies an effect to the
+; selected screens, immediately when frames==0 or through a task otherwise
+; (inferred: fade).
 ; arm at 0x020797EC, 0x134 bytes
-; calls: Gx3d_02079980, Sub_02079754, Gx3d_0207979C, TaskCreate, Math_02079A2C, Sub_020797C4
+; calls: Gx3d_02079980, ScreenSub_02079754, Gx3d_0207979C, TaskCreate, ScreenSub_02079A2C, Sub_020797C4
 ; called from 42 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 020797EC f8412de9
@@ -3806,7 +3808,7 @@ Sub_020797EC::
 	bne      .loc_02079844            ; 0207982C 0400001a
 	mov      r0, r6                   ; 02079830 0600a0e1
 	mov      r1, r5                   ; 02079834 0510a0e1
-	bl       Sub_02079754             ; 02079838 c5ffffeb
+	bl       ScreenSub_02079754       ; 02079838 c5ffffeb
 	bl       Gx3d_0207979C            ; 0207983C d6ffffeb
 	b        .loc_02079880            ; 02079840 0e0000ea
 .loc_02079844:
@@ -3823,7 +3825,7 @@ Sub_020797EC::
 	mov      r3, r5                   ; 02079864 0530a0e1
 	str      r4, [sp]                 ; 02079868 00408de5
 	mov      r1, #0                   ; 0207986C 0010a0e3
-	bl       Math_02079A2C            ; 02079870 6d0000eb
+	bl       ScreenSub_02079A2C       ; 02079870 6d0000eb
 	ldr      r1, [r8, #0x14]          ; 02079874 141098e5
 	ldr      r0, [pc, #0x90]          ; 02079878 90009fe5
 	str      r1, [r0]                 ; 0207987C 001080e5
@@ -3845,7 +3847,7 @@ Sub_020797EC::
 	bne      .loc_020798CC            ; 020798B0 0500001a
 	mov      r0, r6                   ; 020798B4 0600a0e1
 	mov      r1, r5                   ; 020798B8 0510a0e1
-	bl       Sub_02079754             ; 020798BC a4ffffeb
+	bl       ScreenSub_02079754       ; 020798BC a4ffffeb
 	bl       Sub_020797C4             ; 020798C0 bfffffeb
 	add      sp, sp, #4               ; 020798C4 04d08de2
 	pop      {r3, r4, r5, r6, r7, r8, pc} ; 020798C8 f881bde8
@@ -3863,7 +3865,7 @@ Sub_020797EC::
 	mov      r3, r5                   ; 020798EC 0530a0e1
 	str      r4, [sp]                 ; 020798F0 00408de5
 	mov      r1, #1                   ; 020798F4 0110a0e3
-	bl       Math_02079A2C            ; 020798F8 4b0000eb
+	bl       ScreenSub_02079A2C       ; 020798F8 4b0000eb
 	ldr      r1, [r7, #0x14]          ; 020798FC 141097e5
 	ldr      r0, [pc, #8]             ; 02079900 08009fe5
 	str      r1, [r0, #4]             ; 02079904 041080e5
@@ -3877,8 +3879,9 @@ Sub_020797EC::
 	.word    0x02079B20          ; 0207991C
 
 
-Sub_02079920::
-; Leaf function (calls nothing)
+ScreenEffectIsIdle::
+; screen_effect_is_idle(screens): screens 0=main,1=sub,3=both (inferred).
+; True when no effect task is active on those screens.
 ; arm at 0x02079920, 0x60 bytes
 ; called from 37 known site(s)
 	.arm
@@ -3977,10 +3980,10 @@ Gx3d_020799FC::
 	pop      {r4, pc}                 ; 02079A28 1080bde8
 
 
-Math_02079A2C::
+ScreenSub_02079A2C::
 ; General logic (not yet identified)
 ; arm at 0x02079A2C, 0x6C bytes, class: math
-; calls: Sub_0207972C, Sub_02079754, Math_020011E8
+; calls: ScreenSub_0207972C, ScreenSub_02079754, Math_020011E8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02079A2C 70402de9
@@ -3995,12 +3998,12 @@ Math_02079A2C::
 	strle    r0, [r4, #0x20]          ; 02079A50 200084d5
 	mov      r0, r6                   ; 02079A54 0600a0e1
 	mov      r1, r5                   ; 02079A58 0510a0e1
-	bl       Sub_0207972C             ; 02079A5C 32ffffeb
+	bl       ScreenSub_0207972C       ; 02079A5C 32ffffeb
 	lsl      r2, r0, #0xc             ; 02079A60 0026a0e1
 	mov      r0, r6                   ; 02079A64 0600a0e1
 	mov      r1, r5                   ; 02079A68 0510a0e1
 	str      r2, [r4, #0x24]          ; 02079A6C 242084e5
-	bl       Sub_02079754             ; 02079A70 37ffffeb
+	bl       ScreenSub_02079754       ; 02079A70 37ffffeb
 	ldr      r1, [r4, #0x20]          ; 02079A74 201094e5
 	lsl      r3, r0, #0xc             ; 02079A78 0036a0e1
 	ldr      r2, [r4, #0x24]          ; 02079A7C 242094e5
