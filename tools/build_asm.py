@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a ROM from the asm/ sources.
 
-Also applies data/encounters.txt (see data_text.py) to STAGE_DATA.PAK.
+Also applies data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py).
 
 Usage: build_asm.py <base.nds> <out.nds> [asm_dir]
 
@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import keystone as ks  # noqa: E402
 from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
+import gifts  # noqa: E402
 
 INSN = re.compile(r"^\s+(\S+)(?:\s+(.*?))?\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
 LABEL = re.compile(r"^(\.?[A-Za-z_][\w.]*)::?$")
@@ -124,6 +125,8 @@ def main(rom_path, out_path, asm_dir="asm"):
             changed.append(name)
     if data_text.apply(rom):
         changed.append("data/encounters.txt")
+    if gifts.apply(rom):
+        changed.append("data/gifts.txt")
     rom.finish(out_path)
     print("built %s (modules changed: %s)" % (out_path, ", ".join(changed) or "none"))
 
