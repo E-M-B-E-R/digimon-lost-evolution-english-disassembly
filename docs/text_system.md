@@ -26,6 +26,14 @@ Findings from Ghidra analysis of `arm9_02000000.bin` (names are Ghidra labels, a
 | 020ADA98 | `get_player_name_ptr` | player name (save data + 0x3B4) |
 | 0202EA30 | `text_next_char` | reads next char (handles 2-byte codes) |
 | 0201E7AC | `sprintf` | |
+| 020A59C8 | `msg_alloc_slot` | first free slot of 8 (-1 if none) |
+| 020A586C | `msg_get_string` | slot, index -> pointer to string in the loaded pack |
+| 020A58A0 | `msg_get_string_paged` | like above; reloads the right page (`index / page_size`) first |
+| 020A591C | `msg_set_page_size` | strings per page for a slot |
+| 020A5818 | `msg_free_slot` | frees the pack buffer |
+| 02106490 / 021066A8 / 02106554 | `msg_setup_pack3_slot6` / `msg_setup_pack5` / `msg_setup_pack4` | load a paged pack (page sizes 200 / 100 / 50) |
+
+`msg_load_pack(slot, pack, page, mode)`: the third argument is a page number into the pack.
 
 ## Escape codes (`^` + char)
 | Code | Meaning |

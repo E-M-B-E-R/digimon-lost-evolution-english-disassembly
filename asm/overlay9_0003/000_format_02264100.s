@@ -712,7 +712,7 @@ loc_022648C4:
     ldr      r0, [pc, #0x30]          @ 022648C4 30009fe5
     mov      r1, #0xff                @ 022648C8 ff10a0e3
     mov      r2, #6                   @ 022648CC 0620a0e3
-    bl       sub_02007F88             @ 022648D0 ac8df6eb
+    bl       mi_cpu_fill8             @ 022648D0 ac8df6eb
 loc_022648D4:
     bl       sub_02264900             @ 022648D4 090000eb
     cmp      r0, #0                   @ 022648D8 000050e3

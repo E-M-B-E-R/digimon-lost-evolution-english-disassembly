@@ -133,7 +133,7 @@ loc_020A8338:
 @ ======================================================================
 @ sub_020A8430  [arm]  addr=0x020A8430 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A8430:
@@ -142,7 +142,7 @@ sub_020A8430:
     ldr      r0, [pc, #0x10]          @ 020A8434 10009fe5
     mov      r1, #0                   @ 020A8438 0010a0e3
     mov      r2, #0x18                @ 020A843C 1820a0e3
-    bl       sub_02007F88             @ 020A8440 d07efdeb
+    bl       mi_cpu_fill8             @ 020A8440 d07efdeb
     mov      r0, #1                   @ 020A8444 0100a0e3
     pop      {r3, pc}                 @ 020A8448 0880bde8
     .word    0x02236150          @ 020A844C
@@ -150,7 +150,7 @@ sub_020A8430:
 @ ======================================================================
 @ sub_020A8450  [arm]  addr=0x020A8450 size=0x158  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020286CC, sub_0207A118, sub_02008100, sub_02007F88
+@   - Calls: heap_alloc, alloc_count_inc, mi_cpu_copy8, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A8450:
@@ -176,16 +176,16 @@ sub_020A8450:
     ldr      r0, [r0]                 @ 020A8498 000090e5
     add      r1, r6, #0x10            @ 020A849C 101086e2
     mov      r2, #4                   @ 020A84A0 0420a0e3
-    bl       sub_020286CC             @ 020A84A4 8800feeb
+    bl       heap_alloc               @ 020A84A4 8800feeb
     movs     sb, r0                   @ 020A84A8 0090b0e1
     beq      loc_020A84B4             @ 020A84AC 0000000a
-    bl       sub_0207A118             @ 020A84B0 1847ffeb
+    bl       alloc_count_inc          @ 020A84B0 1847ffeb
 loc_020A84B4:
     mov      r0, r5                   @ 020A84B4 0500a0e1
     mov      r1, sb                   @ 020A84B8 0910a0e1
     add      r2, r6, #0x10            @ 020A84BC 102086e2
     str      sb, [r4, #4]             @ 020A84C0 049084e5
-    bl       sub_02008100             @ 020A84C4 0d7ffdeb
+    bl       mi_cpu_copy8             @ 020A84C4 0d7ffdeb
     b        loc_020A84D4             @ 020A84C8 010000ea
 loc_020A84CC:
     mov      r0, #0                   @ 020A84CC 0000a0e3
@@ -198,10 +198,10 @@ loc_020A84D4:
     ldr      r1, [r5, #0xc]           @ 020A84E4 0c1095e5
     ldr      r0, [r0]                 @ 020A84E8 000090e5
     add      r1, r1, #0x10            @ 020A84EC 101081e2
-    bl       sub_020286CC             @ 020A84F0 7500feeb
+    bl       heap_alloc               @ 020A84F0 7500feeb
     movs     r6, r0                   @ 020A84F4 0060b0e1
     beq      loc_020A8500             @ 020A84F8 0000000a
-    bl       sub_0207A118             @ 020A84FC 0547ffeb
+    bl       alloc_count_inc          @ 020A84FC 0547ffeb
 loc_020A8500:
     ldr      r0, [r5]                 @ 020A8500 000095e5
     str      r6, [r4, #8]             @ 020A8504 086084e5
@@ -225,10 +225,10 @@ loc_020A8538:
     ldr      r0, [pc, #0x54]          @ 020A8548 54009fe5
     add      r1, r6, #0x10            @ 020A854C 101086e2
     ldr      r0, [r0]                 @ 020A8550 000090e5
-    bl       sub_020286CC             @ 020A8554 5c00feeb
+    bl       heap_alloc               @ 020A8554 5c00feeb
     movs     sb, r0                   @ 020A8558 0090b0e1
     beq      loc_020A8564             @ 020A855C 0000000a
-    bl       sub_0207A118             @ 020A8560 ec46ffeb
+    bl       alloc_count_inc          @ 020A8560 ec46ffeb
 loc_020A8564:
     str      sb, [r4, #8]             @ 020A8564 089084e5
     str      r8, [sb]                 @ 020A8568 008089e5
@@ -243,7 +243,7 @@ loc_020A8588:
     ldr      r0, [r4, #8]             @ 020A8588 080094e5
     ldr      r2, [r0, #0xc]           @ 020A858C 0c2090e5
     add      r0, r0, #0x10            @ 020A8590 100080e2
-    bl       sub_02007F88             @ 020A8594 7b7efdeb
+    bl       mi_cpu_fill8             @ 020A8594 7b7efdeb
     mov      r0, r4                   @ 020A8598 0400a0e1
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 020A859C f883bde8
     .word    0x02236150          @ 020A85A0
@@ -252,7 +252,7 @@ loc_020A8588:
 @ ======================================================================
 @ sub_020A85A8  [arm]  addr=0x020A85A8 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC, sub_02007F88
+@   - Calls: alloc_count_dec, heap_free, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A85A8:
@@ -263,28 +263,28 @@ sub_020A85A8:
     cmp      r4, #0                   @ 020A85B4 000054e3
     beq      loc_020A85D4             @ 020A85B8 0500000a
     beq      loc_020A85C4             @ 020A85BC 0000000a
-    bl       sub_0207A130             @ 020A85C0 da46ffeb
+    bl       alloc_count_dec          @ 020A85C0 da46ffeb
 loc_020A85C4:
     ldr      r0, [pc, #0x44]          @ 020A85C4 44009fe5
     mov      r1, r4                   @ 020A85C8 0410a0e1
     ldr      r0, [r0]                 @ 020A85CC 000090e5
-    bl       sub_020286FC             @ 020A85D0 4900feeb
+    bl       heap_free                @ 020A85D0 4900feeb
 loc_020A85D4:
     ldr      r4, [r5, #8]             @ 020A85D4 084095e5
     cmp      r4, #0                   @ 020A85D8 000054e3
     beq      loc_020A85F8             @ 020A85DC 0500000a
     beq      loc_020A85E8             @ 020A85E0 0000000a
-    bl       sub_0207A130             @ 020A85E4 d146ffeb
+    bl       alloc_count_dec          @ 020A85E4 d146ffeb
 loc_020A85E8:
     ldr      r0, [pc, #0x20]          @ 020A85E8 20009fe5
     mov      r1, r4                   @ 020A85EC 0410a0e1
     ldr      r0, [r0]                 @ 020A85F0 000090e5
-    bl       sub_020286FC             @ 020A85F4 4000feeb
+    bl       heap_free                @ 020A85F4 4000feeb
 loc_020A85F8:
     mov      r0, r5                   @ 020A85F8 0500a0e1
     mov      r1, #0                   @ 020A85FC 0010a0e3
     mov      r2, #0xc                 @ 020A8600 0c20a0e3
-    bl       sub_02007F88             @ 020A8604 5f7efdeb
+    bl       mi_cpu_fill8             @ 020A8604 5f7efdeb
     mov      r0, #1                   @ 020A8608 0100a0e3
     pop      {r3, r4, r5, pc}         @ 020A860C 3880bde8
     .word    0x02173614          @ 020A8610
@@ -1520,13 +1520,13 @@ sub_020A9410:
     mov      r2, #0x88                @ 020A941C 8820a0e3
     bx       ip                       @ 020A9420 1cff2fe1
     .word    0x02236168          @ 020A9424
-    .word    0x02007F88          @ 020A9428 | func pointer -> sub_02007F88
+    .word    0x02007F88          @ 020A9428 | func pointer -> mi_cpu_fill8
 
 @ ======================================================================
 @ sub_020A942C  [arm]  addr=0x020A942C size=0x268  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_0207D218, sub_0207D258, sub_020286CC, sub_0207A118, sub_0207B55C, sub_0207EF00, sub_0207FC98, sub_0207FE74 ...
+@   - Calls: sub_0207D218, sub_0207D258, heap_alloc, alloc_count_inc, sub_0207B55C, sub_0207EF00, sub_0207FC98, sub_0207FE74 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A942C:
@@ -1583,10 +1583,10 @@ sub_020A942C:
     mov      r1, #0x1000              @ 020A94F0 011aa0e3
     ldr      r0, [r0]                 @ 020A94F4 000090e5
     mov      r2, #4                   @ 020A94F8 0420a0e3
-    bl       sub_020286CC             @ 020A94FC 72fcfdeb
+    bl       heap_alloc               @ 020A94FC 72fcfdeb
     movs     r8, r0                   @ 020A9500 0080b0e1
     beq      loc_020A950C             @ 020A9504 0000000a
-    bl       sub_0207A118             @ 020A9508 0243ffeb
+    bl       alloc_count_inc          @ 020A9508 0243ffeb
 loc_020A950C:
     ldr      r2, [r6, #0xc]           @ 020A950C 0c2096e5
     str      r8, [r5, #0x10]          @ 020A9510 108085e5
@@ -1623,10 +1623,10 @@ loc_020A953C:
     mov      r1, #0x1000              @ 020A9588 011aa0e3
     ldr      r0, [r0]                 @ 020A958C 000090e5
     mov      r2, #4                   @ 020A9590 0420a0e3
-    bl       sub_020286CC             @ 020A9594 4cfcfdeb
+    bl       heap_alloc               @ 020A9594 4cfcfdeb
     movs     r8, r0                   @ 020A9598 0080b0e1
     beq      loc_020A95A4             @ 020A959C 0000000a
-    bl       sub_0207A118             @ 020A95A0 dc42ffeb
+    bl       alloc_count_inc          @ 020A95A0 dc42ffeb
 loc_020A95A4:
     ldr      r2, [r6, #0x1c]          @ 020A95A4 1c2096e5
     str      r8, [r5, #0x14]          @ 020A95A8 148085e5
@@ -2401,7 +2401,7 @@ loc_020A9E38:
 @ ======================================================================
 @ sub_020A9E5C  [arm]  addr=0x020A9E5C size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A9E5C:
@@ -2412,7 +2412,7 @@ sub_020A9E5C:
     mov      r0, r4                   @ 020A9E68 0400a0e1
     mov      r1, r5                   @ 020A9E6C 0510a0e1
     mov      r2, #0x440               @ 020A9E70 112da0e3
-    bl       sub_02007F88             @ 020A9E74 4378fdeb
+    bl       mi_cpu_fill8             @ 020A9E74 4378fdeb
     mvn      r1, #0                   @ 020A9E78 0010e0e3
     mov      r0, #0x1c                @ 020A9E7C 1c00a0e3
 
@@ -2437,7 +2437,7 @@ sub_020A9E80:
 @ ======================================================================
 @ sub_020A9EA4  [arm]  addr=0x020A9EA4 size=0x5C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02007F88, sub_020A9FE8
+@   - Calls: mi_cpu_fill8, sub_020A9FE8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A9EA4:
@@ -2454,7 +2454,7 @@ sub_020A9EA4:
     add      r0, r5, #0xc             @ 020A9EC8 0c0085e2
     mov      r2, #0x1f8               @ 020A9ECC 7e2fa0e3
     str      r4, [r5, #8]             @ 020A9ED0 084085e5
-    bl       sub_02007F88             @ 020A9ED4 2b78fdeb
+    bl       mi_cpu_fill8             @ 020A9ED4 2b78fdeb
     mov      r0, r5                   @ 020A9ED8 0500a0e1
     mov      r1, r4                   @ 020A9EDC 0410a0e1
     mov      r2, r4                   @ 020A9EE0 0420a0e1
@@ -2469,7 +2469,7 @@ sub_020A9EA4:
 @ ======================================================================
 @ sub_020A9F00  [arm]  addr=0x020A9F00 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A9F00:
@@ -2479,7 +2479,7 @@ sub_020A9F00:
     mov      r1, r4                   @ 020A9F08 0410a0e1
     mov      r2, #0x220               @ 020A9F0C 222ea0e3
     mov      r5, r0                   @ 020A9F10 0050a0e1
-    bl       sub_02007F88             @ 020A9F14 1b78fdeb
+    bl       mi_cpu_fill8             @ 020A9F14 1b78fdeb
     mvn      r2, #0                   @ 020A9F18 0020e0e3
     mov      r0, #0x1c                @ 020A9F1C 1c00a0e3
 
@@ -2502,7 +2502,7 @@ sub_020A9F20:
 @ ======================================================================
 @ sub_020A9F3C  [arm]  addr=0x020A9F3C size=0x68  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02008100
+@   - Calls: mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A9F3C:
@@ -2523,7 +2523,7 @@ sub_020A9F3C:
     mov      r0, r3                   @ 020A9F70 0300a0e1
     mov      r1, r7                   @ 020A9F74 0710a0e1
     mov      r2, #0x10                @ 020A9F78 1020a0e3
-    bl       sub_02008100             @ 020A9F7C 5f78fdeb
+    bl       mi_cpu_copy8             @ 020A9F7C 5f78fdeb
     ldr      r1, [sp, #0x18]          @ 020A9F80 18109de5
     mov      r0, #1                   @ 020A9F84 0100a0e3
     str      r1, [r7, #0x10]          @ 020A9F88 101087e5
@@ -2728,7 +2728,7 @@ sub_020AA11C:
 @ ======================================================================
 @ sub_020AA144  [arm]  addr=0x020AA144 size=0x80  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02008100, sub_020AA144
+@   - Calls: mi_cpu_copy8, sub_020AA144
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AA144:
@@ -2737,7 +2737,7 @@ sub_020AA144:
     mov      r2, fp                   @ 020AA148 0b20a0e1
     add      r0, r6, r8               @ 020AA14C 080086e0
     add      r1, r5, r8               @ 020AA150 081085e0
-    bl       sub_02008100             @ 020AA154 e977fdeb
+    bl       mi_cpu_copy8             @ 020AA154 e977fdeb
     add      r2, sl, r8               @ 020AA158 08208ae0
     ldr      r0, [r2, #0x1c]          @ 020AA15C 1c0092e5
     add      r1, sb, r8               @ 020AA160 081089e0
@@ -2793,7 +2793,7 @@ sub_020AA1C4:
 @ ======================================================================
 @ sub_020AA200  [arm]  addr=0x020AA200 size=0x8C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02008100, sub_020AA200, sub_020AA060, thunk_020AA28C
+@   - Calls: mi_cpu_copy8, sub_020AA200, sub_020AA060, thunk_020AA28C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AA200:
@@ -2802,7 +2802,7 @@ sub_020AA200:
     mov      r2, fp                   @ 020AA204 0b20a0e1
     add      r0, r6, sb               @ 020AA208 090086e0
     add      r1, r5, sb               @ 020AA20C 091085e0
-    bl       sub_02008100             @ 020AA210 ba77fdeb
+    bl       mi_cpu_copy8             @ 020AA210 ba77fdeb
     add      r2, sl, sb               @ 020AA214 09208ae0
     ldr      r0, [r2, #0x14]          @ 020AA218 140092e5
     add      r1, r8, sb               @ 020AA21C 091088e0
@@ -3158,7 +3158,7 @@ loc_020AA600:
 @ ======================================================================
 @ sub_020AA608  [arm]  addr=0x020AA608 size=0xB0  category=unknown
 @   - References strings: "/MAP_INFO.PAK" | "/MAP_COLL.PAK" | "/MAP_NSCR.PAK"
-@   - Calls: sub_0208A128, sub_02007F88
+@   - Calls: fs_lookup_path, mi_cpu_fill8
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020AA608:
@@ -3166,32 +3166,32 @@ sub_020AA608:
     push     {r4, r5, r6, lr}         @ 020AA608 70402de9
     ldr      r0, [pc, #0x74]          @ 020AA60C 74009fe5 | string "/MAP_INFO.PAK"
     ldr      r1, [pc, #0x74]          @ 020AA610 74109fe5
-    bl       sub_0208A128             @ 020AA614 c37effeb
+    bl       fs_lookup_path           @ 020AA614 c37effeb
     ldr      r0, [pc, #0x70]          @ 020AA618 70009fe5 | string "/MAP_COLL.PAK"
     ldr      r1, [pc, #0x70]          @ 020AA61C 70109fe5
-    bl       sub_0208A128             @ 020AA620 c07effeb
+    bl       fs_lookup_path           @ 020AA620 c07effeb
     ldr      r0, [pc, #0x6c]          @ 020AA624 6c009fe5 | string "/MAP_NSCR.PAK"
     ldr      r1, [pc, #0x6c]          @ 020AA628 6c109fe5
-    bl       sub_0208A128             @ 020AA62C bd7effeb
+    bl       fs_lookup_path           @ 020AA62C bd7effeb
     ldr      r0, [pc, #0x68]          @ 020AA630 68009fe5 | string "/MAP_NCGR.PAK"
     ldr      r1, [pc, #0x68]          @ 020AA634 68109fe5
-    bl       sub_0208A128             @ 020AA638 ba7effeb
+    bl       fs_lookup_path           @ 020AA638 ba7effeb
     ldr      r0, [pc, #0x64]          @ 020AA63C 64009fe5 | string "/MAP_NCLR.PAK"
     ldr      r1, [pc, #0x64]          @ 020AA640 64109fe5
-    bl       sub_0208A128             @ 020AA644 b77effeb
+    bl       fs_lookup_path           @ 020AA644 b77effeb
     ldr      r6, [pc, #0x60]          @ 020AA648 60609fe5
     mov      r4, #0                   @ 020AA64C 0040a0e3
     mov      r0, r6                   @ 020AA650 0600a0e1
     mov      r1, r4                   @ 020AA654 0410a0e1
     mov      r5, #0x40                @ 020AA658 4050a0e3
     mov      r2, r5                   @ 020AA65C 0520a0e1
-    bl       sub_02007F88             @ 020AA660 4876fdeb
+    bl       mi_cpu_fill8             @ 020AA660 4876fdeb
     mov      r1, r4                   @ 020AA664 0410a0e1
     sub      r4, r5, #0x41            @ 020AA668 414045e2
     mov      r2, r5                   @ 020AA66C 0520a0e1
     str      r4, [r6]                 @ 020AA670 004086e5
     ldr      r0, [pc, #0x38]          @ 020AA674 38009fe5
-    bl       sub_02007F88             @ 020AA678 4276fdeb
+    bl       mi_cpu_fill8             @ 020AA678 4276fdeb
     str      r4, [r6, #0x40]          @ 020AA67C 404086e5
     mov      r0, #1                   @ 020AA680 0100a0e3
     pop      {r4, r5, r6, pc}         @ 020AA684 7080bde8
@@ -3498,7 +3498,7 @@ loc_020AA91C:
 @ ======================================================================
 @ sub_020AAA40  [arm]  addr=0x020AAA40 size=0xF4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC
+@   - Calls: alloc_count_dec, heap_free
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AAA40:
@@ -3512,11 +3512,11 @@ sub_020AAA40:
     beq      loc_020AAA7C             @ 020AAA58 0700000a
     cmp      r7, #0                   @ 020AAA5C 000057e3
     beq      loc_020AAA68             @ 020AAA60 0000000a
-    bl       sub_0207A130             @ 020AAA64 b13dffeb
+    bl       alloc_count_dec          @ 020AAA64 b13dffeb
 loc_020AAA68:
     ldr      r0, [r5]                 @ 020AAA68 000095e5
     mov      r1, r7                   @ 020AAA6C 0710a0e1
-    bl       sub_020286FC             @ 020AAA70 21f7fdeb
+    bl       heap_free                @ 020AAA70 21f7fdeb
     str      r6, [r4]                 @ 020AAA74 006084e5
     str      r6, [r4, #4]             @ 020AAA78 046084e5
 loc_020AAA7C:
@@ -3524,11 +3524,11 @@ loc_020AAA7C:
     cmp      r7, #0                   @ 020AAA80 000057e3
     beq      loc_020AAAA4             @ 020AAA84 0600000a
     beq      loc_020AAA90             @ 020AAA88 0000000a
-    bl       sub_0207A130             @ 020AAA8C a73dffeb
+    bl       alloc_count_dec          @ 020AAA8C a73dffeb
 loc_020AAA90:
     ldr      r0, [r5]                 @ 020AAA90 000095e5
     mov      r1, r7                   @ 020AAA94 0710a0e1
-    bl       sub_020286FC             @ 020AAA98 17f7fdeb
+    bl       heap_free                @ 020AAA98 17f7fdeb
     str      r6, [r4, #8]             @ 020AAA9C 086084e5
     str      r6, [r4, #0xc]           @ 020AAAA0 0c6084e5
 loc_020AAAA4:
@@ -3536,11 +3536,11 @@ loc_020AAAA4:
     cmp      r7, #0                   @ 020AAAA8 000057e3
     beq      loc_020AAACC             @ 020AAAAC 0600000a
     beq      loc_020AAAB8             @ 020AAAB0 0000000a
-    bl       sub_0207A130             @ 020AAAB4 9d3dffeb
+    bl       alloc_count_dec          @ 020AAAB4 9d3dffeb
 loc_020AAAB8:
     ldr      r0, [r5]                 @ 020AAAB8 000095e5
     mov      r1, r7                   @ 020AAABC 0710a0e1
-    bl       sub_020286FC             @ 020AAAC0 0df7fdeb
+    bl       heap_free                @ 020AAAC0 0df7fdeb
     str      r6, [r4, #0x10]          @ 020AAAC4 106084e5
     str      r6, [r4, #0x14]          @ 020AAAC8 146084e5
 loc_020AAACC:
@@ -3548,11 +3548,11 @@ loc_020AAACC:
     cmp      r7, #0                   @ 020AAAD0 000057e3
     beq      loc_020AAAF4             @ 020AAAD4 0600000a
     beq      loc_020AAAE0             @ 020AAAD8 0000000a
-    bl       sub_0207A130             @ 020AAADC 933dffeb
+    bl       alloc_count_dec          @ 020AAADC 933dffeb
 loc_020AAAE0:
     ldr      r0, [r5]                 @ 020AAAE0 000095e5
     mov      r1, r7                   @ 020AAAE4 0710a0e1
-    bl       sub_020286FC             @ 020AAAE8 03f7fdeb
+    bl       heap_free                @ 020AAAE8 03f7fdeb
     str      r6, [r4, #0x18]          @ 020AAAEC 186084e5
     str      r6, [r4, #0x1c]          @ 020AAAF0 1c6084e5
 loc_020AAAF4:
@@ -3560,11 +3560,11 @@ loc_020AAAF4:
     cmp      r7, #0                   @ 020AAAF8 000057e3
     beq      loc_020AAB20             @ 020AAAFC 0700000a
     beq      loc_020AAB08             @ 020AAB00 0000000a
-    bl       sub_0207A130             @ 020AAB04 893dffeb
+    bl       alloc_count_dec          @ 020AAB04 893dffeb
 loc_020AAB08:
     ldr      r0, [r5]                 @ 020AAB08 000095e5
     mov      r1, r7                   @ 020AAB0C 0710a0e1
-    bl       sub_020286FC             @ 020AAB10 f9f6fdeb
+    bl       heap_free                @ 020AAB10 f9f6fdeb
     str      r6, [r4, #0x20]          @ 020AAB14 206084e5
     str      r6, [r4, #0x24]          @ 020AAB18 246084e5
     str      r6, [r4, #0x28]          @ 020AAB1C 286084e5
@@ -3578,7 +3578,7 @@ loc_020AAB20:
 @ ======================================================================
 @ sub_020AAB34  [arm]  addr=0x020AAB34 size=0xC8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286CC, sub_0207A118, sub_0208A23C
+@   - Calls: heap_alloc, alloc_count_inc, sub_0208A23C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AAB34:
@@ -3594,10 +3594,10 @@ sub_020AAB34:
     mov      r1, #0x20                @ 020AAB54 2010a0e3
     ldr      r0, [r0]                 @ 020AAB58 000090e5
     mov      r2, #4                   @ 020AAB5C 0420a0e3
-    bl       sub_020286CC             @ 020AAB60 d9f6fdeb
+    bl       heap_alloc               @ 020AAB60 d9f6fdeb
     movs     r5, r0                   @ 020AAB64 0050b0e1
     beq      loc_020AAB70             @ 020AAB68 0000000a
-    bl       sub_0207A118             @ 020AAB6C 693dffeb
+    bl       alloc_count_inc          @ 020AAB6C 693dffeb
 loc_020AAB70:
     ldr      r0, [pc, #0x7c]          @ 020AAB70 7c009fe5
     str      r5, [r4]                 @ 020AAB74 005084e5
@@ -3640,7 +3640,7 @@ loc_020AABC8:
 @ ======================================================================
 @ sub_020AABFC  [arm]  addr=0x020AABFC size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC
+@   - Calls: alloc_count_dec, heap_free
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AABFC:
@@ -3652,12 +3652,12 @@ sub_020AABFC:
     moveq    r0, #1                   @ 020AAC0C 0100a003
     popeq    {r3, r4, r5, pc}         @ 020AAC10 3880bd08
     beq      loc_020AAC1C             @ 020AAC14 0000000a
-    bl       sub_0207A130             @ 020AAC18 443dffeb
+    bl       alloc_count_dec          @ 020AAC18 443dffeb
 loc_020AAC1C:
     ldr      r0, [pc, #0x18]          @ 020AAC1C 18009fe5
     mov      r1, r4                   @ 020AAC20 0410a0e1
     ldr      r0, [r0]                 @ 020AAC24 000090e5
-    bl       sub_020286FC             @ 020AAC28 b3f6fdeb
+    bl       heap_free                @ 020AAC28 b3f6fdeb
     mov      r0, #0                   @ 020AAC2C 0000a0e3
     str      r0, [r5]                 @ 020AAC30 000085e5
     mov      r0, #1                   @ 020AAC34 0100a0e3
@@ -3700,7 +3700,7 @@ sub_020AAC6C:
 @ ======================================================================
 @ sub_020AAC80  [arm]  addr=0x020AAC80 size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC
+@   - Calls: alloc_count_dec, heap_free
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AAC80:
@@ -3713,12 +3713,12 @@ sub_020AAC80:
     popeq    {r3, r4, r5, pc}         @ 020AAC94 3880bd08
     beq      loc_020AACBC             @ 020AAC98 0700000a
     beq      loc_020AACA4             @ 020AAC9C 0000000a
-    bl       sub_0207A130             @ 020AACA0 223dffeb
+    bl       alloc_count_dec          @ 020AACA0 223dffeb
 loc_020AACA4:
     ldr      r0, [pc, #0x18]          @ 020AACA4 18009fe5
     mov      r1, r4                   @ 020AACA8 0410a0e1
     ldr      r0, [r0]                 @ 020AACAC 000090e5
-    bl       sub_020286FC             @ 020AACB0 91f6fdeb
+    bl       heap_free                @ 020AACB0 91f6fdeb
     mov      r0, #0                   @ 020AACB4 0000a0e3
     str      r0, [r5]                 @ 020AACB8 000085e5
 loc_020AACBC:

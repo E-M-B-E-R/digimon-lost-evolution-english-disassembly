@@ -5,7 +5,7 @@
 @ ======================================================================
 @ sub_02031E7C  [arm]  addr=0x02031E7C size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, memcpy_0201C5C0
+@   - Calls: strlen, memcpy_0201C5C0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02031E7C:
@@ -16,7 +16,7 @@ sub_02031E7C:
     mov      r4, r0                   @ 02031E88 0040a0e1
     mov      r0, r7                   @ 02031E8C 0700a0e1
     mov      r6, r2                   @ 02031E90 0260a0e1
-    bl       strlen_0201E9F8          @ 02031E94 d7b2ffeb
+    bl       strlen                   @ 02031E94 d7b2ffeb
     add      r5, r0, #1               @ 02031E98 015080e2
     ldr      r0, [r4]                 @ 02031E9C 000094e5
     mov      r1, r7                   @ 02031EA0 0710a0e1
@@ -281,7 +281,7 @@ sub_02032150:
 @ ======================================================================
 @ sub_02032160  [arm]  addr=0x02032160 size=0x240  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, wifi_net_02031D48, sub_02031FD0, sub_02031ECC, sub_02031F44, sub_02031E7C, sub_02031F9C, sub_02031EF0 ...
+@   - Calls: strlen, wifi_net_02031D48, sub_02031FD0, sub_02031ECC, sub_02031F44, sub_02031E7C, sub_02031F9C, sub_02031EF0 ...
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_02032160:
@@ -296,13 +296,13 @@ sub_02032160:
     ldreq    r7, [pc, #0x218]         @ 0203217C 18729f05 | ptr 0x0214C294
     mov      r0, r8                   @ 02032180 0800a0e1
     mov      r6, r3                   @ 02032184 0360a0e1
-    bl       strlen_0201E9F8          @ 02032188 1ab2ffeb
+    bl       strlen                   @ 02032188 1ab2ffeb
     cmp      r0, #0x100               @ 0203218C 010c50e3
     addhi    sp, sp, #0x30c           @ 02032190 c3df8d82
     movhi    r0, #6                   @ 02032194 0600a083
     pophi    {r4, r5, r6, r7, r8, sb, pc} @ 02032198 f083bd88
     mov      r0, r7                   @ 0203219C 0700a0e1
-    bl       strlen_0201E9F8          @ 020321A0 14b2ffeb
+    bl       strlen                   @ 020321A0 14b2ffeb
     cmp      r0, #0x100               @ 020321A4 010c50e3
     addhi    sp, sp, #0x30c           @ 020321A8 c3df8d82
     movhi    r0, #6                   @ 020321AC 0600a083
@@ -592,7 +592,7 @@ loc_020324D4:
 @ ======================================================================
 @ sub_020324E0  [arm]  addr=0x020324E0 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_02032568
+@   - Calls: strlen, sub_02032568
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020324E0:
@@ -602,7 +602,7 @@ sub_020324E0:
     mov      r7, r2                   @ 020324E8 0270a0e1
     add      r0, sb, #0x54            @ 020324EC 540089e2
     mov      r8, r1                   @ 020324F0 0180a0e1
-    bl       strlen_0201E9F8          @ 020324F4 3fb1ffeb
+    bl       strlen                   @ 020324F4 3fb1ffeb
     mov      r5, r0                   @ 020324F8 0050a0e1
     cmp      r7, #0                   @ 020324FC 000057e3
     add      r6, sb, #0x54            @ 02032500 546089e2
@@ -934,7 +934,7 @@ loc_02032870:
 @ ======================================================================
 @ sub_02032890  [arm]  addr=0x02032890 size=0xF0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02033BF8, sub_02030270, sub_02030208, strlen_0201E9F8, sub_02032890
+@   - Calls: sub_02033BF8, sub_02030270, sub_02030208, strlen, sub_02032890
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02032890:
@@ -989,7 +989,7 @@ loc_02032920:
     mov      r2, r8                   @ 02032940 0820a0e1
     bl       sub_02030208             @ 02032944 2ff6ffeb
     mov      r0, r8                   @ 02032948 0800a0e1
-    bl       strlen_0201E9F8          @ 0203294C 29b0ffeb
+    bl       strlen                   @ 0203294C 29b0ffeb
     add      r0, r0, #1               @ 02032950 010080e2
     add      r8, r8, r0               @ 02032954 008088e0
     sub      r7, r7, r0               @ 02032958 007047e0
@@ -1008,7 +1008,7 @@ loc_02032974:
 @ ======================================================================
 @ sub_02032980  [arm]  addr=0x02032980 size=0xD0  category=unknown
 @   - Contains a loop
-@   - Calls: thunk_02030BBC, thunk_02030BB4, strlen_0201E9F8, sub_02030208
+@   - Calls: thunk_02030BBC, thunk_02030BB4, strlen, sub_02030208
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02032980:
@@ -1026,7 +1026,7 @@ loc_02032998:
 loc_020329A4:
     mov      r0, r8                   @ 020329A4 0800a0e1
     mov      r4, r8                   @ 020329A8 0840a0e1
-    bl       strlen_0201E9F8          @ 020329AC 11b0ffeb
+    bl       strlen                   @ 020329AC 11b0ffeb
     add      r3, r0, #1               @ 020329B0 013080e2
     add      r8, r8, r3               @ 020329B4 038088e0
     mov      r0, sb                   @ 020329B8 0900a0e1
@@ -1035,7 +1035,7 @@ loc_020329A4:
     sub      r7, r7, r3               @ 020329C4 037047e0
     bl       sub_02030208             @ 020329C8 0ef6ffeb
     mov      r0, r8                   @ 020329CC 0800a0e1
-    bl       strlen_0201E9F8          @ 020329D0 08b0ffeb
+    bl       strlen                   @ 020329D0 08b0ffeb
     add      r0, r0, #1               @ 020329D4 010080e2
     add      r8, r8, r0               @ 020329D8 008088e0
     sub      r7, r7, r0               @ 020329DC 007047e0
@@ -5142,7 +5142,7 @@ timer_02035804:
 @ ======================================================================
 @ sub_02035838  [arm]  addr=0x02035838 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_02035FB4, sub_0201EA14
+@   - Calls: strlen, sub_02035FB4, sub_0201EA14
 @   - Called from 12 known site(s)
 @ ======================================================================
 sub_02035838:
@@ -5151,7 +5151,7 @@ sub_02035838:
     movs     r5, r0                   @ 0203583C 0050b0e1
     moveq    r0, #0                   @ 02035840 0000a003
     popeq    {r3, r4, r5, pc}         @ 02035844 3880bd08
-    bl       strlen_0201E9F8          @ 02035848 6aa4ffeb
+    bl       strlen                   @ 02035848 6aa4ffeb
     add      r0, r0, #1               @ 0203584C 010080e2
     bl       sub_02035FB4             @ 02035850 d70100eb
     movs     r4, r0                   @ 02035854 0040b0e1
@@ -5305,7 +5305,7 @@ sub_02035948:
 @ ======================================================================
 @ sub_02035964  [arm]  addr=0x02035964 size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0203592C, sub_02024174
+@   - Calls: sub_0203592C, divmod_u32
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02035964:
@@ -5316,7 +5316,7 @@ sub_02035964:
     popeq    {r3, r4, r5, pc}         @ 02035970 3880bd08
     bl       sub_0203592C             @ 02035974 ecffffeb
     mov      r1, r4                   @ 02035978 0410a0e1
-    bl       sub_02024174             @ 0203597C fcb9ffeb
+    bl       divmod_u32               @ 0203597C fcb9ffeb
     add      r0, r1, r5               @ 02035980 050081e0
     pop      {r3, r4, r5, pc}         @ 02035984 3880bde8
 
@@ -6033,7 +6033,7 @@ timer_02036078:
 @ ======================================================================
 @ wifi_net_020360C4  [arm]  addr=0x020360C4 size=0xF0  category=wifi_net
 @   - References strings: "%s.available.gs.nintendowifi.net"
-@   - Calls: sub_0201EA14, thunk_020358AC, sub_02004F4C, sub_02036004, sub_02035304, strlen_0201E9F8, memcpy_0201C5C0, timer_02036078
+@   - Calls: sub_0201EA14, thunk_020358AC, sub_02004F4C, sub_02036004, sub_02035304, strlen, memcpy_0201C5C0, timer_02036078
 @   - Called from 1 known site(s)
 @ ======================================================================
 wifi_net_020360C4:
@@ -6080,7 +6080,7 @@ loc_0203610C:
     mov      r1, #9                   @ 0203615C 0910a0e3
     mov      r0, r4                   @ 02036160 0400a0e1
     strb     r1, [r5, #0xc]           @ 02036164 0c10c5e5
-    bl       strlen_0201E9F8          @ 02036168 22a2ffeb
+    bl       strlen                   @ 02036168 22a2ffeb
     mov      r6, r0                   @ 0203616C 0060a0e1
     ldr      r0, [pc, #0x38]          @ 02036170 38009fe5
     mov      r1, r4                   @ 02036174 0410a0e1

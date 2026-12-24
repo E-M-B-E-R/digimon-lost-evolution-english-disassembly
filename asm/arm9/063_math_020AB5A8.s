@@ -2366,7 +2366,7 @@ sub_020ACCE8:
 @ ======================================================================
 @ sub_020ACD34  [arm]  addr=0x020ACD34 size=0x128  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88, sub_020ACFF0, sub_020AD01C, sub_020AF9B8, sub_020B2EC8, sub_020EB354, sub_020EA750, sub_020EB3B8 ...
+@   - Calls: mi_cpu_fill8, sub_020ACFF0, sub_020AD01C, sub_020AF9B8, sub_020B2EC8, sub_020EB354, sub_020EA750, sub_020EB3B8 ...
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_020ACD34:
@@ -2378,12 +2378,12 @@ sub_020ACD34:
     ldr      r0, [r5]                 @ 020ACD44 000095e5
     ldr      r2, [pc, #0x104]         @ 020ACD48 04219fe5
     mov      r1, r4                   @ 020ACD4C 0410a0e1
-    bl       sub_02007F88             @ 020ACD50 8c6cfdeb
+    bl       mi_cpu_fill8             @ 020ACD50 8c6cfdeb
     ldr      r0, [r5]                 @ 020ACD54 000095e5
     mov      r1, r4                   @ 020ACD58 0410a0e1
     add      r0, r0, #0xa8            @ 020ACD5C a80080e2
     mov      r2, #0x304               @ 020ACD60 c12fa0e3
-    bl       sub_02007F88             @ 020ACD64 876cfdeb
+    bl       mi_cpu_fill8             @ 020ACD64 876cfdeb
     ldr      r0, [pc, #0xe8]          @ 020ACD68 e8009fe5
     bl       sub_020ACFF0             @ 020ACD6C 9f0000eb
     mov      r0, r6                   @ 020ACD70 0600a0e1
@@ -3796,7 +3796,7 @@ sub_020ADA28:
 @ ======================================================================
 @ sub_020ADA2C  [arm]  addr=0x020ADA2C size=0x6C  category=unknown
 @   - Contains a loop
-@   - Calls: sub_0202EA30
+@   - Calls: text_next_char
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020ADA2C:
@@ -3809,7 +3809,7 @@ sub_020ADA2C:
     add      r5, r0, #0x3b4           @ 020ADA40 ed5f80e2
 loc_020ADA44:
     mov      r0, r4                   @ 020ADA44 0400a0e1
-    bl       sub_0202EA30             @ 020ADA48 f803feeb
+    bl       text_next_char           @ 020ADA48 f803feeb
     cmp      r0, #0                   @ 020ADA4C 000050e3
     asreq    r1, r0, #8               @ 020ADA50 4014a001
     strbeq   r1, [r5, r6]             @ 020ADA54 0610c507
@@ -3831,11 +3831,11 @@ loc_020ADA44:
     .word    0x02159540          @ 020ADA94
 
 @ ======================================================================
-@ sub_020ADA98  [arm]  addr=0x020ADA98 size=0x28  category=unknown
+@ get_player_name_ptr  [arm]  addr=0x020ADA98 size=0x28  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 4 known site(s)
 @ ======================================================================
-sub_020ADA98:
+get_player_name_ptr:
     .arm
     ldr      r0, [pc, #8]             @ 020ADA98 08009fe5 | ptr 0x02159540
     ldr      r0, [r0]                 @ 020ADA9C 000090e5
@@ -4667,7 +4667,7 @@ sub_020AE224:
 @ ======================================================================
 @ sub_020AE22C  [arm]  addr=0x020AE22C size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE64, sub_020ADE88, sub_02007F88, sub_020AE22C
+@   - Calls: sub_020ADE64, sub_020ADE88, mi_cpu_fill8, sub_020AE22C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AE22C:
@@ -4681,7 +4681,7 @@ sub_020AE22C:
     mov      r0, r4                   @ 020AE244 0400a0e1
     mov      r1, #0                   @ 020AE248 0010a0e3
     mov      r2, #0x78                @ 020AE24C 7820a0e3
-    bl       sub_02007F88             @ 020AE250 4c67fdeb
+    bl       mi_cpu_fill8             @ 020AE250 4c67fdeb
     mov      r0, r4                   @ 020AE254 0400a0e1
     pop      {r3, r4, r5, pc}         @ 020AE258 3880bde8
 loc_020AE25C:
@@ -5330,7 +5330,7 @@ sub_020AE83C:
 @ ======================================================================
 @ sub_020AE85C  [arm]  addr=0x020AE85C size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020EA8F8, sub_020A4940
+@   - Calls: sub_020EA8F8, msg_expand_escapes
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020AE85C:
@@ -5346,7 +5346,7 @@ sub_020AE85C:
     mov      r1, r0                   @ 020AE87C 0010a0e1
     mov      r0, r4                   @ 020AE880 0400a0e1
     mov      r2, #9                   @ 020AE884 0920a0e3
-    bl       sub_020A4940             @ 020AE888 2cd8ffeb
+    bl       msg_expand_escapes       @ 020AE888 2cd8ffeb
     pop      {r4, pc}                 @ 020AE88C 1080bde8
     .word    0x02159540          @ 020AE890
 

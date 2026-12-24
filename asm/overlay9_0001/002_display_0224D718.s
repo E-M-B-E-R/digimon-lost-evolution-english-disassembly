@@ -2082,7 +2082,7 @@ sub_0224F134:
     add      r0, sp, #0xc             @ 0224F144 0c008de2
     mov      r1, #0                   @ 0224F148 0010a0e3
     mov      r2, #0x22                @ 0224F14C 2220a0e3
-    bl       sub_02007F88             @ 0224F150 8ce3f6eb
+    bl       mi_cpu_fill8             @ 0224F150 8ce3f6eb
     mov      r0, r8                   @ 0224F154 0800a0e1
     mov      r1, #0x20                @ 0224F158 2010a0e3
     bl       sub_0225CC34             @ 0224F15C b43600eb
@@ -2145,7 +2145,7 @@ sub_0224F1A4:
     mov      r0, r4                   @ 0224F1F8 0400a0e1
     mov      r1, r7                   @ 0224F1FC 0710a0e1
     mov      r2, #0x22                @ 0224F200 2220a0e3
-    bl       sub_02007F88             @ 0224F204 5fe3f6eb
+    bl       mi_cpu_fill8             @ 0224F204 5fe3f6eb
     sub      r3, r5, #0x10            @ 0224F208 103045e2
     cmp      r3, #0                   @ 0224F20C 000053e3
     ble      sub_0224F23C             @ 0224F210 090000da
@@ -7628,11 +7628,11 @@ sub_02252E8C:
     mov      r4, #0xe                 @ 02252EA8 0e40a0e3
     mov      r2, r4                   @ 02252EAC 0420a0e1
     add      r1, r5, #0xf0            @ 02252EB0 f01085e2
-    bl       sub_02008100             @ 02252EB4 91d4f6eb
+    bl       mi_cpu_copy8             @ 02252EB4 91d4f6eb
     bl       #0x2060210               @ 02252EB8 d434f8eb
     mov      r2, r4                   @ 02252EBC 0420a0e1
     add      r1, r5, #0x1f0           @ 02252EC0 1f1e85e2
-    bl       sub_02008100             @ 02252EC4 8dd4f6eb
+    bl       mi_cpu_copy8             @ 02252EC4 8dd4f6eb
     bl       sub_0224233C             @ 02252EC8 1bbdffeb
     mov      r4, #0                   @ 02252ECC 0040a0e3
     mov      r0, r4                   @ 02252ED0 0400a0e1

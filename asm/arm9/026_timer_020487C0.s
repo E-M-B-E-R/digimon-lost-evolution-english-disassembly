@@ -767,7 +767,7 @@ loc_020490D0:
 @ ======================================================================
 @ sub_020490D8  [arm]  addr=0x020490D8 size=0x60  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02024174
+@   - Calls: divmod_u32
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020490D8:
@@ -777,7 +777,7 @@ sub_020490D8:
     ldrh     r0, [r2, #4]             @ 020490E0 b400d2e1
     ldr      r2, [r2]                 @ 020490E4 002092e5
     mul      r0, r2, r0               @ 020490E8 920000e0
-    bl       sub_02024174             @ 020490EC 206cffeb
+    bl       divmod_u32               @ 020490EC 206cffeb
     mov      r0, r1                   @ 020490F0 0100a0e1
     pop      {r3, pc}                 @ 020490F4 0880bde8
     .word    0xE5903000          @ 020490F8
@@ -1681,7 +1681,7 @@ loc_02049BE4:
 @ ======================================================================
 @ sub_02049C08  [arm]  addr=0x02049C08 size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8
+@   - Calls: strlen
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_02049C08:
@@ -1699,7 +1699,7 @@ sub_02049C08:
     cmn      r0, #1                   @ 02049C30 010070e3
     popne    {r4, pc}                 @ 02049C34 1080bd18
     mov      r0, r2                   @ 02049C38 0200a0e1
-    bl       strlen_0201E9F8          @ 02049C3C 6d53ffeb
+    bl       strlen                   @ 02049C3C 6d53ffeb
     add      r0, r0, #1               @ 02049C40 010080e2
     str      r0, [r4]                 @ 02049C44 000084e5
     pop      {r4, pc}                 @ 02049C48 1080bde8

@@ -1181,7 +1181,7 @@ sub_0204C2CC:
 @ ======================================================================
 @ sub_0204C304  [arm]  addr=0x0204C304 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, memcpy_0201C5C0
+@   - Calls: strlen, memcpy_0201C5C0
 @   - Called from 7 known site(s)
 @ ======================================================================
 sub_0204C304:
@@ -1190,7 +1190,7 @@ sub_0204C304:
     mov      r6, r1                   @ 0204C308 0160a0e1
     mov      r4, r0                   @ 0204C30C 0040a0e1
     mov      r0, r6                   @ 0204C310 0600a0e1
-    bl       strlen_0201E9F8          @ 0204C314 b749ffeb
+    bl       strlen                   @ 0204C314 b749ffeb
     ldr      r3, [r4, #0x578]         @ 0204C318 783594e5
     ldr      r1, [pc, #0x48]          @ 0204C31C 48109fe5
     add      r5, r0, #1               @ 0204C320 015080e2
@@ -1573,7 +1573,7 @@ sub_0204C6DC:
 @ ======================================================================
 @ sub_0204C70C  [arm]  addr=0x0204C70C size=0x9C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0201EA14, strlen_0201E9F8, sub_0204C5A0
+@   - Calls: sub_0201EA14, strlen, sub_0204C5A0
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0204C70C:
@@ -1597,7 +1597,7 @@ sub_0204C70C:
     mov      r0, r5                   @ 0204C74C 0500a0e1
     bl       sub_0201EA14             @ 0204C750 af48ffeb
     add      r0, r7, #0x44            @ 0204C754 440087e2
-    bl       strlen_0201E9F8          @ 0204C758 a648ffeb
+    bl       strlen                   @ 0204C758 a648ffeb
     mov      r1, r0                   @ 0204C75C 0010a0e1
     add      r0, r7, #0x44            @ 0204C760 440087e2
     mov      r2, r5                   @ 0204C764 0520a0e1

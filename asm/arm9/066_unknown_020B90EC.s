@@ -50,7 +50,7 @@ sub_020B9124:
 @ ======================================================================
 @ sub_020B9158  [arm]  addr=0x020B9158 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B9158, sub_020A59C8
+@   - Calls: sub_020B9158, msg_alloc_slot
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020B9158:
@@ -67,7 +67,7 @@ sub_020B9158:
     strh     r4, [r5, #0xa2]          @ 020B917C b24ac5e1
     strh     r4, [r5, #0xa4]          @ 020B9180 b44ac5e1
     strh     r0, [r5, #0xa6]          @ 020B9184 b60ac5e1
-    bl       sub_020A59C8             @ 020B9188 0eb2ffeb
+    bl       msg_alloc_slot           @ 020B9188 0eb2ffeb
     strh     r0, [r5, #0xa8]          @ 020B918C b80ac5e1
     ldr      r3, [pc, #0x24]          @ 020B9190 24309fe5
     mov      r5, #0                   @ 020B9194 0050a0e3
@@ -1595,7 +1595,7 @@ loc_020BA3B0:
 @ ======================================================================
 @ sub_020BA434  [arm]  addr=0x020BA434 size=0xBC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A586C, sub_02098EC0, sub_020BA83C
+@   - Calls: msg_get_string, sub_02098EC0, sub_020BA83C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BA434:
@@ -1623,15 +1623,15 @@ sub_020BA434:
     str      r0, [sp, #0x38]          @ 020BA484 38008de5
     ldrsh    r0, [r4, #0xa8]          @ 020BA488 f80ad4e1
     mov      r1, #0x35                @ 020BA48C 3510a0e3
-    bl       sub_020A586C             @ 020BA490 f5acffeb
+    bl       msg_get_string           @ 020BA490 f5acffeb
     str      r0, [sp]                 @ 020BA494 00008de5
     ldrsh    r0, [r4, #0xa8]          @ 020BA498 f80ad4e1
     mov      r1, #0x36                @ 020BA49C 3610a0e3
-    bl       sub_020A586C             @ 020BA4A0 f1acffeb
+    bl       msg_get_string           @ 020BA4A0 f1acffeb
     str      r0, [sp, #4]             @ 020BA4A4 04008de5
     ldrsh    r0, [r4, #0xa8]          @ 020BA4A8 f80ad4e1
     mov      r1, #0x37                @ 020BA4AC 3710a0e3
-    bl       sub_020A586C             @ 020BA4B0 edacffeb
+    bl       msg_get_string           @ 020BA4B0 edacffeb
     str      r0, [sp, #8]             @ 020BA4B4 08008de5
     ldr      r1, [sp]                 @ 020BA4B8 00109de5
     add      r0, sp, #0x10            @ 020BA4BC 10008de2

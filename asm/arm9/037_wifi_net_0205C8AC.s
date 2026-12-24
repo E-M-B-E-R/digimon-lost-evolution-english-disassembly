@@ -5,7 +5,7 @@
 @ ======================================================================
 @ wifi_net_0205C8AC  [arm]  addr=0x0205C8AC size=0x354  category=wifi_net
 @   - References strings: "%03d%03d" | "sdkver" | "userid"
-@   - Calls: sub_02004F8C, strlen_0201E9F8, format_0205D5D0, strlen_020201D4, sub_0205D4F4
+@   - Calls: sub_02004F8C, strlen, format_0205D5D0, strlen_020201D4, sub_0205D4F4
 @   - Called from 3 known site(s)
 @ ======================================================================
 wifi_net_0205C8AC:
@@ -24,7 +24,7 @@ wifi_net_0205C8AC:
     str      ip, [sp]                 @ 0205C8D8 00c08de5
     bl       sub_02004F8C             @ 0205C8DC aaa1feeb
     mov      r0, r6                   @ 0205C8E0 0600a0e1
-    bl       strlen_0201E9F8          @ 0205C8E4 4308ffeb
+    bl       strlen                   @ 0205C8E4 4308ffeb
     mov      r3, r0                   @ 0205C8E8 0030a0e1
     ldr      r1, [pc, #0x2c8]         @ 0205C8EC c8129fe5 | string "sdkver"
     mov      r2, r6                   @ 0205C8F0 0620a0e1
@@ -35,7 +35,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205C904 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205C908 f880bd18
     mov      r0, r4                   @ 0205C90C 0400a0e1
-    bl       strlen_0201E9F8          @ 0205C910 3808ffeb
+    bl       strlen                   @ 0205C910 3808ffeb
     mov      r3, r0                   @ 0205C914 0030a0e1
     ldr      r1, [pc, #0x2a0]         @ 0205C918 a0129fe5 | string "userid"
     mov      r0, r5                   @ 0205C91C 0500a0e1
@@ -46,7 +46,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205C930 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205C934 f880bd18
     add      r0, r4, #0xe             @ 0205C938 0e0084e2
-    bl       strlen_0201E9F8          @ 0205C93C 2d08ffeb
+    bl       strlen                   @ 0205C93C 2d08ffeb
     mov      r3, r0                   @ 0205C940 0030a0e1
     ldr      r1, [pc, #0x278]         @ 0205C944 78129fe5 | string "passwd"
     mov      r0, r5                   @ 0205C948 0500a0e1
@@ -57,7 +57,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205C95C 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205C960 f880bd18
     add      r0, r4, #0x41            @ 0205C964 410084e2
-    bl       strlen_0201E9F8          @ 0205C968 2208ffeb
+    bl       strlen                   @ 0205C968 2208ffeb
     mov      r3, r0                   @ 0205C96C 0030a0e1
     ldr      r1, [pc, #0x250]         @ 0205C970 50129fe5 | string "bssid"
     mov      r0, r5                   @ 0205C974 0500a0e1
@@ -68,7 +68,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205C988 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205C98C f880bd18
     add      r0, r4, #0x6f            @ 0205C990 6f0084e2
-    bl       strlen_0201E9F8          @ 0205C994 1708ffeb
+    bl       strlen                   @ 0205C994 1708ffeb
     mov      r3, r0                   @ 0205C998 0030a0e1
     ldr      r1, [pc, #0x228]         @ 0205C99C 28129fe5 | string "apinfo"
     mov      r0, r5                   @ 0205C9A0 0500a0e1
@@ -79,7 +79,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205C9B4 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205C9B8 f880bd18
     add      r0, r4, #0x15            @ 0205C9BC 150084e2
-    bl       strlen_0201E9F8          @ 0205C9C0 0c08ffeb
+    bl       strlen                   @ 0205C9C0 0c08ffeb
     mov      r3, r0                   @ 0205C9C4 0030a0e1
     ldr      r1, [pc, #0x200]         @ 0205C9C8 00129fe5 | string "gamecd"
     mov      r0, r5                   @ 0205C9CC 0500a0e1
@@ -90,7 +90,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205C9E0 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205C9E4 f880bd18
     add      r0, r4, #0x1a            @ 0205C9E8 1a0084e2
-    bl       strlen_0201E9F8          @ 0205C9EC 0108ffeb
+    bl       strlen                   @ 0205C9EC 0108ffeb
     mov      r3, r0                   @ 0205C9F0 0030a0e1
     ldr      r1, [pc, #0x1d8]         @ 0205C9F4 d8119fe5 | string "makercd"
     mov      r0, r5                   @ 0205C9F8 0500a0e1
@@ -101,7 +101,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205CA0C 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205CA10 f880bd18
     add      r0, r4, #0x1d            @ 0205CA14 1d0084e2
-    bl       strlen_0201E9F8          @ 0205CA18 f607ffeb
+    bl       strlen                   @ 0205CA18 f607ffeb
     mov      r3, r0                   @ 0205CA1C 0030a0e1
     ldr      r1, [pc, #0x1b0]         @ 0205CA20 b0119fe5 | string "unitcd"
     mov      r0, r5                   @ 0205CA24 0500a0e1
@@ -112,7 +112,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205CA38 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205CA3C f880bd18
     add      r0, r4, #0x1f            @ 0205CA40 1f0084e2
-    bl       strlen_0201E9F8          @ 0205CA44 eb07ffeb
+    bl       strlen                   @ 0205CA44 eb07ffeb
     mov      r3, r0                   @ 0205CA48 0030a0e1
     ldr      r1, [pc, #0x188]         @ 0205CA4C 88119fe5 | string "macadr"
     mov      r0, r5                   @ 0205CA50 0500a0e1
@@ -123,7 +123,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205CA64 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205CA68 f880bd18
     add      r0, r4, #0x2c            @ 0205CA6C 2c0084e2
-    bl       strlen_0201E9F8          @ 0205CA70 e007ffeb
+    bl       strlen                   @ 0205CA70 e007ffeb
     mov      r3, r0                   @ 0205CA74 0030a0e1
     ldr      r1, [pc, #0x160]         @ 0205CA78 60119fe5 | string "lang"
     mov      r0, r5                   @ 0205CA7C 0500a0e1
@@ -134,7 +134,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205CA90 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205CA94 f880bd18
     add      r0, r4, #0x2f            @ 0205CA98 2f0084e2
-    bl       strlen_0201E9F8          @ 0205CA9C d507ffeb
+    bl       strlen                   @ 0205CA9C d507ffeb
     mov      r3, r0                   @ 0205CAA0 0030a0e1
     ldr      r1, [pc, #0x138]         @ 0205CAA4 38119fe5 | string "birth"
     mov      r0, r5                   @ 0205CAA8 0500a0e1
@@ -145,7 +145,7 @@ wifi_net_0205C8AC:
     movne    r0, #0                   @ 0205CABC 0000a013
     popne    {r3, r4, r5, r6, r7, pc} @ 0205CAC0 f880bd18
     add      r0, r4, #0x34            @ 0205CAC4 340084e2
-    bl       strlen_0201E9F8          @ 0205CAC8 ca07ffeb
+    bl       strlen                   @ 0205CAC8 ca07ffeb
     mov      r3, r0                   @ 0205CACC 0030a0e1
     ldr      r1, [pc, #0x110]         @ 0205CAD0 10119fe5 | string "devtime"
     mov      r0, r5                   @ 0205CAD4 0500a0e1
@@ -170,7 +170,7 @@ wifi_net_0205C8AC:
     cmp      r7, #1                   @ 0205CB20 010057e3
     bne      loc_0205CB54             @ 0205CB24 0a00001a
     add      r0, r4, #0x4e            @ 0205CB28 4e0084e2
-    bl       strlen_0201E9F8          @ 0205CB2C b107ffeb
+    bl       strlen                   @ 0205CB2C b107ffeb
     mov      r3, r0                   @ 0205CB30 0030a0e1
     ldr      r1, [pc, #0xb4]          @ 0205CB34 b4109fe5 | string "ssid"
     mov      r0, r5                   @ 0205CB38 0500a0e1
@@ -228,7 +228,7 @@ loc_0205CB54:
 @ ======================================================================
 @ wifi_net_0205CC00  [arm]  addr=0x0205CC00 size=0x110  category=wifi_net (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88, sub_0205D768, wifi_net_0205D890, sub_0205D434
+@   - Calls: mi_cpu_fill8, sub_0205D768, wifi_net_0205D890, sub_0205D434
 @   - Called from 4 known site(s)
 @ ======================================================================
 wifi_net_0205CC00:
@@ -240,7 +240,7 @@ wifi_net_0205CC00:
     mov      r7, r0                   @ 0205CC10 0070a0e1
     mov      r1, r4                   @ 0205CC14 0410a0e1
     ldr      r5, [r6, #0xc]           @ 0205CC18 0c5096e5
-    bl       sub_02007F88             @ 0205CC1C d9acfeeb
+    bl       mi_cpu_fill8             @ 0205CC1C d9acfeeb
     add      r1, r7, #4               @ 0205CC20 041087e2
     sub      r2, r4, #1               @ 0205CC24 012044e2
     add      r0, r7, #0x1000          @ 0205CC28 010a87e2
@@ -305,7 +305,7 @@ wifi_net_0205CC00:
 @ ======================================================================
 @ sub_0205CD10  [arm]  addr=0x0205CD10 size=0x9C  category=unknown
 @   - References strings: "Connection" | "close" | "Content-Length"
-@   - Calls: sub_0205D4F4, memcpy_0201ECDC, strlen_0201E9F8, sub_02004F8C
+@   - Calls: sub_0205D4F4, memcpy_0201ECDC, strlen, sub_02004F8C
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_0205CD10:
@@ -325,7 +325,7 @@ sub_0205CD10:
     ldr      r1, [pc, #0x58]          @ 0205CD40 58109fe5 | ptr 0x021503FC
     bl       memcpy_0201ECDC          @ 0205CD44 e407ffeb
     add      r0, r0, #4               @ 0205CD48 040080e2
-    bl       strlen_0201E9F8          @ 0205CD4C 2907ffeb
+    bl       strlen                   @ 0205CD4C 2907ffeb
     movs     r3, r0                   @ 0205CD50 0030b0e1
     beq      loc_0205CD8C             @ 0205CD54 0c00000a
     add      r4, sp, #0               @ 0205CD58 00408de2
@@ -477,7 +477,7 @@ loc_0205CF0C:
 @ ======================================================================
 @ sub_0205CF20  [arm]  addr=0x0205CF20 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88, sub_02054288
+@   - Calls: mi_cpu_fill8, sub_02054288
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0205CF20:
@@ -488,7 +488,7 @@ sub_0205CF20:
     add      r0, r0, #0x1000          @ 0205CF2C 010a80e2
     mov      r1, #0                   @ 0205CF30 0010a0e3
     mov      r2, #0xa0                @ 0205CF34 a020a0e3
-    bl       sub_02007F88             @ 0205CF38 12acfeeb
+    bl       mi_cpu_fill8             @ 0205CF38 12acfeeb
     add      r1, r4, #0x1000          @ 0205CF3C 011a84e2
     add      r0, r4, #0x138           @ 0205CF40 4e0f84e2
     ldr      ip, [r1, #0xa08]         @ 0205CF44 08ca91e5
@@ -521,7 +521,7 @@ sub_0205CF78:
 @ ======================================================================
 @ sub_0205CF8C  [arm]  addr=0x0205CF8C size=0xF0  category=unknown
 @   - References strings: "Content-Length: "
-@   - Calls: memcpy_0201ECDC, sub_02005E8C, thunk_02005EDC, strlen_0201E9F8, sub_020201C0
+@   - Calls: memcpy_0201ECDC, sub_02005E8C, thunk_02005EDC, strlen, sub_020201C0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0205CF8C:
@@ -561,7 +561,7 @@ sub_0205CF8C:
     moveq    r0, #1                   @ 0205D00C 0100a003
     popeq    {r4, r5, r6, r7, r8, pc} @ 0205D010 f081bd08
     mov      r0, r6                   @ 0205D014 0600a0e1
-    bl       strlen_0201E9F8          @ 0205D018 7606ffeb
+    bl       strlen                   @ 0205D018 7606ffeb
     mov      r7, r0                   @ 0205D01C 0070a0e1
     ldr      r1, [pc, #0x50]          @ 0205D020 50109fe5 | ptr 0x0215042C
     add      r0, r8, r7               @ 0205D024 070088e0
@@ -590,7 +590,7 @@ sub_0205CF8C:
 @ ======================================================================
 @ sub_0205D07C  [arm]  addr=0x0205D07C size=0x238  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0205CF20, sub_0205CF78, sub_0205433C, sub_02007F88, sub_020741A8, wifi_net_02076F34, sub_020542DC, sub_0205448C ...
+@   - Calls: sub_0205CF20, sub_0205CF78, sub_0205433C, mi_cpu_fill8, sub_020741A8, wifi_net_02076F34, sub_020542DC, sub_0205448C ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0205D07C:
@@ -628,7 +628,7 @@ sub_0205D07C:
     mov      r0, r5                   @ 0205D0F4 0500a0e1
     mov      r1, #0                   @ 0205D0F8 0010a0e3
     mov      r2, #0x830               @ 0205D0FC 832ea0e3
-    bl       sub_02007F88             @ 0205D100 a0abfeeb
+    bl       mi_cpu_fill8             @ 0205D100 a0abfeeb
     add      r0, sl, #0x1000          @ 0205D104 010a8ae2
     ldr      r2, [r0, #0x124]         @ 0205D108 242190e5
     ldr      r3, [pc, #0x264]         @ 0205D10C 64329fe5 | ptr 0x0205D75C
@@ -659,7 +659,7 @@ loc_0205D130:
 loc_0205D16C:
     ldr      r4, [r0, #0xa34]         @ 0205D16C 344a90e5
     mov      r0, r4                   @ 0205D170 0400a0e1
-    bl       strlen_0201E9F8          @ 0205D174 1f06ffeb
+    bl       strlen                   @ 0205D174 1f06ffeb
     mov      r1, r0                   @ 0205D178 0010a0e1
     mov      r0, r4                   @ 0205D17C 0400a0e1
     bl       timer_02054C9C           @ 0205D180 c5deffeb
@@ -716,7 +716,7 @@ loc_0205D1EC:
     cmp      sb, r2                   @ 0205D248 020059e1
     movge    sb, r2                   @ 0205D24C 0290a0a1
     mov      r2, sb                   @ 0205D250 0920a0e1
-    bl       sub_02008100             @ 0205D254 a9abfeeb
+    bl       mi_cpu_copy8             @ 0205D254 a9abfeeb
     ldr      r1, [r7, #4]             @ 0205D258 041097e5
     cmp      fp, #1                   @ 0205D25C 01005be3
     add      r0, r1, sb               @ 0205D260 090081e0
@@ -844,7 +844,7 @@ timer_0205D35C:
 @ ======================================================================
 @ sub_0205D388  [arm]  addr=0x0205D388 size=0xAC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0205DE9C, sub_0205D7B4, sub_02007F88
+@   - Calls: sub_0205DE9C, sub_0205D7B4, mi_cpu_fill8
 @   - Called from 7 known site(s)
 @ ======================================================================
 sub_0205D388:
@@ -891,14 +891,14 @@ loc_0205D41C:
     ldr      r2, [pc, #0xc]           @ 0205D41C 0c209fe5
     mov      r0, r5                   @ 0205D420 0500a0e1
     mov      r1, #0                   @ 0205D424 0010a0e3
-    bl       sub_02007F88             @ 0205D428 d6aafeeb
+    bl       mi_cpu_fill8             @ 0205D428 d6aafeeb
     pop      {r4, r5, r6, pc}         @ 0205D42C 7080bde8
     .word    0x00001C50          @ 0205D430
 
 @ ======================================================================
 @ sub_0205D434  [arm]  addr=0x0205D434 size=0xC0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_0205D768, sub_02004F8C
+@   - Calls: strlen, sub_0205D768, sub_02004F8C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0205D434:
@@ -915,14 +915,14 @@ sub_0205D434:
     cmp      r1, #0                   @ 0205D458 000051e3
     ldrne    r6, [pc, #0x8c]          @ 0205D45C 8c609f15 | ptr 0x02150484
     ldr      r0, [r0, #0x124]         @ 0205D460 240190e5
-    bl       strlen_0201E9F8          @ 0205D464 6305ffeb
+    bl       strlen                   @ 0205D464 6305ffeb
     mov      r4, r0                   @ 0205D468 0040a0e1
     mov      r0, r6                   @ 0205D46C 0600a0e1
-    bl       strlen_0201E9F8          @ 0205D470 6005ffeb
+    bl       strlen                   @ 0205D470 6005ffeb
     add      r1, r7, #0x1000          @ 0205D474 011a87e2
     mov      r8, r0                   @ 0205D478 0080a0e1
     ldr      r0, [r1, #0x128]         @ 0205D47C 280191e5
-    bl       strlen_0201E9F8          @ 0205D480 5c05ffeb
+    bl       strlen                   @ 0205D480 5c05ffeb
     sub      r1, r8, #4               @ 0205D484 041048e2
     add      r0, r1, r0               @ 0205D488 000081e0
     add      r2, r4, r0               @ 0205D48C 002084e0
@@ -955,7 +955,7 @@ sub_0205D434:
 @ ======================================================================
 @ sub_0205D4F4  [arm]  addr=0x0205D4F4 size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_0205D56C, sub_0205D7F0
+@   - Calls: strlen, sub_0205D56C, sub_0205D7F0
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0205D4F4:
@@ -967,13 +967,13 @@ sub_0205D4F4:
     mov      r0, r6                   @ 0205D504 0600a0e1
     mov      r7, r1                   @ 0205D508 0170a0e1
     add      r5, r2, #0x1800          @ 0205D50C 065b82e2
-    bl       strlen_0201E9F8          @ 0205D510 3805ffeb
+    bl       strlen                   @ 0205D510 3805ffeb
     mov      r4, r0                   @ 0205D514 0040a0e1
     ldr      r0, [pc, #0xa8]          @ 0205D518 a8009fe5 | ptr 0x021504A4
-    bl       strlen_0201E9F8          @ 0205D51C 3505ffeb
+    bl       strlen                   @ 0205D51C 3505ffeb
     mov      sb, r0                   @ 0205D520 0090a0e1
     mov      r0, r7                   @ 0205D524 0700a0e1
-    bl       strlen_0201E9F8          @ 0205D528 3205ffeb
+    bl       strlen                   @ 0205D528 3205ffeb
     sub      r1, sb, #4               @ 0205D52C 041049e2
     add      r0, r1, r0               @ 0205D530 000081e0
     add      r4, r4, r0               @ 0205D534 004084e0
@@ -994,7 +994,7 @@ sub_0205D4F4:
 @ ======================================================================
 @ sub_0205D56C  [arm]  addr=0x0205D56C size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: memcpy_0201ECDC, strlen_0201E9F8, sub_0201C5E0, sub_02004F8C
+@   - Calls: memcpy_0201ECDC, strlen, sub_0201C5E0, sub_02004F8C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0205D56C:
@@ -1005,7 +1005,7 @@ sub_0205D56C:
     add      sb, r0, #2               @ 0205D578 029080e2
     ldrsb    r8, [r0, #2]             @ 0205D57C d280d0e1
     mov      r0, sb                   @ 0205D580 0900a0e1
-    bl       strlen_0201E9F8          @ 0205D584 1b05ffeb
+    bl       strlen                   @ 0205D584 1b05ffeb
     add      r2, r0, #1               @ 0205D588 012080e2
     add      r0, sb, r4               @ 0205D58C 040089e0
     mov      r1, sb                   @ 0205D590 0910a0e1
@@ -1028,7 +1028,7 @@ sub_0205D56C:
 @ ======================================================================
 @ format_0205D5D0  [arm]  addr=0x0205D5D0 size=0xB0  category=format
 @   - References strings: "&%s="
-@   - Calls: sub_02060CCC, strlen_0201E9F8, sub_0205D680, sub_0205D7F0
+@   - Calls: sub_02060CCC, strlen, sub_0205D680, sub_0205D7F0
 @   - Called from 5 known site(s)
 @ ======================================================================
 format_0205D5D0:
@@ -1056,10 +1056,10 @@ format_0205D5D0:
     bl       sub_02060CCC             @ 0205D620 a90d00eb
     mov      r5, r0                   @ 0205D624 0050a0e1
     mov      r0, r7                   @ 0205D628 0700a0e1
-    bl       strlen_0201E9F8          @ 0205D62C f104ffeb
+    bl       strlen                   @ 0205D62C f104ffeb
     mov      r4, r0                   @ 0205D630 0040a0e1
     mov      r0, sb                   @ 0205D634 0900a0e1
-    bl       strlen_0201E9F8          @ 0205D638 ee04ffeb
+    bl       strlen                   @ 0205D638 ee04ffeb
     sub      r1, r4, #2               @ 0205D63C 021044e2
     add      r2, r1, r0               @ 0205D640 002081e0
     ldmib    r6, {r0, r1}             @ 0205D644 030096e9
@@ -1112,7 +1112,7 @@ sub_0205D680:
 @ ======================================================================
 @ sub_0205D6D8  [arm]  addr=0x0205D6D8 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_0205D730, sub_0205D7F0
+@   - Calls: strlen, sub_0205D730, sub_0205D7F0
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0205D6D8:
@@ -1123,7 +1123,7 @@ sub_0205D6D8:
     add      r1, r7, #0x234           @ 0205D6E4 8d1f87e2
     mov      r0, r6                   @ 0205D6E8 0600a0e1
     add      r5, r1, #0x1800          @ 0205D6EC 065b81e2
-    bl       strlen_0201E9F8          @ 0205D6F0 c004ffeb
+    bl       strlen                   @ 0205D6F0 c004ffeb
     mov      r4, r0                   @ 0205D6F4 0040a0e1
     ldmib    r5, {r0, r1}             @ 0205D6F8 030095e9
     sub      r1, r1, r0               @ 0205D6FC 001041e0
@@ -1193,7 +1193,7 @@ sub_0205D768:
 @ ======================================================================
 @ sub_0205D7B4  [arm]  addr=0x0205D7B4 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0205D7B4:
@@ -1212,13 +1212,13 @@ loc_0205D7DC:
     mov      r0, r4                   @ 0205D7DC 0400a0e1
     mov      r1, #0                   @ 0205D7E0 0010a0e3
     mov      r2, #0x10                @ 0205D7E4 1020a0e3
-    bl       sub_02007F88             @ 0205D7E8 e6a9feeb
+    bl       mi_cpu_fill8             @ 0205D7E8 e6a9feeb
     pop      {r4, pc}                 @ 0205D7EC 1080bde8
 
 @ ======================================================================
 @ sub_0205D7F0  [arm]  addr=0x0205D7F0 size=0xA0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02008100
+@   - Calls: mi_cpu_copy8
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_0205D7F0:
@@ -1243,7 +1243,7 @@ sub_0205D7F0:
     ldr      r0, [r6]                 @ 0205D834 000096e5
     ldr      r2, [r6, #0xc]           @ 0205D838 0c2096e5
     mov      r1, r4                   @ 0205D83C 0410a0e1
-    bl       sub_02008100             @ 0205D840 2eaafeeb
+    bl       mi_cpu_copy8             @ 0205D840 2eaafeeb
     ldr      r1, [r6]                 @ 0205D844 001096e5
     mov      r0, r7                   @ 0205D848 0700a0e1
     mov      r2, r7                   @ 0205D84C 0720a0e1

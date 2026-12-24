@@ -705,7 +705,7 @@ loc_020F439C:
     mov      r5, r0                   @ 020F43F8 0050a0e1
     ldr      r0, [r8, #0x1c]          @ 020F43FC 1c0098e5
     mov      r1, #0x24                @ 020F4400 2410a0e3
-    bl       sub_020A586C             @ 020F4404 18c5feeb
+    bl       msg_get_string           @ 020F4404 18c5feeb
     str      r0, [sp, #0x1c]          @ 020F4408 1c008de5
     mov      r0, r7                   @ 020F440C 0700a0e1
     bl       sub_02106474             @ 020F4410 174800eb
@@ -715,7 +715,7 @@ loc_020F439C:
     bne      loc_020F4434             @ 020F4420 0300001a
     ldr      r0, [r8, #0x1c]          @ 020F4424 1c0098e5
     mov      r1, #0x26                @ 020F4428 2610a0e3
-    bl       sub_020A586C             @ 020F442C 0ec5feeb
+    bl       msg_get_string           @ 020F442C 0ec5feeb
     str      r0, [sp, #0x20]          @ 020F4430 20008de5
 loc_020F4434:
     ldrsb    r0, [r8, #0x64]          @ 020F4434 d406d8e1
@@ -723,12 +723,12 @@ loc_020F4434:
     bne      loc_020F4450             @ 020F443C 0300001a
     ldr      r0, [r8, #0x1c]          @ 020F4440 1c0098e5
     mov      r1, #0x25                @ 020F4444 2510a0e3
-    bl       sub_020A586C             @ 020F4448 07c5feeb
+    bl       msg_get_string           @ 020F4448 07c5feeb
     str      r0, [sp, #0x20]          @ 020F444C 20008de5
 loc_020F4450:
     ldr      r0, [r8, #0x1c]          @ 020F4450 1c0098e5
     mov      r1, #0x11                @ 020F4454 1110a0e3
-    bl       sub_020A586C             @ 020F4458 03c5feeb
+    bl       msg_get_string           @ 020F4458 03c5feeb
     ldr      r2, [sp, #0xe8]          @ 020F445C e8209de5
     mov      r1, #2                   @ 020F4460 0210a0e3
     orr      r2, r2, #0x10000         @ 020F4464 012882e3
@@ -842,11 +842,11 @@ loc_020F45B4:
     bne      loc_020F462C             @ 020F45FC 0a00001a
     ldr      r0, [r8, #0x1c]          @ 020F4600 1c0098e5
     mov      r1, #0x27                @ 020F4604 2710a0e3
-    bl       sub_020A586C             @ 020F4608 97c4feeb
+    bl       msg_get_string           @ 020F4608 97c4feeb
     mov      r4, r0                   @ 020F460C 0040a0e1
     ldr      r0, [r8, #0x1c]          @ 020F4610 1c0098e5
     mov      r1, #0x28                @ 020F4614 2810a0e3
-    bl       sub_020A586C             @ 020F4618 93c4feeb
+    bl       msg_get_string           @ 020F4618 93c4feeb
     str      r0, [sp, #0x10]          @ 020F461C 10008de5
     ldr      r0, [r8, #0x1c]          @ 020F4620 1c0098e5
     mov      r1, #0x29                @ 020F4624 2910a0e3
@@ -856,16 +856,16 @@ loc_020F462C:
     bne      loc_020F4664             @ 020F4630 0b00001a
     ldr      r0, [r8, #0x1c]          @ 020F4634 1c0098e5
     mov      r1, #0x2a                @ 020F4638 2a10a0e3
-    bl       sub_020A586C             @ 020F463C 8ac4feeb
+    bl       msg_get_string           @ 020F463C 8ac4feeb
     mov      r4, r0                   @ 020F4640 0040a0e1
     ldr      r0, [r8, #0x1c]          @ 020F4644 1c0098e5
     mov      r1, #0x2b                @ 020F4648 2b10a0e3
-    bl       sub_020A586C             @ 020F464C 86c4feeb
+    bl       msg_get_string           @ 020F464C 86c4feeb
     str      r0, [sp, #0x10]          @ 020F4650 10008de5
     ldr      r0, [r8, #0x1c]          @ 020F4654 1c0098e5
     mov      r1, #0x2c                @ 020F4658 2c10a0e3
 loc_020F465C:
-    bl       sub_020A586C             @ 020F465C 82c4feeb
+    bl       msg_get_string           @ 020F465C 82c4feeb
     b        loc_020F4684             @ 020F4660 070000ea
 loc_020F4664:
     mov      r0, r7                   @ 020F4664 0700a0e1
@@ -935,11 +935,11 @@ loc_020F4704:
     bne      loc_020F477C             @ 020F474C 0a00001a
     ldr      r0, [r8, #0x1c]          @ 020F4750 1c0098e5
     mov      r1, #0x2d                @ 020F4754 2d10a0e3
-    bl       sub_020A586C             @ 020F4758 43c4feeb
+    bl       msg_get_string           @ 020F4758 43c4feeb
     mov      r4, r0                   @ 020F475C 0040a0e1
     ldr      r0, [r8, #0x1c]          @ 020F4760 1c0098e5
     mov      r1, #0x2e                @ 020F4764 2e10a0e3
-    bl       sub_020A586C             @ 020F4768 3fc4feeb
+    bl       msg_get_string           @ 020F4768 3fc4feeb
     str      r0, [sp, #4]             @ 020F476C 04008de5
     ldr      r0, [r8, #0x1c]          @ 020F4770 1c0098e5
     mov      r1, #0x2f                @ 020F4774 2f10a0e3
@@ -949,16 +949,16 @@ loc_020F477C:
     bne      loc_020F47B4             @ 020F4780 0b00001a
     ldr      r0, [r8, #0x1c]          @ 020F4784 1c0098e5
     mov      r1, #0x30                @ 020F4788 3010a0e3
-    bl       sub_020A586C             @ 020F478C 36c4feeb
+    bl       msg_get_string           @ 020F478C 36c4feeb
     mov      r4, r0                   @ 020F4790 0040a0e1
     ldr      r0, [r8, #0x1c]          @ 020F4794 1c0098e5
     mov      r1, #0x31                @ 020F4798 3110a0e3
-    bl       sub_020A586C             @ 020F479C 32c4feeb
+    bl       msg_get_string           @ 020F479C 32c4feeb
     str      r0, [sp, #4]             @ 020F47A0 04008de5
     ldr      r0, [r8, #0x1c]          @ 020F47A4 1c0098e5
     mov      r1, #0x32                @ 020F47A8 3210a0e3
 loc_020F47AC:
-    bl       sub_020A586C             @ 020F47AC 2ec4feeb
+    bl       msg_get_string           @ 020F47AC 2ec4feeb
     b        loc_020F47D4             @ 020F47B0 070000ea
 loc_020F47B4:
     mov      r0, r7                   @ 020F47B4 0700a0e1
@@ -1313,7 +1313,7 @@ loc_020F4C10:
 @ ======================================================================
 @ sub_020F4C2C  [arm]  addr=0x020F4C2C size=0xA4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020A586C, sub_0208D950, sub_0208D870, sub_020DFF58, sub_020E0180
+@   - Calls: msg_get_string, sub_0208D950, sub_0208D870, sub_020DFF58, sub_020E0180
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F4C2C:
@@ -1336,7 +1336,7 @@ sub_020F4C2C:
     bne      loc_020F4C88             @ 020F4C68 0600001a
     ldr      r0, [r4, #0x1c]          @ 020F4C6C 1c0094e5
     mov      r1, #0x23                @ 020F4C70 2310a0e3
-    bl       sub_020A586C             @ 020F4C74 fcc2feeb
+    bl       msg_get_string           @ 020F4C74 fcc2feeb
     mov      r1, r0                   @ 020F4C78 0010a0e1
     ldr      r0, [r4, #0x6c]          @ 020F4C7C 6c0094e5
     bl       sub_0208D950             @ 020F4C80 3263feeb
@@ -1564,7 +1564,7 @@ loc_020F4EE4:
 @ ======================================================================
 @ sub_020F4F10  [arm]  addr=0x020F4F10 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286CC, sub_0207A118
+@   - Calls: heap_alloc, alloc_count_inc
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020F4F10:
@@ -1575,10 +1575,10 @@ sub_020F4F10:
     ldr      r0, [r1]                 @ 020F4F1C 000091e5
     mov      r1, #0xd8                @ 020F4F20 d810a0e3
     mov      r2, #4                   @ 020F4F24 0420a0e3
-    bl       sub_020286CC             @ 020F4F28 e7cdfceb
+    bl       heap_alloc               @ 020F4F28 e7cdfceb
     movs     r4, r0                   @ 020F4F2C 0040b0e1
     beq      loc_020F4F38             @ 020F4F30 0000000a
-    bl       sub_0207A118             @ 020F4F34 7714feeb
+    bl       alloc_count_inc          @ 020F4F34 7714feeb
 loc_020F4F38:
     mov      sb, #0                   @ 020F4F38 0090a0e3
     str      r4, [sl, #0x60]          @ 020F4F3C 60408ae5
@@ -1636,7 +1636,7 @@ loc_020F4FA4:
 @ ======================================================================
 @ sub_020F4FBC  [arm]  addr=0x020F4FBC size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC
+@   - Calls: alloc_count_dec, heap_free
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F4FBC:
@@ -1645,12 +1645,12 @@ sub_020F4FBC:
     ldr      r4, [r0, #0x60]          @ 020F4FC0 604090e5
     cmp      r4, #0                   @ 020F4FC4 000054e3
     beq      loc_020F4FD0             @ 020F4FC8 0000000a
-    bl       sub_0207A130             @ 020F4FCC 5714feeb
+    bl       alloc_count_dec          @ 020F4FCC 5714feeb
 loc_020F4FD0:
     ldr      r0, [pc, #0xc]           @ 020F4FD0 0c009fe5
     mov      r1, r4                   @ 020F4FD4 0410a0e1
     ldr      r0, [r0]                 @ 020F4FD8 000090e5
-    bl       sub_020286FC             @ 020F4FDC c6cdfceb
+    bl       heap_free                @ 020F4FDC c6cdfceb
     pop      {r4, pc}                 @ 020F4FE0 1080bde8
     .word    0x02173614          @ 020F4FE4
 
@@ -2012,7 +2012,7 @@ loc_020F530E:
 @ ======================================================================
 @ sub_020F53E4  [arm]  addr=0x020F53E4 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4, sub_0207A130, sub_020286FC
+@   - Calls: sub_02084DA4, alloc_count_dec, heap_free
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020F53E4:
@@ -2030,12 +2030,12 @@ loc_020F5404:
     cmp      r4, #0                   @ 020F5408 000054e3
     popeq    {r3, r4, r5, pc}         @ 020F540C 3880bd08
     beq      loc_020F5418             @ 020F5410 0000000a
-    bl       sub_0207A130             @ 020F5414 4513feeb
+    bl       alloc_count_dec          @ 020F5414 4513feeb
 loc_020F5418:
     ldr      r0, [pc, #0x14]          @ 020F5418 14009fe5
     mov      r1, r4                   @ 020F541C 0410a0e1
     ldr      r0, [r0]                 @ 020F5420 000090e5
-    bl       sub_020286FC             @ 020F5424 b4ccfceb
+    bl       heap_free                @ 020F5424 b4ccfceb
     mov      r0, #0                   @ 020F5428 0000a0e3
     str      r0, [r5, #0x30]          @ 020F542C 300085e5
     pop      {r3, r4, r5, pc}         @ 020F5430 3880bde8

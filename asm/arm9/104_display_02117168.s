@@ -5132,7 +5132,7 @@ loc_021175B4:
     .word    0x00000000          @ 0211C05C
     .word    0x0202E9B4          @ 0211C060
     .word    0x0202E9A0          @ 0211C064
-    .word    0x0202EA30          @ 0211C068 | func pointer -> sub_0202EA30
+    .word    0x0202EA30          @ 0211C068 | func pointer -> text_next_char
     .word    0x0202EA84          @ 0211C06C
     .word    0xFFFFFFFF          @ 0211C070
     .word    0xFFFFFFFF          @ 0211C074

@@ -87,7 +87,7 @@ loc_0201190C:
 @ ======================================================================
 @ sub_0201192C  [arm]  addr=0x0201192C size=0x24C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: cache_mpu_0200611C, thunk_02011CE8, sub_02011520, sub_02007F88, sub_02008100, sub_02007EA8, sub_02007E90
+@   - Calls: cache_mpu_0200611C, thunk_02011CE8, sub_02011520, mi_cpu_fill8, mi_cpu_copy8, sub_02007EA8, sub_02007E90
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0201192C:
@@ -207,7 +207,7 @@ loc_02011A98:
     strh     r7, [r1, #0x50]          @ 02011AC0 b075c1e1
     ldr      r0, [pc, #0x130]         @ 02011AC4 30019fe5
     mov      r1, #0                   @ 02011AC8 0010a0e3
-    bl       sub_02007F88             @ 02011ACC 2dd9ffeb
+    bl       mi_cpu_fill8             @ 02011ACC 2dd9ffeb
     ldr      r1, [pc, #0x124]         @ 02011AD0 24119fe5
     mov      r2, #0x82                @ 02011AD4 8220a0e3
     strh     r2, [r1]                 @ 02011AD8 b020c1e1
@@ -229,7 +229,7 @@ loc_02011A98:
     strh     r3, [r2, #0x3c]          @ 02011B18 bc33c2e1
     ldr      r1, [pc, #0xe0]          @ 02011B1C e0109fe5
     mov      r2, #6                   @ 02011B20 0620a0e3
-    bl       sub_02008100             @ 02011B24 75d9ffeb
+    bl       mi_cpu_copy8             @ 02011B24 75d9ffeb
     cmp      fp, #0                   @ 02011B28 00005be3
     mov      r2, #0x18                @ 02011B2C 1820a0e3
     beq      loc_02011B44             @ 02011B30 0300000a
@@ -445,7 +445,7 @@ loc_02011D34:
 @ ======================================================================
 @ sub_02011D4C  [arm]  addr=0x02011D4C size=0xD8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88, sub_0200747C, sub_020072F4, sub_02011734, sub_02007308, thunk_02011724, sub_02011C84, sub_02011C54
+@   - Calls: mi_cpu_fill8, sub_0200747C, sub_020072F4, sub_02011734, sub_02007308, thunk_02011724, sub_02011C84, sub_02011C54
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_02011D4C:
@@ -460,7 +460,7 @@ sub_02011D4C:
     add      r0, sp, #0               @ 02011D68 00008de2
     mov      r1, r7                   @ 02011D6C 0710a0e1
     mov      r2, #0x44                @ 02011D70 4420a0e3
-    bl       sub_02007F88             @ 02011D74 83d8ffeb
+    bl       mi_cpu_fill8             @ 02011D74 83d8ffeb
     ldr      r1, [pc, #0xa0]          @ 02011D78 a0109fe5
     mov      r3, #0x82                @ 02011D7C 8230a0e3
     mov      r2, #0x19                @ 02011D80 1920a0e3
@@ -1504,7 +1504,7 @@ sub_02012830:
 @ ======================================================================
 @ sub_02012874  [arm]  addr=0x02012874 size=0x150  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02011794, sub_02011590, sub_02008100, sub_020116B4
+@   - Calls: sub_02011794, sub_02011590, mi_cpu_copy8, sub_020116B4
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_02012874:
@@ -1576,7 +1576,7 @@ loc_0201293C:
     str      ip, [sp, #4]             @ 02012970 04c08de5
     strh     r5, [sp, #8]             @ 02012974 b850cde1
     strh     r3, [sp, #0xa]           @ 02012978 ba30cde1
-    bl       sub_02008100             @ 0201297C dfd5ffeb
+    bl       mi_cpu_copy8             @ 0201297C dfd5ffeb
     ldrh     ip, [r4, #0x10]          @ 02012980 b0c1d4e1
     ldrh     r5, [r4, #0x34]          @ 02012984 b453d4e1
     ldrh     r3, [r4, #0x12]          @ 02012988 b231d4e1
@@ -1586,7 +1586,7 @@ loc_0201293C:
     strh     ip, [sp, #0x12]          @ 02012998 b2c1cde1
     strh     r5, [sp, #0x36]          @ 0201299C b653cde1
     strh     r3, [sp, #0x14]          @ 020129A0 b431cde1
-    bl       sub_02008100             @ 020129A4 d5d5ffeb
+    bl       mi_cpu_copy8             @ 020129A4 d5d5ffeb
     add      r0, sp, #0               @ 020129A8 00008de2
     mov      r1, #0x3c                @ 020129AC 3c10a0e3
     bl       sub_020116B4             @ 020129B0 3ffbffeb
@@ -1624,7 +1624,7 @@ sub_020129C4:
 @ ======================================================================
 @ sub_02012A08  [arm]  addr=0x02012A08 size=0xCC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02011794, cache_mpu_02006138, thunk_02011724, sub_02011590, sub_02008100, sub_02007F88, sub_020116B4
+@   - Calls: sub_02011794, cache_mpu_02006138, thunk_02011724, sub_02011590, mi_cpu_copy8, mi_cpu_fill8, sub_020116B4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02012A08:
@@ -1665,12 +1665,12 @@ sub_02012A08:
     beq      loc_02012AA0             @ 02012A8C 0300000a
     add      r1, sp, #8               @ 02012A90 08108de2
     mov      r0, r5                   @ 02012A94 0500a0e1
-    bl       sub_02008100             @ 02012A98 98d5ffeb
+    bl       mi_cpu_copy8             @ 02012A98 98d5ffeb
     b        loc_02012AAC             @ 02012A9C 020000ea
 loc_02012AA0:
     add      r0, sp, #8               @ 02012AA0 08008de2
     mov      r1, sb                   @ 02012AA4 0910a0e1
-    bl       sub_02007F88             @ 02012AA8 36d5ffeb
+    bl       mi_cpu_fill8             @ 02012AA8 36d5ffeb
 loc_02012AAC:
     ldrh     r2, [sp, #0x48]          @ 02012AAC b824dde1
     add      r0, sp, #0               @ 02012AB0 00008de2
@@ -2144,7 +2144,7 @@ sub_02013000:
 @ ======================================================================
 @ sub_020130A8  [arm]  addr=0x020130A8 size=0xD0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02011724, sub_02011794, cache_mpu_0200611C, cache_mpu_02006138, sub_02011590, sub_02008100, sub_02011608
+@   - Calls: thunk_02011724, sub_02011794, cache_mpu_0200611C, cache_mpu_02006138, sub_02011590, mi_cpu_copy8, sub_02011608
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020130A8:
@@ -2189,7 +2189,7 @@ sub_020130A8:
     add      r1, sp, #8               @ 0201313C 08108de2
     mov      r0, r7                   @ 02013140 0700a0e1
     mov      r2, #6                   @ 02013144 0620a0e3
-    bl       sub_02008100             @ 02013148 ecd3ffeb
+    bl       mi_cpu_copy8             @ 02013148 ecd3ffeb
     str      r6, [sp]                 @ 0201314C 00608de5
     str      r5, [sp, #4]             @ 02013150 04508de5
     ldr      r2, [sp, #8]             @ 02013154 08209de5
@@ -3424,7 +3424,7 @@ sub_020140BC:
 @ ======================================================================
 @ sub_020140E4  [arm]  addr=0x020140E4 size=0x7C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020072F4, sub_020153F8, sub_02008100, sub_02007308
+@   - Calls: sub_020072F4, sub_020153F8, mi_cpu_copy8, sub_02007308
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020140E4:
@@ -3448,7 +3448,7 @@ sub_020140E4:
     mla      r0, r1, r2, r0           @ 02014124 910220e0
     add      r1, r3, #0x72            @ 02014128 721083e2
     add      r1, r1, #0x1700          @ 0201412C 171c81e2
-    bl       sub_02008100             @ 02014130 f2cfffeb
+    bl       mi_cpu_copy8             @ 02014130 f2cfffeb
     mov      r0, r5                   @ 02014134 0500a0e1
     bl       sub_02007308             @ 02014138 72ccffeb
     ldr      r0, [r4]                 @ 0201413C 000094e5
@@ -3608,7 +3608,7 @@ sub_020142D8:
 @ sub_02014300  [arm]  addr=0x02014300 size=0x2B0  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_02014730, sub_0201428C, sub_02007F88, sub_02018D68, sub_02014C40, cache_mpu_020151CC
+@   - Calls: sub_02014730, sub_0201428C, mi_cpu_fill8, sub_02018D68, sub_02014C40, cache_mpu_020151CC
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02014300:
@@ -3686,7 +3686,7 @@ loc_020143BC:
     mov      r1, r5                   @ 020143FC 0510a0e1
     mov      r2, r4                   @ 02014400 0420a0e1
     add      r0, r3, r0, lsl #2       @ 02014404 000183e0
-    bl       sub_02007F88             @ 02014408 deceffeb
+    bl       mi_cpu_fill8             @ 02014408 deceffeb
     ldr      r1, [r8]                 @ 0201440C 001098e5
     ldrh     r0, [r6, #0x10]          @ 02014410 b001d6e1
     add      r2, r1, #0x1340          @ 02014414 4d2d81e2
@@ -3695,7 +3695,7 @@ loc_020143BC:
     mla      r0, r1, sb, r2           @ 02014420 912920e0
     mov      r1, r5                   @ 02014424 0510a0e1
     mov      r2, sb                   @ 02014428 0920a0e1
-    bl       sub_02007F88             @ 0201442C d5ceffeb
+    bl       mi_cpu_fill8             @ 0201442C d5ceffeb
     ldrh     r0, [r6, #0x10]          @ 02014430 b001d6e1
     bl       sub_02018D68             @ 02014434 4b1200eb
     ldrh     r0, [r6, #0x10]          @ 02014438 b001d6e1
@@ -4349,7 +4349,7 @@ cache_mpu_02014CEC:
 @ ======================================================================
 @ sub_02014D28  [arm]  addr=0x02014D28 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02014D28:
@@ -4362,7 +4362,7 @@ sub_02014D28:
     mov      r1, r6                   @ 02014D3C 0610a0e1
     mov      r2, #0x10                @ 02014D40 1020a0e3
     mvn      r5, #0                   @ 02014D44 0050e0e3
-    bl       sub_02007F88             @ 02014D48 8eccffeb
+    bl       mi_cpu_fill8             @ 02014D48 8eccffeb
     ldr      r1, [pc, #0x158]         @ 02014D4C 58119fe5
     mov      r0, #1                   @ 02014D50 0100a0e3
     ldr      r1, [r1]                 @ 02014D54 001091e5
@@ -4437,7 +4437,7 @@ loc_02014DF4:
 @ ======================================================================
 @ cache_mpu_02014E14  [arm]  addr=0x02014E14 size=0xA4  category=cache_mpu (inferred)
 @   - Uses multiply instructions
-@   - Calls: cache_mpu_02014E14, sub_02018DA8, sub_02008100, cache_mpu_02016198
+@   - Calls: cache_mpu_02014E14, sub_02018DA8, mi_cpu_copy8, cache_mpu_02016198
 @   - Called from 1 known site(s)
 @ ======================================================================
 cache_mpu_02014E14:
@@ -4472,7 +4472,7 @@ cache_mpu_02014E14:
     add      r0, r0, #0x388           @ 02014E80 e20f80e2
     add      r0, r0, #0x1400          @ 02014E84 050b80e2
     mla      r0, r5, r3, r0           @ 02014E88 950320e0
-    bl       sub_02008100             @ 02014E8C 9bccffeb
+    bl       mi_cpu_copy8             @ 02014E8C 9bccffeb
 loc_02014E90:
     ldr      r0, [pc, #0x14]          @ 02014E90 14009fe5
     mov      r1, r6                   @ 02014E94 0610a0e1
@@ -4994,7 +4994,7 @@ loc_020154A0:
 @ ======================================================================
 @ sub_020154B0  [arm]  addr=0x020154B0 size=0x184  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0200FC30, sub_020159B4, sub_0200B52C, sub_0200B5B0, sub_0200B2EC, sub_0200A854, sub_0200B3A4, sub_02008100 ...
+@   - Calls: thunk_0200FC30, sub_020159B4, sub_0200B52C, sub_0200B5B0, sub_0200B2EC, sub_0200A854, sub_0200B3A4, mi_cpu_copy8 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020154B0:
@@ -5071,7 +5071,7 @@ loc_02015550:
     ldr      r0, [pc, #0x408]         @ 020155BC 08049fe5
     mov      r1, sb                   @ 020155C0 0910a0e1
     mov      r2, #0x160               @ 020155C4 162ea0e3
-    bl       sub_02008100             @ 020155C8 cccaffeb
+    bl       mi_cpu_copy8             @ 020155C8 cccaffeb
     ldr      r0, [sb, #0x60]          @ 020155CC 600099e5
     orr      r0, r0, #0x6000          @ 020155D0 060a80e3
     orr      r0, r0, #0x400000        @ 020155D4 010580e3
@@ -5085,7 +5085,7 @@ loc_020155DC:
     bl       thunk_02011114           @ 020155F0 c7eeffeb
     mov      r1, r5                   @ 020155F4 0510a0e1
     mov      r2, #0x88                @ 020155F8 8820a0e3
-    bl       sub_02008100             @ 020155FC bfcaffeb
+    bl       mi_cpu_copy8             @ 020155FC bfcaffeb
     b        loc_02015628             @ 02015600 080000ea
 loc_02015604:
     ldr      r1, [sp, #8]             @ 02015604 08109de5
@@ -5105,7 +5105,7 @@ loc_02015628:
 @ ======================================================================
 @ cache_mpu_02015634  [arm]  addr=0x02015634 size=0x7C  category=cache_mpu (inferred)
 @   - Contains a loop
-@   - Calls: sub_020156B0, sub_02018884, cache_mpu_02018898, sub_02008100
+@   - Calls: sub_020156B0, sub_02018884, cache_mpu_02018898, mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 cache_mpu_02015634:
@@ -5141,7 +5141,7 @@ loc_02015694:
     mov      r0, r8                   @ 02015694 0800a0e1
     mov      r2, r7                   @ 02015698 0720a0e1
     add      r1, r6, #0x10            @ 0201569C 101086e2
-    bl       sub_02008100             @ 020156A0 96caffeb
+    bl       mi_cpu_copy8             @ 020156A0 96caffeb
     str      r7, [r6, #0x14]          @ 020156A4 147086e5
     str      r8, [r6, #0x18]          @ 020156A8 188086e5
     b        loc_020156B4             @ 020156AC 000000ea
@@ -5403,7 +5403,7 @@ sub_020159B4:
 @ ======================================================================
 @ sub_020159DC  [arm]  addr=0x020159DC size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88, sub_02008100
+@   - Calls: mi_cpu_fill8, mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020159DC:
@@ -5429,7 +5429,7 @@ sub_020159DC:
     sub      r2, r2, lr               @ 02015A24 0e2042e0
     add      r0, r0, lr               @ 02015A28 0e0080e0
     mov      r1, #0                   @ 02015A2C 0010a0e3
-    bl       sub_02007F88             @ 02015A30 54c9ffeb
+    bl       mi_cpu_fill8             @ 02015A30 54c9ffeb
     pop      {r3, pc}                 @ 02015A34 0880bde8
 loc_02015A38:
     ldr      r3, [r0, #4]             @ 02015A38 043090e5
@@ -5437,7 +5437,7 @@ loc_02015A38:
     add      r0, r3, lr               @ 02015A40 0e0083e0
     add      r1, r1, lr               @ 02015A44 0e1081e0
     sub      r2, r2, lr               @ 02015A48 0e2042e0
-    bl       sub_02008100             @ 02015A4C abc9ffeb
+    bl       mi_cpu_copy8             @ 02015A4C abc9ffeb
     pop      {r3, pc}                 @ 02015A50 0880bde8
 
 @ ======================================================================
@@ -5487,7 +5487,7 @@ sub_02015AB4:
 @ ======================================================================
 @ sub_02015ABC  [arm]  addr=0x02015ABC size=0x210  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02007308, sub_02015ABC, sub_02015CCC, sub_02008100, sub_02015EA0, sub_0201621C, memcpy_0201644C, sub_02018B28 ...
+@   - Calls: sub_02007308, sub_02015ABC, sub_02015CCC, mi_cpu_copy8, sub_02015EA0, sub_0201621C, memcpy_0201644C, sub_02018B28 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02015ABC:
@@ -5534,7 +5534,7 @@ loc_02015B18:
     add      r0, r7, #0x1c            @ 02015B4C 1c0087e2
     add      r1, sb, #0xc4            @ 02015B50 c41089e2
     mov      r2, #0x20                @ 02015B54 2020a0e3
-    bl       sub_02008100             @ 02015B58 68c9ffeb
+    bl       mi_cpu_copy8             @ 02015B58 68c9ffeb
     ldr      r0, [r8]                 @ 02015B5C 000098e5
     mov      r1, sb                   @ 02015B60 0910a0e1
     add      r0, r0, #0x12c           @ 02015B64 4b0f80e2
@@ -5654,7 +5654,7 @@ sub_02015CCC:
 @ ======================================================================
 @ sub_02015D00  [arm]  addr=0x02015D00 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: cache_mpu_02015D40, sub_02015D00, sub_02008100
+@   - Calls: cache_mpu_02015D40, sub_02015D00, mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02015D00:
@@ -5672,7 +5672,7 @@ sub_02015D00:
     add      r0, r4, #0x160           @ 02015D28 160e84e2
     add      r1, r5, #0x3c            @ 02015D2C 3c1085e2
     mov      r2, #0x88                @ 02015D30 8820a0e3
-    bl       sub_02008100             @ 02015D34 f1c8ffeb
+    bl       mi_cpu_copy8             @ 02015D34 f1c8ffeb
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 02015D38 f883bde8
     .word    0x0211BCA4          @ 02015D3C
 
@@ -5852,7 +5852,7 @@ sub_02015EBC:
 @ ======================================================================
 @ sub_02015EEC  [arm]  addr=0x02015EEC size=0x80  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02024174, sub_020160CC, sub_02015EEC
+@   - Calls: divmod_u32, sub_020160CC, sub_02015EEC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02015EEC:
@@ -5864,7 +5864,7 @@ sub_02015EEC:
     ldr      r8, [r7, #8]             @ 02015EFC 088097e5
     add      r0, r8, r1               @ 02015F00 010088e0
     sub      r0, r0, #1               @ 02015F04 010040e2
-    bl       sub_02024174             @ 02015F08 993800eb
+    bl       divmod_u32               @ 02015F08 993800eb
     lsl      r1, sb, #1               @ 02015F0C 8910a0e1
     ldrh     r3, [r6, r1]             @ 02015F10 b13096e1
     lsl      r2, r0, #0x10            @ 02015F14 0028a0e1

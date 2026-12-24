@@ -86,7 +86,7 @@ display_0207BAD0:
 @ ======================================================================
 @ display_0207BB38  [arm]  addr=0x0207BB38 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BB38:
@@ -104,7 +104,7 @@ loc_0207BB48:
     mov      r1, r5                   @ 0207BB5C 0510a0e1
     add      r0, r2, r0               @ 0207BB60 000082e0
     mov      r2, #1                   @ 0207BB64 0120a0e3
-    bl       sub_02007F88             @ 0207BB68 0631feeb
+    bl       mi_cpu_fill8             @ 0207BB68 0631feeb
     add      sp, sp, #4               @ 0207BB6C 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207BB70 f881bde8
     .word    0x021460E4          @ 0207BB74
@@ -147,7 +147,7 @@ display_0207BB78:
 @ ======================================================================
 @ display_0207BBE0  [arm]  addr=0x0207BBE0 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BBE0:
@@ -165,7 +165,7 @@ loc_0207BBF0:
     mov      r1, r5                   @ 0207BC04 0510a0e1
     add      r0, r2, r0               @ 0207BC08 000082e0
     mov      r2, #1                   @ 0207BC0C 0120a0e3
-    bl       sub_02007F88             @ 0207BC10 dc30feeb
+    bl       mi_cpu_fill8             @ 0207BC10 dc30feeb
     add      sp, sp, #4               @ 0207BC14 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207BC18 f881bde8
     .word    0x021460E4          @ 0207BC1C
@@ -208,7 +208,7 @@ display_0207BC20:
 @ ======================================================================
 @ display_0207BC88  [arm]  addr=0x0207BC88 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BC88:
@@ -226,7 +226,7 @@ loc_0207BC98:
     mov      r1, r5                   @ 0207BCAC 0510a0e1
     add      r0, r2, r0               @ 0207BCB0 000082e0
     mov      r2, #1                   @ 0207BCB4 0120a0e3
-    bl       sub_02007F88             @ 0207BCB8 b230feeb
+    bl       mi_cpu_fill8             @ 0207BCB8 b230feeb
     add      sp, sp, #4               @ 0207BCBC 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207BCC0 f881bde8
     .word    0x021460E4          @ 0207BCC4
@@ -269,7 +269,7 @@ display_0207BCC8:
 @ ======================================================================
 @ display_0207BD30  [arm]  addr=0x0207BD30 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BD30:
@@ -287,7 +287,7 @@ loc_0207BD40:
     mov      r1, r5                   @ 0207BD54 0510a0e1
     add      r0, r2, r0               @ 0207BD58 000082e0
     mov      r2, #1                   @ 0207BD5C 0120a0e3
-    bl       sub_02007F88             @ 0207BD60 8830feeb
+    bl       mi_cpu_fill8             @ 0207BD60 8830feeb
     add      sp, sp, #4               @ 0207BD64 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207BD68 f881bde8
     .word    0x021460E4          @ 0207BD6C
@@ -330,7 +330,7 @@ display_0207BD70:
 @ ======================================================================
 @ display_0207BDD8  [arm]  addr=0x0207BDD8 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BDD8:
@@ -348,7 +348,7 @@ loc_0207BDE8:
     mov      r1, r5                   @ 0207BDFC 0510a0e1
     add      r0, r2, r0               @ 0207BE00 000082e0
     mov      r2, #1                   @ 0207BE04 0120a0e3
-    bl       sub_02007F88             @ 0207BE08 5e30feeb
+    bl       mi_cpu_fill8             @ 0207BE08 5e30feeb
     add      sp, sp, #4               @ 0207BE0C 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207BE10 f881bde8
     .word    0x021460E4          @ 0207BE14
@@ -391,7 +391,7 @@ display_0207BE18:
 @ ======================================================================
 @ display_0207BE80  [arm]  addr=0x0207BE80 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BE80:
@@ -409,7 +409,7 @@ loc_0207BE90:
     mov      r1, r5                   @ 0207BEA4 0510a0e1
     add      r0, r2, r0               @ 0207BEA8 000082e0
     mov      r2, #1                   @ 0207BEAC 0120a0e3
-    bl       sub_02007F88             @ 0207BEB0 3430feeb
+    bl       mi_cpu_fill8             @ 0207BEB0 3430feeb
     add      sp, sp, #4               @ 0207BEB4 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207BEB8 f881bde8
     .word    0x021460E4          @ 0207BEBC
@@ -452,7 +452,7 @@ display_0207BEC0:
 @ ======================================================================
 @ display_0207BF28  [arm]  addr=0x0207BF28 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BF28:
@@ -470,7 +470,7 @@ loc_0207BF38:
     mov      r1, r5                   @ 0207BF4C 0510a0e1
     add      r0, r2, r0               @ 0207BF50 000082e0
     mov      r2, #1                   @ 0207BF54 0120a0e3
-    bl       sub_02007F88             @ 0207BF58 0a30feeb
+    bl       mi_cpu_fill8             @ 0207BF58 0a30feeb
     add      sp, sp, #4               @ 0207BF5C 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207BF60 f881bde8
     .word    0x021460E4          @ 0207BF64
@@ -513,7 +513,7 @@ display_0207BF68:
 @ ======================================================================
 @ display_0207BFD0  [arm]  addr=0x0207BFD0 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207BFD0:
@@ -531,7 +531,7 @@ loc_0207BFE0:
     mov      r1, r5                   @ 0207BFF4 0510a0e1
     add      r0, r2, r0               @ 0207BFF8 000082e0
     mov      r2, #1                   @ 0207BFFC 0120a0e3
-    bl       sub_02007F88             @ 0207C000 e02ffeeb
+    bl       mi_cpu_fill8             @ 0207C000 e02ffeeb
     add      sp, sp, #4               @ 0207C004 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C008 f881bde8
     .word    0x021460E4          @ 0207C00C
@@ -950,7 +950,7 @@ display_0207C3B0:
 @ ======================================================================
 @ display_0207C418  [arm]  addr=0x0207C418 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207C418:
@@ -968,7 +968,7 @@ loc_0207C428:
     mov      r1, r5                   @ 0207C43C 0510a0e1
     add      r0, r2, r0               @ 0207C440 000082e0
     mov      r2, #1                   @ 0207C444 0120a0e3
-    bl       sub_02007F88             @ 0207C448 ce2efeeb
+    bl       mi_cpu_fill8             @ 0207C448 ce2efeeb
     add      sp, sp, #4               @ 0207C44C 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C450 f881bde8
     .word    0x021460E4          @ 0207C454
@@ -1011,7 +1011,7 @@ display_0207C458:
 @ ======================================================================
 @ display_0207C4C0  [arm]  addr=0x0207C4C0 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207C4C0:
@@ -1029,7 +1029,7 @@ loc_0207C4D0:
     mov      r1, r5                   @ 0207C4E4 0510a0e1
     add      r0, r2, r0               @ 0207C4E8 000082e0
     mov      r2, #1                   @ 0207C4EC 0120a0e3
-    bl       sub_02007F88             @ 0207C4F0 a42efeeb
+    bl       mi_cpu_fill8             @ 0207C4F0 a42efeeb
     add      sp, sp, #4               @ 0207C4F4 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C4F8 f881bde8
     .word    0x021460E4          @ 0207C4FC
@@ -1072,7 +1072,7 @@ display_0207C500:
 @ ======================================================================
 @ display_0207C568  [arm]  addr=0x0207C568 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207C568:
@@ -1090,7 +1090,7 @@ loc_0207C578:
     mov      r1, r5                   @ 0207C58C 0510a0e1
     add      r0, r2, r0               @ 0207C590 000082e0
     mov      r2, #1                   @ 0207C594 0120a0e3
-    bl       sub_02007F88             @ 0207C598 7a2efeeb
+    bl       mi_cpu_fill8             @ 0207C598 7a2efeeb
     add      sp, sp, #4               @ 0207C59C 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C5A0 f881bde8
     .word    0x021460E4          @ 0207C5A4
@@ -1133,7 +1133,7 @@ display_0207C5A8:
 @ ======================================================================
 @ display_0207C610  [arm]  addr=0x0207C610 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207C610:
@@ -1151,7 +1151,7 @@ loc_0207C620:
     mov      r1, r5                   @ 0207C634 0510a0e1
     add      r0, r2, r0               @ 0207C638 000082e0
     mov      r2, #1                   @ 0207C63C 0120a0e3
-    bl       sub_02007F88             @ 0207C640 502efeeb
+    bl       mi_cpu_fill8             @ 0207C640 502efeeb
     add      sp, sp, #4               @ 0207C644 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C648 f881bde8
     .word    0x021460E4          @ 0207C64C
@@ -1194,7 +1194,7 @@ display_0207C650:
 @ ======================================================================
 @ display_0207C6B8  [arm]  addr=0x0207C6B8 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207C6B8:
@@ -1212,7 +1212,7 @@ loc_0207C6C8:
     mov      r1, r5                   @ 0207C6DC 0510a0e1
     add      r0, r2, r0               @ 0207C6E0 000082e0
     mov      r2, #1                   @ 0207C6E4 0120a0e3
-    bl       sub_02007F88             @ 0207C6E8 262efeeb
+    bl       mi_cpu_fill8             @ 0207C6E8 262efeeb
     add      sp, sp, #4               @ 0207C6EC 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C6F0 f881bde8
     .word    0x021460E4          @ 0207C6F4
@@ -1255,7 +1255,7 @@ display_0207C6F8:
 @ ======================================================================
 @ display_0207C760  [arm]  addr=0x0207C760 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207C760:
@@ -1273,7 +1273,7 @@ loc_0207C770:
     mov      r1, r5                   @ 0207C784 0510a0e1
     add      r0, r2, r0               @ 0207C788 000082e0
     mov      r2, #1                   @ 0207C78C 0120a0e3
-    bl       sub_02007F88             @ 0207C790 fc2dfeeb
+    bl       mi_cpu_fill8             @ 0207C790 fc2dfeeb
     add      sp, sp, #4               @ 0207C794 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C798 f881bde8
     .word    0x021460E4          @ 0207C79C
@@ -1316,7 +1316,7 @@ display_0207C7A0:
 @ ======================================================================
 @ display_0207C808  [arm]  addr=0x0207C808 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0207C808:
@@ -1334,7 +1334,7 @@ loc_0207C818:
     mov      r1, r5                   @ 0207C82C 0510a0e1
     add      r0, r2, r0               @ 0207C830 000082e0
     mov      r2, #1                   @ 0207C834 0120a0e3
-    bl       sub_02007F88             @ 0207C838 d22dfeeb
+    bl       mi_cpu_fill8             @ 0207C838 d22dfeeb
     add      sp, sp, #4               @ 0207C83C 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C840 f881bde8
     .word    0x021460E4          @ 0207C844
@@ -1377,7 +1377,7 @@ display_0207C848:
 @ ======================================================================
 @ sub_0207C8B0  [arm]  addr=0x0207C8B0 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007E90, sub_02007F88
+@   - Calls: sub_02007E90, mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0207C8B0:
@@ -1395,7 +1395,7 @@ loc_0207C8C0:
     mov      r1, r5                   @ 0207C8D4 0510a0e1
     add      r0, r2, r0               @ 0207C8D8 000082e0
     mov      r2, #1                   @ 0207C8DC 0120a0e3
-    bl       sub_02007F88             @ 0207C8E0 a82dfeeb
+    bl       mi_cpu_fill8             @ 0207C8E0 a82dfeeb
     add      sp, sp, #4               @ 0207C8E4 04d08de2
     pop      {r3, r4, r5, r6, r7, r8, pc} @ 0207C8E8 f881bde8
     .word    0x021460E4          @ 0207C8EC

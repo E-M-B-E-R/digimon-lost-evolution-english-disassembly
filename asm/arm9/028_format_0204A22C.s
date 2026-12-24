@@ -435,7 +435,7 @@ sub_0204A6B4:
 @ ======================================================================
 @ format_0204A6E8  [arm]  addr=0x0204A6E8 size=0x194  category=format
 @   - References strings: "Sending REPORT to %s:%d (result: %d)\n"
-@   - Calls: strlen_0201E9F8, memcpy_0201C5C0, sub_02073C60, sub_02035E3C, sub_0204A5FC
+@   - Calls: strlen, memcpy_0201C5C0, sub_02073C60, sub_02035E3C, sub_0204A5FC
 @   - Called from 2 known site(s)
 @ ======================================================================
 format_0204A6E8:
@@ -503,7 +503,7 @@ format_0204A6E8:
     strb     r3, [lr, #1]             @ 0204A7D8 0130cee5
     strb     r2, [lr, #2]             @ 0204A7DC 0220cee5
     strb     r1, [lr, #3]             @ 0204A7E0 0310cee5
-    bl       strlen_0201E9F8          @ 0204A7E4 8350ffeb
+    bl       strlen                   @ 0204A7E4 8350ffeb
     cmp      r0, #0                   @ 0204A7E8 000050e3
     beq      loc_0204A800             @ 0204A7EC 0300000a
     add      r0, sp, #0x23            @ 0204A7F0 23008de2
@@ -598,7 +598,7 @@ loc_0204A8F0:
 @ ======================================================================
 @ format_0204A91C  [arm]  addr=0x0204A91C size=0x344  category=format
 @   - References strings: "Sending INIT (GP) to %s:%d...\n" | "Sending INIT (NN1) to %s:%d...\n" | "Sending INIT (NN2) to %s:%d...\n"
-@   - Calls: sub_0204A650, sub_0201EA14, strlen_0201E9F8, sub_02073C60, sub_02035E3C, sub_0204A5FC, sub_0204A6B4, timer_020358B4
+@   - Calls: sub_0204A650, sub_0201EA14, strlen, sub_02073C60, sub_02035E3C, sub_0204A5FC, sub_0204A6B4, timer_020358B4
 @   - Called from 2 known site(s)
 @ ======================================================================
 format_0204A91C:
@@ -677,7 +677,7 @@ format_0204A91C:
     strb     r4, [sp, #0x1c]          @ 0204AA38 1c40cde5
     bl       sub_0201EA14             @ 0204AA3C f44fffeb
     mov      r0, r5                   @ 0204AA40 0500a0e1
-    bl       strlen_0201E9F8          @ 0204AA44 eb4fffeb
+    bl       strlen                   @ 0204AA44 eb4fffeb
     ldrb     r1, [r6, #0xe]           @ 0204AA48 0e10d6e5
     add      r5, r0, #0x16            @ 0204AA4C 165080e2
     cmp      r1, #0                   @ 0204AA50 000051e3

@@ -27,10 +27,10 @@ sub_0225A754:
     ldr      r0, [sb]                 @ 0225A754 000099e5
     mov      r1, r5                   @ 0225A758 0510a0e1
     mov      r2, r4                   @ 0225A75C 0420a0e1
-    bl       sub_020286CC             @ 0225A760 d937f7eb
+    bl       heap_alloc               @ 0225A760 d937f7eb
     movs     r7, r0                   @ 0225A764 0070b0e1
     beq      loc_0225A770             @ 0225A768 0000000a
-    bl       sub_0207A118             @ 0225A76C 697ef8eb
+    bl       alloc_count_inc          @ 0225A76C 697ef8eb
 loc_0225A770:
     ldr      r0, [r8, #0x58]          @ 0225A770 580098e5
     add      r0, r0, r6, lsl #2       @ 0225A774 060180e0
@@ -110,11 +110,11 @@ sub_0225A80C:
     ldr      r6, [r0, #0x44]          @ 0225A814 446090e5
     cmp      r6, #0                   @ 0225A818 000056e3
     beq      loc_0225A824             @ 0225A81C 0000000a
-    bl       sub_0207A130             @ 0225A820 427ef8eb
+    bl       alloc_count_dec          @ 0225A820 427ef8eb
 loc_0225A824:
     ldr      r0, [r4]                 @ 0225A824 000094e5
     mov      r1, r6                   @ 0225A828 0610a0e1
-    bl       sub_020286FC             @ 0225A82C b237f7eb
+    bl       heap_free                @ 0225A82C b237f7eb
     add      r5, r5, #1               @ 0225A830 015085e2
     cmp      r5, #3                   @ 0225A834 030055e3
     blt      sub_0225A80C             @ 0225A838 f3ffffba
@@ -743,21 +743,21 @@ sub_0225AE70:
     ldr      r5, [r4, #0x38]          @ 0225AE94 385094e5
     cmp      r5, #0                   @ 0225AE98 000055e3
     beq      loc_0225AEA4             @ 0225AE9C 0000000a
-    bl       sub_0207A130             @ 0225AEA0 a27cf8eb
+    bl       alloc_count_dec          @ 0225AEA0 a27cf8eb
 loc_0225AEA4:
     ldr      r0, [pc, #0x38]          @ 0225AEA4 38009fe5
     mov      r1, r5                   @ 0225AEA8 0510a0e1
     ldr      r0, [r0]                 @ 0225AEAC 000090e5
-    bl       sub_020286FC             @ 0225AEB0 1136f7eb
+    bl       heap_free                @ 0225AEB0 1136f7eb
     ldr      r4, [r4, #0x58]          @ 0225AEB4 584094e5
     cmp      r4, #0                   @ 0225AEB8 000054e3
     beq      loc_0225AEC4             @ 0225AEBC 0000000a
-    bl       sub_0207A130             @ 0225AEC0 9a7cf8eb
+    bl       alloc_count_dec          @ 0225AEC0 9a7cf8eb
 loc_0225AEC4:
     ldr      r0, [pc, #0x18]          @ 0225AEC4 18009fe5
     mov      r1, r4                   @ 0225AEC8 0410a0e1
     ldr      r0, [r0]                 @ 0225AECC 000090e5
-    bl       sub_020286FC             @ 0225AED0 0936f7eb
+    bl       heap_free                @ 0225AED0 0936f7eb
     ldr      r0, [pc, #0xc]           @ 0225AED4 0c009fe5
     mov      r1, #0                   @ 0225AED8 0010a0e3
     str      r1, [r0]                 @ 0225AEDC 001080e5
@@ -968,7 +968,7 @@ sub_0225B168:
     mov      r1, r6                   @ 0225B174 0610a0e1
     mov      r2, #0x30                @ 0225B178 3020a0e3
     mov      sl, r0                   @ 0225B17C 00a0a0e1
-    bl       sub_02007F88             @ 0225B180 80b3f6eb
+    bl       mi_cpu_fill8             @ 0225B180 80b3f6eb
     bl       sub_020E2718             @ 0225B184 631dfaeb
     mov      r0, #0x40                @ 0225B188 4000a0e3
     bl       sub_022565A0             @ 0225B18C 03edffeb
@@ -1520,7 +1520,7 @@ sub_0225B728:
     bl       sub_0207F010             @ 0225B798 1c8ef8eb
     add      r1, r8, #0xf0            @ 0225B79C f01088e2
     mov      r2, #0x60                @ 0225B7A0 6020a0e3
-    bl       sub_02008100             @ 0225B7A4 55b2f6eb
+    bl       mi_cpu_copy8             @ 0225B7A4 55b2f6eb
     mov      r0, r8                   @ 0225B7A8 0800a0e1
     mov      r1, r7                   @ 0225B7AC 0710a0e1
     bl       sub_0225C66C             @ 0225B7B0 ad0300eb
@@ -2457,13 +2457,13 @@ loc_0225C2D0:
     add      r0, r0, #0x30            @ 0225C2D4 300080e2
     bl       sub_020892D0             @ 0225C2D8 fcb3f8eb
     mov      r0, r7                   @ 0225C2DC 0700a0e1
-    bl       format_02106490          @ 0225C2E0 6aa8faeb
+    bl       msg_setup_pack3_slot6    @ 0225C2E0 6aa8faeb
     mov      r0, r7                   @ 0225C2E4 0700a0e1
     bl       format_021064D8          @ 0225C2E8 7aa8faeb
     ldr      r1, [r5, #0x74]          @ 0225C2EC 741095e5
     mov      r2, #0x40                @ 0225C2F0 4020a0e3
     add      r1, r1, #0x80            @ 0225C2F4 801081e2
-    bl       sub_020A4940             @ 0225C2F8 9021f9eb
+    bl       msg_expand_escapes       @ 0225C2F8 9021f9eb
     ldr      r7, [r5, #0x74]          @ 0225C2FC 747095e5
     mov      r1, #0                   @ 0225C300 0010a0e3
     str      r6, [sp]                 @ 0225C304 00608de5
@@ -2897,10 +2897,10 @@ sub_0225C7D8:
     mov      r1, #0xb8                @ 0225C7EC b810a0e3
     ldr      r0, [r0]                 @ 0225C7F0 000090e5
     mov      r2, #4                   @ 0225C7F4 0420a0e3
-    bl       sub_020286CC             @ 0225C7F8 b32ff7eb
+    bl       heap_alloc               @ 0225C7F8 b32ff7eb
     movs     r4, r0                   @ 0225C7FC 0040b0e1
     beq      loc_0225C808             @ 0225C800 0000000a
-    bl       sub_0207A118             @ 0225C804 4376f8eb
+    bl       alloc_count_inc          @ 0225C804 4376f8eb
 loc_0225C808:
     mov      r0, #2                   @ 0225C808 0200a0e3
     b        loc_0225C814             @ 0225C80C 000000ea
@@ -4570,12 +4570,12 @@ loc_0225DF08:
     popeq    {r4, r5, r6, pc}         @ 0225DF10 7080bd08
     cmp      r4, #0                   @ 0225DF14 000054e3
     beq      loc_0225DF20             @ 0225DF18 0000000a
-    bl       sub_0207A130             @ 0225DF1C 8370f8eb
+    bl       alloc_count_dec          @ 0225DF1C 8370f8eb
 loc_0225DF20:
     ldr      r0, [pc, #0x10]          @ 0225DF20 10009fe5
     mov      r1, r4                   @ 0225DF24 0410a0e1
     ldr      r0, [r0]                 @ 0225DF28 000090e5
-    bl       sub_020286FC             @ 0225DF2C f229f7eb
+    bl       heap_free                @ 0225DF2C f229f7eb
     pop      {r4, r5, r6, pc}         @ 0225DF30 7080bde8
     .word    0x52535054          @ 0225DF34
     .word    0x02173614          @ 0225DF38
@@ -4787,25 +4787,25 @@ sub_0225E17C:
     ldr      r0, [r1]                 @ 0225E190 000091e5
     mov      r1, #0x104               @ 0225E194 411fa0e3
     mov      r2, #4                   @ 0225E198 0420a0e3
-    bl       sub_020286CC             @ 0225E19C 4a29f7eb
+    bl       heap_alloc               @ 0225E19C 4a29f7eb
     movs     r4, r0                   @ 0225E1A0 0040b0e1
     beq      loc_0225E1AC             @ 0225E1A4 0000000a
-    bl       sub_0207A118             @ 0225E1A8 da6ff8eb
+    bl       alloc_count_inc          @ 0225E1A8 da6ff8eb
 loc_0225E1AC:
     ldr      r0, [pc, #0x208]         @ 0225E1AC 08029fe5
     str      r4, [sl, #0x74]          @ 0225E1B0 74408ae5
     ldr      r0, [r0]                 @ 0225E1B4 000090e5
     mov      r1, #0x174               @ 0225E1B8 5d1fa0e3
     mov      r2, #4                   @ 0225E1BC 0420a0e3
-    bl       sub_020286CC             @ 0225E1C0 4129f7eb
+    bl       heap_alloc               @ 0225E1C0 4129f7eb
     movs     r5, r0                   @ 0225E1C4 0050b0e1
     beq      loc_0225E1D0             @ 0225E1C8 0000000a
-    bl       sub_0207A118             @ 0225E1CC d16ff8eb
+    bl       alloc_count_inc          @ 0225E1CC d16ff8eb
 loc_0225E1D0:
     mov      r4, #4                   @ 0225E1D0 0440a0e3
     mov      r0, r4                   @ 0225E1D4 0400a0e1
     str      r5, [sl, #0x78]          @ 0225E1D8 78508ae5
-    bl       sub_02088D2C             @ 0225E1DC d2aaf8eb
+    bl       resource_ref_acquire     @ 0225E1DC d2aaf8eb
     mov      sb, #0x65                @ 0225E1E0 6590a0e3
     mov      r0, sb                   @ 0225E1E4 0900a0e1
     bl       thunk_02088128           @ 0225E1E8 cea7f8eb
@@ -5020,7 +5020,7 @@ sub_0225E488:
     mov      r0, #0x65                @ 0225E4C4 6500a0e3
     bl       thunk_02088148           @ 0225E4C8 1ea7f8eb
     mov      r0, #4                   @ 0225E4CC 0400a0e3
-    bl       sub_02088DA4             @ 0225E4D0 33aaf8eb
+    bl       resource_ref_release     @ 0225E4D0 33aaf8eb
     ldr      r0, [r4, #0x78]          @ 0225E4D4 780094e5
     bl       sub_0225B898             @ 0225E4D8 eef4ffeb
     mov      r0, r4                   @ 0225E4DC 0400a0e1
@@ -5046,21 +5046,21 @@ sub_0225E488:
     ldr      r5, [r4, #0x74]          @ 0225E52C 745094e5
     cmp      r5, #0                   @ 0225E530 000055e3
     beq      loc_0225E53C             @ 0225E534 0000000a
-    bl       sub_0207A130             @ 0225E538 fc6ef8eb
+    bl       alloc_count_dec          @ 0225E538 fc6ef8eb
 loc_0225E53C:
     ldr      r0, [pc, #0x3c]          @ 0225E53C 3c009fe5
     mov      r1, r5                   @ 0225E540 0510a0e1
     ldr      r0, [r0]                 @ 0225E544 000090e5
-    bl       sub_020286FC             @ 0225E548 6b28f7eb
+    bl       heap_free                @ 0225E548 6b28f7eb
     ldr      r4, [r4, #0x78]          @ 0225E54C 784094e5
     cmp      r4, #0                   @ 0225E550 000054e3
     beq      loc_0225E55C             @ 0225E554 0000000a
-    bl       sub_0207A130             @ 0225E558 f46ef8eb
+    bl       alloc_count_dec          @ 0225E558 f46ef8eb
 loc_0225E55C:
     ldr      r0, [pc, #0x1c]          @ 0225E55C 1c009fe5
     mov      r1, r4                   @ 0225E560 0410a0e1
     ldr      r0, [r0]                 @ 0225E564 000090e5
-    bl       sub_020286FC             @ 0225E568 6328f7eb
+    bl       heap_free                @ 0225E568 6328f7eb
     ldr      r0, [pc, #0x10]          @ 0225E56C 10009fe5
     mov      r1, #0                   @ 0225E570 0010a0e3
     str      r1, [r0]                 @ 0225E574 001080e5

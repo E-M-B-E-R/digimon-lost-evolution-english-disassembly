@@ -1757,7 +1757,7 @@ sub_02259704:
     ldr      r1, [r4]                 @ 02259738 001094e5
     ldr      r0, [r1, #0xaa4]         @ 0225973C a40a91e5
     add      r1, r1, #0xa50           @ 02259740 a51e81e2
-    bl       sub_02008100             @ 02259744 6dbaf6eb
+    bl       mi_cpu_copy8             @ 02259744 6dbaf6eb
     ldr      r0, [r4]                 @ 02259748 000094e5
     mov      r1, #0                   @ 0225974C 0010a0e3
     strb     r1, [r0, #0xa93]         @ 02259750 931ac0e5
@@ -2426,11 +2426,11 @@ sub_0225A014:
     mov      r1, r6                   @ 0225A028 0610a0e1
     mov      r2, r5                   @ 0225A02C 0520a0e1
     add      r0, r0, #0x100           @ 0225A030 010c80e2
-    bl       sub_02007F88             @ 0225A034 d3b7f6eb
+    bl       mi_cpu_fill8             @ 0225A034 d3b7f6eb
     ldr      r0, [r4]                 @ 0225A038 000094e5
     mov      r1, r6                   @ 0225A03C 0610a0e1
     mov      r2, r5                   @ 0225A040 0520a0e1
-    bl       sub_02007F88             @ 0225A044 cfb7f6eb
+    bl       mi_cpu_fill8             @ 0225A044 cfb7f6eb
     ldr      r0, [r4]                 @ 0225A048 000094e5
     str      r0, [r0, #0xab0]         @ 0225A04C b00a80e5
     pop      {r4, r5, r6, pc}         @ 0225A050 7080bde8
@@ -2460,7 +2460,7 @@ wifi_net_0225A058:
     ldr      r1, [r3]                 @ 0225A08C 001093e5
     ldr      r1, [r1, #0xab0]         @ 0225A090 b01a91e5
     add      r1, r1, #4               @ 0225A094 041081e2
-    bl       sub_02008100             @ 0225A098 18b8f6eb
+    bl       mi_cpu_copy8             @ 0225A098 18b8f6eb
     b        loc_0225A0CC             @ 0225A09C 0a0000ea
 loc_0225A0A0:
     ldr      r0, [r5, #0x204]         @ 0225A0A0 040295e5
@@ -2528,7 +2528,7 @@ sub_0225A14C:
     mov      r2, r6                   @ 0225A16C 0620a0e1
     add      r1, r1, #0x100           @ 0225A170 011c81e2
     mla      r1, r7, r8, r1           @ 0225A174 971821e0
-    bl       sub_02008100             @ 0225A178 e0b7f6eb
+    bl       mi_cpu_copy8             @ 0225A178 e0b7f6eb
     ldr      r0, [sb]                 @ 0225A17C 000099e5
     add      r0, r0, r7, lsl #2       @ 0225A180 070180e0
     str      r5, [r0, #0x208]         @ 0225A184 085280e5
@@ -2970,10 +2970,10 @@ sub_0225A6D0:
     mov      r6, r1                   @ 0225A6D4 0160a0e1
     mov      r7, r0                   @ 0225A6D8 0070a0e1
     mov      r5, r2                   @ 0225A6DC 0250a0e1
-    bl       strlen_0201E9F8          @ 0225A6E0 c410f7eb
+    bl       strlen                   @ 0225A6E0 c410f7eb
     mov      r4, r0                   @ 0225A6E4 0040a0e1
     mov      r0, r6                   @ 0225A6E8 0600a0e1
-    bl       strlen_0201E9F8          @ 0225A6EC c110f7eb
+    bl       strlen                   @ 0225A6EC c110f7eb
     cmp      r4, r5                   @ 0225A6F0 050054e1
     cmpge    r0, r5                   @ 0225A6F4 050050a1
     movlt    r0, #0                   @ 0225A6F8 0000a0b3

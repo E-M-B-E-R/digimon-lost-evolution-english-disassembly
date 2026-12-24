@@ -6,7 +6,7 @@
 @ format_0203C444  [arm]  addr=0x0203C444 size=0x424  category=format
 @   - References strings: "%s%s" | "%s%s(at)%s" | "%s%s%s%s%s%s"
 @   - Contains a loop
-@   - Calls: sub_0203BDE4, strlen_0201E9F8, sub_02035298, sub_02004F4C, sub_02041AB4, sub_0203B09C, sub_0203B0CC
+@   - Calls: sub_0203BDE4, strlen, sub_02035298, sub_02004F4C, sub_02041AB4, sub_0203B09C, sub_0203B0CC
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_0203C444:
@@ -26,7 +26,7 @@ format_0203C444:
     addeq    r0, r4, #0x77            @ 0203C474 77008402
     add      r7, r0, #0x100           @ 0203C478 017c80e2
     mov      r0, r7                   @ 0203C47C 0700a0e1
-    bl       strlen_0201E9F8          @ 0203C480 5c89ffeb
+    bl       strlen                   @ 0203C480 5c89ffeb
     mov      r1, r0                   @ 0203C484 0010a0e1
     mov      r0, r7                   @ 0203C488 0700a0e1
     add      r2, r5, #0xa1            @ 0203C48C a12085e2
@@ -77,7 +77,7 @@ loc_0203C50C:
     str      r2, [sp, #0xc]           @ 0203C530 0c208de5
     bl       sub_02004F4C             @ 0203C534 8422ffeb
     mov      r0, r7                   @ 0203C538 0700a0e1
-    bl       strlen_0201E9F8          @ 0203C53C 2d89ffeb
+    bl       strlen                   @ 0203C53C 2d89ffeb
     mov      r1, r0                   @ 0203C540 0010a0e1
     add      r2, sp, #0x1f            @ 0203C544 1f208de2
     mov      r0, r7                   @ 0203C548 0700a0e1

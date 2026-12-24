@@ -87,6 +87,19 @@ class Func:
     pass
 
 
+def load_symbols(mname):
+    """symbols/<module>.sym: '<hex addr> <name>' per line (see export_symbols.py)"""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "symbols", mname + ".sym")
+    syms = {}
+    if os.path.exists(path):
+        for line in open(path):
+            line = line.split("#")[0].split()
+            if len(line) >= 2:
+                syms[int(line[0], 16)] = line[1]
+    return syms
+
+
 def organize(mods, out_root, arm9_name="arm9"):
     """mods: {name: Module}; writes out_root/<name>/*.s and INDEX.txt"""
     arm9 = mods.get(arm9_name)
@@ -107,8 +120,11 @@ def organize(mods, out_root, arm9_name="arm9"):
         propagate(funcs, by_addr)
         smooth(funcs)
     for mname, m in mods.items():
+        syms = load_symbols(mname)
         for f in infos[mname]:
-            f.name = make_name(f, mods[mname])
+            f.name = syms.get(f.addr) or make_name(f, mods[mname])
+            if f.addr in syms:
+                make_name(f, mods[mname])
             names[(mname, f.addr)] = f.name
 
     def resolve(mname, addr):

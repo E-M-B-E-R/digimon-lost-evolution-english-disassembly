@@ -22,7 +22,7 @@ sub_020A5424:
 @ ======================================================================
 @ sub_020A5444  [arm]  addr=0x020A5444 size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC8E4, sub_02106474, sub_020A4940, sub_020A51B8
+@   - Calls: sub_020AC8E4, sub_02106474, msg_expand_escapes, sub_020A51B8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A5444:
@@ -35,7 +35,7 @@ sub_020A5444:
     bl       sub_02106474             @ 020A5458 058401eb
     ldr      r1, [pc, #0x28]          @ 020A545C 28109fe5
     mov      r2, #0x14                @ 020A5460 1420a0e3
-    bl       sub_020A4940             @ 020A5464 35fdffeb
+    bl       msg_expand_escapes       @ 020A5464 35fdffeb
     mov      r0, #0                   @ 020A5468 0000a0e3
     str      r0, [sp]                 @ 020A546C 00008de5
     ldr      r3, [pc, #0x18]          @ 020A5470 18309fe5
@@ -51,7 +51,7 @@ sub_020A5444:
 @ ======================================================================
 @ sub_020A5494  [arm]  addr=0x020A5494 size=0x68  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020286CC, sub_0207A118, sub_020A5524
+@   - Calls: heap_alloc, alloc_count_inc, sub_020A5524
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A5494:
@@ -67,10 +67,10 @@ sub_020A5494:
     add      r1, r1, #0x10            @ 020A54B4 101081e2
     ldr      r0, [r0]                 @ 020A54B8 000090e5
     mov      r2, #4                   @ 020A54BC 0420a0e3
-    bl       sub_020286CC             @ 020A54C0 810cfeeb
+    bl       heap_alloc               @ 020A54C0 810cfeeb
     movs     r4, r0                   @ 020A54C4 0040b0e1
     beq      loc_020A54D0             @ 020A54C8 0000000a
-    bl       sub_0207A118             @ 020A54CC 1153ffeb
+    bl       alloc_count_inc          @ 020A54CC 1153ffeb
 loc_020A54D0:
     str      r6, [r4]                 @ 020A54D0 006084e5
     mov      ip, #0                   @ 020A54D4 00c0a0e3
@@ -117,7 +117,7 @@ sub_020A5524:
 @ ======================================================================
 @ sub_020A5530  [arm]  addr=0x020A5530 size=0x28  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC
+@   - Calls: alloc_count_dec, heap_free
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A5530:
@@ -125,12 +125,12 @@ sub_020A5530:
     push     {r4, lr}                 @ 020A5530 10402de9
     movs     r4, r0                   @ 020A5534 0040b0e1
     beq      loc_020A5540             @ 020A5538 0000000a
-    bl       sub_0207A130             @ 020A553C fb52ffeb
+    bl       alloc_count_dec          @ 020A553C fb52ffeb
 loc_020A5540:
     ldr      r0, [pc, #0xc]           @ 020A5540 0c009fe5
     mov      r1, r4                   @ 020A5544 0410a0e1
     ldr      r0, [r0]                 @ 020A5548 000090e5
-    bl       sub_020286FC             @ 020A554C 6a0cfeeb
+    bl       heap_free                @ 020A554C 6a0cfeeb
     pop      {r4, pc}                 @ 020A5550 1080bde8
     .word    0x02173614          @ 020A5554
 
@@ -163,12 +163,12 @@ loc_020A5584:
     .word    0xE59FC004          @ 020A5594
     .word    0xE3A01000          @ 020A5598
     .word    0xE12FFF1C          @ 020A559C
-    .word    0x02007F88          @ 020A55A0 | func pointer -> sub_02007F88
+    .word    0x02007F88          @ 020A55A0 | func pointer -> mi_cpu_fill8
 
 @ ======================================================================
 @ sub_020A55A4  [arm]  addr=0x020A55A4 size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A4940
+@   - Calls: msg_expand_escapes
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A55A4:
@@ -184,7 +184,7 @@ sub_020A55A4:
     mov      r0, r2                   @ 020A55C4 0200a0e1
     ldr      r1, [r1, r4, lsl #2]     @ 020A55C8 041191e7
     ldr      r2, [r5, #8]             @ 020A55CC 082095e5
-    bl       sub_020A4940             @ 020A55D0 dafcffeb
+    bl       msg_expand_escapes       @ 020A55D0 dafcffeb
     ldr      r0, [r5, #4]             @ 020A55D4 040095e5
     cmp      r0, r4                   @ 020A55D8 040050e1
     addlt    r0, r4, #1               @ 020A55DC 010084b2
@@ -263,13 +263,13 @@ sub_020A5624:
     .word    0x02232B44          @ 020A5654
 
 @ ======================================================================
-@ format_020A5658  [arm]  addr=0x020A5658 size=0x1C0  category=format
+@ msg_load_pack  [arm]  addr=0x020A5658 size=0x1C0  category=format
 @   - References strings: "%s%s" | "/MSG/"
 @   - Uses multiply instructions
-@   - Calls: sub_0207A130, sub_020286FC, sub_020286CC, sub_0207A118, sub_0201E7AC, sub_0208A2A4, thunk_0208A1B0
+@   - Calls: alloc_count_dec, heap_free, heap_alloc, alloc_count_inc, sprintf, fs_read_file_range, fs_load_file
 @   - Called from 23 known site(s)
 @ ======================================================================
-format_020A5658:
+msg_load_pack:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, lr} @ 020A5658 f0472de9
     sub      sp, sp, #0x40            @ 020A565C 40d04de2
@@ -294,12 +294,12 @@ format_020A5658:
     cmp      r7, #0                   @ 020A56A8 000057e3
     beq      loc_020A56CC             @ 020A56AC 0600000a
     beq      loc_020A56B8             @ 020A56B0 0000000a
-    bl       sub_0207A130             @ 020A56B4 9d52ffeb
+    bl       alloc_count_dec          @ 020A56B4 9d52ffeb
 loc_020A56B8:
     ldr      r0, [pc, #0x13c]         @ 020A56B8 3c019fe5
     mov      r1, r7                   @ 020A56BC 0710a0e1
     ldr      r0, [r0]                 @ 020A56C0 000090e5
-    bl       sub_020286FC             @ 020A56C4 0c0cfeeb
+    bl       heap_free                @ 020A56C4 0c0cfeeb
     str      r5, [r6, #8]             @ 020A56C8 085086e5
 loc_020A56CC:
     mov      r2, #0                   @ 020A56CC 0020a0e3
@@ -325,10 +325,10 @@ loc_020A56E4:
     mov      r1, r5                   @ 020A5714 0510a0e1
     ldr      r0, [r0]                 @ 020A5718 000090e5
     mov      r2, #4                   @ 020A571C 0420a0e3
-    bl       sub_020286CC             @ 020A5720 e90bfeeb
+    bl       heap_alloc               @ 020A5720 e90bfeeb
     movs     r4, r0                   @ 020A5724 0040b0e1
     beq      loc_020A5730             @ 020A5728 0000000a
-    bl       sub_0207A118             @ 020A572C 7952ffeb
+    bl       alloc_count_inc          @ 020A572C 7952ffeb
 loc_020A5730:
     str      r4, [r6, #8]             @ 020A5730 084086e5
 loc_020A5734:
@@ -338,12 +338,12 @@ loc_020A5734:
     ldr      r1, [pc, #0xc0]          @ 020A5740 c0109fe5 | string "%s%s"
     ldr      r2, [pc, #0xc0]          @ 020A5744 c0209fe5 | string "/MSG/"
     mov      r0, r4                   @ 020A5748 0400a0e1
-    bl       sub_0201E7AC             @ 020A574C 16e4fdeb
+    bl       sprintf                  @ 020A574C 16e4fdeb
     ldr      r2, [r6, #8]             @ 020A5750 082096e5
     mov      r0, r4                   @ 020A5754 0400a0e1
     mov      r1, sb                   @ 020A5758 0910a0e1
     mov      r3, r5                   @ 020A575C 0530a0e1
-    bl       sub_0208A2A4             @ 020A5760 cf92ffeb
+    bl       fs_read_file_range       @ 020A5760 cf92ffeb
     cmp      r0, #0                   @ 020A5764 000050e3
     bne      loc_020A57DC             @ 020A5768 1b00001a
     add      sp, sp, #0x40            @ 020A576C 40d08de2
@@ -354,12 +354,12 @@ loc_020A5778:
     cmp      r5, #0                   @ 020A577C 000055e3
     beq      loc_020A57A0             @ 020A5780 0600000a
     beq      loc_020A578C             @ 020A5784 0000000a
-    bl       sub_0207A130             @ 020A5788 6852ffeb
+    bl       alloc_count_dec          @ 020A5788 6852ffeb
 loc_020A578C:
     ldr      r0, [pc, #0x68]          @ 020A578C 68009fe5
     mov      r1, r5                   @ 020A5790 0510a0e1
     ldr      r0, [r0]                 @ 020A5794 000090e5
-    bl       sub_020286FC             @ 020A5798 d70bfeeb
+    bl       heap_free                @ 020A5798 d70bfeeb
     str      r4, [r6, #8]             @ 020A579C 084086e5
 loc_020A57A0:
     ldr      r0, [pc, #0x5c]          @ 020A57A0 5c009fe5 | ptr 0x02153694
@@ -368,10 +368,10 @@ loc_020A57A0:
     ldr      r1, [pc, #0x5c]          @ 020A57AC 5c109fe5 | string "%s%s"
     ldr      r2, [pc, #0x5c]          @ 020A57B0 5c209fe5 | string "/MSG/"
     mov      r0, r4                   @ 020A57B4 0400a0e1
-    bl       sub_0201E7AC             @ 020A57B8 fbe3fdeb
+    bl       sprintf                  @ 020A57B8 fbe3fdeb
     mov      r0, r4                   @ 020A57BC 0400a0e1
     mov      r1, sb                   @ 020A57C0 0910a0e1
-    bl       thunk_0208A1B0           @ 020A57C4 7992ffeb
+    bl       fs_load_file             @ 020A57C4 7992ffeb
     cmp      r0, #0                   @ 020A57C8 000050e3
     addeq    sp, sp, #0x40            @ 020A57CC 40d08d02
     mvneq    r0, #0                   @ 020A57D0 0000e003
@@ -395,12 +395,12 @@ loc_020A57DC:
     .word    0x021536C4          @ 020A5814 | ptr to string "/MSG/"
 
 @ ======================================================================
-@ sub_020A5818  [arm]  addr=0x020A5818 size=0x54  category=unknown
+@ msg_free_slot  [arm]  addr=0x020A5818 size=0x54  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0207A130, sub_020286FC
+@   - Calls: alloc_count_dec, heap_free
 @   - Called from 24 known site(s)
 @ ======================================================================
-sub_020A5818:
+msg_free_slot:
     .arm
     push     {r3, r4, r5, lr}         @ 020A5818 38402de9
     ldr      r2, [pc, #0x40]          @ 020A581C 40209fe5
@@ -410,12 +410,12 @@ sub_020A5818:
     cmp      r5, #0                   @ 020A582C 000055e3
     beq      loc_020A5854             @ 020A5830 0700000a
     beq      loc_020A583C             @ 020A5834 0000000a
-    bl       sub_0207A130             @ 020A5838 3c52ffeb
+    bl       alloc_count_dec          @ 020A5838 3c52ffeb
 loc_020A583C:
     ldr      r0, [pc, #0x24]          @ 020A583C 24009fe5
     mov      r1, r5                   @ 020A5840 0510a0e1
     ldr      r0, [r0]                 @ 020A5844 000090e5
-    bl       sub_020286FC             @ 020A5848 ab0bfeeb
+    bl       heap_free                @ 020A5848 ab0bfeeb
     mov      r0, #0                   @ 020A584C 0000a0e3
     str      r0, [r4, #8]             @ 020A5850 080084e5
 loc_020A5854:
@@ -427,12 +427,12 @@ loc_020A5854:
     .word    0x02173614          @ 020A5868
 
 @ ======================================================================
-@ sub_020A586C  [arm]  addr=0x020A586C size=0x34  category=unknown
+@ msg_get_string  [arm]  addr=0x020A586C size=0x34  category=unknown
 @   - Uses multiply instructions
 @   - Leaf function (calls nothing)
 @   - Called from 38 known site(s)
 @ ======================================================================
-sub_020A586C:
+msg_get_string:
     .arm
     ldr      r3, [pc, #0x28]          @ 020A586C 28309fe5
     mov      r2, #0x18                @ 020A5870 1820a0e3
@@ -449,12 +449,12 @@ sub_020A586C:
     .word    0x02232B44          @ 020A589C
 
 @ ======================================================================
-@ format_020A58A0  [arm]  addr=0x020A58A0 size=0x7C  category=format (inferred)
+@ msg_get_string_paged  [arm]  addr=0x020A58A0 size=0x7C  category=format (inferred)
 @   - Uses multiply instructions
-@   - Calls: sub_02024174, format_020A5658
+@   - Calls: divmod_u32, msg_load_pack
 @   - Called from 4 known site(s)
 @ ======================================================================
-format_020A58A0:
+msg_get_string_paged:
     .arm
     push     {r4, r5, r6, r7, r8, lr} @ 020A58A0 f0412de9
     ldr      r2, [pc, #0x6c]          @ 020A58A4 6c209fe5
@@ -469,18 +469,18 @@ format_020A58A0:
     beq      loc_020A58EC             @ 020A58C8 0700000a
     mov      r0, r4                   @ 020A58CC 0400a0e1
     mov      r1, r8                   @ 020A58D0 0810a0e1
-    bl       sub_02024174             @ 020A58D4 26fafdeb
+    bl       divmod_u32               @ 020A58D4 26fafdeb
     mov      r7, r0                   @ 020A58D8 0070a0e1
     mov      r0, r4                   @ 020A58DC 0400a0e1
     mov      r1, r8                   @ 020A58E0 0810a0e1
-    bl       sub_02024174             @ 020A58E4 22fafdeb
+    bl       divmod_u32               @ 020A58E4 22fafdeb
     mov      r8, r1                   @ 020A58E8 0180a0e1
 loc_020A58EC:
     ldr      r1, [r6]                 @ 020A58EC 001096e5
     mov      r0, r5                   @ 020A58F0 0500a0e1
     mov      r2, r7                   @ 020A58F4 0720a0e1
     mov      r3, #0                   @ 020A58F8 0030a0e3
-    bl       format_020A5658          @ 020A58FC 55ffffeb
+    bl       msg_load_pack            @ 020A58FC 55ffffeb
     ldr      r1, [r6, #8]             @ 020A5900 081096e5
     add      r0, r1, r8, lsl #2       @ 020A5904 080181e0
     ldr      r0, [r0, #8]             @ 020A5908 080090e5
@@ -490,12 +490,12 @@ loc_020A58EC:
     .word    0x02232B44          @ 020A5918
 
 @ ======================================================================
-@ sub_020A591C  [arm]  addr=0x020A591C size=0x18  category=unknown
+@ msg_set_page_size  [arm]  addr=0x020A591C size=0x18  category=unknown
 @   - Uses multiply instructions
 @   - Leaf function (calls nothing)
 @   - Called from 4 known site(s)
 @ ======================================================================
-sub_020A591C:
+msg_set_page_size:
     .arm
     ldr      r3, [pc, #0xc]           @ 020A591C 0c309fe5
     mov      r2, #0x18                @ 020A5920 1820a0e3
@@ -570,11 +570,11 @@ loc_020A59B0:
     .word    0x02232B44          @ 020A59C4
 
 @ ======================================================================
-@ sub_020A59C8  [arm]  addr=0x020A59C8 size=0xC  category=unknown
+@ msg_alloc_slot  [arm]  addr=0x020A59C8 size=0xC  category=unknown
 @   - General logic (not yet identified)
 @   - Called from 30 known site(s)
 @ ======================================================================
-sub_020A59C8:
+msg_alloc_slot:
     .arm
     ldr      r3, [pc, #0x3c]          @ 020A59C8 3c309fe5
     mov      r0, #0                   @ 020A59CC 0000a0e3

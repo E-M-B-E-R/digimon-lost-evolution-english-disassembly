@@ -5,7 +5,7 @@
 @ ======================================================================
 @ sub_0207D174  [arm]  addr=0x0207D174 size=0xA4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020286CC, sub_0207A118, sub_02007F88
+@   - Calls: heap_alloc, alloc_count_inc, mi_cpu_fill8
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0207D174:
@@ -32,10 +32,10 @@ loc_0207D1AC:
     add      r1, r8, #0xc             @ 0207D1BC 0c1088e2
     ldr      r0, [r0]                 @ 0207D1C0 000090e5
     mov      r2, #4                   @ 0207D1C4 0420a0e3
-    bl       sub_020286CC             @ 0207D1C8 3fadfeeb
+    bl       heap_alloc               @ 0207D1C8 3fadfeeb
     movs     sb, r0                   @ 0207D1CC 0090b0e1
     beq      loc_0207D1E8             @ 0207D1D0 0400000a
-    bl       sub_0207A118             @ 0207D1D4 cff3ffeb
+    bl       alloc_count_inc          @ 0207D1D4 cff3ffeb
     b        loc_0207D1E8             @ 0207D1D8 020000ea
 loc_0207D1DC:
     add      r0, r8, #0xc             @ 0207D1DC 0c0088e2
@@ -50,7 +50,7 @@ loc_0207D1E8:
     add      r0, sb, #0xc             @ 0207D1FC 0c0089e2
     mov      r1, #0                   @ 0207D200 0010a0e3
     str      r8, [sb, #8]             @ 0207D204 088089e5
-    bl       sub_02007F88             @ 0207D208 5e2bfeeb
+    bl       mi_cpu_fill8             @ 0207D208 5e2bfeeb
     mov      r0, sb                   @ 0207D20C 0900a0e1
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 0207D210 f883bde8
     .word    0x02173614          @ 0207D214
@@ -72,7 +72,7 @@ sub_0207D218:
 @ ======================================================================
 @ sub_0207D22C  [arm]  addr=0x0207D22C size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC
+@   - Calls: alloc_count_dec, heap_free
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_0207D22C:
@@ -80,12 +80,12 @@ sub_0207D22C:
     push     {r4, lr}                 @ 0207D22C 10402de9
     movs     r4, r0                   @ 0207D230 0040b0e1
     beq      loc_0207D23C             @ 0207D234 0000000a
-    bl       sub_0207A130             @ 0207D238 bcf3ffeb
+    bl       alloc_count_dec          @ 0207D238 bcf3ffeb
 loc_0207D23C:
     ldr      r0, [pc, #0x10]          @ 0207D23C 10009fe5
     mov      r1, r4                   @ 0207D240 0410a0e1
     ldr      r0, [r0]                 @ 0207D244 000090e5
-    bl       sub_020286FC             @ 0207D248 2badfeeb
+    bl       heap_free                @ 0207D248 2badfeeb
     mov      r0, #1                   @ 0207D24C 0100a0e3
     pop      {r4, pc}                 @ 0207D250 1080bde8
     .word    0x02173614          @ 0207D254
@@ -2354,7 +2354,7 @@ loc_0207ED1C:
 @ ======================================================================
 @ sub_0207ED24  [arm]  addr=0x0207ED24 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0207ED24:
@@ -2365,11 +2365,11 @@ sub_0207ED24:
     ldr      r0, [pc, #0x20]          @ 0207ED30 20009fe5
     mov      r1, r5                   @ 0207ED34 0510a0e1
     mov      r2, r4                   @ 0207ED38 0420a0e1
-    bl       sub_02007F88             @ 0207ED3C 9124feeb
+    bl       mi_cpu_fill8             @ 0207ED3C 9124feeb
     ldr      r0, [pc, #0x14]          @ 0207ED40 14009fe5
     mov      r1, r5                   @ 0207ED44 0510a0e1
     mov      r2, r4                   @ 0207ED48 0420a0e1
-    bl       sub_02007F88             @ 0207ED4C 8d24feeb
+    bl       mi_cpu_fill8             @ 0207ED4C 8d24feeb
     pop      {r3, r4, r5, pc}         @ 0207ED50 3880bde8
     .word    0x00000A04          @ 0207ED54
     .hword   0xC414              @ 0207ED58
@@ -3004,7 +3004,7 @@ sub_0207F380:
 @ ======================================================================
 @ sub_0207F3D8  [arm]  addr=0x0207F3D8 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0207F3D8:
@@ -3015,11 +3015,11 @@ sub_0207F3D8:
     ldr      r0, [pc, #0x20]          @ 0207F3E4 20009fe5
     mov      r1, r5                   @ 0207F3E8 0510a0e1
     mov      r2, r4                   @ 0207F3EC 0420a0e1
-    bl       sub_02007F88             @ 0207F3F0 e422feeb
+    bl       mi_cpu_fill8             @ 0207F3F0 e422feeb
     ldr      r0, [pc, #0x14]          @ 0207F3F4 14009fe5
     mov      r1, r5                   @ 0207F3F8 0510a0e1
     mov      r2, r4                   @ 0207F3FC 0420a0e1
-    bl       sub_02007F88             @ 0207F400 e022feeb
+    bl       mi_cpu_fill8             @ 0207F400 e022feeb
     pop      {r3, r4, r5, pc}         @ 0207F404 3880bde8
     .word    0x00001204          @ 0207F408
     .word    0x0221E01C          @ 0207F40C

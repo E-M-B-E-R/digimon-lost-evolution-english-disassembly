@@ -174,7 +174,7 @@ loc_02264C30:
     ldr      r1, [pc, #0xb8]          @ 02264C30 b8109fe5
     mov      r0, sb                   @ 02264C34 0900a0e1
     mov      r2, #0xc0                @ 02264C38 c020a0e3
-    bl       sub_02008100             @ 02264C3C 2f8df6eb
+    bl       mi_cpu_copy8             @ 02264C3C 2f8df6eb
     mov      r0, #1                   @ 02264C40 0100a0e3
     str      r0, [sp, #0xc]           @ 02264C44 0c008de5
     b        loc_02264C5C             @ 02264C48 030000ea

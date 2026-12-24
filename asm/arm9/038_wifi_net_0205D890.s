@@ -5,7 +5,7 @@
 @ ======================================================================
 @ wifi_net_0205D890  [arm]  addr=0x0205D890 size=0x148  category=wifi_net
 @   - References strings: "http://" | "https://"
-@   - Calls: strlen_0201E9F8, memcpy_0201EADC, memcpy_0201ECDC, sub_020201C0
+@   - Calls: strlen, memcpy_0201EADC, memcpy_0201ECDC, sub_020201C0
 @   - Called from 1 known site(s)
 @ ======================================================================
 wifi_net_0205D890:
@@ -15,7 +15,7 @@ wifi_net_0205D890:
     mov      r5, r0                   @ 0205D898 0050a0e1
     mov      r0, r6                   @ 0205D89C 0600a0e1
     mov      r4, #0                   @ 0205D8A0 0040a0e3
-    bl       strlen_0201E9F8          @ 0205D8A4 5304ffeb
+    bl       strlen                   @ 0205D8A4 5304ffeb
     cmp      r0, #0x100               @ 0205D8A8 010c50e3
     movhs    r0, r4                   @ 0205D8AC 0400a021
     pophs    {r4, r5, r6, pc}         @ 0205D8B0 7080bd28
@@ -25,11 +25,11 @@ wifi_net_0205D890:
     mov      r2, #0x100               @ 0205D8C0 012ca0e3
     bl       memcpy_0201EADC          @ 0205D8C4 8404ffeb
     mov      r0, r6                   @ 0205D8C8 0600a0e1
-    bl       strlen_0201E9F8          @ 0205D8CC 4904ffeb
+    bl       strlen                   @ 0205D8CC 4904ffeb
     add      r1, r5, #0x24            @ 0205D8D0 241085e2
     mov      r6, r0                   @ 0205D8D4 0060a0e1
     add      r0, r1, #0x1000          @ 0205D8D8 010a81e2
-    bl       strlen_0201E9F8          @ 0205D8DC 4504ffeb
+    bl       strlen                   @ 0205D8DC 4504ffeb
     cmp      r6, r0                   @ 0205D8E0 000056e1
     movne    r0, r4                   @ 0205D8E4 0400a011
     popne    {r4, r5, r6, pc}         @ 0205D8E8 7080bd18
@@ -99,7 +99,7 @@ loc_0205D9C0:
 @ ======================================================================
 @ wifi_net_0205D9D8  [arm]  addr=0x0205D9D8 size=0x140  category=wifi_net (inferred)
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_0201EA14
+@   - Calls: strlen, sub_0201EA14
 @   - Called from 2 known site(s)
 @ ======================================================================
 wifi_net_0205D9D8:
@@ -117,7 +117,7 @@ wifi_net_0205D9D8:
     movgt    r0, r4                   @ 0205DA00 0400a0c1
     popgt    {r3, r4, r5, r6, r7, r8, sb, pc} @ 0205DA04 f883bdc8
     mov      r0, r8                   @ 0205DA08 0800a0e1
-    bl       strlen_0201E9F8          @ 0205DA0C f903ffeb
+    bl       strlen                   @ 0205DA0C f903ffeb
     mov      r1, r0                   @ 0205DA10 0010a0e1
     mov      r0, r4                   @ 0205DA14 0400a0e1
     add      r1, r1, #1               @ 0205DA18 011081e2
@@ -131,7 +131,7 @@ wifi_net_0205D9D8:
     cmp      r0, #0                   @ 0205DA38 000050e3
     beq      loc_0205DAB8             @ 0205DA3C 1d00000a
     mov      r0, r7                   @ 0205DA40 0700a0e1
-    bl       strlen_0201E9F8          @ 0205DA44 eb03ffeb
+    bl       strlen                   @ 0205DA44 eb03ffeb
     mov      r1, r0                   @ 0205DA48 0010a0e1
     mov      r0, r4                   @ 0205DA4C 0400a0e1
     add      r1, r1, #1               @ 0205DA50 011081e2
@@ -192,7 +192,7 @@ loc_0205DB10:
 @ wifi_net_0205DB18  [arm]  addr=0x0205DB18 size=0x1CC  category=wifi_net
 @   - References strings: "httpresult"
 @   - Contains a loop
-@   - Calls: sub_02007F88, memcpy_0201ECDC, strlen_0201E9F8, wifi_net_0205D9D8, strlen_0201EC70
+@   - Calls: mi_cpu_fill8, memcpy_0201ECDC, strlen, wifi_net_0205D9D8, strlen_0201EC70
 @   - Called from 4 known site(s)
 @ ======================================================================
 wifi_net_0205DB18:
@@ -210,7 +210,7 @@ wifi_net_0205DB18:
     str      r0, [sp, #8]             @ 0205DB40 08008de5
     str      r3, [sp, #0xc]           @ 0205DB44 0c308de5
     str      r4, [sp, #0x10]          @ 0205DB48 10408de5
-    bl       sub_02007F88             @ 0205DB4C 0da9feeb
+    bl       mi_cpu_fill8             @ 0205DB4C 0da9feeb
     add      r0, sl, #0x1000          @ 0205DB50 010a8ae2
     ldr      r5, [r0, #0xa44]         @ 0205DB54 445a90e5
     ldr      r1, [pc, #0x23c]         @ 0205DB58 3c129fe5 | ptr 0x021503FC
@@ -222,7 +222,7 @@ wifi_net_0205DB18:
     moveq    r0, r4                   @ 0205DB70 0400a001
     popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 0205DB74 f08fbd08
     add      r0, r0, #4               @ 0205DB78 040080e2
-    bl       strlen_0201E9F8          @ 0205DB7C 9d03ffeb
+    bl       strlen                   @ 0205DB7C 9d03ffeb
     ldr      r1, [sp, #4]             @ 0205DB80 04109de5
     add      r1, r1, #4               @ 0205DB84 041081e2
     add      r0, r1, r0               @ 0205DB88 000081e0
@@ -298,7 +298,7 @@ loc_0205DC30:
     strbne   r7, [r4]                 @ 0205DC94 0070c415
     popne    {r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 0205DC98 f08fbd18
     mov      r0, sb                   @ 0205DC9C 0900a0e1
-    bl       strlen_0201E9F8          @ 0205DCA0 5403ffeb
+    bl       strlen                   @ 0205DCA0 5403ffeb
     strb     r6, [r5]                 @ 0205DCA4 0060c5e5
     add      r0, sb, r0               @ 0205DCA8 000089e0
     strb     r7, [r4]                 @ 0205DCAC 0070c4e5

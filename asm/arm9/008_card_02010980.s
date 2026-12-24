@@ -206,7 +206,7 @@ loc_02010B88:
 @ card_02010BA0  [arm]  addr=0x02010BA0 size=0x11C  category=card
 @   - Accesses hardware: Game card bus (AUXSPICNT/ROMCTRL/commands); Game card data
 @   - Contains a loop
-@   - Calls: card_02010A00, sub_02008100, card_02010A34, cache_mpu_0201122C
+@   - Calls: card_02010A00, mi_cpu_copy8, card_02010A34, cache_mpu_0201122C
 @   - Called from 1 known site(s)
 @ ======================================================================
 card_02010BA0:
@@ -270,7 +270,7 @@ loc_02010C48:
     mov      r1, sl                   @ 02010C68 0a10a0e1
     mov      r2, r7                   @ 02010C6C 0720a0e1
     add      r0, r0, r3               @ 02010C70 030080e0
-    bl       sub_02008100             @ 02010C74 21ddffeb
+    bl       mi_cpu_copy8             @ 02010C74 21ddffeb
 loc_02010C78:
     add      sl, sl, r7               @ 02010C78 07a08ae0
     add      sb, sb, r7               @ 02010C7C 079089e0
@@ -1210,7 +1210,7 @@ ipc_02011668:
 @ ======================================================================
 @ sub_020116B4  [arm]  addr=0x020116B4 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020115A8, sub_02008100, cache_mpu_02006138, ipc_02009E58, sub_02005C20
+@   - Calls: sub_020115A8, mi_cpu_copy8, cache_mpu_02006138, ipc_02009E58, sub_02005C20
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_020116B4:
@@ -1225,7 +1225,7 @@ sub_020116B4:
     mov      r0, r6                   @ 020116D0 0600a0e1
     mov      r1, r5                   @ 020116D4 0510a0e1
     mov      r2, r4                   @ 020116D8 0420a0e1
-    bl       sub_02008100             @ 020116DC 87daffeb
+    bl       mi_cpu_copy8             @ 020116DC 87daffeb
     mov      r0, r5                   @ 020116E0 0500a0e1
     mov      r1, r4                   @ 020116E4 0410a0e1
     bl       cache_mpu_02006138       @ 020116E8 92d2ffeb

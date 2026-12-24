@@ -1865,7 +1865,7 @@ loc_0203AA2C:
 @ ======================================================================
 @ sub_0203AA58  [arm]  addr=0x0203AA58 size=0x104  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02044954, strlen_0201E9F8, sub_02035A6C, sub_02035838, sub_0203F4DC, sub_0203F3AC, sub_0203F434, sub_0203AA58
+@   - Calls: sub_02044954, strlen, sub_02035A6C, sub_02035838, sub_0203F4DC, sub_0203F3AC, sub_0203F434, sub_0203AA58
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0203AA58:
@@ -1877,7 +1877,7 @@ sub_0203AA58:
     str      r7, [sp]                 @ 0203AA68 00708de5
     bl       sub_02044954             @ 0203AA6C b82700eb
     mov      r0, r6                   @ 0203AA70 0600a0e1
-    bl       strlen_0201E9F8          @ 0203AA74 df8fffeb
+    bl       strlen                   @ 0203AA74 df8fffeb
     mov      r1, #2                   @ 0203AA78 0210a0e3
     str      r1, [sp]                 @ 0203AA7C 00108de5
     mov      r2, r0                   @ 0203AA80 0020a0e1
@@ -1889,7 +1889,7 @@ sub_0203AA58:
     mov      r1, #0                   @ 0203AA98 0010a0e3
     mov      r0, r7                   @ 0203AA9C 0700a0e1
     strb     r1, [r5, r2]             @ 0203AAA0 0210c5e7
-    bl       strlen_0201E9F8          @ 0203AAA4 d38fffeb
+    bl       strlen                   @ 0203AAA4 d38fffeb
     mov      r1, #2                   @ 0203AAA8 0210a0e3
     str      r1, [sp]                 @ 0203AAAC 00108de5
     mov      r2, r0                   @ 0203AAB0 0020a0e1
@@ -2339,7 +2339,7 @@ loc_0203B064:
 @ ======================================================================
 @ sub_0203B09C  [arm]  addr=0x0203B09C size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_0203AFF8
+@   - Calls: strlen, sub_0203AFF8
 @   - Called from 22 known site(s)
 @ ======================================================================
 sub_0203B09C:
@@ -2349,7 +2349,7 @@ sub_0203B09C:
     mov      r6, r0                   @ 0203B0A4 0060a0e1
     mov      r5, r1                   @ 0203B0A8 0150a0e1
     mov      r0, r4                   @ 0203B0AC 0400a0e1
-    bl       strlen_0201E9F8          @ 0203B0B0 508effeb
+    bl       strlen                   @ 0203B0B0 508effeb
     mov      r3, r0                   @ 0203B0B4 0030a0e1
     mov      r0, r6                   @ 0203B0B8 0600a0e1
     mov      r1, r5                   @ 0203B0BC 0510a0e1
@@ -2583,7 +2583,7 @@ loc_0203B374:
 @ ======================================================================
 @ wifi_net_0203B380  [arm]  addr=0x0203B380 size=0x30  category=wifi_net (inferred)
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, wifi_net_0203B27C
+@   - Calls: strlen, wifi_net_0203B27C
 @   - Called from 3 known site(s)
 @ ======================================================================
 wifi_net_0203B380:
@@ -2593,7 +2593,7 @@ wifi_net_0203B380:
     mov      r6, r0                   @ 0203B388 0060a0e1
     mov      r5, r1                   @ 0203B38C 0150a0e1
     mov      r0, r4                   @ 0203B390 0400a0e1
-    bl       strlen_0201E9F8          @ 0203B394 978dffeb
+    bl       strlen                   @ 0203B394 978dffeb
     mov      r3, r0                   @ 0203B398 0030a0e1
     mov      r0, r6                   @ 0203B39C 0600a0e1
     mov      r1, r5                   @ 0203B3A0 0510a0e1

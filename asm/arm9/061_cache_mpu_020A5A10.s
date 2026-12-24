@@ -420,7 +420,7 @@ sub_020A5EF8:
     mov      r2, #0x60                @ 020A5F04 6020a0e3
     bx       ip                       @ 020A5F08 1cff2fe1
     .word    0x02232C08          @ 020A5F0C
-    .word    0x02007F88          @ 020A5F10 | func pointer -> sub_02007F88
+    .word    0x02007F88          @ 020A5F10 | func pointer -> mi_cpu_fill8
 
 @ ======================================================================
 @ sub_020A5F14  [arm]  addr=0x020A5F14 size=0x78  category=unknown
@@ -464,7 +464,7 @@ sub_020A5F14:
 @ ======================================================================
 @ sub_020A5F8C  [arm]  addr=0x020A5F8C size=0x28  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A5F8C:
@@ -476,7 +476,7 @@ sub_020A5F8C:
     popeq    {r3, pc}                 @ 020A5F9C 0880bd08
     mov      r1, #0                   @ 020A5FA0 0010a0e3
     mov      r2, #0x30                @ 020A5FA4 3020a0e3
-    bl       sub_02007F88             @ 020A5FA8 f687fdeb
+    bl       mi_cpu_fill8             @ 020A5FA8 f687fdeb
     mov      r0, #1                   @ 020A5FAC 0100a0e3
     pop      {r3, pc}                 @ 020A5FB0 0880bde8
 
@@ -1261,7 +1261,7 @@ sub_020A67D4:
     mov      r1, #0                   @ 020A67D8 0010a0e3
     mov      r2, #0x88                @ 020A67DC 8820a0e3
     bx       ip                       @ 020A67E0 1cff2fe1
-    .word    0x02007F88          @ 020A67E4 | func pointer -> sub_02007F88
+    .word    0x02007F88          @ 020A67E4 | func pointer -> mi_cpu_fill8
 
 @ ======================================================================
 @ sub_020A67E8  [arm]  addr=0x020A67E8 size=0xC  category=unknown

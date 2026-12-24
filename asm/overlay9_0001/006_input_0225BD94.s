@@ -15,7 +15,7 @@ sub_0225BD94:
     mov      r6, r0                   @ 0225BDA0 0060a0e1
     mov      r1, r5                   @ 0225BDA4 0510a0e1
     mov      r2, r4                   @ 0225BDA8 0420a0e1
-    bl       sub_02007F88             @ 0225BDAC 75b0f6eb
+    bl       mi_cpu_fill8             @ 0225BDAC 75b0f6eb
     mov      r0, r6                   @ 0225BDB0 0600a0e1
     mov      r1, r4                   @ 0225BDB4 0410a0e1
     mov      r2, r5                   @ 0225BDB8 0520a0e1
@@ -61,7 +61,7 @@ sub_0225BDFC:
     ldr      r0, [r1]                 @ 0225BE18 000091e5
     mov      r1, r6                   @ 0225BE1C 0610a0e1
     mov      r2, r4                   @ 0225BE20 0420a0e1
-    bl       sub_020286CC             @ 0225BE24 2832f7eb
+    bl       heap_alloc               @ 0225BE24 2832f7eb
     movs     r4, r0                   @ 0225BE28 0040b0e1
     bne      loc_0225BE34             @ 0225BE2C 0000001a
     bl       cache_mpu_020076A4       @ 0225BE30 1baef6eb
@@ -86,7 +86,7 @@ sub_0225BE48:
     mov      r2, r4                   @ 0225BE54 0420a0e1
     mov      r1, #0                   @ 0225BE58 0010a0e3
     mov      r4, r0                   @ 0225BE5C 0040a0e1
-    bl       sub_02007F88             @ 0225BE60 48b0f6eb
+    bl       mi_cpu_fill8             @ 0225BE60 48b0f6eb
     mov      r0, r4                   @ 0225BE64 0400a0e1
     pop      {r4, pc}                 @ 0225BE68 1080bde8
 
@@ -107,7 +107,7 @@ sub_0225BE6C:
     popeq    {r3, r4, r5, pc}         @ 0225BE88 3880bd08
     ldr      r0, [pc, #0x18]          @ 0225BE8C 18009fe5
     ldr      r0, [r0]                 @ 0225BE90 000090e5
-    bl       sub_020286FC             @ 0225BE94 1832f7eb
+    bl       heap_free                @ 0225BE94 1832f7eb
     mov      r0, r4                   @ 0225BE98 0400a0e1
     bl       irq_02004A80             @ 0225BE9C f7a2f6eb
     mov      r0, #0                   @ 0225BEA0 0000a0e3
@@ -132,7 +132,7 @@ sub_0225BEB0:
     ldr      r0, [pc, #0x14]          @ 0225BECC 14009fe5
     mov      r1, r5                   @ 0225BED0 0510a0e1
     ldr      r0, [r0]                 @ 0225BED4 000090e5
-    bl       sub_020286FC             @ 0225BED8 0732f7eb
+    bl       heap_free                @ 0225BED8 0732f7eb
     mov      r0, r4                   @ 0225BEDC 0400a0e1
     bl       irq_02004A80             @ 0225BEE0 e6a2f6eb
     pop      {r3, r4, r5, pc}         @ 0225BEE4 3880bde8

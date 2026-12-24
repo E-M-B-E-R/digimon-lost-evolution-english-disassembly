@@ -5,7 +5,7 @@
 @ ======================================================================
 @ display_020EFB80  [arm]  addr=0x020EFB80 size=0x30  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020A5818, display_02083B54
+@   - Calls: thunk_02079140, msg_free_slot, display_02083B54
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020EFB80:
@@ -16,7 +16,7 @@ display_020EFB80:
     tst      r1, #4                   @ 020EFB8C 040011e3
     beq      loc_020EFB9C             @ 020EFB90 0100000a
     ldr      r0, [r0, #0x1c]          @ 020EFB94 1c0090e5
-    bl       sub_020A5818             @ 020EFB98 1ed7feeb
+    bl       msg_free_slot            @ 020EFB98 1ed7feeb
 loc_020EFB9C:
     bl       display_02083B54         @ 020EFB9C ec4ffeeb
     ldr      r0, [pc, #8]             @ 020EFBA0 08009fe5
@@ -907,7 +907,7 @@ loc_020F0604:
 @ ======================================================================
 @ display_020F0624  [arm]  addr=0x020F0624 size=0x30  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020A5818, display_02083B54
+@   - Calls: thunk_02079140, msg_free_slot, display_02083B54
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020F0624:
@@ -918,7 +918,7 @@ display_020F0624:
     tst      r1, #4                   @ 020F0630 040011e3
     beq      loc_020F0640             @ 020F0634 0100000a
     ldr      r0, [r0, #0x1c]          @ 020F0638 1c0090e5
-    bl       sub_020A5818             @ 020F063C 75d4feeb
+    bl       msg_free_slot            @ 020F063C 75d4feeb
 loc_020F0640:
     bl       display_02083B54         @ 020F0640 434dfeeb
     ldr      r0, [pc, #8]             @ 020F0644 08009fe5

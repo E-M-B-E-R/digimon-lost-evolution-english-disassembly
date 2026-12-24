@@ -26,6 +26,11 @@ strings and function pointers. Names such as `display_02002420`, `strlen_0201E9F
 `sub_` means unidentified. Categories are applied per function and smoothed along
 addresses, so a file is only "mostly" its category.
 
+### Symbols from Ghidra
+`symbols/<module>.sym` (`<hex address> <name>`) holds names assigned in Ghidra. Run
+`tools/export_symbols.py` with GhidraMCP serving the program (it merges into the file),
+then `make asm verify`: `organize.py` uses these names in the listings and `INDEX.txt`.
+
 ## Usage
 ```
 make setup   # venv with capstone

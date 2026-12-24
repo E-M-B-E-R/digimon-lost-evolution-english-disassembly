@@ -5,7 +5,7 @@
 @ ======================================================================
 @ sub_0203C868  [arm]  addr=0x0203C868 size=0x15C  category=unknown
 @   - References strings: "\newuser\" | "\email\" | "\nick\"
-@   - Calls: sub_02044B00, sub_0203B09C, sub_0203B0CC, strlen_0201E9F8, sub_02035948, sub_0203C9F4
+@   - Calls: sub_02044B00, sub_0203B09C, sub_0203B0CC, strlen, sub_02035948, sub_0203C9F4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0203C868:
@@ -87,7 +87,7 @@ sub_0203C868:
     beq      loc_0203CA34             @ 0203C990 2700000a
     add      r0, sb, #0xc2            @ 0203C994 c20089e2
     add      r0, r0, #0x200           @ 0203C998 020c80e2
-    bl       strlen_0201E9F8          @ 0203C99C 1588ffeb
+    bl       strlen                   @ 0203C99C 1588ffeb
     mov      r8, r0                   @ 0203C9A0 0080a0e1
     ldr      r0, [pc, #0xf8]          @ 0203C9A4 f8009fe5
     bl       sub_02035948             @ 0203C9A8 e6e3ffeb
@@ -538,7 +538,7 @@ loc_0203CFB0:
     mov      r4, #3                   @ 0203CFD4 0340a0e3
     bl       sub_02004F4C             @ 0203CFD8 db1fffeb
     mov      r0, r5                   @ 0203CFDC 0500a0e1
-    bl       strlen_0201E9F8          @ 0203CFE0 8486ffeb
+    bl       strlen                   @ 0203CFE0 8486ffeb
     add      r6, sp, #0x38            @ 0203CFE4 38608de2
     mov      r1, r0                   @ 0203CFE8 0010a0e1
     mov      r0, r5                   @ 0203CFEC 0500a0e1

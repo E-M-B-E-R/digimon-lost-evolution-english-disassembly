@@ -421,7 +421,7 @@ timer_02054E70:
 @ ======================================================================
 @ sub_02054EA8  [arm]  addr=0x02054EA8 size=0x2AE  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02054EA8:
@@ -435,7 +435,7 @@ sub_02054EA8:
     mov      r1, r5                   @ 02054EC0 0510a0e1
     mov      r2, #0xa0                @ 02054EC4 a020a0e3
     str      r5, [r3, #0x58]          @ 02054EC8 585083e5
-    bl       sub_02007F88             @ 02054ECC 2dccfeeb
+    bl       mi_cpu_fill8             @ 02054ECC 2dccfeeb
     mov      r2, #0x180               @ 02054ED0 062da0e3
     .thumb
 loc_02054ED4:
@@ -833,7 +833,7 @@ loc_020553F8:
 @ ======================================================================
 @ sub_02055430  [arm]  addr=0x02055430 size=0x148  category=unknown
 @   - References strings: "NintendoDS"
-@   - Calls: sub_02007F88, sub_02008260
+@   - Calls: mi_cpu_fill8, sub_02008260
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_02055430:
@@ -844,7 +844,7 @@ sub_02055430:
     mov      r2, r6                   @ 0205543C 0620a0e1
     mov      r1, #0                   @ 02055440 0010a0e3
     mov      r8, r0                   @ 02055444 0080a0e1
-    bl       sub_02007F88             @ 02055448 cecafeeb
+    bl       mi_cpu_fill8             @ 02055448 cecafeeb
     mov      r5, #6                   @ 0205544C 0650a0e3
     add      r0, r6, #0x15            @ 02055450 150086e2
     ldr      r3, [pc, #0x108]         @ 02055454 08319fe5
@@ -924,7 +924,7 @@ sub_02055430:
 @ ======================================================================
 @ sub_02055578  [arm]  addr=0x02055578 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_02055578:
@@ -938,7 +938,7 @@ sub_02055578:
     mov      r0, r5                   @ 02055590 0500a0e1
     mov      r1, ip                   @ 02055594 0c10a0e1
     mov      r2, r4                   @ 02055598 0420a0e1
-    bl       sub_02007F88             @ 0205559C 79cafeeb
+    bl       mi_cpu_fill8             @ 0205559C 79cafeeb
     add      r5, r5, r4               @ 020555A0 045085e0
 loc_020555A4:
     mov      r0, r5                   @ 020555A4 0500a0e1

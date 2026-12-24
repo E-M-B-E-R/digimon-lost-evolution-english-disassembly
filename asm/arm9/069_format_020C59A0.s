@@ -18,7 +18,7 @@ sub_020C59A0:
 @ ======================================================================
 @ sub_020C59B0  [arm]  addr=0x020C59B0 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B8308, sub_020C59B0, sub_02088DA4, sub_020C6B4C
+@   - Calls: sub_020B8308, sub_020C59B0, resource_ref_release, sub_020C6B4C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C59B0:
@@ -32,13 +32,13 @@ sub_020C59B0:
     cmp      r5, #9                   @ 020C59C8 090055e3
     blt      sub_020C59B0             @ 020C59CC f7ffffba
     mov      r0, #3                   @ 020C59D0 0300a0e3
-    bl       sub_02088DA4             @ 020C59D4 f20cffeb
+    bl       resource_ref_release     @ 020C59D4 f20cffeb
     mov      r6, #0                   @ 020C59D8 0060a0e3
     mov      r0, r6                   @ 020C59DC 0600a0e1
-    bl       sub_02088DA4             @ 020C59E0 ef0cffeb
+    bl       resource_ref_release     @ 020C59E0 ef0cffeb
     mov      r5, #1                   @ 020C59E4 0150a0e3
     mov      r0, r5                   @ 020C59E8 0500a0e1
-    bl       sub_02088DA4             @ 020C59EC ec0cffeb
+    bl       resource_ref_release     @ 020C59EC ec0cffeb
     mov      r0, r4                   @ 020C59F0 0400a0e1
     mov      r1, r5                   @ 020C59F4 0510a0e1
     bl       sub_020C6B4C             @ 020C59F8 530400eb
@@ -88,7 +88,7 @@ sub_020C5A24:
 @ ======================================================================
 @ sub_020C5A5C  [arm]  addr=0x020C5A5C size=0x224  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020B8E2C, sub_020892D0, sub_0208927C, sub_020892A4, sub_0201E7AC, sub_020B8F10, sub_02084DA4 ...
+@   - Calls: sub_02085084, sub_020B8E2C, sub_020892D0, sub_0208927C, sub_020892A4, sprintf, sub_020B8F10, sub_02084DA4 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C5A5C:
@@ -157,7 +157,7 @@ loc_020C5B08:
     ldrsb    r2, [r7, #0x3c]          @ 020C5B4C dc23d7e1
     ldr      r1, [pc, #0x124]         @ 020C5B50 24119fe5 | ptr 0x0215AAD4
     mov      r0, r8                   @ 020C5B54 0800a0e1
-    bl       sub_0201E7AC             @ 020C5B58 1363fdeb
+    bl       sprintf                  @ 020C5B58 1363fdeb
     ldr      r1, [r5, #0x8c]          @ 020C5B5C 8c1095e5
     add      r0, r4, #5               @ 020C5B60 050084e2
     mov      r3, sb                   @ 020C5B64 0930a0e1
@@ -236,7 +236,7 @@ loc_020C5C48:
 @ ======================================================================
 @ sub_020C5C80  [arm]  addr=0x020C5C80 size=0x13C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02085084, sub_020B8E2C, sub_020CA380, sub_0208927C, sub_020892A4, sub_0201E7AC
+@   - Calls: sub_02085084, sub_020B8E2C, sub_020CA380, sub_0208927C, sub_020892A4, sprintf
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C5C80:
@@ -296,7 +296,7 @@ loc_020C5CDC:
     ldrsb    r2, [sl, #0x3c]          @ 020C5D4C dc23dae1
     ldr      r1, [pc, #0x60]          @ 020C5D50 60109fe5 | ptr 0x0215AAD8
     mov      r0, r7                   @ 020C5D54 0700a0e1
-    bl       sub_0201E7AC             @ 020C5D58 9362fdeb
+    bl       sprintf                  @ 020C5D58 9362fdeb
     add      r0, sb, r4               @ 020C5D5C 040089e0
     add      r0, r0, #4               @ 020C5D60 040080e2
     lsl      r0, r0, #0x10            @ 020C5D64 0008a0e1
@@ -363,7 +363,7 @@ sub_020C5DBC:
 @ ======================================================================
 @ sub_020C5E30  [arm]  addr=0x020C5E30 size=0x228  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020CA35C, sub_020C7E50, sub_020C6B4C, thunk_020CA370, sub_020C6D20, sub_020CA3B8, sub_020B802C, sub_02088D2C ...
+@   - Calls: sub_020CA35C, sub_020C7E50, sub_020C6B4C, thunk_020CA370, sub_020C6D20, sub_020CA3B8, sub_020B802C, resource_ref_acquire ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020C5E30:
@@ -423,7 +423,7 @@ sub_020C5E30:
     asr      r3, r3, #0x10            @ 020C5F00 4338a0e1
     bl       sub_020B802C             @ 020C5F04 48c8ffeb
     mov      r0, r6                   @ 020C5F08 0600a0e1
-    bl       sub_02088D2C             @ 020C5F0C 860bffeb
+    bl       resource_ref_acquire     @ 020C5F0C 860bffeb
     mov      r0, r6                   @ 020C5F10 0600a0e1
     bl       thunk_020CA3A8           @ 020C5F14 231100eb
     mov      r1, r0                   @ 020C5F18 0010a0e1
@@ -526,7 +526,7 @@ sub_020C6058:
 @ ======================================================================
 @ sub_020C6068  [arm]  addr=0x020C6068 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, sub_02088DA4, sub_020C6B4C, sub_020C7EFC, sub_020C812C
+@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, sub_020C6B4C, sub_020C7EFC, sub_020C812C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020C6068:
@@ -538,7 +538,7 @@ sub_020C6068:
     ldr      r0, [r0]                 @ 020C6078 000090e5
     bl       sub_020B8308             @ 020C607C a1c8ffeb
     mov      r0, #0                   @ 020C6080 0000a0e3
-    bl       sub_02088DA4             @ 020C6084 460bffeb
+    bl       resource_ref_release     @ 020C6084 460bffeb
     mov      r4, #1                   @ 020C6088 0140a0e3
     mov      r0, r5                   @ 020C608C 0500a0e1
     mov      r1, r4                   @ 020C6090 0410a0e1
@@ -2205,7 +2205,7 @@ loc_020C7380:
 @ ======================================================================
 @ sub_020C73B4  [arm]  addr=0x020C73B4 size=0xCC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020286CC, sub_0207A118, sub_020C7608, sub_020AD508, sub_020C7480, sub_020AD5A4, sub_020AD3BC
+@   - Calls: heap_alloc, alloc_count_inc, sub_020C7608, sub_020AD508, sub_020C7480, sub_020AD5A4, sub_020AD3BC
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020C73B4:
@@ -2218,11 +2218,11 @@ sub_020C73B4:
     ldr      r0, [pc, #0x24c]         @ 020C73C8 4c029fe5
     mov      r2, #4                   @ 020C73CC 0420a0e3
     ldr      r0, [r0]                 @ 020C73D0 000090e5
-    bl       sub_020286CC             @ 020C73D4 bc84fdeb
+    bl       heap_alloc               @ 020C73D4 bc84fdeb
     str      r0, [sp, #0xc]           @ 020C73D8 0c008de5
     cmp      r0, #0                   @ 020C73DC 000050e3
     beq      loc_020C73E8             @ 020C73E0 0000000a
-    bl       sub_0207A118             @ 020C73E4 4bcbfeeb
+    bl       alloc_count_inc          @ 020C73E4 4bcbfeeb
 loc_020C73E8:
     ldr      r1, [r6, #0x8c]          @ 020C73E8 8c1096e5
     mov      r8, #0                   @ 020C73EC 0080a0e3
@@ -2647,7 +2647,7 @@ sub_020C7864:
 @ ======================================================================
 @ sub_020C78A0  [arm]  addr=0x020C78A0 size=0x100  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286CC, sub_0207A118, sub_0201A5E8, sub_0207A130, sub_020286FC
+@   - Calls: heap_alloc, alloc_count_inc, sub_0201A5E8, alloc_count_dec, heap_free
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020C78A0:
@@ -2674,10 +2674,10 @@ loc_020C78E4:
     ldr      r0, [pc, #0xa0]          @ 020C78E4 a0009fe5
     mov      r2, #4                   @ 020C78E8 0420a0e3
     ldr      r0, [r0]                 @ 020C78EC 000090e5
-    bl       sub_020286CC             @ 020C78F0 7583fdeb
+    bl       heap_alloc               @ 020C78F0 7583fdeb
     movs     r4, r0                   @ 020C78F4 0040b0e1
     beq      loc_020C7900             @ 020C78F8 0000000a
-    bl       sub_0207A118             @ 020C78FC 05cafeeb
+    bl       alloc_count_inc          @ 020C78FC 05cafeeb
 loc_020C7900:
     cmp      r5, #2                   @ 020C7900 020055e3
     bne      loc_020C7918             @ 020C7904 0300001a
@@ -2713,12 +2713,12 @@ loc_020C795C:
 loc_020C796C:
     cmp      r4, #0                   @ 020C796C 000054e3
     beq      loc_020C7978             @ 020C7970 0000000a
-    bl       sub_0207A130             @ 020C7974 edc9feeb
+    bl       alloc_count_dec          @ 020C7974 edc9feeb
 loc_020C7978:
     ldr      r0, [pc, #0xc]           @ 020C7978 0c009fe5
     mov      r1, r4                   @ 020C797C 0410a0e1
     ldr      r0, [r0]                 @ 020C7980 000090e5
-    bl       sub_020286FC             @ 020C7984 5c83fdeb
+    bl       heap_free                @ 020C7984 5c83fdeb
     pop      {r3, r4, r5, r6, r7, pc} @ 020C7988 f880bde8
     .word    0x02173614          @ 020C798C
     .word    0x020C77E4          @ 020C7990 | func pointer -> sub_020C77E4
@@ -2847,7 +2847,7 @@ loc_020C7AC0:
 @ ======================================================================
 @ sub_020C7AD4  [arm]  addr=0x020C7AD4 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207A130, sub_020286FC, sub_020C79E8
+@   - Calls: alloc_count_dec, heap_free, sub_020C79E8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C7AD4:
@@ -2864,12 +2864,12 @@ sub_020C7AD4:
     cmp      r4, #0                   @ 020C7AF8 000054e3
     beq      loc_020C7B24             @ 020C7AFC 0800000a
     beq      loc_020C7B08             @ 020C7B00 0000000a
-    bl       sub_0207A130             @ 020C7B04 89c9feeb
+    bl       alloc_count_dec          @ 020C7B04 89c9feeb
 loc_020C7B08:
     ldr      r0, [pc, #0x30]          @ 020C7B08 30009fe5
     mov      r1, r4                   @ 020C7B0C 0410a0e1
     ldr      r0, [r0]                 @ 020C7B10 000090e5
-    bl       sub_020286FC             @ 020C7B14 f882fdeb
+    bl       heap_free                @ 020C7B14 f882fdeb
     ldr      r0, [r7, #0x8c]          @ 020C7B18 8c0097e5
     mov      r1, #0                   @ 020C7B1C 0010a0e3
     str      r1, [r0, #0x1c4]         @ 020C7B20 c41180e5
@@ -3373,7 +3373,7 @@ loc_020C80C4:
 @ ======================================================================
 @ format_020C80DC  [arm]  addr=0x020C80DC size=0x50  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_020A59C8, format_020A5658
+@   - Calls: msg_alloc_slot, msg_load_pack
 @   - Called from 40 known site(s)
 @ ======================================================================
 format_020C80DC:
@@ -3381,7 +3381,7 @@ format_020C80DC:
     push     {r3, r4, r5, lr}         @ 020C80DC 38402de9
     mov      r5, r0                   @ 020C80E0 0050a0e1
     mov      r4, r1                   @ 020C80E4 0140a0e1
-    bl       sub_020A59C8             @ 020C80E8 3676ffeb
+    bl       msg_alloc_slot           @ 020C80E8 3676ffeb
     ldr      r1, [r5, #0x8c]          @ 020C80EC 8c1095e5
     add      r1, r1, r4, lsl #2       @ 020C80F0 041181e0
     str      r0, [r1, #0x18c]         @ 020C80F4 8c0181e5
@@ -3395,7 +3395,7 @@ format_020C80DC:
     mov      r0, r2                   @ 020C8114 0200a0e1
     mov      r3, r1                   @ 020C8118 0130a0e1
     mov      r2, #0xd                 @ 020C811C 0d20a0e3
-    bl       format_020A5658          @ 020C8120 4c75ffeb
+    bl       msg_load_pack            @ 020C8120 4c75ffeb
     mov      r0, #0                   @ 020C8124 0000a0e3
     pop      {r3, r4, r5, pc}         @ 020C8128 3880bde8
 
@@ -3411,7 +3411,7 @@ sub_020C812C:
     add      r0, r0, r1, lsl #2       @ 020C8134 010180e0
     ldr      r0, [r0, #0x18c]         @ 020C8138 8c0190e5
     bx       ip                       @ 020C813C 1cff2fe1
-    .word    0x020A5818          @ 020C8140 | func pointer -> sub_020A5818
+    .word    0x020A5818          @ 020C8140 | func pointer -> msg_free_slot
 
 @ ======================================================================
 @ sub_020C8144  [arm]  addr=0x020C8144 size=0x1C  category=unknown
@@ -3426,7 +3426,7 @@ sub_020C8144:
     ldr      r0, [r0, #0x18c]         @ 020C8150 8c0190e5
     mov      r1, r2                   @ 020C8154 0210a0e1
     bx       ip                       @ 020C8158 1cff2fe1
-    .word    0x020A586C          @ 020C815C | func pointer -> sub_020A586C
+    .word    0x020A586C          @ 020C815C | func pointer -> msg_get_string
 
 @ ======================================================================
 @ sub_020C8160  [arm]  addr=0x020C8160 size=0x10  category=unknown
@@ -3784,7 +3784,7 @@ sub_020C8478:
 @ sub_020C8498  [arm]  addr=0x020C8498 size=0xF8  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_020286CC, sub_0207A118, sub_020AE708, sub_020AC7D8, sub_02106474, sub_020E9CAC, sub_020AD5C8, sub_020AD60C
+@   - Calls: heap_alloc, alloc_count_inc, sub_020AE708, sub_020AC7D8, sub_02106474, sub_020E9CAC, sub_020AD5C8, sub_020AD60C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C8498:
@@ -3795,10 +3795,10 @@ sub_020C8498:
     ldr      r0, [r1]                 @ 020C84A4 000091e5
     ldr      r1, [pc, #0xd8]          @ 020C84A8 d8109fe5
     mov      r2, #4                   @ 020C84AC 0420a0e3
-    bl       sub_020286CC             @ 020C84B0 8580fdeb
+    bl       heap_alloc               @ 020C84B0 8580fdeb
     movs     r8, r0                   @ 020C84B4 0080b0e1
     beq      loc_020C84C0             @ 020C84B8 0000000a
-    bl       sub_0207A118             @ 020C84BC 15c7feeb
+    bl       alloc_count_inc          @ 020C84BC 15c7feeb
 loc_020C84C0:
     ldr      r0, [r4, #0x8c]          @ 020C84C0 8c0094e5
     mov      r7, #0                   @ 020C84C4 0070a0e3
@@ -3964,7 +3964,7 @@ sub_020C8648:
 @ ======================================================================
 @ sub_020C8684  [arm]  addr=0x020C8684 size=0x100  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286CC, sub_0207A118, sub_0201A5E8, sub_0207A130, sub_020286FC
+@   - Calls: heap_alloc, alloc_count_inc, sub_0201A5E8, alloc_count_dec, heap_free
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020C8684:
@@ -3991,10 +3991,10 @@ loc_020C86C8:
     ldr      r0, [pc, #0xa0]          @ 020C86C8 a0009fe5
     mov      r2, #4                   @ 020C86CC 0420a0e3
     ldr      r0, [r0]                 @ 020C86D0 000090e5
-    bl       sub_020286CC             @ 020C86D4 fc7ffdeb
+    bl       heap_alloc               @ 020C86D4 fc7ffdeb
     movs     r4, r0                   @ 020C86D8 0040b0e1
     beq      loc_020C86E4             @ 020C86DC 0000000a
-    bl       sub_0207A118             @ 020C86E0 8cc6feeb
+    bl       alloc_count_inc          @ 020C86E0 8cc6feeb
 loc_020C86E4:
     cmp      r5, #0                   @ 020C86E4 000055e3
     bne      loc_020C86FC             @ 020C86E8 0300001a
@@ -4030,12 +4030,12 @@ loc_020C8740:
 loc_020C8750:
     cmp      r4, #0                   @ 020C8750 000054e3
     beq      loc_020C875C             @ 020C8754 0000000a
-    bl       sub_0207A130             @ 020C8758 74c6feeb
+    bl       alloc_count_dec          @ 020C8758 74c6feeb
 loc_020C875C:
     ldr      r0, [pc, #0xc]           @ 020C875C 0c009fe5
     mov      r1, r4                   @ 020C8760 0410a0e1
     ldr      r0, [r0]                 @ 020C8764 000090e5
-    bl       sub_020286FC             @ 020C8768 e37ffdeb
+    bl       heap_free                @ 020C8768 e37ffdeb
     pop      {r3, r4, r5, r6, r7, pc} @ 020C876C f880bde8
     .word    0x02173614          @ 020C8770
     .word    0x020C85FC          @ 020C8774 | func pointer -> sub_020C85FC
@@ -4060,7 +4060,7 @@ sub_020C8784:
 @ ======================================================================
 @ sub_020C879C  [arm]  addr=0x020C879C size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286CC, sub_0207A118
+@   - Calls: heap_alloc, alloc_count_inc
 @   - Called from 10 known site(s)
 @ ======================================================================
 sub_020C879C:
@@ -4071,10 +4071,10 @@ sub_020C879C:
     ldr      r0, [r1]                 @ 020C87A8 000091e5
     mov      r1, #0x8c                @ 020C87AC 8c10a0e3
     mov      r2, #4                   @ 020C87B0 0420a0e3
-    bl       sub_020286CC             @ 020C87B4 c47ffdeb
+    bl       heap_alloc               @ 020C87B4 c47ffdeb
     movs     r4, r0                   @ 020C87B8 0040b0e1
     beq      loc_020C87C4             @ 020C87BC 0000000a
-    bl       sub_0207A118             @ 020C87C0 54c6feeb
+    bl       alloc_count_inc          @ 020C87C0 54c6feeb
 loc_020C87C4:
     ldr      r0, [r5, #0x8c]          @ 020C87C4 8c0095e5
     str      r4, [r0, #0x224]         @ 020C87C8 244280e5
@@ -4084,7 +4084,7 @@ loc_020C87C4:
 @ ======================================================================
 @ sub_020C87D4  [arm]  addr=0x020C87D4 size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286CC, sub_0207A118
+@   - Calls: heap_alloc, alloc_count_inc
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C87D4:
@@ -4095,10 +4095,10 @@ sub_020C87D4:
     ldr      r0, [r1]                 @ 020C87E0 000091e5
     mov      r1, #0x200               @ 020C87E4 021ca0e3
     mov      r2, #4                   @ 020C87E8 0420a0e3
-    bl       sub_020286CC             @ 020C87EC b67ffdeb
+    bl       heap_alloc               @ 020C87EC b67ffdeb
     movs     r4, r0                   @ 020C87F0 0040b0e1
     beq      loc_020C87FC             @ 020C87F4 0000000a
-    bl       sub_0207A118             @ 020C87F8 46c6feeb
+    bl       alloc_count_inc          @ 020C87F8 46c6feeb
 loc_020C87FC:
     ldr      r0, [r5, #0x8c]          @ 020C87FC 8c0095e5
     str      r4, [r0, #0x224]         @ 020C8800 244280e5
@@ -4661,7 +4661,7 @@ loc_020C8D2C:
 @ ======================================================================
 @ sub_020C8D34  [arm]  addr=0x020C8D34 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286CC, sub_0207A118
+@   - Calls: heap_alloc, alloc_count_inc
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C8D34:
@@ -4672,10 +4672,10 @@ sub_020C8D34:
     ldr      r0, [r1]                 @ 020C8D40 000091e5
     mov      r1, #0x3cc               @ 020C8D44 f31fa0e3
     mov      r2, #4                   @ 020C8D48 0420a0e3
-    bl       sub_020286CC             @ 020C8D4C 5e7efdeb
+    bl       heap_alloc               @ 020C8D4C 5e7efdeb
     movs     r5, r0                   @ 020C8D50 0050b0e1
     beq      loc_020C8D5C             @ 020C8D54 0000000a
-    bl       sub_0207A118             @ 020C8D58 eec4feeb
+    bl       alloc_count_inc          @ 020C8D58 eec4feeb
 loc_020C8D5C:
     ldr      r0, [r4, #0x8c]          @ 020C8D5C 8c0094e5
     mov      r4, #0                   @ 020C8D60 0040a0e3
@@ -4725,7 +4725,7 @@ sub_020C8DB4:
 @ ======================================================================
 @ sub_020C8DC8  [arm]  addr=0x020C8DC8 size=0xA0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA080, sub_020C7E50, sub_020CA0C8, sub_020B802C, sub_02088D2C
+@   - Calls: sub_020CA080, sub_020C7E50, sub_020CA0C8, sub_020B802C, resource_ref_acquire
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020C8DC8:
@@ -4767,9 +4767,9 @@ sub_020C8DC8:
     asr      r3, r3, #0x10            @ 020C8E50 4338a0e1
     bl       sub_020B802C             @ 020C8E54 74bcffeb
     mov      r0, r4                   @ 020C8E58 0400a0e1
-    bl       sub_02088D2C             @ 020C8E5C b2fffeeb
+    bl       resource_ref_acquire     @ 020C8E5C b2fffeeb
     mov      r0, #3                   @ 020C8E60 0300a0e3
-    bl       sub_02088D2C             @ 020C8E64 b0fffeeb
+    bl       resource_ref_acquire     @ 020C8E64 b0fffeeb
 
 @ ======================================================================
 @ sub_020C8E68  [arm]  addr=0x020C8E68 size=0x108  category=unknown
@@ -4833,13 +4833,13 @@ sub_020C8E68:
     mov      r2, r4                   @ 020C8F34 0420a0e1
     mov      r0, r5                   @ 020C8F38 0500a0e1
     bl       sub_020C6D20             @ 020C8F3C 77f7ffeb
-    bl       sub_020A59C8             @ 020C8F40 a072ffeb
+    bl       msg_alloc_slot           @ 020C8F40 a072ffeb
     ldr      r2, [r5, #0x8c]          @ 020C8F44 8c2095e5
     mov      r1, r8                   @ 020C8F48 0810a0e1
     str      r0, [r2, #0x18c]         @ 020C8F4C 8c0182e5
     ldr      r0, [r5, #0x8c]          @ 020C8F50 8c0095e5
     ldr      r0, [r0, #0x18c]         @ 020C8F54 8c0190e5
-    bl       format_02106554          @ 020C8F58 7df500eb
+    bl       msg_setup_pack4          @ 020C8F58 7df500eb
     mov      r0, r5                   @ 020C8F5C 0500a0e1
     mov      r1, sb                   @ 020C8F60 0910a0e1
     bl       format_020C80DC          @ 020C8F64 5cfcffeb
@@ -4957,7 +4957,7 @@ sub_020C90A4:
 @ ======================================================================
 @ sub_020C90B4  [arm]  addr=0x020C90B4 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B8308, sub_020C90B4, sub_02088DA4, sub_020C6B4C, thunk_021065F0, sub_020C7EFC, sub_020C812C
+@   - Calls: sub_020B8308, sub_020C90B4, resource_ref_release, sub_020C6B4C, msg_free_slot, sub_020C7EFC, sub_020C812C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C90B4:
@@ -4971,16 +4971,16 @@ sub_020C90B4:
     cmp      r4, #8                   @ 020C90CC 080054e3
     blt      sub_020C90B4             @ 020C90D0 f7ffffba
     mov      r0, #0                   @ 020C90D4 0000a0e3
-    bl       sub_02088DA4             @ 020C90D8 31fffeeb
+    bl       resource_ref_release     @ 020C90D8 31fffeeb
     mov      r0, #3                   @ 020C90DC 0300a0e3
-    bl       sub_02088DA4             @ 020C90E0 2ffffeeb
+    bl       resource_ref_release     @ 020C90E0 2ffffeeb
     mov      r4, #1                   @ 020C90E4 0140a0e3
     mov      r0, r5                   @ 020C90E8 0500a0e1
     mov      r1, r4                   @ 020C90EC 0410a0e1
     bl       sub_020C6B4C             @ 020C90F0 95f6ffeb
     ldr      r0, [r5, #0x8c]          @ 020C90F4 8c0095e5
     ldr      r0, [r0, #0x18c]         @ 020C90F8 8c0190e5
-    bl       thunk_021065F0           @ 020C90FC 3bf500eb
+    bl       msg_free_slot            @ 020C90FC 3bf500eb
     mov      r0, r5                   @ 020C9100 0500a0e1
     mov      r1, r4                   @ 020C9104 0410a0e1
     bl       sub_020C7EFC             @ 020C9108 7bfbffeb

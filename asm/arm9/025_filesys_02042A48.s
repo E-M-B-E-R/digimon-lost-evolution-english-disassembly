@@ -2143,7 +2143,7 @@ loc_020447B4:
 @ ======================================================================
 @ sub_020447D0  [arm]  addr=0x020447D0 size=0x70  category=unknown
 @   - Contains a loop
-@   - Calls: memcpy_0201ECDC, strlen_0201E9F8
+@   - Calls: memcpy_0201ECDC, strlen
 @   - Called from 11 known site(s)
 @ ======================================================================
 sub_020447D0:
@@ -2158,7 +2158,7 @@ sub_020447D0:
     moveq    r0, #0                   @ 020447EC 0000a003
     popeq    {r4, r5, r6, r7, r8, pc} @ 020447F0 f081bd08
     mov      r0, r8                   @ 020447F4 0800a0e1
-    bl       strlen_0201E9F8          @ 020447F8 7e68ffeb
+    bl       strlen                   @ 020447F8 7e68ffeb
     add      r1, r5, r0               @ 020447FC 001085e0
     mov      r3, #0                   @ 02044800 0030a0e3
     sub      r0, r7, #1               @ 02044804 010047e2
@@ -2414,7 +2414,7 @@ sub_02044AEC:
 @ ======================================================================
 @ sub_02044B00  [arm]  addr=0x02044B00 size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_02035948, sub_02044B60
+@   - Calls: strlen, sub_02035948, sub_02044B60
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02044B00:
@@ -2423,7 +2423,7 @@ sub_02044B00:
     sub      sp, sp, #0x20            @ 02044B04 20d04de2
     mov      sl, r0                   @ 02044B08 00a0a0e1
     mov      sb, r1                   @ 02044B0C 0190a0e1
-    bl       strlen_0201E9F8          @ 02044B10 b867ffeb
+    bl       strlen                   @ 02044B10 b867ffeb
     mov      r8, r0                   @ 02044B14 0080a0e1
     ldr      r0, [pc, #0x64]          @ 02044B18 64009fe5
     bl       sub_02035948             @ 02044B1C 89c3ffeb
@@ -2718,7 +2718,7 @@ loc_02044E40:
 @ ======================================================================
 @ sub_02044E48  [arm]  addr=0x02044E48 size=0x74  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02045088, sub_02045068, strlen_0201E9F8, sub_02035FB4, sub_0201EA14, memcpy_0201EB2C, sub_02044FF4, sub_02035FE4
+@   - Calls: sub_02045088, sub_02045068, strlen, sub_02035FB4, sub_0201EA14, memcpy_0201EB2C, sub_02044FF4, sub_02035FE4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02044E48:
@@ -2731,10 +2731,10 @@ sub_02044E48:
     popeq    {r3, r4, r5, r6, r7, pc} @ 02044E5C f880bd08
     bl       sub_02045068             @ 02044E60 800000eb
     mov      r5, r0                   @ 02044E64 0050a0e1
-    bl       strlen_0201E9F8          @ 02044E68 e266ffeb
+    bl       strlen                   @ 02044E68 e266ffeb
     mov      r4, r0                   @ 02044E6C 0040a0e1
     mov      r0, r7                   @ 02044E70 0700a0e1
-    bl       strlen_0201E9F8          @ 02044E74 df66ffeb
+    bl       strlen                   @ 02044E74 df66ffeb
     add      r0, r4, r0               @ 02044E78 000084e0
     add      r0, r0, #1               @ 02044E7C 010080e2
     bl       sub_02035FB4             @ 02044E80 4bc4ffeb
@@ -3133,7 +3133,7 @@ sub_02045288:
 @ ======================================================================
 @ sub_020452B8  [arm]  addr=0x020452B8 size=0xD0  category=unknown
 @   - Contains a loop
-@   - Calls: memcpy_0201EB2C, memcpy_0201ECDC, strlen_0201E9F8
+@   - Calls: memcpy_0201EB2C, memcpy_0201ECDC, strlen
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020452B8:
@@ -3169,7 +3169,7 @@ loc_020452D0:
     moveq    r0, #0                   @ 02045324 0000a003
     popeq    {r4, r5, r6, pc}         @ 02045328 7080bd08
     mov      r0, r6                   @ 0204532C 0600a0e1
-    bl       strlen_0201E9F8          @ 02045330 b065ffeb
+    bl       strlen                   @ 02045330 b065ffeb
     ldr      r1, [r5, #0x20]          @ 02045334 201095e5
     ldr      r2, [pc, #0x44]          @ 02045338 44209fe5
     add      r3, r4, r0               @ 0204533C 003084e0
@@ -4349,7 +4349,7 @@ loc_0204600C:
 @ ======================================================================
 @ sub_02046024  [arm]  addr=0x02046024 size=0x28  category=unknown
 @   - References strings: "3b8dd8995f7c40a9a5c5b7dd5b481341"
-@   - Calls: strlen_0201E9F8, sub_02045E90
+@   - Calls: strlen, sub_02045E90
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_02046024:
@@ -4358,7 +4358,7 @@ sub_02046024:
     mov      sl, r0                   @ 02046028 00a0a0e1
     ldr      r0, [pc, #0xec]          @ 0204602C ec009fe5 | string "3b8dd8995f7c40a9a5c5b7dd5b481341"
     mov      sb, r1                   @ 02046030 0190a0e1
-    bl       strlen_0201E9F8          @ 02046034 6f62ffeb
+    bl       strlen                   @ 02046034 6f62ffeb
     mov      r5, r0                   @ 02046038 0050a0e1
     mov      r0, sb                   @ 0204603C 0900a0e1
     bl       sub_02045E90             @ 02046040 92ffffeb
@@ -4532,7 +4532,7 @@ sub_020461B4:
 @ ======================================================================
 @ sub_020461E4  [arm]  addr=0x020461E4 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, memcpy_0201C5C0
+@   - Calls: strlen, memcpy_0201C5C0
 @   - Called from 7 known site(s)
 @ ======================================================================
 sub_020461E4:
@@ -4546,7 +4546,7 @@ sub_020461E4:
     cmn      r4, #1                   @ 020461FC 010074e3
     bne      loc_02046210             @ 02046200 0200001a
     mov      r0, r5                   @ 02046204 0500a0e1
-    bl       strlen_0201E9F8          @ 02046208 fa61ffeb
+    bl       strlen                   @ 02046208 fa61ffeb
     mov      r4, r0                   @ 0204620C 0040a0e1
 loc_02046210:
     ldr      r3, [r6]                 @ 02046210 003096e5

@@ -1019,7 +1019,7 @@ loc_0200ACD4:
 @ ======================================================================
 @ sub_0200ACFC  [arm]  addr=0x0200ACFC size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0200ACFC:
@@ -1029,7 +1029,7 @@ sub_0200ACFC:
     mov      r1, r4                   @ 0200AD04 0410a0e1
     mov      r2, #0x5c                @ 0200AD08 5c20a0e3
     mov      r5, r0                   @ 0200AD0C 0050a0e1
-    bl       sub_02007F88             @ 0200AD10 9cf4ffeb
+    bl       mi_cpu_fill8             @ 0200AD10 9cf4ffeb
     str      r4, [r5, #0x10]          @ 0200AD14 104085e5
     str      r4, [r5, #0xc]           @ 0200AD18 0c4085e5
     pop      {r3, r4, r5, pc}         @ 0200AD1C 3880bde8

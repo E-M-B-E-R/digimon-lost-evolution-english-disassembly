@@ -1776,7 +1776,7 @@ sub_020F6C70:
 @ ======================================================================
 @ sub_020F6C80  [arm]  addr=0x020F6C80 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020286FC
+@   - Calls: thunk_02079140, heap_free
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020F6C80:
@@ -1794,7 +1794,7 @@ loc_020F6C98:
     ldr      r0, [pc, #0x18]          @ 020F6C98 18009fe5
     mov      r1, r4                   @ 020F6C9C 0410a0e1
     ldr      r0, [r0]                 @ 020F6CA0 000090e5
-    bl       sub_020286FC             @ 020F6CA4 94c6fceb
+    bl       heap_free                @ 020F6CA4 94c6fceb
     ldr      r0, [pc, #0xc]           @ 020F6CA8 0c009fe5
     mov      r1, #0                   @ 020F6CAC 0010a0e3
     str      r1, [r0]                 @ 020F6CB0 001080e5
@@ -2104,7 +2104,7 @@ sub_020F70B0:
 @ ======================================================================
 @ sub_020F70D0  [arm]  addr=0x020F70D0 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4, sub_020F70D0, sub_020F8F1C, sub_020A5818
+@   - Calls: sub_02084DA4, sub_020F70D0, sub_020F8F1C, msg_free_slot
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F70D0:
@@ -2128,7 +2128,7 @@ loc_020F70EC:
     tst      r0, #8                   @ 020F710C 080010e3
     beq      loc_020F711C             @ 020F7110 0100000a
     ldr      r0, [r4]                 @ 020F7114 000094e5
-    bl       sub_020A5818             @ 020F7118 beb9feeb
+    bl       msg_free_slot            @ 020F7118 beb9feeb
 loc_020F711C:
     mov      r7, #0                   @ 020F711C 0070a0e3
     mov      r6, #0x50                @ 020F7120 5060a0e3
@@ -2136,7 +2136,7 @@ loc_020F711C:
 @ ======================================================================
 @ sub_020F7124  [arm]  addr=0x020F7124 size=0x90  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02089218, sub_020F7124, sub_0207A130, sub_020286FC, sub_0207B7B0, sub_0207D4F4, sub_02088DA4
+@   - Calls: sub_02089218, sub_020F7124, alloc_count_dec, heap_free, sub_0207B7B0, sub_0207D4F4, resource_ref_release
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F7124:
@@ -2150,12 +2150,12 @@ sub_020F7124:
     ldr      r4, [r4, #4]             @ 020F713C 044094e5
     cmp      r4, #0                   @ 020F7140 000054e3
     beq      loc_020F714C             @ 020F7144 0000000a
-    bl       sub_0207A130             @ 020F7148 f80bfeeb
+    bl       alloc_count_dec          @ 020F7148 f80bfeeb
 loc_020F714C:
     ldr      r0, [pc, #0x5c]          @ 020F714C 5c009fe5
     mov      r1, r4                   @ 020F7150 0410a0e1
     ldr      r0, [r0]                 @ 020F7154 000090e5
-    bl       sub_020286FC             @ 020F7158 67c5fceb
+    bl       heap_free                @ 020F7158 67c5fceb
     mov      r4, #0                   @ 020F715C 0040a0e3
     mov      r6, #0x20                @ 020F7160 2060a0e3
     str      r6, [sp]                 @ 020F7164 00608de5
@@ -2173,7 +2173,7 @@ loc_020F714C:
     mov      r3, r4                   @ 020F7194 0430a0e1
     bl       sub_0207D4F4             @ 020F7198 d518feeb
     mov      r0, r4                   @ 020F719C 0400a0e1
-    bl       sub_02088DA4             @ 020F71A0 ff46feeb
+    bl       resource_ref_release     @ 020F71A0 ff46feeb
     mov      r0, #1                   @ 020F71A4 0100a0e3
     add      sp, sp, #0xc             @ 020F71A8 0cd08de2
     pop      {r4, r5, r6, r7, pc}     @ 020F71AC f080bde8
@@ -2293,7 +2293,7 @@ loc_020F72A4:
 @ ======================================================================
 @ sub_020F72D8  [arm]  addr=0x020F72D8 size=0x68  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02089268, sub_020A586C, sub_0208927C, sub_020892A4, sub_020F72D8
+@   - Calls: sub_02089268, msg_get_string, sub_0208927C, sub_020892A4, sub_020F72D8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F72D8:
@@ -2307,7 +2307,7 @@ sub_020F72D8:
     lsl      r0, r6, #1               @ 020F72F0 8600a0e1
     ldrh     r1, [fp, r0]             @ 020F72F4 b0109be1
     ldr      r0, [sl]                 @ 020F72F8 00009ae5
-    bl       sub_020A586C             @ 020F72FC 5ab9feeb
+    bl       msg_get_string           @ 020F72FC 5ab9feeb
     ldr      r5, [sl, #4]             @ 020F7300 04509ae5
     mov      r1, r7                   @ 020F7304 0710a0e1
     str      r4, [sp]                 @ 020F7308 00408de5

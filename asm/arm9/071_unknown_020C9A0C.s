@@ -31,7 +31,7 @@ loc_020C9A44:
 @ ======================================================================
 @ sub_020C9A4C  [arm]  addr=0x020C9A4C size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, sub_02088DA4, thunk_02092F3C, sub_020C6B4C
+@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, thunk_02092F3C, sub_020C6B4C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020C9A4C:
@@ -44,7 +44,7 @@ sub_020C9A4C:
     bl       sub_020B8308             @ 020C9A60 28baffeb
     mov      r5, #0                   @ 020C9A64 0050a0e3
     mov      r0, r5                   @ 020C9A68 0500a0e1
-    bl       sub_02088DA4             @ 020C9A6C ccfcfeeb
+    bl       resource_ref_release     @ 020C9A6C ccfcfeeb
     bl       thunk_02092F3C           @ 020C9A70 3125ffeb
     mov      r0, r4                   @ 020C9A74 0400a0e1
     mov      r1, #1                   @ 020C9A78 0110a0e3
@@ -167,7 +167,7 @@ loc_020C9B98:
     mov      r1, r4                   @ 020C9BF0 0410a0e1
     add      sb, r0, r7               @ 020C9BF4 079080e0
     mov      r0, sb                   @ 020C9BF8 0900a0e1
-    bl       sub_02007F88             @ 020C9BFC e1f8fceb
+    bl       mi_cpu_fill8             @ 020C9BFC e1f8fceb
     ldrsh    r0, [sp, #0xa]           @ 020C9C00 fa00dde1
     mov      r1, sb                   @ 020C9C04 0910a0e1
     mov      r2, fp                   @ 020C9C08 0b20a0e1
@@ -189,7 +189,7 @@ loc_020C9B98:
     add      r7, r3, r0               @ 020C9C48 007083e0
     mov      r2, #0xa                 @ 020C9C4C 0a20a0e3
     mov      r0, r7                   @ 020C9C50 0700a0e1
-    bl       sub_02007F88             @ 020C9C54 cbf8fceb
+    bl       mi_cpu_fill8             @ 020C9C54 cbf8fceb
     ldrsh    r0, [sp, #0xa]           @ 020C9C58 fa00dde1
     mov      r1, r7                   @ 020C9C5C 0710a0e1
     mov      r2, fp                   @ 020C9C60 0b20a0e1
@@ -1846,7 +1846,7 @@ sub_020CA9D4:
 @ sub_020CA9F8  [arm]  addr=0x020CA9F8 size=0x120  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CA9F8:
@@ -1870,7 +1870,7 @@ loc_020CAA14:
     mov      r1, #0                   @ 020CAA34 0010a0e3
     mov      r2, #8                   @ 020CAA38 0820a0e3
     strb     r3, [ip]                 @ 020CAA3C 0030cce5
-    bl       sub_02007F88             @ 020CAA40 50f5fceb
+    bl       mi_cpu_fill8             @ 020CAA40 50f5fceb
     cmp      r5, #0x63                @ 020CAA44 630055e3
     movgt    r5, #0x63                @ 020CAA48 6350a0c3
     cmp      r5, #0                   @ 020CAA4C 000055e3
@@ -2078,7 +2078,7 @@ sub_020CAC80:
 @ sub_020CACA4  [arm]  addr=0x020CACA4 size=0x74  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_020CAD18, strlen_020CABAC, sub_02008100
+@   - Calls: sub_020CAD18, strlen_020CABAC, mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CACA4:
@@ -2100,16 +2100,16 @@ loc_020CACB4:
     mov      r1, r6                   @ 020CACD8 0610a0e1
     mov      r2, r5                   @ 020CACDC 0520a0e1
     add      r0, sl, r7               @ 020CACE0 07008ae0
-    bl       sub_02008100             @ 020CACE4 05f5fceb
+    bl       mi_cpu_copy8             @ 020CACE4 05f5fceb
     sub      r4, r7, #0x8c            @ 020CACE8 8c4047e2
     mov      r2, r5                   @ 020CACEC 0520a0e1
     add      r1, sl, r7               @ 020CACF0 07108ae0
     add      r0, sl, r4               @ 020CACF4 04008ae0
-    bl       sub_02008100             @ 020CACF8 00f5fceb
+    bl       mi_cpu_copy8             @ 020CACF8 00f5fceb
     add      r1, sl, r4               @ 020CACFC 04108ae0
     mov      r0, r6                   @ 020CAD00 0600a0e1
     mov      r2, r5                   @ 020CAD04 0520a0e1
-    bl       sub_02008100             @ 020CAD08 fcf4fceb
+    bl       mi_cpu_copy8             @ 020CAD08 fcf4fceb
 loc_020CAD0C:
     sub      r8, r8, #1               @ 020CAD0C 018048e2
     cmp      r8, sb                   @ 020CAD10 090058e1
@@ -2183,7 +2183,7 @@ sub_020CAD60:
 @ ======================================================================
 @ sub_020CAD94  [arm]  addr=0x020CAD94 size=0x68  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020CAE08, sub_020CADFC, sub_02008100
+@   - Calls: sub_020CAE08, sub_020CADFC, mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CAD94:
@@ -2205,16 +2205,16 @@ loc_020CADA4:
     mov      r0, sl                   @ 020CADC8 0a00a0e1
     mov      r1, r7                   @ 020CADCC 0710a0e1
     mov      r2, r6                   @ 020CADD0 0620a0e1
-    bl       sub_02008100             @ 020CADD4 c9f4fceb
+    bl       mi_cpu_copy8             @ 020CADD4 c9f4fceb
     sub      r5, r5, #0x8c            @ 020CADD8 8c5045e2
     mov      r1, sl                   @ 020CADDC 0a10a0e1
     mov      r2, r6                   @ 020CADE0 0620a0e1
     add      r0, r4, r5               @ 020CADE4 050084e0
-    bl       sub_02008100             @ 020CADE8 c4f4fceb
+    bl       mi_cpu_copy8             @ 020CADE8 c4f4fceb
     add      r1, r4, r5               @ 020CADEC 051084e0
     mov      r0, r7                   @ 020CADF0 0700a0e1
     mov      r2, r6                   @ 020CADF4 0620a0e1
-    bl       sub_02008100             @ 020CADF8 c0f4fceb
+    bl       mi_cpu_copy8             @ 020CADF8 c0f4fceb
 
 @ ======================================================================
 @ sub_020CADFC  [arm]  addr=0x020CADFC size=0xC  category=unknown
@@ -2267,7 +2267,7 @@ sub_020CAE20:
 @ sub_020CAE54  [arm]  addr=0x020CAE54 size=0x74  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_020CAEC8, sub_02008100
+@   - Calls: sub_020CAEC8, mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CAE54:
@@ -2289,16 +2289,16 @@ loc_020CAE64:
     mov      r0, sl                   @ 020CAE88 0a00a0e1
     mov      r1, r7                   @ 020CAE8C 0710a0e1
     mov      r2, r6                   @ 020CAE90 0620a0e1
-    bl       sub_02008100             @ 020CAE94 99f4fceb
+    bl       mi_cpu_copy8             @ 020CAE94 99f4fceb
     sub      r5, r5, #0x8c            @ 020CAE98 8c5045e2
     mov      r1, sl                   @ 020CAE9C 0a10a0e1
     mov      r2, r6                   @ 020CAEA0 0620a0e1
     add      r0, r4, r5               @ 020CAEA4 050084e0
-    bl       sub_02008100             @ 020CAEA8 94f4fceb
+    bl       mi_cpu_copy8             @ 020CAEA8 94f4fceb
     add      r1, r4, r5               @ 020CAEAC 051084e0
     mov      r0, r7                   @ 020CAEB0 0700a0e1
     mov      r2, r6                   @ 020CAEB4 0620a0e1
-    bl       sub_02008100             @ 020CAEB8 90f4fceb
+    bl       mi_cpu_copy8             @ 020CAEB8 90f4fceb
 loc_020CAEBC:
     sub      r8, r8, #1               @ 020CAEBC 018048e2
     cmp      r8, sb                   @ 020CAEC0 090058e1

@@ -1688,7 +1688,7 @@ loc_020176F8:
 @ sub_02017704  [arm]  addr=0x02017704 size=0x4B0  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: cache_mpu_0200611C, cache_mpu_020079A4, sub_02017704, sub_02008100, sub_02007EA8, sub_02017608, sub_02016A78, sub_020183FC ...
+@   - Calls: cache_mpu_0200611C, cache_mpu_020079A4, sub_02017704, mi_cpu_copy8, sub_02007EA8, sub_02017608, sub_02016A78, sub_020183FC ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02017704:
@@ -1798,7 +1798,7 @@ loc_02017850:
     add      r1, r1, #0xca            @ 02017880 ca1081e2
     mov      r2, #6                   @ 02017884 0620a0e3
     strh     sl, [r3, #0xe0]          @ 02017888 b0aec3e1
-    bl       sub_02008100             @ 0201788C 1bc2ffeb
+    bl       mi_cpu_copy8             @ 0201788C 1bc2ffeb
     mla      r3, r6, r7, r5           @ 02017890 965723e0
     ldrh     r2, [r4, #0x36]          @ 02017894 b623d4e1
     ldr      r0, [sp, #0x24]          @ 02017898 24009de5
@@ -2312,7 +2312,7 @@ sub_02017F04:
 @ ======================================================================
 @ sub_02017F18  [arm]  addr=0x02017F18 size=0xDC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02017F18, sub_02008100, sub_02017DB4, sub_02007308
+@   - Calls: sub_02017F18, mi_cpu_copy8, sub_02017DB4, sub_02007308
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02017F18:
@@ -2330,7 +2330,7 @@ loc_02017F3C:
     mov      r0, r7                   @ 02017F3C 0700a0e1
     add      r1, sb, #0x1300          @ 02017F40 131c89e2
     mov      r2, #0x16                @ 02017F44 1620a0e3
-    bl       sub_02008100             @ 02017F48 6cc0ffeb
+    bl       mi_cpu_copy8             @ 02017F48 6cc0ffeb
     ldrb     r0, [r7, #1]             @ 02017F4C 0100d7e5
     mov      r7, #0                   @ 02017F50 0070a0e3
     mov      r6, #1                   @ 02017F54 0160a0e3
@@ -2575,7 +2575,7 @@ sub_020181C4:
 @ ======================================================================
 @ sub_0201825C  [arm]  addr=0x0201825C size=0x15C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0201825C, sub_02007E90, sub_02007F88, sub_02016490, sub_020180F8, sub_02007308, sub_02009E34
+@   - Calls: sub_0201825C, sub_02007E90, mi_cpu_fill8, sub_02016490, sub_020180F8, sub_02007308, sub_02009E34
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0201825C:
@@ -2606,7 +2606,7 @@ sub_0201825C:
     add      r0, r0, #0x354           @ 020182B8 d50f80e2
     add      r0, r0, #0x1400          @ 020182BC 050b80e2
     mov      r2, #0x1e                @ 020182C0 1e20a0e3
-    bl       sub_02007F88             @ 020182C4 2fbfffeb
+    bl       mi_cpu_fill8             @ 020182C4 2fbfffeb
     ldr      r0, [r4, #0xc]           @ 020182C8 0c0094e5
     mov      r5, #1                   @ 020182CC 0150a0e3
     add      r0, r0, #0x500           @ 020182D0 050c80e2
@@ -2770,7 +2770,7 @@ loc_020184B4:
 @ ======================================================================
 @ sub_020184C8  [arm]  addr=0x020184C8 size=0x198  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02012AD4, sub_02007F88, sub_02018D68
+@   - Calls: sub_02012AD4, mi_cpu_fill8, sub_02018D68
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020184C8:
@@ -2798,14 +2798,14 @@ sub_020184C8:
     mov      r1, r6                   @ 02018518 0610a0e1
     mov      r2, r5                   @ 0201851C 0520a0e1
     add      r0, r0, r7, lsl #2       @ 02018520 070180e0
-    bl       sub_02007F88             @ 02018524 97beffeb
+    bl       mi_cpu_fill8             @ 02018524 97beffeb
     ldr      r0, [r4, #0x10]          @ 02018528 100094e5
     mov      sb, #0x16                @ 0201852C 1690a0e3
     add      r0, r0, #0x1340          @ 02018530 4d0d80e2
     mla      r0, r7, sb, r0           @ 02018534 970920e0
     mov      r1, r6                   @ 02018538 0610a0e1
     mov      r2, sb                   @ 0201853C 0920a0e1
-    bl       sub_02007F88             @ 02018540 90beffeb
+    bl       mi_cpu_fill8             @ 02018540 90beffeb
     mov      r0, r8                   @ 02018544 0800a0e1
     bl       sub_02018D68             @ 02018548 060200eb
     ldr      r0, [r4, #0x10]          @ 0201854C 100094e5
@@ -3097,7 +3097,7 @@ sub_02018884:
     mov      r1, #0                   @ 02018888 0010a0e3
     mov      r2, #0x70                @ 0201888C 7020a0e3
     bx       ip                       @ 02018890 1cff2fe1
-    .word    0x02007F88          @ 02018894 | func pointer -> sub_02007F88
+    .word    0x02007F88          @ 02018894 | func pointer -> mi_cpu_fill8
 
 @ ======================================================================
 @ cache_mpu_02018898  [arm]  addr=0x02018898 size=0x30  category=cache_mpu (inferred)
@@ -3170,7 +3170,7 @@ sub_02018900:
 @ ======================================================================
 @ sub_02018930  [arm]  addr=0x02018930 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0201897C, sub_02008100
+@   - Calls: sub_0201897C, mi_cpu_copy8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02018930:
@@ -3189,7 +3189,7 @@ sub_02018930:
     mov      r1, r7                   @ 0201895C 0710a0e1
     mov      r2, r6                   @ 02018960 0620a0e1
     add      r0, r3, r0               @ 02018964 000083e0
-    bl       sub_02008100             @ 02018968 e4bdffeb
+    bl       mi_cpu_copy8             @ 02018968 e4bdffeb
     mov      r0, #0                   @ 0201896C 0000a0e3
     str      r0, [sb]                 @ 02018970 000089e5
     mov      r4, #1                   @ 02018974 0140a0e3
@@ -3365,7 +3365,7 @@ sub_02018B44:
     mov      r1, #0                   @ 02018B48 0010a0e3
     mov      r2, #0x20                @ 02018B4C 2020a0e3
     bx       ip                       @ 02018B50 1cff2fe1
-    .word    0x02007F88          @ 02018B54 | func pointer -> sub_02007F88
+    .word    0x02007F88          @ 02018B54 | func pointer -> mi_cpu_fill8
 
 @ ======================================================================
 @ sub_02018B58  [arm]  addr=0x02018B58 size=0x18  category=unknown
@@ -3560,12 +3560,12 @@ sub_02018D48:
     str      r0, [r3, #4]             @ 02018D58 040083e5
     bx       ip                       @ 02018D5C 1cff2fe1
     .word    0x0215FA28          @ 02018D60
-    .word    0x02007F88          @ 02018D64 | func pointer -> sub_02007F88
+    .word    0x02007F88          @ 02018D64 | func pointer -> mi_cpu_fill8
 
 @ ======================================================================
 @ sub_02018D68  [arm]  addr=0x02018D68 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02007F88
+@   - Calls: mi_cpu_fill8
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02018D68:
@@ -3580,7 +3580,7 @@ sub_02018D68:
     mov      r1, r5                   @ 02018D84 0510a0e1
     add      r0, r2, r6, lsl #5       @ 02018D88 860282e0
     mov      r2, #0x1e                @ 02018D8C 1e20a0e3
-    bl       sub_02007F88             @ 02018D90 7cbcffeb
+    bl       mi_cpu_fill8             @ 02018D90 7cbcffeb
     ldr      r0, [r4, #4]             @ 02018D94 040094e5
     add      r0, r0, r6, lsl #2       @ 02018D98 060180e0
     str      r5, [r0, #0x1e0]         @ 02018D9C e05180e5
@@ -3629,7 +3629,7 @@ loc_02018E10:
 @ ======================================================================
 @ sub_02018E20  [arm]  addr=0x02018E20 size=0x11C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02018FBC, sub_02008100, sub_02018F3C
+@   - Calls: sub_02018FBC, mi_cpu_copy8, sub_02018F3C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02018E20:
@@ -3666,7 +3666,7 @@ loc_02018E54:
     ldr      r2, [r0, #8]             @ 02018E90 082090e5
     add      r0, r6, #2               @ 02018E94 020086e2
     add      r1, r5, #3               @ 02018E98 031085e2
-    bl       sub_02008100             @ 02018E9C 97bcffeb
+    bl       mi_cpu_copy8             @ 02018E9C 97bcffeb
     mov      r0, r5                   @ 02018EA0 0500a0e1
     mov      r1, r4                   @ 02018EA4 0410a0e1
     bl       sub_02018F3C             @ 02018EA8 230000eb
@@ -3699,7 +3699,7 @@ loc_02018EE0:
     strh     r1, [r5, #2]             @ 02018F0C b210c5e1
     ldr      r2, [r7, #8]             @ 02018F10 082097e5
     add      r1, r5, #4               @ 02018F14 041085e2
-    bl       sub_02008100             @ 02018F18 78bcffeb
+    bl       mi_cpu_copy8             @ 02018F18 78bcffeb
     ldr      r0, [r7, #8]             @ 02018F1C 080097e5
     add      r4, r4, r0               @ 02018F20 004084e0
     b        loc_02018F30             @ 02018F24 010000ea
@@ -3714,7 +3714,7 @@ loc_02018F30:
 @ ======================================================================
 @ sub_02018F3C  [arm]  addr=0x02018F3C size=0x80  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02008100, sub_02018FBC
+@   - Calls: mi_cpu_copy8, sub_02018FBC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02018F3C:
@@ -3736,7 +3736,7 @@ sub_02018F3C:
     add      r1, r3, r4, lsl #5       @ 02018F74 841283e0
     mla      r1, r5, r2, r1           @ 02018F78 951221e0
     add      r0, r0, #3               @ 02018F7C 030080e2
-    bl       sub_02008100             @ 02018F80 5ebcffeb
+    bl       mi_cpu_copy8             @ 02018F80 5ebcffeb
     ldr      r0, [r7, #4]             @ 02018F84 040097e5
     mov      r1, #1                   @ 02018F88 0110a0e3
     add      r3, r0, #0x1e0           @ 02018F8C 1e3e80e2

@@ -3489,11 +3489,11 @@ sub_02024160:
     bx       lr                       @ 02024170 1eff2fe1
 
 @ ======================================================================
-@ sub_02024174  [arm]  addr=0x02024174 size=0x8  category=unknown
+@ divmod_u32  [arm]  addr=0x02024174 size=0x8  category=unknown
 @   - General logic (not yet identified)
 @   - Called from 15 known site(s)
 @ ======================================================================
-sub_02024174:
+divmod_u32:
     .arm
     cmp      r1, #0                   @ 02024174 000051e3
     bxeq     lr                       @ 02024178 1eff2f01

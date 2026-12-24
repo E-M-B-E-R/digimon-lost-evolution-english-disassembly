@@ -29,12 +29,12 @@ format_0226DD48:
     cmp      r5, #0                   @ 0226DD58 000055e3
     beq      loc_0226DD80             @ 0226DD5C 0700000a
     beq      loc_0226DD68             @ 0226DD60 0000000a
-    bl       sub_0207A130             @ 0226DD64 f130f8eb
+    bl       alloc_count_dec          @ 0226DD64 f130f8eb
 loc_0226DD68:
     ldr      r0, [pc, #0x30]          @ 0226DD68 30009fe5
     mov      r1, r5                   @ 0226DD6C 0510a0e1
     ldr      r0, [r0]                 @ 0226DD70 000090e5
-    bl       sub_020286FC             @ 0226DD74 60eaf6eb
+    bl       heap_free                @ 0226DD74 60eaf6eb
     mov      r0, #0                   @ 0226DD78 0000a0e3
     str      r0, [r4, #0x60]          @ 0226DD7C 600084e5
 loc_0226DD80:

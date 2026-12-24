@@ -1761,12 +1761,12 @@ loc_0202E990:
     .word    0xE12FFF1E          @ 0202EA2C
 
 @ ======================================================================
-@ sub_0202EA30  [arm]  addr=0x0202EA30 size=0x18  category=unknown
+@ text_next_char  [arm]  addr=0x0202EA30 size=0x18  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_0202EA48, sub_0202EA50
 @   - Called from 13 known site(s)
 @ ======================================================================
-sub_0202EA30:
+text_next_char:
     .arm
     ldr      r1, [r0]                 @ 0202EA30 001090e5
     ldrb     r3, [r1]                 @ 0202EA34 0030d1e5
@@ -2679,7 +2679,7 @@ sub_0202F414:
 @ ======================================================================
 @ sub_0202F424  [arm]  addr=0x0202F424 size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0202F480, sub_02024174
+@   - Calls: sub_0202F480, divmod_u32
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0202F424:
@@ -2705,7 +2705,7 @@ sub_0202F424:
     and      r0, r5, r0               @ 0202F46C 000005e0
     bls      sub_0202F480             @ 0202F470 0200009a
     mov      r1, sb                   @ 0202F474 0910a0e1
-    bl       sub_02024174             @ 0202F478 3dd3ffeb
+    bl       divmod_u32               @ 0202F478 3dd3ffeb
     mov      r0, r1                   @ 0202F47C 0100a0e1
 
 @ ======================================================================
@@ -4006,7 +4006,7 @@ sub_02030270:
 @ ======================================================================
 @ sub_020302AC  [arm]  addr=0x020302AC size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0203421C, strlen_0201E9F8
+@   - Calls: sub_0203421C, strlen
 @   - Called from 4 known site(s)
 @ ======================================================================
 sub_020302AC:
@@ -4026,7 +4026,7 @@ sub_020302AC:
     beq      loc_020302F4             @ 020302DC 0400000a
     ldr      r4, [r0, #4]             @ 020302E0 044090e5
     mov      r0, r4                   @ 020302E4 0400a0e1
-    bl       strlen_0201E9F8          @ 020302E8 c2b9ffeb
+    bl       strlen                   @ 020302E8 c2b9ffeb
     cmp      r0, #0                   @ 020302EC 000050e3
     bne      loc_02030300             @ 020302F0 0200001a
 loc_020302F4:
@@ -4513,7 +4513,7 @@ sub_02030784:
 @ ======================================================================
 @ sub_020307A4  [arm]  addr=0x020307A4 size=0x290  category=unknown
 @   - References strings: "splitnum"
-@   - Calls: sub_02031B18, strlen_0201E9F8, thunk_02022B78
+@   - Calls: sub_02031B18, strlen, thunk_02022B78
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020307A4:
@@ -4539,7 +4539,7 @@ sub_020307A4:
     add      sb, sb, r0               @ 020307EC 009089e0
     sub      r8, r8, r0               @ 020307F0 008048e0
     mov      r0, r5                   @ 020307F4 0500a0e1
-    bl       strlen_0201E9F8          @ 020307F8 7eb8ffeb
+    bl       strlen                   @ 020307F8 7eb8ffeb
     mov      r2, r0                   @ 020307FC 0020a0e1
     mov      r0, r5                   @ 02030800 0500a0e1
     mov      r1, r6                   @ 02030804 0610a0e1
@@ -4715,7 +4715,7 @@ loc_02030A50:
 @ ======================================================================
 @ sub_02030A60  [arm]  addr=0x02030A60 size=0x28  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02024174
+@   - Calls: divmod_u32
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02030A60:
@@ -4726,7 +4726,7 @@ sub_02030A60:
     bne      loc_02030A50             @ 02030A6C f7ffff1a
 loc_02030A70:
     mov      r0, ip                   @ 02030A70 0c00a0e1
-    bl       sub_02024174             @ 02030A74 becdffeb
+    bl       divmod_u32               @ 02030A74 becdffeb
     mov      r0, r1                   @ 02030A78 0100a0e1
     pop      {r3, pc}                 @ 02030A7C 0880bde8
     .word    0x0211BD08          @ 02030A80
@@ -5197,7 +5197,7 @@ loc_02030F78:
 @ ======================================================================
 @ sub_02030FB4  [arm]  addr=0x02030FB4 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: strlen_0201E9F8, sub_02004F4C, sub_020300D4, sub_02030FB4
+@   - Calls: strlen, sub_02004F4C, sub_020300D4, sub_02030FB4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02030FB4:
@@ -5205,7 +5205,7 @@ sub_02030FB4:
     ldrb     r0, [sb, r6]             @ 02030FB4 0600d9e7
     ldr      r7, [r4, r0, lsl #2]     @ 02030FB8 007194e7
     mov      r0, r7                   @ 02030FBC 0700a0e1
-    bl       strlen_0201E9F8          @ 02030FC0 8cb6ffeb
+    bl       strlen                   @ 02030FC0 8cb6ffeb
     add      r0, r5, r0               @ 02030FC4 000085e0
     add      r0, r0, #1               @ 02030FC8 010080e2
     cmp      r0, #0x100               @ 02030FCC 010c50e3
@@ -5852,7 +5852,7 @@ loc_02031690:
 @ ======================================================================
 @ sub_020316B0  [arm]  addr=0x020316B0 size=0x90  category=unknown
 @   - Contains a loop
-@   - Calls: strlen_0201E9F8
+@   - Calls: strlen
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020316B0:
@@ -5879,7 +5879,7 @@ loc_020316F8:
     ldr      r4, [pc, #0xd0]          @ 020316F8 d0409fe5 | func pointer
     add      r0, r6, #0x19c           @ 020316FC 670f86e2
     add      r0, r0, #0x400           @ 02031700 010b80e2
-    bl       strlen_0201E9F8          @ 02031704 bbb4ffeb
+    bl       strlen                   @ 02031704 bbb4ffeb
     cmp      r0, #0                   @ 02031708 000050e3
     bne      loc_02031734             @ 0203170C 0800001a
     add      r0, r6, #0x19c           @ 02031710 670f86e2
@@ -6431,7 +6431,7 @@ loc_02031B78:
 @ ======================================================================
 @ sub_02031C3C  [arm]  addr=0x02031C3C size=0x88  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02031CC4, strlen_0201E9F8, strlen_0201EC70, thunk_02032B84
+@   - Calls: sub_02031CC4, strlen, strlen_0201EC70, thunk_02032B84
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_02031C3C:
@@ -6444,13 +6444,13 @@ sub_02031C3C:
     ldr      r5, [pc, #0x94]          @ 02031C50 94509fe5 | ptr 0x0214C280
     ldr      r7, [r5]                 @ 02031C54 007095e5
     mov      r0, r7                   @ 02031C58 0700a0e1
-    bl       strlen_0201E9F8          @ 02031C5C 65b3ffeb
+    bl       strlen                   @ 02031C5C 65b3ffeb
     cmp      r6, r0                   @ 02031C60 000056e1
     bls      sub_02031CC4             @ 02031C64 1600009a
     ldr      r6, [r5]                 @ 02031C68 006095e5
     ldr      r5, [r4, #0x7c]          @ 02031C6C 7c5094e5
     mov      r0, r6                   @ 02031C70 0600a0e1
-    bl       strlen_0201E9F8          @ 02031C74 5fb3ffeb
+    bl       strlen                   @ 02031C74 5fb3ffeb
     mov      r2, r0                   @ 02031C78 0020a0e1
     mov      r0, r5                   @ 02031C7C 0500a0e1
     mov      r1, r6                   @ 02031C80 0610a0e1
@@ -6458,7 +6458,7 @@ sub_02031C3C:
     cmp      r0, #0                   @ 02031C88 000050e3
     bne      sub_02031CC4             @ 02031C8C 0c00001a
     mov      r0, r7                   @ 02031C90 0700a0e1
-    bl       strlen_0201E9F8          @ 02031C94 57b3ffeb
+    bl       strlen                   @ 02031C94 57b3ffeb
     mov      r1, r0                   @ 02031C98 0010a0e1
     mov      r0, r4                   @ 02031C9C 0400a0e1
     add      r1, r5, r1               @ 02031CA0 011085e0
@@ -6516,7 +6516,7 @@ loc_02031D10:
 @ ======================================================================
 @ sub_02031D20  [arm]  addr=0x02031D20 size=0x28  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02024174
+@   - Calls: divmod_u32
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02031D20:
@@ -6527,7 +6527,7 @@ sub_02031D20:
     bne      loc_02031D10             @ 02031D2C f7ffff1a
 loc_02031D30:
     mov      r0, ip                   @ 02031D30 0c00a0e1
-    bl       sub_02024174             @ 02031D34 0ec9ffeb
+    bl       divmod_u32               @ 02031D34 0ec9ffeb
     mov      r0, r1                   @ 02031D38 0100a0e1
     pop      {r3, pc}                 @ 02031D3C 0880bde8
     .word    0x0211BD08          @ 02031D40

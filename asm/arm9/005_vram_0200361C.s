@@ -6117,7 +6117,7 @@ sub_0200747C:
     mov      r2, #6                   @ 02007488 0620a0e3
     bx       ip                       @ 0200748C 1cff2fe1
     .word    0x02FFFCF4          @ 02007490
-    .word    0x02008100          @ 02007494 | func pointer -> sub_02008100
+    .word    0x02008100          @ 02007494 | func pointer -> mi_cpu_copy8
 
 @ ======================================================================
 @ sub_02007498  [arm]  addr=0x02007498 size=0x80  category=unknown
@@ -7226,12 +7226,12 @@ sub_02007F74:
     bx       lr                       @ 02007F84 1eff2fe1
 
 @ ======================================================================
-@ sub_02007F88  [arm]  addr=0x02007F88 size=0x60  category=unknown
+@ mi_cpu_fill8  [arm]  addr=0x02007F88 size=0x60  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_02007FFC
 @   - Called from 219 known site(s)
 @ ======================================================================
-sub_02007F88:
+mi_cpu_fill8:
     .arm
     cmp      r2, #0                   @ 02007F88 000052e3
     bxeq     lr                       @ 02007F8C 1eff2f01
@@ -7378,12 +7378,12 @@ sub_020080E4:
     bx       lr                       @ 020080FC 1eff2fe1
 
 @ ======================================================================
-@ sub_02008100  [arm]  addr=0x02008100 size=0x78  category=unknown
+@ mi_cpu_copy8  [arm]  addr=0x02008100 size=0x78  category=unknown
 @   - Contains a loop
 @   - Calls: sub_02008178
 @   - Called from 140 known site(s)
 @ ======================================================================
-sub_02008100:
+mi_cpu_copy8:
     .arm
     cmp      r2, #0                   @ 02008100 000052e3
     bxeq     lr                       @ 02008104 1eff2f01

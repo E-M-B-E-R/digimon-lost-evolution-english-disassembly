@@ -382,7 +382,7 @@ loc_020273AC:
 @ ======================================================================
 @ sub_020273B8  [arm]  addr=0x020273B8 size=0x108  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02026B84, sub_02026ABC, thunk_02026890, sub_02026D30, sub_02008100, sub_02007F88, cache_mpu_02006138, sub_02026BAC
+@   - Calls: sub_02026B84, sub_02026ABC, thunk_02026890, sub_02026D30, mi_cpu_copy8, mi_cpu_fill8, cache_mpu_02006138, sub_02026BAC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020273B8:
@@ -436,11 +436,11 @@ loc_02027424:
     add      r0, r5, #0x3c            @ 0202746C 3c0085e2
     mov      r2, r6                   @ 02027470 0620a0e1
     add      r1, r0, r1, lsl #2       @ 02027474 011180e0
-    bl       sub_02008100             @ 02027478 2083ffeb
+    bl       mi_cpu_copy8             @ 02027478 2083ffeb
     mov      r2, r6                   @ 0202747C 0620a0e1
     add      r0, r5, #0x3c            @ 02027480 3c0085e2
     mov      r1, #0                   @ 02027484 0010a0e3
-    bl       sub_02007F88             @ 02027488 be82ffeb
+    bl       mi_cpu_fill8             @ 02027488 be82ffeb
     mov      r0, r5                   @ 0202748C 0500a0e1
     add      r1, r4, #0x3c            @ 02027490 3c1084e2
     bl       cache_mpu_02006138       @ 02027494 277bffeb
@@ -1913,12 +1913,12 @@ loc_0202838C:
     .word    0x00005544          @ 02028430
 
 @ ======================================================================
-@ sub_02028434  [arm]  addr=0x02028434 size=0x84  category=unknown
+@ heap_alloc_front  [arm]  addr=0x02028434 size=0x84  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_020284B8
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_02028434:
+heap_alloc_front:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 02028434 f8432de9
     ldrh     r4, [r0, #0x36]          @ 02028438 b643d0e1
@@ -1978,12 +1978,12 @@ loc_020284C4:
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 020284E4 f883bde8
 
 @ ======================================================================
-@ sub_020284E8  [arm]  addr=0x020284E8 size=0x80  category=unknown
+@ heap_alloc_back  [arm]  addr=0x020284E8 size=0x80  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_02028568
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_020284E8:
+heap_alloc_back:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 020284E8 f8432de9
     ldrh     r4, [r0, #0x36]          @ 020284EC b643d0e1
@@ -2151,12 +2151,12 @@ loc_020286B8:
     .word    0x02028178          @ 020286C8 | func pointer -> sub_02028178
 
 @ ======================================================================
-@ sub_020286CC  [arm]  addr=0x020286CC size=0x24  category=unknown
+@ heap_alloc  [arm]  addr=0x020286CC size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020286F0, sub_02028434
+@   - Calls: sub_020286F0, heap_alloc_front
 @   - Called from 95 known site(s)
 @ ======================================================================
-sub_020286CC:
+heap_alloc:
     .arm
     push     {r3, lr}                 @ 020286CC 08402de9
     cmp      r1, #0                   @ 020286D0 000051e3
@@ -2165,28 +2165,28 @@ sub_020286CC:
     cmp      r2, #0                   @ 020286DC 000052e3
     bic      r1, r1, #3               @ 020286E0 0310c1e3
     blt      sub_020286F0             @ 020286E4 010000ba
-    bl       sub_02028434             @ 020286E8 51ffffeb
+    bl       heap_alloc_front         @ 020286E8 51ffffeb
     pop      {r3, pc}                 @ 020286EC 0880bde8
 
 @ ======================================================================
 @ sub_020286F0  [arm]  addr=0x020286F0 size=0xC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020284E8
+@   - Calls: heap_alloc_back
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020286F0:
     .arm
     rsb      r2, r2, #0               @ 020286F0 002062e2
-    bl       sub_020284E8             @ 020286F4 7bffffeb
+    bl       heap_alloc_back          @ 020286F4 7bffffeb
     pop      {r3, pc}                 @ 020286F8 0880bde8
 
 @ ======================================================================
-@ sub_020286FC  [arm]  addr=0x020286FC size=0x3C  category=unknown
+@ heap_free  [arm]  addr=0x020286FC size=0x3C  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_02028190, sub_020281BC, sub_02028598
 @   - Called from 121 known site(s)
 @ ======================================================================
-sub_020286FC:
+heap_free:
     .arm
     push     {r3, r4, r5, lr}         @ 020286FC 38402de9
     sub      sp, sp, #8               @ 02028700 08d04de2

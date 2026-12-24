@@ -2080,7 +2080,7 @@ format_0203F574:
 @ ======================================================================
 @ sub_0203F5C0  [arm]  addr=0x0203F5C0 size=0xFC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02033BF8, strlen_0201E9F8, sub_0203F5C0
+@   - Calls: sub_02033BF8, strlen, sub_0203F5C0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0203F5C0:
@@ -2092,17 +2092,17 @@ sub_0203F5C0:
     mov      r7, r0                   @ 0203F5D0 0070a0e1
     ldr      sl, [r7]                 @ 0203F5D4 00a097e5
     mov      r0, sl                   @ 0203F5D8 0a00a0e1
-    bl       strlen_0201E9F8          @ 0203F5DC 057dffeb
+    bl       strlen                   @ 0203F5DC 057dffeb
     umull    r1, r2, r0, r6           @ 0203F5E0 901682e0
     lsr      r2, r2, #1               @ 0203F5E4 a220a0e1
     umull    r1, r2, r5, r2           @ 0203F5E8 951282e0
     subs     r2, r0, r1               @ 0203F5EC 012050e0
     mov      r0, sl                   @ 0203F5F0 0a00a0e1
     beq      loc_0203F62C             @ 0203F5F4 0c00000a
-    bl       strlen_0201E9F8          @ 0203F5F8 fe7cffeb
+    bl       strlen                   @ 0203F5F8 fe7cffeb
     mov      r4, r0                   @ 0203F5FC 0040a0e1
     mov      r0, sl                   @ 0203F600 0a00a0e1
-    bl       strlen_0201E9F8          @ 0203F604 fb7cffeb
+    bl       strlen                   @ 0203F604 fb7cffeb
     lsl      r1, r0, #2               @ 0203F608 0011a0e1
     umull    r0, r2, r1, r6           @ 0203F60C 910682e0
     umull    r0, r1, r4, r6           @ 0203F610 940681e0
@@ -2113,24 +2113,24 @@ sub_0203F5C0:
     add      r4, r0, r2, lsr #1       @ 0203F624 a24080e0
     b        loc_0203F63C             @ 0203F628 030000ea
 loc_0203F62C:
-    bl       strlen_0201E9F8          @ 0203F62C f17cffeb
+    bl       strlen                   @ 0203F62C f17cffeb
     lsl      r1, r0, #2               @ 0203F630 0011a0e1
     umull    r0, r4, r1, r6           @ 0203F634 910684e0
     lsr      r4, r4, #1               @ 0203F638 a440a0e1
 loc_0203F63C:
     ldr      sl, [r7, #4]             @ 0203F63C 04a097e5
     mov      r0, sl                   @ 0203F640 0a00a0e1
-    bl       strlen_0201E9F8          @ 0203F644 eb7cffeb
+    bl       strlen                   @ 0203F644 eb7cffeb
     umull    r1, r2, r0, r6           @ 0203F648 901682e0
     lsr      r2, r2, #1               @ 0203F64C a220a0e1
     umull    r1, r2, r5, r2           @ 0203F650 951282e0
     subs     r2, r0, r1               @ 0203F654 012050e0
     mov      r0, sl                   @ 0203F658 0a00a0e1
     beq      loc_0203F694             @ 0203F65C 0c00000a
-    bl       strlen_0201E9F8          @ 0203F660 e47cffeb
+    bl       strlen                   @ 0203F660 e47cffeb
     mov      r7, r0                   @ 0203F664 0070a0e1
     mov      r0, sl                   @ 0203F668 0a00a0e1
-    bl       strlen_0201E9F8          @ 0203F66C e17cffeb
+    bl       strlen                   @ 0203F66C e17cffeb
     lsl      r1, r0, #2               @ 0203F670 0011a0e1
     umull    r0, r2, r1, r6           @ 0203F674 910682e0
     umull    r0, r1, r7, r6           @ 0203F678 970681e0
@@ -2141,7 +2141,7 @@ loc_0203F63C:
     add      r2, r0, r2, lsr #1       @ 0203F68C a22080e0
     b        loc_0203F6A4             @ 0203F690 030000ea
 loc_0203F694:
-    bl       strlen_0201E9F8          @ 0203F694 d77cffeb
+    bl       strlen                   @ 0203F694 d77cffeb
     lsl      r1, r0, #2               @ 0203F698 0011a0e1
     umull    r0, r2, r1, r6           @ 0203F69C 910682e0
     lsr      r2, r2, #1               @ 0203F6A0 a220a0e1
@@ -2156,7 +2156,7 @@ loc_0203F6A4:
 @ ======================================================================
 @ sub_0203F6BC  [arm]  addr=0x0203F6BC size=0x80  category=unknown
 @   - References strings: "gpiSaveKeysToBuffer: buffer Out of memor" | "Out of memory."
-@   - Calls: strlen_0201E9F8, sub_02035FB4, sub_02035E3C, sub_02044AEC, sub_02004F4C, sub_0203F894
+@   - Calls: strlen, sub_02035FB4, sub_02035E3C, sub_02044AEC, sub_02004F4C, sub_0203F894
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0203F6BC:
@@ -2164,7 +2164,7 @@ sub_0203F6BC:
     add      r5, sp, #0xc             @ 0203F6BC 0c508de2
     mov      r0, r5                   @ 0203F6C0 0500a0e1
     mov      r4, #3                   @ 0203F6C4 0340a0e3
-    bl       strlen_0201E9F8          @ 0203F6C8 ca7cffeb
+    bl       strlen                   @ 0203F6C8 ca7cffeb
     add      r0, r8, r0               @ 0203F6CC 000088e0
     add      r0, r0, #1               @ 0203F6D0 010080e2
     bl       sub_02035FB4             @ 0203F6D4 36daffeb
@@ -2198,7 +2198,7 @@ loc_0203F718:
 @ ======================================================================
 @ sub_0203F73C  [arm]  addr=0x0203F73C size=0x158  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02033BF8, memcpy_0201EB2C, strlen_0201E9F8, sub_02035C48, sub_0203F73C
+@   - Calls: sub_02033BF8, memcpy_0201EB2C, strlen, sub_02035C48, sub_0203F73C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0203F73C:
@@ -2214,7 +2214,7 @@ sub_0203F73C:
     ldr      r6, [r8]                 @ 0203F75C 006098e5
     add      r7, r7, #1               @ 0203F760 017087e2
     mov      r0, r6                   @ 0203F764 0600a0e1
-    bl       strlen_0201E9F8          @ 0203F768 a27cffeb
+    bl       strlen                   @ 0203F768 a27cffeb
     mov      r2, r0                   @ 0203F76C 0020a0e1
     mov      r0, r6                   @ 0203F770 0600a0e1
     mov      r1, r7                   @ 0203F774 0710a0e1
@@ -2222,17 +2222,17 @@ sub_0203F73C:
     bl       sub_02035C48             @ 0203F77C 31d9ffeb
     ldr      sb, [r8]                 @ 0203F780 009098e5
     mov      r0, sb                   @ 0203F784 0900a0e1
-    bl       strlen_0201E9F8          @ 0203F788 9a7cffeb
+    bl       strlen                   @ 0203F788 9a7cffeb
     umull    r1, r2, r0, r5           @ 0203F78C 901582e0
     lsr      r2, r2, #1               @ 0203F790 a220a0e1
     umull    r1, r2, r4, r2           @ 0203F794 941282e0
     subs     r2, r0, r1               @ 0203F798 012050e0
     mov      r0, sb                   @ 0203F79C 0900a0e1
     beq      loc_0203F7DC             @ 0203F7A0 0d00000a
-    bl       strlen_0201E9F8          @ 0203F7A4 937cffeb
+    bl       strlen                   @ 0203F7A4 937cffeb
     mov      r6, r0                   @ 0203F7A8 0060a0e1
     mov      r0, sb                   @ 0203F7AC 0900a0e1
-    bl       strlen_0201E9F8          @ 0203F7B0 907cffeb
+    bl       strlen                   @ 0203F7B0 907cffeb
     lsl      r1, r0, #2               @ 0203F7B4 0011a0e1
     umull    r0, r2, r1, r5           @ 0203F7B8 910582e0
     umull    r0, r1, r6, r5           @ 0203F7BC 960581e0
@@ -2244,7 +2244,7 @@ sub_0203F73C:
     add      r7, r7, r0               @ 0203F7D4 007087e0
     b        loc_0203F7EC             @ 0203F7D8 030000ea
 loc_0203F7DC:
-    bl       strlen_0201E9F8          @ 0203F7DC 857cffeb
+    bl       strlen                   @ 0203F7DC 857cffeb
     lsl      r1, r0, #2               @ 0203F7E0 0011a0e1
     umull    r0, r2, r1, r5           @ 0203F7E4 910582e0
     add      r7, r7, r2, lsr #1       @ 0203F7E8 a27087e0
@@ -2255,7 +2255,7 @@ loc_0203F7EC:
     ldr      r6, [r8, #4]             @ 0203F7F8 046098e5
     add      r7, r7, #1               @ 0203F7FC 017087e2
     mov      r0, r6                   @ 0203F800 0600a0e1
-    bl       strlen_0201E9F8          @ 0203F804 7b7cffeb
+    bl       strlen                   @ 0203F804 7b7cffeb
     mov      r2, r0                   @ 0203F808 0020a0e1
     mov      r0, r6                   @ 0203F80C 0600a0e1
     mov      r1, r7                   @ 0203F810 0710a0e1
@@ -2263,17 +2263,17 @@ loc_0203F7EC:
     bl       sub_02035C48             @ 0203F818 0ad9ffeb
     ldr      r8, [r8, #4]             @ 0203F81C 048098e5
     mov      r0, r8                   @ 0203F820 0800a0e1
-    bl       strlen_0201E9F8          @ 0203F824 737cffeb
+    bl       strlen                   @ 0203F824 737cffeb
     umull    r1, r2, r0, r5           @ 0203F828 901582e0
     lsr      r2, r2, #1               @ 0203F82C a220a0e1
     umull    r1, r2, r4, r2           @ 0203F830 941282e0
     subs     r2, r0, r1               @ 0203F834 012050e0
     mov      r0, r8                   @ 0203F838 0800a0e1
     beq      loc_0203F878             @ 0203F83C 0d00000a
-    bl       strlen_0201E9F8          @ 0203F840 6c7cffeb
+    bl       strlen                   @ 0203F840 6c7cffeb
     mov      r6, r0                   @ 0203F844 0060a0e1
     mov      r0, r8                   @ 0203F848 0800a0e1
-    bl       strlen_0201E9F8          @ 0203F84C 697cffeb
+    bl       strlen                   @ 0203F84C 697cffeb
     lsl      r1, r0, #2               @ 0203F850 0011a0e1
     umull    r0, r2, r1, r5           @ 0203F854 910582e0
     umull    r0, r1, r6, r5           @ 0203F858 960581e0
@@ -2285,7 +2285,7 @@ loc_0203F7EC:
     add      r7, r7, r0               @ 0203F870 007087e0
     b        loc_0203F888             @ 0203F874 030000ea
 loc_0203F878:
-    bl       strlen_0201E9F8          @ 0203F878 5e7cffeb
+    bl       strlen                   @ 0203F878 5e7cffeb
     lsl      r1, r0, #2               @ 0203F87C 0011a0e1
     umull    r0, r2, r1, r5           @ 0203F880 910582e0
     add      r7, r7, r2, lsr #1       @ 0203F884 a27087e0
@@ -3006,7 +3006,7 @@ sub_020401D0:
 @ ======================================================================
 @ format_02040208  [arm]  addr=0x02040208 size=0x240  category=format
 @   - References strings: "\final\" | "\auth\" | "\pid\"
-@   - Calls: wifi_net_02036F94, memcpy_0201ECDC, strlen_0201EC70, sub_020447D0, sub_020201C0, sub_02004F4C, strlen_0201E9F8, sub_02035298 ...
+@   - Calls: wifi_net_02036F94, memcpy_0201ECDC, strlen_0201EC70, sub_020447D0, sub_020201C0, sub_02004F4C, strlen, sub_02035298 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02040208:
@@ -3094,7 +3094,7 @@ format_02040208:
     add      r2, r2, #0x100           @ 02040348 012c82e2
     bl       sub_02004F4C             @ 0204034C fe12ffeb
     mov      r0, r7                   @ 02040350 0700a0e1
-    bl       strlen_0201E9F8          @ 02040354 a779ffeb
+    bl       strlen                   @ 02040354 a779ffeb
     add      r6, sp, #0x10            @ 02040358 10608de2
     mov      r1, r0                   @ 0204035C 0010a0e1
     mov      r0, r7                   @ 02040360 0700a0e1
@@ -4026,7 +4026,7 @@ loc_02040E5C:
 @ ======================================================================
 @ sub_02040E7C  [arm]  addr=0x02040E7C size=0x16C  category=unknown
 @   - References strings: "\len\" | "\msg\\n"
-@   - Calls: strlen_0201E9F8, sub_0203B09C, sub_0203B0CC, sub_0203AFF8, sub_0203AF7C, sub_02033C24, timer_02035804
+@   - Calls: strlen, sub_0203B09C, sub_0203B0CC, sub_0203AFF8, sub_0203AF7C, sub_02033C24, timer_02035804
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02040E7C:
@@ -4045,7 +4045,7 @@ sub_02040E7C:
     moveq    r0, #3                   @ 02040EA8 0300a003
     popeq    {r4, r5, r6, r7, r8, sb, sl, pc} @ 02040EAC f087bd08
     mov      r0, sb                   @ 02040EB0 0900a0e1
-    bl       strlen_0201E9F8          @ 02040EB4 cf76ffeb
+    bl       strlen                   @ 02040EB4 cf76ffeb
     add      r7, sp, #0               @ 02040EB8 00708de2
     mov      r6, #0                   @ 02040EBC 0060a0e3
     mov      r8, r0                   @ 02040EC0 0080a0e1
@@ -4159,7 +4159,7 @@ format_02040FE8:
 @ ======================================================================
 @ format_02041048  [arm]  addr=0x02041048 size=0xD8  category=format
 @   - References strings: "\len\%d\msg\\n"
-@   - Calls: strlen_0201E9F8, sub_02004F4C, wifi_net_0203B380, wifi_net_0203B27C, thunk_0203B274, timer_02035804
+@   - Calls: strlen, sub_02004F4C, wifi_net_0203B380, wifi_net_0203B27C, thunk_0203B274, timer_02035804
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02041048:
@@ -4178,7 +4178,7 @@ format_02041048:
     cmn      r5, #1                   @ 02041074 010075e3
     bne      loc_02041088             @ 02041078 0200001a
     mov      r0, r6                   @ 0204107C 0600a0e1
-    bl       strlen_0201E9F8          @ 02041080 5c76ffeb
+    bl       strlen                   @ 02041080 5c76ffeb
     mov      r5, r0                   @ 02041084 0050a0e1
 loc_02041088:
     add      r4, sp, #0               @ 02041088 00408de2
