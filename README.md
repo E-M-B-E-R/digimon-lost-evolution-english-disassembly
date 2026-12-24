@@ -37,11 +37,18 @@ addresses, so a file is only "mostly" its category.
 `tools/export_symbols.py` with GhidraMCP serving the program (it merges into the file),
 then `make asm verify`: `organize.py` uses these names in the listings and `INDEX.txt`.
 
-## Usage
+## Quick start
+You need your own copy of the (English-patched) ROM: game code `BLEJ`, SHA-1
+`085f670ee12c7c20c06ba7930958f96d4b590690` (also in `rom.sha1`). It is never committed.
 ```
-make setup   # venv with capstone
-make         # extract, disassemble, verify, rebuild ROM and check SHA-1
+cp /path/to/your.rom "Digimon Story - Lost Evolution Patched.nds"   # or: make ROM=/path/to/rom.nds ...
+make setup     # venv with capstone + keystone
+make           # extract, disassemble, verify the listings, rebuild the ROM and check SHA-1
+make build     # reassemble asm/ + src/ hooks + data/*.txt  ->  build/asm_rom.nds
 ```
+Typical hacking loop: edit `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or
+`src/*.s` (new code), run `make build`, boot `build/asm_rom.nds` in an emulator.
+`make build` with no edits reproduces the original ROM (SHA-1 above).
 
 ## Building a ROM from the asm
 `make build` reassembles `asm/` into `build/asm_rom.nds` (an unmodified tree gives a
