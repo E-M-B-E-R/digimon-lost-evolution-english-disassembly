@@ -69,7 +69,19 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 `src/*.s` (`@free` / `@org` blocks, see `docs/hooks.md`) is assembled by `make build`; new
 routines go into the zero-filled ranges of `src/freespace.txt`.
 
+- `@hook <addr>` patches one ARM instruction with a trampoline into your code.
+- `@replace <Name> <addr> <size>` replaces a whole function (it moves to free space if it grows).
+- `python tools/extract_func.py <module> <Name>` turns an existing function into an editable,
+  verified `src/funcs/<Name>.s` (the wild-encounter and reward functions are already extracted).
+
 ## Notes / next steps
+Next steps for ROM hacking:
+1. Boot-test the free-space ranges in an emulator (unverified).
+2. Extract and verify more functions (`EncounterStructInit` failed; battle/enemy-unit code is untraced).
+3. Find tamer teams and the enemy-id to battle-unit code (overlays 0/2).
+4. Text-based data exports for species stats and other tables.
+5. Automatic relocation of `bl`/literal pools so more functions can grow safely.
+
 Local labels are `loc_XXXXXXXX`; refining names, functions, splitting the ARM9 by
 module and building with a real ARM toolchain are future work. The first 0x800 bytes of
 ARM9 are the secure-area header, not code.
