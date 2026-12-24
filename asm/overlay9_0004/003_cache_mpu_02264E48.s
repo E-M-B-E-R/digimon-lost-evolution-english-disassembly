@@ -5,14 +5,14 @@
 @ ======================================================================
 @ sub_02264E48  [arm]  addr=0x02264E48 size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02264EE4
+@   - Calls: ov4_decrypt_code_blocks
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02264E48:
     .arm
     stmdb    sp!, {lr}                @ 02264E48 00402de9
     add      r0, pc, #4               @ 02264E4C 04008fe2
-    bl       sub_02264EE4             @ 02264E50 230000eb
+    bl       ov4_decrypt_code_blocks  @ 02264E50 230000eb
     ldm      sp!, {pc}                @ 02264E54 0080bde8
     .word    0x02266168          @ 02264E58
     .word    0x02267408          @ 02264E5C
@@ -26,11 +26,11 @@ sub_02264E48:
     .word    0x00000000          @ 02264E7C
 
 @ ======================================================================
-@ sub_02264E80  [arm]  addr=0x02264E80 size=0xC  category=unknown
+@ cache_invalidate_range  [arm]  addr=0x02264E80 size=0xC  category=unknown
 @   - General logic (not yet identified)
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_02264E80:
+cache_invalidate_range:
     .arm
     mov      ip, #0                   @ 02264E80 00c0a0e3
     add      r1, r1, r0               @ 02264E84 001081e0
@@ -53,11 +53,11 @@ cache_mpu_02264E8C:
     bx       lr                       @ 02264EA4 1eff2fe1
 
 @ ======================================================================
-@ sub_02264EA8  [arm]  addr=0x02264EA8 size=0x3C  category=unknown
+@ ov4_classify_branch_word  [arm]  addr=0x02264EA8 size=0x3C  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_02264EA8:
+ov4_classify_branch_word:
     .arm
     lsr      r0, r0, #0x18            @ 02264EA8 200ca0e1
     and      r1, r0, #0xff            @ 02264EAC ff1000e2
@@ -77,11 +77,11 @@ loc_02264EDC:
     bx       lr                       @ 02264EE0 1eff2fe1
 
 @ ======================================================================
-@ sub_02264EE4  [arm]  addr=0x02264EE4 size=0x48  category=unknown
+@ ov4_decrypt_code_blocks  [arm]  addr=0x02264EE4 size=0x48  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 5 known site(s)
 @ ======================================================================
-sub_02264EE4:
+ov4_decrypt_code_blocks:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, lr} @ 02264EE4 f0472de9
     movs     sb, r0                   @ 02264EE8 0090b0e1
@@ -106,13 +106,13 @@ loc_02264EFC:
 @ ======================================================================
 @ sub_02264F2C  [arm]  addr=0x02264F2C size=0x1B4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02264EA8, sub_02264F2C, sub_02264E80
+@   - Calls: ov4_classify_branch_word, sub_02264F2C, cache_invalidate_range
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02264F2C:
     .arm
     ldr      r0, [r8]                 @ 02264F2C 000098e5
-    bl       sub_02264EA8             @ 02264F30 dcffffeb
+    bl       ov4_classify_branch_word @ 02264F30 dcffffeb
     cmp      r0, #1                   @ 02264F34 010050e3
     beq      loc_02264F4C             @ 02264F38 0300000a
     cmp      r0, #2                   @ 02264F3C 020050e3
@@ -147,7 +147,7 @@ loc_02264F9C:
     ldr      r0, [sb]                 @ 02264F9C 000099e5
     mov      r1, r4                   @ 02264FA0 0410a0e1
     sub      r0, r0, #0x1500          @ 02264FA4 150c40e2
-    bl       sub_02264E80             @ 02264FA8 b4ffffeb
+    bl       cache_invalidate_range   @ 02264FA8 b4ffffeb
     ldr      r1, [sb, #8]!            @ 02264FAC 0810b9e5
     cmp      r1, #0                   @ 02264FB0 000051e3
     bne      loc_02264EFC             @ 02264FB4 d0ffff1a
@@ -229,14 +229,14 @@ loc_02264F9C:
 @ ======================================================================
 @ sub_022650E0  [arm]  addr=0x022650E0 size=0x6FC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02264EE4
+@   - Calls: ov4_decrypt_code_blocks
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_022650E0:
     .arm
     stmdb    sp!, {lr}                @ 022650E0 00402de9
     add      r0, pc, #4               @ 022650E4 04008fe2
-    bl       sub_02264EE4             @ 022650E8 7dffffeb
+    bl       ov4_decrypt_code_blocks  @ 022650E8 7dffffeb
     ldm      sp!, {pc}                @ 022650EC 0080bde8
     .word    0x02266550          @ 022650F0
     .word    0x0226742C          @ 022650F4

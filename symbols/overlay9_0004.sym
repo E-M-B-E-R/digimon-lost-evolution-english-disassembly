@@ -1,0 +1,3 @@
+02264e80 cache_invalidate_range
+02264ea8 ov4_classify_branch_word
+02264ee4 ov4_decrypt_code_blocks

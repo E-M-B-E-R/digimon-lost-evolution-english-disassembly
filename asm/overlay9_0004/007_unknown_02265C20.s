@@ -145,14 +145,14 @@ thunk_02265D14:
 @ ======================================================================
 @ sub_02265E08  [arm]  addr=0x02265E08 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02264EE4
+@   - Calls: ov4_decrypt_code_blocks
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02265E08:
     .arm
     stmdb    sp!, {lr}                @ 02265E08 00402de9
     add      r0, pc, #4               @ 02265E0C 04008fe2
-    bl       sub_02264EE4             @ 02265E10 33fcffeb
+    bl       ov4_decrypt_code_blocks  @ 02265E10 33fcffeb
     ldm      sp!, {pc}                @ 02265E14 0080bde8
     .word    0x02266F38          @ 02265E18
     .word    0x02267424          @ 02265E1C
