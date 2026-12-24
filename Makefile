@@ -6,7 +6,7 @@ OUT     := build/rebuilt.nds
 all: extract asm verify rom check
 
 setup:
-	python3 -m venv .venv && .venv/bin/pip install -q capstone
+	python3 -m venv .venv && .venv/bin/pip install -q capstone keystone-engine
 
 extract:
 	python3 tools/nds.py extract "$(ROM)" extracted

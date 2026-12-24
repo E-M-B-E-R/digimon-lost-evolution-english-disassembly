@@ -36,3 +36,11 @@ the code-patching path on your emulator before applying real patches.
 
 `python tools/tables.py species` prints the species table as TSV with names.
 Encoders exist for species, stage and messages so patches can edit by field and write back.
+
+## Findings so far (for patch writers)
+- Save-data struct pointer lives in a global read by `get_player_name_ptr`; Bits are a `u32` at save+0x414
+  (add function ARM9 `0x020AD83C`, cap 999,999), Tamer Points a `u32` at save+0x418 (`0x020AD8E8`).
+  Script ops 122/123 add to them; the quest reward routine `0x020D627C` pays both.
+- `patches/10_double_bits.py` (enabled) rewrites `0x020AD83C` in place to double positive amounts.
+- Equipment shows "EXP Bonus +N%" / "Bit Bonus +N%" text (MESPAK04 page 26), so battle rewards apply
+  percentage bonuses in code that has not been located yet (probably overlay 2, the battle overlay).
