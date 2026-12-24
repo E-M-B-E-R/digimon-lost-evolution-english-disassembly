@@ -12,6 +12,8 @@ place your own copy in the repo root (SHA-1 in `rom.sha1`).
 - `tools/organize.py` – splits the listing into functions, classifies and names them
   (hardware registers via constant tracking, BIOS SWIs, CP15, strings, thunk/memcpy/strlen
   shapes, call-graph propagation) and writes chunk files with explanatory comments.
+- `tools/pak.py` – unpacks the game's `2.01` PAK archives (LZSS) into
+  `extracted/pak/` (`make pak`); formats are described in `docs/data_formats.md`.
 - `tools/verify_asm.py` – proves the chunked listings are lossless.
 - `asm/<module>/` – one directory per binary (`arm9` @0x02000000, `arm7` @0x02380000,
   `overlay9_0000..0005`; overlays 0–2 share RAM base 0x0223BC00, 3–5 share 0x02264100).

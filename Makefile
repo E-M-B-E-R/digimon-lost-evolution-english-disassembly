@@ -2,7 +2,7 @@ ROM     ?= Digimon Story - Lost Evolution Patched.nds
 PY      ?= .venv/bin/python
 OUT     := build/rebuilt.nds
 
-.PHONY: all setup extract asm verify rom check clean
+.PHONY: all setup extract asm verify rom check clean pak
 all: extract asm verify rom check
 
 setup:
@@ -16,6 +16,10 @@ asm: extract
 
 verify:
 	$(PY) tools/verify_asm.py extracted asm
+
+# Unpack every PAK archive (LZSS) into extracted/pak/<name>/NNNN.<ext>
+pak:
+	python3 tools/pak.py extract-all extracted/data extracted/pak
 
 # Rebuild the ROM from the extracted components and compare with the original
 rom:
