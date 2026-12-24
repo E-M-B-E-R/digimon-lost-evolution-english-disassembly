@@ -31,11 +31,11 @@ sub_0223BC00:
     .word    0x0225F900          @ 0223BC48
 
 @ ======================================================================
-@ sub_0223BC4C  [arm]  addr=0x0223BC4C size=0x24  category=unknown
+@ battle_draw_hp_text_a  [arm]  addr=0x0223BC4C size=0x24  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 10 known site(s)
 @ ======================================================================
-sub_0223BC4C:
+battle_draw_hp_text_a:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 0223BC4C f8432de9
     ldr      r4, [pc, #0x1ac]         @ 0223BC50 ac419fe5
@@ -496,12 +496,12 @@ sub_0223C19C:
     .word    0x0225F900          @ 0223C1CC
 
 @ ======================================================================
-@ sub_0223C1D0  [arm]  addr=0x0223C1D0 size=0x160  category=unknown
+@ battle_draw_hp_text_b  [arm]  addr=0x0223C1D0 size=0x160  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_0223C330
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_0223C1D0:
+battle_draw_hp_text_b:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0223C1D0 f84f2de9
     sub      sp, sp, #0x38            @ 0223C1D4 38d04de2
@@ -4187,12 +4187,12 @@ sub_0223F138:
     pop      {r3, r4, r5, r6, pc}     @ 0223F184 7880bde8
 
 @ ======================================================================
-@ sub_0223F188  [arm]  addr=0x0223F188 size=0x114  category=unknown
+@ battle_load_effect_data  [arm]  addr=0x0223F188 size=0x114  category=unknown
 @   - References strings: "BTLEFF.BIN" | "BTLEFFPK.PAK"
 @   - Calls: sub_0224F7F0, sub_0224550C, sub_02248078, sub_02242860, sub_0223CCDC, sub_02245D28, sub_0223BFF8, sub_0224CC5C ...
 @   - Called from 2 known site(s)
 @ ======================================================================
-sub_0223F188:
+battle_load_effect_data:
     .arm
     push     {r3, r4, r5, r6, lr}     @ 0223F188 78402de9
     sub      sp, sp, #0x14            @ 0223F18C 14d04de2
@@ -4336,7 +4336,7 @@ sub_0223F32C:
     ldmib    r1, {r0, r1}             @ 0223F364 030091e9
     bl       #0x208dd30               @ 0223F368 703af9eb
     bl       sub_0208ED34             @ 0223F36C 703ef9eb
-    bl       sub_0223C1D0             @ 0223F370 96f3ffeb
+    bl       battle_draw_hp_text_b    @ 0223F370 96f3ffeb
     bl       sub_0224CF68             @ 0223F374 fb3600eb
     bl       memcpy_022442BC          @ 0223F378 cf1300eb
     bl       sub_02246F2C             @ 0223F37C ea1e00eb
@@ -9318,13 +9318,13 @@ loc_02242FFC:
     .word    0x0225F900          @ 0224303C
 
 @ ======================================================================
-@ sub_02243040  [arm]  addr=0x02243040 size=0x4D4  category=unknown
+@ battle_draw_stat_pair  [arm]  addr=0x02243040 size=0x4D4  category=unknown
 @   - References strings: "%4d %4d"
 @   - Uses multiply instructions
 @   - Calls: sub_0223E8BC, sub_0223F0E0, sub_0223F138, sub_0223F09C
 @   - Called from 2 known site(s)
 @ ======================================================================
-sub_02243040:
+battle_draw_stat_pair:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 02243040 f8432de9
     sub      sp, sp, #0x38            @ 02243044 38d04de2
@@ -9787,7 +9787,7 @@ loc_02243678:
 @ sub_022436A8  [arm]  addr=0x022436A8 size=0x258  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_02242CCC, sub_02242DD4, sub_02242AF4, sub_02243040, sub_022436A8, sub_02243900
+@   - Calls: sub_02242CCC, sub_02242DD4, sub_02242AF4, battle_draw_stat_pair, sub_022436A8, sub_02243900
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_022436A8:
@@ -9887,7 +9887,7 @@ loc_022437AC:
     bl       sub_020CA8C8             @ 02243800 301cfaeb
     mov      r0, r4                   @ 02243804 0400a0e1
     bl       sub_02242AF4             @ 02243808 b9fcffeb
-    bl       sub_02243040             @ 0224380C 0bfeffeb
+    bl       battle_draw_stat_pair    @ 0224380C 0bfeffeb
 loc_02243810:
     add      r0, r4, #1               @ 02243810 010084e2
     lsl      r0, r0, #0x10            @ 02243814 0008a0e1

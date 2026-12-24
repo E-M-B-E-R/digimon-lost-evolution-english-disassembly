@@ -1,0 +1,5 @@
+0223bc4c battle_draw_hp_text_a
+0223c1d0 battle_draw_hp_text_b
+0223f188 battle_load_effect_data
+02243040 battle_draw_stat_pair
+0225065c battle_find_unit_index

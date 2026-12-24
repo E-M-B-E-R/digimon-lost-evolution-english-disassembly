@@ -5502,19 +5502,19 @@ sub_0225C5CC:
 @ ======================================================================
 @ sub_0225C5FC  [arm]  addr=0x0225C5FC size=0x3C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225C638
+@   - Calls: battle_find_unit_index, sub_0225C638
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225C5FC:
     .arm
     and      r0, r8, #0xff            @ 0225C5FC ff0008e2
     mov      r1, #1                   @ 0225C600 0110a0e3
-    bl       sub_0225065C             @ 0225C604 14d0ffeb
+    bl       battle_find_unit_index   @ 0225C604 14d0ffeb
     cmp      r0, #0                   @ 0225C608 000050e3
     blt      sub_0225C638             @ 0225C60C 090000ba
     and      r0, r8, #0xff            @ 0225C610 ff0008e2
     mov      r1, #1                   @ 0225C614 0110a0e3
-    bl       sub_0225065C             @ 0225C618 0fd0ffeb
+    bl       battle_find_unit_index   @ 0225C618 0fd0ffeb
     ldr      r1, [pc, #0x17c]         @ 0225C61C 7c119fe5
     mov      r2, #0x114               @ 0225C620 452fa0e3
     smlabb   r0, r0, r2, r1           @ 0225C624 801200e1
@@ -5526,7 +5526,7 @@ sub_0225C5FC:
 @ ======================================================================
 @ sub_0225C638  [arm]  addr=0x0225C638 size=0xAC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02250394, sub_0225C6E4, sub_0225065C, sub_0224513C, sub_022452A4, sub_02245350, sub_02247A28, sub_022427E8
+@   - Calls: sub_02250394, sub_0225C6E4, battle_find_unit_index, sub_0224513C, sub_022452A4, sub_02245350, sub_02247A28, sub_022427E8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225C638:
@@ -5551,7 +5551,7 @@ loc_0225C65C:
     ble      sub_0225C6E4             @ 0225C678 190000da
     and      r0, r8, #0xff            @ 0225C67C ff0008e2
     mov      r1, r4                   @ 0225C680 0410a0e1
-    bl       sub_0225065C             @ 0225C684 f4cfffeb
+    bl       battle_find_unit_index   @ 0225C684 f4cfffeb
     ldr      r1, [pc, #0x110]         @ 0225C688 10119fe5
     mov      r2, #0x114               @ 0225C68C 452fa0e3
     smlabb   r0, r0, r2, r1           @ 0225C690 801200e1
@@ -5570,7 +5570,7 @@ loc_0225C65C:
     bl       sub_02247A28             @ 0225C6C4 d7acffeb
     and      r0, r8, #0xff            @ 0225C6C8 ff0008e2
     mov      r1, r4                   @ 0225C6CC 0410a0e1
-    bl       sub_0225065C             @ 0225C6D0 e1cfffeb
+    bl       battle_find_unit_index   @ 0225C6D0 e1cfffeb
     bl       sub_022427E8             @ 0225C6D4 4398ffeb
     add      r0, r6, #1               @ 0225C6D8 010086e2
     lsl      r0, r0, #0x10            @ 0225C6DC 0008a0e1
@@ -5613,7 +5613,7 @@ loc_0225C71C:
 @ ======================================================================
 @ sub_0225C740  [arm]  addr=0x0225C740 size=0x34  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225C774, sub_0225065C, sub_0224513C
+@   - Calls: sub_0225C774, battle_find_unit_index, sub_0224513C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225C740:
@@ -5624,7 +5624,7 @@ sub_0225C740:
     ble      sub_0225C774             @ 0225C74C 080000da
     mov      r1, r6                   @ 0225C750 0610a0e1
     and      r0, r7, #0xff            @ 0225C754 ff0007e2
-    bl       sub_0225065C             @ 0225C758 bfcfffeb
+    bl       battle_find_unit_index   @ 0225C758 bfcfffeb
     smlabb   r0, r0, r8, r4           @ 0225C75C 804800e1
     ldrsb    r0, [r0, #0x6e]          @ 0225C760 de06d0e1
     mov      r1, r5                   @ 0225C764 0510a0e1
@@ -5694,7 +5694,7 @@ sub_0225C7D0:
 @ ======================================================================
 @ sub_0225C7F4  [arm]  addr=0x0225C7F4 size=0x110  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02247250, sub_0225065C, sub_0225C908, sub_02250EEC, sub_02243F54, sub_0225C904
+@   - Calls: sub_02247250, battle_find_unit_index, sub_0225C908, sub_02250EEC, sub_02243F54, sub_0225C904
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225C7F4:
@@ -5706,7 +5706,7 @@ sub_0225C7F4:
     bl       sub_02247250             @ 0225C804 91aaffeb
     and      r0, sb, #0xff            @ 0225C808 ff0009e2
     mov      r1, #1                   @ 0225C80C 0110a0e3
-    bl       sub_0225065C             @ 0225C810 91cfffeb
+    bl       battle_find_unit_index   @ 0225C810 91cfffeb
     cmp      r0, #0                   @ 0225C814 000050e3
     blt      sub_0225C908             @ 0225C818 3a0000ba
     ldr      r1, [pc, #0x148]         @ 0225C81C 48119fe5
@@ -5784,7 +5784,7 @@ sub_0225C904:
 @ ======================================================================
 @ sub_0225C908  [arm]  addr=0x0225C908 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225C7D0, sub_02247B9C, sub_0223BC4C, thunk_0224728C, sub_02244198
+@   - Calls: sub_0225C7D0, sub_02247B9C, battle_draw_hp_text_a, thunk_0224728C, sub_02244198
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225C908:
@@ -5795,7 +5795,7 @@ sub_0225C908:
     cmp      sb, #5                   @ 0225C914 050059e3
     blt      sub_0225C7D0             @ 0225C918 acffffba
     bl       sub_02247B9C             @ 0225C91C 9eacffeb
-    bl       sub_0223BC4C             @ 0225C920 c97cffeb
+    bl       battle_draw_hp_text_a    @ 0225C920 c97cffeb
     ldr      r0, [pc, #0x38]          @ 0225C924 38009fe5
     ldrb     r1, [r0]                 @ 0225C928 0010d0e5
     add      r1, r1, #1               @ 0225C92C 011081e2
@@ -5841,7 +5841,7 @@ sub_0225C974:
 @ ======================================================================
 @ sub_0225C9A0  [arm]  addr=0x0225C9A0 size=0x50  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02247250, sub_0225065C, sub_0225C9F0, sub_02250EEC, sub_02242634
+@   - Calls: sub_02247250, battle_find_unit_index, sub_0225C9F0, sub_02250EEC, sub_02242634
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225C9A0:
@@ -5855,7 +5855,7 @@ sub_0225C9A0:
     bl       sub_02247250             @ 0225C9B8 24aaffeb
     mov      r1, r5                   @ 0225C9BC 0510a0e1
     and      r0, r7, #0xff            @ 0225C9C0 ff0007e2
-    bl       sub_0225065C             @ 0225C9C4 24cfffeb
+    bl       battle_find_unit_index   @ 0225C9C4 24cfffeb
     cmp      r0, #0                   @ 0225C9C8 000050e3
     blt      sub_0225C9F0             @ 0225C9CC 070000ba
     smlabb   r3, r0, sb, r4           @ 0225C9D0 804903e1
@@ -5870,7 +5870,7 @@ sub_0225C9A0:
 @ ======================================================================
 @ sub_0225C9F0  [arm]  addr=0x0225C9F0 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225C9A0, sub_02247B9C, sub_0223BC4C, thunk_0224728C
+@   - Calls: sub_0225C9A0, sub_02247B9C, battle_draw_hp_text_a, thunk_0224728C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225C9F0:
@@ -5881,7 +5881,7 @@ sub_0225C9F0:
     cmp      r7, #5                   @ 0225C9FC 050057e3
     blt      sub_0225C9A0             @ 0225CA00 e6ffffba
     bl       sub_02247B9C             @ 0225CA04 64acffeb
-    bl       sub_0223BC4C             @ 0225CA08 8f7cffeb
+    bl       battle_draw_hp_text_a    @ 0225CA08 8f7cffeb
     ldr      r0, [pc, #0x2c]          @ 0225CA0C 2c009fe5
     ldrb     r1, [r0]                 @ 0225CA10 0010d0e5
     add      r1, r1, #1               @ 0225CA14 011081e2
@@ -5963,7 +5963,7 @@ sub_0225CACC:
 @ ======================================================================
 @ sub_0225CAF4  [arm]  addr=0x0225CAF4 size=0xCC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225CBC0
+@   - Calls: battle_find_unit_index, sub_0225CBC0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225CAF4:
@@ -5972,7 +5972,7 @@ sub_0225CAF4:
     beq      loc_0225CD14             @ 0225CAF8 8500000a
     and      r0, r8, #0xff            @ 0225CAFC ff0008e2
     mov      r1, r4                   @ 0225CB00 0410a0e1
-    bl       sub_0225065C             @ 0225CB04 d4ceffeb
+    bl       battle_find_unit_index   @ 0225CB04 d4ceffeb
     movs     r6, r0                   @ 0225CB08 0060b0e1
     bmi      loc_0225CD14             @ 0225CB0C 8000004a
     ldr      r0, [pc, #0x25c]         @ 0225CB10 5c029fe5
@@ -6192,7 +6192,7 @@ sub_0225CD7C:
 @ ======================================================================
 @ sub_0225CDAC  [arm]  addr=0x0225CDAC size=0x8C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225CE38, sub_02243F54, sub_02250EEC
+@   - Calls: battle_find_unit_index, sub_0225CE38, sub_02243F54, sub_02250EEC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225CDAC:
@@ -6203,7 +6203,7 @@ sub_0225CDAC:
     beq      sub_0225CE38             @ 0225CDB8 1e00000a
     mov      r1, #1                   @ 0225CDBC 0110a0e3
     and      r0, sb, #0xff            @ 0225CDC0 ff0009e2
-    bl       sub_0225065C             @ 0225CDC4 24ceffeb
+    bl       battle_find_unit_index   @ 0225CDC4 24ceffeb
     movs     r8, r0                   @ 0225CDC8 0080b0e1
     bmi      sub_0225CE38             @ 0225CDCC 1900004a
     lsl      r0, sb, #1               @ 0225CDD0 8900a0e1
@@ -6304,7 +6304,7 @@ sub_0225CE90:
 @ ======================================================================
 @ sub_0225CEF8  [arm]  addr=0x0225CEF8 size=0x150  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225D074, sub_02250394, sub_02243F54, sub_0225D048, sub_02250E94
+@   - Calls: battle_find_unit_index, sub_0225D074, sub_02250394, sub_02243F54, sub_0225D048, sub_02250E94
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225CEF8:
@@ -6315,7 +6315,7 @@ sub_0225CEF8:
     beq      sub_0225D074             @ 0225CF04 5a00000a
     and      r0, r7, #0xff            @ 0225CF08 ff0007e2
     mov      r1, r5                   @ 0225CF0C 0510a0e1
-    bl       sub_0225065C             @ 0225CF10 d1cdffeb
+    bl       battle_find_unit_index   @ 0225CF10 d1cdffeb
     cmp      r0, #0                   @ 0225CF14 000050e3
     blt      sub_0225D074             @ 0225CF18 550000ba
     ldr      r1, [pc, #0x248]         @ 0225CF1C 48129fe5
@@ -6518,14 +6518,14 @@ sub_0225D174:
 @ ======================================================================
 @ sub_0225D190  [arm]  addr=0x0225D190 size=0x2C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225D1BC
+@   - Calls: battle_find_unit_index, sub_0225D1BC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225D190:
     .arm
     mov      r1, r6                   @ 0225D190 0610a0e1
     and      r0, r7, #0xff            @ 0225D194 ff0007e2
-    bl       sub_0225065C             @ 0225D198 2fcdffeb
+    bl       battle_find_unit_index   @ 0225D198 2fcdffeb
     cmp      r0, #0                   @ 0225D19C 000050e3
     blt      sub_0225D1BC             @ 0225D1A0 050000ba
     lsl      r1, r7, #1               @ 0225D1A4 8710a0e1
@@ -6538,7 +6538,7 @@ sub_0225D190:
 @ ======================================================================
 @ sub_0225D1BC  [arm]  addr=0x0225D1BC size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225D190, sub_02242634, sub_0223BC4C, sub_02247B9C
+@   - Calls: sub_0225D190, sub_02242634, battle_draw_hp_text_a, sub_02247B9C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225D1BC:
@@ -6549,7 +6549,7 @@ sub_0225D1BC:
     cmp      r7, #5                   @ 0225D1C8 050057e3
     blt      sub_0225D190             @ 0225D1CC efffffba
     bl       sub_02242634             @ 0225D1D0 1795ffeb
-    bl       sub_0223BC4C             @ 0225D1D4 9c7affeb
+    bl       battle_draw_hp_text_a    @ 0225D1D4 9c7affeb
     bl       sub_02247B9C             @ 0225D1D8 6faaffeb
     mov      r0, #1                   @ 0225D1DC 0100a0e3
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 0225D1E0 f883bde8
@@ -6579,14 +6579,14 @@ sub_0225D1E8:
 @ ======================================================================
 @ sub_0225D21C  [arm]  addr=0x0225D21C size=0x48  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225D264, sub_022451FC
+@   - Calls: battle_find_unit_index, sub_0225D264, sub_022451FC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225D21C:
     .arm
     mov      r1, sb                   @ 0225D21C 0910a0e1
     and      r0, sl, #0xff            @ 0225D220 ff000ae2
-    bl       sub_0225065C             @ 0225D224 0ccdffeb
+    bl       battle_find_unit_index   @ 0225D224 0ccdffeb
     cmp      r0, #0                   @ 0225D228 000050e3
     blt      sub_0225D264             @ 0225D22C 0c0000ba
     smlabb   r1, r0, r4, r8           @ 0225D230 808401e1
@@ -6646,14 +6646,14 @@ loc_0225D2A0:
 @ ======================================================================
 @ sub_0225D2D8  [arm]  addr=0x0225D2D8 size=0xBC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_02242084, sub_0225D2D8, sub_02242158, sub_02250280
+@   - Calls: battle_find_unit_index, sub_02242084, sub_0225D2D8, sub_02242158, sub_02250280
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225D2D8:
     .arm
     mov      r1, r6                   @ 0225D2D8 0610a0e1
     and      r0, r8, #0xff            @ 0225D2DC ff0008e2
-    bl       sub_0225065C             @ 0225D2E0 ddccffeb
+    bl       battle_find_unit_index   @ 0225D2E0 ddccffeb
     cmp      r0, #0                   @ 0225D2E4 000050e3
     mlage    r7, r0, sb, r5           @ 0225D2E8 905927a0
     ldrge    r0, [r7, #0x34]          @ 0225D2EC 340097a5
@@ -6727,14 +6727,14 @@ sub_0225D394:
 @ sub_0225D3C4  [arm]  addr=0x0225D3C4 size=0x148  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_0225065C, sub_022451FC, sub_0225D3C4, sub_02242084, sub_02242158, sub_02250280
+@   - Calls: battle_find_unit_index, sub_022451FC, sub_0225D3C4, sub_02242084, sub_02242158, sub_02250280
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225D3C4:
     .arm
     mov      r1, r6                   @ 0225D3C4 0610a0e1
     and      r0, r7, #0xff            @ 0225D3C8 ff0007e2
-    bl       sub_0225065C             @ 0225D3CC a2ccffeb
+    bl       battle_find_unit_index   @ 0225D3CC a2ccffeb
     cmp      r0, #0                   @ 0225D3D0 000050e3
     ldrshge  r1, [r8]                 @ 0225D3D4 f010d8a1
     cmpge    r0, r1                   @ 0225D3D8 010050a1
@@ -7094,14 +7094,14 @@ sub_0225D820:
 @ ======================================================================
 @ sub_0225D854  [arm]  addr=0x0225D854 size=0x8C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_02250394, sub_0225D8E0, sub_02247A28, sub_022427E8
+@   - Calls: battle_find_unit_index, sub_02250394, sub_0225D8E0, sub_02247A28, sub_022427E8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225D854:
     .arm
     mov      r1, r6                   @ 0225D854 0610a0e1
     and      r0, sb, #0xff            @ 0225D858 ff0009e2
-    bl       sub_0225065C             @ 0225D85C 7ecbffeb
+    bl       battle_find_unit_index   @ 0225D85C 7ecbffeb
     movs     r8, r0                   @ 0225D860 0080b0e1
     bmi      loc_0225D87C             @ 0225D864 0400004a
     smlabb   r0, r8, fp, r5           @ 0225D868 885b00e1
@@ -7215,7 +7215,7 @@ sub_0225D974:
 @ ======================================================================
 @ sub_0225D998  [arm]  addr=0x0225D998 size=0x114  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02247250, sub_0225065C, sub_0225DAB0, sub_02250EEC, sub_02243F54, sub_0225DAAC
+@   - Calls: sub_02247250, battle_find_unit_index, sub_0225DAB0, sub_02250EEC, sub_02243F54, sub_0225DAAC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225D998:
@@ -7227,7 +7227,7 @@ sub_0225D998:
     bl       sub_02247250             @ 0225D9A8 28a6ffeb
     and      r0, sb, #0xff            @ 0225D9AC ff0009e2
     mov      r1, r5                   @ 0225D9B0 0510a0e1
-    bl       sub_0225065C             @ 0225D9B4 28cbffeb
+    bl       battle_find_unit_index   @ 0225D9B4 28cbffeb
     cmp      r0, #0                   @ 0225D9B8 000050e3
     blt      sub_0225DAB0             @ 0225D9BC 3b0000ba
     ldr      r1, [pc, #0x14c]         @ 0225D9C0 4c119fe5
@@ -7306,7 +7306,7 @@ sub_0225DAAC:
 @ ======================================================================
 @ sub_0225DAB0  [arm]  addr=0x0225DAB0 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225D974, sub_02247B9C, sub_0223BC4C, thunk_0224728C, sub_02244198
+@   - Calls: sub_0225D974, sub_02247B9C, battle_draw_hp_text_a, thunk_0224728C, sub_02244198
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225DAB0:
@@ -7317,7 +7317,7 @@ sub_0225DAB0:
     cmp      sb, #5                   @ 0225DABC 050059e3
     blt      sub_0225D974             @ 0225DAC0 abffffba
     bl       sub_02247B9C             @ 0225DAC4 34a8ffeb
-    bl       sub_0223BC4C             @ 0225DAC8 5f78ffeb
+    bl       battle_draw_hp_text_a    @ 0225DAC8 5f78ffeb
     ldr      r0, [pc, #0x38]          @ 0225DACC 38009fe5
     ldrb     r1, [r0]                 @ 0225DAD0 0010d0e5
     add      r1, r1, #1               @ 0225DAD4 011081e2
@@ -7363,7 +7363,7 @@ sub_0225DB1C:
 @ ======================================================================
 @ sub_0225DB48  [arm]  addr=0x0225DB48 size=0x50  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02247250, sub_0225065C, sub_0225DB98, sub_02250EEC, sub_02242634
+@   - Calls: sub_02247250, battle_find_unit_index, sub_0225DB98, sub_02250EEC, sub_02242634
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225DB48:
@@ -7377,7 +7377,7 @@ sub_0225DB48:
     bl       sub_02247250             @ 0225DB60 baa5ffeb
     mov      r1, r5                   @ 0225DB64 0510a0e1
     and      r0, r7, #0xff            @ 0225DB68 ff0007e2
-    bl       sub_0225065C             @ 0225DB6C bacaffeb
+    bl       battle_find_unit_index   @ 0225DB6C bacaffeb
     cmp      r0, #0                   @ 0225DB70 000050e3
     blt      sub_0225DB98             @ 0225DB74 070000ba
     smlabb   r3, r0, sb, r4           @ 0225DB78 804903e1
@@ -7392,7 +7392,7 @@ sub_0225DB48:
 @ ======================================================================
 @ sub_0225DB98  [arm]  addr=0x0225DB98 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225DB48, sub_02247B9C, sub_0223BC4C, thunk_0224728C
+@   - Calls: sub_0225DB48, sub_02247B9C, battle_draw_hp_text_a, thunk_0224728C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225DB98:
@@ -7403,7 +7403,7 @@ sub_0225DB98:
     cmp      r7, #5                   @ 0225DBA4 050057e3
     blt      sub_0225DB48             @ 0225DBA8 e6ffffba
     bl       sub_02247B9C             @ 0225DBAC faa7ffeb
-    bl       sub_0223BC4C             @ 0225DBB0 2578ffeb
+    bl       battle_draw_hp_text_a    @ 0225DBB0 2578ffeb
     ldr      r0, [pc, #0x2c]          @ 0225DBB4 2c009fe5
     ldrb     r1, [r0]                 @ 0225DBB8 0010d0e5
     add      r1, r1, #1               @ 0225DBBC 011081e2
@@ -7482,7 +7482,7 @@ sub_0225DC6C:
 @ ======================================================================
 @ sub_0225DC90  [arm]  addr=0x0225DC90 size=0xD0  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225DD60
+@   - Calls: battle_find_unit_index, sub_0225DD60
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225DC90:
@@ -7491,7 +7491,7 @@ sub_0225DC90:
     beq      loc_0225DEB4             @ 0225DC94 8600000a
     and      r0, r8, #0xff            @ 0225DC98 ff0008e2
     mov      r1, #0                   @ 0225DC9C 0010a0e3
-    bl       sub_0225065C             @ 0225DCA0 6dcaffeb
+    bl       battle_find_unit_index   @ 0225DCA0 6dcaffeb
     movs     r6, r0                   @ 0225DCA4 0060b0e1
     bmi      loc_0225DEB4             @ 0225DCA8 8100004a
     ldr      r0, [pc, #0x260]         @ 0225DCAC 60029fe5
@@ -7712,7 +7712,7 @@ sub_0225DF1C:
 @ ======================================================================
 @ sub_0225DF4C  [arm]  addr=0x0225DF4C size=0x8C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225DFD8, sub_02243F54, sub_02250EEC
+@   - Calls: battle_find_unit_index, sub_0225DFD8, sub_02243F54, sub_02250EEC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225DF4C:
@@ -7723,7 +7723,7 @@ sub_0225DF4C:
     beq      sub_0225DFD8             @ 0225DF58 1e00000a
     mov      r1, #0                   @ 0225DF5C 0010a0e3
     and      r0, sb, #0xff            @ 0225DF60 ff0009e2
-    bl       sub_0225065C             @ 0225DF64 bcc9ffeb
+    bl       battle_find_unit_index   @ 0225DF64 bcc9ffeb
     movs     r8, r0                   @ 0225DF68 0080b0e1
     bmi      sub_0225DFD8             @ 0225DF6C 1900004a
     lsl      r0, sb, #1               @ 0225DF70 8900a0e1
@@ -7824,7 +7824,7 @@ sub_0225E030:
 @ ======================================================================
 @ sub_0225E098  [arm]  addr=0x0225E098 size=0x14C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225E22C, sub_02250394, sub_02243F54, sub_0225E1E4, sub_02250E94
+@   - Calls: battle_find_unit_index, sub_0225E22C, sub_02250394, sub_02243F54, sub_0225E1E4, sub_02250E94
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225E098:
@@ -7835,7 +7835,7 @@ sub_0225E098:
     beq      sub_0225E22C             @ 0225E0A4 6000000a
     and      r0, r7, #0xff            @ 0225E0A8 ff0007e2
     mov      r1, r5                   @ 0225E0AC 0510a0e1
-    bl       sub_0225065C             @ 0225E0B0 69c9ffeb
+    bl       battle_find_unit_index   @ 0225E0B0 69c9ffeb
     cmp      r0, #0                   @ 0225E0B4 000050e3
     blt      sub_0225E22C             @ 0225E0B8 5b0000ba
     ldr      r1, [pc, #0x268]         @ 0225E0BC 68129fe5
@@ -7950,7 +7950,7 @@ loc_0225E208:
 @ ======================================================================
 @ sub_0225E22C  [arm]  addr=0x0225E22C size=0x104  category=unknown
 @   - Contains a loop
-@   - Calls: sub_0225E098, sub_02242634, sub_02247B9C, sub_0223BC4C, sub_02244198, sub_022420F8, sub_02242158, sub_022501B0
+@   - Calls: sub_0225E098, sub_02242634, sub_02247B9C, battle_draw_hp_text_a, sub_02244198, sub_022420F8, sub_02242158, sub_022501B0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225E22C:
@@ -7976,7 +7976,7 @@ sub_0225E22C:
 loc_0225E274:
     bl       sub_02242634             @ 0225E274 ee90ffeb
     bl       sub_02247B9C             @ 0225E278 47a6ffeb
-    bl       sub_0223BC4C             @ 0225E27C 7276ffeb
+    bl       battle_draw_hp_text_a    @ 0225E27C 7276ffeb
     ldr      r0, [pc, #0x98]          @ 0225E280 98009fe5
     ldrb     r1, [r0]                 @ 0225E284 0010d0e5
     add      r1, r1, #1               @ 0225E288 011081e2
@@ -8045,14 +8045,14 @@ sub_0225E330:
 @ ======================================================================
 @ sub_0225E348  [arm]  addr=0x0225E348 size=0x2C  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0225E374
+@   - Calls: battle_find_unit_index, sub_0225E374
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225E348:
     .arm
     mov      r1, r5                   @ 0225E348 0510a0e1
     and      r0, r6, #0xff            @ 0225E34C ff0006e2
-    bl       sub_0225065C             @ 0225E350 c1c8ffeb
+    bl       battle_find_unit_index   @ 0225E350 c1c8ffeb
     cmp      r0, #0                   @ 0225E354 000050e3
     blt      sub_0225E374             @ 0225E358 050000ba
     lsl      r1, r6, #1               @ 0225E35C 8610a0e1
@@ -8065,7 +8065,7 @@ sub_0225E348:
 @ ======================================================================
 @ sub_0225E374  [arm]  addr=0x0225E374 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225E348, sub_02242634, sub_0223BC4C, sub_02247B9C
+@   - Calls: sub_0225E348, sub_02242634, battle_draw_hp_text_a, sub_02247B9C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225E374:
@@ -8076,7 +8076,7 @@ sub_0225E374:
     cmp      r6, #5                   @ 0225E380 050056e3
     blt      sub_0225E348             @ 0225E384 efffffba
     bl       sub_02242634             @ 0225E388 a990ffeb
-    bl       sub_0223BC4C             @ 0225E38C 2e76ffeb
+    bl       battle_draw_hp_text_a    @ 0225E38C 2e76ffeb
     bl       sub_02247B9C             @ 0225E390 01a6ffeb
     mov      r0, #1                   @ 0225E394 0100a0e3
     pop      {r4, r5, r6, r7, r8, pc} @ 0225E398 f081bde8
@@ -8106,14 +8106,14 @@ sub_0225E3A0:
 @ ======================================================================
 @ sub_0225E3D4  [arm]  addr=0x0225E3D4 size=0xD4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_02242084, sub_0225E3D4, sub_02242158, sub_02250280
+@   - Calls: battle_find_unit_index, sub_02242084, sub_0225E3D4, sub_02242158, sub_02250280
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225E3D4:
     .arm
     mov      r1, fp                   @ 0225E3D4 0b10a0e1
     and      r0, sb, #0xff            @ 0225E3D8 ff0009e2
-    bl       sub_0225065C             @ 0225E3DC 9ec8ffeb
+    bl       battle_find_unit_index   @ 0225E3DC 9ec8ffeb
     cmp      r0, #0                   @ 0225E3E0 000050e3
     mlage    sl, r0, r4, r8           @ 0225E3E4 90842aa0
     ldrge    r0, [sl, #0x34]          @ 0225E3E8 34009aa5
@@ -8368,14 +8368,14 @@ sub_0225E6C0:
 @ ======================================================================
 @ sub_0225E6D8  [arm]  addr=0x0225E6D8 size=0x18  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02242634, sub_0223BC4C, sub_02247B9C
+@   - Calls: sub_02242634, battle_draw_hp_text_a, sub_02247B9C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0225E6D8:
     .arm
     push     {r3, lr}                 @ 0225E6D8 08402de9
     bl       sub_02242634             @ 0225E6DC d48fffeb
-    bl       sub_0223BC4C             @ 0225E6E0 5975ffeb
+    bl       battle_draw_hp_text_a    @ 0225E6E0 5975ffeb
     bl       sub_02247B9C             @ 0225E6E4 2ca5ffeb
     mov      r0, #1                   @ 0225E6E8 0100a0e3
     pop      {r3, pc}                 @ 0225E6EC 0880bde8
@@ -8697,7 +8697,7 @@ sub_0225EA70:
 @ ======================================================================
 @ sub_0225EA88  [arm]  addr=0x0225EA88 size=0x18  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0224451C, sub_0223BC4C
+@   - Calls: sub_0224451C, battle_draw_hp_text_a
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0225EA88:
@@ -8705,7 +8705,7 @@ sub_0225EA88:
     push     {r3, lr}                 @ 0225EA88 08402de9
     mov      r0, #0                   @ 0225EA8C 0000a0e3
     bl       sub_0224451C             @ 0225EA90 a196ffeb
-    bl       sub_0223BC4C             @ 0225EA94 6c74ffeb
+    bl       battle_draw_hp_text_a    @ 0225EA94 6c74ffeb
     mov      r0, #1                   @ 0225EA98 0100a0e3
     pop      {r3, pc}                 @ 0225EA9C 0880bde8
 

@@ -1843,14 +1843,14 @@ sub_0224CF68:
 @ ======================================================================
 @ sub_0224D034  [arm]  addr=0x0224D034 size=0x5F0  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0224542C, sub_0224D034, sub_0224CE04, sub_022423B8, sub_0223F3A4, sub_0223F4BC, sub_0224D624 ...
+@   - Calls: battle_find_unit_index, sub_0224542C, sub_0224D034, sub_0224CE04, sub_022423B8, sub_0223F3A4, sub_0223F4BC, sub_0224D624 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0224D034:
     .arm
     and      r0, sl, #0xff            @ 0224D034 ff000ae2
     mov      r1, #2                   @ 0224D038 0210a0e3
-    bl       sub_0225065C             @ 0224D03C 860d00eb
+    bl       battle_find_unit_index   @ 0224D03C 860d00eb
     movs     r8, r0                   @ 0224D040 0080b0e1
     bmi      loc_0224D2D0             @ 0224D044 a100004a
     add      r1, sp, #0xe             @ 0224D048 0e108de2
@@ -2519,14 +2519,14 @@ sub_0224D948:
 @ ======================================================================
 @ sub_0224D980  [arm]  addr=0x0224D980 size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225065C, sub_0224D9B8, sub_022422E8
+@   - Calls: battle_find_unit_index, sub_0224D9B8, sub_022422E8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0224D980:
     .arm
     mov      r1, r5                   @ 0224D980 0510a0e1
     and      r0, r7, #0xff            @ 0224D984 ff0007e2
-    bl       sub_0225065C             @ 0224D988 330b00eb
+    bl       battle_find_unit_index   @ 0224D988 330b00eb
     cmp      r0, #0                   @ 0224D98C 000050e3
     blt      sub_0224D9B8             @ 0224D990 080000ba
     ldr      r1, [r8]                 @ 0224D994 001098e5
@@ -2571,14 +2571,14 @@ loc_0224D9CC:
 @ ======================================================================
 @ sub_0224DA04  [arm]  addr=0x0224DA04 size=0x164  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225065C, sub_0224DC08, sub_0224DB68, sub_0224542C
+@   - Calls: battle_find_unit_index, sub_0224DC08, sub_0224DB68, sub_0224542C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0224DA04:
     .arm
     mov      r1, #2                   @ 0224DA04 0210a0e3
     and      r0, sl, #0xff            @ 0224DA08 ff000ae2
-    bl       sub_0225065C             @ 0224DA0C 120b00eb
+    bl       battle_find_unit_index   @ 0224DA0C 120b00eb
     cmp      r0, #0                   @ 0224DA10 000050e3
     blt      sub_0224DC08             @ 0224DA14 7b0000ba
     smlabb   sb, r0, r5, r8           @ 0224DA18 808509e1
