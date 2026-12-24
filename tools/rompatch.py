@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Apply patch scripts to the ROM and write a new .nds.
+
+Usage: rompatch.py <orig.nds> <out.nds> [patch.py ...]
+       (no patch list = every patches/*.py in name order, skipping those with ENABLED = False;
+        explicitly listed patches always run)
+
+A patch script defines `apply(rom)`.  `rom` is a Rom (see below):
+    rom.arm9                    Blob of the decompressed ARM9 (base 0x02000000)
+    rom.overlay(n)              Blob of decompressed overlay n (base from the overlay table)
+    rom.file("MSG/MESPAK03.PAK")  bytearray of a data file (path relative to data/)
+    rom.pak("MAP_INFO.PAK")     Pak: .entries[i] is a bytearray, edit in place or assign
+    rom.force_rewrite("arm9", 0, ...)  store modules uncompressed even if unchanged
+    rom.log(msg)
+
+Blob helpers (addresses are RAM addresses):
+    u8/u16/u32(addr), set8/16/32(addr, v), read(addr, n),
+    patch(addr, new_bytes, expect=old_bytes)  (refuses to apply if `expect` differs)
+    find(bytes) -> list of addresses
+
+Only files that actually changed are written.  Files that still fit are
+rewritten in place; larger ones are appended to the end of the ROM and the
+FAT/header are repointed.  A patch run with no patches yields the original ROM
+byte for byte.  Code (ARM9/overlays) is stored uncompressed when modified.
+"""
+import glob
+import importlib.util
+import json
+import os
+import struct
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import pak as pakmod  # noqa: E402
+from disasm import blz_decompress  # noqa: E402
+
+ARM9_BASE = 0x02000000
+
+
+class Blob:
+    def __init__(self, data, base):
+        self.data = bytearray(data)
+        self.base = base
+
+    def _o(self, addr, n=1):
+        o = addr - self.base
+        if o < 0 or o + n > len(self.data):
+            raise IndexError("address 0x%08X outside blob" % addr)
+        return o
+
+    def read(self, addr, n):
+        o = self._o(addr, n)
+        return bytes(self.data[o:o + n])
+
+    def u8(self, a): return self.read(a, 1)[0]
+    def u16(self, a): return struct.unpack("<H", self.read(a, 2))[0]
+    def u32(self, a): return struct.unpack("<I", self.read(a, 4))[0]
+
+    def write(self, addr, b):
+        o = self._o(addr, len(b))
+        self.data[o:o + len(b)] = b
+
+    def set8(self, a, v): self.write(a, struct.pack("<B", v))
+    def set16(self, a, v): self.write(a, struct.pack("<H", v))
+    def set32(self, a, v): self.write(a, struct.pack("<I", v))
+
+    def patch(self, addr, new, expect=None):
+        if expect is not None and self.read(addr, len(expect)) != bytes(expect):
+            raise ValueError("patch at 0x%08X: expected %s, found %s" % (
+                addr, bytes(expect).hex(), self.read(addr, len(expect)).hex()))
+        self.write(addr, bytes(new))
+
+    def find(self, pat):
+        out, i = [], self.data.find(pat)
+        while i >= 0:
+            out.append(self.base + i)
+            i = self.data.find(pat, i + 1)
+        return out
+
+
+class Pak:
+    def __init__(self, raw):
+        self.raw = raw
+        ents = pakmod.entries(raw)
+        self.flags = [e[3] for e in ents]
+        self.entries = [bytearray(pakmod.read_entry(raw, e)) for e in ents]
+        self.orig = [bytes(e) for e in self.entries]
+
+    def dirty(self):
+        return any(bytes(a) != b for a, b in zip(self.entries, self.orig))
+
+    def build(self):
+        ents = pakmod.entries(self.raw)
+        items = []
+        for i, e in enumerate(self.entries):
+            if bytes(e) == self.orig[i]:
+                items.append(("keep", ents[i]))
+            else:
+                items.append(("new", (bytes(e), not self.flags[i] & pakmod.RAW)))
+        # Unchanged entries keep their original stored bytes (exact LZSS stream).
+        hdr = 0x10 + 16 * len(items)
+        body = bytearray()
+        table = []
+        for kind, v in items:
+            off = hdr + len(body)
+            if kind == "keep":
+                _, size, stored, flags = v
+                body += self.raw[v[0]:v[0] + stored]
+                table.append((off, size, stored, flags))
+            else:
+                data, comp = v
+                if comp:
+                    z = pakmod.lzss_encode(data)
+                    st = struct.pack("<I", len(z)) + z
+                    table.append((off, len(data), len(st), 0))
+                else:
+                    st = data
+                    table.append((off, len(data), len(st), pakmod.RAW))
+                body += st
+            body += b"\0" * (-len(body) % 4)
+        out = bytearray(struct.pack("<I4s8x", len(items), b"2.01"))
+        for t in table:
+            out += struct.pack("<IIII", *t)
+        return bytes(out + body)
+
+
+def crc16(data, crc=0xFFFF):
+    for b in data:
+        crc ^= b
+        for _ in range(8):
+            crc = (crc >> 1) ^ 0xA001 if crc & 1 else crc >> 1
+    return crc
+
+
+class Rom:
+    def __init__(self, path, extracted=None):
+        self.buf = bytearray(open(path, "rb").read())
+        self.orig_size = len(self.buf)
+        ex = extracted or os.path.join(ROOT, "extracted")
+        m = json.load(open(os.path.join(ex, "manifest.json")))
+        self.paths = {f["path"][5:]: f["id"] for f in m["files"] if "path" in f}
+        self.ovl_files = {}
+        self.fat_off = self.u32(0x48)
+        self.y9_off = self.u32(0x50)
+        self.n_ovl = self.u32(0x54) // 32
+        self.ovl = []
+        for i in range(self.n_ovl):
+            oid, ram, rsz, bss, a, b, fid, comp = struct.unpack_from("<8I", self.buf, self.y9_off + i * 32)
+            self.ovl.append(dict(id=oid, ram=ram, fid=fid, comp=comp))
+        self._arm9 = None
+        self._force = set()
+        self._ovl_blobs = {}
+        self._files = {}
+        self._paks = {}
+        self.messages = []
+
+    def u32(self, o):
+        return struct.unpack_from("<I", self.buf, o)[0]
+
+    def log(self, msg):
+        self.messages.append(msg)
+        print("  " + msg)
+
+    # --- accessors -------------------------------------------------------
+    @property
+    def arm9(self):
+        if self._arm9 is None:
+            off, size = self.u32(0x20), self.u32(0x2C)
+            comp = bytes(self.buf[off:off + size])
+            self._arm9_footer = bytes(self.buf[off + size:off + size + 12])
+            self._arm9_comp = comp
+            data = blz_decompress(comp) if self._is_arm9_compressed(comp) else comp
+            self._arm9 = Blob(data, ARM9_BASE)
+            self._arm9_orig = bytes(data)
+        return self._arm9
+
+    @staticmethod
+    def _module_params(data):
+        i = data.find(struct.pack("<I", 0x2106C0DE))
+        return i - 0x1C if i > 0 else None
+
+    def _is_arm9_compressed(self, data):
+        mp = self._module_params(data)
+        return mp is not None and struct.unpack_from("<I", data, mp + 0x10)[0] != 0
+
+    def overlay(self, n):
+        if n not in self._ovl_blobs:
+            o = self.ovl[n]
+            s, e = struct.unpack_from("<II", self.buf, self.fat_off + o["fid"] * 8)
+            raw = bytes(self.buf[s:e])
+            data = blz_decompress(raw) if o["comp"] >> 24 else raw
+            self._ovl_blobs[n] = (Blob(data, o["ram"]), bytes(data))
+        return self._ovl_blobs[n][0]
+
+    def _fid(self, rel):
+        return self.paths[rel]
+
+    def file(self, rel):
+        if rel not in self._files:
+            s, e = struct.unpack_from("<II", self.buf, self.fat_off + self._fid(rel) * 8)
+            data = bytearray(self.buf[s:e])
+            self._files[rel] = (data, bytes(data))
+        return self._files[rel][0]
+
+    def pak(self, rel):
+        if rel not in self._paks:
+            s, e = struct.unpack_from("<II", self.buf, self.fat_off + self._fid(rel) * 8)
+            self._paks[rel] = Pak(bytes(self.buf[s:e]))
+        return self._paks[rel]
+
+    def force_rewrite(self, *names):
+        """Store these modules uncompressed even if unchanged ("arm9", overlay ids).
+        Useful as a boot test of the uncompressed-code path."""
+        for n in names:
+            (self.arm9 if n == "arm9" else self.overlay(n))
+            self._force.add(n)
+
+    # --- writing ---------------------------------------------------------
+    def _store(self, fid, data):
+        """Write a file's new contents in place if it fits, else append."""
+        s, e = struct.unpack_from("<II", self.buf, self.fat_off + fid * 8)
+        if len(data) <= e - s:
+            self.buf[s:s + len(data)] = data
+            struct.pack_into("<II", self.buf, self.fat_off + fid * 8, s, s + len(data))
+            return s
+        s = self._append(data)
+        struct.pack_into("<II", self.buf, self.fat_off + fid * 8, s, s + len(data))
+        return s
+
+    def _append(self, data):
+        self.buf += b"\xFF" * (-len(self.buf) % 0x200)
+        s = len(self.buf)
+        self.buf += data
+        return s
+
+    def finish(self, out):
+        changed = []
+        if self._arm9 is not None and (bytes(self._arm9.data) != self._arm9_orig or "arm9" in self._force):
+            body = bytearray(self._arm9.data)
+            mp = self._module_params(body)
+            struct.pack_into("<I", body, mp + 0x10, 0)  # compressed_static_end = 0 -> stored uncompressed
+            off = self._append(bytes(body) + self._arm9_footer)
+            struct.pack_into("<I", self.buf, 0x20, off)
+            struct.pack_into("<I", self.buf, 0x2C, len(body))
+            changed.append("arm9")
+        for n, (blob, orig) in self._ovl_blobs.items():
+            if bytes(blob.data) != orig or n in self._force:
+                o = self.ovl[n]
+                self._store(o["fid"], bytes(blob.data))
+                struct.pack_into("<I", self.buf, self.y9_off + n * 32 + 28, 0)  # not BLZ-compressed
+                changed.append("overlay%d" % n)
+        for rel, (data, orig) in self._files.items():
+            if bytes(data) != orig:
+                self._store(self._fid(rel), bytes(data))
+                changed.append(rel)
+        for rel, p in self._paks.items():
+            if p.dirty():
+                self._store(self._fid(rel), p.build())
+                changed.append(rel)
+        total = len(self.buf)
+        if total != self.orig_size:
+            self.buf += b"\xFF" * (-len(self.buf) % 4)
+            struct.pack_into("<I", self.buf, 0x80, len(self.buf))
+            cap = 0
+            while (0x20000 << cap) < len(self.buf):
+                cap += 1
+            self.buf[0x14] = max(self.buf[0x14], cap)
+        if changed:
+            struct.pack_into("<H", self.buf, 0x15E, crc16(self.buf[:0x15E]))
+        open(out, "wb").write(self.buf)
+        return changed
+
+
+def load_patch(path):
+    spec = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def main(argv):
+    if len(argv) < 3:
+        sys.exit(__doc__)
+    src, out = argv[1], argv[2]
+    explicit = bool(argv[3:])
+    files = argv[3:] or sorted(glob.glob(os.path.join(ROOT, "patches", "*.py")))
+    rom = Rom(src)
+    for f in files:
+        mod = load_patch(f)
+        if not explicit and not getattr(mod, "ENABLED", True):
+            continue
+        print("patch %s" % os.path.basename(f))
+        mod.apply(rom)
+    changed = rom.finish(out)
+    print("wrote %s (%d bytes); changed: %s" % (out, len(rom.buf), ", ".join(changed) or "nothing"))
+
+
+if __name__ == "__main__":
+    main(sys.argv)

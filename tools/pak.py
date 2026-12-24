@@ -55,6 +55,70 @@ def lzss_decode(src, out_size):
     return bytes(out[:out_size])
 
 
+def lzss_encode(data):
+    """Okumura LZSS encoder matching lzss_decode (matches only reference prior output)."""
+    n = len(data)
+    out = bytearray()
+    heads = {}
+    i = 0
+    flag_pos = -1
+    bit = 8
+    while i < n:
+        if bit == 8:
+            flag_pos = len(out)
+            out.append(0)
+            bit = 0
+        best_len, best_j = 0, 0
+        if i + 3 <= n:
+            key = data[i:i + 3]
+            cand = heads.get(key, ())
+            for j in reversed(cand[-64:]):
+                if i - j > 4078:
+                    break
+                k = 0
+                while k < 18 and i + k < n and data[j + k] == data[i + k]:
+                    k += 1
+                if k > best_len:
+                    best_len, best_j = k, j
+                    if k == 18:
+                        break
+        step = best_len if best_len >= 3 else 1
+        if best_len >= 3:
+            pos = (0xFEE + best_j) & 4095
+            out.append(pos & 0xFF)
+            out.append(((pos >> 4) & 0xF0) | (best_len - 3))
+        else:
+            out[flag_pos] |= 1 << bit
+            out.append(data[i])
+        bit += 1
+        for k in range(i, min(i + step, n - 2)):
+            heads.setdefault(data[k:k + 3], []).append(k)
+        i += step
+    return bytes(out)
+
+
+def pack(items):
+    """Build a 2.01 PAK from [(data, compressed_bool)]; returns bytes."""
+    hdr = 0x10 + 16 * len(items)
+    body = bytearray()
+    table = []
+    for data, comp in items:
+        off = hdr + len(body)
+        if comp:
+            stored = struct.pack("<I", len(data)) + lzss_encode(data)
+            stored = struct.pack("<I", len(stored) - 4) + stored[4:]
+            table.append((off, len(data), len(stored), 0))
+        else:
+            stored = bytes(data)
+            table.append((off, len(data), len(stored), RAW))
+        body += stored
+        body += b"\0" * (-len(body) % 4)
+    out = bytearray(struct.pack("<I4s8x", len(items), b"2.01"))
+    for t in table:
+        out += struct.pack("<IIII", *t)
+    return bytes(out + body)
+
+
 def entries(d):
     n, ver = struct.unpack_from("<I4s", d, 0)
     if ver != b"2.01":

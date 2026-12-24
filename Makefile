@@ -2,7 +2,7 @@ ROM     ?= Digimon Story - Lost Evolution Patched.nds
 PY      ?= .venv/bin/python
 OUT     := build/rebuilt.nds
 
-.PHONY: all setup extract asm verify rom check clean pak scripts
+.PHONY: all setup extract asm verify rom check clean pak scripts patched tables
 all: extract asm verify rom check
 
 setup:
@@ -35,6 +35,15 @@ rom:
 
 check: rom
 	@echo "$$(cat rom.sha1)  $(OUT)" | sha1sum -c -
+
+# Apply patches/*.py (those with ENABLED = True) to the original ROM -> build/patched.nds
+patched:
+	@mkdir -p build
+	$(PY) tools/rompatch.py "$(ROM)" build/patched.nds
+
+# Round-trip every decoded data table (needs `make extract`)
+tables:
+	$(PY) tools/tables.py selftest
 
 clean:
 	rm -rf build
