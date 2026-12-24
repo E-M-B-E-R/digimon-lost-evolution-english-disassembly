@@ -36,3 +36,9 @@ See the header of `tools/encounters.py`.  Summary:
   battle-arena cell lists; no code references it by name.
 * Tamer (trainer) opponent teams are not in STAGE_DATA or BPLAYER.  They are most likely set up by scripts
   or by the battle ops in overlay 2 and are still to be found.
+
+## Editing (text -> ROM)
+`data/encounters.txt` holds every map record, drop row and stage table as plain numbers with the species
+name as a comment.  Edit it and run `make build`; `tools/build_asm.py` applies it through
+`tools/data_text.py` (same-size or resized tables are both repacked).  Regenerate the file from a fresh
+extract with `.venv/bin/python tools/data_text.py export`.  An unedited file rebuilds the original ROM exactly.
