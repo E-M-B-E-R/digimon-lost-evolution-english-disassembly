@@ -76,7 +76,7 @@ routines go into the zero-filled ranges of `src/freespace.txt`.
 
 ## Notes / next steps
 Next steps for ROM hacking:
-1. Boot-test the free-space ranges in an emulator (unverified).
+1. Free-space ranges passed a marker test in melonDS; keep re-checking as more code is added.
 2. Extract and verify more functions (`EncounterStructInit` failed; battle/enemy-unit code is untraced).
 3. Find tamer teams and the enemy-id to battle-unit code (overlays 0/2).
 4. Text-based data exports for species stats and other tables.

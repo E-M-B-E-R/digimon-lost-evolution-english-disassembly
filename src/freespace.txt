@@ -1,6 +1,7 @@
 # <module> <addr> <size>   zero-filled ranges new code may be placed in (see tools/hooks.py)
 # Candidates: all zero in the ROM and no pointer into them was found in ARM9/overlays.
-# Boot-test in an emulator before relying on one.
+# Verified in melonDS (GDB): all three ranges kept a 0xDEADBEEF marker after play (battle, menu, scripts, save).
+# Only spot-checked (start/middle/end); other game areas were not exhaustively played.
 arm9 0x0214691C 896
 arm9 0x0214A1E8 948
 arm9 0x02146D58 386
