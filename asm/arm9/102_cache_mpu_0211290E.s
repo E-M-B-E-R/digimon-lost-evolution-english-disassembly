@@ -996,7 +996,7 @@ sub_0211346C:
 @ ======================================================================
 @ sub_021134B0  [arm]  addr=0x021134B0 size=0x158  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020AB690, sub_0209AC2C, obj_create, obj_flags_set
+@   - Calls: actor_get_pos, sub_0209AC2C, obj_create, obj_flags_set
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_021134B0:
@@ -1019,7 +1019,7 @@ sub_021134B0:
     add      r3, sp, #8               @ 021134EC 08308de2
     mov      r0, r7                   @ 021134F0 0700a0e1
     ldmib    r8, {r1, r4}             @ 021134F4 120098e9
-    bl       sub_020AB690             @ 021134F8 6460feeb
+    bl       actor_get_pos            @ 021134F8 6460feeb
     mov      r5, #3                   @ 021134FC 0350a0e3
     ldr      r0, [sp, #4]             @ 02113500 04009de5
     ldr      r2, [sp, #8]             @ 02113504 08209de5
@@ -1110,7 +1110,7 @@ sub_02113608:
 @ ======================================================================
 @ sub_02113634  [arm]  addr=0x02113634 size=0xE8  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020AB690, sub_0209AC94, sub_0209ADD4, obj_set_position, obj_flags_clear, obj_flags_set, sub_02113634
+@   - Calls: actor_get_pos, sub_0209AC94, sub_0209ADD4, obj_set_position, obj_flags_clear, obj_flags_set, sub_02113634
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02113634:
@@ -1129,7 +1129,7 @@ sub_02113634:
     mov      r0, #0                   @ 02113660 0000a0e3
     add      r2, sp, #0               @ 02113664 00208de2
     add      r3, sp, #4               @ 02113668 04308de2
-    bl       sub_020AB690             @ 0211366C 0760feeb
+    bl       actor_get_pos            @ 0211366C 0760feeb
     add      r0, sl, sb               @ 02113670 09008ae0
     ldrsh    r0, [r0, #0x20]          @ 02113674 f002d0e1
     ldrsb    r1, [r8, #0x3b]          @ 02113678 db13d8e1
@@ -1619,7 +1619,7 @@ loc_02113B5C:
 @ ======================================================================
 @ sub_02113B70  [arm]  addr=0x02113B70 size=0xEC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ABB94, sub_020AB690, sub_020ABB30
+@   - Calls: sub_020ABB94, actor_get_pos, camera_set
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02113B70:
@@ -1660,7 +1660,7 @@ loc_02113BEC:
     add      r2, sp, #4               @ 02113BEC 04208de2
     add      r3, sp, #0               @ 02113BF0 00308de2
     mov      r0, r4                   @ 02113BF4 0400a0e1
-    bl       sub_020AB690             @ 02113BF8 a45efeeb
+    bl       actor_get_pos            @ 02113BF8 a45efeeb
 loc_02113BFC:
     ldr      r1, [sp, #4]             @ 02113BFC 04109de5
     ldr      r0, [sp]                 @ 02113C00 00009de5
@@ -1668,7 +1668,7 @@ loc_02113BFC:
     sub      r2, r0, #0x60            @ 02113C08 602040e2
     sub      r1, r1, #0x80            @ 02113C0C 801041e2
     mov      r0, #1                   @ 02113C10 0100a0e3
-    bl       sub_020ABB30             @ 02113C14 c55ffeeb
+    bl       camera_set               @ 02113C14 c55ffeeb
     ldr      r0, [r5, #0x88]          @ 02113C18 880095e5
     mov      r1, #0                   @ 02113C1C 0010a0e3
     str      r1, [r0, #4]             @ 02113C20 041080e5
@@ -2170,7 +2170,7 @@ sub_02114150:
 @ ======================================================================
 @ sub_02114168  [arm]  addr=0x02114168 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_020AEFBC, sub_020AB4E8, sub_02114168
+@   - Calls: thunk_020AEFBC, actor_set_frame, sub_02114168
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02114168:
@@ -2198,7 +2198,7 @@ sub_02114168:
     ldr      r0, [r6, #4]             @ 021141B8 040096e5
     ldr      r1, [r1, #0xf8]          @ 021141BC f81091e5
     mov      r3, r7                   @ 021141C0 0730a0e1
-    bl       sub_020AB4E8             @ 021141C4 c75cfeeb
+    bl       actor_set_frame          @ 021141C4 c75cfeeb
 loc_021141C8:
     add      r5, r5, #1               @ 021141C8 015085e2
     cmp      r5, #6                   @ 021141CC 060055e3
@@ -2480,14 +2480,14 @@ loc_02114504:
 @ ======================================================================
 @ sub_02114514  [arm]  addr=0x02114514 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AB340, sub_020AB2C0, sub_02114514
+@   - Calls: actor_exists, sub_020AB2C0, sub_02114514
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02114514:
     .arm
     ldr      r0, [r4, #4]             @ 02114514 040094e5
     mov      r1, r5                   @ 02114518 0510a0e1
-    bl       sub_020AB340             @ 0211451C 875bfeeb
+    bl       actor_exists             @ 0211451C 875bfeeb
     cmp      r0, #0                   @ 02114520 000050e3
     beq      loc_02114534             @ 02114524 0200000a
     ldr      r0, [r4, #4]             @ 02114528 040094e5
@@ -2506,7 +2506,7 @@ loc_02114540:
 @ ======================================================================
 @ sub_02114550  [arm]  addr=0x02114550 size=0x98  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: obj_flags_set, sub_020AB690, obj_set_position, obj_flags_clear
+@   - Calls: obj_flags_set, actor_get_pos, obj_set_position, obj_flags_clear
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02114550:
@@ -2538,7 +2538,7 @@ sub_02114550:
     ldr      r0, [r4, #4]             @ 021145B0 040094e5
     add      r2, sp, #4               @ 021145B4 04208de2
     add      r3, sp, #0               @ 021145B8 00308de2
-    bl       sub_020AB690             @ 021145BC 335cfeeb
+    bl       actor_get_pos            @ 021145BC 335cfeeb
     ldr      r2, [sp]                 @ 021145C0 00209de5
     ldr      r0, [r4, #0x164]         @ 021145C4 640194e5
     ldr      r1, [sp, #4]             @ 021145C8 04109de5

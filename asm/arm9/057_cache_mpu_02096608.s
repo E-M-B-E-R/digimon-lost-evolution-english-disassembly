@@ -2606,7 +2606,7 @@ loc_02098534:
 @ sub_02098558  [arm]  addr=0x02098558 size=0x194  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: heap_alloc, alloc_count_inc, sub_020ABA78, sub_020AB690, sub_02084E94
+@   - Calls: heap_alloc, alloc_count_inc, sub_020ABA78, actor_get_pos, sub_02084E94
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02098558:
@@ -2656,7 +2656,7 @@ loc_0209859C:
     mov      r0, #0                   @ 020985F8 0000a0e3
     add      r2, sp, #0xc             @ 020985FC 0c208de2
     add      r3, sp, #8               @ 02098600 08308de2
-    bl       sub_020AB690             @ 02098604 214c00eb
+    bl       actor_get_pos            @ 02098604 214c00eb
     ldr      r1, [sp, #0xc]           @ 02098608 0c109de5
     ldr      r0, [sp, #0x14]          @ 0209860C 14009de5
     add      r2, r7, sb, lsl #1       @ 02098610 892087e0
@@ -10837,14 +10837,14 @@ script_op_051_obj_destroy:
 @ ======================================================================
 @ sub_0209E048  [arm]  addr=0x0209E048 size=0x7C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AB340, sub_020AB2C0, sub_0209E048, obj_destroy, sub_020AAD7C, sub_0209CB28, sub_0209CB10
+@   - Calls: actor_exists, sub_020AB2C0, sub_0209E048, obj_destroy, sub_020AAD7C, sub_0209CB28, sub_0209CB10
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0209E048:
     .arm
     mov      r0, r5                   @ 0209E048 0500a0e1
     mov      r1, r4                   @ 0209E04C 0410a0e1
-    bl       sub_020AB340             @ 0209E050 ba3400eb
+    bl       actor_exists             @ 0209E050 ba3400eb
     cmp      r0, #0                   @ 0209E054 000050e3
     beq      loc_0209E068             @ 0209E058 0200000a
     mov      r0, r5                   @ 0209E05C 0500a0e1
@@ -11122,7 +11122,7 @@ script_op_054:
 @ ======================================================================
 @ sub_0209E3D4  [arm]  addr=0x0209E3D4 size=0xE8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AB300, sub_0209E3D4, event_flag_test, sub_0209E4BC, sub_020AAFDC, sub_020A1F0C, sub_020ABB30, sub_020A1EE0 ...
+@   - Calls: sub_020AB300, sub_0209E3D4, event_flag_test, sub_0209E4BC, sub_020AAFDC, sub_020A1F0C, camera_set, sub_020A1EE0 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0209E3D4:
@@ -11166,7 +11166,7 @@ sub_0209E3D4:
     mov      r3, r8                   @ 0209E464 0830a0e1
     sub      r1, r1, #0x80            @ 0209E468 801041e2
     sub      r2, r2, #0x60            @ 0209E46C 602042e2
-    bl       sub_020ABB30             @ 0209E470 ae3500eb
+    bl       camera_set               @ 0209E470 ae3500eb
     add      sp, sp, #8               @ 0209E474 08d08de2
     pop      {r4, r5, r6, r7, r8, pc} @ 0209E478 f081bde8
 loc_0209E47C:
@@ -11176,7 +11176,7 @@ loc_0209E47C:
     add      r3, sp, #0               @ 0209E488 00308de2
     mov      r0, r8                   @ 0209E48C 0800a0e1
     mov      r1, r8                   @ 0209E490 0810a0e1
-    bl       sub_020AB690             @ 0209E494 7d3400eb
+    bl       actor_get_pos            @ 0209E494 7d3400eb
     mov      r0, r8                   @ 0209E498 0800a0e1
     bl       sub_020AB0CC             @ 0209E49C 0a3300eb
     ldr      r1, [sp, #4]             @ 0209E4A0 04109de5
@@ -11341,12 +11341,12 @@ sub_0209E60C:
     pop      {r4, pc}                 @ 0209E620 1080bde8
 
 @ ======================================================================
-@ script_op_056  [arm]  addr=0x0209E624 size=0x3C  category=unknown
+@ script_op_056_run_handler  [arm]  addr=0x0209E624 size=0x3C  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, sub_020A0A04, memcpy_0209CA98
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_056:
+script_op_056_run_handler:
     .arm
     push     {r4, lr}                 @ 0209E624 10402de9
     bl       script_get_context       @ 0209E628 34f9ffeb
@@ -12115,12 +12115,12 @@ sub_0209EE90:
     pop      {r4, pc}                 @ 0209EEA8 1080bde8
 
 @ ======================================================================
-@ script_op_072  [arm]  addr=0x0209EEAC size=0x34  category=unknown
+@ script_op_072_camera_set  [arm]  addr=0x0209EEAC size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020ABB30
+@   - Calls: script_read_arg, camera_set
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_072:
+script_op_072_camera_set:
     .arm
     push     {r4, r5, r6, lr}         @ 0209EEAC 70402de9
     bl       script_read_arg          @ 0209EEB0 03f7ffeb
@@ -12133,16 +12133,16 @@ script_op_072:
     mov      r1, r6                   @ 0209EECC 0610a0e1
     mov      r2, r5                   @ 0209EED0 0520a0e1
     mov      r3, r4                   @ 0209EED4 0430a0e1
-    bl       sub_020ABB30             @ 0209EED8 143300eb
+    bl       camera_set               @ 0209EED8 143300eb
     pop      {r4, r5, r6, pc}         @ 0209EEDC 7080bde8
 
 @ ======================================================================
-@ script_op_074  [arm]  addr=0x0209EEE0 size=0x6C  category=unknown
+@ script_op_074_camera_look_at  [arm]  addr=0x0209EEE0 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AB690, sub_020ABB30
+@   - Calls: script_read_arg, actor_get_pos, camera_set
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_074:
+script_op_074_camera_look_at:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 0209EEE0 f8402de9
     sub      sp, sp, #8               @ 0209EEE4 08d04de2
@@ -12159,7 +12159,7 @@ script_op_074:
     add      r2, sp, #4               @ 0209EF10 04208de2
     add      r3, sp, #0               @ 0209EF14 00308de2
     mov      r4, r0                   @ 0209EF18 0040a0e1
-    bl       sub_020AB690             @ 0209EF1C db3100eb
+    bl       actor_get_pos            @ 0209EF1C db3100eb
     ldr      lr, [sp, #4]             @ 0209EF20 04e09de5
     add      r1, r7, #0x80            @ 0209EF24 801087e2
     ldr      ip, [sp]                 @ 0209EF28 00c09de5
@@ -12168,14 +12168,14 @@ script_op_074:
     mov      r3, r5                   @ 0209EF34 0530a0e1
     sub      r1, lr, r1               @ 0209EF38 01104ee0
     sub      r2, ip, r2               @ 0209EF3C 02204ce0
-    bl       sub_020ABB30             @ 0209EF40 fa3200eb
+    bl       camera_set               @ 0209EF40 fa3200eb
     add      sp, sp, #8               @ 0209EF44 08d08de2
     pop      {r3, r4, r5, r6, r7, pc} @ 0209EF48 f880bde8
 
 @ ======================================================================
 @ script_op_167  [arm]  addr=0x0209EF4C size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, script_get_context, sub_0209E4BC, sub_020ABB30
+@   - Calls: script_read_arg, script_get_context, sub_0209E4BC, camera_set
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_167:
@@ -12206,16 +12206,16 @@ script_op_167:
     ldrsh    r4, [lr, #2]             @ 0209EFA8 f240dee1
     sub      r1, ip, r1               @ 0209EFAC 01104ce0
     sub      r2, r4, r2               @ 0209EFB0 022044e0
-    bl       sub_020ABB30             @ 0209EFB4 dd3200eb
+    bl       camera_set               @ 0209EFB4 dd3200eb
     pop      {r4, r5, r6, r7, r8, pc} @ 0209EFB8 f081bde8
 
 @ ======================================================================
-@ script_op_073  [arm]  addr=0x0209EFBC size=0x2C  category=unknown
+@ script_op_073_wait_camera  [arm]  addr=0x0209EFBC size=0x2C  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_read_arg, sub_020ABB94, script_get_context, sub_0209CB10
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_073:
+script_op_073_wait_camera:
     .arm
     push     {r3, lr}                 @ 0209EFBC 08402de9
     bl       script_read_arg          @ 0209EFC0 bff6ffeb
@@ -12262,7 +12262,7 @@ script_op_075:
 @ ======================================================================
 @ script_op_127  [arm]  addr=0x0209F03C size=0x70  category=math (inferred)
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AB690, math_0209F0AC
+@   - Calls: script_read_arg, actor_get_pos, math_0209F0AC
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_127:
@@ -12282,7 +12282,7 @@ script_op_127:
     add      r2, sp, #0xc             @ 0209F06C 0c208de2
     add      r3, sp, #8               @ 0209F070 08308de2
     mov      r4, r0                   @ 0209F074 0040a0e1
-    bl       sub_020AB690             @ 0209F078 843100eb
+    bl       actor_get_pos            @ 0209F078 843100eb
     cmp      r0, #0                   @ 0209F07C 000050e3
     addeq    sp, sp, #0x10            @ 0209F080 10d08d02
     popeq    {r3, r4, r5, r6, r7, pc} @ 0209F084 f880bd08
@@ -12299,7 +12299,7 @@ script_op_127:
 @ ======================================================================
 @ math_0209F0AC  [arm]  addr=0x0209F0AC size=0x60  category=math (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_020AB340, thunk_020AB380, thunk_020AB480, math_020AB5A8
+@   - Calls: actor_exists, thunk_020AB380, thunk_020AB480, actor_set_pos
 @   - Called from 3 known site(s)
 @ ======================================================================
 math_0209F0AC:
@@ -12309,7 +12309,7 @@ math_0209F0AC:
     mov      r6, r1                   @ 0209F0B4 0160a0e1
     mov      r5, r2                   @ 0209F0B8 0250a0e1
     mov      r4, r3                   @ 0209F0BC 0340a0e1
-    bl       sub_020AB340             @ 0209F0C0 9e3000eb
+    bl       actor_exists             @ 0209F0C0 9e3000eb
     cmp      r0, #0                   @ 0209F0C4 000050e3
     popeq    {r3, r4, r5, r6, r7, pc} @ 0209F0C8 f880bd08
     cmn      r5, #1                   @ 0209F0CC 010075e3
@@ -12328,13 +12328,13 @@ loc_0209F0EC:
     mov      r1, r6                   @ 0209F0F8 0610a0e1
     mov      r2, r4                   @ 0209F0FC 0420a0e1
     str      ip, [sp]                 @ 0209F100 00c08de5
-    bl       math_020AB5A8            @ 0209F104 273100eb
+    bl       actor_set_pos            @ 0209F104 273100eb
     pop      {r3, r4, r5, r6, r7, pc} @ 0209F108 f880bde8
 
 @ ======================================================================
 @ script_op_076_actor_move_rel  [arm]  addr=0x0209F10C size=0xA8  category=math (inferred)
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AB340, thunk_020AB380, thunk_020AB480, sub_020AB690, math_020AB5A8
+@   - Calls: script_read_arg, actor_exists, thunk_020AB380, thunk_020AB480, actor_get_pos, actor_set_pos
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_076_actor_move_rel:
@@ -12354,7 +12354,7 @@ script_op_076_actor_move_rel:
     bl       script_read_arg          @ 0209F13C 60f6ffeb
     mov      r1, r6                   @ 0209F140 0610a0e1
     mov      r4, r0                   @ 0209F144 0040a0e1
-    bl       sub_020AB340             @ 0209F148 7c3000eb
+    bl       actor_exists             @ 0209F148 7c3000eb
     cmp      r0, #0                   @ 0209F14C 000050e3
     addeq    sp, sp, #0xc             @ 0209F150 0cd08d02
     popeq    {r4, r5, r6, r7, r8, sb, pc} @ 0209F154 f083bd08
@@ -12372,7 +12372,7 @@ loc_0209F178:
     add      r3, sp, #4               @ 0209F17C 04308de2
     mov      r0, r4                   @ 0209F180 0400a0e1
     mov      r1, r6                   @ 0209F184 0610a0e1
-    bl       sub_020AB690             @ 0209F188 403100eb
+    bl       actor_get_pos            @ 0209F188 403100eb
     str      sb, [sp]                 @ 0209F18C 00908de5
     ldr      r2, [sp, #8]             @ 0209F190 08209de5
     ldr      r3, [sp, #4]             @ 0209F194 04309de5
@@ -12380,7 +12380,7 @@ loc_0209F178:
     mov      r1, r6                   @ 0209F19C 0610a0e1
     add      r2, r2, r7               @ 0209F1A0 072082e0
     add      r3, r3, r8               @ 0209F1A4 083083e0
-    bl       math_020AB5A8            @ 0209F1A8 fe3000eb
+    bl       actor_set_pos            @ 0209F1A8 fe3000eb
     add      sp, sp, #0xc             @ 0209F1AC 0cd08de2
     pop      {r4, r5, r6, r7, r8, sb, pc} @ 0209F1B0 f083bde8
 

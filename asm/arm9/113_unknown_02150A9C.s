@@ -2613,7 +2613,7 @@ loc_02151004:
     .word    0x0209E1E4          @ 02153148 | func pointer -> script_op_053
     .word    0x0209E3A8          @ 0215314C | func pointer -> script_op_054
     .word    0x0209E60C          @ 02153150 | func pointer -> sub_0209E60C
-    .word    0x0209E624          @ 02153154 | func pointer -> script_op_056
+    .word    0x0209E624          @ 02153154 | func pointer -> script_op_056_run_handler
     .word    0x0209E5C0          @ 02153158 | func pointer -> script_op_057
     .word    0x0209E5F8          @ 0215315C
     .word    0x0209E660          @ 02153160 | func pointer -> script_op_059_obj_create
@@ -2629,14 +2629,14 @@ loc_02151004:
     .word    0x0209ECE4          @ 02153188 | func pointer -> script_op_069
     .word    0x0209ED88          @ 0215318C | func pointer -> script_op_070_warp
     .word    0x0209EE90          @ 02153190 | func pointer -> sub_0209EE90
-    .word    0x0209EEAC          @ 02153194 | func pointer -> script_op_072
-    .word    0x0209EFBC          @ 02153198 | func pointer -> script_op_073
-    .word    0x0209EEE0          @ 0215319C | func pointer -> script_op_074
+    .word    0x0209EEAC          @ 02153194 | func pointer -> script_op_072_camera_set
+    .word    0x0209EFBC          @ 02153198 | func pointer -> script_op_073_wait_camera
+    .word    0x0209EEE0          @ 0215319C | func pointer -> script_op_074_camera_look_at
     .word    0x0209EFE8          @ 021531A0 | func pointer -> script_op_075
     .word    0x0209F10C          @ 021531A4 | func pointer -> script_op_076_actor_move_rel
     .word    0x0209F1B4          @ 021531A8 | func pointer -> script_op_077_actor_place
     .word    0x0209F224          @ 021531AC | func pointer -> script_op_078_wait_actor_idle
-    .word    0x0209F278          @ 021531B0 | func pointer -> script_op_079
+    .word    0x0209F278          @ 021531B0 | func pointer -> script_op_079_actor_set_frame
     .word    0x0209F2BC          @ 021531B4 | func pointer -> script_op_080
     .word    0x0209F2F8          @ 021531B8 | func pointer -> script_op_081
     .word    0x0209F320          @ 021531BC | func pointer -> script_op_082
@@ -2671,7 +2671,7 @@ loc_02151004:
     .word    0x020A12CC          @ 02153230 | func pointer -> script_op_111_touch
     .word    0x020A13BC          @ 02153234 | func pointer -> script_op_112_touch
     .word    0x020A1480          @ 02153238 | func pointer -> script_op_113
-    .word    0x020A14E0          @ 0215323C | func pointer -> script_op_114_actor_anim
+    .word    0x020A14E0          @ 0215323C | func pointer -> script_op_114_actor_set_pose
     .word    0x020A1514          @ 02153240 | func pointer -> script_op_115
     .word    0x020A17DC          @ 02153244 | func pointer -> script_op_116_spawn_task
     .word    0x020A1B20          @ 02153248 | func pointer -> script_op_117
@@ -2691,7 +2691,7 @@ loc_02151004:
     .word    0x020A2548          @ 02153280 | func pointer -> script_op_131
     .word    0x020A2588          @ 02153284 | func pointer -> script_op_132
     .word    0x020A2680          @ 02153288 | func pointer -> script_op_133
-    .word    0x020A2D84          @ 0215328C | func pointer -> script_op_134
+    .word    0x020A2D84          @ 0215328C | func pointer -> script_op_134_actor_show
     .word    0x0209ED58          @ 02153290 | func pointer -> script_op_135
     .word    0x020A2DB0          @ 02153294 | func pointer -> script_op_136
     .word    0x020A2E30          @ 02153298 | func pointer -> script_op_137_name_slot

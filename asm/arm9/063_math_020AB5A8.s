@@ -3,12 +3,12 @@
     .text
 
 @ ======================================================================
-@ math_020AB5A8  [arm]  addr=0x020AB5A8 size=0x64  category=math (inferred)
+@ actor_set_pos  [arm]  addr=0x020AB5A8 size=0x64  category=math (inferred)
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920, math_020A73B8
+@   - Calls: task_find_by_id, chr_get, math_020A73B8
 @   - Called from 2 known site(s)
 @ ======================================================================
-math_020AB5A8:
+actor_set_pos:
     .arm
     push     {r4, r5, r6, lr}         @ 020AB5A8 70402de9
     ldr      ip, [pc, #0x54]          @ 020AB5AC 54c09fe5
@@ -26,7 +26,7 @@ loc_020AB5D0:
     popeq    {r4, r5, r6, pc}         @ 020AB5D8 7080bd08
     ldr      r0, [r0, #0x3c]          @ 020AB5DC 3c0090e5
     mov      r1, r6                   @ 020AB5E0 0610a0e1
-    bl       sub_020A6920             @ 020AB5E4 cdecffeb
+    bl       chr_get                  @ 020AB5E4 cdecffeb
     cmp      r0, #0                   @ 020AB5E8 000050e3
     moveq    r0, #0                   @ 020AB5EC 0000a003
     popeq    {r4, r5, r6, pc}         @ 020AB5F0 7080bd08
@@ -38,12 +38,12 @@ loc_020AB5D0:
     .word    0x022366E0          @ 020AB608
 
 @ ======================================================================
-@ sub_020AB60C  [arm]  addr=0x020AB60C size=0x84  category=unknown
+@ actor_is_idle  [arm]  addr=0x020AB60C size=0x84  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920
+@   - Calls: task_find_by_id, chr_get
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_020AB60C:
+actor_is_idle:
     .arm
     push     {r4, lr}                 @ 020AB60C 10402de9
     ldr      r2, [pc, #0x74]          @ 020AB610 74209fe5
@@ -59,7 +59,7 @@ loc_020AB62C:
     popeq    {r4, pc}                 @ 020AB634 1080bd08
     ldr      r0, [r0, #0x3c]          @ 020AB638 3c0090e5
     mov      r1, r4                   @ 020AB63C 0410a0e1
-    bl       sub_020A6920             @ 020AB640 b6ecffeb
+    bl       chr_get                  @ 020AB640 b6ecffeb
     cmp      r0, #0                   @ 020AB644 000050e3
     moveq    r0, #0                   @ 020AB648 0000a003
     popeq    {r4, pc}                 @ 020AB64C 1080bd08
@@ -82,12 +82,12 @@ loc_020AB684:
     .word    0x022366E0          @ 020AB68C
 
 @ ======================================================================
-@ sub_020AB690  [arm]  addr=0x020AB690 size=0x60  category=unknown
+@ actor_get_pos  [arm]  addr=0x020AB690 size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920, sub_020A7500
+@   - Calls: task_find_by_id, chr_get, sub_020A7500
 @   - Called from 19 known site(s)
 @ ======================================================================
-sub_020AB690:
+actor_get_pos:
     .arm
     push     {r4, r5, r6, lr}         @ 020AB690 70402de9
     ldr      ip, [pc, #0x50]          @ 020AB694 50c09fe5
@@ -105,7 +105,7 @@ loc_020AB6B8:
     popeq    {r4, r5, r6, pc}         @ 020AB6C0 7080bd08
     ldr      r0, [r0, #0x3c]          @ 020AB6C4 3c0090e5
     mov      r1, r6                   @ 020AB6C8 0610a0e1
-    bl       sub_020A6920             @ 020AB6CC 93ecffeb
+    bl       chr_get                  @ 020AB6CC 93ecffeb
     cmp      r0, #0                   @ 020AB6D0 000050e3
     moveq    r0, #0                   @ 020AB6D4 0000a003
     popeq    {r4, r5, r6, pc}         @ 020AB6D8 7080bd08
@@ -154,7 +154,7 @@ sub_020AB6F0:
 @ ======================================================================
 @ sub_020AB750  [arm]  addr=0x020AB750 size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920, sub_020A7578
+@   - Calls: task_find_by_id, chr_get, sub_020A7578
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AB750:
@@ -173,7 +173,7 @@ loc_020AB770:
     popeq    {r4, pc}                 @ 020AB778 1080bd08
     ldr      r0, [r0, #0x3c]          @ 020AB77C 3c0090e5
     mov      r1, r4                   @ 020AB780 0410a0e1
-    bl       sub_020A6920             @ 020AB784 65ecffeb
+    bl       chr_get                  @ 020AB784 65ecffeb
     cmp      r0, #0                   @ 020AB788 000050e3
     moveq    r0, #0                   @ 020AB78C 0000a003
     popeq    {r4, pc}                 @ 020AB790 1080bd08
@@ -182,12 +182,12 @@ loc_020AB770:
     .word    0x022366E0          @ 020AB79C
 
 @ ======================================================================
-@ sub_020AB7A0  [arm]  addr=0x020AB7A0 size=0x58  category=unknown
+@ actor_show  [arm]  addr=0x020AB7A0 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920, sub_020A75A4
+@   - Calls: task_find_by_id, chr_get, sub_020A75A4
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_020AB7A0:
+actor_show:
     .arm
     push     {r3, r4, r5, lr}         @ 020AB7A0 38402de9
     ldr      r3, [pc, #0x48]          @ 020AB7A4 48309fe5
@@ -204,7 +204,7 @@ loc_020AB7C4:
     popeq    {r3, r4, r5, pc}         @ 020AB7CC 3880bd08
     ldr      r0, [r0, #0x3c]          @ 020AB7D0 3c0090e5
     mov      r1, r5                   @ 020AB7D4 0510a0e1
-    bl       sub_020A6920             @ 020AB7D8 50ecffeb
+    bl       chr_get                  @ 020AB7D8 50ecffeb
     cmp      r0, #0                   @ 020AB7DC 000050e3
     moveq    r0, #0                   @ 020AB7E0 0000a003
     popeq    {r3, r4, r5, pc}         @ 020AB7E4 3880bd08
@@ -216,7 +216,7 @@ loc_020AB7C4:
 @ ======================================================================
 @ sub_020AB7F8  [arm]  addr=0x020AB7F8 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920, sub_020A7618
+@   - Calls: task_find_by_id, chr_get, sub_020A7618
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020AB7F8:
@@ -236,7 +236,7 @@ loc_020AB81C:
     popeq    {r3, r4, r5, pc}         @ 020AB824 3880bd08
     ldr      r0, [r0, #0x3c]          @ 020AB828 3c0090e5
     mov      r1, r5                   @ 020AB82C 0510a0e1
-    bl       sub_020A6920             @ 020AB830 3aecffeb
+    bl       chr_get                  @ 020AB830 3aecffeb
     cmp      r0, #0                   @ 020AB834 000050e3
     moveq    r0, #0                   @ 020AB838 0000a003
     popeq    {r3, r4, r5, pc}         @ 020AB83C 3880bd08
@@ -346,7 +346,7 @@ loc_020AB934:
 @ ======================================================================
 @ sub_020AB960  [arm]  addr=0x020AB960 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920, sub_020A74A8, sub_020A7150
+@   - Calls: task_find_by_id, chr_get, sub_020A74A8, sub_020A7150
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020AB960:
@@ -366,7 +366,7 @@ loc_020AB980:
     moveq    r0, #0                   @ 020AB98C 0000a003
     popeq    {r4, pc}                 @ 020AB990 1080bd08
     mov      r1, r4                   @ 020AB994 0410a0e1
-    bl       sub_020A6920             @ 020AB998 e0ebffeb
+    bl       chr_get                  @ 020AB998 e0ebffeb
     movs     r4, r0                   @ 020AB99C 0040b0e1
     moveq    r0, #0                   @ 020AB9A0 0000a003
     popeq    {r4, pc}                 @ 020AB9A4 1080bd08
@@ -381,7 +381,7 @@ loc_020AB980:
 @ ======================================================================
 @ sub_020AB9C4  [arm]  addr=0x020AB9C4 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6920, sub_020A7124, sub_020A7258
+@   - Calls: task_find_by_id, chr_get, sub_020A7124, sub_020A7258
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020AB9C4:
@@ -401,7 +401,7 @@ loc_020AB9E4:
     moveq    r0, #0                   @ 020AB9F0 0000a003
     popeq    {r4, pc}                 @ 020AB9F4 1080bd08
     mov      r1, r4                   @ 020AB9F8 0410a0e1
-    bl       sub_020A6920             @ 020AB9FC c7ebffeb
+    bl       chr_get                  @ 020AB9FC c7ebffeb
     movs     r4, r0                   @ 020ABA00 0040b0e1
     moveq    r0, #0                   @ 020ABA04 0000a003
     popeq    {r4, pc}                 @ 020ABA08 1080bd08
@@ -504,12 +504,12 @@ loc_020ABB24:
     .word    0x022366E0          @ 020ABB2C
 
 @ ======================================================================
-@ sub_020ABB30  [arm]  addr=0x020ABB30 size=0x64  category=unknown
+@ camera_set  [arm]  addr=0x020ABB30 size=0x64  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: task_find_by_id, sub_020A6030, sub_020A6058
 @   - Called from 5 known site(s)
 @ ======================================================================
-sub_020ABB30:
+camera_set:
     .arm
     push     {r4, r5, r6, lr}         @ 020ABB30 70402de9
     ldr      ip, [pc, #0x54]          @ 020ABB34 54c09fe5

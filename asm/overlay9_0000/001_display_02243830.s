@@ -4451,7 +4451,7 @@ loc_02246F84:
     mov      r3, r0                   @ 02246FC8 0030a0e1
     sub      r1, r1, #0x50            @ 02246FCC 501041e2
     sub      r2, r2, #0x70            @ 02246FD0 702042e2
-    bl       sub_020ABB30             @ 02246FD4 d592f9eb
+    bl       camera_set               @ 02246FD4 d592f9eb
 loc_02246FD8:
     ldr      r0, [r6, #0x1c]          @ 02246FD8 1c0096e5
     orr      r0, r0, #0x40000000      @ 02246FDC 010180e3
@@ -5299,7 +5299,7 @@ sub_02247914:
     add      r3, sp, #8               @ 0224794C 08308de2
     mov      r0, r5                   @ 02247950 0500a0e1
     mov      r1, r6                   @ 02247954 0610a0e1
-    bl       sub_020AB690             @ 02247958 4c8ff9eb
+    bl       actor_get_pos            @ 02247958 4c8ff9eb
     cmp      r0, #0                   @ 0224795C 000050e3
     addeq    sp, sp, #0x10            @ 02247960 10d08d02
     popeq    {r4, r5, r6, pc}         @ 02247964 7080bd08
@@ -5657,14 +5657,14 @@ loc_02247CF4:
     add      r2, sp, #0x24            @ 02247D24 24208de2
     add      r3, sp, #0x20            @ 02247D28 20308de2
     mov      r0, r5                   @ 02247D2C 0500a0e1
-    bl       sub_020AB690             @ 02247D30 568ef9eb
+    bl       actor_get_pos            @ 02247D30 568ef9eb
     ldr      r1, [sp, #0x24]          @ 02247D34 24109de5
     ldr      r2, [sp, #0x20]          @ 02247D38 20209de5
     mov      r0, r5                   @ 02247D3C 0500a0e1
     mov      r3, r5                   @ 02247D40 0530a0e1
     sub      r1, r1, #0x80            @ 02247D44 801041e2
     sub      r2, r2, #0x70            @ 02247D48 702042e2
-    bl       sub_020ABB30             @ 02247D4C 778ff9eb
+    bl       camera_set               @ 02247D4C 778ff9eb
     ldrh     r0, [sl]                 @ 02247D50 b000dae1
     orr      r0, r0, #9               @ 02247D54 090080e3
     strh     r0, [sl]                 @ 02247D58 b000cae1
@@ -5711,14 +5711,14 @@ loc_02247DA4:
     add      r2, sp, #0x1c            @ 02247DD0 1c208de2
     add      r3, sp, #0x18            @ 02247DD4 18308de2
     mov      r0, r5                   @ 02247DD8 0500a0e1
-    bl       sub_020AB690             @ 02247DDC 2b8ef9eb
+    bl       actor_get_pos            @ 02247DDC 2b8ef9eb
     ldr      r1, [sp, #0x1c]          @ 02247DE0 1c109de5
     ldr      r2, [sp, #0x18]          @ 02247DE4 18209de5
     mov      r0, r5                   @ 02247DE8 0500a0e1
     mov      r3, r5                   @ 02247DEC 0530a0e1
     sub      r1, r1, #0x80            @ 02247DF0 801041e2
     sub      r2, r2, #0x70            @ 02247DF4 702042e2
-    bl       sub_020ABB30             @ 02247DF8 4c8ff9eb
+    bl       camera_set               @ 02247DF8 4c8ff9eb
     ldrh     r0, [sl]                 @ 02247DFC b000dae1
     orr      r0, r0, #9               @ 02247E00 090080e3
     strh     r0, [sl]                 @ 02247E04 b000cae1
@@ -5762,7 +5762,7 @@ loc_02247E34:
     add      r2, sp, #0x14            @ 02247E70 14208de2
     add      r3, sp, #0x10            @ 02247E74 10308de2
     mov      r0, r5                   @ 02247E78 0500a0e1
-    bl       sub_020AB690             @ 02247E7C 038ef9eb
+    bl       actor_get_pos            @ 02247E7C 038ef9eb
     ldr      r2, [sp, #0x14]          @ 02247E80 14209de5
     ldr      r0, [sp, #0xc]           @ 02247E84 0c009de5
     ldrh     r1, [sl]                 @ 02247E88 b010dae1
@@ -5852,7 +5852,7 @@ sub_02247F80:
     mov      r0, #0                   @ 02247FA8 0000a0e3
     mov      r3, #0x2800              @ 02247FAC 0a3ba0e3
 loc_02247FB0:
-    bl       sub_020ABB30             @ 02247FB0 de8ef9eb
+    bl       camera_set               @ 02247FB0 de8ef9eb
     b        loc_02248074             @ 02247FB4 2e0000ea
 loc_02247FB8:
     tst      sb, #0xf0                @ 02247FB8 f00019e3
@@ -6013,7 +6013,7 @@ sub_02248160:
     add      r2, sp, #4               @ 0224818C 04208de2
     add      r3, sp, #0               @ 02248190 00308de2
     mov      r0, r4                   @ 02248194 0400a0e1
-    bl       sub_020AB690             @ 02248198 3c8df9eb
+    bl       actor_get_pos            @ 02248198 3c8df9eb
     ldr      r0, [r6, #0xc]           @ 0224819C 0c0096e5
     ldr      r1, [sp, #4]             @ 022481A0 04109de5
     ldr      r2, [sp]                 @ 022481A4 00209de5
@@ -6109,7 +6109,7 @@ sub_02248250:
     mov      r0, sb                   @ 0224827C 0900a0e1
     mov      r2, sb                   @ 02248280 0920a0e1
     mov      r3, r8                   @ 02248284 0830a0e1
-    bl       sub_020AB4E8             @ 02248288 968cf9eb
+    bl       actor_set_frame          @ 02248288 968cf9eb
     b        loc_022482A0             @ 0224828C 030000ea
 loc_02248290:
     tst      r2, #8                   @ 02248290 080012e3
@@ -9624,7 +9624,7 @@ sub_0224AEC0:
     add      r1, r7, #8               @ 0224AEE4 081087e2
     add      r2, sp, #0x1c            @ 0224AEE8 1c208de2
     add      r3, sp, #0x18            @ 0224AEEC 18308de2
-    bl       sub_020AB690             @ 0224AEF0 e681f9eb
+    bl       actor_get_pos            @ 0224AEF0 e681f9eb
     ldr      r2, [sp, #0x1c]          @ 0224AEF4 1c209de5
     ldr      r1, [sp, #0x14]          @ 0224AEF8 14109de5
     ldr      r3, [sp, #0x18]          @ 0224AEFC 18309de5

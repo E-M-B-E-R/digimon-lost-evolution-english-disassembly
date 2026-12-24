@@ -789,7 +789,7 @@ sub_020A6264:
 @ ======================================================================
 @ sub_020A62DC  [arm]  addr=0x020A62DC size=0x68  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A6920
+@   - Calls: chr_get
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A62DC:
@@ -803,7 +803,7 @@ sub_020A62DC:
     subne    r2, r3, #1               @ 020A62F4 01204312
     cmpne    r1, r2                   @ 020A62F8 02005111
     beq      loc_020A6308             @ 020A62FC 0100000a
-    bl       sub_020A6920             @ 020A6300 860100eb
+    bl       chr_get                  @ 020A6300 860100eb
     mov      r3, r0                   @ 020A6304 0030a0e1
 loc_020A6308:
     cmp      r3, #0                   @ 020A6308 000053e3
@@ -1418,12 +1418,12 @@ sub_020A68F8:
     pop      {r3, r4, r5, r6, r7, pc} @ 020A691C f880bde8
 
 @ ======================================================================
-@ sub_020A6920  [arm]  addr=0x020A6920 size=0x34  category=unknown
+@ chr_get  [arm]  addr=0x020A6920 size=0x34  category=unknown
 @   - Uses multiply instructions
 @   - Calls: sub_020A67B4
 @   - Called from 20 known site(s)
 @ ======================================================================
-sub_020A6920:
+chr_get:
     .arm
     push     {r4, lr}                 @ 020A6920 10402de9
     cmp      r1, #0x30                @ 020A6924 300051e3
@@ -1458,14 +1458,14 @@ sub_020A6954:
 @ ======================================================================
 @ sub_020A6974  [arm]  addr=0x020A6974 size=0x10A  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A6920, sub_020A6748, math_020A8260, sub_020A7C44, sub_0208AF4C, sub_020A7DE0
+@   - Calls: chr_get, sub_020A6748, math_020A8260, sub_020A7C44, sub_0208AF4C, sub_020A7DE0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A6974:
     .arm
     ldr      r0, [sp]                 @ 020A6974 00009de5
     ldr      r1, [sp, #8]             @ 020A6978 08109de5
-    bl       sub_020A6920             @ 020A697C e7ffffeb
+    bl       chr_get                  @ 020A697C e7ffffeb
     movs     r6, r0                   @ 020A6980 0060b0e1
     beq      loc_020A6CF0             @ 020A6984 d900000a
     ldr      r0, [sp]                 @ 020A6988 00009de5
@@ -2671,7 +2671,7 @@ loc_020A768C:
 @ ======================================================================
 @ sub_020A7694  [arm]  addr=0x020A7694 size=0xC4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A6920, sub_0208AEC0
+@   - Calls: chr_get, sub_0208AEC0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A7694:
@@ -2683,7 +2683,7 @@ sub_020A7694:
     mov      r7, r2                   @ 020A76A4 0270a0e1
     mov      r6, r3                   @ 020A76A8 0360a0e1
     mov      r5, #0                   @ 020A76AC 0050a0e3
-    bl       sub_020A6920             @ 020A76B0 9afcffeb
+    bl       chr_get                  @ 020A76B0 9afcffeb
     movs     r4, r0                   @ 020A76B4 0040b0e1
     addeq    sp, sp, #0xc             @ 020A76B8 0cd08d02
     moveq    r0, r5                   @ 020A76BC 0500a001
@@ -2729,13 +2729,13 @@ sub_020A7694:
 @ ======================================================================
 @ sub_020A7758  [arm]  addr=0x020A7758 size=0x28  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A6920
+@   - Calls: chr_get
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A7758:
     .arm
     push     {r3, lr}                 @ 020A7758 08402de9
-    bl       sub_020A6920             @ 020A775C 6ffcffeb
+    bl       chr_get                  @ 020A775C 6ffcffeb
     cmp      r0, #0                   @ 020A7760 000050e3
     moveq    r0, #1                   @ 020A7764 0100a003
     popeq    {r3, pc}                 @ 020A7768 0880bd08
@@ -2770,14 +2770,14 @@ sub_020A7780:
 @ ======================================================================
 @ sub_020A77AC  [arm]  addr=0x020A77AC size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A6920, sub_020852CC, sub_020A77AC
+@   - Calls: chr_get, sub_020852CC, sub_020A77AC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A77AC:
     .arm
     mov      r0, sb                   @ 020A77AC 0900a0e1
     mov      r1, r8                   @ 020A77B0 0810a0e1
-    bl       sub_020A6920             @ 020A77B4 59fcffeb
+    bl       chr_get                  @ 020A77B4 59fcffeb
     cmp      r0, #0                   @ 020A77B8 000050e3
     ldrne    r0, [r0, #0x10]          @ 020A77BC 10009015
     cmpne    r0, r4                   @ 020A77C0 04005011
