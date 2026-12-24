@@ -9,6 +9,8 @@ propagation and address-neighbour smoothing.
 import bisect
 import os
 import re
+import shutil
+import textwrap
 import struct
 from collections import Counter
 
@@ -139,6 +141,7 @@ def organize(mods, out_root, arm9_name="arm9"):
     for mname, m in mods.items():
         syms = load_symbols(mname)
         cmts = load_comments(mname)
+        used = set()
         for f in infos[mname]:
             f.doc = cmts.pop(f.addr, [])
             for a in [a for a in cmts if f.addr < a < f.end]:
@@ -146,6 +149,10 @@ def organize(mods, out_root, arm9_name="arm9"):
             f.name = syms.get(f.addr) or make_name(f, mods[mname])
             if f.addr in syms:
                 make_name(f, mods[mname])
+            f.name = pascal(f.name)
+            if f.name in used:
+                f.name += "_%08X" % f.addr
+            used.add(f.name)
             names[(mname, f.addr)] = f.name
 
     def resolve(mname, addr):
@@ -387,6 +394,12 @@ def shape(f, m):
     return None
 
 
+def pascal(name):
+    """snake_case -> PascalCase; 8-digit hex address suffixes stay as _XXXXXXXX."""
+    parts = name.split("_")
+    return "".join(("_" + p) if re.fullmatch(r"[0-9A-F]{8}", p) else p[:1].upper() + p[1:] for p in parts)
+
+
 def make_name(f, m):
     sh = shape(f, m)
     f.shape = sh
@@ -438,7 +451,7 @@ def render_range(m, mname, a, b, resolve, notes, start_mode=None):
         if a in m.insns and covered[off]:
             sz, t, i = m.insns[a]
             if t != mode:
-                out.append("    .thumb" if t else "    .arm")
+                out.append("\t.thumb" if t else "\t.arm")
                 mode = t
             if a in m.labels and not (a in m.funcs):
                 out.append("%s:" % local_label(a))
@@ -456,7 +469,9 @@ def render_range(m, mname, a, b, resolve, notes, start_mode=None):
                     op = nm or op
             raw = m.data[off:off + sz].hex()
             note = notes.get(a)
-            out.append("    %-8s %-24s @ %08X %s%s" % (i.mnemonic, op, a, raw, " | " + note if note else ""))
+            if note:
+                out.append("\t; " + note)
+            out.append("\t%-8s %-24s ; %08X %s" % (i.mnemonic, op, a, raw))
             a += sz
             continue
         if a in m.labels and a not in m.funcs:
@@ -464,19 +479,21 @@ def render_range(m, mname, a, b, resolve, notes, start_mode=None):
         if a % 4 == 0 and a + 4 <= b and not covered[off:off + 4].count(1):
             w = m.word(a)
             n = data_note(m, mname, w, resolve)
-            out.append("    .word    0x%08X          @ %08X%s" % (w, a, " | " + n if n else ""))
+            if n:
+                out.append("\t; " + n)
+            out.append("\t.word    0x%08X          ; %08X" % (w, a))
             a += 4
         elif a % 2 == 0 and a + 2 <= b and not covered[off:off + 2].count(1):
-            out.append("    .hword   0x%04X              @ %08X" % (m.hword(a), a))
+            out.append("\t.hword   0x%04X              ; %08X" % (m.hword(a), a))
             a += 2
         else:
-            out.append("    .byte    0x%02X                @ %08X" % (m.data[off], a))
+            out.append("\t.byte    0x%02X                ; %08X" % (m.data[off], a))
             a += 1
     return out
 
 
 def local_label(a):
-    return "loc_%08X" % a
+    return ".loc_%08X" % a
 
 
 def data_note(m, mname, w, resolve):
@@ -517,9 +534,8 @@ def write_module(m, mname, funcs, resolve, out_root, arm9):
             merged.append(s)
     segs = merged
     mdir = os.path.join(out_root, mname)
+    shutil.rmtree(mdir, ignore_errors=True)
     os.makedirs(mdir, exist_ok=True)
-    for old in os.listdir(mdir):
-        os.remove(os.path.join(mdir, old))
     # group into chunks
     chunks = []
     cur = None
@@ -540,24 +556,29 @@ def write_module(m, mname, funcs, resolve, out_root, arm9):
     chunks = merge_small(chunks)
     index = []
     for n, c in enumerate(chunks):
-        fname = "%03d_%s_%08X.s" % (n, c["cat"], c["start"])
+        fname = "%s/%s_%08X.s" % (c["cat"], c["cat"], c["start"])
         c["file"] = fname
-        lines = ["@ FILE %s  addr=0x%08X-0x%08X  category=%s" % (fname, c["start"], c["end"], c["cat"]),
-                 "@ Mostly: " + CATEGORY_DESC.get(c["cat"], "Code grouped by address proximity.") + " (see each function header for its own classification; categories are heuristic)",
-                 "    .text", ""]
+        lines = ["; %s  0x%08X-0x%08X  (%s)" % (fname, c["start"], c["end"], c["cat"]),
+                 "; " + CATEGORY_DESC.get(c["cat"], "Code grouped by address proximity.") + " Categories are heuristic.",
+                 "", "\t.text", ""]
         for (a, b, kind, f) in c["segs"]:
             if kind == "func":
                 lines += func_header(f, m, mname, resolve)
-                lines.append("%s:" % f.name)
                 lines += render_range(m, mname, a, b, resolve, f.notes)
                 lines.append("")
                 index.append("%08X %6X %-10s %s" % (a, b - a, f.cat, f.name))
             else:
-                lines.append("@ ---- data block 0x%08X-0x%08X (%d bytes, not recognised as code) ----" % (a, b, b - a))
+                lines.append("; data block 0x%08X-0x%08X (%d bytes, not recognised as code)" % (a, b, b - a))
                 lines += render_range(m, mname, a, b, resolve, {})
                 lines.append("")
                 index.append("%08X %6X %-10s %s" % (a, b - a, "data", "data_%08X" % a))
+        os.makedirs(os.path.dirname(os.path.join(mdir, fname)), exist_ok=True)
         open(os.path.join(mdir, fname), "w").write("\n".join(lines) + "\n")
+    with open(os.path.join(mdir, "main.s"), "w") as fh:
+        fh.write("; %s: every source file in address order (like pokecrystal's main.asm).\n" % mname)
+        fh.write("; Files are grouped into one directory per subsystem.\n\n")
+        for c in chunks:
+            fh.write('\t.include "%s"\n' % c["file"])
     with open(os.path.join(mdir, "INDEX.txt"), "w") as fh:
         fh.write("# %s: addr size category name\n" % mname)
         fh.write("\n".join(index) + "\n")
@@ -609,19 +630,19 @@ def merge_small(chunks):
 
 
 def func_header(f, m, mname, resolve):
+    """pokecrystal style: 'Name::' followed by a ';' description, no banner."""
     callees = [resolve(mname, c) or "0x%08X" % c for c in f.callee_addrs[:8]]
-    lines = ["@ " + "=" * 70,
-             "@ %s  [%s]  addr=0x%08X size=0x%X  category=%s%s" % (
-                 f.name, "thumb" if f.thumb else "arm", f.addr, f.end - f.addr, f.cat,
-                 " (inferred)" if f.inferred else "")]
-    for d in getattr(f, "doc", []):
-        lines.append("@ >> " + d)
-    for p in summary(f, m, resolve, mname):
-        lines.append("@   - " + p)
+    lines = ["", "%s::" % f.name]
+    docs = list(getattr(f, "doc", []))
+    if docs:
+        lines += ["; " + w for d in docs for w in textwrap.wrap(d, 76) or [""]]
+    else:
+        lines += ["; " + p for p in summary(f, m, resolve, mname)]
+    lines.append("; %s at 0x%08X, 0x%X bytes%s" % ("thumb" if f.thumb else "arm", f.addr, f.end - f.addr,
+                                               ", class: " + f.cat if f.cat != "unknown" else ""))
     if callees:
-        lines.append("@   - Calls: " + ", ".join(callees) + (" ..." if len(f.callee_addrs) > 8 else ""))
-    lines.append("@   - Called from %d known site(s)" % f.n_callers)
-    lines.append("@ " + "=" * 70)
+        lines.append("; calls: " + ", ".join(callees) + (" ..." if len(f.callee_addrs) > 8 else ""))
+    lines.append("; called from %d known site(s)" % f.n_callers)
     return lines
 
 

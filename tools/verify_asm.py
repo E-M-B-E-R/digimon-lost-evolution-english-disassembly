@@ -12,16 +12,15 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from disasm import blz_decompress  # noqa: E402
 
-LINE = re.compile(r"^\s+(\S+)\s+(.*?)\s*@ ([0-9A-F]{8})(?: ([0-9a-f]+))?(?: \| .*)?$")
+LINE = re.compile(r"^\s+(\S+)\s+(.*?)\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
 
 
 def rebuild(moddir):
     """Concatenate every chunk file of a module in address order."""
     pieces = {}
-    for fn in sorted(os.listdir(moddir)):
-        if not fn.endswith(".s"):
-            continue
-        for line in open(os.path.join(moddir, fn)):
+    files = sorted(os.path.join(d, f) for d, _, fs in os.walk(moddir) for f in fs if f.endswith(".s"))
+    for path in files:
+        for line in open(path):
             m = LINE.match(line.rstrip("\n"))
             if not m:
                 continue
