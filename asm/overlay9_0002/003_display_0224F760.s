@@ -3932,7 +3932,7 @@ sub_022524A8:
     popeq    {r3, pc}                 @ 022524D0 0880bd08
     ldr      r0, [pc, #0x1c]          @ 022524D4 1c009fe5
     ldrsh    r0, [r0, r1]             @ 022524D8 f10090e1
-    bl       sub_020AC7D8             @ 022524DC bd68f9eb
+    bl       species_get_info         @ 022524DC bd68f9eb
     cmp      r0, #0                   @ 022524E0 000050e3
     mvneq    r0, #0                   @ 022524E4 0000e003
     ldrne    r0, [r0]                 @ 022524E8 00009015
@@ -4215,10 +4215,10 @@ sub_02252800:
     mvnne    r0, #1                   @ 02252810 0100e013
     popne    {r3, r4, r5, pc}         @ 02252814 3880bd18
     mov      r0, r5                   @ 02252818 0500a0e1
-    bl       sub_020AC7D8             @ 0225281C ed67f9eb
+    bl       species_get_info         @ 0225281C ed67f9eb
     mov      r4, r0                   @ 02252820 0040a0e1
     mov      r0, r5                   @ 02252824 0500a0e1
-    bl       sub_020AE708             @ 02252828 b66ff9eb
+    bl       dex_get_scan_rate        @ 02252828 b66ff9eb
     ldr      r1, [r4]                 @ 0225282C 001094e5
     lsl      r0, r0, #0x10            @ 02252830 0008a0e1
     ldrsb    r1, [r1, #2]             @ 02252834 d210d1e1
@@ -4651,8 +4651,8 @@ sub_02252DA0:
     bl       sub_020AE36C             @ 02252DE8 5f6df9eb
     mov      r8, r0                   @ 02252DEC 0080a0e1
     mov      sb, r1                   @ 02252DF0 0190a0e1
-    bl       sub_020ADE00             @ 02252DF4 016cf9eb
-    bl       sub_020ADE64             @ 02252DF8 196cf9eb
+    bl       save_digimon_find_slot   @ 02252DF4 016cf9eb
+    bl       save_digimon_get         @ 02252DF8 196cf9eb
     ldr      r2, [pc, #0x27c]         @ 02252DFC 7c229fe5
     mov      r1, #0x114               @ 02252E00 451fa0e3
     mla      r5, r7, r1, r2           @ 02252E04 972125e0
@@ -4885,7 +4885,7 @@ loc_02253100:
 @ ======================================================================
 sub_0225311C:
     .arm
-    bl       sub_020AC7D8             @ 0225311C ad65f9eb
+    bl       species_get_info         @ 0225311C ad65f9eb
     cmp      sl, #6                   @ 02253120 06005ae3
     strhs    sb, [r7, #8]             @ 02253124 08908725
     mov      r5, r0                   @ 02253128 0050a0e1

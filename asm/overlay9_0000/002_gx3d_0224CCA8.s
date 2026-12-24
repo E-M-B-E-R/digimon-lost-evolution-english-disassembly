@@ -2147,7 +2147,7 @@ sub_0224E5F8:
     mov      r0, r7                   @ 0224E720 0700a0e1
     mov      r2, #0x14                @ 0224E724 1420a0e3
     bl       mi_cpu_fill8             @ 0224E728 16e6f6eb
-    bl       sub_020AD828             @ 0224E72C 3d7cf9eb
+    bl       bits_get                 @ 0224E72C 3d7cf9eb
     mov      r1, r7                   @ 0224E730 0710a0e1
     bl       memcpy_02093420          @ 0224E734 3913f9eb
     ldr      r4, [r6]                 @ 0224E738 004096e5
@@ -2225,7 +2225,7 @@ loc_0224E7FC:
     mov      r0, r7                   @ 0224E848 0700a0e1
     mov      r2, #0x14                @ 0224E84C 1420a0e3
     bl       mi_cpu_fill8             @ 0224E850 cce5f6eb
-    bl       sub_020AD828             @ 0224E854 f37bf9eb
+    bl       bits_get                 @ 0224E854 f37bf9eb
     mov      r1, r7                   @ 0224E858 0710a0e1
     bl       memcpy_02093420          @ 0224E85C ef12f9eb
     ldr      r4, [r6]                 @ 0224E860 004096e5
@@ -4623,7 +4623,7 @@ loc_02250A1C:
 loc_02250A94:
     ldr      r0, [sp, #0x60]          @ 02250A94 60009de5
     rsb      r0, r0, #0               @ 02250A98 000060e2
-    bl       sub_020AD83C             @ 02250A9C 6673f9eb
+    bl       bits_add                 @ 02250A9C 6673f9eb
     bl       sub_0224E56C             @ 02250AA0 b1f6ffeb
     ldr      r0, [r4, #0x1c]          @ 02250AA4 1c0094e5
     add      sp, sp, #0x7c            @ 02250AA8 7cd08de2
@@ -5569,7 +5569,7 @@ loc_022518C8:
     ldrsh    r1, [r0, #0x38]          @ 022518E0 f813d0e1
     ldrsh    r0, [r0, #0x3a]          @ 022518E4 fa03d0e1
     rsb      r1, r1, #0               @ 022518E8 001061e2
-    bl       sub_020AD428             @ 022518EC cd6ef9eb
+    bl       inventory_add_item       @ 022518EC cd6ef9eb
     ldr      r0, [r6]                 @ 022518F0 000096e5
     ldr      r0, [r0, #0x20]          @ 022518F4 200090e5
     add      r0, r0, #0x400           @ 022518F8 010b80e2
@@ -5582,7 +5582,7 @@ loc_022518C8:
     add      r0, r2, #0x400           @ 02251914 010b82e2
     ldrsh    r2, [r0, #0x38]          @ 02251918 f823d0e1
     mul      r0, r2, r1               @ 0225191C 920100e0
-    bl       sub_020AD83C             @ 02251920 c56ff9eb
+    bl       bits_add                 @ 02251920 c56ff9eb
     bl       sub_0224E56C             @ 02251924 10f3ffeb
     ldr      r0, [r6]                 @ 02251928 000096e5
     ldr      r0, [r0, #0x20]          @ 0225192C 200090e5
@@ -5862,7 +5862,7 @@ loc_02251CF8:
 @ ======================================================================
 sub_02251D24:
     .arm
-    bl       sub_020AD828             @ 02251D24 bf6ef9eb
+    bl       bits_get                 @ 02251D24 bf6ef9eb
     ldr      r1, [pc, #0x94c]         @ 02251D28 4c199fe5
     cmp      r0, r1                   @ 02251D2C 010050e1
     bge      loc_02251D48             @ 02251D30 040000aa
@@ -5873,7 +5873,7 @@ sub_02251D24:
     pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02251D44 f08fbde8
 loc_02251D48:
     rsb      r0, r1, #0               @ 02251D48 000061e2
-    bl       sub_020AD83C             @ 02251D4C ba6ef9eb
+    bl       bits_add                 @ 02251D4C ba6ef9eb
     bl       sub_0224E56C             @ 02251D50 05f2ffeb
     ldr      r0, [r4, #0x1c]          @ 02251D54 1c0094e5
     add      sp, sp, #0x7c            @ 02251D58 7cd08de2
@@ -8783,7 +8783,7 @@ sub_02254054:
     bne      loc_02254094             @ 02254084 0200001a
     mov      r0, #0x14                @ 02254088 1400a0e3
     mov      r1, #1                   @ 0225408C 0110a0e3
-    bl       sub_020AD428             @ 02254090 e464f9eb
+    bl       inventory_add_item       @ 02254090 e464f9eb
 loc_02254094:
     ldr      r0, [r4, #0x28]          @ 02254094 280094e5
     bl       #0x20ad898               @ 02254098 fe65f9eb

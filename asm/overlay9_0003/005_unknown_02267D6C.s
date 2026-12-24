@@ -4198,7 +4198,7 @@ sub_0226AF08:
     mov      r2, r5                   @ 0226AF6C 0520a0e1
     bl       sub_020AD2D4             @ 0226AF70 d708f9eb
     str      r0, [sp, #0x10]          @ 0226AF74 10008de5
-    bl       sub_020AD884             @ 0226AF78 410af9eb
+    bl       tamer_points_get         @ 0226AF78 410af9eb
     str      r0, [sp, #0x14]          @ 0226AF7C 14008de5
     bl       sub_020AD930             @ 0226AF80 6a0af9eb
     strh     r0, [sp, #0x18]          @ 0226AF84 b801cde1
@@ -4310,7 +4310,7 @@ sub_0226B098:
     .arm
     push     {r4, lr}                 @ 0226B098 10402de9
     mov      r4, r0                   @ 0226B09C 0040a0e1
-    bl       sub_020ADE88             @ 0226B0A0 780bf9eb
+    bl       digimon_uid_valid        @ 0226B0A0 780bf9eb
     cmp      r0, #0                   @ 0226B0A4 000050e3
     moveq    r0, #0                   @ 0226B0A8 0000a003
     popeq    {r4, pc}                 @ 0226B0AC 1080bd08
@@ -4319,7 +4319,7 @@ sub_0226B098:
     moveq    r0, #0                   @ 0226B0B8 0000a003
     popeq    {r4, pc}                 @ 0226B0BC 1080bd08
     ldrsh    r0, [r4, #0xc]           @ 0226B0C0 fc00d4e1
-    bl       sub_020AC7D8             @ 0226B0C4 c305f9eb
+    bl       species_get_info         @ 0226B0C4 c305f9eb
     cmp      r0, #0                   @ 0226B0C8 000050e3
     moveq    r0, #0                   @ 0226B0CC 0000a003
     popeq    {r4, pc}                 @ 0226B0D0 1080bd08

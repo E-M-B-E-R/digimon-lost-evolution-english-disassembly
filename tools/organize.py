@@ -100,6 +100,23 @@ def load_symbols(mname):
     return syms
 
 
+def load_comments(mname):
+    """symbols/<module>.cmt: '<hex addr> <text>' per line, human-written documentation.
+    An address that is a function start documents the whole function (several lines are
+    kept in order); any other address becomes an inline note on that instruction."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "symbols", mname + ".cmt")
+    cmts = {}
+    if os.path.exists(path):
+        for line in open(path):
+            line = line.rstrip("\n")
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            addr, _, text = line.partition(" ")
+            cmts.setdefault(int(addr, 16), []).append(text.strip())
+    return cmts
+
+
 def organize(mods, out_root, arm9_name="arm9"):
     """mods: {name: Module}; writes out_root/<name>/*.s and INDEX.txt"""
     arm9 = mods.get(arm9_name)
@@ -121,7 +138,11 @@ def organize(mods, out_root, arm9_name="arm9"):
         smooth(funcs)
     for mname, m in mods.items():
         syms = load_symbols(mname)
+        cmts = load_comments(mname)
         for f in infos[mname]:
+            f.doc = cmts.pop(f.addr, [])
+            for a in [a for a in cmts if f.addr < a < f.end]:
+                f.notes[a] = " ".join(cmts.pop(a))
             f.name = syms.get(f.addr) or make_name(f, mods[mname])
             if f.addr in syms:
                 make_name(f, mods[mname])
@@ -593,6 +614,8 @@ def func_header(f, m, mname, resolve):
              "@ %s  [%s]  addr=0x%08X size=0x%X  category=%s%s" % (
                  f.name, "thumb" if f.thumb else "arm", f.addr, f.end - f.addr, f.cat,
                  " (inferred)" if f.inferred else "")]
+    for d in getattr(f, "doc", []):
+        lines.append("@ >> " + d)
     for p in summary(f, m, resolve, mname):
         lines.append("@   - " + p)
     if callees:

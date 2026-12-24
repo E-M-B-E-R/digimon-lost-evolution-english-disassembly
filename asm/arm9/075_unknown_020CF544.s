@@ -1059,7 +1059,7 @@ loc_020D0054:
     mov      r1, #0xc                 @ 020D0094 0c10a0e3
     mov      r2, #0x48                @ 020D0098 4820a0e3
     bl       sub_020B8868             @ 020D009C f1a1ffeb
-    bl       sub_020AD884             @ 020D00A0 f775ffeb
+    bl       tamer_points_get         @ 020D00A0 f775ffeb
     str      r7, [sp]                 @ 020D00A4 00708de5
     str      r6, [sp, #4]             @ 020D00A8 04608de5
     ldr      r3, [r4, #0x8c]          @ 020D00AC 8c3094e5
@@ -1565,7 +1565,7 @@ sub_020D0620:
 @ ======================================================================
 @ sub_020D06D8  [arm]  addr=0x020D06D8 size=0x284  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B86B4, obj_flags_clear, sub_020AC7D8, obj_destroy, thunk_020D5B34, sub_020B806C, sub_02084E94, obj_set_position ...
+@   - Calls: sub_020B86B4, obj_flags_clear, species_get_info, obj_destroy, thunk_020D5B34, sub_020B806C, sub_02084E94, obj_set_position ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D06D8:
@@ -1600,7 +1600,7 @@ loc_020D06F0:
     ldr      r0, [sl, #0xc]           @ 020D0740 0c009ae5
     mov      r7, #0                   @ 020D0744 0070a0e3
     ldrsh    r0, [r0, #0x10]          @ 020D0748 f001d0e1
-    bl       sub_020AC7D8             @ 020D074C 2170ffeb
+    bl       species_get_info         @ 020D074C 2170ffeb
     movs     r4, r0                   @ 020D0750 0040b0e1
     ldrne    r1, [r4, #4]             @ 020D0754 04109415
     subne    r0, r7, #1               @ 020D0758 01004712

@@ -277,7 +277,7 @@ loc_020E6800:
 @ ======================================================================
 @ sub_020E6850  [arm]  addr=0x020E6850 size=0x230  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020E2E8C, sub_020ADE00, sub_020ADE64, strcpy, msg_copy_string_pack1, sub_02098EC0
+@   - Calls: sub_020E2E8C, save_digimon_find_slot, save_digimon_get, strcpy, msg_copy_string_pack1, sub_02098EC0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020E6850:
@@ -290,8 +290,8 @@ sub_020E6850:
     mov      r7, #0                   @ 020E6864 0070a0e3
     addeq    sp, sp, #0x60            @ 020E6868 60d08d02
     popeq    {r3, r4, r5, r6, r7, pc} @ 020E686C f880bd08
-    bl       sub_020ADE00             @ 020E6870 621dffeb
-    bl       sub_020ADE64             @ 020E6874 7a1dffeb
+    bl       save_digimon_find_slot   @ 020E6870 621dffeb
+    bl       save_digimon_get         @ 020E6874 7a1dffeb
     mov      r5, #6                   @ 020E6878 0650a0e3
     ldr      r4, [pc, #0x1f4]         @ 020E687C f4419fe5
     sub      r1, r7, #1               @ 020E6880 011047e2
@@ -698,7 +698,7 @@ loc_020E6DBC:
 @ ======================================================================
 @ sub_020E6E18  [arm]  addr=0x020E6E18 size=0x2A6  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020E6C74, msg_copy_string_pack1, sub_020797EC, thunk_020930A8, sub_020E2E8C, sub_020ADE00, thunk_020F799C, sub_02079920 ...
+@   - Calls: sub_020E6C74, msg_copy_string_pack1, sub_020797EC, thunk_020930A8, sub_020E2E8C, save_digimon_find_slot, thunk_020F799C, sub_02079920 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020E6E18:
@@ -777,7 +777,7 @@ loc_020E6EF8:
     cmp      r1, r6                   @ 020E6F04 060051e1
     cmpeq    r0, r6                   @ 020E6F08 06005001
     beq      loc_020E6F34             @ 020E6F0C 0800000a
-    bl       sub_020ADE00             @ 020E6F10 ba1bffeb
+    bl       save_digimon_find_slot   @ 020E6F10 ba1bffeb
     .thumb
 loc_020E6F14:
     subs     r2, r2, r7               @ 020E6F14 d21b
@@ -857,8 +857,8 @@ loc_020E7004:
     cmp      r1, r5                   @ 020E7014 050051e1
     cmpeq    r0, r5                   @ 020E7018 05005001
     beq      loc_020E7044             @ 020E701C 0800000a
-    bl       sub_020ADE00             @ 020E7020 761bffeb
-    bl       sub_020ADE64             @ 020E7024 8e1bffeb
+    bl       save_digimon_find_slot   @ 020E7020 761bffeb
+    bl       save_digimon_get         @ 020E7024 8e1bffeb
     ldr      r1, [sb, #4]             @ 020E7028 041099e5
     cmp      r1, #1                   @ 020E702C 010051e3
     bne      loc_020E703C             @ 020E7030 0100001a
@@ -879,8 +879,8 @@ loc_020E704C:
     cmp      r1, r5                   @ 020E705C 050051e1
     cmpeq    r0, r5                   @ 020E7060 05005001
     beq      loc_020E7084             @ 020E7064 0600000a
-    bl       sub_020ADE00             @ 020E7068 641bffeb
-    bl       sub_020ADE64             @ 020E706C 7c1bffeb
+    bl       save_digimon_find_slot   @ 020E7068 641bffeb
+    bl       save_digimon_get         @ 020E706C 7c1bffeb
     ldr      r1, [sb, #4]             @ 020E7070 041099e5
     cmp      r1, #1                   @ 020E7074 010051e3
     bne      loc_020E7080             @ 020E7078 0000001a
@@ -939,7 +939,7 @@ sub_020E70CA:
 @ ======================================================================
 @ sub_020E70D6  [thumb]  addr=0x020E70D6 size=0x3E8  category=unknown
 @   - Contains a loop
-@   - Calls: thunk_020EA1C4, sub_020E2E8C, sub_020ADE00, sub_020ADE64, sub_020F7860, sub_020F77D4, thunk_020F799C, sub_020E6850 ...
+@   - Calls: thunk_020EA1C4, sub_020E2E8C, save_digimon_find_slot, save_digimon_get, sub_020F7860, sub_020F77D4, thunk_020F799C, sub_020E6850 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020E70D6:
@@ -994,8 +994,8 @@ loc_020E7174:
     cmp      r1, r5                   @ 020E7178 050051e1
     cmpeq    r0, r5                   @ 020E717C 05005001
     beq      loc_020E71A8             @ 020E7180 0800000a
-    bl       sub_020ADE00             @ 020E7184 1d1bffeb
-    bl       sub_020ADE64             @ 020E7188 351bffeb
+    bl       save_digimon_find_slot   @ 020E7184 1d1bffeb
+    bl       save_digimon_get         @ 020E7188 351bffeb
     ldr      r1, [sb, #4]             @ 020E718C 041099e5
     cmp      r1, #1                   @ 020E7190 010051e3
     bne      loc_020E71A0             @ 020E7194 0100001a
@@ -1743,8 +1743,8 @@ loc_020E7B28:
     cmp      r1, #0                   @ 020E7B3C 000051e3
     cmpeq    r0, #0                   @ 020E7B40 00005003
     beq      loc_020E7B6C             @ 020E7B44 0800000a
-    bl       sub_020ADE00             @ 020E7B48 ac18ffeb
-    bl       sub_020ADE64             @ 020E7B4C c418ffeb
+    bl       save_digimon_find_slot   @ 020E7B48 ac18ffeb
+    bl       save_digimon_get         @ 020E7B4C c418ffeb
     ldrsh    r2, [r0, #0x4e]          @ 020E7B50 fe24d0e1
     sub      r1, r4, #1               @ 020E7B54 011044e2
     cmp      r2, r1                   @ 020E7B58 010052e1
@@ -1988,8 +1988,8 @@ loc_020E7E68:
     cmp      r1, r6                   @ 020E7EA0 060051e1
     cmpeq    r0, r6                   @ 020E7EA4 06005001
     beq      loc_020E7ED0             @ 020E7EA8 0800000a
-    bl       sub_020ADE00             @ 020E7EAC d317ffeb
-    bl       sub_020ADE64             @ 020E7EB0 eb17ffeb
+    bl       save_digimon_find_slot   @ 020E7EAC d317ffeb
+    bl       save_digimon_get         @ 020E7EB0 eb17ffeb
     ldr      r1, [sb, #4]             @ 020E7EB4 041099e5
     cmp      r1, #1                   @ 020E7EB8 010051e3
     bne      loc_020E7EC8             @ 020E7EBC 0100001a
@@ -2060,8 +2060,8 @@ loc_020E7F78:
     bl       sub_020E2E8C             @ 020E7FA4 b8ebffeb
     mov      r7, r0                   @ 020E7FA8 0070a0e1
     mov      r8, r1                   @ 020E7FAC 0180a0e1
-    bl       sub_020ADE00             @ 020E7FB0 9217ffeb
-    bl       sub_020ADE64             @ 020E7FB4 aa17ffeb
+    bl       save_digimon_find_slot   @ 020E7FB0 9217ffeb
+    bl       save_digimon_get         @ 020E7FB4 aa17ffeb
     mov      r5, r0                   @ 020E7FB8 0050a0e1
     bl       sub_020A50FC             @ 020E7FBC 4ef4feeb
     mov      r0, r6                   @ 020E7FC0 0600a0e1
@@ -2088,7 +2088,7 @@ loc_020E7F78:
     add      r0, r0, #0x400           @ 020E8014 010b80e2
     bl       sub_020E6BE0             @ 020E8018 f0faffeb
     ldrsh    r0, [r5, #0xc]           @ 020E801C fc00d5e1
-    bl       sub_020AE708             @ 020E8020 b819ffeb
+    bl       dex_get_scan_rate        @ 020E8020 b819ffeb
     cmp      r0, #0x64                @ 020E8024 640050e3
     bge      loc_020E8038             @ 020E8028 020000aa
     ldrsh    r0, [r5, #0xc]           @ 020E802C fc00d5e1
@@ -2124,8 +2124,8 @@ loc_020E8080:
     cmp      r0, #0x3c                @ 020E8080 3c0050e3
     bne      loc_020E80AC             @ 020E8084 0800001a
     bl       sub_020E2E8C             @ 020E8088 7febffeb
-    bl       sub_020ADE00             @ 020E808C 5b17ffeb
-    bl       sub_020ADE64             @ 020E8090 7317ffeb
+    bl       save_digimon_find_slot   @ 020E808C 5b17ffeb
+    bl       save_digimon_get         @ 020E8090 7317ffeb
     add      r0, r0, #0xe             @ 020E8094 0e0080e2
     str      r0, [sp]                 @ 020E8098 00008de5
     mov      r0, #0x33                @ 020E809C 3300a0e3
@@ -2169,8 +2169,8 @@ loc_020E80FC:
     bl       sub_020E2E8C             @ 020E8128 57ebffeb
     mov      r5, r0                   @ 020E812C 0050a0e1
     mov      r7, r1                   @ 020E8130 0170a0e1
-    bl       sub_020ADE00             @ 020E8134 3117ffeb
-    bl       sub_020ADE64             @ 020E8138 4917ffeb
+    bl       save_digimon_find_slot   @ 020E8134 3117ffeb
+    bl       save_digimon_get         @ 020E8138 4917ffeb
     mov      r8, r0                   @ 020E813C 0080a0e1
     bl       sub_020A50FC             @ 020E8140 edf3feeb
     add      r1, r8, #0xe             @ 020E8144 0e1088e2
@@ -2306,15 +2306,15 @@ loc_020E82C4:
 @ ======================================================================
 @ sub_020E8324  [arm]  addr=0x020E8324 size=0x3C0  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020ADE64, sub_020ADE88, sub_020AE11C, sub_020E8324, sub_02093198, sub_020E6588, sub_0209310C, sub_020797EC ...
+@   - Calls: save_digimon_get, digimon_uid_valid, sub_020AE11C, sub_020E8324, sub_02093198, sub_020E6588, sub_0209310C, sub_020797EC ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020E8324:
     .arm
     mov      r0, r6                   @ 020E8324 0600a0e1
-    bl       sub_020ADE64             @ 020E8328 cd16ffeb
+    bl       save_digimon_get         @ 020E8328 cd16ffeb
     mov      r5, r0                   @ 020E832C 0050a0e1
-    bl       sub_020ADE88             @ 020E8330 d416ffeb
+    bl       digimon_uid_valid        @ 020E8330 d416ffeb
     cmp      r0, #0                   @ 020E8334 000050e3
     beq      loc_020E8360             @ 020E8338 0800000a
     ldr      r0, [r5, #0x24]          @ 020E833C 240095e5
@@ -2376,8 +2376,8 @@ loc_020E8400:
     bne      loc_020E8578             @ 020E8404 5b00001a
     ldr      r0, [r3, #0x79c]         @ 020E8408 9c0793e5
     ldr      r1, [r3, #0x7a0]         @ 020E840C a01793e5
-    bl       sub_020ADE00             @ 020E8410 7a16ffeb
-    bl       sub_020ADE64             @ 020E8414 9216ffeb
+    bl       save_digimon_find_slot   @ 020E8410 7a16ffeb
+    bl       save_digimon_get         @ 020E8414 9216ffeb
     ldr      r1, [pc, #0x674]         @ 020E8418 74169fe5
     sub      ip, r6, #2               @ 020E841C 02c046e2
     strh     r6, [r1, #0xe4]          @ 020E8420 b46ec1e1
@@ -2514,8 +2514,8 @@ loc_020E85C4:
     cmp      r1, r6                   @ 020E85F8 060051e1
     cmpeq    r0, r6                   @ 020E85FC 06005001
     beq      loc_020E8628             @ 020E8600 0800000a
-    bl       sub_020ADE00             @ 020E8604 fd15ffeb
-    bl       sub_020ADE64             @ 020E8608 1516ffeb
+    bl       save_digimon_find_slot   @ 020E8604 fd15ffeb
+    bl       save_digimon_get         @ 020E8608 1516ffeb
     ldr      r1, [sb, #4]             @ 020E860C 041099e5
     cmp      r1, #1                   @ 020E8610 010051e3
     .thumb
@@ -2552,8 +2552,8 @@ loc_020E8668:
     cmp      r0, #0xc8                @ 020E8668 c80050e3
     bne      loc_020E8870             @ 020E866C 7f00001a
     bl       sub_020E2E8C             @ 020E8670 05eaffeb
-    bl       sub_020ADE00             @ 020E8674 e115ffeb
-    bl       sub_020ADE64             @ 020E8678 f915ffeb
+    bl       save_digimon_find_slot   @ 020E8674 e115ffeb
+    bl       save_digimon_get         @ 020E8678 f915ffeb
     mov      r5, r0                   @ 020E867C 0050a0e1
     bl       sub_020AE148             @ 020E8680 b016ffeb
     cmp      r0, #0x28                @ 020E8684 280050e3
@@ -2784,8 +2784,8 @@ loc_020E8984:
     bne      loc_020E89A8             @ 020E898C 0500001a
     ldr      r0, [r3, #0x79c]         @ 020E8990 9c0793e5
     ldr      r1, [r3, #0x7a0]         @ 020E8994 a01793e5
-    bl       sub_020ADE00             @ 020E8998 1815ffeb
-    bl       sub_020ADE64             @ 020E899C 3015ffeb
+    bl       save_digimon_find_slot   @ 020E8998 1815ffeb
+    bl       save_digimon_get         @ 020E899C 3015ffeb
     bl       #0x224a22c               @ 020E89A0 218605eb
     b        loc_020E6F38             @ 020E89A4 63f9ffea
 loc_020E89A8:
@@ -2818,8 +2818,8 @@ loc_020E89D0:
     cmp      r1, r6                   @ 020E8A08 060051e1
     cmpeq    r0, r6                   @ 020E8A0C 06005001
     beq      loc_020E8A38             @ 020E8A10 0800000a
-    bl       sub_020ADE00             @ 020E8A14 f914ffeb
-    bl       sub_020ADE64             @ 020E8A18 1115ffeb
+    bl       save_digimon_find_slot   @ 020E8A14 f914ffeb
+    bl       save_digimon_get         @ 020E8A18 1115ffeb
     ldr      r1, [sb, #4]             @ 020E8A1C 041099e5
     cmp      r1, #1                   @ 020E8A20 010051e3
     bne      loc_020E8A30             @ 020E8A24 0100001a
@@ -9322,7 +9322,7 @@ thunk_020ED050:
 @ ======================================================================
 @ sub_020ED094  [arm]  addr=0x020ED094 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE88, sub_020ED0D4, thunk_020ED050
+@   - Calls: digimon_uid_valid, sub_020ED0D4, thunk_020ED050
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020ED094:
@@ -9330,7 +9330,7 @@ sub_020ED094:
     push     {r4, lr}                 @ 020ED094 10402de9
     movs     r4, r0                   @ 020ED098 0040b0e1
     beq      loc_020ED0AC             @ 020ED09C 0200000a
-    bl       sub_020ADE88             @ 020ED0A0 7803ffeb
+    bl       digimon_uid_valid        @ 020ED0A0 7803ffeb
     cmp      r0, #0                   @ 020ED0A4 000050e3
     bne      loc_020ED0B8             @ 020ED0A8 0200001a
 loc_020ED0AC:
@@ -9345,13 +9345,13 @@ loc_020ED0B8:
 @ ======================================================================
 @ sub_020ED0C4  [arm]  addr=0x020ED0C4 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADEAC, sub_020ED094
+@   - Calls: digimon_find_by_uid, sub_020ED094
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020ED0C4:
     .arm
     push     {r3, lr}                 @ 020ED0C4 08402de9
-    bl       sub_020ADEAC             @ 020ED0C8 7703ffeb
+    bl       digimon_find_by_uid      @ 020ED0C8 7703ffeb
     bl       sub_020ED094             @ 020ED0CC f0ffffeb
     pop      {r3, pc}                 @ 020ED0D0 0880bde8
 
@@ -9544,7 +9544,7 @@ loc_020ED2A4:
 @ ======================================================================
 @ sub_020ED2AC  [arm]  addr=0x020ED2AC size=0x5A  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, thunk_020ED380
+@   - Calls: species_get_info, thunk_020ED380
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020ED2AC:
@@ -9555,7 +9555,7 @@ sub_020ED2AC:
     mov      r6, r0                   @ 020ED2B8 0060a0e1
     mov      r0, r7                   @ 020ED2BC 0700a0e1
     mov      r5, r2                   @ 020ED2C0 0250a0e1
-    bl       sub_020AC7D8             @ 020ED2C4 43fdfeeb
+    bl       species_get_info         @ 020ED2C4 43fdfeeb
     mov      r4, r0                   @ 020ED2C8 0040a0e1
     mov      r0, r6                   @ 020ED2CC 0600a0e1
     bl       thunk_020ED380           @ 020ED2D0 2a0000eb

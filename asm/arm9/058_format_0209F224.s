@@ -933,7 +933,7 @@ script_op_093_say:
 @ ======================================================================
 @ sub_0209FCFC  [arm]  addr=0x0209FCFC size=0x4A0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A4898, sub_02080E98, sub_02080EAC, thunk_02088E5C, sub_020892E4, sub_020892D0, sub_020AC7D8, sub_02106474 ...
+@   - Calls: sub_020A4898, sub_02080E98, sub_02080EAC, thunk_02088E5C, sub_020892E4, sub_020892D0, species_get_info, sub_02106474 ...
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_0209FCFC:
@@ -1102,7 +1102,7 @@ loc_0209FF5C:
 loc_0209FF60:
     ldr      r0, [r5, #0xb8]          @ 0209FF60 b80095e5
     ldr      r0, [r0, #0x10]          @ 0209FF64 100090e5
-    bl       sub_020AC7D8             @ 0209FF68 1a3200eb
+    bl       species_get_info         @ 0209FF68 1a3200eb
     ldr      r1, [r8, #0x24]          @ 0209FF6C 241098e5
     mov      r6, r0                   @ 0209FF70 0060a0e1
     tst      r1, #2                   @ 0209FF74 020011e3
@@ -3620,7 +3620,7 @@ loc_020A1DD8:
 @ ======================================================================
 @ script_op_121_say_b  [arm]  addr=0x020A1E0C size=0x48  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AD3AC, sub_020AD52C, sub_020AD428, sub_020A5444
+@   - Calls: script_read_arg, sub_020AD3AC, sub_020AD52C, inventory_add_item, sub_020A5444
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_121_say_b:
@@ -3639,7 +3639,7 @@ script_op_121_say_b:
     bl       sub_020AD52C             @ 020A1E38 bb2d00eb
     b        loc_020A1E44             @ 020A1E3C 000000ea
 loc_020A1E40:
-    bl       sub_020AD428             @ 020A1E40 782d00eb
+    bl       inventory_add_item       @ 020A1E40 782d00eb
 loc_020A1E44:
     mov      r0, r4                   @ 020A1E44 0400a0e1
     mov      r1, r5                   @ 020A1E48 0510a0e1
@@ -3649,7 +3649,7 @@ loc_020A1E44:
 @ ======================================================================
 @ script_op_122  [arm]  addr=0x020A1E54 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AD83C, sub_020A5424
+@   - Calls: script_read_arg, bits_add, sub_020A5424
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_122:
@@ -3657,7 +3657,7 @@ script_op_122:
     push     {r4, lr}                 @ 020A1E54 10402de9
     bl       script_read_arg          @ 020A1E58 19ebffeb
     mov      r4, r0                   @ 020A1E5C 0040a0e1
-    bl       sub_020AD83C             @ 020A1E60 752e00eb
+    bl       bits_add                 @ 020A1E60 752e00eb
     mov      r0, r4                   @ 020A1E64 0400a0e1
     asr      r1, r4, #0x1f            @ 020A1E68 c41fa0e1
     bl       sub_020A5424             @ 020A1E6C 6c0d00eb
@@ -3748,7 +3748,7 @@ sub_020A1F0C:
 @ ======================================================================
 @ sub_020A1F2C  [arm]  addr=0x020A1F2C size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE36C, sub_020ADEAC, sub_020AB118, sub_020A1F2C
+@   - Calls: sub_020AE36C, digimon_find_by_uid, sub_020AB118, sub_020A1F2C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A1F2C:
@@ -3758,7 +3758,7 @@ sub_020A1F2C:
     cmp      r1, #0                   @ 020A1F34 000051e3
     cmpeq    r0, #0                   @ 020A1F38 00005003
     beq      loc_020A1F64             @ 020A1F3C 0800000a
-    bl       sub_020ADEAC             @ 020A1F40 d92f00eb
+    bl       digimon_find_by_uid      @ 020A1F40 d92f00eb
     str      r7, [sp]                 @ 020A1F44 00708de5
     str      r4, [sp, #4]             @ 020A1F48 04408de5
     ldrsh    r2, [r0, #0xc]           @ 020A1F4C fc20d0e1
@@ -5027,7 +5027,7 @@ script_op_136:
 @ ======================================================================
 @ sub_020A2DDC  [arm]  addr=0x020A2DDC size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE36C, sub_020ADEAC, sub_020AC7D8, sub_020A2DDC
+@   - Calls: sub_020AE36C, digimon_find_by_uid, species_get_info, sub_020A2DDC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A2DDC:
@@ -5037,10 +5037,10 @@ sub_020A2DDC:
     cmp      r1, #0                   @ 020A2DE4 000051e3
     cmpeq    r0, #0                   @ 020A2DE8 00005003
     beq      loc_020A2E20             @ 020A2DEC 0b00000a
-    bl       sub_020ADEAC             @ 020A2DF0 2d2c00eb
+    bl       digimon_find_by_uid      @ 020A2DF0 2d2c00eb
     mov      r4, r0                   @ 020A2DF4 0040a0e1
     ldrsh    r0, [r4, #0xc]           @ 020A2DF8 fc00d4e1
-    bl       sub_020AC7D8             @ 020A2DFC 752600eb
+    bl       species_get_info         @ 020A2DFC 752600eb
     ldr      r0, [r0]                 @ 020A2E00 000090e5
     ldrh     r0, [r0, #0x12]          @ 020A2E04 b201d0e1
     lsl      r0, r0, #0x18            @ 020A2E08 000ca0e1
@@ -5112,7 +5112,7 @@ script_op_138:
 @ ======================================================================
 @ sub_020A2EC4  [arm]  addr=0x020A2EC4 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE36C, sub_020ADEAC, thunk_020AE1F4, sub_020A2EC4
+@   - Calls: sub_020AE36C, digimon_find_by_uid, thunk_020AE1F4, sub_020A2EC4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A2EC4:
@@ -5122,7 +5122,7 @@ sub_020A2EC4:
     cmp      r1, #0                   @ 020A2ECC 000051e3
     cmpeq    r0, #0                   @ 020A2ED0 00005003
     beq      loc_020A2EE0             @ 020A2ED4 0100000a
-    bl       sub_020ADEAC             @ 020A2ED8 f32b00eb
+    bl       digimon_find_by_uid      @ 020A2ED8 f32b00eb
     bl       thunk_020AE1F4           @ 020A2EDC c42c00eb
 loc_020A2EE0:
     add      r4, r4, #1               @ 020A2EE0 014084e2
@@ -5378,7 +5378,7 @@ loc_020A31A8:
 @ ======================================================================
 @ script_op_141  [arm]  addr=0x020A31DC size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_get_context, script_read_arg, sub_020AD3BC, sub_020AE754
+@   - Calls: script_get_context, script_read_arg, sub_020AD3BC, dex_set_scan_rate
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_141:
@@ -5407,16 +5407,17 @@ script_op_141:
     bl       script_read_arg          @ 020A3220 27e6ffeb
     mov      r1, r0                   @ 020A3224 0010a0e1
     mov      r0, r4                   @ 020A3228 0400a0e1
-    bl       sub_020AE754             @ 020A322C 482d00eb
+    bl       dex_set_scan_rate        @ 020A322C 482d00eb
     pop      {r4, pc}                 @ 020A3230 1080bde8
 
 @ ======================================================================
-@ script_op_143  [arm]  addr=0x020A3234 size=0x40  category=unknown
+@ script_op_143_give_digimon  [arm]  addr=0x020A3234 size=0x40  category=unknown
+@ >> script op 143 give_digimon(species_id, level): creates the Digimon with party_create_digimon using the species' stored scan rate and stores the new uid in the script result registers (0x022328F0+0x20 / +0x24).  Used by the Farm Island friends (ToyAgumon/Kudamon/Palmon or Dorumon/Falcomon...), the partner scripts and the debug scripts.
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AE708, sub_020ADF08
+@   - Calls: script_read_arg, dex_get_scan_rate, party_create_digimon
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_143:
+script_op_143_give_digimon:
     .arm
     push     {r3, r4, r5, lr}         @ 020A3234 38402de9
     bl       script_read_arg          @ 020A3238 21e6ffeb
@@ -5424,11 +5425,11 @@ script_op_143:
     bl       script_read_arg          @ 020A3240 1fe6ffeb
     mov      r4, r0                   @ 020A3244 0040a0e1
     mov      r0, r5                   @ 020A3248 0500a0e1
-    bl       sub_020AE708             @ 020A324C 2d2d00eb
+    bl       dex_get_scan_rate        @ 020A324C 2d2d00eb
     mov      r1, r0                   @ 020A3250 0010a0e1
     mov      r0, r5                   @ 020A3254 0500a0e1
     mov      r2, r4                   @ 020A3258 0420a0e1
-    bl       sub_020ADF08             @ 020A325C 292b00eb
+    bl       party_create_digimon     @ 020A325C 292b00eb
     ldr      r2, [pc, #8]             @ 020A3260 08209fe5
     str      r0, [r2, #0x20]          @ 020A3264 200082e5
     str      r1, [r2, #0x24]          @ 020A3268 241082e5
@@ -5531,7 +5532,7 @@ script_op_144:
 @ ======================================================================
 @ sub_020A3364  [arm]  addr=0x020A3364 size=0x138  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020A3640, heap_alloc, alloc_count_inc, sub_0207F640, mi_cpu_copy8, sub_020ADEAC, sub_020AC7D8, mi_cpu_fill8 ...
+@   - Calls: sub_020A3640, heap_alloc, alloc_count_inc, sub_0207F640, mi_cpu_copy8, digimon_find_by_uid, species_get_info, mi_cpu_fill8 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020A3364:
@@ -5560,7 +5561,7 @@ loc_020A3398:
     ldr      r1, [pc, #0xdc]          @ 020A33B4 dc109fe5
     ldr      r0, [r1, #0x20]          @ 020A33B8 200091e5
     ldr      r1, [r1, #0x24]          @ 020A33BC 241091e5
-    bl       sub_020ADEAC             @ 020A33C0 b92a00eb
+    bl       digimon_find_by_uid      @ 020A33C0 b92a00eb
     mov      r4, r0                   @ 020A33C4 0040a0e1
     ldr      r0, [r4, #0x24]          @ 020A33C8 240094e5
     tst      r0, #1                   @ 020A33CC 010010e3
@@ -5570,7 +5571,7 @@ loc_020A3398:
 loc_020A33DC:
     ldrsh    r0, [r4, #0xc]           @ 020A33DC fc00d4e1
 loc_020A33E0:
-    bl       sub_020AC7D8             @ 020A33E0 fc2400eb
+    bl       species_get_info         @ 020A33E0 fc2400eb
     mov      r6, #0                   @ 020A33E4 0060a0e3
     mov      r5, r0                   @ 020A33E8 0050a0e1
     mov      r1, r6                   @ 020A33EC 0610a0e1
@@ -5622,7 +5623,7 @@ loc_020A3470:
 @ ======================================================================
 @ sub_020A349C  [arm]  addr=0x020A349C size=0x94  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B7084, sub_020A3640, sub_020ADEAC, msg_name_slot_ptr, msg_expand_escapes, sub_0207F60C, alloc_count_dec, heap_free
+@   - Calls: sub_020B7084, sub_020A3640, digimon_find_by_uid, msg_name_slot_ptr, msg_expand_escapes, sub_0207F60C, alloc_count_dec, heap_free
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020A349C:
@@ -5637,7 +5638,7 @@ sub_020A349C:
     mov      r5, r0                   @ 020A34B8 0050a0e1
     ldr      r0, [r1, #0x20]          @ 020A34BC 200091e5
     ldr      r1, [r1, #0x24]          @ 020A34C0 241091e5
-    bl       sub_020ADEAC             @ 020A34C4 782a00eb
+    bl       digimon_find_by_uid      @ 020A34C4 782a00eb
     mov      r4, r0                   @ 020A34C8 0040a0e1
     ldr      r0, [r5, #0x50]          @ 020A34CC 500095e5
     bl       msg_name_slot_ptr        @ 020A34D0 330700eb
@@ -6119,7 +6120,7 @@ sub_020A3A58:
 @ ======================================================================
 @ sub_020A3A78  [arm]  addr=0x020A3A78 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE36C, actor_exists, sub_020ADEAC, sub_020A3A78
+@   - Calls: sub_020AE36C, actor_exists, digimon_find_by_uid, sub_020A3A78
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A3A78:
@@ -6138,7 +6139,7 @@ sub_020A3A78:
     beq      loc_020A3AC4             @ 020A3AA4 0600000a
     mov      r0, r6                   @ 020A3AA8 0600a0e1
     mov      r1, sb                   @ 020A3AAC 0910a0e1
-    bl       sub_020ADEAC             @ 020A3AB0 fd2800eb
+    bl       digimon_find_by_uid      @ 020A3AB0 fd2800eb
     mov      r1, r7                   @ 020A3AB4 0710a0e1
     ldrsh    r0, [r0, #0xc]           @ 020A3AB8 fc00d0e1
     add      r7, r7, #1               @ 020A3ABC 017087e2
@@ -6210,7 +6211,7 @@ sub_020A3B24:
 @ ======================================================================
 @ sub_020A3B4C  [arm]  addr=0x020A3B4C size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE36C, sub_020ADEAC, sub_020A3B4C
+@   - Calls: sub_020AE36C, digimon_find_by_uid, sub_020A3B4C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A3B4C:
@@ -6220,7 +6221,7 @@ sub_020A3B4C:
     cmp      r1, #0                   @ 020A3B54 000051e3
     cmpeq    r0, #0                   @ 020A3B58 00005003
     beq      loc_020A3B80             @ 020A3B5C 0700000a
-    bl       sub_020ADEAC             @ 020A3B60 d12800eb
+    bl       digimon_find_by_uid      @ 020A3B60 d12800eb
     ldrsh    r2, [r0, #0xc]           @ 020A3B64 fc20d0e1
     lsl      r1, r4, #3               @ 020A3B68 8411a0e1
     add      r0, r8, r4, lsl #3       @ 020A3B6C 840188e0
@@ -6731,7 +6732,7 @@ sub_020A40B4:
 @ ======================================================================
 @ script_op_157  [arm]  addr=0x020A4134 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020ADEAC
+@   - Calls: script_read_arg, digimon_find_by_uid
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_157:
@@ -6748,7 +6749,7 @@ loc_020A4154:
     ldr      r1, [pc, #0x10]          @ 020A4154 10109fe5
     ldr      r0, [r1, #0x20]          @ 020A4158 200091e5
     ldr      r1, [r1, #0x24]          @ 020A415C 241091e5
-    bl       sub_020ADEAC             @ 020A4160 512700eb
+    bl       digimon_find_by_uid      @ 020A4160 512700eb
     strb     r4, [r0, #0x3a]          @ 020A4164 3a40c0e5
     pop      {r4, pc}                 @ 020A4168 1080bde8
     .word    0x022328F0          @ 020A416C
@@ -6760,7 +6761,7 @@ loc_020A4154:
 @ ======================================================================
 @ script_op_159  [arm]  addr=0x020A4180 size=0x90  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_get_context, sub_020A4898, script_read_arg, sub_020ADEAC, sub_0209FCFC, sub_0209CB10
+@   - Calls: script_get_context, sub_020A4898, script_read_arg, digimon_find_by_uid, sub_0209FCFC, sub_0209CB10
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_159:
@@ -6781,7 +6782,7 @@ script_op_159:
     bl       script_read_arg          @ 020A41B4 42e2ffeb
     mov      r7, r0                   @ 020A41B8 0070a0e1
     bl       #0x223ed40               @ 020A41BC df6a06eb
-    bl       sub_020ADEAC             @ 020A41C0 392700eb
+    bl       digimon_find_by_uid      @ 020A41C0 392700eb
     cmp      r8, #1                   @ 020A41C4 010058e3
     bne      loc_020A41E4             @ 020A41C8 0500001a
     ldrsb    r2, [r0, #0x20]          @ 020A41CC d022d0e1

@@ -1055,11 +1055,12 @@ sub_020AFF58:
     pop      {r4, r5, r6, r7, r8, sb, sl, pc} @ 020AFF88 f087bde8
 
 @ ======================================================================
-@ sub_020AFF8C  [arm]  addr=0x020AFF8C size=0xC  category=unknown
+@ digimon_pool_find_free  [arm]  addr=0x020AFF8C size=0xC  category=unknown
+@ >> digimon_pool_find_free: returns the index of the first empty slot (uid == 0) of the 40-slot, 0x78-byte-per-record Digimon pool, or -1 when it is full.
 @   - General logic (not yet identified)
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_020AFF8C:
+digimon_pool_find_free:
     .arm
     push     {r3, lr}                 @ 020AFF8C 08402de9
     mov      lr, #0                   @ 020AFF90 00e0a0e3
@@ -1121,11 +1122,12 @@ sub_020AFFDC:
     pop      {r4, pc}                 @ 020B0008 1080bde8
 
 @ ======================================================================
-@ sub_020B000C  [arm]  addr=0x020B000C size=0xC  category=unknown
+@ digimon_pool_find_by_uid  [arm]  addr=0x020B000C size=0xC  category=unknown
+@ >> digimon_pool_find_by_uid(pool, uid_lo, uid_hi): linear search of the pool for a matching uid.  Returns the slot or -1.
 @   - General logic (not yet identified)
 @   - Called from 2 known site(s)
 @ ======================================================================
-sub_020B000C:
+digimon_pool_find_by_uid:
     .arm
     push     {r4, lr}                 @ 020B000C 10402de9
     mov      r4, #0                   @ 020B0010 0040a0e3
@@ -1154,12 +1156,13 @@ sub_020B0018:
     pop      {r4, pc}                 @ 020B0048 1080bde8
 
 @ ======================================================================
-@ sub_020B004C  [arm]  addr=0x020B004C size=0x14  category=unknown
+@ digimon_pool_get  [arm]  addr=0x020B004C size=0x14  category=unknown
+@ >> digimon_pool_get(pool, slot): returns &pool[slot] (record size 0x78) for slot < 0x28, else 0.
 @   - Uses multiply instructions
 @   - Leaf function (calls nothing)
 @   - Called from 4 known site(s)
 @ ======================================================================
-sub_020B004C:
+digimon_pool_get:
     .arm
     cmp      r1, #0x28                @ 020B004C 280051e3
     movhs    r0, #0                   @ 020B0050 0000a023
@@ -1244,12 +1247,13 @@ loc_020B00EC:
     pop      {r3, r4, r5, pc}         @ 020B00FC 3880bde8
 
 @ ======================================================================
-@ sub_020B0100  [arm]  addr=0x020B0100 size=0x3D4  category=unknown
+@ digimon_init_record  [arm]  addr=0x020B0100 size=0x3D4  category=unknown
+@ >> digimon_init_record(record, species_id, scan_rate, owner): builds a fresh Digimon record.  Layout in docs/digimon_data.md.  Copies base stats from the species stat record and then scales HP/MP/attack/defence/speed by (scan_rate-100)% using the species' growth class, clamping to the stat maximums.  The nickname is the species name.
 @   - Uses multiply instructions
-@   - Calls: sub_020AC7D8, sub_020AD35C, sub_02106474, memcpy_0201AD98, sub_020E9B74, sub_020B0A08, sub_020791F4, mi_cpu_fill8 ...
+@   - Calls: species_get_info, digimon_uid_generate, sub_02106474, memcpy_0201AD98, sub_020E9B74, sub_020B0A08, sub_020791F4, mi_cpu_fill8 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_020B0100:
+digimon_init_record:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, lr} @ 020B0100 f0472de9
     mov      sl, r1                   @ 020B0104 01a0a0e1
@@ -1259,13 +1263,13 @@ sub_020B0100:
     mov      r6, r3                   @ 020B0114 0360a0e1
     ldr      r5, [pc, #0x3a4]         @ 020B0118 a4539fe5
     mov      r7, #1                   @ 020B011C 0170a0e3
-    bl       sub_020AC7D8             @ 020B0120 acf1ffeb
+    bl       species_get_info         @ 020B0120 acf1ffeb
     cmp      sb, #0x64                @ 020B0124 640059e3
     movlt    sb, #0x64                @ 020B0128 6490a0b3
     cmp      sb, #0xff                @ 020B012C ff0059e3
     mov      r8, r0                   @ 020B0130 0080a0e1
     movgt    sb, #0xff                @ 020B0134 ff90a0c3
-    bl       sub_020AD35C             @ 020B0138 87f4ffeb
+    bl       digimon_uid_generate     @ 020B0138 87f4ffeb
     stm      r4, {r0, r1, r6}         @ 020B013C 430084e8
     strh     sl, [r4, #0xc]           @ 020B0140 bca0c4e1
     ldr      r0, [r8, #4]             @ 020B0144 040098e5
@@ -1676,7 +1680,7 @@ sub_020B0650:
 @ ======================================================================
 @ sub_020B0680  [arm]  addr=0x020B0680 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, sub_020B06D4, sub_020B0D54
+@   - Calls: species_get_info, sub_020B06D4, sub_020B0D54
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020B0680:
@@ -1685,10 +1689,10 @@ sub_020B0680:
     mov      r8, r0                   @ 020B0684 0080a0e1
     ldrsh    r0, [r8, #0xc]           @ 020B0688 fc00d8e1
     mov      r7, r1                   @ 020B068C 0170a0e1
-    bl       sub_020AC7D8             @ 020B0690 50f0ffeb
+    bl       species_get_info         @ 020B0690 50f0ffeb
     mov      r4, r0                   @ 020B0694 0040a0e1
     mov      r0, r7                   @ 020B0698 0700a0e1
-    bl       sub_020AC7D8             @ 020B069C 4df0ffeb
+    bl       species_get_info         @ 020B069C 4df0ffeb
     mov      r5, r0                   @ 020B06A0 0050a0e1
     ldr      r1, [r5]                 @ 020B06A4 001095e5
     ldr      r0, [r4]                 @ 020B06A8 000094e5
@@ -1913,7 +1917,7 @@ loc_020B092A:
 @ ======================================================================
 @ sub_020B0978  [arm]  addr=0x020B0978 size=0x90  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, sub_020B1214, sub_020B0A08
+@   - Calls: species_get_info, sub_020B1214, sub_020B0A08
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020B0978:
@@ -1922,10 +1926,10 @@ sub_020B0978:
     mov      r5, r0                   @ 020B097C 0050a0e1
     ldrsh    r0, [r5, #0xc]           @ 020B0980 fc00d5e1
     mov      r7, r1                   @ 020B0984 0170a0e1
-    bl       sub_020AC7D8             @ 020B0988 92efffeb
+    bl       species_get_info         @ 020B0988 92efffeb
     mov      r6, r0                   @ 020B098C 0060a0e1
     mov      r0, r7                   @ 020B0990 0700a0e1
-    bl       sub_020AC7D8             @ 020B0994 8fefffeb
+    bl       species_get_info         @ 020B0994 8fefffeb
     mov      r4, r0                   @ 020B0998 0040a0e1
     mov      r0, r5                   @ 020B099C 0500a0e1
     mov      r1, r6                   @ 020B09A0 0610a0e1
@@ -2047,7 +2051,7 @@ sub_020B0AE0:
 @ ======================================================================
 @ sub_020B0B20  [arm]  addr=0x020B0B20 size=0x234  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020AC7D8, sub_020CF848, sub_020791F4
+@   - Calls: species_get_info, sub_020CF848, sub_020791F4
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020B0B20:
@@ -2056,7 +2060,7 @@ sub_020B0B20:
     mov      r8, r0                   @ 020B0B24 0080a0e1
     ldrsh    r0, [r8, #0xc]           @ 020B0B28 fc00d8e1
     mov      r6, #1                   @ 020B0B2C 0160a0e3
-    bl       sub_020AC7D8             @ 020B0B30 28efffeb
+    bl       species_get_info         @ 020B0B30 28efffeb
     mov      r7, r0                   @ 020B0B34 0070a0e1
     ldr      r0, [r7]                 @ 020B0B38 000097e5
     mov      r1, #0                   @ 020B0B3C 0010a0e3
@@ -2812,7 +2816,7 @@ loc_020B14C8:
 @ ======================================================================
 @ sub_020B14FC  [arm]  addr=0x020B14FC size=0xEC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8
+@   - Calls: species_get_info
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020B14FC:
@@ -2823,7 +2827,7 @@ sub_020B14FC:
     mov      r6, #0                   @ 020B1508 0060a0e3
     mov      r5, r6                   @ 020B150C 0650a0e1
     mov      fp, r6                   @ 020B1510 06b0a0e1
-    bl       sub_020AC7D8             @ 020B1514 afecffeb
+    bl       species_get_info         @ 020B1514 afecffeb
     mov      r8, r0                   @ 020B1518 0080a0e1
     mov      sb, r6                   @ 020B151C 0690a0e1
     mov      r7, #1                   @ 020B1520 0170a0e3

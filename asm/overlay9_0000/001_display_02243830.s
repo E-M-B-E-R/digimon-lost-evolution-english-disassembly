@@ -3838,7 +3838,7 @@ sub_02246888:
     ldrh     r2, [r6, r3]             @ 02246968 b32096e1
     orr      r2, r2, #1               @ 0224696C 012082e3
     strh     r2, [r6, r3]             @ 02246970 b32086e1
-    bl       sub_020ADEAC             @ 02246974 4c9df9eb
+    bl       digimon_find_by_uid      @ 02246974 4c9df9eb
     ldr      r1, [r7, #0x38]          @ 02246978 381097e5
     ldr      r2, [r7, #0x30]          @ 0224697C 302097e5
     mla      r1, r2, r4, r1           @ 02246980 921421e0
@@ -5543,7 +5543,7 @@ sub_02247BB8:
 sub_02247BC0:
     .arm
     push     {r3, lr}                 @ 02247BC0 08402de9
-    bl       sub_020AC7D8             @ 02247BC4 0393f9eb
+    bl       species_get_info         @ 02247BC4 0393f9eb
     ldr      r0, [r0, #4]             @ 02247BC8 040090e5
     ldrsh    r0, [r0, #0xe]           @ 02247BCC fe00d0e1
     bl       sub_02106474             @ 02247BD0 27fafaeb
@@ -5557,7 +5557,7 @@ sub_02247BC0:
 sub_02247BD8:
     .arm
     push     {r3, lr}                 @ 02247BD8 08402de9
-    bl       sub_020AC7D8             @ 02247BDC fd92f9eb
+    bl       species_get_info         @ 02247BDC fd92f9eb
     ldr      r0, [r0]                 @ 02247BE0 000090e5
     ldrsb    r0, [r0, #3]             @ 02247BE4 d300d0e1
     pop      {r3, pc}                 @ 02247BE8 0880bde8
@@ -6204,7 +6204,7 @@ sub_02248368:
     mov      r6, r0                   @ 0224836C 0060a0e1
     ldrsh    r0, [r6, #0xc]           @ 02248370 fc00d6e1
     mov      r5, r1                   @ 02248374 0150a0e1
-    bl       sub_020AC7D8             @ 02248378 1691f9eb
+    bl       species_get_info         @ 02248378 1691f9eb
     mov      r4, r0                   @ 0224837C 0040a0e1
     mov      r0, r5                   @ 02248380 0500a0e1
     bl       sub_0210FE04             @ 02248384 9e1efbeb
@@ -6956,7 +6956,7 @@ loc_02248C80:
     bl       thunk_020AEFBC           @ 02248CB4 c098f9eb
     mov      r5, r0                   @ 02248CB8 0050a0e1
     mov      sb, r1                   @ 02248CBC 0190a0e1
-    bl       sub_020ADEAC             @ 02248CC0 7994f9eb
+    bl       digimon_find_by_uid      @ 02248CC0 7994f9eb
     mov      r4, r0                   @ 02248CC4 0040a0e1
     add      r0, r8, #0x30            @ 02248CC8 300088e2
     bl       sub_0224799C             @ 02248CCC 32fbffeb
@@ -7022,7 +7022,7 @@ loc_02248D6C:
     bl       thunk_020AEFBC           @ 02248DB8 7f98f9eb
     mov      r4, r0                   @ 02248DBC 0040a0e1
     mov      r6, r1                   @ 02248DC0 0160a0e1
-    bl       sub_020ADEAC             @ 02248DC4 3894f9eb
+    bl       digimon_find_by_uid      @ 02248DC4 3894f9eb
     mov      r2, r0                   @ 02248DC8 0020a0e1
     ldr      r0, [r5, #0x10]          @ 02248DCC 100095e5
     ldr      r1, [r8, #0x7c]          @ 02248DD0 7c1098e5
@@ -8330,7 +8330,7 @@ sub_02249D58:
     bl       sub_0210FE40             @ 02249D84 2d18fbeb
     mov      r4, r0                   @ 02249D88 0040a0e1
     mov      r0, r6                   @ 02249D8C 0600a0e1
-    bl       sub_020AC7D8             @ 02249D90 908af9eb
+    bl       species_get_info         @ 02249D90 908af9eb
     mov      r7, r0                   @ 02249D94 0070a0e1
     mov      r6, r5                   @ 02249D98 0560a0e1
     mvn      r8, #0                   @ 02249D9C 0080e0e3
@@ -8403,10 +8403,10 @@ sub_02249E44:
     mov      r8, r3                   @ 02249E50 0380a0e1
     mvn      r4, #0                   @ 02249E54 0040e0e3
     mov      r5, #0                   @ 02249E58 0050a0e3
-    bl       sub_020ADEAC             @ 02249E5C 1290f9eb
+    bl       digimon_find_by_uid      @ 02249E5C 1290f9eb
     mov      r7, r0                   @ 02249E60 0070a0e1
     ldrsh    r0, [r7, #0xc]           @ 02249E64 fc00d7e1
-    bl       sub_020AC7D8             @ 02249E68 5a8af9eb
+    bl       species_get_info         @ 02249E68 5a8af9eb
     mov      r6, r0                   @ 02249E6C 0060a0e1
     mov      r0, sb                   @ 02249E70 0900a0e1
     bl       sub_0210FE40             @ 02249E74 f117fbeb
@@ -8709,7 +8709,7 @@ sub_0224A260:
     ldrb     r1, [r5, #0xb]           @ 0224A2CC 0b10d5e5
     strb     r1, [r4, #0x67]          @ 0224A2D0 6710c4e5
     bne      loc_0224A2E0             @ 0224A2D4 0100001a
-    bl       sub_020ADE64             @ 0224A2D8 e18ef9eb
+    bl       save_digimon_get         @ 0224A2D8 e18ef9eb
     str      r0, [r4, #0x60]          @ 0224A2DC 600084e5
 loc_0224A2E0:
     ldr      r0, [pc, #4]             @ 0224A2E0 04009fe5
@@ -10016,7 +10016,7 @@ sub_0224B3CC:
     mov      r7, r3                   @ 0224B3F0 0370a0e1
     bl       sub_020ABA78             @ 0224B3F4 9f81f9eb
     mov      r0, r5                   @ 0224B3F8 0500a0e1
-    bl       sub_020AC7D8             @ 0224B3FC f584f9eb
+    bl       species_get_info         @ 0224B3FC f584f9eb
     str      r5, [sp, #0x30]          @ 0224B400 30508de5
     mov      r5, r0                   @ 0224B404 0050a0e1
     mov      r0, #4                   @ 0224B408 0400a0e3
@@ -10385,7 +10385,7 @@ loc_0224B8D0:
     movge    sl, #1                   @ 0224B904 01a0a0a3
     bl       sub_020AC8E4             @ 0224B908 f583f9eb
     mov      r8, r0                   @ 0224B90C 0080a0e1
-    bl       sub_020AD828             @ 0224B910 c487f9eb
+    bl       bits_get                 @ 0224B910 c487f9eb
     ldr      r1, [r8, #8]             @ 0224B914 081098e5
     cmp      r1, r0                   @ 0224B918 000051e1
     mov      r0, r5                   @ 0224B91C 0500a0e1
@@ -10646,7 +10646,7 @@ loc_0224BC50:
     movge    sl, #1                   @ 0224BC84 01a0a0a3
     bl       sub_020AC8E4             @ 0224BC88 1583f9eb
     mov      r8, r0                   @ 0224BC8C 0080a0e1
-    bl       sub_020AD828             @ 0224BC90 e486f9eb
+    bl       bits_get                 @ 0224BC90 e486f9eb
     ldr      r1, [r8, #8]             @ 0224BC94 081098e5
     cmp      r1, r0                   @ 0224BC98 000051e1
     mov      r0, sb                   @ 0224BC9C 0900a0e1
@@ -10895,11 +10895,11 @@ loc_0224BFB4:
     mov      r0, sb                   @ 0224BFD4 0900a0e1
     bl       sub_020E27C4             @ 0224BFD8 f959faeb
     ldr      r0, [r0, #0xc]           @ 0224BFDC 0c0090e5
-    bl       sub_020AC7D8             @ 0224BFE0 fc81f9eb
+    bl       species_get_info         @ 0224BFE0 fc81f9eb
     mov      r7, r0                   @ 0224BFE4 0070a0e1
     mov      r0, sb                   @ 0224BFE8 0900a0e1
     bl       sub_020AD3BC             @ 0224BFEC f284f9eb
-    bl       sub_020AD828             @ 0224BFF0 0c86f9eb
+    bl       bits_get                 @ 0224BFF0 0c86f9eb
     mov      r0, sb                   @ 0224BFF4 0900a0e1
     bl       sub_020AC8E4             @ 0224BFF8 3982f9eb
     ldr      r1, [r7]                 @ 0224BFFC 001097e5
@@ -11158,7 +11158,7 @@ loc_0224C2CC:
     mov      r2, #0                   @ 0224C330 0020a0e3
     bl       #0x20cbb74               @ 0224C334 0efef9eb
     mov      r8, r0                   @ 0224C338 0080a0e1
-    bl       sub_020AD828             @ 0224C33C 3985f9eb
+    bl       bits_get                 @ 0224C33C 3985f9eb
     cmp      r8, r0                   @ 0224C340 000058e1
     movgt    r7, #1                   @ 0224C344 0170a0c3
 loc_0224C348:
@@ -11429,7 +11429,7 @@ loc_0224C66C:
     mov      r2, #1                   @ 0224C6D0 0120a0e3
     bl       #0x20cbb74               @ 0224C6D4 26fdf9eb
     mov      r8, r0                   @ 0224C6D8 0080a0e1
-    bl       sub_020AD828             @ 0224C6DC 5184f9eb
+    bl       bits_get                 @ 0224C6DC 5184f9eb
     cmp      r8, r0                   @ 0224C6E0 000058e1
     movgt    r7, #1                   @ 0224C6E4 0170a0c3
 loc_0224C6E8:
@@ -11666,7 +11666,7 @@ loc_0224C9B4:
     movge    sl, #1                   @ 0224C9E8 01a0a0a3
     bl       sub_020AC8E4             @ 0224C9EC bc7ff9eb
     mov      r8, r0                   @ 0224C9F0 0080a0e1
-    bl       sub_020AD828             @ 0224C9F4 8b83f9eb
+    bl       bits_get                 @ 0224C9F4 8b83f9eb
     ldr      r1, [r8, #8]             @ 0224C9F8 081098e5
     cmp      r1, r0                   @ 0224C9FC 000051e1
     mov      r0, sb                   @ 0224CA00 0900a0e1
@@ -11860,7 +11860,7 @@ loc_0224CBA0:
     cmpeq    r7, r0                   @ 0224CBC0 00005701
     bne      loc_0224CC28             @ 0224CBC4 1700001a
     mov      r8, r5                   @ 0224CBC8 0580a0e1
-    bl       sub_020AD828             @ 0224CBCC 1583f9eb
+    bl       bits_get                 @ 0224CBCC 1583f9eb
     mov      r7, r0                   @ 0224CBD0 0070a0e1
     mov      r0, r6                   @ 0224CBD4 0600a0e1
     bl       sub_020AC8E4             @ 0224CBD8 417ff9eb

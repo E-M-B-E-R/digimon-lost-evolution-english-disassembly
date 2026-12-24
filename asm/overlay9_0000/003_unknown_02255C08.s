@@ -129,7 +129,7 @@ loc_02255D9C:
     ldr      r0, [r5, #0x3c]          @ 02255DA0 3c0095e5
     mvn      r1, #0                   @ 02255DA4 0010e0e3
     ldr      r0, [r0, #8]             @ 02255DA8 080090e5
-    bl       sub_020AD428             @ 02255DAC 9d5df9eb
+    bl       inventory_add_item       @ 02255DAC 9d5df9eb
     ldr      r0, [r5, #0x3c]          @ 02255DB0 3c0095e5
     ldr      r0, [r0, #8]             @ 02255DB4 080090e5
     bl       #0x20ad4c0               @ 02255DB8 c05df9eb

@@ -2323,7 +2323,7 @@ sub_020CAEC8:
 @ sub_020CAEE0  [arm]  addr=0x020CAEE0 size=0x1B0  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_020CB090, sub_020ADE00, sub_020ADE64, sub_020AC7D8
+@   - Calls: sub_020CB090, save_digimon_find_slot, save_digimon_get, species_get_info
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020CAEE0:
@@ -2348,11 +2348,11 @@ loc_020CAF04:
     moveq    r0, #0                   @ 020CAF20 0000a003
     streq    r0, [r6, #0x70]          @ 020CAF24 70008605
     beq      loc_020CB07C             @ 020CAF28 5300000a
-    bl       sub_020ADE00             @ 020CAF2C b38bffeb
-    bl       sub_020ADE64             @ 020CAF30 cb8bffeb
+    bl       save_digimon_find_slot   @ 020CAF2C b38bffeb
+    bl       save_digimon_get         @ 020CAF30 cb8bffeb
     mov      r4, r0                   @ 020CAF34 0040a0e1
     ldrsh    r0, [r4, #0xc]           @ 020CAF38 fc00d4e1
-    bl       sub_020AC7D8             @ 020CAF3C 2586ffeb
+    bl       species_get_info         @ 020CAF3C 2586ffeb
     cmp      r7, #5                   @ 020CAF40 050057e3
     addls    pc, pc, r7, lsl #2       @ 020CAF44 07f18f90
     b        loc_020CB07C             @ 020CAF48 4b0000ea

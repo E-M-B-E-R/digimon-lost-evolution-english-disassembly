@@ -4074,8 +4074,8 @@ sub_0223F05C:
     cmpeq    r0, #0                   @ 0223F068 00005003
     moveq    r0, r2                   @ 0223F06C 0200a001
     popeq    {r3, pc}                 @ 0223F070 0880bd08
-    bl       sub_020ADE00             @ 0223F074 61bbf9eb
-    bl       sub_020ADE64             @ 0223F078 79bbf9eb
+    bl       save_digimon_find_slot   @ 0223F074 61bbf9eb
+    bl       save_digimon_get         @ 0223F078 79bbf9eb
     add      r0, r0, #0xe             @ 0223F07C 0e0080e2
     pop      {r3, pc}                 @ 0223F080 0880bde8
 
@@ -5651,8 +5651,8 @@ sub_022403B0:
     add      r2, r2, r8               @ 022403FC 082082e0
     str      r0, [r2, #0xbfc]         @ 02240400 fc0b82e5
     str      r1, [r2, #0xc00]         @ 02240404 001c82e5
-    bl       sub_020ADE00             @ 02240408 7cb6f9eb
-    bl       sub_020ADE64             @ 0224040C 94b6f9eb
+    bl       save_digimon_find_slot   @ 02240408 7cb6f9eb
+    bl       save_digimon_get         @ 0224040C 94b6f9eb
     ldr      r1, [sl]                 @ 02240410 00109ae5
     ldrsh    r2, [r6, #0x28]          @ 02240414 f822d6e1
     add      r1, r1, r8               @ 02240418 081081e0
@@ -6887,7 +6887,7 @@ loc_02241334:
     add      r0, r5, #0xc00           @ 0224140C 030b85e2
     bl       sub_020892A4             @ 02241410 a31ff9eb
     mov      r0, sl                   @ 02241414 0a00a0e1
-    bl       sub_020AD83C             @ 02241418 07b1f9eb
+    bl       bits_add                 @ 02241418 07b1f9eb
     ldr      r0, [pc, #0x774]         @ 0224141C 74079fe5
     add      r5, sp, #0xc4            @ 02241420 c4508de2
     sub      fp, r0, #1               @ 02241424 01b040e2
@@ -7129,7 +7129,7 @@ loc_022416D4:
     add      r0, r0, sb, lsl #1       @ 022416E0 890080e0
     add      r0, r0, #0xe00           @ 022416E4 0e0c80e2
     ldrsh    r0, [r0, #0xf6]          @ 022416E8 f60fd0e1
-    bl       sub_020AD428             @ 022416EC 4daff9eb
+    bl       inventory_add_item       @ 022416EC 4daff9eb
 
 @ ======================================================================
 @ sub_022416F0  [arm]  addr=0x022416F0 size=0x28  category=unknown

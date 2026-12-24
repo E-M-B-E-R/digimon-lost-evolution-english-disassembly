@@ -4302,7 +4302,7 @@ loc_020AB320:
 @ ======================================================================
 @ actor_exists  [arm]  addr=0x020AB340 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: task_find_by_id, sub_020A6F3C
+@   - Calls: task_find_by_id, chr_valid
 @   - Called from 11 known site(s)
 @ ======================================================================
 actor_exists:
@@ -4321,7 +4321,7 @@ loc_020AB360:
     popeq    {r4, pc}                 @ 020AB368 1080bd08
     ldr      r0, [r0, #0x3c]          @ 020AB36C 3c0090e5
     mov      r1, r4                   @ 020AB370 0410a0e1
-    bl       sub_020A6F3C             @ 020AB374 f0eeffeb
+    bl       chr_valid                @ 020AB374 f0eeffeb
     pop      {r4, pc}                 @ 020AB378 1080bde8
     .word    0x022366E0          @ 020AB37C
 

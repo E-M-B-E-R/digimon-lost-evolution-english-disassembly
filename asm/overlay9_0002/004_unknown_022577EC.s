@@ -8361,7 +8361,7 @@ sub_0225E6C0:
     push     {r3, lr}                 @ 0225E6C0 08402de9
     ldrsh    r0, [r0]                 @ 0225E6C4 f000d0e1
     mvn      r1, #0                   @ 0225E6C8 0010e0e3
-    bl       sub_020AD428             @ 0225E6CC 553bf9eb
+    bl       inventory_add_item       @ 0225E6CC 553bf9eb
     mov      r0, #1                   @ 0225E6D0 0100a0e3
     pop      {r3, pc}                 @ 0225E6D4 0880bde8
 
@@ -8809,7 +8809,7 @@ sub_0225EB54:
 sub_0225EB8C:
     .arm
     push     {r3, lr}                 @ 0225EB8C 08402de9
-    bl       sub_020AC7D8             @ 0225EB90 1037f9eb
+    bl       species_get_info         @ 0225EB90 1037f9eb
     ldr      r0, [r0]                 @ 0225EB94 000090e5
     ldrsh    r0, [r0, #0x14]          @ 0225EB98 f401d0e1
     pop      {r3, pc}                 @ 0225EB9C 0880bde8

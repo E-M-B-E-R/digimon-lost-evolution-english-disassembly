@@ -865,7 +865,7 @@ loc_020F165A:
 @ sub_020F16B4  [arm]  addr=0x020F16B4 size=0x18C  category=unknown
 @   - References strings: "%03d"
 @   - Uses multiply instructions
-@   - Calls: sub_02093754, sub_0209310C, sub_020AC7D8, thunk_0209320C, sub_02106474, sub_02093398, sub_0201B7F0, sub_020E9B74
+@   - Calls: sub_02093754, sub_0209310C, species_get_info, thunk_0209320C, sub_02106474, sub_02093398, sub_0201B7F0, sub_020E9B74
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020F16B4:
@@ -894,7 +894,7 @@ sub_020F16B4:
     mul      r0, r1, r0               @ 020F1708 910000e0
     add      r6, r2, r0               @ 020F170C 006082e0
     ldrsh    r0, [r2, r0]             @ 020F1710 f00092e1
-    bl       sub_020AC7D8             @ 020F1714 2fecfeeb
+    bl       species_get_info         @ 020F1714 2fecfeeb
     mov      sb, r0                   @ 020F1718 0090a0e1
     ldrb     r0, [r6, #7]             @ 020F171C 0700d6e5
     ldr      r1, [sb]                 @ 020F1720 001099e5
@@ -995,13 +995,13 @@ sub_020F1840:
 @ ======================================================================
 @ sub_020F1868  [arm]  addr=0x020F1868 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, sub_020F189C, sub_020AE670
+@   - Calls: species_get_info, sub_020F189C, sub_020AE670
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F1868:
     .arm
     mov      r0, r5                   @ 020F1868 0500a0e1
-    bl       sub_020AC7D8             @ 020F186C d9ebfeeb
+    bl       species_get_info         @ 020F186C d9ebfeeb
     ldr      r0, [r0]                 @ 020F1870 000090e5
     cmp      sb, #0                   @ 020F1874 000059e3
     ldrsh    r0, [r0]                 @ 020F1878 f000d0e1
@@ -3024,7 +3024,7 @@ sub_020F2F2C:
 @ ======================================================================
 @ sub_020F2F58  [arm]  addr=0x020F2F58 size=0x2A4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020F8FB8, obj_destroy, sub_020AC7D8
+@   - Calls: sub_020F8FB8, obj_destroy, species_get_info
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020F2F58:
@@ -3049,7 +3049,7 @@ sub_020F2F58:
     str      r0, [sl, #0x40]          @ 020F2F9C 40008ae5
 loc_020F2FA0:
     mov      r0, r4                   @ 020F2FA0 0400a0e1
-    bl       sub_020AC7D8             @ 020F2FA4 0be6feeb
+    bl       species_get_info         @ 020F2FA4 0be6feeb
     movs     r4, r0                   @ 020F2FA8 0040b0e1
     ldrne    r0, [r4]                 @ 020F2FAC 00009415
     cmpne    r0, #0                   @ 020F2FB0 00005013

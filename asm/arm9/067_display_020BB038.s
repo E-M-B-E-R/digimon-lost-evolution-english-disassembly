@@ -70,14 +70,14 @@ sub_020BB084:
 @ ======================================================================
 @ sub_020BB0EC  [arm]  addr=0x020BB0EC size=0x94  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020ADE88, sub_020BB0EC, sub_020BB588
+@   - Calls: digimon_uid_valid, sub_020BB0EC, sub_020BB588
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BB0EC:
     .arm
     ldr      r6, [r5, sb, lsl #2]     @ 020BB0EC 096195e7
     mov      r0, r6                   @ 020BB0F0 0600a0e1
-    bl       sub_020ADE88             @ 020BB0F4 63cbffeb
+    bl       digimon_uid_valid        @ 020BB0F4 63cbffeb
     cmp      r0, #0                   @ 020BB0F8 000050e3
     add      r0, sb, #1               @ 020BB0FC 010089e2
     lsl      r0, r0, #0x10            @ 020BB100 0008a0e1
@@ -3003,7 +3003,7 @@ loc_020BD544:
 @ ======================================================================
 @ sub_020BD548  [arm]  addr=0x020BD548 size=0x188  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_020BD548, sub_020AC7D8, sub_020AC828, sub_020AD768, sub_02106474, sub_020CA214, sub_0208927C ...
+@   - Calls: sub_020892D0, sub_020BD548, species_get_info, sub_020AC828, sub_020AD768, sub_02106474, sub_020CA214, sub_0208927C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BD548:
@@ -3031,7 +3031,7 @@ loc_020BD55C:
     b        loc_020BD5B8             @ 020BD594 070000ea
 loc_020BD598:
     mov      r0, r8                   @ 020BD598 0800a0e1
-    bl       sub_020AC7D8             @ 020BD59C 8dbcffeb
+    bl       species_get_info         @ 020BD59C 8dbcffeb
     ldr      r0, [r0]                 @ 020BD5A0 000090e5
     add      r0, r0, r7, lsl #1       @ 020BD5A4 870080e0
     ldrsh    r0, [r0, #0x1e]          @ 020BD5A8 fe01d0e1
@@ -3787,7 +3787,7 @@ sub_020BDE9C:
 @ ======================================================================
 @ sub_020BDEF0  [arm]  addr=0x020BDEF0 size=0x2D8  category=unknown
 @   - Uses multiply instructions
-@   - Calls: obj_flags_set, sub_020AC7D8, sub_020AC828, sub_020AD768, msg_get_string, sub_020CA214, sub_02106474, sub_0208927C ...
+@   - Calls: obj_flags_set, species_get_info, sub_020AC828, sub_020AD768, msg_get_string, sub_020CA214, sub_02106474, sub_0208927C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BDEF0:
@@ -3823,7 +3823,7 @@ sub_020BDEF0:
     b        loc_020BDF84             @ 020BDF60 070000ea
 loc_020BDF64:
     mov      r0, r6                   @ 020BDF64 0600a0e1
-    bl       sub_020AC7D8             @ 020BDF68 1abaffeb
+    bl       species_get_info         @ 020BDF68 1abaffeb
     ldr      r0, [r0]                 @ 020BDF6C 000090e5
     add      r0, r0, sb, lsl #1       @ 020BDF70 890080e0
     ldrsh    r0, [r0, #0x1e]          @ 020BDF74 fe01d0e1
@@ -4549,7 +4549,7 @@ loc_020BE948:
 @ ======================================================================
 @ sub_020BE960  [arm]  addr=0x020BE960 size=0x9C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, sub_020AC828, sub_02106474
+@   - Calls: species_get_info, sub_020AC828, sub_02106474
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BE960:
@@ -4564,7 +4564,7 @@ sub_020BE960:
     beq      loc_020BE9B8             @ 020BE97C 0d00000a
     add      r0, r1, #0x200           @ 020BE980 020c81e2
     ldrsh    r0, [r0, #0x1a]          @ 020BE984 fa01d0e1
-    bl       sub_020AC7D8             @ 020BE988 92b7ffeb
+    bl       species_get_info         @ 020BE988 92b7ffeb
     ldr      r1, [r8, #0x8c]          @ 020BE98C 8c1098e5
     ldr      r2, [r0]                 @ 020BE990 002090e5
     add      r0, r1, #0x100           @ 020BE994 010c81e2
@@ -5036,7 +5036,7 @@ loc_020BEF2C:
 @ ======================================================================
 @ sub_020BEF3C  [arm]  addr=0x020BEF3C size=0xC8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, sub_020AC878, sub_02106474, sub_0208927C, sub_020892A4, format_0210659C
+@   - Calls: species_get_info, sub_020AC878, sub_02106474, sub_0208927C, sub_020892A4, format_0210659C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BEF3C:
@@ -5046,7 +5046,7 @@ sub_020BEF3C:
     mov      r4, r0                   @ 020BEF44 0040a0e1
     mov      r0, r1                   @ 020BEF48 0100a0e1
     mov      r5, r2                   @ 020BEF4C 0250a0e1
-    bl       sub_020AC7D8             @ 020BEF50 20b6ffeb
+    bl       species_get_info         @ 020BEF50 20b6ffeb
     ldr      r0, [r0]                 @ 020BEF54 000090e5
     mvn      r6, #0                   @ 020BEF58 0060e0e3
     add      r0, r0, r5, lsl #1       @ 020BEF5C 850080e0
@@ -5519,7 +5519,7 @@ sub_020BF4EC:
 @ ======================================================================
 @ sub_020BF548  [arm]  addr=0x020BF548 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8
+@   - Calls: species_get_info
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020BF548:
@@ -5535,7 +5535,7 @@ sub_020BF548:
     ldrsh    r3, [r2, #0xc]           @ 020BF568 fc30d2e1
 loc_020BF56C:
     mov      r0, r3                   @ 020BF56C 0300a0e1
-    bl       sub_020AC7D8             @ 020BF570 98b4ffeb
+    bl       species_get_info         @ 020BF570 98b4ffeb
     mov      r6, #0                   @ 020BF574 0060a0e3
     mov      r7, r0                   @ 020BF578 0070a0e1
     mvn      r5, #0                   @ 020BF57C 0050e0e3

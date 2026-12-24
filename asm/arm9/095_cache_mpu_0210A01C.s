@@ -316,7 +316,7 @@ loc_0210A3E8:
 @ ======================================================================
 @ sub_0210A3F8  [arm]  addr=0x0210A3F8 size=0x100  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020CF544, sub_020AC7D8, sub_02106018, sub_0210A3F8, sub_020ECC44, msg_get_string, sub_020ECEE0, sub_020DFEAC
+@   - Calls: sub_020CF544, species_get_info, sub_02106018, sub_0210A3F8, sub_020ECC44, msg_get_string, sub_020ECEE0, sub_020DFEAC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210A3F8:
@@ -337,7 +337,7 @@ sub_0210A3F8:
     add      r1, r1, r7               @ 0210A42C 071081e0
     strh     r2, [r1, #2]             @ 0210A430 b220c1e1
     ldrsh    r0, [r0, #8]             @ 0210A434 f800d0e1
-    bl       sub_020AC7D8             @ 0210A438 e688feeb
+    bl       species_get_info         @ 0210A438 e688feeb
     cmp      r0, #0                   @ 0210A43C 000050e3
     ldrne    r0, [r0]                 @ 0210A440 00009015
     cmpne    r0, #0                   @ 0210A444 00005013

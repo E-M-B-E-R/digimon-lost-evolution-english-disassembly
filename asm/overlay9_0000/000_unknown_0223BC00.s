@@ -347,7 +347,7 @@ loc_0223C048:
     ldr      r0, [sb, #0x64]          @ 0223C094 640099e5
     bl       sub_020ACFCC             @ 0223C098 cbc3f9eb
     mov      r0, r8                   @ 0223C09C 0800a0e1
-    bl       sub_020ADE64             @ 0223C0A0 6fc7f9eb
+    bl       save_digimon_get         @ 0223C0A0 6fc7f9eb
     mov      r4, r0                   @ 0223C0A4 0040a0e1
     mov      r0, r8                   @ 0223C0A8 0800a0e1
     bl       sub_020ACFCC             @ 0223C0AC c6c3f9eb
@@ -693,7 +693,7 @@ loc_0223C56C:
     cmpeq    r0, r8                   @ 0223C590 08005001
     streq    r5, [sb, #0x24]          @ 0223C594 24508905
     beq      sub_0223C934             @ 0223C598 e500000a
-    bl       sub_020ADEAC             @ 0223C59C 42c6f9eb
+    bl       digimon_find_by_uid      @ 0223C59C 42c6f9eb
     str      r0, [sb, #0x3c]          @ 0223C5A0 3c0089e5
 loc_0223C5A4:
     ldr      r0, [sb, #0x20]          @ 0223C5A4 200099e5
@@ -722,7 +722,7 @@ loc_0223C5B4:
 loc_0223C5F8:
     ldr      r0, [sb, #0x48]          @ 0223C5F8 480099e5
     ldr      r1, [sb, #0x4c]          @ 0223C5FC 4c1099e5
-    bl       sub_020ADEAC             @ 0223C600 29c6f9eb
+    bl       digimon_find_by_uid      @ 0223C600 29c6f9eb
     str      r0, [sp]                 @ 0223C604 00008de5
     ldr      r0, [sb, #0x3c]          @ 0223C608 3c0099e5
     ldr      r2, [sb, #0x38]          @ 0223C60C 382099e5
@@ -1481,7 +1481,7 @@ sub_0223CF64:
 sub_0223CFA0:
     .arm
     mov      r0, r7                   @ 0223CFA0 0700a0e1
-    bl       sub_020ADE64             @ 0223CFA4 aec3f9eb
+    bl       save_digimon_get         @ 0223CFA4 aec3f9eb
     mov      r6, r0                   @ 0223CFA8 0060a0e1
     mla      r0, r7, sb, r5           @ 0223CFAC 975920e0
     mov      r1, r6                   @ 0223CFB0 0610a0e1
@@ -1491,7 +1491,7 @@ sub_0223CFA0:
     tst      r0, #0x200               @ 0223CFC0 020c10e3
     beq      loc_0223CFE8             @ 0223CFC4 0700000a
     ldrsh    r0, [r6, #0xc]           @ 0223CFC8 fc00d6e1
-    bl       sub_020AC7D8             @ 0223CFCC 01bef9eb
+    bl       species_get_info         @ 0223CFCC 01bef9eb
     ldr      r0, [r0, #4]             @ 0223CFD0 040090e5
     ldrsh    r0, [r0, #0xe]           @ 0223CFD4 fe00d0e1
     bl       sub_02106474             @ 0223CFD8 2525fbeb
@@ -1642,7 +1642,7 @@ loc_0223D100:
 sub_0223D124:
     .arm
     mov      r0, r6                   @ 0223D124 0600a0e1
-    bl       sub_020ADE64             @ 0223D128 4dc3f9eb
+    bl       save_digimon_get         @ 0223D128 4dc3f9eb
     mul      sb, r6, r8               @ 0223D12C 960809e0
     mov      r2, r4                   @ 0223D130 0420a0e1
     add      r1, r5, sb               @ 0223D134 091085e0
@@ -1746,7 +1746,7 @@ sub_0223D210:
     lsl      r1, r8, #1               @ 0223D210 8810a0e1
     mov      r0, r8                   @ 0223D214 0800a0e1
     strh     r6, [r5, r1]             @ 0223D218 b16085e1
-    bl       sub_020AC7D8             @ 0223D21C 6dbdf9eb
+    bl       species_get_info         @ 0223D21C 6dbdf9eb
     mov      r7, r0                   @ 0223D220 0070a0e1
     ldr      r0, [r7]                 @ 0223D224 000097e5
     mov      r1, sl                   @ 0223D228 0a10a0e1
@@ -1895,12 +1895,12 @@ sub_0223D3BC:
     mov      r4, r3                   @ 0223D3D0 0340a0e1
     bl       sub_020AE72C             @ 0223D3D4 d4c4f9eb
     mov      r0, r7                   @ 0223D3D8 0700a0e1
-    bl       sub_020AE708             @ 0223D3DC c9c4f9eb
+    bl       dex_get_scan_rate        @ 0223D3DC c9c4f9eb
     mov      r1, r0                   @ 0223D3E0 0010a0e1
     mov      r0, r7                   @ 0223D3E4 0700a0e1
     mov      r2, #1                   @ 0223D3E8 0120a0e3
-    bl       sub_020ADF08             @ 0223D3EC c5c2f9eb
-    bl       sub_020ADEAC             @ 0223D3F0 adc2f9eb
+    bl       party_create_digimon     @ 0223D3EC c5c2f9eb
+    bl       digimon_find_by_uid      @ 0223D3F0 adc2f9eb
     mov      r2, r4                   @ 0223D3F4 0420a0e1
     mov      r4, r0                   @ 0223D3F8 0040a0e1
     strh     r6, [r4, #0x6a]          @ 0223D3FC ba66c4e1
@@ -1928,7 +1928,7 @@ sub_0223D424:
     moveq    r0, r4                   @ 0223D434 0400a001
     popeq    {r4, r5, r6, pc}         @ 0223D438 7080bd08
     ldrsh    r0, [r5, #0xc]           @ 0223D43C fc00d5e1
-    bl       sub_020AC7D8             @ 0223D440 e4bcf9eb
+    bl       species_get_info         @ 0223D440 e4bcf9eb
     add      r1, r6, #1               @ 0223D444 011086e2
     cmp      r1, #0x26                @ 0223D448 260051e3
     addls    pc, pc, r1, lsl #2       @ 0223D44C 01f18f90
@@ -2317,7 +2317,7 @@ sub_0223D950:
     mov      r0, r5                   @ 0223D950 0500a0e1
     mov      r1, r6                   @ 0223D954 0610a0e1
     bl       sub_020AE948             @ 0223D958 fac3f9eb
-    bl       sub_020ADEAC             @ 0223D95C 52c1f9eb
+    bl       digimon_find_by_uid      @ 0223D95C 52c1f9eb
     ldr      r0, [r0, #0x24]          @ 0223D960 240090e5
     add      r6, r6, #1               @ 0223D964 016086e2
     tst      r0, #0xd                 @ 0223D968 0d0010e3
@@ -2397,7 +2397,7 @@ sub_0223D9E0:
     mov      r6, r0                   @ 0223D9E4 0060a0e1
     ldrsh    r0, [r6, #0xc]           @ 0223D9E8 fc00d6e1
     mov      r5, r1                   @ 0223D9EC 0150a0e1
-    bl       sub_020AC7D8             @ 0223D9F0 78bbf9eb
+    bl       species_get_info         @ 0223D9F0 78bbf9eb
     ldrsh    r0, [r6, #0xc]           @ 0223D9F4 fc00d6e1
     bl       sub_020AE7F8             @ 0223D9F8 7ec3f9eb
     mov      r0, r6                   @ 0223D9FC 0600a0e1
@@ -2453,7 +2453,7 @@ sub_0223DA78:
     bl       sub_020AE7F8             @ 0223DA84 5bc3f9eb
     mov      r4, r0                   @ 0223DA88 0040a0e1
     mov      r0, r6                   @ 0223DA8C 0600a0e1
-    bl       sub_020AC7D8             @ 0223DA90 50bbf9eb
+    bl       species_get_info         @ 0223DA90 50bbf9eb
     ldr      r0, [r0]                 @ 0223DA94 000090e5
     mov      r1, #0                   @ 0223DA98 0010a0e3
     ldr      r2, [r0, #0x34]          @ 0223DA9C 342090e5
@@ -2499,7 +2499,7 @@ sub_0223DADC:
     movne    r0, r4                   @ 0223DAF4 0400a011
     popne    {r4, r5, r6, r7, r8, pc} @ 0223DAF8 f081bd18
     ldrsh    r0, [r7, #0xc]           @ 0223DAFC fc00d7e1
-    bl       sub_020AC7D8             @ 0223DB00 34bbf9eb
+    bl       species_get_info         @ 0223DB00 34bbf9eb
     mov      r5, #0                   @ 0223DB04 0050a0e3
     mov      r6, r0                   @ 0223DB08 0060a0e1
     mov      r8, r5                   @ 0223DB0C 0580a0e1
@@ -2537,7 +2537,7 @@ sub_0223DB48:
     .arm
     push     {r3, r4, r5, lr}         @ 0223DB48 38402de9
     mvn      r5, #0                   @ 0223DB4C 0050e0e3
-    bl       sub_020AC7D8             @ 0223DB50 20bbf9eb
+    bl       species_get_info         @ 0223DB50 20bbf9eb
     mov      r4, r0                   @ 0223DB54 0040a0e1
     ldr      r0, [pc, #0x64]          @ 0223DB58 64009fe5
     bl       sub_020791F4             @ 0223DB5C a4edf8eb
@@ -6640,7 +6640,7 @@ loc_02240E60:
     tst      r0, #1                   @ 02240EFC 010010e3
     beq      loc_02240F84             @ 02240F00 1f00000a
     ldrsh    r0, [r1, #0xc]           @ 02240F04 fc00d1e1
-    bl       sub_020AC7D8             @ 02240F08 32aef9eb
+    bl       species_get_info         @ 02240F08 32aef9eb
     mov      r7, r0                   @ 02240F0C 0070a0e1
     ldr      r0, [r6, #0x60]          @ 02240F10 600096e5
     bl       sub_020892E4             @ 02240F14 f220f9eb
@@ -7371,7 +7371,7 @@ sub_02241804:
     cmpeq    ip, r2                   @ 02241814 02005c01
     bne      loc_022419A0             @ 02241818 6000001a
     ldrsh    r0, [r7, #0xc]           @ 0224181C fc00d7e1
-    bl       sub_020AC7D8             @ 02241820 ecabf9eb
+    bl       species_get_info         @ 02241820 ecabf9eb
     mov      r1, #0                   @ 02241824 0010a0e3
     str      r1, [sp]                 @ 02241828 00108de5
     ldrsb    r1, [r7, #0x3c]          @ 0224182C dc13d7e1
@@ -8417,7 +8417,7 @@ loc_02242630:
 loc_02242648:
     ldr      r0, [sb, #0xc]           @ 02242648 0c0099e5
     ldrsh    r0, [r0, #0x10]          @ 0224264C f001d0e1
-    bl       sub_020AC7D8             @ 02242650 60a8f9eb
+    bl       species_get_info         @ 02242650 60a8f9eb
     ldr      r1, [r7, #0x58]          @ 02242654 581097e5
     mov      fp, r0                   @ 02242658 00b0a0e1
     tst      r1, #4                   @ 0224265C 040011e3
@@ -9417,7 +9417,7 @@ loc_02243454:
     cmp      r0, #0                   @ 02243458 000050e3
     beq      loc_022434BC             @ 0224345C 1600000a
     ldrsh    r0, [r0, #0xc]           @ 02243460 fc00d0e1
-    bl       sub_020AC7D8             @ 02243464 dba4f9eb
+    bl       species_get_info         @ 02243464 dba4f9eb
     ldr      r1, [pc, #0x80]          @ 02243468 80109fe5 | ptr 0x02260C64
     mov      r2, #0                   @ 0224346C 0020a0e3
     ldrsh    r3, [r1, #0xb2]          @ 02243470 f23bd1e1

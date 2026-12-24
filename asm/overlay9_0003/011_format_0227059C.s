@@ -385,9 +385,9 @@ sub_02270A84:
 sub_02270A90:
     .arm
     mov      r0, r6                   @ 02270A90 0600a0e1
-    bl       sub_020ADE64             @ 02270A94 f2f4f8eb
+    bl       save_digimon_get         @ 02270A94 f2f4f8eb
     mov      r5, r0                   @ 02270A98 0050a0e1
-    bl       sub_020ADE88             @ 02270A9C f9f4f8eb
+    bl       digimon_uid_valid        @ 02270A9C f9f4f8eb
     cmp      r0, #0                   @ 02270AA0 000050e3
     beq      loc_02270AC0             @ 02270AA4 0500000a
     ldr      r0, [r5, #0x24]          @ 02270AA8 240095e5
@@ -600,9 +600,9 @@ sub_02270CB4:
 sub_02270CE8:
     .arm
     mov      r0, r8                   @ 02270CE8 0800a0e1
-    bl       sub_020ADE64             @ 02270CEC 5cf4f8eb
+    bl       save_digimon_get         @ 02270CEC 5cf4f8eb
     mov      r7, r0                   @ 02270CF0 0070a0e1
-    bl       sub_020ADE88             @ 02270CF4 63f4f8eb
+    bl       digimon_uid_valid        @ 02270CF4 63f4f8eb
     cmp      r0, #0                   @ 02270CF8 000050e3
     beq      loc_02270D14             @ 02270CFC 0400000a
     ldr      r0, [r4, #0x28]          @ 02270D00 280094e5
@@ -712,9 +712,9 @@ sub_02270DC4:
 sub_02270DD4:
     .arm
     mov      r0, r5                   @ 02270DD4 0500a0e1
-    bl       sub_020ADE64             @ 02270DD8 21f4f8eb
+    bl       save_digimon_get         @ 02270DD8 21f4f8eb
     mov      r4, r0                   @ 02270DDC 0040a0e1
-    bl       sub_020ADE88             @ 02270DE0 28f4f8eb
+    bl       digimon_uid_valid        @ 02270DE0 28f4f8eb
     cmp      r0, #0                   @ 02270DE4 000050e3
     beq      loc_02270E14             @ 02270DE8 0900000a
     ldr      r0, [r7, #0x28]          @ 02270DEC 280097e5
@@ -869,7 +869,7 @@ sub_02270F40:
     cmp      r1, #0                   @ 02270F48 000051e3
     cmpeq    r0, #0                   @ 02270F4C 00005003
     beq      loc_02270F70             @ 02270F50 0600000a
-    bl       sub_020ADEAC             @ 02270F54 d4f3f8eb
+    bl       digimon_find_by_uid      @ 02270F54 d4f3f8eb
     mla      r1, r6, r4, r8           @ 02270F58 968421e0
     mov      r2, r5                   @ 02270F5C 0520a0e1
     bl       mi_cpu_copy8             @ 02270F60 665cf6eb

@@ -983,7 +983,7 @@ loc_021079F4:
 @ ======================================================================
 @ sub_02107A28  [arm]  addr=0x02107A28 size=0x12C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02107A28, sub_0208C438, sub_02107B54, sub_020AC7D8, sub_021108E8, thunk_02110CC8, sub_02106474, sub_020A513C ...
+@   - Calls: sub_02107A28, sub_0208C438, sub_02107B54, species_get_info, sub_021108E8, thunk_02110CC8, sub_02106474, sub_020A513C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02107A28:
@@ -1010,7 +1010,7 @@ loc_02107A68:
     cmp      r4, #0                   @ 02107A70 000054e3
     blt      sub_02107B54             @ 02107A74 360000ba
     mov      r0, r4                   @ 02107A78 0400a0e1
-    bl       sub_020AC7D8             @ 02107A7C 5593feeb
+    bl       species_get_info         @ 02107A7C 5593feeb
     mov      r1, #8                   @ 02107A80 0810a0e3
     str      r1, [sp]                 @ 02107A84 00108de5
     str      r1, [sp, #4]             @ 02107A88 04108de5
@@ -1959,7 +1959,7 @@ sub_02108670:
 @ ======================================================================
 @ sub_021086E8  [arm]  addr=0x021086E8 size=0xEC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0210CCC8, sub_020AC8E4, sub_020AC7D8
+@   - Calls: sub_0210CCC8, sub_020AC8E4, species_get_info
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_021086E8:
@@ -1991,7 +1991,7 @@ loc_02108728:
     strne    r0, [r4]                 @ 02108740 00008415
     b        loc_021087CC             @ 02108744 200000ea
 loc_02108748:
-    bl       sub_020AC7D8             @ 02108748 2290feeb
+    bl       species_get_info         @ 02108748 2290feeb
     cmp      r0, #0                   @ 0210874C 000050e3
     ldrne    r1, [r0]                 @ 02108750 00109015
     cmpne    r1, #0                   @ 02108754 00005113

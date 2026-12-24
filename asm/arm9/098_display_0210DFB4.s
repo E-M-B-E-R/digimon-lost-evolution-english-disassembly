@@ -405,7 +405,7 @@ loc_0210E4F8:
 @ ======================================================================
 @ display_0210E544  [arm]  addr=0x0210E544 size=0x1C4  category=display
 @   - Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
-@   - Calls: thunk_02088138, sub_020ADEAC, obj_create, sub_02087A48, sub_0210E844, heap_alloc, alloc_count_inc
+@   - Calls: thunk_02088138, digimon_find_by_uid, obj_create, sub_02087A48, sub_0210E844, heap_alloc, alloc_count_inc
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_0210E544:
@@ -422,11 +422,11 @@ display_0210E544:
     bl       thunk_02088138           @ 0210E568 f2e6fdeb
     mov      r0, sb                   @ 0210E56C 0900a0e1
     mov      r1, r8                   @ 0210E570 0810a0e1
-    bl       sub_020ADEAC             @ 0210E574 4c7efeeb
+    bl       digimon_find_by_uid      @ 0210E574 4c7efeeb
     str      r0, [r4, #0x3c]          @ 0210E578 3c0084e5
     mov      r1, r6                   @ 0210E57C 0610a0e1
     mov      r0, r7                   @ 0210E580 0700a0e1
-    bl       sub_020ADEAC             @ 0210E584 487efeeb
+    bl       digimon_find_by_uid      @ 0210E584 487efeeb
     mov      sb, #0                   @ 0210E588 0090a0e3
     str      r0, [r4, #0x78]          @ 0210E58C 780084e5
     mov      sl, #0x41                @ 0210E590 41a0a0e3
@@ -618,7 +618,7 @@ loc_0210E7F4:
 @ ======================================================================
 @ sub_0210E844  [arm]  addr=0x0210E844 size=0x1C4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ECC44, msg_get_string, sub_020ECEE0, sub_020F8B30, sub_020F8FB8, sub_020F9244, sub_020AC7D8, obj_create ...
+@   - Calls: sub_020ECC44, msg_get_string, sub_020ECEE0, sub_020F8B30, sub_020F8FB8, sub_020F9244, species_get_info, obj_create ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210E844:
@@ -704,7 +704,7 @@ sub_0210E844:
     str      r0, [sp, #0x1c]          @ 0210E97C 1c008de5
     ldr      r0, [r7, #0x3c]          @ 0210E980 3c0097e5
     ldrsh    r0, [r0, #0xc]           @ 0210E984 fc00d0e1
-    bl       sub_020AC7D8             @ 0210E988 9277feeb
+    bl       species_get_info         @ 0210E988 9277feeb
     mov      r5, #0xe8                @ 0210E98C e850a0e3
     mov      r1, #0x38                @ 0210E990 3810a0e3
     str      r1, [sp, #0x14]          @ 0210E994 14108de5
@@ -720,7 +720,7 @@ sub_0210E844:
     str      r0, [r7, #0x74]          @ 0210E9BC 740087e5
     ldr      r0, [r7, #0x78]          @ 0210E9C0 780097e5
     ldrsh    r0, [r0, #0xc]           @ 0210E9C4 fc00d0e1
-    bl       sub_020AC7D8             @ 0210E9C8 8277feeb
+    bl       species_get_info         @ 0210E9C8 8277feeb
     mov      r1, #0x68                @ 0210E9CC 6810a0e3
     str      r1, [sp, #0x14]          @ 0210E9D0 14108de5
     str      r5, [sp, #0x10]          @ 0210E9D4 10508de5
@@ -792,17 +792,17 @@ sub_0210EA4C:
 @ ======================================================================
 @ sub_0210EA70  [arm]  addr=0x0210EA70 size=0x84  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADEAC, sub_020AC7D8, sub_020AE148
+@   - Calls: digimon_find_by_uid, species_get_info, sub_020AE148
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0210EA70:
     .arm
     push     {r3, r4, r5, lr}         @ 0210EA70 38402de9
     mov      r4, #0                   @ 0210EA74 0040a0e3
-    bl       sub_020ADEAC             @ 0210EA78 0b7dfeeb
+    bl       digimon_find_by_uid      @ 0210EA78 0b7dfeeb
     mov      r5, r0                   @ 0210EA7C 0050a0e1
     ldrsh    r0, [r5, #0xc]           @ 0210EA80 fc00d5e1
-    bl       sub_020AC7D8             @ 0210EA84 5377feeb
+    bl       species_get_info         @ 0210EA84 5377feeb
     ldr      r0, [r5, #0x24]          @ 0210EA88 240095e5
     tst      r0, #2                   @ 0210EA8C 020010e3
     orrne    r4, r4, #8               @ 0210EA90 08408413
@@ -1586,7 +1586,7 @@ loc_0210F3F4:
 @ ======================================================================
 @ sub_0210F41C  [arm]  addr=0x0210F41C size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADEAC, mi_cpu_copy8, thunk_020AE190
+@   - Calls: digimon_find_by_uid, mi_cpu_copy8, thunk_020AE190
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210F41C:
@@ -1604,11 +1604,11 @@ sub_0210F41C:
     ldr      r0, [sl, #0x24]          @ 0210F444 24009ae5
     ldr      r1, [sl, #0x28]          @ 0210F448 28109ae5
     mov      r6, #0                   @ 0210F44C 0060a0e3
-    bl       sub_020ADEAC             @ 0210F450 957afeeb
+    bl       digimon_find_by_uid      @ 0210F450 957afeeb
     str      r0, [sl, #0x3c]          @ 0210F454 3c008ae5
     ldr      r0, [sl, #0x2c]          @ 0210F458 2c009ae5
     ldr      r1, [sl, #0x30]          @ 0210F45C 30109ae5
-    bl       sub_020ADEAC             @ 0210F460 917afeeb
+    bl       digimon_find_by_uid      @ 0210F460 917afeeb
     str      r0, [sl, #0x40]          @ 0210F464 40008ae5
     ldr      r0, [sl, #0x3c]          @ 0210F468 3c009ae5
     add      r1, r7, #0x3c            @ 0210F46C 3c1087e2

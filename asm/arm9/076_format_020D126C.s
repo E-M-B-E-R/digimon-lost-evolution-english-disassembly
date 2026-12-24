@@ -999,7 +999,7 @@ loc_020D1F1C:
     mov      r0, sb                   @ 020D1F34 0900a0e1
     bl       sub_0210CCC8             @ 020D1F38 62eb00eb
     str      r0, [sp, #0x10]          @ 020D1F3C 10008de5
-    bl       sub_020AC7D8             @ 020D1F40 246affeb
+    bl       species_get_info         @ 020D1F40 246affeb
     cmp      r0, #0                   @ 020D1F44 000050e3
     beq      loc_020D1FB0             @ 020D1F48 1800000a
     ldr      r0, [r0, #4]             @ 020D1F4C 040090e5

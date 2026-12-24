@@ -2700,7 +2700,7 @@ loc_02151004:
     .word    0x020A2F14          @ 021532A4 | func pointer -> script_op_140_spawn_task
     .word    0x020A31DC          @ 021532A8 | func pointer -> script_op_141
     .word    0x020A3214          @ 021532AC
-    .word    0x020A3234          @ 021532B0 | func pointer -> script_op_143
+    .word    0x020A3234          @ 021532B0 | func pointer -> script_op_143_give_digimon
     .word    0x020A330C          @ 021532B4 | func pointer -> script_op_144
     .word    0x020A3274          @ 021532B8 | func pointer -> sub_020A3274
     .word    0x020A3C04          @ 021532BC | func pointer -> script_op_146

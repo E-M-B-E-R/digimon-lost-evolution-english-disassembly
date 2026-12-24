@@ -263,7 +263,7 @@ loc_020B3BCC:
 @ ======================================================================
 @ sub_020B3BF0  [arm]  addr=0x020B3BF0 size=0x168  category=unknown
 @   - Contains a loop
-@   - Calls: thunk_02088E5C, sub_020AE38C, sub_020AE36C, sub_020ADE00, sub_020ADE64
+@   - Calls: thunk_02088E5C, sub_020AE38C, sub_020AE36C, save_digimon_find_slot, save_digimon_get
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020B3BF0:
@@ -343,8 +343,8 @@ sub_020B3BF0:
 loc_020B3D10:
     mov      r0, r4                   @ 020B3D10 0400a0e1
     bl       sub_020AE36C             @ 020B3D14 94e9ffeb
-    bl       sub_020ADE00             @ 020B3D18 38e8ffeb
-    bl       sub_020ADE64             @ 020B3D1C 50e8ffeb
+    bl       save_digimon_find_slot   @ 020B3D18 38e8ffeb
+    bl       save_digimon_get         @ 020B3D1C 50e8ffeb
     ldr      r1, [r8]                 @ 020B3D20 001098e5
     str      r0, [sp, #0x24]          @ 020B3D24 24008de5
     ldr      r1, [r1, #0x1c]          @ 020B3D28 1c1091e5

@@ -312,7 +312,7 @@ sub_0208D848:
 @ ======================================================================
 @ sub_0208D870  [arm]  addr=0x0208D870 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0208D75C, sub_020AC7D8, sub_02106474, memcpy_0201AD98, sub_0208DBF0
+@   - Calls: sub_0208D75C, species_get_info, sub_02106474, memcpy_0201AD98, sub_0208DBF0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0208D870:
@@ -324,7 +324,7 @@ sub_0208D870:
     moveq    r0, #0                   @ 0208D880 0000a003
     popeq    {r3, r4, r5, pc}         @ 0208D884 3880bd08
     mov      r0, r5                   @ 0208D888 0500a0e1
-    bl       sub_020AC7D8             @ 0208D88C d17b00eb
+    bl       species_get_info         @ 0208D88C d17b00eb
     cmp      r0, #0                   @ 0208D890 000050e3
     ldrne    r0, [r0, #4]             @ 0208D894 04009015
     cmpne    r0, #0                   @ 0208D898 00005013
@@ -4536,7 +4536,7 @@ loc_02090D6C:
 @ ======================================================================
 @ sub_02090D78  [arm]  addr=0x02090D78 size=0x160  category=unknown
 @   - Contains a loop
-@   - Calls: sub_02090D78, sub_020AE38C, sub_020AE36C, sub_020ADE00, sub_020ADE64, sub_020AC7D8, sub_0208F194, sub_0208F32C ...
+@   - Calls: sub_02090D78, sub_020AE38C, sub_020AE36C, save_digimon_find_slot, save_digimon_get, species_get_info, sub_0208F194, sub_0208F32C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02090D78:
@@ -4564,10 +4564,10 @@ sub_02090D78:
 loc_02090DC8:
     mov      r0, r7                   @ 02090DC8 0700a0e1
     bl       sub_020AE36C             @ 02090DCC 667500eb
-    bl       sub_020ADE00             @ 02090DD0 0a7400eb
-    bl       sub_020ADE64             @ 02090DD4 227400eb
+    bl       save_digimon_find_slot   @ 02090DD0 0a7400eb
+    bl       save_digimon_get         @ 02090DD4 227400eb
     ldrsh    r0, [r0, #0xc]           @ 02090DD8 fc00d0e1
-    bl       sub_020AC7D8             @ 02090DDC 7d6e00eb
+    bl       species_get_info         @ 02090DDC 7d6e00eb
     cmp      r7, #5                   @ 02090DE0 050057e3
     ldr      r2, [r0, #4]             @ 02090DE4 042090e5
     bge      loc_02090E20             @ 02090DE8 0c0000aa
@@ -5020,7 +5020,7 @@ loc_0209143C:
 @ ======================================================================
 @ sub_02091444  [arm]  addr=0x02091444 size=0x284  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC8E4, sub_0208F584, sub_0208F448, sub_020AD3BC, sub_020AEDA8, sub_020A51B8, sprintf, sub_020AC7D8 ...
+@   - Calls: sub_020AC8E4, sub_0208F584, sub_0208F448, sub_020AD3BC, sub_020AEDA8, sub_020A51B8, sprintf, species_get_info ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02091444:
@@ -5172,7 +5172,7 @@ loc_02091674:
     mov      r6, #0                   @ 02091678 0060a0e3
     ldrsh    r0, [r0, #0x10]          @ 0209167C f001d0e1
     ldr      r5, [pc, #0x19c]         @ 02091680 9c519fe5
-    bl       sub_020AC7D8             @ 02091684 536c00eb
+    bl       species_get_info         @ 02091684 536c00eb
     ldr      r1, [r4, #0xc]           @ 02091688 0c1094e5
     ldrsh    r1, [r1]                 @ 0209168C f010d1e1
     cmp      r1, #0                   @ 02091690 000051e3

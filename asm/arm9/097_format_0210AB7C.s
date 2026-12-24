@@ -1208,7 +1208,7 @@ sub_0210B920:
 @ ======================================================================
 @ sub_0210B978  [arm]  addr=0x0210B978 size=0x230  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0210B0FC, sub_0210B138, sub_0210B978, sub_0210B920, sub_020AC7D8
+@   - Calls: sub_0210B0FC, sub_0210B138, sub_0210B978, sub_0210B920, species_get_info
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210B978:
@@ -1346,7 +1346,7 @@ loc_0210BB60:
     ldr      r0, [sl]                 @ 0210BB7C 00009ae5
     ldr      r0, [r0, #8]             @ 0210BB80 080090e5
     ldrsh    r0, [r0, #8]             @ 0210BB84 f800d0e1
-    bl       sub_020AC7D8             @ 0210BB88 1283feeb
+    bl       species_get_info         @ 0210BB88 1283feeb
     ldr      r0, [r0, #4]             @ 0210BB8C 040090e5
     mov      r8, r6                   @ 0210BB90 0680a0e1
     ldrsh    r0, [r0, #0xa]           @ 0210BB94 fa00d0e1
@@ -2025,7 +2025,7 @@ loc_0210C278:
 @ ======================================================================
 @ sub_0210C28C  [arm]  addr=0x0210C28C size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CF544, sub_020AC7D8
+@   - Calls: sub_020CF544, species_get_info
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_0210C28C:
@@ -2036,7 +2036,7 @@ sub_0210C28C:
     mvneq    r0, #0                   @ 0210C298 0000e003
     popeq    {r3, pc}                 @ 0210C29C 0880bd08
     ldrsh    r0, [r0, #8]             @ 0210C2A0 f800d0e1
-    bl       sub_020AC7D8             @ 0210C2A4 4b81feeb
+    bl       species_get_info         @ 0210C2A4 4b81feeb
     cmp      r0, #0                   @ 0210C2A8 000050e3
     ldrne    r0, [r0]                 @ 0210C2AC 00009015
     cmpne    r0, #0                   @ 0210C2B0 00005013
@@ -2434,7 +2434,7 @@ loc_0210C758:
 @ ======================================================================
 @ sub_0210C764  [arm]  addr=0x0210C764 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8
+@   - Calls: species_get_info
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0210C764:
@@ -2449,7 +2449,7 @@ sub_0210C764:
     addeq    sp, sp, #4               @ 0210C780 04d08d02
     moveq    r0, r6                   @ 0210C784 0600a001
     popeq    {r3, r4, r5, r6, r7, r8, sb, sl, pc} @ 0210C788 f887bd08
-    bl       sub_020AC7D8             @ 0210C78C 1180feeb
+    bl       species_get_info         @ 0210C78C 1180feeb
     ldr      r0, [r0]                 @ 0210C790 000090e5
     mov      r4, #1                   @ 0210C794 0140a0e3
     ldr      r0, [r0, #0x30]          @ 0210C798 300090e5
@@ -2502,7 +2502,7 @@ loc_0210C7F8:
 @ ======================================================================
 @ sub_0210C828  [arm]  addr=0x0210C828 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADEAC, sub_020ADE88
+@   - Calls: digimon_find_by_uid, digimon_uid_valid
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0210C828:
@@ -2510,9 +2510,9 @@ sub_0210C828:
     push     {r4, r5, r6, r7, r8, sb, sl, lr} @ 0210C828 f0472de9
     sub      sp, sp, #0x10            @ 0210C82C 10d04de2
     mov      sl, r2                   @ 0210C830 02a0a0e1
-    bl       sub_020ADEAC             @ 0210C834 9c85feeb
+    bl       digimon_find_by_uid      @ 0210C834 9c85feeb
     mov      r6, r0                   @ 0210C838 0060a0e1
-    bl       sub_020ADE88             @ 0210C83C 9185feeb
+    bl       digimon_uid_valid        @ 0210C83C 9185feeb
     cmp      r0, #0                   @ 0210C840 000050e3
     addeq    sp, sp, #0x10            @ 0210C844 10d08d02
     moveq    r0, #0                   @ 0210C848 0000a003
@@ -2945,13 +2945,13 @@ sub_0210CCC8:
 @ ======================================================================
 @ sub_0210CD10  [arm]  addr=0x0210CD10 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, sub_0210CD10
+@   - Calls: species_get_info, sub_0210CD10
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210CD10:
     .arm
     mov      r0, r8                   @ 0210CD10 0800a0e1
-    bl       sub_020AC7D8             @ 0210CD14 af7efeeb
+    bl       species_get_info         @ 0210CD14 af7efeeb
     cmp      r0, #0                   @ 0210CD18 000050e3
     ldrne    r2, [r0]                 @ 0210CD1C 00209015
     cmpne    r2, #0                   @ 0210CD20 00005213
@@ -3094,7 +3094,7 @@ sub_0210CE64:
 @ sub_0210CE80  [arm]  addr=0x0210CE80 size=0xB0  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_020CF544, sub_020AC7D8, sub_0210CE80
+@   - Calls: sub_020CF544, species_get_info, sub_0210CE80
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210CE80:
@@ -3117,7 +3117,7 @@ loc_0210CEB0:
     cmp      r0, #0                   @ 0210CEB8 000050e3
     ldrsh    r0, [r1, #4]             @ 0210CEBC f400d1e1
     bne      loc_0210CEF8             @ 0210CEC0 0c00001a
-    bl       sub_020AC7D8             @ 0210CEC4 437efeeb
+    bl       species_get_info         @ 0210CEC4 437efeeb
     cmp      r0, #0                   @ 0210CEC8 000050e3
     ldrne    r1, [r0]                 @ 0210CECC 00109015
     cmpne    r1, #0                   @ 0210CED0 00005113
@@ -3152,7 +3152,7 @@ loc_0210CF1C:
 @ ======================================================================
 @ sub_0210CF30  [arm]  addr=0x0210CF30 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0210CD64, sub_0210CCC8, sub_020AC7D8
+@   - Calls: sub_0210CD64, sub_0210CCC8, species_get_info
 @   - Called from 5 known site(s)
 @ ======================================================================
 sub_0210CF30:
@@ -3163,7 +3163,7 @@ sub_0210CF30:
     mvnlt    r0, #0                   @ 0210CF3C 0000e0b3
     poplt    {r3, pc}                 @ 0210CF40 0880bdb8
     bl       sub_0210CCC8             @ 0210CF44 5fffffeb
-    bl       sub_020AC7D8             @ 0210CF48 227efeeb
+    bl       species_get_info         @ 0210CF48 227efeeb
     cmp      r0, #0                   @ 0210CF4C 000050e3
     ldrne    r0, [r0]                 @ 0210CF50 00009015
     cmpne    r0, #0                   @ 0210CF54 00005013
@@ -3223,7 +3223,7 @@ sub_0210CF9C:
 @ ======================================================================
 @ sub_0210CFC0  [arm]  addr=0x0210CFC0 size=0xBC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADEAC, sub_020AC7D8, sub_020AE148, sub_020AE46C
+@   - Calls: digimon_find_by_uid, species_get_info, sub_020AE148, sub_020AE46C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0210CFC0:
@@ -3234,10 +3234,10 @@ sub_0210CFC0:
     mov      r7, r2                   @ 0210CFCC 0270a0e1
     mov      r6, r3                   @ 0210CFD0 0360a0e1
     mov      r4, #0                   @ 0210CFD4 0040a0e3
-    bl       sub_020ADEAC             @ 0210CFD8 b383feeb
+    bl       digimon_find_by_uid      @ 0210CFD8 b383feeb
     mov      r5, r0                   @ 0210CFDC 0050a0e1
     ldrsh    r0, [r5, #0xc]           @ 0210CFE0 fc00d5e1
-    bl       sub_020AC7D8             @ 0210CFE4 fb7dfeeb
+    bl       species_get_info         @ 0210CFE4 fb7dfeeb
     ldr      r0, [r5, #0x24]          @ 0210CFE8 240095e5
     tst      r0, #2                   @ 0210CFEC 020010e3
     orrne    r4, r4, #8               @ 0210CFF0 08408413
@@ -3823,14 +3823,14 @@ loc_0210D7A0:
 loc_0210D7BC:
     ldr      r0, [r4, #0x2c]          @ 0210D7BC 2c0094e5
     ldr      r1, [r4, #0x30]          @ 0210D7C0 301094e5
-    bl       sub_020ADEAC             @ 0210D7C4 b881feeb
+    bl       digimon_find_by_uid      @ 0210D7C4 b881feeb
     mov      r1, r0                   @ 0210D7C8 0010a0e1
     mov      r0, r8                   @ 0210D7CC 0800a0e1
     add      r1, r1, #0xe             @ 0210D7D0 0e1081e2
     bl       sub_020A513C             @ 0210D7D4 585efeeb
     ldr      r1, [r4, #0x24]          @ 0210D7D8 241094e5
     ldm      r1, {r0, r1}             @ 0210D7DC 030091e8
-    bl       sub_020ADEAC             @ 0210D7E0 b181feeb
+    bl       digimon_find_by_uid      @ 0210D7E0 b181feeb
     mov      r1, r0                   @ 0210D7E4 0010a0e1
     mov      r0, r7                   @ 0210D7E8 0700a0e1
     add      r1, r1, #0xe             @ 0210D7EC 0e1081e2
@@ -4202,15 +4202,15 @@ sub_0210DC60:
 @ ======================================================================
 @ sub_0210DCD8  [arm]  addr=0x0210DCD8 size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE64, sub_020ADE88, sub_020E3120, sub_0210DCD8, sub_020AE148
+@   - Calls: save_digimon_get, digimon_uid_valid, sub_020E3120, sub_0210DCD8, sub_020AE148
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210DCD8:
     .arm
     mov      r0, r4                   @ 0210DCD8 0400a0e1
-    bl       sub_020ADE64             @ 0210DCDC 6080feeb
+    bl       save_digimon_get         @ 0210DCDC 6080feeb
     mov      r8, r0                   @ 0210DCE0 0080a0e1
-    bl       sub_020ADE88             @ 0210DCE4 6780feeb
+    bl       digimon_uid_valid        @ 0210DCE4 6780feeb
     cmp      r0, #0                   @ 0210DCE8 000050e3
     beq      loc_0210DD18             @ 0210DCEC 0900000a
     ldr      r2, [r5, #0x30]          @ 0210DCF0 302095e5

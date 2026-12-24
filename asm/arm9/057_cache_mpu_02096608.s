@@ -10965,7 +10965,7 @@ loc_0209E16C:
 @ ======================================================================
 @ script_op_053  [arm]  addr=0x0209E1E4 size=0x1A8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_get_context, script_read_arg, sub_0208AA18, event_flag_test, sub_020ABDE0, sub_020ADEAC, sub_0209E4BC, sub_020AB25C
+@   - Calls: script_get_context, script_read_arg, sub_0208AA18, event_flag_test, sub_020ABDE0, digimon_find_by_uid, sub_0209E4BC, sub_020AB25C
 @   - Called from 0 known site(s)
 @ ======================================================================
 script_op_053:
@@ -11035,7 +11035,7 @@ loc_0209E2C8:
     cmp      r5, r0                   @ 0209E2CC 000055e1
     bne      loc_0209E2E0             @ 0209E2D0 0200001a
     bl       #0x223ed40               @ 0209E2D4 998206eb
-    bl       sub_020ADEAC             @ 0209E2D8 f33e00eb
+    bl       digimon_find_by_uid      @ 0209E2D8 f33e00eb
     ldrsh    r5, [r0, #0xc]           @ 0209E2DC fc50d0e1
 loc_0209E2E0:
     ldr      r0, [sp, #0xc]           @ 0209E2E0 0c009de5

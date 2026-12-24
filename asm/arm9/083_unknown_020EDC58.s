@@ -744,7 +744,7 @@ sub_020EE2AA:
 @ ======================================================================
 @ sub_020EE2D8  [arm]  addr=0x020EE2D8 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020EE1AC, sub_020ADE88
+@   - Calls: sub_020EE1AC, digimon_uid_valid
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020EE2D8:
@@ -765,7 +765,7 @@ sub_020EE2D8:
     streq    r1, [r4, #0x34]          @ 020EE30C 34108405
     popeq    {r3, r4, r5, pc}         @ 020EE310 3880bd08
     mov      r0, r5                   @ 020EE314 0500a0e1
-    bl       sub_020ADE88             @ 020EE318 dafefeeb
+    bl       digimon_uid_valid        @ 020EE318 dafefeeb
     cmp      r0, #0                   @ 020EE31C 000050e3
     ldr      r0, [r4, #0x34]          @ 020EE320 340094e5
     orreq    r0, r0, #8               @ 020EE324 08008003
@@ -778,13 +778,13 @@ sub_020EE2D8:
 @ ======================================================================
 @ sub_020EE33C  [arm]  addr=0x020EE33C size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADEAC, sub_020EE2D8
+@   - Calls: digimon_find_by_uid, sub_020EE2D8
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020EE33C:
     .arm
     push     {r3, lr}                 @ 020EE33C 08402de9
-    bl       sub_020ADEAC             @ 020EE340 d9fefeeb
+    bl       digimon_find_by_uid      @ 020EE340 d9fefeeb
     bl       sub_020EE2D8             @ 020EE344 e3ffffeb
     pop      {r3, pc}                 @ 020EE348 0880bde8
 
@@ -1182,7 +1182,7 @@ loc_020EE810:
 @ ======================================================================
 @ sub_020EE854  [arm]  addr=0x020EE854 size=0x230  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8
+@   - Calls: species_get_info
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020EE854:
@@ -1192,7 +1192,7 @@ sub_020EE854:
     mov      r4, r1                   @ 020EE85C 0140a0e1
     mov      r5, r0                   @ 020EE860 0050a0e1
     ldrsh    r0, [r4, #0xc]           @ 020EE864 fc00d4e1
-    bl       sub_020AC7D8             @ 020EE868 daf7feeb
+    bl       species_get_info         @ 020EE868 daf7feeb
     ldrsb    r1, [r4, #0x3d]          @ 020EE86C dd13d4e1
     ldrsh    sl, [r4, #0x28]          @ 020EE870 f8a2d4e1
     ldrsh    sb, [r4, #0x2a]          @ 020EE874 fa92d4e1

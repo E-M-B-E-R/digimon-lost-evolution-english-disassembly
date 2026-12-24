@@ -1467,7 +1467,7 @@ loc_020F4D7C:
 @ ======================================================================
 @ sub_020F4DD0  [arm]  addr=0x020F4DD0 size=0x140  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8
+@   - Calls: species_get_info
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F4DD0:
@@ -1510,7 +1510,7 @@ loc_020F4E4C:
     str      r0, [r4, #0x14]          @ 020F4E4C 140084e5
 loc_020F4E50:
     ldr      r0, [r4, #8]             @ 020F4E50 080094e5
-    bl       sub_020AC7D8             @ 020F4E54 5fdefeeb
+    bl       species_get_info         @ 020F4E54 5fdefeeb
     cmp      r0, #0                   @ 020F4E58 000050e3
     ldrne    r0, [r0, #4]             @ 020F4E5C 04009015
     cmpne    r0, #0                   @ 020F4E60 00005013

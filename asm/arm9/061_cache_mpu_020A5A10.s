@@ -1377,14 +1377,14 @@ sub_020A68B4:
 @ ======================================================================
 @ sub_020A68C0  [arm]  addr=0x020A68C0 size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A6F3C, sub_020A6ED4, sub_020A68C0
+@   - Calls: chr_valid, sub_020A6ED4, sub_020A68C0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A68C0:
     .arm
     mov      r0, r7                   @ 020A68C0 0700a0e1
     mov      r1, r4                   @ 020A68C4 0410a0e1
-    bl       sub_020A6F3C             @ 020A68C8 9b0100eb
+    bl       chr_valid                @ 020A68C8 9b0100eb
     cmp      r0, #1                   @ 020A68CC 010050e3
     bne      loc_020A68E0             @ 020A68D0 0200001a
     mov      r0, r7                   @ 020A68D4 0700a0e1
@@ -1966,12 +1966,12 @@ sub_020A6EF8:
     pop      {r3, pc}                 @ 020A6F38 0880bde8
 
 @ ======================================================================
-@ sub_020A6F3C  [arm]  addr=0x020A6F3C size=0x24  category=unknown
+@ chr_valid  [arm]  addr=0x020A6F3C size=0x24  category=unknown
 @   - Uses multiply instructions
 @   - Calls: sub_020A67B4
 @   - Called from 2 known site(s)
 @ ======================================================================
-sub_020A6F3C:
+chr_valid:
     .arm
     push     {r3, lr}                 @ 020A6F3C 08402de9
     cmp      r1, #0x30                @ 020A6F40 300051e3

@@ -387,7 +387,7 @@ sub_020C00E8:
 @ ======================================================================
 @ sub_020C0124  [arm]  addr=0x020C0124 size=0x1B8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020B8E2C, sub_020B8F10, sub_020AC7D8, sub_02106474, sub_0208927C, sub_020892A4, sub_020B8598, sub_020B86B4
+@   - Calls: sub_020B8E2C, sub_020B8F10, species_get_info, sub_02106474, sub_0208927C, sub_020892A4, sub_020B8598, sub_020B86B4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C0124:
@@ -414,7 +414,7 @@ sub_020C0124:
     b        loc_020C02C4             @ 020C0170 530000ea
 loc_020C0174:
     mov      r0, fp                   @ 020C0174 0b00a0e1
-    bl       sub_020AC7D8             @ 020C0178 96b1ffeb
+    bl       species_get_info         @ 020C0178 96b1ffeb
     mov      r7, r0                   @ 020C017C 0070a0e1
     ldr      r0, [r7, #4]             @ 020C0180 040097e5
     ldrsh    r0, [r0, #0xe]           @ 020C0184 fe00d0e1
@@ -508,7 +508,7 @@ loc_020C02C4:
 @ ======================================================================
 @ sub_020C02DC  [arm]  addr=0x020C02DC size=0x1D8  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020CA2EC, sub_020C8144, sub_0208927C, sub_020892A4, sub_020C02DC, obj_destroy, sub_020AC7D8, thunk_020CA2DC ...
+@   - Calls: sub_020CA2EC, sub_020C8144, sub_0208927C, sub_020892A4, sub_020C02DC, obj_destroy, species_get_info, thunk_020CA2DC ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C02DC:
@@ -540,7 +540,7 @@ sub_020C02DC:
     ldr      r0, [r0, #0x28]          @ 020C033C 280090e5
     bl       obj_destroy              @ 020C0340 9712ffeb
     mov      r0, fp                   @ 020C0344 0b00a0e1
-    bl       sub_020AC7D8             @ 020C0348 22b1ffeb
+    bl       species_get_info         @ 020C0348 22b1ffeb
     mov      r8, r0                   @ 020C034C 0080a0e1
     mov      r0, r5                   @ 020C0350 0500a0e1
     bl       thunk_020CA2DC           @ 020C0354 e02700eb
@@ -1141,7 +1141,7 @@ loc_020C0AE8:
 @ ======================================================================
 @ sub_020C0B18  [arm]  addr=0x020C0B18 size=0x1B0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_020AC7D8, sub_020B8598, sub_020B8868, sub_020B8530, sub_020C6E30, sub_02106474, sub_0208927C ...
+@   - Calls: sub_020892D0, species_get_info, sub_020B8598, sub_020B8868, sub_020B8530, sub_020C6E30, sub_02106474, sub_0208927C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C0B18:
@@ -1179,7 +1179,7 @@ loc_020C0B68:
     cmp      r8, #0                   @ 020C0B88 000058e3
     mov      r0, r5                   @ 020C0B8C 0500a0e1
     bne      loc_020C0F40             @ 020C0B90 ea00001a
-    bl       sub_020AC7D8             @ 020C0B94 0fafffeb
+    bl       species_get_info         @ 020C0B94 0fafffeb
     mov      r8, #0                   @ 020C0B98 0080a0e3
     stm      sp, {r7, r8}             @ 020C0B9C 80018de8
     ldr      r2, [sl, #0x8c]          @ 020C0BA0 8c209ae5
@@ -1442,7 +1442,7 @@ loc_020C0F24:
     bl       sub_020B8598             @ 020C0F38 96ddffeb
     b        loc_020C1170             @ 020C0F3C 8b0000ea
 loc_020C0F40:
-    bl       sub_020AC7D8             @ 020C0F40 24aeffeb
+    bl       species_get_info         @ 020C0F40 24aeffeb
     mov      sb, #0                   @ 020C0F44 0090a0e3
     ldr      r1, [sl, #0x8c]          @ 020C0F48 8c109ae5
     mov      r5, r0                   @ 020C0F4C 0050a0e1
@@ -2515,7 +2515,7 @@ sub_020C1BA8:
 @ ======================================================================
 @ sub_020C1CC8  [arm]  addr=0x020C1CC8 size=0x508  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020C1CC8, sub_020B8E2C, sub_020B8F10, sub_020AC7D8, sub_02106474, sub_0208927C, sub_020892A4, sprintf
+@   - Calls: sub_020C1CC8, sub_020B8E2C, sub_020B8F10, species_get_info, sub_02106474, sub_0208927C, sub_020892A4, sprintf
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C1CC8:
@@ -2804,7 +2804,7 @@ loc_020C20B0:
     b        loc_020C2308             @ 020C2128 760000ea
 loc_020C212C:
     ldr      r0, [sp, #0xc]           @ 020C212C 0c009de5
-    bl       sub_020AC7D8             @ 020C2130 a8a9ffeb
+    bl       species_get_info         @ 020C2130 a8a9ffeb
     mov      r8, r0                   @ 020C2134 0080a0e1
     ldr      r0, [r8, #4]             @ 020C2138 040098e5
     ldrsh    r0, [r0, #0xe]           @ 020C213C fe00d0e1
@@ -2848,7 +2848,7 @@ loc_020C212C:
 @ ======================================================================
 @ sub_020C21D0  [arm]  addr=0x020C21D0 size=0x2A4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020C21D0, sub_020B8E2C, sub_020B8F10, sub_020AC7D8, obj_destroy, thunk_020CA418, thunk_020B805C, sub_020B806C ...
+@   - Calls: sub_020C21D0, sub_020B8E2C, sub_020B8F10, species_get_info, obj_destroy, thunk_020CA418, thunk_020B805C, sub_020B806C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C21D0:
@@ -2934,7 +2934,7 @@ loc_020C2294:
     bl       sub_020B8F10             @ 020C2304 01dbffeb
 loc_020C2308:
     ldr      r0, [sp, #0xc]           @ 020C2308 0c009de5
-    bl       sub_020AC7D8             @ 020C230C 31a9ffeb
+    bl       species_get_info         @ 020C230C 31a9ffeb
     mov      r4, r0                   @ 020C2310 0040a0e1
     ldr      r0, [r4, #4]             @ 020C2314 040094e5
     ldrsh    r0, [r0, #6]             @ 020C2318 f600d0e1
@@ -3606,7 +3606,7 @@ loc_020C2B9C:
 @ ======================================================================
 @ sub_020C2BA4  [arm]  addr=0x020C2BA4 size=0x278  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA428, sub_020C2BA4, obj_set_position, obj_destroy, sub_020AC7D8, thunk_020CA418, sub_020B806C, sub_020C6E30 ...
+@   - Calls: sub_020CA428, sub_020C2BA4, obj_set_position, obj_destroy, species_get_info, thunk_020CA418, sub_020B806C, sub_020C6E30 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C2BA4:
@@ -3642,7 +3642,7 @@ sub_020C2BA4:
     ldr      r0, [r0, #0x28]          @ 020C2C14 280090e5
     bl       obj_destroy              @ 020C2C18 6108ffeb
     ldrsh    r0, [sb, #0xc]           @ 020C2C1C fc00d9e1
-    bl       sub_020AC7D8             @ 020C2C20 eca6ffeb
+    bl       species_get_info         @ 020C2C20 eca6ffeb
     mov      r5, r0                   @ 020C2C24 0050a0e1
     ldr      r0, [r5, #4]             @ 020C2C28 040095e5
     ldrsh    r6, [r0, #4]             @ 020C2C2C f460d0e1
@@ -4947,7 +4947,7 @@ loc_020C3BE8:
 @ ======================================================================
 @ sub_020C3C30  [arm]  addr=0x020C3C30 size=0x128  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020C3C30, sub_020AC7D8, sub_020C8B64, sub_020CA428
+@   - Calls: sub_020C3C30, species_get_info, sub_020C8B64, sub_020CA428
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C3C30:
@@ -4962,7 +4962,7 @@ sub_020C3C30:
     add      r0, sp, #0xc             @ 020C3C4C 0c008de2
     ldr      r0, [r0, r3, lsl #2]     @ 020C3C50 030190e7
     ldrsh    r0, [r0, #0xc]           @ 020C3C54 fc00d0e1
-    bl       sub_020AC7D8             @ 020C3C58 dea2ffeb
+    bl       species_get_info         @ 020C3C58 dea2ffeb
     ldr      r0, [r0]                 @ 020C3C5C 000090e5
     ldrsh    r0, [r0, #0x14]          @ 020C3C60 f401d0e1
     bl       sub_020C8B64             @ 020C3C64 be1300eb
@@ -4986,7 +4986,7 @@ sub_020C3C30:
     add      r0, sp, #0xc             @ 020C3CAC 0c008de2
     ldr      r0, [r0, r1, lsl #2]     @ 020C3CB0 010190e7
     ldrsh    r0, [r0, #0xc]           @ 020C3CB4 fc00d0e1
-    bl       sub_020AC7D8             @ 020C3CB8 c6a2ffeb
+    bl       species_get_info         @ 020C3CB8 c6a2ffeb
     ldr      r0, [r0]                 @ 020C3CBC 000090e5
     ldrsh    r0, [r0, #0x14]          @ 020C3CC0 f401d0e1
     bl       sub_020C8B64             @ 020C3CC4 a61300eb
@@ -5012,7 +5012,7 @@ loc_020C3CCC:
     add      r0, sp, #0xc             @ 020C3D10 0c008de2
     ldr      r0, [r0, r1, lsl #2]     @ 020C3D14 010190e7
     ldrsh    r0, [r0, #0xc]           @ 020C3D18 fc00d0e1
-    bl       sub_020AC7D8             @ 020C3D1C ada2ffeb
+    bl       species_get_info         @ 020C3D1C ada2ffeb
     ldr      r0, [r0]                 @ 020C3D20 000090e5
     ldrsh    r0, [r0, #0x14]          @ 020C3D24 f401d0e1
     bl       sub_020C8B64             @ 020C3D28 8d1300eb
@@ -5287,7 +5287,7 @@ sub_020C4044:
 @ ======================================================================
 @ sub_020C408C  [arm]  addr=0x020C408C size=0x168  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020C8314, sub_0208C1D4, sub_020C446C, sub_020AD428, sub_020B8F60, sub_020C3568, sub_020BBA54
+@   - Calls: sub_020C8314, sub_0208C1D4, sub_020C446C, inventory_add_item, sub_020B8F60, sub_020C3568, sub_020BBA54
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C408C:
@@ -5330,7 +5330,7 @@ loc_020C40C8:
     sub      r1, sb, #1               @ 020C4108 011049e2
     add      r0, r0, #0x200           @ 020C410C 020c80e2
     ldrsh    r0, [r0, #0x18]          @ 020C4110 f801d0e1
-    bl       sub_020AD428             @ 020C4114 c3a4ffeb
+    bl       inventory_add_item       @ 020C4114 c3a4ffeb
     ldr      r2, [r8, #0x8c]          @ 020C4118 8c2098e5
     mov      r0, #1                   @ 020C411C 0100a0e3
     ldr      r1, [r2, #0x1d4]         @ 020C4120 d41192e5
@@ -5491,7 +5491,7 @@ sub_020C42F8:
 @ ======================================================================
 @ sub_020C432C  [arm]  addr=0x020C432C size=0x140  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020C8314, sub_0208C1D4, sub_020C446C, sub_020AD428, sub_020B8F60, sub_020C4DA4, sub_020BBA54
+@   - Calls: sub_020C8314, sub_0208C1D4, sub_020C446C, inventory_add_item, sub_020B8F60, sub_020C4DA4, sub_020BBA54
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020C432C:
@@ -5535,7 +5535,7 @@ loc_020C4368:
     sub      r1, r6, #2               @ 020C43AC 021046e2
     add      r0, r0, #0x200           @ 020C43B0 020c80e2
     ldrsh    r0, [r0, #0x18]          @ 020C43B4 f801d0e1
-    bl       sub_020AD428             @ 020C43B8 1aa4ffeb
+    bl       inventory_add_item       @ 020C43B8 1aa4ffeb
     ldr      r2, [r5, #0x8c]          @ 020C43BC 8c2095e5
     mov      r0, r6                   @ 020C43C0 0600a0e1
     ldr      r1, [r2, #0x1d4]         @ 020C43C4 d41192e5

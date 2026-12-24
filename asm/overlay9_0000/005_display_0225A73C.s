@@ -934,7 +934,7 @@ loc_0225B108:
     add      r4, r0, r4               @ 0225B118 044080e0
     add      r4, r1, r4, asr #5       @ 0225B11C c44281e0
     strh     r4, [r5, #0x1e]          @ 0225B120 be41c5e1
-    bl       sub_020AD884             @ 0225B124 d649f9eb
+    bl       tamer_points_get         @ 0225B124 d649f9eb
     ldrsh    r3, [r5, #0x1c]          @ 0225B128 fc31d5e1
     ldrsh    r2, [r5, #0x1e]          @ 0225B12C fe21d5e1
     ldr      r1, [pc, #0x2c]          @ 0225B130 2c109fe5
@@ -986,7 +986,7 @@ sub_0225B168:
     ldr      r0, [r0, #8]             @ 0225B1BC 080090e5
     bl       sub_0210CD64             @ 0225B1C0 e7c6faeb
     str      r0, [sp, #0x10]          @ 0225B1C4 10008de5
-    bl       sub_020AD884             @ 0225B1C8 ad49f9eb
+    bl       tamer_points_get         @ 0225B1C8 ad49f9eb
     ldr      r0, [sp, #0x10]          @ 0225B1CC 10009de5
     bl       sub_0225B420             @ 0225B1D0 920000eb
     mov      r5, r0                   @ 0225B1D4 0050a0e1
@@ -1140,7 +1140,7 @@ loc_0225B364:
     strhlt   r4, [sl, #0x1e]          @ 0225B398 be41cab1
 loc_0225B39C:
     strh     r5, [sl, #0x1c]          @ 0225B39C bc51cae1
-    bl       sub_020AD884             @ 0225B3A0 3749f9eb
+    bl       tamer_points_get         @ 0225B3A0 3749f9eb
     ldrsh    r3, [sl, #0x1c]          @ 0225B3A4 fc31dae1
     ldrsh    r2, [sl, #0x1e]          @ 0225B3A8 fe21dae1
     ldr      r1, [pc, #0x64]          @ 0225B3AC 64109fe5
@@ -1404,7 +1404,7 @@ sub_0225B648:
     push     {r4, lr}                 @ 0225B648 10402de9
     mov      r4, r0                   @ 0225B64C 0040a0e1
     mov      r0, r1                   @ 0225B650 0100a0e1
-    bl       sub_020AC7D8             @ 0225B654 5f44f9eb
+    bl       species_get_info         @ 0225B654 5f44f9eb
     ldr      r3, [r0]                 @ 0225B658 003090e5
     mov      r0, #1                   @ 0225B65C 0100a0e3
     ldrsh    r2, [r3, #0x20]          @ 0225B660 f022d3e1

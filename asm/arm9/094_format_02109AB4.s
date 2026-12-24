@@ -210,7 +210,7 @@ format_02109B98:
 @ format_02109D90  [arm]  addr=0x02109D90 size=0x1E0  category=format
 @   - References strings: "%d%%"
 @   - Uses multiply instructions
-@   - Calls: sub_020AC7D8, sub_020AC8E4, sub_0208D848, sub_02106474, sub_0208D950, sub_020AD690, sub_0208D814, sub_0208D8E0
+@   - Calls: species_get_info, sub_020AC8E4, sub_0208D848, sub_02106474, sub_0208D950, sub_020AD690, sub_0208D814, sub_0208D8E0
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02109D90:
@@ -236,7 +236,7 @@ format_02109D90:
     cmp      r0, #0                   @ 02109DD8 000050e3
     ldrsh    r0, [r1, #4]             @ 02109DDC f400d1e1
     bne      loc_02109DFC             @ 02109DE0 0500001a
-    bl       sub_020AC7D8             @ 02109DE4 7b8afeeb
+    bl       species_get_info         @ 02109DE4 7b8afeeb
     cmp      r0, #0                   @ 02109DE8 000050e3
     ldrne    r0, [r0, #4]             @ 02109DEC 04009015
     cmpne    r0, #0                   @ 02109DF0 00005013

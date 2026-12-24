@@ -189,7 +189,7 @@ sub_02112AC4:
 @ ======================================================================
 @ sub_02112AC8  [arm]  addr=0x02112AC8 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE948, sub_020ADEAC, sub_020AE1D0, sub_02112AC8, sub_02112AC4
+@   - Calls: sub_020AE948, digimon_find_by_uid, sub_020AE1D0, sub_02112AC8, sub_02112AC4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02112AC8:
@@ -202,7 +202,7 @@ sub_02112AC8:
     cmp      sb, #0                   @ 02112ADC 000059e3
     cmpeq    r4, #0                   @ 02112AE0 00005403
     beq      loc_02112B08             @ 02112AE4 0700000a
-    bl       sub_020ADEAC             @ 02112AE8 ef6cfeeb
+    bl       digimon_find_by_uid      @ 02112AE8 ef6cfeeb
     ldr      r0, [r0, #0x24]          @ 02112AEC 240090e5
     tst      r0, #5                   @ 02112AF0 050010e3
     bne      loc_02112B08             @ 02112AF4 0300001a
@@ -231,7 +231,7 @@ sub_02112B20:
 @ ======================================================================
 @ sub_02112B28  [arm]  addr=0x02112B28 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AEC80, sub_020ADEAC, sub_020AE1D0, sub_02112B28
+@   - Calls: sub_020AEC80, digimon_find_by_uid, sub_020AE1D0, sub_02112B28
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02112B28:
@@ -243,7 +243,7 @@ sub_02112B28:
     cmp      r7, #0                   @ 02112B38 000057e3
     cmpeq    r5, #0                   @ 02112B3C 00005503
     beq      loc_02112B58             @ 02112B40 0400000a
-    bl       sub_020ADEAC             @ 02112B44 d86cfeeb
+    bl       digimon_find_by_uid      @ 02112B44 d86cfeeb
     mov      r0, r5                   @ 02112B48 0500a0e1
     mov      r1, r7                   @ 02112B4C 0710a0e1
     mov      r2, r4                   @ 02112B50 0420a0e1
@@ -270,13 +270,13 @@ sub_02112B68:
 @ ======================================================================
 @ sub_02112B78  [arm]  addr=0x02112B78 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE64, sub_02112B78
+@   - Calls: save_digimon_get, sub_02112B78
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02112B78:
     .arm
     mov      r0, r5                   @ 02112B78 0500a0e1
-    bl       sub_020ADE64             @ 02112B7C b86cfeeb
+    bl       save_digimon_get         @ 02112B7C b86cfeeb
     ldr      r1, [r0, #4]             @ 02112B80 041090e5
     ldr      r2, [r0]                 @ 02112B84 002090e5
     cmp      r1, #0                   @ 02112B88 000051e3
@@ -1240,7 +1240,7 @@ sub_02113758:
 @ ======================================================================
 @ sub_021137A4  [arm]  addr=0x021137A4 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE64, sub_020AE8B8, sub_021137F0
+@   - Calls: save_digimon_get, sub_020AE8B8, sub_021137F0
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_021137A4:
@@ -1252,7 +1252,7 @@ sub_021137A4:
     mov      r0, #0                   @ 021137B4 0000a0e3
     mov      r6, r2                   @ 021137B8 0260a0e1
     mov      r5, r3                   @ 021137BC 0350a0e1
-    bl       sub_020ADE64             @ 021137C0 a769feeb
+    bl       save_digimon_get         @ 021137C0 a769feeb
     mov      r4, r0                   @ 021137C4 0040a0e1
     mov      r0, r7                   @ 021137C8 0700a0e1
     bl       sub_020AE8B8             @ 021137CC 396cfeeb
@@ -1416,7 +1416,7 @@ sub_02113948:
 @ ======================================================================
 @ sub_02113968  [arm]  addr=0x02113968 size=0x48  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020AE970, sub_020ADEAC, sub_02113968
+@   - Calls: sub_020AE970, digimon_find_by_uid, sub_02113968
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02113968:
@@ -1429,7 +1429,7 @@ sub_02113968:
     beq      loc_0211399C             @ 0211397C 0600000a
     mla      r8, r7, r4, r6           @ 02113980 976428e0
     str      r5, [r8, #0x14]          @ 02113984 145088e5
-    bl       sub_020ADEAC             @ 02113988 4769feeb
+    bl       digimon_find_by_uid      @ 02113988 4769feeb
     str      r0, [r8, #0x1c]          @ 0211398C 1c0088e5
     ldr      r0, [r6, #0x158]         @ 02113990 580196e5
     add      r0, r0, #1               @ 02113994 010080e2

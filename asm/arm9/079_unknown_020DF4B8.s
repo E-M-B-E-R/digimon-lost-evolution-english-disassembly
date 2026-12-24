@@ -113,7 +113,7 @@ sub_020DF5C4:
 @ ======================================================================
 @ sub_020DF5F0  [arm]  addr=0x020DF5F0 size=0x134  category=unknown
 @   - Uses multiply instructions
-@   - Calls: mi_cpu_fill8, sub_020DF5F0, sub_020ADE00, sub_020ADE64, sub_02093398, sub_020DF73C
+@   - Calls: mi_cpu_fill8, sub_020DF5F0, save_digimon_find_slot, save_digimon_get, sub_02093398, sub_020DF73C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020DF5F0:
@@ -170,8 +170,8 @@ loc_020DF694:
     lsl      r2, r2, #0x10            @ 020DF6B0 0228a0e1
     ldr      r1, [r1, #4]             @ 020DF6B4 041091e5
     asr      sl, r2, #0x10            @ 020DF6B8 42a8a0e1
-    bl       sub_020ADE00             @ 020DF6BC cf39ffeb
-    bl       sub_020ADE64             @ 020DF6C0 e739ffeb
+    bl       save_digimon_find_slot   @ 020DF6BC cf39ffeb
+    bl       save_digimon_get         @ 020DF6C0 e739ffeb
     add      r0, r0, #0xe             @ 020DF6C4 0e0080e2
     str      r0, [sp]                 @ 020DF6C8 00008de5
     mov      r0, r4                   @ 020DF6CC 0400a0e1
@@ -3090,7 +3090,7 @@ thunk_020E1280:
 @ ======================================================================
 @ sub_020E1290  [arm]  addr=0x020E1290 size=0x94  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0208C118, sub_020ADE64, sub_020ADE88, sub_020AC7D8, mi_cpu_fill8
+@   - Calls: sub_0208C118, save_digimon_get, digimon_uid_valid, species_get_info, mi_cpu_fill8
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020E1290:
@@ -3115,14 +3115,14 @@ loc_020E12CC:
     cmp      r0, #1                   @ 020E12CC 010050e3
     bne      loc_020E1408             @ 020E12D0 4c00001a
     ldr      r0, [r7, #0xc]           @ 020E12D4 0c0097e5
-    bl       sub_020ADE64             @ 020E12D8 e132ffeb
+    bl       save_digimon_get         @ 020E12D8 e132ffeb
     str      r0, [r7, #0x18]          @ 020E12DC 180087e5
-    bl       sub_020ADE88             @ 020E12E0 e832ffeb
+    bl       digimon_uid_valid        @ 020E12E0 e832ffeb
     cmp      r0, #1                   @ 020E12E4 010050e3
     bne      loc_020E13D8             @ 020E12E8 3a00001a
     ldr      r0, [r7, #0x18]          @ 020E12EC 180097e5
     ldrsh    r0, [r0, #0xc]           @ 020E12F0 fc00d0e1
-    bl       sub_020AC7D8             @ 020E12F4 372dffeb
+    bl       species_get_info         @ 020E12F4 372dffeb
     ldr      r4, [pc, #0x1b8]         @ 020E12F8 b8419fe5
     mov      r6, r0                   @ 020E12FC 0060a0e1
     mov      r0, r4                   @ 020E1300 0400a0e1

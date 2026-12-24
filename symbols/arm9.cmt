@@ -1,0 +1,31 @@
+# Human-written documentation, merged into asm/ by tools/organize.py (make asm).
+# "<hex addr> <text>": a function start documents the function; any other address becomes an
+# inline note on that instruction.  See docs/digimon_data.md for the data structures referred to.
+
+# ---- save data accessors ----------------------------------------------------------------------
+020AD828 Returns the player's Bits (money).  Save struct +0x414, a u32.
+020AD83C Adds a signed amount to Bits and clamps the result to 0..999,999.  Called by script op 122, quest rewards, item effect 0x10, shops and the battle result screen.
+020AD884 Returns the player's Tamer Points.  Save struct +0x418, a u32.
+020AD8E8 Adds a signed amount to Tamer Points (same clamp scheme as bits_add).  Script op 123 and quest rewards call it.
+020AD35C Generates the next unique 64-bit Digimon id from the counter object at save +0x4070.  Returns it in r0:r1.
+020AD428 inventory_add_item(item_id, quantity): adds items to the bag (container at save +0x2AF0) and returns the new count.  The battle result screen uses it for item drops.
+
+# ---- species / Digimon records -------------------------------------------------------------------
+020AC7D8 species_get_info(species_id): returns a pointer to an 8-byte pair {stat_record*, text_record*} for ids 0..742, or 0 if out of range.  First use runs species_tables_init.  stat_record (0x38 bytes) holds base stats, the attribute/growth class and the first skill; text_record (0x14 bytes) holds the name message id at +0xE.  See tools/species_table.py.
+020AC914 species_tables_init: one-time setup of the species tables.  Fixes up all 376 stat records, then converts each of the 743 index entries (id -> record numbers) at 0x02154278 from record numbers into real pointers (-1 stays 0).
+020ADE00 Looks up a Digimon in the save's Digimon pool by 64-bit uid (r0:r1).  Returns the slot number or -1.  Thin wrapper around digimon_pool_find_by_uid.
+020ADE64 Returns a pointer to pool slot n of the save's Digimon pool (0..0x27), or 0.  Wrapper around digimon_pool_get.
+020ADE88 Returns true when the 64-bit uid pointed to by r0 is not zero (zero = empty slot / no Digimon).
+020ADEAC Finds a Digimon record by 64-bit uid (r0:r1) in the save pool.  Returns the record pointer or 0.
+020ADF08 party_create_digimon(species_id, scan_rate, level): the "give a Digimon to the player" routine.  Clamps level to 1..99 and scan_rate to 100..255 (if a flag byte returned by species_get_info is 0 - meaning unverified - both are forced to 1 / 100), claims a free pool slot, fills it with digimon_init_record, marks the record flag 0x40, raises level, learns level-up skills, and registers the species in the dex.  Returns the new Digimon's uid in r0:r1, or 0 when the pool (40 slots) is full.  Called by script op 143 and by overlay 0.
+020AE0AC digimon_release(slot): removes the Digimon in the given pool slot from the party/farm lists and clears its 0x78-byte record.  Returns 1 on success.
+020AE708 dex_get_scan_rate(species_id): reads the player's scan data percentage for that species from the dex object at save +0x460 (value field 2).  This is the "Scan Rate" shown in the DigiLab; 100 is enough to convert it into a Digimon.
+020AE754 dex_set_scan_rate(species_id, percent): writes the scan percentage for a species.  Script op 142 calls it.
+020AFF8C digimon_pool_find_free: returns the index of the first empty slot (uid == 0) of the 40-slot, 0x78-byte-per-record Digimon pool, or -1 when it is full.
+020B000C digimon_pool_find_by_uid(pool, uid_lo, uid_hi): linear search of the pool for a matching uid.  Returns the slot or -1.
+020B004C digimon_pool_get(pool, slot): returns &pool[slot] (record size 0x78) for slot < 0x28, else 0.
+020B0100 digimon_init_record(record, species_id, scan_rate, owner): builds a fresh Digimon record.  Layout in docs/digimon_data.md.  Copies base stats from the species stat record and then scales HP/MP/attack/defence/speed by (scan_rate-100)% using the species' growth class, clamping to the stat maximums.  The nickname is the species name.
+
+# ---- script ops -----------------------------------------------------------------------------------
+020A3214 script op 142 scan_rate_set(species_id, percent): dex_set_scan_rate.  Scripts call it just before give_digimon so the new Digimon is created with that scan rate (100 = normal stats).
+020A3234 script op 143 give_digimon(species_id, level): creates the Digimon with party_create_digimon using the species' stored scan rate and stores the new uid in the script result registers (0x022328F0+0x20 / +0x24).  Used by the Farm Island friends (ToyAgumon/Kudamon/Palmon or Dorumon/Falcomon...), the partner scripts and the debug scripts.

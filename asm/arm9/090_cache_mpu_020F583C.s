@@ -599,15 +599,15 @@ sub_020F5F20:
 @ ======================================================================
 @ sub_020F5F98  [arm]  addr=0x020F5F98 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE64, sub_020ADE88, thunk_020F57E8, sub_020E3120, sub_020F5F98, sub_020AE148
+@   - Calls: save_digimon_get, digimon_uid_valid, thunk_020F57E8, sub_020E3120, sub_020F5F98, sub_020AE148
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F5F98:
     .arm
     mov      r0, r4                   @ 020F5F98 0400a0e1
-    bl       sub_020ADE64             @ 020F5F9C b0dffeeb
+    bl       save_digimon_get         @ 020F5F9C b0dffeeb
     mov      r8, r0                   @ 020F5FA0 0080a0e1
-    bl       sub_020ADE88             @ 020F5FA4 b7dffeeb
+    bl       digimon_uid_valid        @ 020F5FA4 b7dffeeb
     cmp      r0, #0                   @ 020F5FA8 000050e3
     beq      loc_020F5FD4             @ 020F5FAC 0800000a
     mov      r0, r8                   @ 020F5FB0 0800a0e1
@@ -4476,7 +4476,7 @@ loc_020F8F4C:
 @ ======================================================================
 @ sub_020F8FB8  [arm]  addr=0x020F8FB8 size=0x54  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020F9090, sub_020F900C, sub_020AC7D8, sub_02106474
+@   - Calls: sub_020F9090, sub_020F900C, species_get_info, sub_02106474
 @   - Called from 6 known site(s)
 @ ======================================================================
 sub_020F8FB8:
@@ -4498,7 +4498,7 @@ loc_020F8FDC:
     cmp      r4, #0                   @ 020F8FEC 000054e3
     blt      sub_020F900C             @ 020F8FF0 050000ba
     mov      r0, r4                   @ 020F8FF4 0400a0e1
-    bl       sub_020AC7D8             @ 020F8FF8 f6cdfeeb
+    bl       species_get_info         @ 020F8FF8 f6cdfeeb
     ldr      r0, [r0, #4]             @ 020F8FFC 040090e5
     ldrsh    r0, [r0, #0xe]           @ 020F9000 fe00d0e1
     bl       sub_02106474             @ 020F9004 1a3500eb
@@ -4507,7 +4507,7 @@ loc_020F8FDC:
 @ ======================================================================
 @ sub_020F900C  [arm]  addr=0x020F900C size=0x84  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC7D8, sub_020F9090
+@   - Calls: species_get_info, sub_020F9090
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020F900C:
@@ -4515,7 +4515,7 @@ sub_020F900C:
     cmp      r5, #0                   @ 020F900C 000055e3
     beq      loc_020F9054             @ 020F9010 0f00000a
     ldrsh    r0, [r5, #0xc]           @ 020F9014 fc00d5e1
-    bl       sub_020AC7D8             @ 020F9018 eecdfeeb
+    bl       species_get_info         @ 020F9018 eecdfeeb
     ldr      r1, [r0]                 @ 020F901C 001090e5
     ldrsb    r0, [r5, #0x3c]          @ 020F9020 dc03d5e1
     ldrsh    r7, [r5, #0x28]          @ 020F9024 f872d5e1
@@ -4534,7 +4534,7 @@ loc_020F9054:
     cmp      r4, #0                   @ 020F9054 000054e3
     blt      sub_020F9090             @ 020F9058 0c0000ba
     mov      r0, r4                   @ 020F905C 0400a0e1
-    bl       sub_020AC7D8             @ 020F9060 dccdfeeb
+    bl       species_get_info         @ 020F9060 dccdfeeb
     ldr      r1, [r0]                 @ 020F9064 001090e5
     ldrsb    r0, [r1, #2]             @ 020F9068 d200d1e1
     ldrsh    r7, [r1, #6]             @ 020F906C f670d1e1

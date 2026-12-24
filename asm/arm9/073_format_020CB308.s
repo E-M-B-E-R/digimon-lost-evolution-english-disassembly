@@ -344,7 +344,7 @@ sub_020CB68C:
 @ ======================================================================
 @ sub_020CB774  [arm]  addr=0x020CB774 size=0xB0  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020ADE00, sub_020ADE64, sub_020AC7D8, sub_020CB5F4, sub_020AE38C, sub_020CB824
+@   - Calls: save_digimon_find_slot, save_digimon_get, species_get_info, sub_020CB5F4, sub_020AE38C, sub_020CB824
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020CB774:
@@ -352,11 +352,11 @@ sub_020CB774:
     push     {r3, r4, r5, r6, r7, lr} @ 020CB774 f8402de9
     mov      r6, r0                   @ 020CB778 0060a0e1
     mov      r4, r1                   @ 020CB77C 0140a0e1
-    bl       sub_020ADE00             @ 020CB780 9e89ffeb
-    bl       sub_020ADE64             @ 020CB784 b689ffeb
+    bl       save_digimon_find_slot   @ 020CB780 9e89ffeb
+    bl       save_digimon_get         @ 020CB784 b689ffeb
     mov      r5, r0                   @ 020CB788 0050a0e1
     ldrsh    r0, [r5, #0xc]           @ 020CB78C fc00d5e1
-    bl       sub_020AC7D8             @ 020CB790 1084ffeb
+    bl       species_get_info         @ 020CB790 1084ffeb
     ldr      r0, [r5, #0x24]          @ 020CB794 240095e5
     tst      r0, #4                   @ 020CB798 040010e3
     movne    r0, #1                   @ 020CB79C 0100a013
@@ -410,7 +410,7 @@ sub_020CB824:
 @ ======================================================================
 @ sub_020CB82C  [arm]  addr=0x020CB82C size=0x19C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE00, sub_020ADE64, sub_020CB5F4, sub_020CB9C8
+@   - Calls: save_digimon_find_slot, save_digimon_get, sub_020CB5F4, sub_020CB9C8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CB82C:
@@ -421,8 +421,8 @@ sub_020CB82C:
     mov      r8, r0                   @ 020CB838 0080a0e1
     mov      r7, r1                   @ 020CB83C 0170a0e1
     ldr      r6, [sp, #0x20]          @ 020CB840 20609de5
-    bl       sub_020ADE00             @ 020CB844 6d89ffeb
-    bl       sub_020ADE64             @ 020CB848 8589ffeb
+    bl       save_digimon_find_slot   @ 020CB844 6d89ffeb
+    bl       save_digimon_get         @ 020CB848 8589ffeb
     cmp      sb, #0                   @ 020CB84C 000059e3
     mov      r4, r0                   @ 020CB850 0040a0e1
     cmpeq    sl, #0                   @ 020CB854 00005a03
@@ -430,8 +430,8 @@ sub_020CB82C:
     beq      loc_020CB874             @ 020CB85C 0400000a
     mov      r0, sl                   @ 020CB860 0a00a0e1
     mov      r1, sb                   @ 020CB864 0910a0e1
-    bl       sub_020ADE00             @ 020CB868 6489ffeb
-    bl       sub_020ADE64             @ 020CB86C 7c89ffeb
+    bl       save_digimon_find_slot   @ 020CB868 6489ffeb
+    bl       save_digimon_get         @ 020CB86C 7c89ffeb
     mov      r5, r0                   @ 020CB870 0050a0e1
 loc_020CB874:
     cmp      r5, #0                   @ 020CB874 000055e3
@@ -583,7 +583,7 @@ loc_020CBA64:
 @ ======================================================================
 @ sub_020CBA6C  [arm]  addr=0x020CBA6C size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE00, sub_020ADE64, sub_020CB5F4
+@   - Calls: save_digimon_find_slot, save_digimon_get, sub_020CB5F4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CBA6C:
@@ -591,8 +591,8 @@ sub_020CBA6C:
     push     {r4, r5, r6, lr}         @ 020CBA6C 70402de9
     mov      r6, r0                   @ 020CBA70 0060a0e1
     mov      r5, r1                   @ 020CBA74 0150a0e1
-    bl       sub_020ADE00             @ 020CBA78 e088ffeb
-    bl       sub_020ADE64             @ 020CBA7C f888ffeb
+    bl       save_digimon_find_slot   @ 020CBA78 e088ffeb
+    bl       save_digimon_get         @ 020CBA7C f888ffeb
     mov      r4, r0                   @ 020CBA80 0040a0e1
     mov      r0, r6                   @ 020CBA84 0600a0e1
     mov      r1, r5                   @ 020CBA88 0510a0e1
@@ -806,7 +806,7 @@ sub_020CBC88:
 @ ======================================================================
 @ sub_020CBCB0  [arm]  addr=0x020CBCB0 size=0xC4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADE88, mi_cpu_fill8, mi_cpu_copy8
+@   - Calls: digimon_uid_valid, mi_cpu_fill8, mi_cpu_copy8
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020CBCB0:
@@ -816,7 +816,7 @@ sub_020CBCB0:
     mov      r6, r0                   @ 020CBCB8 0060a0e1
     mov      r0, r5                   @ 020CBCBC 0500a0e1
     mov      r4, r2                   @ 020CBCC0 0240a0e1
-    bl       sub_020ADE88             @ 020CBCC4 6f88ffeb
+    bl       digimon_uid_valid        @ 020CBCC4 6f88ffeb
     cmp      r0, #0                   @ 020CBCC8 000050e3
     bne      loc_020CBCEC             @ 020CBCCC 0600001a
     mvn      r3, #0                   @ 020CBCD0 0030e0e3
@@ -1006,7 +1006,7 @@ sub_020CBE7C:
 @ ======================================================================
 @ sub_020CBEC0  [arm]  addr=0x020CBEC0 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D5F58, sub_020AC7D8, sub_02106474
+@   - Calls: sub_020D5F58, species_get_info, sub_02106474
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CBEC0:
@@ -1017,7 +1017,7 @@ sub_020CBEC0:
     cmn      r0, #1                   @ 020CBECC 010070e3
     ldreq    r0, [pc, #0x14]          @ 020CBED0 14009f05 | ptr 0x0215AAFB
     popeq    {r3, pc}                 @ 020CBED4 0880bd08
-    bl       sub_020AC7D8             @ 020CBED8 3e82ffeb
+    bl       species_get_info         @ 020CBED8 3e82ffeb
     ldr      r0, [r0, #4]             @ 020CBEDC 040090e5
     ldrsh    r0, [r0, #0xe]           @ 020CBEE0 fe00d0e1
     bl       sub_02106474             @ 020CBEE4 62e900eb
