@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a ROM from the asm/ sources.
 
-Also applies data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py).
+Also applies the code hooks in src/ (hooks.py), data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py).
 
 Usage: build_asm.py <base.nds> <out.nds> [asm_dir]
 
@@ -123,6 +123,9 @@ def main(rom_path, out_path, asm_dir="asm"):
         if bytes(blob.data) != data:
             blob.write(base, data)
             changed.append(name)
+    import hooks
+    if hooks.apply(rom):
+        changed.append("src/*.s hooks")
     if data_text.apply(rom):
         changed.append("data/encounters.txt")
     if gifts.apply(rom):

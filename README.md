@@ -58,6 +58,10 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 - `data/gifts.txt` (`tools/gifts.py export`): every `give_digimon`/`scan_rate_set` in the event
   scripts (starters, partners, farm friends) with its species and level operands.
 
+### Adding code
+`src/*.s` (`@free` / `@org` blocks, see `docs/hooks.md`) is assembled by `make build`; new
+routines go into the zero-filled ranges of `src/freespace.txt`.
+
 ## Notes / next steps
 Local labels are `loc_XXXXXXXX`; refining names, functions, splitting the ARM9 by
 module and building with a real ARM toolchain are future work. The first 0x800 bytes of
