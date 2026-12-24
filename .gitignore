@@ -3,3 +3,7 @@
 /extracted/
 __pycache__/
 .venv/
+*.gpr
+*.rep/
+*.lock
+*.lock~
