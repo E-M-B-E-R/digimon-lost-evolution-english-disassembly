@@ -2822,13 +2822,13 @@ Sub_02150F08::
 	.word    0x020A029C          ; 021531EC
 	; func pointer -> ScriptOp095
 	.word    0x020A0330          ; 021531F0
-	; func pointer -> ScriptOp096SpawnTask
+	; func pointer -> ScriptOp096EncounterStart
 	.word    0x020A0360          ; 021531F4
 	; func pointer -> ScriptOp097
 	.word    0x020A0D00          ; 021531F8
 	; func pointer -> ScriptOp098
 	.word    0x020A0D18          ; 021531FC
-	; func pointer -> ScriptOp099FlagBranch
+	; func pointer -> ScriptOp099StageTrigger
 	.word    0x020A0D2C          ; 02153200
 	; func pointer -> ScriptOp100
 	.word    0x0209E7EC          ; 02153204

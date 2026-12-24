@@ -4811,14 +4811,14 @@ Sub_0208C690::
 Sub_0208C6BC::
 ; General logic (not yet identified)
 ; arm at 0x0208C6BC, 0x50 bytes
-; calls: Sub_0207AD80, Sub_0208C8E4, Sub_020791F4
+; calls: Sub_0207AD80, Sub_0208C8E4, RandRange
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0208C6BC 08402de9
 	bl       Sub_0207AD80             ; 0208C6C0 aeb9ffeb
 	bl       Sub_0208C8E4             ; 0208C6C4 860000eb
 	ldr      r0, [pc, #0x18]          ; 0208C6C8 18009fe5
-	bl       Sub_020791F4             ; 0208C6CC c8b2ffeb
+	bl       RandRange                ; 0208C6CC c8b2ffeb
 	ldr      r0, [pc, #0x14]          ; 0208C6D0 14009fe5
 	add      r0, r0, #0x3000          ; 0208C6D4 030a80e2
 	ldr      r1, [r0, #0xff8]         ; 0208C6D8 f81f90e5
@@ -5551,7 +5551,7 @@ Sub_0208CED8::
 CacheMpu_0208CF48::
 ; General logic (not yet identified)
 ; arm at 0x0208CF48, 0xA8 bytes, class: cache_mpu
-; calls: Sub_020791F4, CacheMpu_0208CF48, Sub_0208D72C, CacheMpu_02079258
+; calls: RandRange, CacheMpu_0208CF48, Sub_0208D72C, CacheMpu_02079258
 ; called from 1 known site(s)
 	.arm
 	lsl      r0, sb, #1               ; 0208CF48 8900a0e1
@@ -5560,10 +5560,10 @@ CacheMpu_0208CF48::
 	beq      .loc_0208CFA8            ; 0208CF54 1300000a
 	ldrh     r0, [r7, #0x50]          ; 0208CF58 b005d7e1
 	and      sl, r6, #0xff            ; 0208CF5C ffa006e2
-	bl       Sub_020791F4             ; 0208CF60 a3b0ffeb
+	bl       RandRange                ; 0208CF60 a3b0ffeb
 	rsb      r6, r0, r6, asr #8       ; 0208CF64 466460e0
 	ldrh     r0, [r7, #0x50]          ; 0208CF68 b005d7e1
-	bl       Sub_020791F4             ; 0208CF6C a0b0ffeb
+	bl       RandRange                ; 0208CF6C a0b0ffeb
 	cmp      r6, #0xff                ; 0208CF70 ff0056e3
 	add      sl, sl, r0               ; 0208CF74 00a08ae0
 	movgt    r6, r5                   ; 0208CF78 0560a0c1

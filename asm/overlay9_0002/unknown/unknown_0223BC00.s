@@ -7461,11 +7461,11 @@ Sub_02241C34::
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r4                   ; 02241C34 0400a0e1
-	bl       Sub_020791F4             ; 02241C38 6dddf8eb
+	bl       RandRange                ; 02241C38 6dddf8eb
 	tst      r0, #1                   ; 02241C3C 010010e3
 	beq      .loc_02241C6C            ; 02241C40 0900000a
 	mov      r0, r4                   ; 02241C44 0400a0e1
-	bl       Sub_020791F4             ; 02241C48 69ddf8eb
+	bl       RandRange                ; 02241C48 69ddf8eb
 	add      r2, r6, r7, lsl #1       ; 02241C4C 872086e0
 	lsl      r1, r0, #0x1e            ; 02241C50 001fa0e1
 	add      r0, r2, #0x7f00          ; 02241C54 7f0c82e2

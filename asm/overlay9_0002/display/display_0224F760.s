@@ -391,7 +391,7 @@ Sub_0224FBC8::
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r5                   ; 0224FBC8 0500a0e1
-	bl       Sub_020791F4             ; 0224FBCC 88a5f8eb
+	bl       RandRange                ; 0224FBCC 88a5f8eb
 	add      r1, r6, #1               ; 0224FBD0 011086e2
 	lsl      r2, r6, #1               ; 0224FBD4 8620a0e1
 	lsl      r1, r1, #0x10            ; 0224FBD8 0118a0e1
@@ -5780,7 +5780,7 @@ Sub_02253E6C::
 	b        .loc_02253ECC            ; 02253EC0 010000ea
 .loc_02253EC4:
 	mov      r0, #0x1f4               ; 02253EC4 7d0fa0e3
-	bl       Sub_020791F4             ; 02253EC8 c994f8eb
+	bl       RandRange                ; 02253EC8 c994f8eb
 .loc_02253ECC:
 	mov      r1, r5                   ; 02253ECC 0510a0e1
 	bl       MathSdivSoft             ; 02253ED0 2440f7eb

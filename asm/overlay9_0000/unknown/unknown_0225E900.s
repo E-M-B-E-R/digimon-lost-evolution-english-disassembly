@@ -2191,7 +2191,7 @@ Sub_02260350::
 	cmp      r0, #0                   ; 022603B0 000050e3
 	mov      r0, r6                   ; 022603B4 0600a0e1
 	moveq    r7, #0x40                ; 022603B8 4070a003
-	bl       Sub_020791F4             ; 022603BC 8c63f8eb
+	bl       RandRange                ; 022603BC 8c63f8eb
 	str      r0, [sp]                 ; 022603C0 00008de5
 	sub      r0, r6, #3               ; 022603C4 030046e2
 	stmib    sp, {r0, r7}             ; 022603C8 81008de9

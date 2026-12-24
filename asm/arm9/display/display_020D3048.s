@@ -1802,18 +1802,18 @@ Sub_020D46A0::
 Sub_020D46D8::
 ; General logic (not yet identified)
 ; arm at 0x020D46D8, 0x2C bytes
-; calls: Sub_020B32F8, Sub_020ADDBC, Sub_020B3390, Sub_020B3338
+; calls: StageDataOpen, Sub_020ADDBC, StageMapRecordGet, StageDataClose
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020D46D8 10402de9
 	mvn      r4, #0                   ; 020D46DC 0040e0e3
-	bl       Sub_020B32F8             ; 020D46E0 047bffeb
+	bl       StageDataOpen            ; 020D46E0 047bffeb
 	bl       Sub_020ADDBC             ; 020D46E4 b465ffeb
-	bl       Sub_020B3390             ; 020D46E8 287bffeb
+	bl       StageMapRecordGet        ; 020D46E8 287bffeb
 	ldr      r0, [r0, #0x20]          ; 020D46EC 200090e5
 	tst      r0, #8                   ; 020D46F0 080010e3
 	movne    r4, #0                   ; 020D46F4 0040a013
-	bl       Sub_020B3338             ; 020D46F8 0e7bffeb
+	bl       StageDataClose           ; 020D46F8 0e7bffeb
 	mov      r0, r4                   ; 020D46FC 0400a0e1
 	pop      {r4, pc}                 ; 020D4700 1080bde8
 
@@ -8744,9 +8744,9 @@ Sub_020D9550::
 .loc_020D9720:
 	add      r0, sp, #8               ; 020D9720 08008de2
 	bl       Sub_020F96AC             ; 020D9724 e07f00eb
-	bl       Sub_020B32F8             ; 020D9728 f266ffeb
+	bl       StageDataOpen            ; 020D9728 f266ffeb
 	ldr      r0, [sp, #0x14]          ; 020D972C 14009de5
-	bl       Sub_020B3390             ; 020D9730 1667ffeb
+	bl       StageMapRecordGet        ; 020D9730 1667ffeb
 	cmp      r0, #0                   ; 020D9734 000050e3
 	beq      .loc_020D977C            ; 020D9738 0f00000a
 	ldr      r2, [r0, #0x14]          ; 020D973C 142090e5
@@ -8766,7 +8766,7 @@ Sub_020D9550::
 	mov      r0, r6                   ; 020D9774 0600a0e1
 	bl       Sub_020892A4             ; 020D9778 c9befeeb
 .loc_020D977C:
-	bl       Sub_020B3338             ; 020D977C ed66ffeb
+	bl       StageDataClose           ; 020D977C ed66ffeb
 .loc_020D9780:
 	cmp      r5, #0                   ; 020D9780 000055e3
 	mov      r2, #0x10                ; 020D9784 1020a0e3

@@ -3156,8 +3156,9 @@ Sub_020791CC::
 	bx       lr                       ; 020791F0 1eff2fe1
 
 
-Sub_020791F4::
-; General logic (not yet identified)
+RandRange::
+; rand_range(n): advances the global LCG (seed = seed*7+5) and returns
+; (seed>>16) % n (n==0 is treated as 1).
 ; arm at 0x020791F4, 0x38 bytes
 ; calls: DivmodU32
 ; called from 24 known site(s)

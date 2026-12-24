@@ -1207,7 +1207,7 @@ DigimonInitRecord::
 ; (scan_rate-100)% using the species' growth class, clamping to the stat
 ; maximums.  The nickname is the species name.
 ; arm at 0x020B0100, 0x3D4 bytes
-; calls: SpeciesGetInfo, DigimonUidGenerate, MsgGetStringBank7, Memcpy_0201AD98, Sub_020E9B74, Sub_020B0A08, Sub_020791F4, MiCpuFill8 ...
+; calls: SpeciesGetInfo, DigimonUidGenerate, MsgGetStringBank7, Memcpy_0201AD98, Sub_020E9B74, Sub_020B0A08, RandRange, MiCpuFill8 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020B0100 f0472de9
@@ -1274,7 +1274,7 @@ DigimonInitRecord::
 	strh     r1, [r4, #0x34]          ; 020B01EC b413c4e1
 	strh     r6, [r4, #0x36]          ; 020B01F0 b663c4e1
 	strh     sb, [r4, #0x38]          ; 020B01F4 b893c4e1
-	bl       Sub_020791F4             ; 020B01F8 fd23ffeb
+	bl       RandRange                ; 020B01F8 fd23ffeb
 	add      r0, r0, #5               ; 020B01FC 050080e2
 	strb     r0, [r4, #0x3a]          ; 020B0200 3a00c4e5
 	mov      r0, #5                   ; 020B0204 0500a0e3
@@ -1907,7 +1907,7 @@ Sub_020B0978::
 Sub_020B0A08::
 ; Contains a loop
 ; arm at 0x020B0A08, 0xD8 bytes
-; calls: Sub_020791F4, EventFlagTest, EventFlagClear
+; calls: RandRange, EventFlagTest, EventFlagClear
 ; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020B0A08 f84f2de9
@@ -1921,7 +1921,7 @@ Sub_020B0A08::
 	mov      r7, #1                   ; 020B0A28 0170a0e3
 .loc_020B0A2C:
 	mov      r0, r8                   ; 020B0A2C 0800a0e1
-	bl       Sub_020791F4             ; 020B0A30 ef21ffeb
+	bl       RandRange                ; 020B0A30 ef21ffeb
 	tst      sl, r7, lsl r0           ; 020B0A34 17001ae1
 	lslne    r0, r0, #0x18            ; 020B0A38 000ca011
 	asrne    sb, r0, #0x18            ; 020B0A3C 409ca011
@@ -1994,7 +1994,7 @@ Sub_020B0AE0::
 Sub_020B0B20::
 ; Uses multiply instructions
 ; arm at 0x020B0B20, 0x234 bytes
-; calls: SpeciesGetInfo, Sub_020CF848, Sub_020791F4
+; calls: SpeciesGetInfo, Sub_020CF848, RandRange
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020B0B20 f8432de9
@@ -2011,7 +2011,7 @@ Sub_020B0B20::
 	bl       Sub_020CF848             ; 020B0B4C 3d7b00eb
 	mov      r4, r0                   ; 020B0B50 0040a0e1
 	ldrb     r0, [r4, #1]             ; 020B0B54 0100d4e5
-	bl       Sub_020791F4             ; 020B0B58 a521ffeb
+	bl       RandRange                ; 020B0B58 a521ffeb
 	ldrb     r1, [r4]                 ; 020B0B5C 0010d4e5
 	ldr      r4, [pc, #0x1e0]         ; 020B0B60 e0419fe5
 	ldrsh    r2, [r8, #0x2a]          ; 020B0B64 fa22d8e1
@@ -2040,7 +2040,7 @@ Sub_020B0B20::
 	bl       Sub_020CF848             ; 020B0BBC 217b00eb
 	mov      r5, r0                   ; 020B0BC0 0050a0e1
 	ldrb     r0, [r5, #1]             ; 020B0BC4 0100d5e5
-	bl       Sub_020791F4             ; 020B0BC8 8921ffeb
+	bl       RandRange                ; 020B0BC8 8921ffeb
 	ldrb     r1, [r5]                 ; 020B0BCC 0010d5e5
 	ldrsh    r2, [r8, #0x2e]          ; 020B0BD0 fe22d8e1
 	add      r1, r1, r0               ; 020B0BD4 001081e0
@@ -2068,7 +2068,7 @@ Sub_020B0B20::
 	bl       Sub_020CF848             ; 020B0C28 067b00eb
 	mov      r5, r0                   ; 020B0C2C 0050a0e1
 	ldrb     r0, [r5, #1]             ; 020B0C30 0100d5e5
-	bl       Sub_020791F4             ; 020B0C34 6e21ffeb
+	bl       RandRange                ; 020B0C34 6e21ffeb
 	ldrb     r1, [r5]                 ; 020B0C38 0010d5e5
 	ldrsh    r2, [r8, #0x30]          ; 020B0C3C f023d8e1
 	add      r1, r1, r0               ; 020B0C40 001081e0
@@ -5186,8 +5186,9 @@ Sub_020B32D4::
 	.word    0x0223A7D0          ; 020B32F4
 
 
-Sub_020B32F8::
-; References strings: "/STAGE_DATA.PAK"
+StageDataOpen::
+; Reference-counted load of STAGE_DATA.PAK entry 0 (265 map records of 0x40
+; bytes) into the global at 0x0223A7D0+0x10.  Pair with stage_data_close.
 ; arm at 0x020B32F8, 0x40 bytes
 ; calls: FsLoadFile
 ; called from 8 known site(s)
@@ -5214,8 +5215,9 @@ Sub_020B32F8::
 	.word    0x02159B8C          ; 020B3334
 
 
-Sub_020B3338::
-; General logic (not yet identified)
+StageDataClose::
+; Drops one reference to the map-record table and frees it when the count
+; reaches zero.
 ; arm at 0x020B3338, 0x58 bytes
 ; calls: AllocCountDec, HeapFree
 ; called from 8 known site(s)
@@ -5245,14 +5247,15 @@ Sub_020B3338::
 	.word    0x02173614          ; 020B338C
 
 
-Sub_020B3390::
-; General logic (not yet identified)
+StageMapRecordGet::
+; stage_map_record_get(map_id): returns the 0x40-byte record for a map from
+; the STAGE_DATA entry-0 table, or 0 when the map has none.
 ; arm at 0x020B3390, 0x24 bytes
-; calls: Sub_020B35BC
+; calls: StageMapFindIndex
 ; called from 7 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020B3390 08402de9
-	bl       Sub_020B35BC             ; 020B3394 880000eb
+	bl       StageMapFindIndex        ; 020B3394 880000eb
 	cmn      r0, #1                   ; 020B3398 010070e3
 	ldrne    r1, [pc, #0xc]           ; 020B339C 0c109f15
 	moveq    r0, #0                   ; 020B33A0 0000a003
@@ -5262,8 +5265,10 @@ Sub_020B3390::
 	.word    0x0223A7D0          ; 020B33B0
 
 
-ScriptSub_020B33B4::
-; Thunk/veneer: forwards control to another routine
+StageEncountersLoad::
+; stage_encounters_load(stage_id): reads STAGE_DATA.PAK entry stage_id+2
+; (header h0,h1,count,16 then count x 0x1C-byte encounter records) into a
+; fresh heap block, which is also stored at 0x0223A7D0+0xC, and returns it.
 ; thumb at 0x020B33B4, 0x6C bytes
 ; called from 2 known site(s)
 	.thumb
@@ -5298,28 +5303,31 @@ ScriptSub_020B33B4::
 	.word    0x02159B9C          ; 020B341C
 
 
-ScriptSub_020B3420::
-; General logic (not yet identified)
+StageMapDefaultStage::
+; Returns the default encounter stage id (map record word 3) when map record
+; flag 0x10 is set, otherwise -1.
 ; arm at 0x020B3420, 0x30 bytes
-; calls: Sub_020B32F8, Sub_020B3390, Sub_020B3338
+; calls: StageDataOpen, StageMapRecordGet, StageDataClose
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020B3420 10402de9
 	mov      r4, r0                   ; 020B3424 0040a0e1
-	bl       Sub_020B32F8             ; 020B3428 b2ffffeb
+	bl       StageDataOpen            ; 020B3428 b2ffffeb
 	mov      r0, r4                   ; 020B342C 0400a0e1
-	bl       Sub_020B3390             ; 020B3430 d6ffffeb
+	bl       StageMapRecordGet        ; 020B3430 d6ffffeb
 	ldr      r1, [r0, #0x20]          ; 020B3434 201090e5
 	tst      r1, #0x10                ; 020B3438 100011e3
 	ldrne    r4, [r0, #0xc]           ; 020B343C 0c409015
 	mvneq    r4, #0                   ; 020B3440 0040e003
-	bl       Sub_020B3338             ; 020B3444 bbffffeb
+	bl       StageDataClose           ; 020B3444 bbffffeb
 	mov      r0, r4                   ; 020B3448 0400a0e1
 	pop      {r4, pc}                 ; 020B344C 1080bde8
 
 
-Sub_020B3450::
-; General logic (not yet identified)
+StageEncounterPick::
+; Weighted random pick of one encounter record from a loaded stage table.
+; Only records accepted by stage_encounter_is_eligible take part; the weight
+; is record word 5.  Returns the record index or -1.
 ; arm at 0x020B3450, 0x6C bytes
 ; calls: HeapAlloc, AllocCountInc, Sub_020B34F8
 ; called from 1 known site(s)
@@ -5358,14 +5366,14 @@ Sub_020B3450::
 Sub_020B34BC::
 ; General logic (not yet identified)
 ; arm at 0x020B34BC, 0x3C bytes
-; calls: Sub_020B36B8, Sub_020B36E4, Sub_020B34BC
+; calls: StageEncounterGet, StageEncounterIsEligible, Sub_020B34BC
 ; called from 1 known site(s)
 	.arm
 	mov      r0, sl                   ; 020B34BC 0a00a0e1
 	mov      r1, r5                   ; 020B34C0 0510a0e1
-	bl       Sub_020B36B8             ; 020B34C4 7b0000eb
+	bl       StageEncounterGet        ; 020B34C4 7b0000eb
 	mov      r4, r0                   ; 020B34C8 0040a0e1
-	bl       Sub_020B36E4             ; 020B34CC 840000eb
+	bl       StageEncounterIsEligible ; 020B34CC 840000eb
 	cmp      r0, #0                   ; 020B34D0 000050e3
 	ldrne    r0, [r4, #0x14]          ; 020B34D4 14009415
 	strne    r5, [r8, r7, lsl #2]     ; 020B34D8 07518817
@@ -5381,14 +5389,14 @@ Sub_020B34BC::
 Sub_020B34F8::
 ; General logic (not yet identified)
 ; arm at 0x020B34F8, 0x20 bytes
-; calls: Sub_020791F4, Sub_020B3534
+; calls: RandRange, Sub_020B3534
 ; called from 1 known site(s)
 	.arm
 	cmp      r7, #0                   ; 020B34F8 000057e3
 	beq      Sub_020B3534             ; 020B34FC 0c00000a
 	lsl      r0, r6, #0x10            ; 020B3500 0608a0e1
 	lsr      r0, r0, #0x10            ; 020B3504 2008a0e1
-	bl       Sub_020791F4             ; 020B3508 3917ffeb
+	bl       RandRange                ; 020B3508 3917ffeb
 	cmp      r7, #0                   ; 020B350C 000057e3
 	mov      r2, #0                   ; 020B3510 0020a0e3
 	ble      Sub_020B3534             ; 020B3514 060000da
@@ -5436,8 +5444,8 @@ Sub_020B3534::
 	.word    0x02173614          ; 020B3574
 
 
-Sub_020B3578::
-; General logic (not yet identified)
+StageEncountersFree::
+; Frees the encounter table loaded by stage_encounters_load.
 ; arm at 0x020B3578, 0x44 bytes
 ; calls: AllocCountDec, HeapFree
 ; called from 2 known site(s)
@@ -5462,8 +5470,9 @@ Sub_020B3578::
 	.word    0x02173614          ; 020B35B8
 
 
-Sub_020B35BC::
-; Leaf function (calls nothing)
+StageMapFindIndex::
+; Linear search of the 0x109 (265) map records for one whose first word equals
+; map_id.  Returns the index or -1.
 ; arm at 0x020B35BC, 0x18 bytes
 ; called from 1 known site(s)
 	.arm
@@ -5567,8 +5576,9 @@ Memcpy_020B365C::
 	.word    0x0215960C          ; 020B36B4
 
 
-Sub_020B36B8::
-; General logic (not yet identified)
+StageEncounterGet::
+; stage_encounter_get(table, index): returns the address of the 0x1C-byte
+; encounter record, or 0 when out of range.
 ; arm at 0x020B36B8, 0x14 bytes
 ; calls: Thunk_020B36CC, Sub_020B36D4
 ; called from 2 known site(s)
@@ -5601,8 +5611,10 @@ Sub_020B36D4::
 	bx       lr                       ; 020B36E0 1eff2fe1
 
 
-Sub_020B36E4::
-; Leaf function (calls nothing)
+StageEncounterIsEligible::
+; True when the four event-flag conditions of an encounter record (words 1-4)
+; all hold: -1 = no condition, n > 0 = flag n must be set, n < 0 = flag -n
+; must be clear.
 ; arm at 0x020B36E4, 0x14 bytes
 ; called from 1 known site(s)
 	.arm
@@ -5689,8 +5701,9 @@ Sub_020B3774::
 	pop      {r3, r4, r5, r6, r7, pc} ; 020B379C f880bde8
 
 
-ScriptSub_020B37A0::
-; References strings: "/STAGE_DATA.PAK"
+DropTableOpen::
+; Reference-counted load of STAGE_DATA.PAK entry 1 (247 drop rows x 0x30
+; bytes) into 0x0223A7D0+4.  Pair with drop_table_close.
 ; arm at 0x020B37A0, 0x40 bytes
 ; calls: FsLoadFile
 ; called from 1 known site(s)
@@ -5716,8 +5729,8 @@ ScriptSub_020B37A0::
 	.word    0x02159BAC          ; 020B37DC
 
 
-Sub_020B37E0::
-; General logic (not yet identified)
+DropTableClose::
+; Drops one reference to the drop table and frees it at zero.
 ; arm at 0x020B37E0, 0x58 bytes
 ; calls: AllocCountDec, HeapFree
 ; called from 1 known site(s)
@@ -5747,9 +5760,9 @@ Sub_020B37E0::
 	.word    0x02173614          ; 020B3834
 
 
-Sub_020B3838::
-; Uses multiply instructions
-; Leaf function (calls nothing)
+DropRowGet::
+; drop_row_get(row): returns the 0x30-byte drop row (6 pairs of chance-per-
+; mille and item id) or 0 when row >= 0xF7.
 ; arm at 0x020B3838, 0x2C bytes
 ; called from 1 known site(s)
 	.arm
@@ -5766,19 +5779,20 @@ Sub_020B3838::
 	.word    0x0223A7D0          ; 020B3860
 
 
-Sub_020B3864::
-; General logic (not yet identified)
+DropRowRoll::
+; drop_row_roll(row): rolls rand_range(1000) against the cumulative chances of
+; the row's 6 entries and returns the item id of the entry that hits, or -1.
 ; arm at 0x020B3864, 0x50 bytes
-; calls: Sub_020B3838, Sub_020791F4
+; calls: DropRowGet, RandRange
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020B3864 38402de9
 	mvn      r5, #0                   ; 020B3868 0050e0e3
-	bl       Sub_020B3838             ; 020B386C f1ffffeb
+	bl       DropRowGet               ; 020B386C f1ffffeb
 	movs     r4, r0                   ; 020B3870 0040b0e1
 	beq      .loc_020B38AC            ; 020B3874 0c00000a
 	mov      r0, #0x3e8               ; 020B3878 fa0fa0e3
-	bl       Sub_020791F4             ; 020B387C 5c16ffeb
+	bl       RandRange                ; 020B387C 5c16ffeb
 	mov      r3, #0                   ; 020B3880 0030a0e3
 	mov      r2, r3                   ; 020B3884 0320a0e1
 	ldr      r1, [r4, r2, lsl #3]     ; 020B3888 821194e7
@@ -5818,18 +5832,18 @@ Sub_020B38B4::
 Sub_020B38D4::
 ; General logic (not yet identified)
 ; arm at 0x020B38D4, 0x28 bytes
-; calls: Sub_020B32F8, Sub_020ADDBC, Sub_020B3390, Sub_020B3338
+; calls: StageDataOpen, Sub_020ADDBC, StageMapRecordGet, StageDataClose
 ; called from 2 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020B38D4 10402de9
-	bl       Sub_020B32F8             ; 020B38D8 86feffeb
+	bl       StageDataOpen            ; 020B38D8 86feffeb
 	bl       Sub_020ADDBC             ; 020B38DC 36e9ffeb
-	bl       Sub_020B3390             ; 020B38E0 aafeffeb
+	bl       StageMapRecordGet        ; 020B38E0 aafeffeb
 	mvn      r4, #0                   ; 020B38E4 0040e0e3
 	cmp      r0, #0                   ; 020B38E8 000050e3
 .loc_020B38EC:
 	ldrne    r4, [r0, #0x14]          ; 020B38EC 14409015
-	bl       Sub_020B3338             ; 020B38F0 90feffeb
+	bl       StageDataClose           ; 020B38F0 90feffeb
 	mov      r0, r4                   ; 020B38F4 0400a0e1
 	pop      {r4, pc}                 ; 020B38F8 1080bde8
 

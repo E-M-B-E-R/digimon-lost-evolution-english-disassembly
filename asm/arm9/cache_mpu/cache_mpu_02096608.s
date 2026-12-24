@@ -4347,12 +4347,12 @@ Sub_02099940::
 Sub_02099958::
 ; General logic (not yet identified)
 ; arm at 0x02099958, 0x78 bytes
-; calls: Sub_020791F4, Sub_02099958
+; calls: RandRange, Sub_02099958
 ; called from 1 known site(s)
 	.arm
 	lsl      r0, r1, #0x10            ; 02099958 0108a0e1
 	lsr      r0, r0, #0x10            ; 0209995C 2008a0e1
-	bl       Sub_020791F4             ; 02099960 237effeb
+	bl       RandRange                ; 02099960 237effeb
 	cmp      r0, r4                   ; 02099964 040050e1
 	beq      .loc_020999C0            ; 02099968 1400000a
 	ldr      r2, [sl, #0x8c]          ; 0209996C 8c209ae5
@@ -9559,7 +9559,7 @@ ScriptOp010Goto::
 ScriptOp012::
 ; General logic (not yet identified)
 ; arm at 0x0209D584, 0x34 bytes
-; calls: ScriptGetContext, ScriptReadArg, Sub_020791F4
+; calls: ScriptGetContext, ScriptReadArg, RandRange
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0209D584 38402de9
@@ -9570,7 +9570,7 @@ ScriptOp012::
 	bl       ScriptReadArg            ; 0209D598 49fdffeb
 	lsl      r0, r0, #0x10            ; 0209D59C 0008a0e1
 	lsr      r0, r0, #0x10            ; 0209D5A0 2008a0e1
-	bl       Sub_020791F4             ; 0209D5A4 126fffeb
+	bl       RandRange                ; 0209D5A4 126fffeb
 	str      r0, [r5, #0xa0]          ; 0209D5A8 a00085e5
 	add      r1, r5, r4, lsl #2       ; 0209D5AC 041185e0
 	str      r0, [r1, #0x78]          ; 0209D5B0 780081e5
@@ -10247,7 +10247,7 @@ Sub_0209DC64::
 ScriptOp041::
 ; General logic (not yet identified)
 ; arm at 0x0209DC74, 0x6C bytes
-; calls: ScriptReadArg, Sub_0208C0D0, Sub_020B32F8, Sub_020B3390, Sub_0208BFE0, Sub_020B3338
+; calls: ScriptReadArg, Sub_0208C0D0, StageDataOpen, StageMapRecordGet, Sub_0208BFE0, StageDataClose
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0209DC74 10402de9
@@ -10267,13 +10267,13 @@ ScriptOp041::
 	ldrsh    r0, [r0, #0xb0]          ; 0209DCA8 f00bd0e1
 	cmp      r0, r2                   ; 0209DCAC 020050e1
 	popeq    {r4, pc}                 ; 0209DCB0 1080bd08
-	bl       Sub_020B32F8             ; 0209DCB4 8f5500eb
+	bl       StageDataOpen            ; 0209DCB4 8f5500eb
 	ldr      r0, [r4]                 ; 0209DCB8 000094e5
 	ldrsh    r0, [r0, #0xb0]          ; 0209DCBC f00bd0e1
-	bl       Sub_020B3390             ; 0209DCC0 b25500eb
+	bl       StageMapRecordGet        ; 0209DCC0 b25500eb
 	ldr      r0, [r0, #0x18]          ; 0209DCC4 180090e5
 	bl       Sub_0208BFE0             ; 0209DCC8 c4b8ffeb
-	bl       Sub_020B3338             ; 0209DCCC 995500eb
+	bl       StageDataClose           ; 0209DCCC 995500eb
 	pop      {r4, pc}                 ; 0209DCD0 1080bde8
 .loc_0209DCD4:
 	bl       Sub_0208BFE0             ; 0209DCD4 c1b8ffeb
@@ -11147,7 +11147,7 @@ Sub_0209E60C::
 ScriptOp056RunHandler::
 ; General logic (not yet identified)
 ; arm at 0x0209E624, 0x3C bytes
-; calls: ScriptGetContext, Sub_020A0A04, ScriptSub_0209CA98
+; calls: ScriptGetContext, EncounterStructInit, ScriptSub_0209CA98
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0209E624 10402de9
@@ -11158,7 +11158,7 @@ ScriptOp056RunHandler::
 	popeq    {r4, pc}                 ; 0209E638 1080bd08
 	ldrsh    r0, [r4, #0xb0]          ; 0209E63C f00bd4e1
 	ldrsh    r1, [r4, #0xc4]          ; 0209E640 f41cd4e1
-	bl       Sub_020A0A04             ; 0209E644 ee0800eb
+	bl       EncounterStructInit      ; 0209E644 ee0800eb
 	ldr      r1, [r4, #0xac]          ; 0209E648 ac1094e5
 	mov      r0, r4                   ; 0209E64C 0400a0e1
 	bl       ScriptSub_0209CA98       ; 0209E650 10f9ffeb
@@ -11793,7 +11793,7 @@ ScriptOp135::
 ScriptOp070Warp::
 ; General logic (not yet identified)
 ; arm at 0x0209ED88, 0x78 bytes
-; calls: ScriptReadArg, ScriptSub_020A0B5C, ScriptSub_020ABD14, Sub_020B32F8, Memcpy_020B365C, ScriptSub_0209CD5C, Sub_0209EE00, Sub_020B3338 ...
+; calls: ScriptReadArg, ScriptSub_020A0B5C, ScriptSub_020ABD14, StageDataOpen, Memcpy_020B365C, ScriptSub_0209CD5C, Sub_0209EE00, StageDataClose ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0209ED88 70402de9
@@ -11811,7 +11811,7 @@ ScriptOp070Warp::
 	mov      r0, #0                   ; 0209EDB8 0000a0e3
 	strh     r5, [r1, #0xb2]          ; 0209EDBC b25bc1e1
 	bl       ScriptSub_020ABD14       ; 0209EDC0 d33300eb
-	bl       Sub_020B32F8             ; 0209EDC4 4b5100eb
+	bl       StageDataOpen            ; 0209EDC4 4b5100eb
 	mov      r0, r6                   ; 0209EDC8 0600a0e1
 	bl       Memcpy_020B365C          ; 0209EDCC 225200eb
 	ldr      r1, [r4]                 ; 0209EDD0 001094e5
@@ -11822,7 +11822,7 @@ ScriptOp070Warp::
 	mov      r0, r4                   ; 0209EDE4 0400a0e1
 	mov      r1, r5                   ; 0209EDE8 0510a0e1
 	bl       Sub_0209EE00             ; 0209EDEC 030000eb
-	bl       Sub_020B3338             ; 0209EDF0 505100eb
+	bl       StageDataClose           ; 0209EDF0 505100eb
 	bl       Sub_0208BF10             ; 0209EDF4 45b4ffeb
 	pop      {r4, r5, r6, pc}         ; 0209EDF8 7080bde8
 	.word    0x022328F0          ; 0209EDFC

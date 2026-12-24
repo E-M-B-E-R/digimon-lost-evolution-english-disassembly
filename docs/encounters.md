@@ -1,0 +1,38 @@
+# Wild encounters (STAGE_DATA.PAK)
+
+Decoder: `.venv/bin/python tools/encounters.py` (prints every map, stage table and drop row).
+Code path, all in ARM9 and named in `symbols/arm9.sym`:
+
+```
+script op 96 encounter_start
+  -> encounter_build_wild_party(battle_struct, map_id)        0x020A0410
+       stage_data_open / drop_table_open                         (entry 0 / entry 1 of STAGE_DATA.PAK)
+       stage_encounters_load(stage_id)                           (entry stage_id+2)
+       group size: 1, or map word 14 when rand_range(100) >= map word 15
+       per enemy: stage_encounter_pick  (weighted, flag-gated)  -> enemy id  -> battle_struct+0xC+2i
+                  drop_row_roll(row)                              -> item id   -> battle_struct+0x2A+2i
+  -> task 0x020A052C: transition effect, then the battle
+```
+`battle_struct` is the global at `0x022328F0 + 0xC`.  Stage id comes from script op 96's map
+(`stage_map_default_stage`) or from op 99's argument.
+
+## Data layout
+See the header of `tools/encounters.py`.  Summary:
+* entry 0: 265 map records of 16 u32 (map id, default stage, flags, flag conditions, group size, group percent).
+* entry 1: 247 drop rows, 6 x (chance in 1/1000, item id).
+* entries 2..: stage encounter tables, 7 u32 per record: enemy id, four event-flag conditions,
+  weight, drop row.  Records usually come in pairs of sets: one gated on flag 1210 clear and one on 1210 set
+  (early-game and later-game enemies for the same stage).
+
+## What this means for randomizing
+* **Wild Digimon:** change the enemy id (record word 0) of the stage tables.  Ids 1-427 are script species ids
+  (names via `tools/species_table.py`; 1-53 are eggs, 147+ the wild Digimon).  Ids 428-573 are not in the
+  species table and are gated by high flags (e.g. 2975): treat them as special/boss enemies and leave them alone.
+* The enemy's stats and level come from code not yet traced (the consumer is in overlay 0/2 after the call to
+  `0x02254E6C`), so a species swap should keep similar-stage Digimon until that is understood.
+
+## Corrections to earlier assumptions
+* `BPLAYER.BIN` is **not** tamer teams.  Its entries are a count followed by (x,y) pairs, which look like
+  battle-arena cell lists; no code references it by name.
+* Tamer (trainer) opponent teams are not in STAGE_DATA or BPLAYER.  They are most likely set up by scripts
+  or by the battle ops in overlay 2 and are still to be found.

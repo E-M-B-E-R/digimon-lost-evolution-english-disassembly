@@ -7,7 +7,7 @@
 Math_020A8260::
 ; Uses multiply instructions
 ; arm at 0x020A8260, 0x1D0 bytes, class: math
-; calls: Sub_020791F4, Sub_020A65E4, Math_0200144C, Math_020011E8
+; calls: RandRange, Sub_020A65E4, Math_0200144C, Math_020011E8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020A8260 f04f2de9
@@ -26,7 +26,7 @@ Math_020A8260::
 	mov      r8, #8                   ; 020A8294 0880a0e3
 	add      r7, sp, #0               ; 020A8298 00708de2
 	mov      r0, r8                   ; 020A829C 0800a0e1
-	bl       Sub_020791F4             ; 020A82A0 d343ffeb
+	bl       RandRange                ; 020A82A0 d343ffeb
 	mov      r1, r7                   ; 020A82A4 0710a0e1
 	bl       Sub_020A65E4             ; 020A82A8 cdf8ffeb
 	mov      r0, r7                   ; 020A82AC 0700a0e1
@@ -66,14 +66,14 @@ Math_020A8260::
 	str      r1, [sp, #4]             ; 020A8334 04108de5
 .loc_020A8338:
 	mov      r0, r6                   ; 020A8338 0600a0e1
-	bl       Sub_020791F4             ; 020A833C ac43ffeb
+	bl       RandRange                ; 020A833C ac43ffeb
 	add      r0, r0, #0x50            ; 020A8340 500080e2
 	mov      r1, r5                   ; 020A8344 0510a0e1
 	lsl      r0, r0, #0xc             ; 020A8348 0006a0e1
 	bl       Math_020011E8            ; 020A834C a563fdeb
 	mov      r4, r0                   ; 020A8350 0040a0e1
 	mov      r0, r6                   ; 020A8354 0600a0e1
-	bl       Sub_020791F4             ; 020A8358 a543ffeb
+	bl       RandRange                ; 020A8358 a543ffeb
 	add      r0, r0, #0x50            ; 020A835C 500080e2
 	lsl      r0, r0, #0xc             ; 020A8360 0006a0e1
 	mov      r1, r5                   ; 020A8364 0510a0e1

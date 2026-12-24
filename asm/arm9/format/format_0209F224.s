@@ -1237,7 +1237,7 @@ ScriptSub_0209FCFC::
 Sub_020A019C::
 ; General logic (not yet identified)
 ; arm at 0x020A019C, 0x100 bytes
-; calls: ScriptGetContext, Sub_020A50E0, Thunk_020A50AC, Sub_020791F4, Sub_0207FB50, Sub_020A4898, ObjSetPosition
+; calls: ScriptGetContext, Sub_020A50E0, Thunk_020A50AC, RandRange, Sub_0207FB50, Sub_020A4898, ObjSetPosition
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020A019C f8402de9
@@ -1278,7 +1278,7 @@ Sub_020A019C::
 	ldrsh    r0, [r0, #0x3c]          ; 020A0218 fc03d0e1
 	lsl      r0, r0, #0x11            ; 020A021C 8008a0e1
 	lsr      r0, r0, #0x10            ; 020A0220 2008a0e1
-	bl       Sub_020791F4             ; 020A0224 f263ffeb
+	bl       RandRange                ; 020A0224 f263ffeb
 	ldr      r1, [r4, #0xb8]          ; 020A0228 b81094e5
 	ldrsh    r1, [r1, #0x3c]          ; 020A022C fc13d1e1
 	sub      r7, r0, r1               ; 020A0230 017040e0
@@ -1388,10 +1388,12 @@ ScriptOp150::
 	pop      {r3, pc}                 ; 020A035C 0880bde8
 
 
-ScriptOp096SpawnTask::
-; General logic (not yet identified)
+ScriptOp096EncounterStart::
+; Script op 96: builds the wild party for the current map with
+; encounter_build_wild_party when none exists, then starts the encounter task
+; (task function 0x020A052C: transition effect, then the battle).
 ; arm at 0x020A0360, 0xB0 bytes
-; calls: ScriptGetContext, ObjDestroy, ScriptSub_020A0410, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
+; calls: ScriptGetContext, ObjDestroy, EncounterBuildWildParty, TaskCreate, Sub_0209CB28, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A0360 38402de9
@@ -1410,7 +1412,7 @@ ScriptOp096SpawnTask::
 	cmn      r1, #1                   ; 020A0390 010071e3
 	bne      .loc_020A03A0            ; 020A0394 0100001a
 	ldrsh    r1, [r4, #0xb0]          ; 020A0398 f01bd4e1
-	bl       ScriptSub_020A0410       ; 020A039C 1b0000eb
+	bl       EncounterBuildWildParty  ; 020A039C 1b0000eb
 .loc_020A03A0:
 	ldrh     r1, [r4, #0x18]          ; 020A03A0 b811d4e1
 	; func pointer
@@ -1447,26 +1449,31 @@ ScriptOp096SpawnTask::
 	.word    0x020A09E8          ; 020A040C
 
 
-ScriptSub_020A0410::
-; General logic (not yet identified)
+EncounterBuildWildParty::
+; encounter_build_wild_party(battle_struct, map_id): builds a random wild
+; battle.  Group size is 1, or the map record's word 14 when rand_range(100)
+; >= word 15.  For each enemy it picks an encounter record
+; (stage_encounter_pick), stores its enemy id at battle_struct+0xC+2i, rolls
+; its drop with drop_row_roll into +0x2A+2i, and shuffles the formation slots
+; into the bytes at +0x1C.  The battle_struct is the global at 0x022328F0+0xC.
 ; arm at 0x020A0410, 0x50 bytes
-; calls: Sub_020B32F8, ScriptSub_020B37A0, ScriptSub_020B33B4, Sub_020B3390, Sub_020791F4
+; calls: StageDataOpen, DropTableOpen, StageEncountersLoad, StageMapRecordGet, RandRange
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020A0410 f0432de9
 	sub      sp, sp, #0x14            ; 020A0414 14d04de2
 	mov      sb, r0                   ; 020A0418 0090a0e1
 	mov      r4, r1                   ; 020A041C 0140a0e1
-	bl       Sub_020B32F8             ; 020A0420 b44b00eb
-	bl       ScriptSub_020B37A0       ; 020A0424 dd4c00eb
+	bl       StageDataOpen            ; 020A0420 b44b00eb
+	bl       DropTableOpen            ; 020A0424 dd4c00eb
 	ldrsh    r0, [sb, #0x28]          ; 020A0428 f802d9e1
-	bl       ScriptSub_020B33B4       ; 020A042C e04b00eb
+	bl       StageEncountersLoad      ; 020A042C e04b00eb
 	mov      r6, r0                   ; 020A0430 0060a0e1
 	mov      r0, r4                   ; 020A0434 0400a0e1
-	bl       Sub_020B3390             ; 020A0438 d44b00eb
+	bl       StageMapRecordGet        ; 020A0438 d44b00eb
 	mov      r4, r0                   ; 020A043C 0040a0e1
 	mov      r0, #0x64                ; 020A0440 6400a0e3
-	bl       Sub_020791F4             ; 020A0444 6a63ffeb
+	bl       RandRange                ; 020A0444 6a63ffeb
 	ldr      r1, [r4, #0x3c]          ; 020A0448 3c1094e5
 	mov      r8, #1                   ; 020A044C 0180a0e3
 	cmp      r0, r1                   ; 020A0450 010050e1
@@ -1493,11 +1500,11 @@ Sub_020A0460::
 Sub_020A047C::
 ; General logic (not yet identified)
 ; arm at 0x020A047C, 0x54 bytes
-; calls: Sub_020791F4, Sub_020A047C, Sub_020A0518
+; calls: RandRange, Sub_020A047C, Sub_020A0518
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r5                   ; 020A047C 0500a0e1
-	bl       Sub_020791F4             ; 020A0480 5b63ffeb
+	bl       RandRange                ; 020A0480 5b63ffeb
 	cmp      r0, r7                   ; 020A0484 070050e1
 	beq      .loc_020A04B4            ; 020A0488 0900000a
 	ldr      r2, [r4, r0, lsl #2]     ; 020A048C 002194e7
@@ -1523,19 +1530,19 @@ Sub_020A047C::
 Sub_020A04D0::
 ; General logic (not yet identified)
 ; arm at 0x020A04D0, 0x48 bytes
-; calls: Sub_020B3450, Sub_020B36B8, Sub_020B3864, Sub_020A04D0
+; calls: StageEncounterPick, StageEncounterGet, DropRowRoll, Sub_020A04D0
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 020A04D0 0600a0e1
-	bl       Sub_020B3450             ; 020A04D4 dd4b00eb
+	bl       StageEncounterPick       ; 020A04D4 dd4b00eb
 	mov      r1, r0                   ; 020A04D8 0010a0e1
 	mov      r0, r6                   ; 020A04DC 0600a0e1
-	bl       Sub_020B36B8             ; 020A04E0 744c00eb
+	bl       StageEncounterGet        ; 020A04E0 744c00eb
 	ldr      r2, [r0]                 ; 020A04E4 002090e5
 	add      r1, sb, r4, lsl #1       ; 020A04E8 841089e0
 	strh     r2, [r1, #0xc]           ; 020A04EC bc20c1e1
 	ldr      r0, [r0, #0x18]          ; 020A04F0 180090e5
-	bl       Sub_020B3864             ; 020A04F4 da4c00eb
+	bl       DropRowRoll              ; 020A04F4 da4c00eb
 	add      r3, sb, r4, lsl #1       ; 020A04F8 843089e0
 	ldr      r2, [r5, r4, lsl #2]     ; 020A04FC 042195e7
 	add      r1, sb, r4               ; 020A0500 041089e0
@@ -1549,12 +1556,12 @@ Sub_020A04D0::
 Sub_020A0518::
 ; General logic (not yet identified)
 ; arm at 0x020A0518, 0x14 bytes
-; calls: Sub_020B3578, Sub_020B37E0, Sub_020B3338
+; calls: StageEncountersFree, DropTableClose, StageDataClose
 ; called from 1 known site(s)
 	.arm
-	bl       Sub_020B3578             ; 020A0518 164c00eb
-	bl       Sub_020B37E0             ; 020A051C af4c00eb
-	bl       Sub_020B3338             ; 020A0520 844b00eb
+	bl       StageEncountersFree      ; 020A0518 164c00eb
+	bl       DropTableClose           ; 020A051C af4c00eb
+	bl       StageDataClose           ; 020A0520 844b00eb
 	add      sp, sp, #0x14            ; 020A0524 14d08de2
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 020A0528 f083bde8
 
@@ -1936,8 +1943,10 @@ Sub_020A09A4::
 	lsls     r3, r4, #8               ; 020A0A02 2302
 
 
-Sub_020A0A04::
-; General logic (not yet identified)
+EncounterStructInit::
+; Clears the 0x34-byte encounter/battle struct (enemy ids and drops = 0xFFFF)
+; and fills the stage id (+0x28), the map record's words 4 and 7 (+0x24,
+; +0x26) and a default value for +0x26 chosen at random when it is -1.
 ; thumb at 0x020A0A04, 0x158 bytes
 ; called from 2 known site(s)
 	.thumb
@@ -2188,7 +2197,7 @@ Sub_020A0CC8::
 Sub_020A0CE4::
 ; General logic (not yet identified)
 ; arm at 0x020A0CE4, 0x1C bytes
-; calls: ScriptGetContext, Sub_020A0A04
+; calls: ScriptGetContext, EncounterStructInit
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020A0CE4 08402de9
@@ -2196,7 +2205,7 @@ Sub_020A0CE4::
 	mov      r1, r0                   ; 020A0CEC 0010a0e1
 	ldrsh    r0, [r1, #0xb0]          ; 020A0CF0 f00bd1e1
 	ldrsh    r1, [r1, #0xc4]          ; 020A0CF4 f41cd1e1
-	bl       Sub_020A0A04             ; 020A0CF8 41ffffeb
+	bl       EncounterStructInit      ; 020A0CF8 41ffffeb
 	pop      {r3, pc}                 ; 020A0CFC 0880bde8
 
 
@@ -2227,10 +2236,13 @@ ScriptOp098::
 	pop      {r3, pc}                 ; 020A0D28 0880bde8
 
 
-ScriptOp099FlagBranch::
-; General logic (not yet identified)
+ScriptOp099StageTrigger::
+; Script op 99 (stage id or -1, arg): picks the stage (from the map's default
+; stage when -1), checks the map record's flag conditions and, when they pass,
+; starts the event given by the stage table header words.  Previously mis-
+; named flag_branch.
 ; arm at 0x020A0D2C, 0xF4 bytes
-; calls: ScriptGetContext, ScriptReadArg, Sub_0208AA18, ScriptSub_020B3420, Sub_020B32F8, Sub_020B3390, ScriptSub_020B33B4, EventFlagTest ...
+; calls: ScriptGetContext, ScriptReadArg, Sub_0208AA18, StageMapDefaultStage, StageDataOpen, StageMapRecordGet, StageEncountersLoad, EventFlagTest ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020A0D2C f0412de9
@@ -2250,19 +2262,19 @@ ScriptOp099FlagBranch::
 	strhne   r5, [r6, #0xc4]          ; 020A0D64 b45cc611
 	bne      .loc_020A0D78            ; 020A0D68 0200001a
 	ldrsh    r0, [r6, #0xb0]          ; 020A0D6C f00bd6e1
-	bl       ScriptSub_020B3420       ; 020A0D70 aa4900eb
+	bl       StageMapDefaultStage     ; 020A0D70 aa4900eb
 	strh     r0, [r6, #0xc4]          ; 020A0D74 b40cc6e1
 .loc_020A0D78:
 	ldrsh    r0, [r6, #0xc4]          ; 020A0D78 f40cd6e1
 	cmn      r0, #1                   ; 020A0D7C 010070e3
 	popeq    {r4, r5, r6, r7, r8, pc} ; 020A0D80 f081bd08
 	mov      r7, #0                   ; 020A0D84 0070a0e3
-	bl       Sub_020B32F8             ; 020A0D88 5a4900eb
+	bl       StageDataOpen            ; 020A0D88 5a4900eb
 	ldrsh    r0, [r6, #0xb0]          ; 020A0D8C f00bd6e1
-	bl       Sub_020B3390             ; 020A0D90 7e4900eb
+	bl       StageMapRecordGet        ; 020A0D90 7e4900eb
 	mov      r5, r0                   ; 020A0D94 0050a0e1
 	ldrsh    r0, [r6, #0xc4]          ; 020A0D98 f40cd6e1
-	bl       ScriptSub_020B33B4       ; 020A0D9C 844900eb
+	bl       StageEncountersLoad      ; 020A0D9C 844900eb
 	ldr      r1, [r5, #0x20]          ; 020A0DA0 201095e5
 	mov      r6, r0                   ; 020A0DA4 0060a0e1
 	tst      r1, #1                   ; 020A0DA8 010011e3
@@ -2302,11 +2314,11 @@ ScriptOp099FlagBranch::
 ScriptSub_020A0E20::
 ; General logic (not yet identified)
 ; arm at 0x020A0E20, 0xC bytes
-; calls: Sub_020B3578, Sub_020B3338
+; calls: StageEncountersFree, StageDataClose
 ; called from 1 known site(s)
 	.arm
-	bl       Sub_020B3578             ; 020A0E20 d44900eb
-	bl       Sub_020B3338             ; 020A0E24 434900eb
+	bl       StageEncountersFree      ; 020A0E20 d44900eb
+	bl       StageDataClose           ; 020A0E24 434900eb
 	pop      {r4, r5, r6, r7, r8, pc} ; 020A0E28 f081bde8
 
 

@@ -2608,7 +2608,7 @@ Sub_022578B0::
 	add      r3, sp, #0x1c            ; 022578D8 1c308de2
 	bl       Sub_02256F70             ; 022578DC a3fdffeb
 	mov      r0, #2                   ; 022578E0 0200a0e3
-	bl       Sub_020791F4             ; 022578E4 4286f8eb
+	bl       RandRange                ; 022578E4 4286f8eb
 	str      r0, [sp]                 ; 022578E8 00008de5
 	ldr      r0, [sp, #0x18]          ; 022578EC 18009de5
 	mov      r3, #8                   ; 022578F0 0830a0e3
@@ -3668,14 +3668,14 @@ Sub_02258320::
 	mov      r1, r8                   ; 0225857C 0810a0e1
 	bl       Sub_02256F70             ; 02258580 7afaffeb
 	mov      r0, #2                   ; 02258584 0200a0e3
-	bl       Sub_020791F4             ; 02258588 1983f8eb
+	bl       RandRange                ; 02258588 1983f8eb
 	ldr      r1, [r4]                 ; 0225858C 001094e5
 	mov      r8, r0                   ; 02258590 0080a0e1
 	tst      r1, #0x1c                ; 02258594 1c0011e3
 	movne    sb, #0                   ; 02258598 0090a013
 	mov      r0, #2                   ; 0225859C 0200a0e3
 	moveq    sb, #4                   ; 022585A0 0490a003
-	bl       Sub_020791F4             ; 022585A4 1283f8eb
+	bl       RandRange                ; 022585A4 1283f8eb
 	add      r0, r0, #1               ; 022585A8 010080e2
 	stm      sp, {r0, r8, sb}         ; 022585AC 01038de8
 	ldr      r1, [sp, #0x10]          ; 022585B0 10109de5
@@ -4271,7 +4271,7 @@ Sub_02258C88::
 	add      r3, sp, #0x20            ; 02258CAC 20308de2
 	bl       Sub_02256F70             ; 02258CB0 aef8ffeb
 	mov      r0, #2                   ; 02258CB4 0200a0e3
-	bl       Sub_020791F4             ; 02258CB8 4d81f8eb
+	bl       RandRange                ; 02258CB8 4d81f8eb
 	add      r0, r0, #1               ; 02258CBC 010080e2
 	str      r0, [sp]                 ; 02258CC0 00008de5
 	ldr      r0, [sp, #0x18]          ; 02258CC4 18009de5

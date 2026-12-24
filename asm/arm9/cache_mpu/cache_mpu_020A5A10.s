@@ -2106,7 +2106,7 @@ ScriptSub_020A70D8::
 Sub_020A7124::
 ; General logic (not yet identified)
 ; arm at 0x020A7124, 0x2C bytes
-; calls: Sub_020791F4
+; calls: RandRange
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A7124 10402de9
@@ -2117,7 +2117,7 @@ Sub_020A7124::
 	str      r0, [r4, #8]             ; 020A7138 080084e5
 	popeq    {r4, pc}                 ; 020A713C 1080bd08
 	mov      r0, #0x12c               ; 020A7140 4b0fa0e3
-	bl       Sub_020791F4             ; 020A7144 2a48ffeb
+	bl       RandRange                ; 020A7144 2a48ffeb
 	str      r0, [r4, #0x84]          ; 020A7148 840084e5
 	pop      {r4, pc}                 ; 020A714C 1080bde8
 

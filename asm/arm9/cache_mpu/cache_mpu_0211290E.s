@@ -1542,12 +1542,12 @@ Sub_02113A90::
 Sub_02113AF4::
 ; General logic (not yet identified)
 ; arm at 0x02113AF4, 0x7C bytes
-; calls: Sub_020791F4, Sub_02113AF4
+; calls: RandRange, Sub_02113AF4
 ; called from 1 known site(s)
 	.arm
 	lsl      r0, r0, #0x10            ; 02113AF4 0008a0e1
 	lsr      r0, r0, #0x10            ; 02113AF8 2008a0e1
-	bl       Sub_020791F4             ; 02113AFC bc95fdeb
+	bl       RandRange                ; 02113AFC bc95fdeb
 	cmp      r0, r4                   ; 02113B00 040050e1
 	beq      .loc_02113B5C            ; 02113B04 1400000a
 	ldr      r2, [r5, #0x88]          ; 02113B08 882095e5
@@ -1693,14 +1693,14 @@ Sub_02113C88::
 Sub_02113CBC::
 ; General logic (not yet identified)
 ; arm at 0x02113CBC, 0x24 bytes
-; calls: Sub_02113CE0, Sub_020791F4
+; calls: Sub_02113CE0, RandRange
 ; called from 1 known site(s)
 	.arm
 	cmp      r8, #0                   ; 02113CBC 000058e3
 	ble      Sub_02113CE0             ; 02113CC0 060000da
 	lsl      r0, r8, #0x10            ; 02113CC4 0808a0e1
 	lsr      r0, r0, #0x10            ; 02113CC8 2008a0e1
-	bl       Sub_020791F4             ; 02113CCC 4895fdeb
+	bl       RandRange                ; 02113CCC 4895fdeb
 	add      r1, sp, #0               ; 02113CD0 00108de2
 	lsl      r0, r0, #1               ; 02113CD4 8000a0e1
 	ldrsh    r5, [r1, r0]             ; 02113CD8 f05091e1
@@ -1710,12 +1710,12 @@ Sub_02113CBC::
 Sub_02113CE0::
 ; General logic (not yet identified)
 ; arm at 0x02113CE0, 0x14 bytes
-; calls: Sub_020791F4
+; calls: RandRange
 ; called from 1 known site(s)
 	.arm
 	lsl      r0, r6, #0x10            ; 02113CE0 0608a0e1
 	lsr      r0, r0, #0x10            ; 02113CE4 2008a0e1
-	bl       Sub_020791F4             ; 02113CE8 4195fdeb
+	bl       RandRange                ; 02113CE8 4195fdeb
 	lsl      r0, r0, #0x10            ; 02113CEC 0008a0e1
 	asr      r5, r0, #0x10            ; 02113CF0 4058a0e1
 

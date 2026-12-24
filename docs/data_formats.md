@@ -27,8 +27,8 @@ PAK archives to `extracted/pak/<name>/NNNN.<ext>` (git-ignored).
 | `MAP_COLL.PAK` | 212 | Map collision data (raw) |
 | `MAP_INFO.PAK` | 213 | Map object/exit info, magic `IPAM` ("MAPI") |
 | `SCRIPT_DATA_ROM.PAK` | 351 | Event scripts, magic `daeh` ("head") |
-| `STAGE_DATA.PAK` | 115 | Stage tables (raw u32 arrays) |
-| `BPLAYER.BIN` | 506 | Player battle data (raw, same PAK layout) |
+| `STAGE_DATA.PAK` | 115 | Map records, drop rows and per-stage wild encounter tables, see `encounters.md` |
+| `BPLAYER.BIN` | 506 | Battle arena layouts (inferred): u32 count, 7 zero words, then count (x,y) u32 pairs; not tamer teams; no code reference found |
 | `BTLEFFPK.PAK` | 224 | Battle effects; entries are `FRMD` blocks or `NARC` archives |
 | `P2D_DATA.PAK` | 749 | 2D data blocks |
 | `FONT_NFTR.PAK` | 8 | Fonts (NFTR) |

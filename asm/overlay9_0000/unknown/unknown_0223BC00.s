@@ -1828,7 +1828,7 @@ Sub_0223D340::
 	mul      r0, r4, r0               ; 0223D368 940000e0
 	lsl      r0, r0, #0x10            ; 0223D36C 0008a0e1
 	lsr      r0, r0, #0x10            ; 0223D370 2008a0e1
-	bl       Sub_020791F4             ; 0223D374 9eeff8eb
+	bl       RandRange                ; 0223D374 9eeff8eb
 	ldr      r2, [pc, #0x38]          ; 0223D378 38209fe5
 	lsr      r1, r0, #0x1f            ; 0223D37C a01fa0e1
 	smull    r0, r3, r2, r0           ; 0223D380 9200c3e0
@@ -2156,7 +2156,7 @@ Ov0Sub_0223D79C::
 	ldr      r4, [pc, #0x54]          ; 0223D7E8 54409fe5
 	add      r5, r5, r0               ; 0223D7EC 005085e0
 	mov      r0, r4                   ; 0223D7F0 0400a0e1
-	bl       Sub_020791F4             ; 0223D7F4 7eeef8eb
+	bl       RandRange                ; 0223D7F4 7eeef8eb
 	mov      r1, #0xba                ; 0223D7F8 ba10a0e3
 	add      r0, r0, #0x328           ; 0223D7FC ca0f80e2
 	mul      r1, r5, r1               ; 0223D800 950101e0
@@ -2496,7 +2496,7 @@ Sub_0223DB48::
 	bl       SpeciesGetInfo           ; 0223DB50 20bbf9eb
 	mov      r4, r0                   ; 0223DB54 0040a0e1
 	ldr      r0, [pc, #0x64]          ; 0223DB58 64009fe5
-	bl       Sub_020791F4             ; 0223DB5C a4edf8eb
+	bl       RandRange                ; 0223DB5C a4edf8eb
 	ldr      r2, [pc, #0x60]          ; 0223DB60 60209fe5
 	ldr      ip, [r4]                 ; 0223DB64 00c094e5
 	smull    r1, r3, r2, r0           ; 0223DB68 9210c3e0
@@ -4422,7 +4422,7 @@ Sub_0223F340::
 	blo      Sub_0223F340             ; 0223F368 f4ffff3a
 	lsl      r0, ip, #0x10            ; 0223F36C 0c08a0e1
 	lsr      r0, r0, #0x10            ; 0223F370 2008a0e1
-	bl       Sub_020791F4             ; 0223F374 9ee7f8eb
+	bl       RandRange                ; 0223F374 9ee7f8eb
 	add      r1, sp, #0               ; 0223F378 00108de2
 	ldrsb    r0, [r1, r0]             ; 0223F37C d00091e1
 	add      sp, sp, #0x18            ; 0223F380 18d08de2

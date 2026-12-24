@@ -7549,7 +7549,7 @@ Sub_02249524::
 	mov      r0, #0x88                ; 02249544 8800a0e3
 	bl       EventFlagClear           ; 02249548 d38ef9eb
 	mov      r0, #0x64                ; 0224954C 6400a0e3
-	bl       Sub_020791F4             ; 02249550 27bff8eb
+	bl       RandRange                ; 02249550 27bff8eb
 	ldrsb    r1, [r4, #0x3a]          ; 02249554 da13d4e1
 	cmp      r1, #0x22                ; 02249558 220051e3
 	movlt    r2, #0                   ; 0224955C 0020a0b3
@@ -8257,7 +8257,7 @@ Sub_02249DA0::
 	cmp      r6, #4                   ; 02249DD0 040056e3
 	blt      Sub_02249DA0             ; 02249DD4 f1ffffba
 	mov      r0, #0x64                ; 02249DD8 6400a0e3
-	bl       Sub_020791F4             ; 02249DDC 04bdf8eb
+	bl       RandRange                ; 02249DDC 04bdf8eb
 	add      r2, r5, r0               ; 02249DE0 002085e0
 	cmp      r2, #0x63                ; 02249DE4 630052e3
 	movgt    r2, #0x63                ; 02249DE8 6320a0c3

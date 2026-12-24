@@ -48,3 +48,24 @@
 020CA964 ui_obj_set_flag2(handle_ptr, clear, ...): sets or clears flag 2 on the object a UI handle refers to (the handle holds -1 when empty).
 02089218 Frees the buffer at +0x40 of a graphics resource, releases its slot and decrements the live-resource counter.
 0209CB10 Clears bit 4 (0x10) of the script context flags at +0x20.  Called after a wait op rewinds the pc.
+
+# ---- wild encounter system (STAGE_DATA.PAK), see tools/encounters.py ----
+020791F4 rand_range(n): advances the global LCG (seed = seed*7+5) and returns (seed>>16) % n (n==0 is treated as 1).
+020B32F8 Reference-counted load of STAGE_DATA.PAK entry 0 (265 map records of 0x40 bytes) into the global at 0x0223A7D0+0x10.  Pair with stage_data_close.
+020B3338 Drops one reference to the map-record table and frees it when the count reaches zero.
+020B37A0 Reference-counted load of STAGE_DATA.PAK entry 1 (247 drop rows x 0x30 bytes) into 0x0223A7D0+4.  Pair with drop_table_close.
+020B37E0 Drops one reference to the drop table and frees it at zero.
+020B33B4 stage_encounters_load(stage_id): reads STAGE_DATA.PAK entry stage_id+2 (header h0,h1,count,16 then count x 0x1C-byte encounter records) into a fresh heap block, which is also stored at 0x0223A7D0+0xC, and returns it.
+020B3578 Frees the encounter table loaded by stage_encounters_load.
+020B3390 stage_map_record_get(map_id): returns the 0x40-byte record for a map from the STAGE_DATA entry-0 table, or 0 when the map has none.
+020B35BC Linear search of the 0x109 (265) map records for one whose first word equals map_id.  Returns the index or -1.
+020B3420 Returns the default encounter stage id (map record word 3) when map record flag 0x10 is set, otherwise -1.
+020B3450 Weighted random pick of one encounter record from a loaded stage table.  Only records accepted by stage_encounter_is_eligible take part; the weight is record word 5.  Returns the record index or -1.
+020B36B8 stage_encounter_get(table, index): returns the address of the 0x1C-byte encounter record, or 0 when out of range.
+020B36E4 True when the four event-flag conditions of an encounter record (words 1-4) all hold: -1 = no condition, n > 0 = flag n must be set, n < 0 = flag -n must be clear.
+020B3838 drop_row_get(row): returns the 0x30-byte drop row (6 pairs of chance-per-mille and item id) or 0 when row >= 0xF7.
+020B3864 drop_row_roll(row): rolls rand_range(1000) against the cumulative chances of the row's 6 entries and returns the item id of the entry that hits, or -1.
+020A0410 encounter_build_wild_party(battle_struct, map_id): builds a random wild battle.  Group size is 1, or the map record's word 14 when rand_range(100) >= word 15.  For each enemy it picks an encounter record (stage_encounter_pick), stores its enemy id at battle_struct+0xC+2i, rolls its drop with drop_row_roll into +0x2A+2i, and shuffles the formation slots into the bytes at +0x1C.  The battle_struct is the global at 0x022328F0+0xC.
+020A0A04 Clears the 0x34-byte encounter/battle struct (enemy ids and drops = 0xFFFF) and fills the stage id (+0x28), the map record's words 4 and 7 (+0x24, +0x26) and a default value for +0x26 chosen at random when it is -1.
+020A0360 Script op 96: builds the wild party for the current map with encounter_build_wild_party when none exists, then starts the encounter task (task function 0x020A052C: transition effect, then the battle).
+020A0D2C Script op 99 (stage id or -1, arg): picks the stage (from the map's default stage when -1), checks the map record's flag conditions and, when they pass, starts the event given by the stage table header words.  Previously mis-named flag_branch.
