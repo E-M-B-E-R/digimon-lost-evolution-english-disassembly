@@ -28,6 +28,7 @@ from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
 import species_data  # noqa: E402
+import enemy_data  # noqa: E402
 
 INSN = re.compile(r"^\s+(\S+)(?:\s+(.*?))?\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
 LABEL = re.compile(r"^(\.?[A-Za-z_][\w.]*)::?$")
@@ -131,6 +132,8 @@ def main(rom_path, out_path, asm_dir="asm"):
         changed.append("data/encounters.txt")
     if gifts.apply(rom):
         changed.append("data/gifts.txt")
+    if enemy_data.apply(rom):
+        changed.append("data/enemies.txt")
     if species_data.apply(rom):
         changed.append("data/species.txt")
     rom.finish(out_path)

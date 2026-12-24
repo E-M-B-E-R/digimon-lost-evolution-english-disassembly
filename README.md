@@ -59,11 +59,13 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 `tools/build_asm.py`. ARM7 is not rebuilt from asm yet.
 
 ### Editable data
-`make build` also applies three text files:
+`make build` also applies four text files:
 - `data/encounters.txt` (`tools/data_text.py export`): map records, drop rows and wild-encounter
   tables of `STAGE_DATA.PAK`. Changing an enemy id changes which Digimon appear (`docs/encounters.md`).
 - `data/gifts.txt` (`tools/gifts.py export`): every `give_digimon`/`scan_rate_set` in the event
   scripts (starters, partners, farm friends) with its species and level operands.
+- `data/enemies.txt` (`tools/enemy_data.py export`): the 582 enemy records (species, level, HP, stats,
+  skills, Bits/EXP rewards) that wild enemy ids point to (`docs/enemies.md`).
 - `data/species.txt` (`tools/species_data.py export`): the 376 species stat records (base stats, stage,
   growth class, skill) from ARM9 `0x021325EC`; the species each record belongs to is in the comment.
 
@@ -79,8 +81,8 @@ routines go into the zero-filled ranges of `src/freespace.txt`.
 ## Notes / next steps
 Next steps for ROM hacking:
 1. Free-space ranges passed a marker test in melonDS; keep re-checking as more code is added.
-2. Extract and verify more functions (`EncounterStructInit` failed; battle/enemy-unit code is untraced).
-3. Find tamer teams and the enemy-id to battle-unit code (overlays 0/2).
+2. Extract and verify more functions (`EncounterStructInit` failed; the battle code in overlay 2 is mostly untouched).
+3. Find tamer teams (the enemy-id to battle-unit path is traced in `docs/enemies.md`).
 4. More text data exports (skills, items, tamer teams once found).
 5. Automatic relocation of `bl`/literal pools so more functions can grow safely.
 

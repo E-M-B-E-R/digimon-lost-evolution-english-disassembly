@@ -25,11 +25,11 @@ See the header of `tools/encounters.py`.  Summary:
   (early-game and later-game enemies for the same stage).
 
 ## What this means for randomizing
-* **Wild Digimon:** change the enemy id (record word 0) of the stage tables.  Ids 1-427 are script species ids
-  (names via `tools/species_table.py`; 1-53 are eggs, 147+ the wild Digimon).  Ids 428-573 are not in the
-  species table and are gated by high flags (e.g. 2975): treat them as special/boss enemies and leave them alone.
-* The enemy's stats and level come from code not yet traced (the consumer is in overlay 0/2 after the call to
-  `0x02254E6C`), so a species swap should keep similar-stage Digimon until that is understood.
+* **Wild Digimon:** change the enemy id (record word 0) of the stage tables.  Enemy ids are **not**
+  species ids: they index the enemy record table (`docs/enemies.md`, `data/enemies.txt`), whose word 0 is the species.
+  Ids 428+ are gated by high flags (e.g. 2975): treat them as special/boss enemies and leave them alone.
+* The enemy's species, level, stats and rewards come from its record in `data/enemies.txt`; changing only the
+  enemy id in an encounter table picks a different record, changing the record's species changes every use of it.
 
 ## Corrections to earlier assumptions
 * `BPLAYER.BIN` is **not** tamer teams.  Its entries are a count followed by (x,y) pairs, which look like
