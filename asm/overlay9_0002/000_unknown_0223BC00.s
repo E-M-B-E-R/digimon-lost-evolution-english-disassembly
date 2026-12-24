@@ -4341,7 +4341,7 @@ sub_0223F32C:
     bl       memcpy_022442BC          @ 0223F378 cf1300eb
     bl       sub_02246F2C             @ 0223F37C ea1e00eb
     bl       sub_0223F84C             @ 0223F380 310100eb
-    bl       sub_02240E24             @ 0223F384 a60600eb
+    bl       battle_result_screen     @ 0223F384 a60600eb
     bl       sub_0224F9B8             @ 0223F388 8a4100eb
     bl       sub_0223C800             @ 0223F38C 1bf5ffeb
     bl       sub_0225EBF8             @ 0223F390 187e00eb
@@ -5464,11 +5464,11 @@ sub_022401F8:
     .word    0x0225F900          @ 02240210
 
 @ ======================================================================
-@ sub_02240214  [arm]  addr=0x02240214 size=0x10  category=unknown
+@ battle_calc_reward  [arm]  addr=0x02240214 size=0x10  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 2 known site(s)
 @ ======================================================================
-sub_02240214:
+battle_calc_reward:
     .arm
     push     {r4, lr}                 @ 02240214 10402de9
     mov      r4, #0                   @ 02240218 0040a0e3
@@ -5552,12 +5552,12 @@ loc_022402F0:
     .word    0x0225FB18          @ 02240300
 
 @ ======================================================================
-@ sub_02240304  [arm]  addr=0x02240304 size=0x68  category=unknown
+@ battle_result_setup  [arm]  addr=0x02240304 size=0x68  category=unknown
 @   - Contains a loop
-@   - Calls: sub_02240214
+@   - Calls: battle_calc_reward
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_02240304:
+battle_result_setup:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, lr} @ 02240304 f0472de9
     sub      sp, sp, #8               @ 02240308 08d04de2
@@ -5581,7 +5581,7 @@ loc_0224031C:
     mov      r2, #0x1c8               @ 0224034C 722fa0e3
     bl       mi_cpu_fill8             @ 02240350 0c1ff7eb
     mov      r0, r5                   @ 02240354 0500a0e1
-    bl       sub_02240214             @ 02240358 adffffeb
+    bl       battle_calc_reward       @ 02240358 adffffeb
     ldr      r1, [r6]                 @ 0224035C 001096e5
     mvn      r7, #0                   @ 02240360 0070e0e3
     str      r0, [r1, #0xf00]         @ 02240364 000f81e5
@@ -6454,12 +6454,12 @@ sub_02240E04:
     .word    0x55555556          @ 02240E20
 
 @ ======================================================================
-@ sub_02240E24  [arm]  addr=0x02240E24 size=0x20C  category=unknown
+@ battle_result_screen  [arm]  addr=0x02240E24 size=0x20C  category=unknown
 @   - Contains a loop
-@   - Calls: sub_02240304
+@   - Calls: battle_result_setup
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_02240E24:
+battle_result_screen:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 02240E24 f84f2de9
     sub      sp, sp, #0x1d8           @ 02240E28 76df4de2
@@ -6486,7 +6486,7 @@ loc_02240E40:
     popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02240E78 f88fbd08
     cmp      r0, #1                   @ 02240E7C 010050e3
     bne      loc_02241778             @ 02240E80 3c02001a
-    bl       sub_02240304             @ 02240E84 1efdffeb
+    bl       battle_result_setup      @ 02240E84 1efdffeb
     mov      r7, #0xee                @ 02240E88 ee70a0e3
     mov      r0, r7                   @ 02240E8C 0700a0e1
     bl       thunk_02088128           @ 02240E90 a41cf9eb
@@ -6822,7 +6822,7 @@ loc_02241270:
 @ ======================================================================
 @ sub_0224132C  [arm]  addr=0x0224132C size=0x114  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0224116C, sub_02240214
+@   - Calls: sub_0224116C, battle_calc_reward
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0224132C:
@@ -6842,7 +6842,7 @@ loc_02241334:
     mov      r2, #0x14                @ 02241358 1420a0e3
     bl       mi_cpu_fill8             @ 0224135C 091bf7eb
     mov      r0, sb                   @ 02241360 0900a0e1
-    bl       sub_02240214             @ 02241364 aafbffeb
+    bl       battle_calc_reward       @ 02241364 aafbffeb
     mov      r5, #8                   @ 02241368 0850a0e3
     mov      r7, #0x18                @ 0224136C 1870a0e3
     mov      r2, r5                   @ 02241370 0520a0e1
@@ -6864,7 +6864,7 @@ loc_02241334:
     add      r0, sl, #0xc00           @ 022413B0 030b8ae2
     bl       sub_020892A4             @ 022413B4 ba1ff9eb
     mov      r0, #1                   @ 022413B8 0100a0e3
-    bl       sub_02240214             @ 022413BC 94fbffeb
+    bl       battle_calc_reward       @ 022413BC 94fbffeb
     mov      sl, r0                   @ 022413C0 00a0a0e1
     mov      r2, #0x14                @ 022413C4 1420a0e3
     mov      r0, r8                   @ 022413C8 0800a0e1

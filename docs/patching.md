@@ -41,6 +41,11 @@ Encoders exist for species, stage and messages so patches can edit by field and 
 - Save-data struct pointer lives in a global read by `get_player_name_ptr`; Bits are a `u32` at save+0x414
   (add function ARM9 `0x020AD83C`, cap 999,999), Tamer Points a `u32` at save+0x418 (`0x020AD8E8`).
   Script ops 122/123 add to them; the quest reward routine `0x020D627C` pays both.
-- `patches/10_double_bits.py` (enabled) rewrites `0x020AD83C` in place to double positive amounts.
-- Equipment shows "EXP Bonus +N%" / "Bit Bonus +N%" text (MESPAK04 page 26), so battle rewards apply
-  percentage bonuses in code that has not been located yet (probably overlay 2, the battle overlay).
+- `patches/10_double_bits.py` (disabled) rewrites `0x020AD83C` in place to double every positive Bits gain,
+  including shop sales and quest rewards.
+- Battle rewards: overlay 2 `battle_calc_reward` (`0x02240214`) sums the per-enemy EXP (+0x20) and Bits
+  (+0x24) of the 0x114-byte battle units, then applies the equipment percent bonuses (effect 0x17 EXP,
+  0x16 Bits).  `battle_result_setup` (`0x02240304`) stores the EXP total and awards it,
+  `battle_result_screen` (`0x02240e24`) shows it and pays the Bits.
+- `patches/20_battle_rewards.py` (enabled) rewrites the tail of `battle_calc_reward`: EXP +2.5% (integer
+  maths, so totals under 40 gain nothing) and Bits x2.  Constants at the top of the file tune both.

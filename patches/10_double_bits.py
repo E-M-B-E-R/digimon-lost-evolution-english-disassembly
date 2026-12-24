@@ -6,6 +6,8 @@ amounts are doubled; negative amounts (purchases, fees) are untouched.
 """
 import armasm
 
+ENABLED = False  # superseded by 20_battle_rewards (this also doubles shop sales and quest rewards)
+
 ADDR = 0x020AD83C
 ORIG = bytes.fromhex(
     "38109fe538209fe5003091e5141493e5000081e0020050e1142483c5030000ca"
