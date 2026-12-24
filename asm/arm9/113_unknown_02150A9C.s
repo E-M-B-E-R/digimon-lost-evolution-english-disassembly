@@ -2559,15 +2559,15 @@ loc_02151004:
     .word    0x02F3025C          @ 02153070
     .word    0x0209D3C4          @ 02153074 | func pointer -> script_op_000_exit
     .word    0x0209D440          @ 02153078 | func pointer -> script_op_001_jump
-    .word    0x0209D458          @ 0215307C | func pointer -> script_op_002
-    .word    0x0209D470          @ 02153080 | func pointer -> script_op_003
-    .word    0x0209D488          @ 02153084 | func pointer -> script_op_004
-    .word    0x0209D4BC          @ 02153088 | func pointer -> script_op_005
-    .word    0x0209D4D4          @ 0215308C | func pointer -> script_op_006
-    .word    0x0209D4F4          @ 02153090 | func pointer -> script_op_007
-    .word    0x0209D524          @ 02153094 | func pointer -> script_op_008
+    .word    0x0209D458          @ 0215307C | func pointer -> script_op_002_branch2
+    .word    0x0209D470          @ 02153080 | func pointer -> script_op_003_branch3
+    .word    0x0209D488          @ 02153084 | func pointer -> script_op_004_branch4
+    .word    0x0209D4BC          @ 02153088 | func pointer -> script_op_005_branch5
+    .word    0x0209D4D4          @ 0215308C | func pointer -> script_op_006_call
+    .word    0x0209D4F4          @ 02153090 | func pointer -> script_op_007_ret
+    .word    0x0209D524          @ 02153094 | func pointer -> script_op_008_spawn
     .word    0x0209D548          @ 02153098 | func pointer -> script_op_009
-    .word    0x0209D56C          @ 0215309C | func pointer -> script_op_010
+    .word    0x0209D56C          @ 0215309C | func pointer -> script_op_010_goto
     .word    0x0209D3EC          @ 021530A0 | func pointer -> script_op_011_wait_frames
     .word    0x0209D584          @ 021530A4 | func pointer -> script_op_012
     .word    0x0209D5B8          @ 021530A8 | func pointer -> script_op_013
@@ -2578,9 +2578,9 @@ loc_02151004:
     .word    0x0209D780          @ 021530BC | func pointer -> script_op_018
     .word    0x0209D7AC          @ 021530C0 | func pointer -> script_op_019
     .word    0x0209D7D0          @ 021530C4 | func pointer -> script_op_020
-    .word    0x0209D80C          @ 021530C8 | func pointer -> script_op_021
-    .word    0x0209D908          @ 021530CC | func pointer -> script_op_022
-    .word    0x0209D974          @ 021530D0 | func pointer -> script_op_023
+    .word    0x0209D80C          @ 021530C8 | func pointer -> script_op_021_if_var_goto
+    .word    0x0209D908          @ 021530CC | func pointer -> script_op_022_spawn_slot
+    .word    0x0209D974          @ 021530D0 | func pointer -> script_op_023_spawn_file_slot
     .word    0x0209D9E8          @ 021530D4 | func pointer -> script_op_024
     .word    0x0209DA08          @ 021530D8 | func pointer -> script_op_025
     .word    0x0209DA28          @ 021530DC | func pointer -> script_op_026
@@ -2602,16 +2602,16 @@ loc_02151004:
     .word    0x0209DCE0          @ 0215311C | func pointer -> script_op_042
     .word    0x0209DD0C          @ 02153120 | func pointer -> script_op_043
     .word    0x0209DD50          @ 02153124 | func pointer -> script_op_044
-    .word    0x0209DD80          @ 02153128 | func pointer -> script_op_045
-    .word    0x0209DD90          @ 0215312C | func pointer -> script_op_046
-    .word    0x0209DDE0          @ 02153130 | func pointer -> script_op_047_flag_test
-    .word    0x0209DE20          @ 02153134 | func pointer -> script_op_048_flag_test
-    .word    0x0209DE7C          @ 02153138 | func pointer -> script_op_049_flag_test
-    .word    0x0209DEE4          @ 0215313C | func pointer -> script_op_050_flag_test
+    .word    0x0209DD80          @ 02153128 | func pointer -> script_op_045_flag_set
+    .word    0x0209DD90          @ 0215312C | func pointer -> script_op_046_flag_clear
+    .word    0x0209DDE0          @ 02153130 | func pointer -> script_op_047_flag_goto
+    .word    0x0209DE20          @ 02153134 | func pointer -> script_op_048_flags_all_goto
+    .word    0x0209DE7C          @ 02153138 | func pointer -> script_op_049_flags_any_goto
+    .word    0x0209DEE4          @ 0215313C | func pointer -> script_op_050
     .word    0x0209E018          @ 02153140 | func pointer -> script_op_051_obj_destroy
-    .word    0x0209E0C4          @ 02153144 | func pointer -> script_op_052_flag_test
-    .word    0x0209E1E4          @ 02153148 | func pointer -> script_op_053_flag_test
-    .word    0x0209E3A8          @ 0215314C | func pointer -> script_op_054_flag_test
+    .word    0x0209E0C4          @ 02153144 | func pointer -> script_op_052
+    .word    0x0209E1E4          @ 02153148 | func pointer -> script_op_053
+    .word    0x0209E3A8          @ 0215314C | func pointer -> script_op_054
     .word    0x0209E60C          @ 02153150 | func pointer -> sub_0209E60C
     .word    0x0209E624          @ 02153154 | func pointer -> script_op_056
     .word    0x0209E5C0          @ 02153158 | func pointer -> script_op_057
@@ -2626,7 +2626,7 @@ loc_02151004:
     .word    0x0209EAD0          @ 0215317C | func pointer -> script_op_066_obj_flags_set
     .word    0x0209EAF8          @ 02153180 | func pointer -> script_op_067_obj_flags_clear
     .word    0x0209EB64          @ 02153184 | func pointer -> script_op_068_draw
-    .word    0x0209ECE4          @ 02153188 | func pointer -> script_op_069_flag_test
+    .word    0x0209ECE4          @ 02153188 | func pointer -> script_op_069
     .word    0x0209ED88          @ 0215318C | func pointer -> script_op_070
     .word    0x0209EE90          @ 02153190 | func pointer -> sub_0209EE90
     .word    0x0209EEAC          @ 02153194 | func pointer -> script_op_072
@@ -2635,7 +2635,7 @@ loc_02151004:
     .word    0x0209EFE8          @ 021531A0 | func pointer -> script_op_075
     .word    0x0209F10C          @ 021531A4 | func pointer -> script_op_076
     .word    0x0209F1B4          @ 021531A8 | func pointer -> script_op_077
-    .word    0x0209F224          @ 021531AC | func pointer -> script_op_078
+    .word    0x0209F224          @ 021531AC | func pointer -> script_op_078_wait_actor_idle
     .word    0x0209F278          @ 021531B0 | func pointer -> script_op_079
     .word    0x0209F2BC          @ 021531B4 | func pointer -> script_op_080
     .word    0x0209F2F8          @ 021531B8 | func pointer -> script_op_081
@@ -2643,8 +2643,8 @@ loc_02151004:
     .word    0x0209E38C          @ 021531C0 | func pointer -> sub_0209E38C
     .word    0x0209F408          @ 021531C4 | func pointer -> script_op_084
     .word    0x0209F424          @ 021531C8 | func pointer -> script_op_085
-    .word    0x0209F484          @ 021531CC | func pointer -> script_op_086
-    .word    0x0209F50C          @ 021531D0 | func pointer -> script_op_087
+    .word    0x0209F484          @ 021531CC | func pointer -> script_op_086_screen_fade
+    .word    0x0209F50C          @ 021531D0 | func pointer -> script_op_087_wait_fade
     .word    0x0209F538          @ 021531D4 | func pointer -> script_op_088
     .word    0x0209EBF8          @ 021531D8 | func pointer -> script_op_089_draw
     .word    0x0209F604          @ 021531DC | func pointer -> script_op_090_draw_sprite

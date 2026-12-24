@@ -451,7 +451,7 @@ loc_0226F048:
     strne    r0, [r4, #0x1c]          @ 0226F05C 1c008415
     bne      loc_0226F204             @ 0226F060 6700001a
     mov      r0, #0x69                @ 0226F064 6900a0e3
-    bl       sub_020AD05C             @ 0226F068 fbf7f8eb
+    bl       event_flag_set           @ 0226F068 fbf7f8eb
     ldr      r0, [pc, #0x1c4]         @ 0226F06C c4019fe5
 loc_0226F070:
     b        loc_0226F0A0             @ 0226F070 0a0000ea

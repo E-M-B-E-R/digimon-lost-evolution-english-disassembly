@@ -7224,13 +7224,13 @@ loc_02255054:
     bl       battle_load_effect_data  @ 02255054 4ba8ffeb
     bl       sub_022574C8             @ 02255058 1a0900eb
     mov      r0, #0x64                @ 0225505C 6400a0e3
-    bl       sub_020AD09C             @ 02255060 0d60f9eb
+    bl       event_flag_clear         @ 02255060 0d60f9eb
     mov      r0, #0x65                @ 02255064 6500a0e3
-    bl       sub_020AD09C             @ 02255068 0b60f9eb
+    bl       event_flag_clear         @ 02255068 0b60f9eb
     mov      r0, #0x66                @ 0225506C 6600a0e3
-    bl       sub_020AD09C             @ 02255070 0960f9eb
+    bl       event_flag_clear         @ 02255070 0960f9eb
     mov      r0, #0x67                @ 02255074 6700a0e3
-    bl       sub_020AD09C             @ 02255078 0760f9eb
+    bl       event_flag_clear         @ 02255078 0760f9eb
     pop      {r3, r4, r5, pc}         @ 0225507C 3880bde8
     .word    0x0225FAFC          @ 02255080
 
@@ -8470,7 +8470,7 @@ loc_0225617C:
     mov      r0, #0x67                @ 02256194 6700a0e3
     orr      r1, r1, #2               @ 02256198 021081e3
     str      r1, [r4, #0xc]           @ 0225619C 0c1084e5
-    bl       sub_020AD05C             @ 022561A0 ad5bf9eb
+    bl       event_flag_set           @ 022561A0 ad5bf9eb
     bl       sub_0225357C             @ 022561A4 f4f4ffeb
     bl       task_get_current         @ 022561A8 e48bf8eb
     bl       sub_02079118             @ 022561AC d98bf8eb
@@ -8522,7 +8522,7 @@ loc_0225621C:
 loc_02256254:
     mov      r0, #0x65                @ 02256254 6500a0e3
 loc_02256258:
-    bl       sub_020AD05C             @ 02256258 7f5bf9eb
+    bl       event_flag_set           @ 02256258 7f5bf9eb
 loc_0225625C:
     ldr      r0, [r4, #0x14]          @ 0225625C 140094e5
     cmp      r0, #0                   @ 02256260 000050e3

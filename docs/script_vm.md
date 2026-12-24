@@ -16,6 +16,38 @@ bytecode interpreter in ARM9 at `0x0209CAC4`-`0x020A48xx`.
   (`exit`, `jump`, `wait_frames`, `flag_test` via `event_flag_test` 0x020AD0DC, `obj_*`,
   `spawn_task`, `msg_setup`, `touch`). Everything else is only known by index.
 
+## Bytecode format and disassembler
+
+`tools/script_dis.py` (`make scripts`, output in `extracted/scripts/NNNN.txt`) decodes
+every `SCRIPT_DATA_ROM` entry; `tools/script_ops.py` holds the opcode table.
+
+- File header (`"daeh"`): `u32 entry_pc, code_end, file_size`, then constants
+  (10000, 1001, 6, 7), counts and table offsets. Code runs from `entry_pc` (usually
+  `0x20`) to `code_end`; after `code_end` come data tables (records of position/trigger
+  shorts looked up by id via ARM9 `0x0209E4BC`).
+- Code is a stream of `u32` words: opcode, then its operands. An operand below
+  `-0x7FFFFFF8` is a variable reference `v0..v7` (`ctx+0x78+n*4`). Jump, call and
+  spawn operands are byte offsets into the same file.
+- Operand counts come from the number of `script_read_arg` calls in each handler.
+  Variable-length: ops 48/49 take `2+2n` operands (`n` = second operand), op 90 takes 2
+  more when operand 2 has bit 0 set, op 110 takes 2 more when operand 2 has `& 0x7C0`.
+- Flow ends at `exit` (0), `jump` (1), `ret` (7) and `goto` (10). `call` (6) pushes the pc on an
+  8-deep stack (`ctx+0x58..0x74`). Wait ops rewind the pc to re-execute themselves.
+- Some entry points are not referenced by the script itself (the engine starts them
+  from event tables), so the disassembler also decodes gaps after terminators and marks
+  them `not referenced in this file`.
+- Validation: all 343 script files decode with no bad opcode, no overlapping
+  instruction and every jump target inside the code, and the code region
+  (`entry_pc`..`code_end`) is fully covered. Table entries that name an address operand
+  were checked against the decoded block starts.
+
+Control flow and flag ops are named (`if_var_goto` 21, `flag_goto` 47, `flags_all_goto`
+48, `flags_any_goto` 49, `flag_set` 45 / `flag_clear` 46 using
+`event_flag_set`/`event_flag_clear` on the same bit table as `event_flag_test`,
+`spawn_slot` 22, `wait_frames` 11, `screen_fade` 86 / `wait_fade` 87,
+`set_handler` 55). Most actor/sprite/camera ops are only known by number; their operand
+counts are right but their meaning is not yet identified.
+
 ## Handler table
 | Op | Handler | Notable calls |
 |---:|---------|---------------|

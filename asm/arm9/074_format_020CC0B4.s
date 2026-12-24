@@ -2537,7 +2537,7 @@ thunk_020CDF58:
 @ ======================================================================
 @ sub_020CDF68  [arm]  addr=0x020CDF68 size=0xBC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207EC24, heap_alloc, alloc_count_inc, mi_cpu_fill8, sub_020AD05C, resource_ref_acquire, sub_0208BFE0, sub_020CBD74 ...
+@   - Calls: sub_0207EC24, heap_alloc, alloc_count_inc, mi_cpu_fill8, event_flag_set, resource_ref_acquire, sub_0208BFE0, sub_020CBD74 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CDF68:
@@ -2575,7 +2575,7 @@ loc_020CDFA8:
     mov      r2, #0x64                @ 020CDFDC 6420a0e3
     add      r1, r1, #0x100           @ 020CDFE0 011c81e2
     strh     r2, [r1, #0xe8]          @ 020CDFE4 b82ec1e1
-    bl       sub_020AD05C             @ 020CDFE8 1b7cffeb
+    bl       event_flag_set           @ 020CDFE8 1b7cffeb
     mov      r0, r6                   @ 020CDFEC 0600a0e1
     bl       resource_ref_acquire     @ 020CDFF0 4debfeeb
     mov      r0, #6                   @ 020CDFF4 0600a0e3

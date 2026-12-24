@@ -8407,11 +8407,11 @@ loc_02253BF8:
     cmp      r6, #0                   @ 02253BF8 000056e3
     mov      r0, #0x9b                @ 02253BFC 9b00a0e3
     bne      loc_02253C10             @ 02253C00 0200001a
-    bl       sub_020AD09C             @ 02253C04 2465f9eb
+    bl       event_flag_clear         @ 02253C04 2465f9eb
     ldr      r0, [pc, #0xa8]          @ 02253C08 a8009fe5 | ptr 0x02262488
     b        loc_02253C18             @ 02253C0C 010000ea
 loc_02253C10:
-    bl       sub_020AD05C             @ 02253C10 1165f9eb
+    bl       event_flag_set           @ 02253C10 1165f9eb
     ldr      r0, [pc, #0xa0]          @ 02253C14 a0009fe5 | ptr 0x022624A0
 loc_02253C18:
     str      r0, [r5, #0x58]          @ 02253C18 580085e5

@@ -2874,9 +2874,9 @@ sub_0223DF9C:
     mov      r0, #3                   @ 0223DFA4 0300a0e3
     bl       resource_ref_acquire     @ 0223DFA8 5f2bf9eb
     mov      r0, #0x86                @ 0223DFAC 8600a0e3
-    bl       sub_020AD09C             @ 0223DFB0 39bcf9eb
+    bl       event_flag_clear         @ 0223DFB0 39bcf9eb
     mov      r0, #0x85                @ 0223DFB4 8500a0e3
-    bl       sub_020AD09C             @ 0223DFB8 37bcf9eb
+    bl       event_flag_clear         @ 0223DFB8 37bcf9eb
     ldr      r0, [pc, #0x9c]          @ 0223DFBC 9c009fe5
     mov      r1, #0x50                @ 0223DFC0 5010a0e3
     ldr      r0, [r0]                 @ 0223DFC4 000090e5
@@ -4224,7 +4224,7 @@ loc_0223F020:
     ldrsh    r0, [r5, #0x3c]          @ 0223F05C fc03d5e1
     bl       sub_020AD7C8             @ 0223F060 d8b9f9eb
     mov      r0, r6                   @ 0223F064 0600a0e1
-    bl       sub_020AD09C             @ 0223F068 0bb8f9eb
+    bl       event_flag_clear         @ 0223F068 0bb8f9eb
 loc_0223F06C:
     ldr      r6, [pc, #0x12c]         @ 0223F06C 2c619fe5
     mov      r0, r6                   @ 0223F070 0600a0e1
@@ -4400,7 +4400,7 @@ sub_0223F234:
     cmp      r0, #0                   @ 0223F27C 000050e3
     beq      loc_0223F2A4             @ 0223F280 0700000a
     mov      r0, #0x80                @ 0223F284 8000a0e3
-    bl       sub_020AD05C             @ 0223F288 73b7f9eb
+    bl       event_flag_set           @ 0223F288 73b7f9eb
     ldrsh    r0, [r5, #0xc]           @ 0223F28C fc00d5e1
     bl       sub_0223DB48             @ 0223F290 2cfaffeb
     strh     r0, [r6, #0x3c]          @ 0223F294 bc03c6e1
@@ -4410,7 +4410,7 @@ sub_0223F234:
 loc_0223F2A4:
     mov      r4, #0x80                @ 0223F2A4 8040a0e3
     mov      r0, r4                   @ 0223F2A8 0400a0e1
-    bl       sub_020AD09C             @ 0223F2AC 7ab7f9eb
+    bl       event_flag_clear         @ 0223F2AC 7ab7f9eb
     sub      r0, r4, #0x81            @ 0223F2B0 810044e2
     strh     r0, [r6, #0x3c]          @ 0223F2B4 bc03c6e1
 loc_0223F2B8:

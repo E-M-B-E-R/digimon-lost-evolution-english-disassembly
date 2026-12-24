@@ -71,7 +71,7 @@ loc_021129C8:
 @ ======================================================================
 @ sub_021129E8  [arm]  addr=0x021129E8 size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02113FA8, sub_020AF030, sub_02114604, sub_020AEFF0, sub_02112B68, sub_020AD05C
+@   - Calls: sub_02113FA8, sub_020AF030, sub_02114604, sub_020AEFF0, sub_02112B68, event_flag_set
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_021129E8:
@@ -91,7 +91,7 @@ sub_021129E8:
     bl       sub_020AEFF0             @ 02112A18 7471feeb
     bl       sub_02112B68             @ 02112A1C 510000eb
     mov      r0, #0xbe                @ 02112A20 be00a0e3
-    bl       sub_020AD05C             @ 02112A24 8c69feeb
+    bl       event_flag_set           @ 02112A24 8c69feeb
     ldr      r0, [r4, #0x1c]          @ 02112A28 1c0094e5
     orr      r0, r0, #0x20            @ 02112A2C 200080e3
     str      r0, [r4, #0x1c]          @ 02112A30 1c0084e5

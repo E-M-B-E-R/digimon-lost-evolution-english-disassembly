@@ -2,7 +2,7 @@ ROM     ?= Digimon Story - Lost Evolution Patched.nds
 PY      ?= .venv/bin/python
 OUT     := build/rebuilt.nds
 
-.PHONY: all setup extract asm verify rom check clean pak
+.PHONY: all setup extract asm verify rom check clean pak scripts
 all: extract asm verify rom check
 
 setup:
@@ -20,6 +20,13 @@ verify:
 # Unpack every PAK archive (LZSS) into extracted/pak/<name>/NNNN.<ext>
 pak:
 	python3 tools/pak.py extract-all extracted/data extracted/pak
+
+# Disassemble every event script to extracted/scripts/NNNN.txt (needs `make pak`)
+scripts:
+	@mkdir -p extracted/scripts
+	@for f in extracted/pak/SCRIPT_DATA_ROM/*.bin; do \
+	  python3 tools/script_dis.py $$f > extracted/scripts/$$(basename $$f .bin).txt; done
+	python3 tools/script_dis.py --check extracted/pak/SCRIPT_DATA_ROM
 
 # Rebuild the ROM from the extracted components and compare with the original
 rom:

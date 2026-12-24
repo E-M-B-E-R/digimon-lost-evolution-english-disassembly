@@ -1856,7 +1856,7 @@ sub_020D46D8:
 @ ======================================================================
 @ sub_020D4704  [arm]  addr=0x020D4704 size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AD428, sub_020AD05C
+@   - Calls: sub_020AD428, event_flag_set
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D4704:
@@ -1868,7 +1868,7 @@ sub_020D4704:
     ldrsh    r0, [r0, #0x18]          @ 020D4714 f801d0e1
     bl       sub_020AD428             @ 020D4718 4263ffeb
     mov      r0, #0x77                @ 020D471C 7700a0e3
-    bl       sub_020AD05C             @ 020D4720 4d62ffeb
+    bl       event_flag_set           @ 020D4720 4d62ffeb
     pop      {r3, pc}                 @ 020D4724 0880bde8
 
 @ ======================================================================
@@ -4270,7 +4270,7 @@ sub_020D5F80:
 @ ======================================================================
 @ sub_020D5FB8  [arm]  addr=0x020D5FB8 size=0x68  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D5F70, sub_020D5EC8, sub_020D5F58, sub_020AD05C, sub_020AEA40, sub_020ADE00, sub_020ADE64, sub_020D5F04
+@   - Calls: sub_020D5F70, sub_020D5EC8, sub_020D5F58, event_flag_set, sub_020AEA40, sub_020ADE00, sub_020ADE64, sub_020D5F04
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D5FB8:
@@ -4287,7 +4287,7 @@ sub_020D5FB8:
     bl       sub_020D5F58             @ 020D5FDC ddffffeb
     mov      r5, r0                   @ 020D5FE0 0050a0e1
     ldr      r0, [r5, #0x30]          @ 020D5FE4 300095e5
-    bl       sub_020AD05C             @ 020D5FE8 1b5cffeb
+    bl       event_flag_set           @ 020D5FE8 1b5cffeb
     ldr      r0, [r5, #0x9c]          @ 020D5FEC 9c0095e5
     cmp      r0, r4                   @ 020D5FF0 040050e1
     beq      loc_020D6014             @ 020D5FF4 0600000a
@@ -4306,7 +4306,7 @@ loc_020D6014:
 @ ======================================================================
 @ sub_020D6020  [arm]  addr=0x020D6020 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D5F70, sub_020D5EC8, sub_020D5F58, sub_020AD09C
+@   - Calls: sub_020D5F70, sub_020D5EC8, sub_020D5F58, event_flag_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D6020:
@@ -4322,13 +4322,13 @@ sub_020D6020:
     bl       sub_020D5F58             @ 020D6040 c4ffffeb
     mov      r4, r0                   @ 020D6044 0040a0e1
     ldr      r0, [r4, #0x30]          @ 020D6048 300094e5
-    bl       sub_020AD09C             @ 020D604C 125cffeb
+    bl       event_flag_clear         @ 020D604C 125cffeb
     mov      r5, #0                   @ 020D6050 0050a0e3
 
 @ ======================================================================
 @ sub_020D6054  [arm]  addr=0x020D6054 size=0x14  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D6068, sub_020AD09C
+@   - Calls: sub_020D6068, event_flag_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D6054:
@@ -4337,7 +4337,7 @@ sub_020D6054:
     ldr      r0, [r0, #0xe8]          @ 020D6058 e80090e5
     cmp      r0, #0                   @ 020D605C 000050e3
     blt      sub_020D6068             @ 020D6060 000000ba
-    bl       sub_020AD09C             @ 020D6064 0c5cffeb
+    bl       event_flag_clear         @ 020D6064 0c5cffeb
 
 @ ======================================================================
 @ sub_020D6068  [arm]  addr=0x020D6068 size=0x18  category=unknown
@@ -4357,7 +4357,7 @@ sub_020D6068:
 @ ======================================================================
 @ sub_020D6080  [arm]  addr=0x020D6080 size=0x14  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D6094, sub_020AD09C
+@   - Calls: sub_020D6094, event_flag_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D6080:
@@ -4366,12 +4366,12 @@ sub_020D6080:
     ldr      r0, [r0, #0x5c]          @ 020D6084 5c0090e5
     cmp      r0, #0                   @ 020D6088 000050e3
     blt      sub_020D6094             @ 020D608C 000000ba
-    bl       sub_020AD09C             @ 020D6090 015cffeb
+    bl       event_flag_clear         @ 020D6090 015cffeb
 
 @ ======================================================================
 @ sub_020D6094  [arm]  addr=0x020D6094 size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D6080, sub_020AD09C
+@   - Calls: sub_020D6080, event_flag_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D6094:
@@ -4382,7 +4382,7 @@ sub_020D6094:
     cmp      r5, #0x10                @ 020D60A0 100055e3
     blt      sub_020D6080             @ 020D60A4 f5ffffba
     ldr      r0, [r4, #0x38]          @ 020D60A8 380094e5
-    bl       sub_020AD09C             @ 020D60AC fa5bffeb
+    bl       event_flag_clear         @ 020D60AC fa5bffeb
     mov      r6, #0                   @ 020D60B0 0060a0e3
     mvn      r5, #0                   @ 020D60B4 0050e0e3
 
@@ -4454,7 +4454,7 @@ sub_020D6118:
 @ ======================================================================
 @ sub_020D614C  [arm]  addr=0x020D614C size=0x24  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D5EC8, sub_020D5F58, sub_020AD09C
+@   - Calls: sub_020D5EC8, sub_020D5F58, event_flag_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D614C:
@@ -4466,13 +4466,13 @@ sub_020D614C:
     bl       sub_020D5F58             @ 020D615C 7dffffeb
     mov      r4, r0                   @ 020D6160 0040a0e1
     ldr      r0, [r4, #0x30]          @ 020D6164 300094e5
-    bl       sub_020AD09C             @ 020D6168 cb5bffeb
+    bl       event_flag_clear         @ 020D6168 cb5bffeb
     mov      r5, #0                   @ 020D616C 0050a0e3
 
 @ ======================================================================
 @ sub_020D6170  [arm]  addr=0x020D6170 size=0x14  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D6184, sub_020AD09C
+@   - Calls: sub_020D6184, event_flag_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D6170:
@@ -4481,7 +4481,7 @@ sub_020D6170:
     ldr      r0, [r0, #0xe8]          @ 020D6174 e80090e5
     cmp      r0, #0                   @ 020D6178 000050e3
     blt      sub_020D6184             @ 020D617C 000000ba
-    bl       sub_020AD09C             @ 020D6180 c55bffeb
+    bl       event_flag_clear         @ 020D6180 c55bffeb
 
 @ ======================================================================
 @ sub_020D6184  [arm]  addr=0x020D6184 size=0x18  category=unknown
@@ -4501,7 +4501,7 @@ sub_020D6184:
 @ ======================================================================
 @ sub_020D619C  [arm]  addr=0x020D619C size=0x14  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D61B0, sub_020AD09C
+@   - Calls: sub_020D61B0, event_flag_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D619C:
@@ -4510,12 +4510,12 @@ sub_020D619C:
     ldr      r0, [r0, #0x5c]          @ 020D61A0 5c0090e5
     cmp      r0, #0                   @ 020D61A4 000050e3
     blt      sub_020D61B0             @ 020D61A8 000000ba
-    bl       sub_020AD09C             @ 020D61AC ba5bffeb
+    bl       event_flag_clear         @ 020D61AC ba5bffeb
 
 @ ======================================================================
 @ sub_020D61B0  [arm]  addr=0x020D61B0 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D619C, sub_020AD05C, sub_020AEA40, sub_020ADE00, sub_020ADE64, sub_020D5F04
+@   - Calls: sub_020D619C, event_flag_set, sub_020AEA40, sub_020ADE00, sub_020ADE64, sub_020D5F04
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D61B0:
@@ -4526,7 +4526,7 @@ sub_020D61B0:
     cmp      r5, #0x10                @ 020D61BC 100055e3
     blt      sub_020D619C             @ 020D61C0 f5ffffba
     ldr      r0, [r4, #0x38]          @ 020D61C4 380094e5
-    bl       sub_020AD05C             @ 020D61C8 a35bffeb
+    bl       event_flag_set           @ 020D61C8 a35bffeb
     ldr      r0, [r4, #0x9c]          @ 020D61CC 9c0094e5
     cmn      r0, #1                   @ 020D61D0 010070e3
     beq      loc_020D61F4             @ 020D61D4 0600000a

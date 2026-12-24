@@ -6855,7 +6855,7 @@ loc_02101314:
     cmp      r0, #2                   @ 02101320 020050e3
     bne      loc_02101340             @ 02101324 0500001a
     mov      r0, #0x69                @ 02101328 6900a0e3
-    bl       sub_020AD05C             @ 0210132C 4aaffeeb
+    bl       event_flag_set           @ 0210132C 4aaffeeb
     str      sb, [r4, #0x30]          @ 02101330 309084e5
     ldr      r0, [r4, #0x34]          @ 02101334 340094e5
     bic      r0, r0, #0x200           @ 02101338 020cc0e3
@@ -8128,7 +8128,7 @@ loc_021022D4:
     cmp      r0, #2                   @ 021022E0 020050e3
     bne      loc_02102300             @ 021022E4 0500001a
     mov      r0, #0x69                @ 021022E8 6900a0e3
-    bl       sub_020AD05C             @ 021022EC 5aabfeeb
+    bl       event_flag_set           @ 021022EC 5aabfeeb
     str      r7, [r4, #0x34]          @ 021022F0 347084e5
     ldr      r0, [r4, #0x30]          @ 021022F4 300094e5
     bic      r0, r0, #0x200           @ 021022F8 020cc0e3
@@ -9398,7 +9398,7 @@ loc_02103204:
     cmp      r0, #2                   @ 02103210 020050e3
     bne      loc_02103234             @ 02103214 0600001a
     mov      r0, #0x69                @ 02103218 6900a0e3
-    bl       sub_020AD05C             @ 0210321C 8ea7feeb
+    bl       event_flag_set           @ 0210321C 8ea7feeb
     mov      r0, #0x7d0               @ 02103220 7d0ea0e3
     str      r0, [r4, #0x30]          @ 02103224 300084e5
     ldr      r0, [r4, #0x34]          @ 02103228 340094e5

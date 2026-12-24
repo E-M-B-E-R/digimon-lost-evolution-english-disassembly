@@ -6824,7 +6824,7 @@ loc_02248AE0:
     bl       sub_02247618             @ 02248AF8 c6faffeb
     mov      r4, r0                   @ 02248AFC 0040a0e1
     mov      r0, #0x7d                @ 02248B00 7d00a0e3
-    bl       sub_020AD09C             @ 02248B04 6491f9eb
+    bl       event_flag_clear         @ 02248B04 6491f9eb
     ldm      r4, {r0, r1}             @ 02248B08 030094e8
     bl       sub_0223ED2C             @ 02248B0C 86d8ffeb
     ldrsb    r0, [r4, #0x20]          @ 02248B10 d002d4e1
@@ -6963,7 +6963,7 @@ loc_02248C80:
     mov      r0, r7                   @ 02248CD0 0700a0e1
     bl       sub_02247444             @ 02248CD4 daf9ffeb
     mov      r0, #0x7d                @ 02248CD8 7d00a0e3
-    bl       sub_020AD09C             @ 02248CDC ee90f9eb
+    bl       event_flag_clear         @ 02248CDC ee90f9eb
     mov      r0, r5                   @ 02248CE0 0500a0e1
     mov      r1, sb                   @ 02248CE4 0910a0e1
     bl       sub_0223ED2C             @ 02248CE8 0fd8ffeb
@@ -7638,13 +7638,13 @@ sub_02249524:
     push     {r4, lr}                 @ 02249524 10402de9
     mov      r4, r0                   @ 02249528 0040a0e1
     mov      r0, #0x7c                @ 0224952C 7c00a0e3
-    bl       sub_020AD09C             @ 02249530 d98ef9eb
+    bl       event_flag_clear         @ 02249530 d98ef9eb
     mov      r0, #0x7b                @ 02249534 7b00a0e3
-    bl       sub_020AD09C             @ 02249538 d78ef9eb
+    bl       event_flag_clear         @ 02249538 d78ef9eb
     mov      r0, #0x7a                @ 0224953C 7a00a0e3
-    bl       sub_020AD09C             @ 02249540 d58ef9eb
+    bl       event_flag_clear         @ 02249540 d58ef9eb
     mov      r0, #0x88                @ 02249544 8800a0e3
-    bl       sub_020AD09C             @ 02249548 d38ef9eb
+    bl       event_flag_clear         @ 02249548 d38ef9eb
     mov      r0, #0x64                @ 0224954C 6400a0e3
     bl       sub_020791F4             @ 02249550 27bff8eb
     ldrsb    r1, [r4, #0x3a]          @ 02249554 da13d4e1
@@ -7666,7 +7666,7 @@ sub_02249570:
     cmp      r1, #5                   @ 02249574 050051e3
     bne      loc_0224958C             @ 02249578 0300001a
     mov      r0, #0x88                @ 0224957C 8800a0e3
-    bl       sub_020AD05C             @ 02249580 b58ef9eb
+    bl       event_flag_set           @ 02249580 b58ef9eb
     mov      r0, #3                   @ 02249584 0300a0e3
     pop      {r4, pc}                 @ 02249588 1080bde8
 loc_0224958C:
@@ -7676,7 +7676,7 @@ loc_0224958C:
     cmp      r0, r2                   @ 02249598 020050e1
     bge      loc_022495B0             @ 0224959C 030000aa
     mov      r0, #0x7c                @ 022495A0 7c00a0e3
-    bl       sub_020AD05C             @ 022495A4 ac8ef9eb
+    bl       event_flag_set           @ 022495A4 ac8ef9eb
     mov      r0, #0                   @ 022495A8 0000a0e3
     pop      {r4, pc}                 @ 022495AC 1080bde8
 loc_022495B0:
@@ -7686,12 +7686,12 @@ loc_022495B0:
     cmp      r0, r1                   @ 022495BC 010050e1
     bge      loc_022495D4             @ 022495C0 030000aa
     mov      r0, #0x7b                @ 022495C4 7b00a0e3
-    bl       sub_020AD05C             @ 022495C8 a38ef9eb
+    bl       event_flag_set           @ 022495C8 a38ef9eb
     mov      r0, #1                   @ 022495CC 0100a0e3
     pop      {r4, pc}                 @ 022495D0 1080bde8
 loc_022495D4:
     mov      r0, #0x7a                @ 022495D4 7a00a0e3
-    bl       sub_020AD05C             @ 022495D8 9f8ef9eb
+    bl       event_flag_set           @ 022495D8 9f8ef9eb
     mov      r0, #2                   @ 022495DC 0200a0e3
     pop      {r4, pc}                 @ 022495E0 1080bde8
     .word    0x02261124          @ 022495E4
@@ -8321,11 +8321,11 @@ sub_02249D58:
     mov      r0, #0x7a                @ 02249D60 7a00a0e3
     mov      r6, r1                   @ 02249D64 0160a0e1
     mov      r5, #0                   @ 02249D68 0050a0e3
-    bl       sub_020AD09C             @ 02249D6C ca8cf9eb
+    bl       event_flag_clear         @ 02249D6C ca8cf9eb
     mov      r0, #0x7b                @ 02249D70 7b00a0e3
-    bl       sub_020AD09C             @ 02249D74 c88cf9eb
+    bl       event_flag_clear         @ 02249D74 c88cf9eb
     mov      r0, #0x7c                @ 02249D78 7c00a0e3
-    bl       sub_020AD09C             @ 02249D7C c68cf9eb
+    bl       event_flag_clear         @ 02249D7C c68cf9eb
     mov      r0, r4                   @ 02249D80 0400a0e1
     bl       sub_0210FE40             @ 02249D84 2d18fbeb
     mov      r4, r0                   @ 02249D88 0040a0e1
@@ -8371,7 +8371,7 @@ loc_02249DF8:
     cmp      r2, r1                   @ 02249DFC 010052e1
     bge      loc_02249E14             @ 02249E00 030000aa
     mov      r0, #0x7c                @ 02249E04 7c00a0e3
-    bl       sub_020AD05C             @ 02249E08 938cf9eb
+    bl       event_flag_set           @ 02249E08 938cf9eb
     mov      r0, #0                   @ 02249E0C 0000a0e3
     pop      {r4, r5, r6, r7, r8, pc} @ 02249E10 f081bde8
 loc_02249E14:
@@ -8380,12 +8380,12 @@ loc_02249E14:
     cmp      r2, r0                   @ 02249E1C 000052e1
     bge      loc_02249E34             @ 02249E20 030000aa
     mov      r0, #0x7b                @ 02249E24 7b00a0e3
-    bl       sub_020AD05C             @ 02249E28 8b8cf9eb
+    bl       event_flag_set           @ 02249E28 8b8cf9eb
     mov      r0, #1                   @ 02249E2C 0100a0e3
     pop      {r4, r5, r6, r7, r8, pc} @ 02249E30 f081bde8
 loc_02249E34:
     mov      r0, #0x7a                @ 02249E34 7a00a0e3
-    bl       sub_020AD05C             @ 02249E38 878cf9eb
+    bl       event_flag_set           @ 02249E38 878cf9eb
     mov      r0, #2                   @ 02249E3C 0200a0e3
     pop      {r4, r5, r6, r7, r8, pc} @ 02249E40 f081bde8
 

@@ -3622,7 +3622,7 @@ loc_021121AC:
 @ ======================================================================
 @ sub_021121B8  [arm]  addr=0x021121B8 size=0x9C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AD09C, sub_020AC8E4, sub_020791F4, sub_020AD05C
+@   - Calls: event_flag_clear, sub_020AC8E4, sub_020791F4, event_flag_set
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_021121B8:
@@ -3634,13 +3634,13 @@ sub_021121B8:
     popeq    {r3, r4, r5, r6, r7, pc} @ 021121C8 f880bd08
     mov      r5, #0x7a                @ 021121CC 7a50a0e3
     mov      r0, r5                   @ 021121D0 0500a0e1
-    bl       sub_020AD09C             @ 021121D4 b06bfeeb
+    bl       event_flag_clear         @ 021121D4 b06bfeeb
     mov      r4, #0x7b                @ 021121D8 7b40a0e3
     mov      r0, r4                   @ 021121DC 0400a0e1
-    bl       sub_020AD09C             @ 021121E0 ad6bfeeb
+    bl       event_flag_clear         @ 021121E0 ad6bfeeb
     mov      r7, #0x7c                @ 021121E4 7c70a0e3
     mov      r0, r7                   @ 021121E8 0700a0e1
-    bl       sub_020AD09C             @ 021121EC aa6bfeeb
+    bl       event_flag_clear         @ 021121EC aa6bfeeb
     mov      r0, r6                   @ 021121F0 0600a0e1
     bl       sub_020AC8E4             @ 021121F4 ba69feeb
     mov      r6, r0                   @ 021121F8 0060a0e1
@@ -3651,7 +3651,7 @@ sub_021121B8:
     cmp      r0, r2                   @ 0211220C 020050e1
     bge      loc_02112224             @ 02112210 030000aa
     mov      r0, r7                   @ 02112214 0700a0e1
-    bl       sub_020AD05C             @ 02112218 8f6bfeeb
+    bl       event_flag_set           @ 02112218 8f6bfeeb
     mov      r0, #0                   @ 0211221C 0000a0e3
     pop      {r3, r4, r5, r6, r7, pc} @ 02112220 f880bde8
 loc_02112224:
@@ -3660,12 +3660,12 @@ loc_02112224:
     cmp      r0, r1                   @ 0211222C 010050e1
     bge      loc_02112244             @ 02112230 030000aa
     mov      r0, r4                   @ 02112234 0400a0e1
-    bl       sub_020AD05C             @ 02112238 876bfeeb
+    bl       event_flag_set           @ 02112238 876bfeeb
     mov      r0, #1                   @ 0211223C 0100a0e3
     pop      {r3, r4, r5, r6, r7, pc} @ 02112240 f880bde8
 loc_02112244:
     mov      r0, r5                   @ 02112244 0500a0e1
-    bl       sub_020AD05C             @ 02112248 836bfeeb
+    bl       event_flag_set           @ 02112248 836bfeeb
     mov      r0, #2                   @ 0211224C 0200a0e3
     pop      {r3, r4, r5, r6, r7, pc} @ 02112250 f880bde8
 

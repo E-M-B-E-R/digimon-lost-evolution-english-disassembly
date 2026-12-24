@@ -1958,7 +1958,7 @@ sub_020B0978:
 @ ======================================================================
 @ sub_020B0A08  [arm]  addr=0x020B0A08 size=0xD8  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020791F4, event_flag_test, sub_020AD09C
+@   - Calls: sub_020791F4, event_flag_test, event_flag_clear
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_020B0A08:
@@ -2005,17 +2005,17 @@ loc_020B0A2C:
     cmp      sb, r4                   @ 020B0AA0 040059e1
     beq      loc_020B0A2C             @ 020B0AA4 e0ffff0a
     mov      r0, #0xc8                @ 020B0AA8 c800a0e3
-    bl       sub_020AD09C             @ 020B0AAC 7af1ffeb
+    bl       event_flag_clear         @ 020B0AAC 7af1ffeb
     mov      r0, #0xc9                @ 020B0AB0 c900a0e3
-    bl       sub_020AD09C             @ 020B0AB4 78f1ffeb
+    bl       event_flag_clear         @ 020B0AB4 78f1ffeb
     mov      r0, #0xca                @ 020B0AB8 ca00a0e3
-    bl       sub_020AD09C             @ 020B0ABC 76f1ffeb
+    bl       event_flag_clear         @ 020B0ABC 76f1ffeb
     mov      r0, #0xcb                @ 020B0AC0 cb00a0e3
-    bl       sub_020AD09C             @ 020B0AC4 74f1ffeb
+    bl       event_flag_clear         @ 020B0AC4 74f1ffeb
     mov      r0, #0xcc                @ 020B0AC8 cc00a0e3
-    bl       sub_020AD09C             @ 020B0ACC 72f1ffeb
+    bl       event_flag_clear         @ 020B0ACC 72f1ffeb
     mov      r0, #0xcd                @ 020B0AD0 cd00a0e3
-    bl       sub_020AD09C             @ 020B0AD4 70f1ffeb
+    bl       event_flag_clear         @ 020B0AD4 70f1ffeb
     mov      r0, sb                   @ 020B0AD8 0900a0e1
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 020B0ADC f88fbde8
 
@@ -3058,7 +3058,7 @@ loc_020B178C:
 @ ======================================================================
 @ sub_020B17A4  [arm]  addr=0x020B17A4 size=0xC0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AC8E4, event_flag_test, sub_020AD09C, sub_020AD05C, sub_020B16B4
+@   - Calls: sub_020AC8E4, event_flag_test, event_flag_clear, event_flag_set, sub_020B16B4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020B17A4:
@@ -3084,11 +3084,11 @@ sub_020B17A4:
     ldr      r0, [r5, #0xc]           @ 020B17EC 0c0095e5
     ldr      r0, [r0]                 @ 020B17F0 000090e5
 loc_020B17F4:
-    bl       sub_020AD09C             @ 020B17F4 28eeffeb
+    bl       event_flag_clear         @ 020B17F4 28eeffeb
     mov      r4, #0                   @ 020B17F8 0040a0e3
     b        loc_020B185C             @ 020B17FC 160000ea
 loc_020B1800:
-    bl       sub_020AD05C             @ 020B1800 15eeffeb
+    bl       event_flag_set           @ 020B1800 15eeffeb
     mov      r4, #1                   @ 020B1804 0140a0e3
     b        loc_020B185C             @ 020B1808 130000ea
 loc_020B180C:

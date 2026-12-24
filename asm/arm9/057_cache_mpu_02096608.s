@@ -3553,21 +3553,21 @@ sub_02098DF0:
     .word    0xE59FC004          @ 02098E30
     .word    0xE12FFF1C          @ 02098E34
     .word    0x0000012B          @ 02098E38
-    .word    0x020AD05C          @ 02098E3C | func pointer -> sub_020AD05C
+    .word    0x020AD05C          @ 02098E3C | func pointer -> event_flag_set
     .word    0xE59F0004          @ 02098E40
     .word    0xE59FC004          @ 02098E44
     .word    0xE12FFF1C          @ 02098E48
     .word    0x000007C7          @ 02098E4C
-    .word    0x020AD05C          @ 02098E50 | func pointer -> sub_020AD05C
+    .word    0x020AD05C          @ 02098E50 | func pointer -> event_flag_set
     .word    0xE59F0004          @ 02098E54
     .word    0xE59FC004          @ 02098E58
     .word    0xE12FFF1C          @ 02098E5C
     .word    0x00001387          @ 02098E60
-    .word    0x020AD05C          @ 02098E64 | func pointer -> sub_020AD05C
+    .word    0x020AD05C          @ 02098E64 | func pointer -> event_flag_set
     .word    0xE59FC004          @ 02098E68
     .word    0xE3A000BF          @ 02098E6C
     .word    0xE12FFF1C          @ 02098E70
-    .word    0x020AD05C          @ 02098E74 | func pointer -> sub_020AD05C
+    .word    0x020AD05C          @ 02098E74 | func pointer -> event_flag_set
 
 @ ======================================================================
 @ sub_02098E78  [arm]  addr=0x02098E78 size=0x48  category=unknown
@@ -8824,7 +8824,7 @@ loc_0209CD04:
     mvn      r1, #0                   @ 0209CD28 0010e0e3
     bl       sub_0209EE00             @ 0209CD2C 330800eb
     mov      r0, #0x98                @ 0209CD30 9800a0e3
-    bl       sub_020AD05C             @ 0209CD34 c84000eb
+    bl       event_flag_set           @ 0209CD34 c84000eb
 loc_0209CD38:
     mov      r0, r4                   @ 0209CD38 0400a0e1
     pop      {r3, r4, r5, r6, r7, pc} @ 0209CD3C f880bde8
@@ -9556,12 +9556,12 @@ script_op_001_jump:
     pop      {r4, pc}                 @ 0209D454 1080bde8
 
 @ ======================================================================
-@ script_op_002  [arm]  addr=0x0209D458 size=0x18  category=unknown
+@ script_op_002_branch2  [arm]  addr=0x0209D458 size=0x18  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_002:
+script_op_002_branch2:
     .arm
     push     {r4, lr}                 @ 0209D458 10402de9
     bl       script_get_context       @ 0209D45C a7fdffeb
@@ -9571,12 +9571,12 @@ script_op_002:
     pop      {r4, pc}                 @ 0209D46C 1080bde8
 
 @ ======================================================================
-@ script_op_003  [arm]  addr=0x0209D470 size=0x18  category=unknown
+@ script_op_003_branch3  [arm]  addr=0x0209D470 size=0x18  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_003:
+script_op_003_branch3:
     .arm
     push     {r4, lr}                 @ 0209D470 10402de9
     bl       script_get_context       @ 0209D474 a1fdffeb
@@ -9586,12 +9586,12 @@ script_op_003:
     pop      {r4, pc}                 @ 0209D484 1080bde8
 
 @ ======================================================================
-@ script_op_004  [arm]  addr=0x0209D488 size=0x34  category=unknown
+@ script_op_004_branch4  [arm]  addr=0x0209D488 size=0x34  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_004:
+script_op_004_branch4:
     .arm
     push     {r4, r5, r6, lr}         @ 0209D488 70402de9
     bl       script_get_context       @ 0209D48C 9bfdffeb
@@ -9608,12 +9608,12 @@ script_op_004:
     pop      {r4, r5, r6, pc}         @ 0209D4B8 7080bde8
 
 @ ======================================================================
-@ script_op_005  [arm]  addr=0x0209D4BC size=0x18  category=unknown
+@ script_op_005_branch5  [arm]  addr=0x0209D4BC size=0x18  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_005:
+script_op_005_branch5:
     .arm
     push     {r4, lr}                 @ 0209D4BC 10402de9
     bl       script_get_context       @ 0209D4C0 8efdffeb
@@ -9623,12 +9623,12 @@ script_op_005:
     pop      {r4, pc}                 @ 0209D4D0 1080bde8
 
 @ ======================================================================
-@ script_op_006  [arm]  addr=0x0209D4D4 size=0x20  category=unknown
+@ script_op_006_call  [arm]  addr=0x0209D4D4 size=0x20  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, memcpy_0209CA98
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_006:
+script_op_006_call:
     .arm
     push     {r4, lr}                 @ 0209D4D4 10402de9
     bl       script_get_context       @ 0209D4D8 88fdffeb
@@ -9640,12 +9640,12 @@ script_op_006:
     pop      {r4, pc}                 @ 0209D4F0 1080bde8
 
 @ ======================================================================
-@ script_op_007  [arm]  addr=0x0209D4F4 size=0x14  category=unknown
+@ script_op_007_ret  [arm]  addr=0x0209D4F4 size=0x14  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_007:
+script_op_007_ret:
     .arm
     push     {r3, lr}                 @ 0209D4F4 08402de9
     bl       script_get_context       @ 0209D4F8 80fdffeb
@@ -9670,12 +9670,12 @@ sub_0209D508:
     pop      {r3, pc}                 @ 0209D520 0880bde8
 
 @ ======================================================================
-@ script_op_008  [arm]  addr=0x0209D524 size=0x24  category=unknown
+@ script_op_008_spawn  [arm]  addr=0x0209D524 size=0x24  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_0209CDAC
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_008:
+script_op_008_spawn:
     .arm
     push     {r4, lr}                 @ 0209D524 10402de9
     bl       script_get_context       @ 0209D528 74fdffeb
@@ -9706,12 +9706,12 @@ script_op_009:
     pop      {r4, pc}                 @ 0209D568 1080bde8
 
 @ ======================================================================
-@ script_op_010  [arm]  addr=0x0209D56C size=0x18  category=unknown
+@ script_op_010_goto  [arm]  addr=0x0209D56C size=0x18  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_010:
+script_op_010_goto:
     .arm
     push     {r4, lr}                 @ 0209D56C 10402de9
     bl       script_get_context       @ 0209D570 62fdffeb
@@ -9976,12 +9976,12 @@ script_op_020:
     pop      {r3, r4, r5, pc}         @ 0209D808 3880bde8
 
 @ ======================================================================
-@ script_op_021  [arm]  addr=0x0209D80C size=0xFC  category=unknown
+@ script_op_021_if_var_goto  [arm]  addr=0x0209D80C size=0xFC  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_021:
+script_op_021_if_var_goto:
     .arm
     push     {r4, r5, r6, lr}         @ 0209D80C 70402de9
     bl       script_get_context       @ 0209D810 bafcffeb
@@ -10058,12 +10058,12 @@ loc_0209D8FC:
     pop      {r4, r5, r6, pc}         @ 0209D904 7080bde8
 
 @ ======================================================================
-@ script_op_022  [arm]  addr=0x0209D908 size=0x6C  category=unknown
+@ script_op_022_spawn_slot  [arm]  addr=0x0209D908 size=0x6C  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_0209CDAC, task_find_by_id
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_022:
+script_op_022_spawn_slot:
     .arm
     push     {r3, r4, r5, lr}         @ 0209D908 38402de9
     bl       script_get_context       @ 0209D90C 7bfcffeb
@@ -10094,12 +10094,12 @@ script_op_022:
     pop      {r3, r4, r5, pc}         @ 0209D970 3880bde8
 
 @ ======================================================================
-@ script_op_023  [arm]  addr=0x0209D974 size=0x74  category=filesys (inferred)
+@ script_op_023_spawn_file_slot  [arm]  addr=0x0209D974 size=0x74  category=filesys (inferred)
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, filesys_0209CBFC, task_find_by_id
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_023:
+script_op_023_spawn_file_slot:
     .arm
     push     {r4, r5, r6, lr}         @ 0209D974 70402de9
     bl       script_get_context       @ 0209D978 60fcffeb
@@ -10548,29 +10548,29 @@ script_op_044:
     pop      {r4, pc}                 @ 0209DD7C 1080bde8
 
 @ ======================================================================
-@ script_op_045  [arm]  addr=0x0209DD80 size=0x10  category=unknown
+@ script_op_045_flag_set  [arm]  addr=0x0209DD80 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AD05C
+@   - Calls: script_read_arg, event_flag_set
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_045:
+script_op_045_flag_set:
     .arm
     push     {r3, lr}                 @ 0209DD80 08402de9
     bl       script_read_arg          @ 0209DD84 4efbffeb
-    bl       sub_020AD05C             @ 0209DD88 b33c00eb
+    bl       event_flag_set           @ 0209DD88 b33c00eb
     pop      {r3, pc}                 @ 0209DD8C 0880bde8
 
 @ ======================================================================
-@ script_op_046  [arm]  addr=0x0209DD90 size=0x10  category=unknown
+@ script_op_046_flag_clear  [arm]  addr=0x0209DD90 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: script_read_arg, sub_020AD09C
+@   - Calls: script_read_arg, event_flag_clear
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_046:
+script_op_046_flag_clear:
     .arm
     push     {r3, lr}                 @ 0209DD90 08402de9
     bl       script_read_arg          @ 0209DD94 4afbffeb
-    bl       sub_020AD09C             @ 0209DD98 bf3c00eb
+    bl       event_flag_clear         @ 0209DD98 bf3c00eb
     pop      {r3, pc}                 @ 0209DD9C 0880bde8
 
 @ ======================================================================
@@ -10599,12 +10599,12 @@ script_op_192_flag_test:
     pop      {r4, r5, r6, pc}         @ 0209DDDC 7080bde8
 
 @ ======================================================================
-@ script_op_047_flag_test  [arm]  addr=0x0209DDE0 size=0x40  category=unknown
+@ script_op_047_flag_goto  [arm]  addr=0x0209DDE0 size=0x40  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, event_flag_test
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_047_flag_test:
+script_op_047_flag_goto:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 0209DDE0 f8402de9
     bl       script_get_context       @ 0209DDE4 45fbffeb
@@ -10624,12 +10624,12 @@ script_op_047_flag_test:
     pop      {r3, r4, r5, r6, r7, pc} @ 0209DE1C f880bde8
 
 @ ======================================================================
-@ script_op_048_flag_test  [arm]  addr=0x0209DE20 size=0x28  category=unknown
+@ script_op_048_flags_all_goto  [arm]  addr=0x0209DE20 size=0x28  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_048_flag_test:
+script_op_048_flags_all_goto:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 0209DE20 f8432de9
     bl       script_get_context       @ 0209DE24 35fbffeb
@@ -10665,12 +10665,12 @@ sub_0209DE48:
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 0209DE78 f883bde8
 
 @ ======================================================================
-@ script_op_049_flag_test  [arm]  addr=0x0209DE7C size=0x30  category=unknown
+@ script_op_049_flags_any_goto  [arm]  addr=0x0209DE7C size=0x30  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_0209DED8
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_049_flag_test:
+script_op_049_flags_any_goto:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0209DE7C f84f2de9
     mov      r8, #0                   @ 0209DE80 0080a0e3
@@ -10717,12 +10717,12 @@ sub_0209DED8:
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 0209DEE0 f88fbde8
 
 @ ======================================================================
-@ script_op_050_flag_test  [arm]  addr=0x0209DEE4 size=0x74  category=unknown
+@ script_op_050  [arm]  addr=0x0209DEE4 size=0x74  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_read_arg, event_flag_test, sub_020AD004, cache_mpu_020AAF10, cache_mpu_020AACFC, sub_0209CB10
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_050_flag_test:
+script_op_050:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 0209DEE4 f8402de9
     bl       script_read_arg          @ 0209DEE8 f5faffeb
@@ -10878,12 +10878,12 @@ loc_0209E0A0:
     .word    0x020AAE68          @ 0209E0C0 | func pointer -> sub_020AAE68
 
 @ ======================================================================
-@ script_op_052_flag_test  [arm]  addr=0x0209E0C4 size=0x120  category=unknown
+@ script_op_052  [arm]  addr=0x0209E0C4 size=0x120  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_0208AA18, event_flag_test, sub_020ABD98, memcpy_0209E560, sub_020ABC60
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_052_flag_test:
+script_op_052:
     .arm
     push     {r3, r4, r5, r6, r7, r8, lr} @ 0209E0C4 f8412de9
     sub      sp, sp, #0x14            @ 0209E0C8 14d04de2
@@ -10963,12 +10963,12 @@ loc_0209E16C:
     .word    0x000007C7          @ 0209E1E0
 
 @ ======================================================================
-@ script_op_053_flag_test  [arm]  addr=0x0209E1E4 size=0x1A8  category=unknown
+@ script_op_053  [arm]  addr=0x0209E1E4 size=0x1A8  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_0208AA18, event_flag_test, sub_020ABDE0, sub_020ADEAC, sub_0209E4BC, sub_020AB25C
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_053_flag_test:
+script_op_053:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0209E1E4 f84f2de9
     sub      sp, sp, #0x38            @ 0209E1E8 38d04de2
@@ -11100,12 +11100,12 @@ sub_0209E38C:
     pop      {r4, pc}                 @ 0209E3A4 1080bde8
 
 @ ======================================================================
-@ script_op_054_flag_test  [arm]  addr=0x0209E3A8 size=0x2C  category=unknown
+@ script_op_054  [arm]  addr=0x0209E3A8 size=0x2C  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_054_flag_test:
+script_op_054:
     .arm
     push     {r4, r5, r6, r7, r8, lr} @ 0209E3A8 f0412de9
     sub      sp, sp, #8               @ 0209E3AC 08d04de2
@@ -11943,12 +11943,12 @@ script_op_108:
     pop      {r3, pc}                 @ 0209ECE0 0880bde8
 
 @ ======================================================================
-@ script_op_069_flag_test  [arm]  addr=0x0209ECE4 size=0x74  category=unknown
+@ script_op_069  [arm]  addr=0x0209ECE4 size=0x74  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_read_arg, sub_0208AA18, event_flag_test, sub_020ABD58
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_069_flag_test:
+script_op_069:
     .arm
     push     {r3, r4, r5, lr}         @ 0209ECE4 38402de9
     bl       script_read_arg          @ 0209ECE8 75f7ffeb
@@ -12046,7 +12046,7 @@ script_op_070:
 @ ======================================================================
 @ sub_0209EE00  [arm]  addr=0x0209EE00 size=0x70  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020ADDD0, sub_020ADDA8, sub_020B38D4, sub_020AD05C
+@   - Calls: sub_020ADDD0, sub_020ADDA8, sub_020B38D4, event_flag_set
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_0209EE00:
@@ -12076,7 +12076,7 @@ sub_0209EE00:
     beq      loc_0209EE68             @ 0209EE58 0200000a
     strh     r0, [r2, #0xb4]          @ 0209EE5C b40bc2e1
     mov      r0, #0x76                @ 0209EE60 7600a0e3
-    bl       sub_020AD05C             @ 0209EE64 7c3800eb
+    bl       event_flag_set           @ 0209EE64 7c3800eb
 loc_0209EE68:
     ldr      r4, [pc, #0x1c]          @ 0209EE68 1c409fe5
     mov      r5, #0x3e8               @ 0209EE6C fa5fa0e3
@@ -12084,13 +12084,13 @@ loc_0209EE68:
 @ ======================================================================
 @ sub_0209EE70  [arm]  addr=0x0209EE70 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AD09C, sub_0209EE70
+@   - Calls: event_flag_clear, sub_0209EE70
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0209EE70:
     .arm
     mov      r0, r5                   @ 0209EE70 0500a0e1
-    bl       sub_020AD09C             @ 0209EE74 883800eb
+    bl       event_flag_clear         @ 0209EE74 883800eb
     add      r5, r5, #1               @ 0209EE78 015085e2
     cmp      r5, r4                   @ 0209EE7C 040055e1
     ble      sub_0209EE70             @ 0209EE80 faffffda
