@@ -17,9 +17,40 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from script_ops import OPS, TERMINATORS, extra_args  # noqa: E402
+from script_ops import MSG_ARGS, OPS, TERMINATORS, extra_args  # noqa: E402
+import pak  # noqa: E402
 
 VAR_LIMIT = -0x7FFFFFF8
+
+
+PAGE = 200
+_packs = {}
+MSG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "extracted", "data", "MSG")
+
+
+def msg_text(pack, mid):
+    """Return the string for a message id, or None if the pack is unavailable."""
+    if pack not in _packs:
+        path = os.path.join(MSG_DIR, "MESPAK%02d.PAK" % pack)
+        if not os.path.exists(path):
+            _packs[pack] = None
+        else:
+            d = open(path, "rb").read()
+            _packs[pack] = (d, pak.entries(d), {})
+    ent = _packs[pack]
+    if ent is None or mid < 0:
+        return None
+    d, es, cache = ent
+    page = mid // PAGE
+    if page >= len(es):
+        return None
+    if page not in cache:
+        cache[page] = pak.read_entry(d, es[page])
+    b = cache[page]
+    if mid % PAGE >= struct.unpack_from("<I", b, 4)[0]:
+        return None
+    o = struct.unpack_from("<I", b, 8 + (mid % PAGE) * 4)[0]
+    return b[o:b.index(0, o)].decode("latin1", "replace")
 
 
 def fmt_arg(v, is_addr):
@@ -137,6 +168,12 @@ class Script:
                 addrs = OPS[op][2]
                 a = ", ".join(fmt_arg(v, i in addrs) for i, v in enumerate(args))
                 out.append("    %-22s %s" % (mnem, a) if a else "    %s" % mnem)
+                if op in MSG_ARGS:
+                    pack, idxs = MSG_ARGS[op]
+                    for i in idxs:
+                        t = msg_text(pack, args[i]) if args[i] >= VAR_LIMIT else None
+                        if t is not None:
+                            out.append("        ; [%d] %s" % (args[i], t.replace("\n", " / ")))
                 pc += 4 + 4 * len(args)
             else:
                 end = pc

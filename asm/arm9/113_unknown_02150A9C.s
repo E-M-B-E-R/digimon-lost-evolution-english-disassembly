@@ -2647,10 +2647,10 @@ loc_02151004:
     .word    0x0209F50C          @ 021531D0 | func pointer -> script_op_087_wait_fade
     .word    0x0209F538          @ 021531D4 | func pointer -> script_op_088
     .word    0x0209EBF8          @ 021531D8 | func pointer -> script_op_089_draw
-    .word    0x0209F604          @ 021531DC | func pointer -> script_op_090_draw_sprite
+    .word    0x0209F604          @ 021531DC | func pointer -> script_op_090_textbox_open
     .word    0x0209F984          @ 021531E0 | func pointer -> sub_0209F984
-    .word    0x0209F9A4          @ 021531E4 | func pointer -> script_op_092
-    .word    0x0209FCAC          @ 021531E8 | func pointer -> script_op_093
+    .word    0x0209F9A4          @ 021531E4 | func pointer -> script_op_092_textbox_close
+    .word    0x0209FCAC          @ 021531E8 | func pointer -> script_op_093_say
     .word    0x020A029C          @ 021531EC | func pointer -> script_op_094
     .word    0x020A0330          @ 021531F0 | func pointer -> script_op_095
     .word    0x020A0360          @ 021531F4 | func pointer -> script_op_096_spawn_task
@@ -2671,14 +2671,14 @@ loc_02151004:
     .word    0x020A12CC          @ 02153230 | func pointer -> script_op_111_touch
     .word    0x020A13BC          @ 02153234 | func pointer -> script_op_112_touch
     .word    0x020A1480          @ 02153238 | func pointer -> script_op_113
-    .word    0x020A14E0          @ 0215323C | func pointer -> script_op_114
+    .word    0x020A14E0          @ 0215323C | func pointer -> script_op_114_actor_anim
     .word    0x020A1514          @ 02153240 | func pointer -> script_op_115
     .word    0x020A17DC          @ 02153244 | func pointer -> script_op_116_spawn_task
     .word    0x020A1B20          @ 02153248 | func pointer -> script_op_117
     .word    0x020A1B10          @ 0215324C | func pointer -> sub_020A1B10
     .word    0x020A15D4          @ 02153250 | func pointer -> script_op_119_spawn_task
     .word    0x020A1B30          @ 02153254 | func pointer -> script_op_120_spawn_task
-    .word    0x020A1E0C          @ 02153258 | func pointer -> script_op_121
+    .word    0x020A1E0C          @ 02153258 | func pointer -> script_op_121_say_b
     .word    0x020A1E54          @ 0215325C | func pointer -> script_op_122
     .word    0x020A1E74          @ 02153260 | func pointer -> script_op_123
     .word    0x020A1E94          @ 02153264 | func pointer -> script_op_124

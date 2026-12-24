@@ -383,12 +383,12 @@ script_op_196:
     pop      {r3, r4, r5, r6, r7, pc} @ 0209F600 f880bde8
 
 @ ======================================================================
-@ script_op_090_draw_sprite  [arm]  addr=0x0209F604 size=0x380  category=unknown
+@ script_op_090_textbox_open  [arm]  addr=0x0209F604 size=0x380  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_020A4898, heap_alloc, alloc_count_inc, gfx_draw_clipped, sub_020AB690, sub_020ABA78 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_090_draw_sprite:
+script_op_090_textbox_open:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} @ 0209F604 f8472de9
     sub      sp, sp, #0x44            @ 0209F608 44d04de2
@@ -647,12 +647,12 @@ sub_0209F984:
     pop      {r4, pc}                 @ 0209F9A0 1080bde8
 
 @ ======================================================================
-@ script_op_092  [arm]  addr=0x0209F9A4 size=0x50  category=unknown
+@ script_op_092_textbox_close  [arm]  addr=0x0209F9A4 size=0x50  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, sub_0209F9F4, alloc_count_dec, heap_free, sub_0209CB10
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_092:
+script_op_092_textbox_close:
     .arm
     push     {r3, r4, r5, lr}         @ 0209F9A4 38402de9
     bl       script_get_context       @ 0209F9A8 54f4ffeb
@@ -902,12 +902,12 @@ loc_0209FC9C:
     pop      {r4, pc}                 @ 0209FCA8 1080bde8
 
 @ ======================================================================
-@ script_op_093  [arm]  addr=0x0209FCAC size=0x50  category=unknown
+@ script_op_093_say  [arm]  addr=0x0209FCAC size=0x50  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_get_context, script_read_arg, sub_0209FCFC, sub_0209CB10
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_093:
+script_op_093_say:
     .arm
     push     {r4, r5, r6, lr}         @ 0209FCAC 70402de9
     sub      sp, sp, #8               @ 0209FCB0 08d04de2
@@ -2869,12 +2869,12 @@ loc_020A14D4:
     pop      {r4, r5, r6, pc}         @ 020A14DC 7080bde8
 
 @ ======================================================================
-@ script_op_114  [arm]  addr=0x020A14E0 size=0x34  category=unknown
+@ script_op_114_actor_anim  [arm]  addr=0x020A14E0 size=0x34  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_read_arg, sub_020AB390
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_114:
+script_op_114_actor_anim:
     .arm
     push     {r4, r5, r6, lr}         @ 020A14E0 70402de9
     bl       script_read_arg          @ 020A14E4 76edffeb
@@ -3618,12 +3618,12 @@ loc_020A1DD8:
     .word    0x022328F0          @ 020A1E08
 
 @ ======================================================================
-@ script_op_121  [arm]  addr=0x020A1E0C size=0x48  category=unknown
+@ script_op_121_say_b  [arm]  addr=0x020A1E0C size=0x48  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: script_read_arg, sub_020AD3AC, sub_020AD52C, sub_020AD428, sub_020A5444
 @   - Called from 0 known site(s)
 @ ======================================================================
-script_op_121:
+script_op_121_say_b:
     .arm
     push     {r3, r4, r5, lr}         @ 020A1E0C 38402de9
     bl       script_read_arg          @ 020A1E10 2bebffeb

@@ -45,7 +45,14 @@ Control flow and flag ops are named (`if_var_goto` 21, `flag_goto` 47, `flags_al
 48, `flags_any_goto` 49, `flag_set` 45 / `flag_clear` 46 using
 `event_flag_set`/`event_flag_clear` on the same bit table as `event_flag_test`,
 `spawn_slot` 22, `wait_frames` 11, `screen_fade` 86 / `wait_fade` 87,
-`set_handler` 55). Most actor/sprite/camera ops are only known by number; their operand
+`set_handler` 55). Dialogue: `textbox_open` (90), `say` (93: `actor_id, portrait?, message_id`) and
+`textbox_close` (92) bracket every line of speech, and `msg_setup` (110) is a choice
+box with four message ids. Message ids index `MESPAK03` (pack 3): page = id / 200, string =
+id % 200 (page entry = `u32 0, u32 count`, then `u32` offsets from the page start).
+`script_dis.py` prints the resolved text under these ops when `extracted/data/MSG` exists.
+`actor_anim` (114) is a tentative name: it runs on actor `a0` just before each `say`.
+
+Most actor/sprite/camera ops are only known by number; their operand
 counts are right but their meaning is not yet identified.
 
 ## Handler table
