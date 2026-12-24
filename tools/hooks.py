@@ -7,6 +7,20 @@ for keystone; `;` or `@` start a comment only after a directive line is not need
   @module arm9 | overlay9_NNNN    which binary the following blocks belong to (default arm9)
   @org  <addr> [arm|thumb]        assemble in place at <addr>, overwriting the existing bytes
   @free <Name> [arm|thumb]        assemble into free space; <Name> becomes a symbol
+  @replace <Name> <addr> <size> [arm|thumb] [pinned]
+                                  rewrite a whole function (see tools/extract_func.py)
+  @hook <addr>                    run the block that follows before the ARM instruction at <addr>
+
+@replace holds the full source of one function (labels, literal pools included).  It is assembled
+back over the original <size> bytes (padded with nops) when it fits; if it grew, an ARM function is
+moved to free space and its old entry becomes `ldr pc, =new`.  Thumb functions and `pinned` ones (other code
+enters them mid-way) must fit.
+
+@hook is the easy way to insert code without relocating anything: the instruction at <addr> is
+replaced by a branch to a stub in free space.  The stub saves r0-r3, r12, lr and the flags, runs
+your code (written in ARM, free to clobber those registers), restores them, executes the displaced
+instruction and branches back to <addr>+4.  Only ARM-mode sites are supported, and the displaced
+instruction must not be a branch or use the PC (checked with capstone).  Thumb code: use @org.
 
 Inside any block, symbols (`Name` of @free blocks and every label of the asm/ listings, e.g.
 `Display_02000A78`) are replaced by their plain address, so `bl MyFunc` works; to take the address
@@ -31,7 +45,7 @@ import keystone as ks  # noqa: E402
 import build_asm  # noqa: E402
 
 IDENT = build_asm.IDENT
-DIRECTIVE = re.compile(r"^\s*@(module|org|free)\s+(.*?)\s*(?:;.*)?$")
+DIRECTIVE = re.compile(r"^\s*@(module|org|free|hook|replace)\s+(.*?)\s*(?:;.*)?$")
 
 
 def parse_sources(paths):
@@ -52,9 +66,13 @@ def parse_sources(paths):
             if kind == "module":
                 module, cur = parts[0], None
                 continue
-            thumb = len(parts) > 1 and parts[1] == "thumb"
+            thumb = "thumb" in parts[1:]
             cur = dict(module=module, kind=kind, thumb=thumb, lines=[], where="%s:%d" % (path, n))
-            if kind == "org":
+            if kind == "replace":
+                cur.update(name=parts[0], addr=int(parts[1], 0), size=int(parts[2], 0), pinned="pinned" in parts)
+                blocks.append(cur)
+                continue
+            if kind in ("org", "hook"):
                 cur["addr"] = int(parts[0], 0)
             else:
                 cur["name"] = parts[0]
@@ -65,7 +83,9 @@ def parse_sources(paths):
 
 
 def sub(text, syms):
-    return IDENT.sub(lambda t: "0x%x" % syms[t.group(0)] if t.group(0) in syms else t.group(0), text)
+    local = set(re.findall(r"^\s*(\.?[A-Za-z_][\w.]*):", text, re.M))
+    return IDENT.sub(lambda t: "0x%x" % syms[t.group(0)] if t.group(0) in syms and t.group(0) not in local
+                     else t.group(0), text)
 
 
 def assemble(b, addr, syms):
@@ -87,12 +107,42 @@ def load_freespace(path):
     return pools
 
 
+def expand_hooks(rom, blocks):
+    import capstone
+    out = []
+    for b in blocks:
+        if b["kind"] != "hook":
+            out.append(b)
+            continue
+        bl = (rom.arm9 if b["module"] == "arm9" else rom.overlay(
+            next(i for i, o in enumerate(rom.ovl) if o["id"] == int(b["module"].split("_")[1]))))
+        orig = bl.read(b["addr"], 4)
+        cs = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_ARM)
+        cs.detail = True
+        ins = list(cs.disasm(orig, b["addr"]))
+        if len(ins) != 1:
+            sys.exit("%s: 0x%08X is not an ARM instruction" % (b["where"], b["addr"]))
+        i = ins[0]
+        if (i.group(capstone.CS_GRP_JUMP) or i.group(capstone.CS_GRP_CALL) or i.group(capstone.CS_GRP_RET)
+                or "pc" in i.op_str or "r15" in i.op_str):
+            sys.exit("%s: cannot displace '%s %s' (branch or PC use)" % (b["where"], i.mnemonic, i.op_str))
+        name = "__hook_%08X" % b["addr"]
+        body = ("    push {r0-r3, r12, lr}\n    mrs r0, cpsr\n    push {r0}\n" + b["text"] +
+                "\n    pop {r0}\n    msr cpsr_f, r0\n    pop {r0-r3, r12, lr}\n    .word 0x%08x\n    b 0x%x\n"
+                % (int.from_bytes(orig, "little"), b["addr"] + 4))
+        out.append(dict(module=b["module"], kind="free", name=name, thumb=False, text=body, where=b["where"]))
+        out.append(dict(module=b["module"], kind="org", addr=b["addr"], thumb=False, text="    b %s" % name,
+                        where=b["where"]))
+    return out
+
+
 def apply(rom, src_dir=None):
     src_dir = src_dir or os.path.join(ROOT, "src")
-    paths = sorted(glob.glob(os.path.join(src_dir, "*.s")))
+    paths = sorted(glob.glob(os.path.join(src_dir, "**", "*.s"), recursive=True))
     if not paths:
         return False
     blocks = parse_sources(paths)
+    blocks = expand_hooks(rom, blocks)
     pools = load_freespace(os.path.join(src_dir, "freespace.txt"))
     asm_dir = os.path.join(ROOT, "asm")
     modules = {}
@@ -110,6 +160,30 @@ def apply(rom, src_dir=None):
     for mod in {b["module"] for b in blocks}:
         syms.update(build_asm.parse_module(os.path.join(asm_dir, mod))[1])
 
+    holders = {f["name"]: 0 for f in blocks if f["kind"] in ("free", "replace")}
+    placed = []
+    for b in blocks:
+        if b["kind"] != "replace":
+            placed.append(b)
+            continue
+        size = len(assemble(b, b["addr"], {**holders, **syms}))
+        if size <= b["size"]:
+            placed.append(dict(b, kind="org", pad=b["size"] - size))
+        elif b["pinned"]:
+            sys.exit("%s: function grew but other code branches into the middle of it (pinned); "
+                     "keep it within %d bytes" % (b["where"], b["size"]))
+        elif not b["thumb"] and b["size"] >= 8:
+            placed.append(dict(b, kind="free"))
+            start, left = (b["addr"] + 8 + 3) & ~3, b["size"] - 8
+            blob(b["module"]).write(b["addr"] + 8, b"\0" * left)
+            pools.setdefault(b["module"], []).append([start, b["addr"] + b["size"] - start])
+            placed.append(dict(module=b["module"], kind="org", addr=b["addr"], thumb=False, where=b["where"],
+                               text="    ldr pc, [pc, #-4]\n    .word %s" % b["name"]))
+        else:
+            sys.exit("%s: function grew from %d to %d bytes and cannot be moved (Thumb or too small)"
+                     % (b["where"], b["size"], size))
+    blocks = placed
+
     # pass 1: size and place the free blocks
     for b in (b for b in blocks if b["kind"] == "free"):
         size = len(assemble(b, 0, {**{f["name"]: 0 for f in blocks if f["kind"] == "free"}, **syms}))
@@ -125,13 +199,19 @@ def apply(rom, src_dir=None):
         syms[b["name"]] = b["addr"]
 
     # pass 2: assemble for real and write
+    changed = False
     for b in blocks:
         data = assemble(b, b["addr"] & ~1, syms)
+        if b.get("pad"):
+            nop = b"\x00\xbf" if b["thumb"] else b"\x00\x00\xa0\xe1"
+            data += nop * (b["pad"] // len(nop))
         bl = blob(b["module"])
         if b["kind"] == "free" and any(bl.read(b["addr"], len(data))):
             sys.exit("%s: free space at 0x%08X is not zero-filled" % (b["where"], b["addr"]))
+        if bl.read(b["addr"], len(data)) != data:
+            changed = True
         bl.write(b["addr"], data)
-    return True
+    return changed
 
 
 def main(argv):

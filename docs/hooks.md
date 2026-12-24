@@ -21,3 +21,9 @@ The ARM9 has no spare RAM after its image (BSS follows directly), so new code mu
 `src/freespace.txt` lists zero-filled candidates with no pointers into them.  The build refuses to place
 code over non-zero bytes or to overflow a range.  This is a pragmatic first step; larger additions would need
 the ARM9 autoload/BSS layout reworked (not done).  Always boot-test a build that uses it.
+
+## `@hook` and `@replace`
+
+- `@hook <addr>` (ARM only) replaces the instruction at `<addr>` with a branch to a stub in free space. The stub saves r0-r3, r12, lr and flags, runs your code, restores them, runs the displaced instruction and returns to `addr+4`. Branches, calls, returns and PC-relative instructions cannot be displaced.
+- `@replace <Name> <addr> <size> [arm|thumb] [pinned]` replaces a whole function. If the new code fits it is nop-padded. If an ARM function grows it moves to free space and the old entry jumps to it. Thumb and `pinned` functions must fit.
+- `python tools/extract_func.py <module> <Name|0xADDR>` writes a verified, editable `src/funcs/<Name>.s`. Edit it, then `make build`. Functions that do not disassemble cleanly are refused.
