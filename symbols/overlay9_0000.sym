@@ -1,0 +1,6 @@
+0223bc00 ov0_scene_create
+0223bc58 ov0_scene_update
+0223c960 ov0_scene_init
+02256828 ui_find_entry_by_mask
+0225685c ui_mgr_get
+0226050c ov0_touch_update

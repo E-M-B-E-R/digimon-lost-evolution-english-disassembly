@@ -3,11 +3,11 @@
     .text
 
 @ ======================================================================
-@ sub_0223BC00  [arm]  addr=0x0223BC00 size=0x58  category=unknown
+@ ov0_scene_create  [arm]  addr=0x0223BC00 size=0x58  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 0 known site(s)
 @ ======================================================================
-sub_0223BC00:
+ov0_scene_create:
     .arm
     push     {r3, r4, r5, lr}         @ 0223BC00 38402de9
     ldr      r4, [pc, #0x40]          @ 0223BC04 40409fe5
@@ -29,16 +29,16 @@ sub_0223BC00:
     str      r0, [r4, #4]             @ 0223BC44 040084e5
     pop      {r3, r4, r5, pc}         @ 0223BC48 3880bde8
     .word    0x02263920          @ 0223BC4C
-    .word    0x0223BC58          @ 0223BC50 | func pointer -> sub_0223BC58
+    .word    0x0223BC58          @ 0223BC50 | func pointer -> ov0_scene_update
     .word    0x0223CA78          @ 0223BC54 | func pointer -> sub_0223CA78
 
 @ ======================================================================
-@ sub_0223BC58  [arm]  addr=0x0223BC58 size=0xE0  category=unknown
+@ ov0_scene_update  [arm]  addr=0x0223BC58 size=0xE0  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_0223BD38
 @   - Called from 0 known site(s)
 @ ======================================================================
-sub_0223BC58:
+ov0_scene_update:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0223BC58 f84f2de9
     sub      sp, sp, #0xa0            @ 0223BC5C a0d04de2
@@ -104,7 +104,7 @@ loc_0223BD0C:
 @ sub_0223BD38  [arm]  addr=0x0223BD38 size=0xBFC  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_0223C934, sub_0223C960, sub_02247170, sub_02240A94, sub_0223ED18, sub_022437B0, sub_0223DBCC, sub_0224742C ...
+@   - Calls: sub_0223C934, ov0_scene_init, sub_02247170, sub_02240A94, sub_0223ED18, sub_022437B0, sub_0223DBCC, sub_0224742C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0223BD38:
@@ -259,7 +259,7 @@ loc_0223BF30:
     b        sub_0223C934             @ 0223BF3C 7c0200ea
 loc_0223BF40:
     mov      r0, sb                   @ 0223BF40 0900a0e1
-    bl       sub_0223C960             @ 0223BF44 850200eb
+    bl       ov0_scene_init           @ 0223BF44 850200eb
     mov      r0, #0x190               @ 0223BF48 190ea0e3
     b        loc_0223C2AC             @ 0223BF4C d60000ea
     .word    0xE599001C          @ 0223BF50
@@ -971,12 +971,12 @@ sub_0223C934:
     .word    0x02173614          @ 0223C95C
 
 @ ======================================================================
-@ sub_0223C960  [arm]  addr=0x0223C960 size=0x118  category=unknown
+@ ov0_scene_init  [arm]  addr=0x0223C960 size=0x118  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_0223CF64
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_0223C960:
+ov0_scene_init:
     .arm
     push     {r4, r5, r6, lr}         @ 0223C960 70402de9
     mov      r4, r0                   @ 0223C964 0040a0e1

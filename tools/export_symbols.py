@@ -44,7 +44,7 @@ def main():
     syms = load(path)
     for f in fetch_all():
         n = f["name"]
-        if n.startswith(("FUN_", "thunk_FUN_", "LAB_")) or "<EXTERNAL>" in n:
+        if n.startswith(("FUN_", "thunk_FUN_", "LAB_")) or "<EXTERNAL>" in n or n.startswith("thunk_EXT"):
             continue
         syms[int(f["address"], 16)] = n
     os.makedirs(os.path.dirname(path), exist_ok=True)

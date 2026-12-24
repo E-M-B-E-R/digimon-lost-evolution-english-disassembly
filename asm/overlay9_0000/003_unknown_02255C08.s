@@ -5,7 +5,7 @@
 @ ======================================================================
 @ sub_02255C08  [arm]  addr=0x02255C08 size=0x284  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_022562A8, sub_02259920, sub_02257250, sub_022572E0, sub_02254C88, sub_022594E8, sub_02256874, sub_02256828 ...
+@   - Calls: sub_022562A8, sub_02259920, sub_02257250, sub_022572E0, sub_02254C88, sub_022594E8, sub_02256874, ui_find_entry_by_mask ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02255C08:
@@ -162,19 +162,19 @@ loc_02255DDC:
     bl       sub_02256874             @ 02255E1C 940200eb
     ldr      r0, [r5, #0x2c]          @ 02255E20 2c0095e5
     mov      r1, #0x10                @ 02255E24 1010a0e3
-    bl       sub_02256828             @ 02255E28 7e0200eb
+    bl       ui_find_entry_by_mask    @ 02255E28 7e0200eb
     str      r0, [r5, #0x54]          @ 02255E2C 540085e5
     ldr      r0, [r5, #0x2c]          @ 02255E30 2c0095e5
     mov      r1, #0x40                @ 02255E34 4010a0e3
-    bl       sub_02256828             @ 02255E38 7a0200eb
+    bl       ui_find_entry_by_mask    @ 02255E38 7a0200eb
     str      r0, [r5, #0x5c]          @ 02255E3C 5c0085e5
     ldr      r0, [r5, #0x2c]          @ 02255E40 2c0095e5
     mov      r1, #0x80                @ 02255E44 8010a0e3
-    bl       sub_02256828             @ 02255E48 760200eb
+    bl       ui_find_entry_by_mask    @ 02255E48 760200eb
     str      r0, [r5, #0x58]          @ 02255E4C 580085e5
     ldr      r0, [r5, #0x2c]          @ 02255E50 2c0095e5
     mov      r1, #0x20                @ 02255E54 2010a0e3
-    bl       sub_02256828             @ 02255E58 720200eb
+    bl       ui_find_entry_by_mask    @ 02255E58 720200eb
     ldr      r3, [r5, #0x3c]          @ 02255E5C 3c3095e5
     ldrsh    r1, [r0, #0x18]          @ 02255E60 f811d0e1
     ldrsh    r2, [r0, #0x16]          @ 02255E64 f621d0e1
@@ -191,7 +191,7 @@ loc_02255DDC:
 @ ======================================================================
 @ sub_02255E8C  [arm]  addr=0x02255E8C size=0xD8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_022566B8, sub_02255E8C, sub_0225640C, sub_0225685C, sub_02256828, sub_02259714, sub_0225EB8C, sub_0225EEF8 ...
+@   - Calls: sub_022566B8, sub_02255E8C, sub_0225640C, ui_mgr_get, ui_find_entry_by_mask, sub_02259714, sub_0225EB8C, sub_0225EEF8 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02255E8C:
@@ -209,15 +209,15 @@ loc_02255EA8:
     blt      sub_02255E8C             @ 02255EB0 f5ffffba
     mov      r0, r5                   @ 02255EB4 0500a0e1
     bl       sub_0225640C             @ 02255EB8 530100eb
-    bl       sub_0225685C             @ 02255EBC 660200eb
+    bl       ui_mgr_get               @ 02255EBC 660200eb
     ldr      r4, [r0, #0x2c]          @ 02255EC0 2c4090e5
     mov      r1, #4                   @ 02255EC4 0410a0e3
     mov      r0, r4                   @ 02255EC8 0400a0e1
-    bl       sub_02256828             @ 02255ECC 550200eb
+    bl       ui_find_entry_by_mask    @ 02255ECC 550200eb
     bl       sub_02259714             @ 02255ED0 0f0e00eb
     mov      r0, r4                   @ 02255ED4 0400a0e1
     mov      r1, #8                   @ 02255ED8 0810a0e3
-    bl       sub_02256828             @ 02255EDC 510200eb
+    bl       ui_find_entry_by_mask    @ 02255EDC 510200eb
     bl       sub_02259714             @ 02255EE0 0b0e00eb
     ldr      r0, [pc, #0x3e4]         @ 02255EE4 e4039fe5 | ptr 0x02262E38
     b        loc_02255F14             @ 02255EE8 090000ea
@@ -535,7 +535,7 @@ sub_022562A8:
 @ ======================================================================
 @ sub_022562E8  [arm]  addr=0x022562E8 size=0x58  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 7 known site(s)
 @ ======================================================================
 sub_022562E8:
@@ -546,7 +546,7 @@ sub_022562E8:
     mov      r8, r2                   @ 022562F4 0280a0e1
     mov      r7, r3                   @ 022562F8 0370a0e1
     mov      r6, #2                   @ 022562FC 0260a0e3
-    bl       sub_0225685C             @ 02256300 550100eb
+    bl       ui_mgr_get               @ 02256300 550100eb
     cmn      r5, #1                   @ 02256304 010075e3
     moveq    r5, r6                   @ 02256308 0650a001
     cmn      r4, #1                   @ 0225630C 010074e3
@@ -630,7 +630,7 @@ loc_022563FC:
 @ ======================================================================
 @ sub_0225640C  [arm]  addr=0x0225640C size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02256828
+@   - Calls: ui_find_entry_by_mask
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_0225640C:
@@ -639,7 +639,7 @@ sub_0225640C:
     mov      r4, r0                   @ 02256410 0040a0e1
     ldr      r0, [r4, #0x2c]          @ 02256414 2c0094e5
     mov      r1, #0x20                @ 02256418 2010a0e3
-    bl       sub_02256828             @ 0225641C 010100eb
+    bl       ui_find_entry_by_mask    @ 0225641C 010100eb
     mov      r3, #0                   @ 02256420 0030a0e3
     ldr      r2, [r4, #0x54]          @ 02256424 542094e5
     sub      r1, r3, #1               @ 02256428 011043e2
@@ -710,14 +710,14 @@ loc_022564C0:
 @ ======================================================================
 @ sub_022564DC  [arm]  addr=0x022564DC size=0x14  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_022564DC:
     .arm
     push     {r4, lr}                 @ 022564DC 10402de9
     mov      r4, r0                   @ 022564E0 0040a0e1
-    bl       sub_0225685C             @ 022564E4 dc0000eb
+    bl       ui_mgr_get               @ 022564E4 dc0000eb
     str      r4, [r0, #0x50]          @ 022564E8 504080e5
     pop      {r4, pc}                 @ 022564EC 1080bde8
 
@@ -774,7 +774,7 @@ thunk_02256558:
     .arm
     ldr      ip, [pc]                 @ 02256558 00c09fe5 | func pointer
     bx       ip                       @ 0225655C 1cff2fe1
-    .word    0x0225685C          @ 02256560 | func pointer -> sub_0225685C
+    .word    0x0225685C          @ 02256560 | func pointer -> ui_mgr_get
 
 @ ======================================================================
 @ sub_02256564  [arm]  addr=0x02256564 size=0x3C  category=unknown
@@ -803,32 +803,32 @@ sub_02256564:
 @ ======================================================================
 @ sub_022565A0  [arm]  addr=0x022565A0 size=0x28  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C, sub_02256828
+@   - Calls: ui_mgr_get, ui_find_entry_by_mask
 @   - Called from 14 known site(s)
 @ ======================================================================
 sub_022565A0:
     .arm
     push     {r4, lr}                 @ 022565A0 10402de9
     mov      r4, r0                   @ 022565A4 0040a0e1
-    bl       sub_0225685C             @ 022565A8 ab0000eb
+    bl       ui_mgr_get               @ 022565A8 ab0000eb
     cmp      r0, #0                   @ 022565AC 000050e3
     moveq    r0, #0                   @ 022565B0 0000a003
     popeq    {r4, pc}                 @ 022565B4 1080bd08
     ldr      r0, [r0, #0x2c]          @ 022565B8 2c0090e5
     mov      r1, r4                   @ 022565BC 0410a0e1
-    bl       sub_02256828             @ 022565C0 980000eb
+    bl       ui_find_entry_by_mask    @ 022565C0 980000eb
     pop      {r4, pc}                 @ 022565C4 1080bde8
 
 @ ======================================================================
 @ sub_022565C8  [arm]  addr=0x022565C8 size=0x1C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_022565C8:
     .arm
     push     {r4, r5, r6, r7, r8, lr} @ 022565C8 f0412de9
-    bl       sub_0225685C             @ 022565CC a20000eb
+    bl       ui_mgr_get               @ 022565CC a20000eb
     ldr      r7, [pc, #0x48]          @ 022565D0 48709fe5
     mov      r5, #0                   @ 022565D4 0050a0e3
     mov      r4, r0                   @ 022565D8 0040a0e1
@@ -864,13 +864,13 @@ loc_0225660C:
 @ ======================================================================
 @ sub_02256624  [arm]  addr=0x02256624 size=0x18  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02256624:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 02256624 f8402de9
-    bl       sub_0225685C             @ 02256628 8b0000eb
+    bl       ui_mgr_get               @ 02256628 8b0000eb
     ldr      r7, [pc, #0x4c]          @ 0225662C 4c709fe5
     mov      r4, r0                   @ 02256630 0040a0e1
     mov      r5, #0                   @ 02256634 0050a0e3
@@ -1043,11 +1043,11 @@ loc_02256808:
     .word    0x0000270F          @ 02256824
 
 @ ======================================================================
-@ sub_02256828  [arm]  addr=0x02256828 size=0x8  category=unknown
+@ ui_find_entry_by_mask  [arm]  addr=0x02256828 size=0x8  category=unknown
 @   - General logic (not yet identified)
 @   - Called from 14 known site(s)
 @ ======================================================================
-sub_02256828:
+ui_find_entry_by_mask:
     .arm
     mov      ip, #0                   @ 02256828 00c0a0e3
     mov      r3, ip                   @ 0225682C 0c30a0e1
@@ -1075,11 +1075,11 @@ loc_02256854:
     bx       lr                       @ 02256858 1eff2fe1
 
 @ ======================================================================
-@ sub_0225685C  [arm]  addr=0x0225685C size=0x18  category=unknown
+@ ui_mgr_get  [arm]  addr=0x0225685C size=0x18  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 15 known site(s)
 @ ======================================================================
-sub_0225685C:
+ui_mgr_get:
     .arm
     ldr      r0, [pc, #0xc]           @ 0225685C 0c009fe5
     ldr      r0, [r0, #4]             @ 02256860 040090e5
@@ -1245,7 +1245,7 @@ loc_02256A1C:
 @ ======================================================================
 @ sub_02256A34  [arm]  addr=0x02256A34 size=0x64  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02260920, sub_02259530, sub_02256828
+@   - Calls: sub_02260920, sub_02259530, ui_find_entry_by_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02256A34:
@@ -1269,11 +1269,11 @@ sub_02256A34:
     bl       sub_02259530             @ 02256A74 ad0a00eb
     mov      r0, r5                   @ 02256A78 0500a0e1
     mov      r1, r4                   @ 02256A7C 0410a0e1
-    bl       sub_02256828             @ 02256A80 68ffffeb
+    bl       ui_find_entry_by_mask    @ 02256A80 68ffffeb
     mov      r4, r0                   @ 02256A84 0040a0e1
     mov      r0, r5                   @ 02256A88 0500a0e1
     mov      r1, #0x20                @ 02256A8C 2010a0e3
-    bl       sub_02256828             @ 02256A90 64ffffeb
+    bl       ui_find_entry_by_mask    @ 02256A90 64ffffeb
     mov      ip, #2                   @ 02256A94 02c0a0e3
 
 @ ======================================================================
@@ -1345,7 +1345,7 @@ loc_02256B34:
 @ ======================================================================
 @ sub_02256B54  [arm]  addr=0x02256B54 size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02256828
+@   - Calls: ui_find_entry_by_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02256B54:
@@ -1357,12 +1357,12 @@ sub_02256B54:
     mov      r6, r0                   @ 02256B64 0060a0e1
     mov      r0, r7                   @ 02256B68 0700a0e1
     mov      r1, #0x80                @ 02256B6C 8010a0e3
-    bl       sub_02256828             @ 02256B70 2cffffeb
+    bl       ui_find_entry_by_mask    @ 02256B70 2cffffeb
     movs     r5, r0                   @ 02256B74 0050b0e1
     popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02256B78 f88fbd08
     mov      r0, r7                   @ 02256B7C 0700a0e1
     mov      r1, #0x20                @ 02256B80 2010a0e3
-    bl       sub_02256828             @ 02256B84 27ffffeb
+    bl       ui_find_entry_by_mask    @ 02256B84 27ffffeb
     cmp      r0, #0                   @ 02256B88 000050e3
     popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02256B8C f88fbd08
     mov      r1, #0                   @ 02256B90 0010a0e3
@@ -1496,7 +1496,7 @@ sub_02256CDC:
 @ ======================================================================
 @ sub_02256CF8  [arm]  addr=0x02256CF8 size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02256828
+@   - Calls: ui_find_entry_by_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02256CF8:
@@ -1506,12 +1506,12 @@ sub_02256CF8:
     mov      r6, r0                   @ 02256D00 0060a0e1
     mov      r0, r5                   @ 02256D04 0500a0e1
     mov      r1, #0x20                @ 02256D08 2010a0e3
-    bl       sub_02256828             @ 02256D0C c5feffeb
+    bl       ui_find_entry_by_mask    @ 02256D0C c5feffeb
     movs     r4, r0                   @ 02256D10 0040b0e1
     popeq    {r4, r5, r6, r7, r8, sb, sl, pc} @ 02256D14 f087bd08
     mov      r0, r5                   @ 02256D18 0500a0e1
     mov      r1, #0x40                @ 02256D1C 4010a0e3
-    bl       sub_02256828             @ 02256D20 c0feffeb
+    bl       ui_find_entry_by_mask    @ 02256D20 c0feffeb
     movs     r5, r0                   @ 02256D24 0050b0e1
     popeq    {r4, r5, r6, r7, r8, sb, sl, pc} @ 02256D28 f087bd08
     mov      r0, #0                   @ 02256D2C 0000a0e3
@@ -2336,13 +2336,13 @@ loc_022574E4:
 @ ======================================================================
 @ sub_02257520  [arm]  addr=0x02257520 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02257520:
     .arm
     push     {r3, lr}                 @ 02257520 08402de9
-    bl       sub_0225685C             @ 02257524 ccfcffeb
+    bl       ui_mgr_get               @ 02257524 ccfcffeb
     cmp      r0, #0                   @ 02257528 000050e3
     beq      loc_0225753C             @ 0225752C 0200000a
     ldr      r0, [r0, #0x1c]          @ 02257530 1c0090e5
@@ -2397,13 +2397,13 @@ sub_0225756C:
 @ ======================================================================
 @ sub_022575A8  [arm]  addr=0x022575A8 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_022575A8:
     .arm
     push     {r3, lr}                 @ 022575A8 08402de9
-    bl       sub_0225685C             @ 022575AC aafcffeb
+    bl       ui_mgr_get               @ 022575AC aafcffeb
     cmp      r0, #0                   @ 022575B0 000050e3
     popeq    {r3, pc}                 @ 022575B4 0880bd08
     mov      r1, #0x320               @ 022575B8 321ea0e3
@@ -2418,7 +2418,7 @@ sub_022575A8:
 @ ======================================================================
 @ sub_022575D8  [arm]  addr=0x022575D8 size=0x150  category=unknown
 @   - Contains a loop
-@   - Calls: sub_02257D1C, sub_02256828, sub_02257A04, sub_022577E0, sub_02258BB8, sub_02257EAC, sub_0225981C
+@   - Calls: sub_02257D1C, ui_find_entry_by_mask, sub_02257A04, sub_022577E0, sub_02258BB8, sub_02257EAC, sub_0225981C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_022575D8:
@@ -2449,7 +2449,7 @@ loc_02257628:
     ldr      r1, [r6, #0x48]          @ 02257628 481096e5
     ldr      r0, [r6, #0x2c]          @ 0225762C 2c0096e5
     ldr      r1, [r4, r1, lsl #2]     @ 02257630 011194e7
-    bl       sub_02256828             @ 02257634 7bfcffeb
+    bl       ui_find_entry_by_mask    @ 02257634 7bfcffeb
     mov      r8, r0                   @ 02257638 0080a0e1
     ldr      r0, [r6, #0x2c]          @ 0225763C 2c0096e5
     ldr      r2, [r6, #0x1c]          @ 02257640 1c2096e5
@@ -2498,7 +2498,7 @@ loc_022576D4:
     ldr      r1, [pc, #0x44]          @ 022576D8 44109fe5 | ptr 0x02262534
     ldr      r0, [r6, #0x2c]          @ 022576DC 2c0096e5
     ldr      r1, [r1, r2, lsl #2]     @ 022576E0 021191e7
-    bl       sub_02256828             @ 022576E4 4ffcffeb
+    bl       ui_find_entry_by_mask    @ 022576E4 4ffcffeb
     mov      r4, r0                   @ 022576E8 0040a0e1
     bl       sub_02257EAC             @ 022576EC ee0100eb
     ldr      r0, [r4, #8]             @ 022576F0 080094e5
@@ -2521,7 +2521,7 @@ loc_0225771C:
 @ ======================================================================
 @ sub_02257728  [arm]  addr=0x02257728 size=0xB8  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02256828, sub_022577E0, sub_02258BB8, sub_02257EAC, sub_0225981C
+@   - Calls: ui_find_entry_by_mask, sub_022577E0, sub_02258BB8, sub_02257EAC, sub_0225981C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02257728:
@@ -2545,7 +2545,7 @@ loc_0225775C:
     ldr      r1, [pc, #0x74]          @ 02257760 74109fe5 | ptr 0x02262534
     ldr      r0, [r5, #0x2c]          @ 02257764 2c0095e5
     ldr      r1, [r1, r2, lsl #2]     @ 02257768 021191e7
-    bl       sub_02256828             @ 0225776C 2dfcffeb
+    bl       ui_find_entry_by_mask    @ 0225776C 2dfcffeb
     movs     r6, r0                   @ 02257770 0060b0e1
     beq      loc_022577B4             @ 02257774 0e00000a
     ldr      r1, [r6]                 @ 02257778 001096e5
@@ -2766,7 +2766,7 @@ loc_022579E4:
 @ ======================================================================
 @ sub_02257A04  [arm]  addr=0x02257A04 size=0xAC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02256828
+@   - Calls: ui_find_entry_by_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02257A04:
@@ -2808,7 +2808,7 @@ loc_02257A80:
     beq      loc_02257A94             @ 02257A84 0200000a
     mov      r1, #4                   @ 02257A88 0410a0e3
 loc_02257A8C:
-    bl       sub_02256828             @ 02257A8C 65fbffeb
+    bl       ui_find_entry_by_mask    @ 02257A8C 65fbffeb
     mov      r6, r0                   @ 02257A90 0060a0e1
 loc_02257A94:
     ldr      r0, [sp]                 @ 02257A94 00009de5
@@ -3053,7 +3053,7 @@ sub_02257D1C:
 @ ======================================================================
 @ sub_02257D34  [arm]  addr=0x02257D34 size=0x78  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02256828
+@   - Calls: ui_find_entry_by_mask
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02257D34:
@@ -3063,7 +3063,7 @@ sub_02257D34:
     ldr      r0, [sp]                 @ 02257D3C 00009de5
     ldr      r1, [r2, r1, lsl #2]     @ 02257D40 011192e7
     mov      r6, #0                   @ 02257D44 0060a0e3
-    bl       sub_02256828             @ 02257D48 b6faffeb
+    bl       ui_find_entry_by_mask    @ 02257D48 b6faffeb
     movs     r7, r0                   @ 02257D4C 0070b0e1
     beq      loc_02257E84             @ 02257D50 4b00000a
     ldr      r0, [r7]                 @ 02257D54 000097e5
@@ -3084,7 +3084,7 @@ loc_02257D80:
     ldr      r0, [sp]                 @ 02257D88 00009de5
     mov      r1, #8                   @ 02257D8C 0810a0e3
 loc_02257D90:
-    bl       sub_02256828             @ 02257D90 a4faffeb
+    bl       ui_find_entry_by_mask    @ 02257D90 a4faffeb
     mov      r6, r0                   @ 02257D94 0060a0e1
 loc_02257D98:
     cmp      r6, #0                   @ 02257D98 000056e3
@@ -3550,7 +3550,7 @@ loc_022582A0:
 @ ======================================================================
 @ sub_022582B0  [arm]  addr=0x022582B0 size=0x70  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225685C, sub_02256828
+@   - Calls: ui_mgr_get, ui_find_entry_by_mask
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_022582B0:
@@ -3572,11 +3572,11 @@ sub_022582B0:
     tst      r7, #0x200               @ 022582E8 020c17e3
     orrne    r6, r5, #0x80000         @ 022582EC 02678513
 loc_022582F0:
-    bl       sub_0225685C             @ 022582F0 59f9ffeb
+    bl       ui_mgr_get               @ 022582F0 59f9ffeb
     mov      fp, r0                   @ 022582F4 00b0a0e1
     ldr      r0, [fp, #0x2c]          @ 022582F8 2c009be5
     mov      r1, #4                   @ 022582FC 0410a0e3
-    bl       sub_02256828             @ 02258300 48f9ffeb
+    bl       ui_find_entry_by_mask    @ 02258300 48f9ffeb
     movs     r4, r0                   @ 02258304 0040b0e1
     beq      loc_022583E4             @ 02258308 3500000a
     mov      r0, #0x1b                @ 0225830C 1b00a0e3
@@ -3588,7 +3588,7 @@ loc_022582F0:
 @ ======================================================================
 @ sub_02258320  [arm]  addr=0x02258320 size=0x2EC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_022559BC, sub_02258320, sub_02256828, sub_0225C4D8, sub_0225C5F4, sub_0225EA80, sub_022564F0, sub_02254E04 ...
+@   - Calls: sub_022559BC, sub_02258320, ui_find_entry_by_mask, sub_0225C4D8, sub_0225C5F4, sub_0225EA80, sub_022564F0, sub_02254E04 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02258320:
@@ -3649,7 +3649,7 @@ loc_022583E4:
     bne      loc_022584B4             @ 022583E8 3100001a
     ldr      r0, [fp, #0x2c]          @ 022583EC 2c009be5
     mov      r1, #0x80                @ 022583F0 8010a0e3
-    bl       sub_02256828             @ 022583F4 0bf9ffeb
+    bl       ui_find_entry_by_mask    @ 022583F4 0bf9ffeb
     movs     r4, r0                   @ 022583F8 0040b0e1
     beq      loc_022584B4             @ 022583FC 2c00000a
     ldr      r0, [r4]                 @ 02258400 000094e5
@@ -3703,7 +3703,7 @@ loc_022584B4:
     bne      loc_02258558             @ 022584B8 2600001a
     ldr      r0, [fp, #0x2c]          @ 022584BC 2c009be5
     mov      r1, #0x20                @ 022584C0 2010a0e3
-    bl       sub_02256828             @ 022584C4 d7f8ffeb
+    bl       ui_find_entry_by_mask    @ 022584C4 d7f8ffeb
     movs     r4, r0                   @ 022584C8 0040b0e1
     beq      loc_02258558             @ 022584CC 2100000a
     ldr      r0, [r4]                 @ 022584D0 000094e5
@@ -3746,7 +3746,7 @@ loc_02258558:
     beq      loc_022585CC             @ 0225855C 1a00000a
     tst      r7, #0x18                @ 02258560 180017e3
     beq      loc_022585CC             @ 02258564 1800000a
-    bl       sub_0225685C             @ 02258568 bbf8ffeb
+    bl       ui_mgr_get               @ 02258568 bbf8ffeb
     mov      sl, r0                   @ 0225856C 00a0a0e1
     add      r2, sp, #0x10            @ 02258570 10208de2
     add      r3, sp, #0xc             @ 02258574 0c308de2
@@ -3894,7 +3894,7 @@ sub_022586DC:
 @ ======================================================================
 @ sub_0225872C  [arm]  addr=0x0225872C size=0x1C4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225685C, sub_022559BC, sub_0225EA80, sub_022564F0, sub_02254E04, sub_0225C4D8, sub_0225C5F4
+@   - Calls: ui_mgr_get, sub_022559BC, sub_0225EA80, sub_022564F0, sub_02254E04, sub_0225C4D8, sub_0225C5F4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0225872C:
@@ -3907,7 +3907,7 @@ sub_0225872C:
     mov      r5, r2                   @ 02258740 0250a0e1
     tst      r3, #0x200               @ 02258744 020c13e3
     popne    {r3, r4, r5, r6, r7, pc} @ 02258748 f880bd18
-    bl       sub_0225685C             @ 0225874C 42f8ffeb
+    bl       ui_mgr_get               @ 0225874C 42f8ffeb
     cmp      r7, #0                   @ 02258750 000057e3
     ldrgt    r0, [r4]                 @ 02258754 000094c5
     orrgt    r0, r0, #0x800           @ 02258758 020b80c3
@@ -4018,13 +4018,13 @@ loc_02258884:
 @ ======================================================================
 @ sub_022588F0  [arm]  addr=0x022588F0 size=0x14  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 6 known site(s)
 @ ======================================================================
 sub_022588F0:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, lr} @ 022588F0 f0472de9
-    bl       sub_0225685C             @ 022588F4 d8f7ffeb
+    bl       ui_mgr_get               @ 022588F4 d8f7ffeb
     movs     r8, r0                   @ 022588F8 0080b0e1
     popeq    {r4, r5, r6, r7, r8, sb, sl, pc} @ 022588FC f087bd08
     mov      r7, #0                   @ 02258900 0070a0e3
@@ -4884,7 +4884,7 @@ loc_022592D4:
 @ ======================================================================
 @ sub_022592EC  [arm]  addr=0x022592EC size=0xB0  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_0225685C, sub_02256E78
+@   - Calls: ui_mgr_get, sub_02256E78
 @   - Called from 3 known site(s)
 @ ======================================================================
 sub_022592EC:
@@ -4897,7 +4897,7 @@ sub_022592EC:
     mov      r7, r3                   @ 02259300 0370a0e1
     ldr      fp, [sp, #0x30]          @ 02259304 30b09de5
     mov      r4, #0                   @ 02259308 0040a0e3
-    bl       sub_0225685C             @ 0225930C 52f5ffeb
+    bl       ui_mgr_get               @ 0225930C 52f5ffeb
     ldr      r0, [sl, #8]             @ 02259310 08009ae5
     bl       sub_02086D20             @ 02259314 81b6f8eb
     mov      r6, r0                   @ 02259318 0060a0e1
@@ -5043,25 +5043,25 @@ loc_02259480:
 @ ======================================================================
 @ sub_022594A8  [arm]  addr=0x022594A8 size=0x40  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C, sub_02256828, sub_02259714, sub_022597BC
+@   - Calls: ui_mgr_get, ui_find_entry_by_mask, sub_02259714, sub_022597BC
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_022594A8:
     .arm
     push     {r4, lr}                 @ 022594A8 10402de9
-    bl       sub_0225685C             @ 022594AC eaf4ffeb
+    bl       ui_mgr_get               @ 022594AC eaf4ffeb
     ldr      r4, [r0, #0x2c]          @ 022594B0 2c4090e5
     mov      r1, #4                   @ 022594B4 0410a0e3
     mov      r0, r4                   @ 022594B8 0400a0e1
-    bl       sub_02256828             @ 022594BC d9f4ffeb
+    bl       ui_find_entry_by_mask    @ 022594BC d9f4ffeb
     bl       sub_02259714             @ 022594C0 930000eb
     mov      r0, r4                   @ 022594C4 0400a0e1
     mov      r1, #8                   @ 022594C8 0810a0e3
-    bl       sub_02256828             @ 022594CC d5f4ffeb
+    bl       ui_find_entry_by_mask    @ 022594CC d5f4ffeb
     bl       sub_02259714             @ 022594D0 8f0000eb
     mov      r0, r4                   @ 022594D4 0400a0e1
     mov      r1, #0x10                @ 022594D8 1010a0e3
-    bl       sub_02256828             @ 022594DC d1f4ffeb
+    bl       ui_find_entry_by_mask    @ 022594DC d1f4ffeb
     bl       sub_022597BC             @ 022594E0 b50000eb
     pop      {r4, pc}                 @ 022594E4 1080bde8
 
@@ -5518,7 +5518,7 @@ sub_02259920:
 @ ======================================================================
 @ sub_02259934  [arm]  addr=0x02259934 size=0x1C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0225685C
+@   - Calls: ui_mgr_get
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_02259934:
@@ -5526,7 +5526,7 @@ sub_02259934:
     push     {r4, r5, r6, r7, r8, lr} @ 02259934 f0412de9
     mov      r7, r0                   @ 02259938 0070a0e1
     mov      r6, r1                   @ 0225993C 0160a0e1
-    bl       sub_0225685C             @ 02259940 c5f3ffeb
+    bl       ui_mgr_get               @ 02259940 c5f3ffeb
     ldr      r8, [pc, #0x48]          @ 02259944 48809fe5
     mov      r4, r0                   @ 02259948 0040a0e1
     mov      r5, #0                   @ 0225994C 0050a0e3

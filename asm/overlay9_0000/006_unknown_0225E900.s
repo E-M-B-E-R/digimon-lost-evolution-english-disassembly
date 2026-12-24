@@ -2339,12 +2339,12 @@ sub_022604B4:
     pop      {r3, r4, r5, pc}         @ 02260508 3880bde8
 
 @ ======================================================================
-@ sub_0226050C  [arm]  addr=0x0226050C size=0x400  category=unknown
+@ ov0_touch_update  [arm]  addr=0x0226050C size=0x400  category=unknown
 @   - Uses multiply instructions
 @   - Calls: sub_022538E8, sub_022559D4, sub_02256FAC
 @   - Called from 0 known site(s)
 @ ======================================================================
-sub_0226050C:
+ov0_touch_update:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0226050C f84f2de9
     sub      sp, sp, #0x28            @ 02260510 28d04de2
