@@ -868,7 +868,7 @@ thunk_02000B64:
 @ ======================================================================
 @ sub_02000C5C  [arm]  addr=0x02000C5C size=0x210  category=unknown
 @   - Contains a loop
-@   - Calls: display_0207941C, sub_0207A990, sub_0207902C, sub_0207A384, sub_0207B334, sub_0207FAB0, sub_0207922C, sub_0208C8B4 ...
+@   - Calls: display_0207941C, sub_0207A990, task_create, sub_0207A384, sub_0207B334, sub_0207FAB0, sub_0207922C, sub_0208C8B4 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02000C5C:
@@ -881,54 +881,54 @@ sub_02000C5C:
     ldr      r4, [pc, #0x1ac]         @ 02000C70 ac419fe5
     ldr      r0, [pc, #0x1ac]         @ 02000C74 ac019fe5 | ptr 0x0208C6A8
     mov      r1, r4                   @ 02000C78 0410a0e1
-    bl       sub_0207902C             @ 02000C7C eae001eb
+    bl       task_create              @ 02000C7C eae001eb
     ldr      r0, [pc, #0x1a4]         @ 02000C80 a4019fe5 | func pointer
     add      r1, r4, #1               @ 02000C84 011084e2
-    bl       sub_0207902C             @ 02000C88 e7e001eb
+    bl       task_create              @ 02000C88 e7e001eb
     ldr      r0, [pc, #0x19c]         @ 02000C8C 9c019fe5 | ptr 0x0207AA80
     mov      r1, r4                   @ 02000C90 0410a0e1
-    bl       sub_0207902C             @ 02000C94 e4e001eb
+    bl       task_create              @ 02000C94 e4e001eb
     ldr      r0, [pc, #0x194]         @ 02000C98 94019fe5 | ptr 0x0207ADA8
     add      r1, r4, #9               @ 02000C9C 091084e2
-    bl       sub_0207902C             @ 02000CA0 e1e001eb
+    bl       task_create              @ 02000CA0 e1e001eb
     ldr      r0, [pc, #0x18c]         @ 02000CA4 8c019fe5 | ptr 0x0207AD4C
     add      r1, r4, #9               @ 02000CA8 091084e2
-    bl       sub_0207902C             @ 02000CAC dee001eb
+    bl       task_create              @ 02000CAC dee001eb
     ldr      r0, [pc, #0x184]         @ 02000CB0 84019fe5 | func pointer
     add      r1, r4, #5               @ 02000CB4 051084e2
-    bl       sub_0207902C             @ 02000CB8 dbe001eb
+    bl       task_create              @ 02000CB8 dbe001eb
     ldr      r0, [pc, #0x17c]         @ 02000CBC 7c019fe5 | ptr 0x0207AAC4
     add      r1, r4, #6               @ 02000CC0 061084e2
-    bl       sub_0207902C             @ 02000CC4 d8e001eb
+    bl       task_create              @ 02000CC4 d8e001eb
     bl       sub_0207A384             @ 02000CC8 ade501eb
     add      r1, r4, #9               @ 02000CCC 091084e2
     ldr      r0, [pc, #0x16c]         @ 02000CD0 6c019fe5 | func pointer
-    bl       sub_0207902C             @ 02000CD4 d4e001eb
+    bl       task_create              @ 02000CD4 d4e001eb
     bl       sub_0207B334             @ 02000CD8 95e901eb
     ldr      r0, [pc, #0x164]         @ 02000CDC 64019fe5 | func pointer
     mov      r1, #1                   @ 02000CE0 0110a0e3
-    bl       sub_0207902C             @ 02000CE4 d0e001eb
+    bl       task_create              @ 02000CE4 d0e001eb
     ldr      r0, [pc, #0x15c]         @ 02000CE8 5c019fe5 | ptr 0x0207AA20
     mov      r4, #0x300               @ 02000CEC 034ca0e3
     mov      r1, r4                   @ 02000CF0 0410a0e1
-    bl       sub_0207902C             @ 02000CF4 cce001eb
+    bl       task_create              @ 02000CF4 cce001eb
     add      r1, r4, #0xff            @ 02000CF8 ff1084e2
     ldr      r0, [pc, #0x14c]         @ 02000CFC 4c019fe5 | func pointer
-    bl       sub_0207902C             @ 02000D00 c9e001eb
+    bl       task_create              @ 02000D00 c9e001eb
     ldr      r0, [pc, #0x148]         @ 02000D04 48019fe5 | ptr 0x0207AA50
     mov      r4, #0x400               @ 02000D08 014ba0e3
     mov      r1, r4                   @ 02000D0C 0410a0e1
-    bl       sub_0207902C             @ 02000D10 c5e001eb
+    bl       task_create              @ 02000D10 c5e001eb
     add      r1, r4, #0xff            @ 02000D14 ff1084e2
     ldr      r0, [pc, #0x138]         @ 02000D18 38019fe5 | func pointer
-    bl       sub_0207902C             @ 02000D1C c2e001eb
+    bl       task_create              @ 02000D1C c2e001eb
     ldr      r0, [pc, #0x134]         @ 02000D20 34019fe5 | ptr 0x0207AA00
     mov      r4, #0x500               @ 02000D24 054ca0e3
     mov      r1, r4                   @ 02000D28 0410a0e1
-    bl       sub_0207902C             @ 02000D2C bee001eb
+    bl       task_create              @ 02000D2C bee001eb
     add      r1, r4, #0xff            @ 02000D30 ff1084e2
     ldr      r0, [pc, #0x124]         @ 02000D34 24019fe5 | ptr 0x0207AA14
-    bl       sub_0207902C             @ 02000D38 bbe001eb
+    bl       task_create              @ 02000D38 bbe001eb
     bl       sub_0207FAB0             @ 02000D3C 5bfb01eb
     bl       sub_0207922C             @ 02000D40 39e101eb
     bl       sub_0208C8B4             @ 02000D44 da2e02eb

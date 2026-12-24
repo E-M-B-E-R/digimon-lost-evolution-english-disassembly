@@ -35,13 +35,13 @@ loc_020D3068:
 @ ======================================================================
 @ display_020D3098  [arm]  addr=0x020D3098 size=0x24  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020E2CB0
+@   - Calls: task_get_current, sub_020E2CB0
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020D3098:
     .arm
     push     {r4, lr}                 @ 020D3098 10402de9
-    bl       thunk_02079140           @ 020D309C 2798feeb
+    bl       task_get_current         @ 020D309C 2798feeb
     mov      r4, r0                   @ 020D30A0 0040a0e1
     bl       sub_020E2CB0             @ 020D30A4 013f00eb
     cmp      r0, #1                   @ 020D30A8 010050e3
@@ -53,16 +53,16 @@ display_020D3098:
 @ ======================================================================
 @ display_020D30BC  [arm]  addr=0x020D30BC size=0x48  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, display_02083B0C, thunk_0207B418
+@   - Calls: task_get_current, mode_change, thunk_0207B418
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020D30BC:
     .arm
     push     {r4, lr}                 @ 020D30BC 10402de9
-    bl       thunk_02079140           @ 020D30C0 1e98feeb
+    bl       task_get_current         @ 020D30C0 1e98feeb
     mov      r4, r0                   @ 020D30C4 0040a0e1
     mov      r0, #9                   @ 020D30C8 0900a0e3
-    bl       display_02083B0C         @ 020D30CC 8ec2feeb
+    bl       mode_change              @ 020D30CC 8ec2feeb
     ldr      r0, [r4, #0x40]          @ 020D30D0 400094e5
     ldrh     r0, [r0]                 @ 020D30D4 b000d0e1
     tst      r0, #0x8000              @ 020D30D8 020910e3
@@ -116,13 +116,13 @@ loc_020D3124:
 @ ======================================================================
 @ display_020D3168  [arm]  addr=0x020D3168 size=0x38  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020E2CB0
+@   - Calls: task_get_current, sub_020E2CB0
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020D3168:
     .arm
     push     {r4, lr}                 @ 020D3168 10402de9
-    bl       thunk_02079140           @ 020D316C f397feeb
+    bl       task_get_current         @ 020D316C f397feeb
     mov      r4, r0                   @ 020D3170 0040a0e1
     bl       sub_020E2CB0             @ 020D3174 cd3e00eb
     cmp      r0, #1                   @ 020D3178 010050e3
@@ -139,16 +139,16 @@ display_020D3168:
 @ ======================================================================
 @ display_020D31A0  [arm]  addr=0x020D31A0 size=0x48  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, display_02083B0C, thunk_0207B418
+@   - Calls: task_get_current, mode_change, thunk_0207B418
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020D31A0:
     .arm
     push     {r4, lr}                 @ 020D31A0 10402de9
-    bl       thunk_02079140           @ 020D31A4 e597feeb
+    bl       task_get_current         @ 020D31A4 e597feeb
     mov      r4, r0                   @ 020D31A8 0040a0e1
     mov      r0, #9                   @ 020D31AC 0900a0e3
-    bl       display_02083B0C         @ 020D31B0 55c2feeb
+    bl       mode_change              @ 020D31B0 55c2feeb
     ldr      r0, [r4, #0x40]          @ 020D31B4 400094e5
     ldrh     r0, [r0]                 @ 020D31B8 b000d0e1
     tst      r0, #0x8000              @ 020D31BC 020910e3
@@ -197,13 +197,13 @@ sub_020D31E8:
 @ ======================================================================
 @ sub_020D323C  [arm]  addr=0x020D323C size=0x28  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020C6B4C, sub_020C7EFC
+@   - Calls: task_get_current, sub_020C6B4C, sub_020C7EFC
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D323C:
     .arm
     push     {r3, r4, r5, lr}         @ 020D323C 38402de9
-    bl       thunk_02079140           @ 020D3240 be97feeb
+    bl       task_get_current         @ 020D3240 be97feeb
     mov      r4, #1                   @ 020D3244 0140a0e3
     mov      r5, r0                   @ 020D3248 0050a0e1
     mov      r1, r4                   @ 020D324C 0410a0e1
@@ -380,26 +380,26 @@ sub_020D3424:
 @ ======================================================================
 @ sub_020D3488  [arm]  addr=0x020D3488 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020D34FC
+@   - Calls: task_get_current, sub_020D34FC
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D3488:
     .arm
     push     {r3, lr}                 @ 020D3488 08402de9
-    bl       thunk_02079140           @ 020D348C 2b97feeb
+    bl       task_get_current         @ 020D348C 2b97feeb
     bl       sub_020D34FC             @ 020D3490 190000eb
     pop      {r3, pc}                 @ 020D3494 0880bde8
 
 @ ======================================================================
 @ sub_020D3498  [arm]  addr=0x020D3498 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D3498:
     .arm
     push     {r3, r4, r5, lr}         @ 020D3498 38402de9
-    bl       thunk_02079140           @ 020D349C 2797feeb
+    bl       task_get_current         @ 020D349C 2797feeb
     mov      r5, r0                   @ 020D34A0 0050a0e1
     mov      r4, #0                   @ 020D34A4 0040a0e3
 
@@ -514,7 +514,7 @@ loc_020D35D4:
 @ ======================================================================
 @ sub_020D3608  [arm]  addr=0x020D3608 size=0x17C  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020D3784, sub_0208C1D4, sub_020C8314, sub_02084E64
+@   - Calls: sub_020D3784, sub_0208C1D4, sub_020C8314, obj_set_position
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D3608:
@@ -616,7 +616,7 @@ loc_020D3744:
     ldr      r0, [r2, #0x2c]          @ 020D3748 2c0092e5
     add      r2, r1, #0x30            @ 020D374C 302081e2
     mov      r1, #0x30                @ 020D3750 3010a0e3
-    bl       sub_02084E64             @ 020D3754 c2c5feeb
+    bl       obj_set_position         @ 020D3754 c2c5feeb
     ldr      r0, [r8, #0x8c]          @ 020D3758 8c0098e5
     ldr      r0, [r0, #0x1d4]         @ 020D375C d40190e5
     tst      r0, #2                   @ 020D3760 020010e3
@@ -633,7 +633,7 @@ loc_020D3770:
 @ ======================================================================
 @ sub_020D3784  [arm]  addr=0x020D3784 size=0xA0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_02084F00, sub_02084F48, sub_020850D8
+@   - Calls: obj_flags_set, sub_02084F00, sub_02084F48, sub_020850D8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D3784:
@@ -646,7 +646,7 @@ sub_020D3784:
     ldr      r0, [r5, #0x8c]          @ 020D3798 8c0095e5
     mov      r1, #2                   @ 020D379C 0210a0e3
     ldr      r0, [r0, #0x2c]          @ 020D37A0 2c0090e5
-    bl       sub_02085084             @ 020D37A4 36c6feeb
+    bl       obj_flags_set            @ 020D37A4 36c6feeb
     b        loc_020D381C             @ 020D37A8 1b0000ea
 loc_020D37AC:
     cmp      r1, #1                   @ 020D37AC 010051e3
@@ -813,18 +813,18 @@ sub_020D38C0:
     pop      {r3, r4, r5, r6, r7, pc} @ 020D39E0 f880bde8
     .word    0xE59FC000          @ 020D39E4
     .word    0xE12FFF1C          @ 020D39E8
-    .word    0x02079140          @ 020D39EC | func pointer -> thunk_02079140
+    .word    0x02079140          @ 020D39EC | func pointer -> task_get_current
 
 @ ======================================================================
 @ sub_020D39F0  [arm]  addr=0x020D39F0 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D39F0:
     .arm
     push     {r3, r4, r5, lr}         @ 020D39F0 38402de9
-    bl       thunk_02079140           @ 020D39F4 d195feeb
+    bl       task_get_current         @ 020D39F4 d195feeb
     mov      r5, r0                   @ 020D39F8 0050a0e1
     mov      r4, #0                   @ 020D39FC 0040a0e3
 
@@ -903,7 +903,7 @@ sub_020D3A98:
 @ ======================================================================
 @ sub_020D3AB8  [arm]  addr=0x020D3AB8 size=0xFC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_0208927C, sub_020892A4, sub_020D3AB8, sub_02085084, sub_020AC8E4, sub_02106474, format_0210659C
+@   - Calls: sub_020892D0, sub_0208927C, sub_020892A4, sub_020D3AB8, obj_flags_set, sub_020AC8E4, sub_02106474, format_0210659C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D3AB8:
@@ -933,15 +933,15 @@ loc_020D3AF4:
     mov      r5, #2                   @ 020D3B0C 0250a0e3
     ldr      r0, [r0, #0x2c]          @ 020D3B10 2c0090e5
     mov      r1, r5                   @ 020D3B14 0510a0e1
-    bl       sub_02085084             @ 020D3B18 59c5feeb
+    bl       obj_flags_set            @ 020D3B18 59c5feeb
     ldr      r0, [sl, #0x8c]          @ 020D3B1C 8c009ae5
     mov      r1, r5                   @ 020D3B20 0510a0e1
     ldr      r0, [r0, #0x30]          @ 020D3B24 300090e5
-    bl       sub_02085084             @ 020D3B28 55c5feeb
+    bl       obj_flags_set            @ 020D3B28 55c5feeb
     ldr      r0, [sl, #0x8c]          @ 020D3B2C 8c009ae5
     mov      r1, r5                   @ 020D3B30 0510a0e1
     ldr      r0, [r0, #0x34]          @ 020D3B34 340090e5
-    bl       sub_02085084             @ 020D3B38 51c5feeb
+    bl       obj_flags_set            @ 020D3B38 51c5feeb
     sub      r0, r5, #3               @ 020D3B3C 030045e2
     cmp      r4, r0                   @ 020D3B40 000054e1
     addeq    sp, sp, #0x28            @ 020D3B44 28d08d02
@@ -1130,15 +1130,15 @@ loc_020D3DC4:
     mov      r4, #2                   @ 020D3DCC 0240a0e3
     ldr      r0, [r0, #0x2c]          @ 020D3DD0 2c0090e5
     mov      r1, r4                   @ 020D3DD4 0410a0e1
-    bl       sub_020850AC             @ 020D3DD8 b3c4feeb
+    bl       obj_flags_clear          @ 020D3DD8 b3c4feeb
     ldr      r0, [sl, #0x8c]          @ 020D3DDC 8c009ae5
     mov      r1, r4                   @ 020D3DE0 0410a0e1
     ldr      r0, [r0, #0x30]          @ 020D3DE4 300090e5
-    bl       sub_020850AC             @ 020D3DE8 afc4feeb
+    bl       obj_flags_clear          @ 020D3DE8 afc4feeb
     ldr      r0, [sl, #0x8c]          @ 020D3DEC 8c009ae5
     mov      r1, r4                   @ 020D3DF0 0410a0e1
     ldr      r0, [r0, #0x34]          @ 020D3DF4 340090e5
-    bl       sub_020850AC             @ 020D3DF8 abc4feeb
+    bl       obj_flags_clear          @ 020D3DF8 abc4feeb
     ldr      r0, [sp, #8]             @ 020D3DFC 08009de5
     add      r2, sp, #0xc             @ 020D3E00 0c208de2
     ldrsb    r1, [r0, #2]             @ 020D3E04 d210d0e1
@@ -1325,13 +1325,13 @@ loc_020D3F94:
 @ ======================================================================
 @ sub_020D40A8  [arm]  addr=0x020D40A8 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020D435C, sub_020D4130
+@   - Calls: task_get_current, sub_020D435C, sub_020D4130
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D40A8:
     .arm
     push     {r4, lr}                 @ 020D40A8 10402de9
-    bl       thunk_02079140           @ 020D40AC 2394feeb
+    bl       task_get_current         @ 020D40AC 2394feeb
     mov      r4, r0                   @ 020D40B0 0040a0e1
     ldr      r1, [r4, #0x8c]          @ 020D40B4 8c1094e5
     ldr      r1, [r1, #0x1d4]         @ 020D40B8 d41191e5
@@ -1345,13 +1345,13 @@ sub_020D40A8:
 @ ======================================================================
 @ sub_020D40D4  [arm]  addr=0x020D40D4 size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, thunk_02092F3C, sub_020C6B4C, thunk_020B8F48, sub_020C7EFC, sub_020C812C
+@   - Calls: task_get_current, sub_020B8308, resource_ref_release, thunk_02092F3C, sub_020C6B4C, thunk_020B8F48, sub_020C7EFC, sub_020C812C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D40D4:
     .arm
     push     {r3, r4, r5, lr}         @ 020D40D4 38402de9
-    bl       thunk_02079140           @ 020D40D8 1894feeb
+    bl       task_get_current         @ 020D40D8 1894feeb
     mov      r5, r0                   @ 020D40DC 0050a0e1
     ldr      r0, [r5, #0x8c]          @ 020D40E0 8c0095e5
     ldr      r0, [r0]                 @ 020D40E4 000090e5
@@ -2044,13 +2044,13 @@ loc_020D4960:
 @ ======================================================================
 @ sub_020D4984  [arm]  addr=0x020D4984 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D4984:
     .arm
     push     {r3, r4, r5, lr}         @ 020D4984 38402de9
-    bl       thunk_02079140           @ 020D4988 ec91feeb
+    bl       task_get_current         @ 020D4988 ec91feeb
     mov      r5, r0                   @ 020D498C 0050a0e1
     mov      r4, #0                   @ 020D4990 0040a0e3
 
@@ -2129,7 +2129,7 @@ sub_020D4A2C:
 @ ======================================================================
 @ sub_020D4A4C  [arm]  addr=0x020D4A4C size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_0208927C, sub_020892A4, sub_020D4A4C, sub_02085084
+@   - Calls: sub_020892D0, sub_0208927C, sub_020892A4, sub_020D4A4C, obj_flags_set
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D4A4C:
@@ -2156,16 +2156,16 @@ sub_020D4A4C:
     mov      r6, #2                   @ 020D4A98 0260a0e3
     ldr      r0, [r0, #0x2c]          @ 020D4A9C 2c0090e5
     mov      r1, r6                   @ 020D4AA0 0610a0e1
-    bl       sub_02085084             @ 020D4AA4 76c1feeb
+    bl       obj_flags_set            @ 020D4AA4 76c1feeb
     ldr      r0, [r5, #0x8c]          @ 020D4AA8 8c0095e5
     mov      r1, r6                   @ 020D4AAC 0610a0e1
     ldr      r0, [r0, #0x30]          @ 020D4AB0 300090e5
-    bl       sub_02085084             @ 020D4AB4 72c1feeb
+    bl       obj_flags_set            @ 020D4AB4 72c1feeb
 
 @ ======================================================================
 @ sub_020D4AB8  [arm]  addr=0x020D4AB8 size=0x130  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020D4AB8, sub_020AC8E4, sub_02106474, format_0210659C, sub_0208927C, sub_020892A4, sub_02090718 ...
+@   - Calls: obj_flags_set, sub_020D4AB8, sub_020AC8E4, sub_02106474, format_0210659C, sub_0208927C, sub_020892A4, sub_02090718 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D4AB8:
@@ -2174,7 +2174,7 @@ sub_020D4AB8:
     mov      r1, r6                   @ 020D4ABC 0610a0e1
     add      r0, r0, sb, lsl #2       @ 020D4AC0 090180e0
     ldr      r0, [r0, #0x34]          @ 020D4AC4 340090e5
-    bl       sub_02085084             @ 020D4AC8 6dc1feeb
+    bl       obj_flags_set            @ 020D4AC8 6dc1feeb
     add      r0, sb, #1               @ 020D4ACC 010089e2
     lsl      r0, r0, #0x10            @ 020D4AD0 0008a0e1
     asr      sb, r0, #0x10            @ 020D4AD4 4098a0e1
@@ -2250,7 +2250,7 @@ sub_020D4AB8:
 @ ======================================================================
 @ sub_020D4BE8  [arm]  addr=0x020D4BE8 size=0x120  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D5DD8, sub_020D5DC4, sub_020C8144, sub_0208927C, sub_020892A4, sub_020D4BE8, sub_020B8598, sub_020850AC ...
+@   - Calls: sub_020D5DD8, sub_020D5DC4, sub_020C8144, sub_0208927C, sub_020892A4, sub_020D4BE8, sub_020B8598, obj_flags_clear ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D4BE8:
@@ -2300,11 +2300,11 @@ sub_020D4BE8:
     mov      r7, #2                   @ 020D4C90 0270a0e3
     ldr      r0, [r0, #0x2c]          @ 020D4C94 2c0090e5
     mov      r1, r7                   @ 020D4C98 0710a0e1
-    bl       sub_020850AC             @ 020D4C9C 02c1feeb
+    bl       obj_flags_clear          @ 020D4C9C 02c1feeb
     ldr      r0, [r5, #0x8c]          @ 020D4CA0 8c0095e5
     mov      r1, r7                   @ 020D4CA4 0710a0e1
     ldr      r0, [r0, #0x30]          @ 020D4CA8 300090e5
-    bl       sub_020850AC             @ 020D4CAC fec0feeb
+    bl       obj_flags_clear          @ 020D4CAC fec0feeb
     ldr      r0, [sl, #0xc]           @ 020D4CB0 0c009ae5
     ldrsh    r0, [r0]                 @ 020D4CB4 f000d0e1
     bl       sub_020C8200             @ 020D4CB8 50cdffeb
@@ -2332,7 +2332,7 @@ loc_020D4CD8:
 @ ======================================================================
 @ sub_020D4D08  [arm]  addr=0x020D4D08 size=0x80  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020C6E30, sub_02084F00, sub_020850AC, sub_020D4D08
+@   - Calls: sub_020C6E30, sub_02084F00, obj_flags_clear, sub_020D4D08
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D4D08:
@@ -2356,7 +2356,7 @@ sub_020D4D08:
     mov      r1, r7                   @ 020D4D48 0710a0e1
     add      r0, r0, r8, lsl #2       @ 020D4D4C 080180e0
     ldr      r0, [r0, #0x34]          @ 020D4D50 340090e5
-    bl       sub_020850AC             @ 020D4D54 d4c0feeb
+    bl       obj_flags_clear          @ 020D4D54 d4c0feeb
 loc_020D4D58:
     add      r0, r8, #1               @ 020D4D58 010088e2
     lsl      r0, r0, #0x10            @ 020D4D5C 0008a0e1
@@ -2375,7 +2375,7 @@ loc_020D4D64:
 @ ======================================================================
 @ sub_020D4D88  [arm]  addr=0x020D4D88 size=0x80  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020D4D88, sub_020D5DC4, sub_020C8144, sub_0208927C, sub_020892A4
+@   - Calls: obj_flags_set, sub_020D4D88, sub_020D5DC4, sub_020C8144, sub_0208927C, sub_020892A4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D4D88:
@@ -2384,7 +2384,7 @@ sub_020D4D88:
     mov      r1, r7                   @ 020D4D8C 0710a0e1
     add      r0, r0, r4, lsl #2       @ 020D4D90 040180e0
     ldr      r0, [r0, #0x34]          @ 020D4D94 340090e5
-    bl       sub_02085084             @ 020D4D98 b9c0feeb
+    bl       obj_flags_set            @ 020D4D98 b9c0feeb
     add      r0, r4, #1               @ 020D4D9C 010084e2
     lsl      r0, r0, #0x10            @ 020D4DA0 0008a0e1
     asr      r4, r0, #0x10            @ 020D4DA4 4048a0e1
@@ -2632,13 +2632,13 @@ sub_020D4FD0:
 @ ======================================================================
 @ sub_020D50F4  [arm]  addr=0x020D50F4 size=0x1C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020D5188, sub_020D5424
+@   - Calls: task_get_current, sub_020D5188, sub_020D5424
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D50F4:
     .arm
     push     {r4, lr}                 @ 020D50F4 10402de9
-    bl       thunk_02079140           @ 020D50F8 1090feeb
+    bl       task_get_current         @ 020D50F8 1090feeb
     mov      r4, r0                   @ 020D50FC 0040a0e1
     bl       sub_020D5188             @ 020D5100 200000eb
     mov      r0, r4                   @ 020D5104 0400a0e1
@@ -2648,13 +2648,13 @@ sub_020D50F4:
 @ ======================================================================
 @ sub_020D5110  [arm]  addr=0x020D5110 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, thunk_02092F3C, sub_020C6B4C
+@   - Calls: task_get_current, sub_020B8308, resource_ref_release, thunk_02092F3C, sub_020C6B4C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D5110:
     .arm
     push     {r3, r4, r5, lr}         @ 020D5110 38402de9
-    bl       thunk_02079140           @ 020D5114 0990feeb
+    bl       task_get_current         @ 020D5114 0990feeb
     mov      r4, r0                   @ 020D5118 0040a0e1
     ldr      r0, [r4, #0x8c]          @ 020D511C 8c0094e5
     ldr      r0, [r0]                 @ 020D5120 000090e5
@@ -3068,26 +3068,26 @@ sub_020D5570:
 @ ======================================================================
 @ sub_020D5664  [arm]  addr=0x020D5664 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020D5A08
+@   - Calls: task_get_current, sub_020D5A08
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D5664:
     .arm
     push     {r3, lr}                 @ 020D5664 08402de9
-    bl       thunk_02079140           @ 020D5668 b48efeeb
+    bl       task_get_current         @ 020D5668 b48efeeb
     bl       sub_020D5A08             @ 020D566C e50000eb
     pop      {r3, pc}                 @ 020D5670 0880bde8
 
 @ ======================================================================
 @ sub_020D5674  [arm]  addr=0x020D5674 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D5674:
     .arm
     push     {r3, r4, r5, lr}         @ 020D5674 38402de9
-    bl       thunk_02079140           @ 020D5678 b08efeeb
+    bl       task_get_current         @ 020D5678 b08efeeb
     mov      r5, r0                   @ 020D567C 0050a0e1
     mov      r4, #0                   @ 020D5680 0040a0e3
 
@@ -3214,7 +3214,7 @@ sub_020D5718:
 @ ======================================================================
 @ sub_020D57F8  [arm]  addr=0x020D57F8 size=0x114  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020D5E80, sub_020D57F8, sub_02084DA4, thunk_020D5E48, sub_020B806C, sub_020850AC, sub_02084F00, sub_020D5E58 ...
+@   - Calls: sub_020D5E80, sub_020D57F8, obj_destroy, thunk_020D5E48, sub_020B806C, obj_flags_clear, sub_02084F00, sub_020D5E58 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D57F8:
@@ -3232,7 +3232,7 @@ sub_020D57F8:
     ldr      r0, [r5, #0x8c]          @ 020D5820 8c0095e5
     add      r0, r0, r4, lsl #2       @ 020D5824 040180e0
     ldr      r0, [r0, #0x30]          @ 020D5828 300090e5
-    bl       sub_02084DA4             @ 020D582C 5cbdfeeb
+    bl       obj_destroy              @ 020D582C 5cbdfeeb
     add      r0, r4, #2               @ 020D5830 020084e2
     bl       thunk_020D5E48           @ 020D5834 830100eb
     ldr      r1, [r5, #0x20]          @ 020D5838 201095e5
@@ -3250,7 +3250,7 @@ sub_020D57F8:
     ldr      r0, [r5, #0x8c]          @ 020D5868 8c0095e5
     add      r0, r0, r4, lsl #2       @ 020D586C 040180e0
     ldr      r0, [r0, #0x30]          @ 020D5870 300090e5
-    bl       sub_020850AC             @ 020D5874 0cbefeeb
+    bl       obj_flags_clear          @ 020D5874 0cbefeeb
     ldrsb    r0, [r8]                 @ 020D5878 d000d8e1
     mov      r1, #0                   @ 020D587C 0010a0e3
     cmp      r0, #6                   @ 020D5880 060050e3
@@ -3288,7 +3288,7 @@ loc_020D58C0:
     ldrsh    r2, [sp, #0xc]           @ 020D58FC fc20dde1
     add      r1, r6, r1               @ 020D5900 011086e0
     add      r2, r3, r2               @ 020D5904 022083e0
-    bl       sub_02084E64             @ 020D5908 55bdfeeb
+    bl       obj_set_position         @ 020D5908 55bdfeeb
 
 @ ======================================================================
 @ sub_020D590C  [arm]  addr=0x020D590C size=0xFC  category=unknown
@@ -5014,13 +5014,13 @@ sub_020D665C:
 @ ======================================================================
 @ sub_020D66F0  [arm]  addr=0x020D66F0 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D66F0:
     .arm
     push     {r3, r4, r5, lr}         @ 020D66F0 38402de9
-    bl       thunk_02079140           @ 020D66F4 918afeeb
+    bl       task_get_current         @ 020D66F4 918afeeb
     mov      r5, r0                   @ 020D66F8 0050a0e1
     mov      r4, #0                   @ 020D66FC 0040a0e3
 
@@ -5101,7 +5101,7 @@ sub_020D679C:
 @ ======================================================================
 @ sub_020D67C0  [arm]  addr=0x020D67C0 size=0x240  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020892D0, sub_0208927C, sub_020892A4, sub_020D67C0, sub_02085084, sub_020AE7F8, sub_020AC7D8, sub_020D747C ...
+@   - Calls: sub_020892D0, sub_0208927C, sub_020892A4, sub_020D67C0, obj_flags_set, sub_020AE7F8, sub_020AC7D8, sub_020D747C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D67C0:
@@ -5132,7 +5132,7 @@ loc_020D6800:
     mov      r4, #2                   @ 020D6818 0240a0e3
     ldr      r0, [r0, #0x28]          @ 020D681C 280090e5
     mov      r1, r4                   @ 020D6820 0410a0e1
-    bl       sub_02085084             @ 020D6824 16bafeeb
+    bl       obj_flags_set            @ 020D6824 16bafeeb
     ldr      r0, [sp, #8]             @ 020D6828 08009de5
     sub      r1, r4, #3               @ 020D682C 031044e2
     cmp      r0, r1                   @ 020D6830 010050e1
@@ -5288,7 +5288,7 @@ loc_020D6A30:
 @ ======================================================================
 @ sub_020D6A44  [arm]  addr=0x020D6A44 size=0x178  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020DC41C, sub_020C8144, sub_0208927C, sub_020892A4, sub_020B8530, sub_020B8598, sub_020D6BBC, sub_02085084 ...
+@   - Calls: sub_020DC41C, sub_020C8144, sub_0208927C, sub_020892A4, sub_020B8530, sub_020B8598, sub_020D6BBC, obj_flags_set ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D6A44:
@@ -5340,7 +5340,7 @@ sub_020D6A44:
     ldr      r0, [sl, #0x8c]          @ 020D6AF4 8c009ae5
     mov      r1, #2                   @ 020D6AF8 0210a0e3
     ldr      r0, [r0, #0x28]          @ 020D6AFC 280090e5
-    bl       sub_02085084             @ 020D6B00 5fb9feeb
+    bl       obj_flags_set            @ 020D6B00 5fb9feeb
     add      sp, sp, #0x10            @ 020D6B04 10d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 020D6B08 f88fbde8
 loc_020D6B0C:
@@ -5371,7 +5371,7 @@ loc_020D6B0C:
     mov      r5, r0                   @ 020D6B6C 0050a0e1
     ldr      r0, [sl, #0x8c]          @ 020D6B70 8c009ae5
     ldr      r0, [r0, #0x28]          @ 020D6B74 280090e5
-    bl       sub_02084DA4             @ 020D6B78 89b8feeb
+    bl       obj_destroy              @ 020D6B78 89b8feeb
     mov      r0, r4                   @ 020D6B7C 0400a0e1
     bl       thunk_020DC40C           @ 020D6B80 211600eb
     ldr      r1, [sl, #0x20]          @ 020D6B84 20109ae5
@@ -5617,26 +5617,26 @@ sub_020D6E0C:
 @ ======================================================================
 @ sub_020D6ED4  [arm]  addr=0x020D6ED4 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020D6F58
+@   - Calls: task_get_current, sub_020D6F58
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D6ED4:
     .arm
     push     {r3, lr}                 @ 020D6ED4 08402de9
-    bl       thunk_02079140           @ 020D6ED8 9888feeb
+    bl       task_get_current         @ 020D6ED8 9888feeb
     bl       sub_020D6F58             @ 020D6EDC 1d0000eb
     pop      {r3, pc}                 @ 020D6EE0 0880bde8
 
 @ ======================================================================
 @ sub_020D6EE4  [arm]  addr=0x020D6EE4 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, sub_020C6B4C
+@   - Calls: task_get_current, sub_020B8308, resource_ref_release, sub_020C6B4C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D6EE4:
     .arm
     push     {r3, r4, r5, lr}         @ 020D6EE4 38402de9
-    bl       thunk_02079140           @ 020D6EE8 9488feeb
+    bl       task_get_current         @ 020D6EE8 9488feeb
     mov      r4, r0                   @ 020D6EEC 0040a0e1
     ldr      r0, [r4, #0x8c]          @ 020D6EF0 8c0094e5
     ldr      r0, [r0]                 @ 020D6EF4 000090e5
@@ -5995,7 +5995,7 @@ sub_020D733C:
 @ ======================================================================
 @ sub_020D7378  [arm]  addr=0x020D7378 size=0xA4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020AE7F8, sub_02085084, sub_020DC430, sub_02084DA4, thunk_020DC40C, sub_020B806C, sub_020D7378
+@   - Calls: sub_020AE7F8, obj_flags_set, sub_020DC430, obj_destroy, thunk_020DC40C, sub_020B806C, sub_020D7378
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D7378:
@@ -6011,7 +6011,7 @@ sub_020D7378:
     add      r0, r0, r6, lsl #2       @ 020D7398 060180e0
     ldr      r0, [r0, #0x3c]          @ 020D739C 3c0090e5
     mov      r1, r5                   @ 020D73A0 0510a0e1
-    bl       sub_02085084             @ 020D73A4 36b7feeb
+    bl       obj_flags_set            @ 020D73A4 36b7feeb
     b        loc_020D7404             @ 020D73A8 150000ea
 loc_020D73AC:
     add      r0, r0, #0x200           @ 020D73AC 020c80e2
@@ -6022,7 +6022,7 @@ loc_020D73AC:
     mov      r8, r0                   @ 020D73C0 0080a0e1
     add      r0, r1, r6, lsl #2       @ 020D73C4 060181e0
     ldr      r0, [r0, #0x3c]          @ 020D73C8 3c0090e5
-    bl       sub_02084DA4             @ 020D73CC 74b6feeb
+    bl       obj_destroy              @ 020D73CC 74b6feeb
     add      r0, r6, #7               @ 020D73D0 070086e2
     bl       thunk_020DC40C           @ 020D73D4 0c1400eb
     ldr      r1, [r7, #0x20]          @ 020D73D8 201097e5
@@ -6047,7 +6047,7 @@ loc_020D7404:
 @ ======================================================================
 @ sub_020D741C  [arm]  addr=0x020D741C size=0x40  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02084E64
+@   - Calls: obj_set_position
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020D741C:
@@ -6066,7 +6066,7 @@ sub_020D741C:
     asr      r2, r2, #0x10            @ 020D7448 4228a0e1
     add      r1, r1, #0x30            @ 020D744C 301081e2
     add      r2, r2, #0x30            @ 020D7450 302082e2
-    bl       sub_02084E64             @ 020D7454 82b6feeb
+    bl       obj_set_position         @ 020D7454 82b6feeb
     pop      {r3, pc}                 @ 020D7458 0880bde8
 
 @ ======================================================================
@@ -6248,13 +6248,13 @@ sub_020D74DC:
 @ ======================================================================
 @ sub_020D768C  [arm]  addr=0x020D768C size=0xC0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, sub_020C6B4C, sub_020C7EFC, sub_020C812C
+@   - Calls: task_get_current, sub_020B8308, resource_ref_release, sub_020C6B4C, sub_020C7EFC, sub_020C812C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D768C:
     .arm
     push     {r3, r4, r5, lr}         @ 020D768C 38402de9
-    bl       thunk_02079140           @ 020D7690 aa86feeb
+    bl       task_get_current         @ 020D7690 aa86feeb
     mov      r4, r0                   @ 020D7694 0040a0e1
     ldr      r1, [r4, #0x8c]          @ 020D7698 8c1094e5
     ldr      r0, [r1, #0x1d4]         @ 020D769C d40191e5
@@ -6357,7 +6357,7 @@ sub_020D77B0:
 @ ======================================================================
 @ sub_020D77D0  [arm]  addr=0x020D77D0 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020D77D0
+@   - Calls: obj_flags_set, sub_020D77D0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D77D0:
@@ -6366,7 +6366,7 @@ sub_020D77D0:
     mov      r1, r7                   @ 020D77D4 0710a0e1
     add      r0, r0, sb, lsl #2       @ 020D77D8 090180e0
     ldr      r0, [r0, #0x28]          @ 020D77DC 280090e5
-    bl       sub_02085084             @ 020D77E0 27b6feeb
+    bl       obj_flags_set            @ 020D77E0 27b6feeb
     add      r0, sb, #1               @ 020D77E4 010089e2
     lsl      r0, r0, #0x10            @ 020D77E8 0008a0e1
     asr      sb, r0, #0x10            @ 020D77EC 4098a0e1
@@ -6378,7 +6378,7 @@ sub_020D77D0:
 @ ======================================================================
 @ sub_020D7800  [arm]  addr=0x020D7800 size=0x5E4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020D7800, sub_020AE81C, sub_020A513C, sub_020B8308, sub_0207D4F4, thunk_020DC4C4, sub_020B8320 ...
+@   - Calls: obj_flags_set, sub_020D7800, sub_020AE81C, sub_020A513C, sub_020B8308, sub_0207D4F4, thunk_020DC4C4, sub_020B8320 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D7800:
@@ -6387,12 +6387,12 @@ sub_020D7800:
     mov      r1, r7                   @ 020D7804 0710a0e1
     add      r0, r0, sb, lsl #2       @ 020D7808 090180e0
     ldr      r0, [r0, #0x50]          @ 020D780C 500090e5
-    bl       sub_02085084             @ 020D7810 1bb6feeb
+    bl       obj_flags_set            @ 020D7810 1bb6feeb
     ldr      r0, [r6, #0x8c]          @ 020D7814 8c0096e5
     mov      r1, r7                   @ 020D7818 0710a0e1
     add      r0, r0, sb, lsl #2       @ 020D781C 090180e0
     ldr      r0, [r0, #0x70]          @ 020D7820 700090e5
-    bl       sub_02085084             @ 020D7824 16b6feeb
+    bl       obj_flags_set            @ 020D7824 16b6feeb
     add      r0, sb, #1               @ 020D7828 010089e2
     lsl      r0, r0, #0x10            @ 020D782C 0008a0e1
     asr      sb, r0, #0x10            @ 020D7830 4098a0e1
@@ -6775,7 +6775,7 @@ loc_020D7D58:
 @ ======================================================================
 @ sub_020D7DE4  [arm]  addr=0x020D7DE4 size=0x184  category=unknown
 @   - Contains a loop
-@   - Calls: sub_020AE97C, sub_020850AC, sub_020AE948, sub_020ADEAC, sub_020AC7D8, sub_020C6E30, sub_02084F00, sub_0208927C ...
+@   - Calls: sub_020AE97C, obj_flags_clear, sub_020AE948, sub_020ADEAC, sub_020AC7D8, sub_020C6E30, sub_02084F00, sub_0208927C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D7DE4:
@@ -6799,7 +6799,7 @@ loc_020D7E1C:
     mov      r1, #2                   @ 020D7E20 0210a0e3
     add      r0, r0, r8, lsl #2       @ 020D7E24 080180e0
     ldr      r0, [r0, #0x28]          @ 020D7E28 280090e5
-    bl       sub_020850AC             @ 020D7E2C 9eb4feeb
+    bl       obj_flags_clear          @ 020D7E2C 9eb4feeb
     ldr      r0, [sl, #0x8c]          @ 020D7E30 8c009ae5
     mov      r1, r8                   @ 020D7E34 0810a0e1
     add      r0, r0, #0x200           @ 020D7E38 020c80e2
@@ -6850,7 +6850,7 @@ loc_020D7E84:
     mov      r1, #2                   @ 020D7EE8 0210a0e3
     add      r0, r0, r8, lsl #2       @ 020D7EEC 080180e0
     ldr      r0, [r0, #0x70]          @ 020D7EF0 700090e5
-    bl       sub_020850AC             @ 020D7EF4 6cb4feeb
+    bl       obj_flags_clear          @ 020D7EF4 6cb4feeb
     ldrsb    r2, [r6, #0x3c]          @ 020D7EF8 dc23d6e1
     ldr      r1, [pc, #0x60]          @ 020D7EFC 60109fe5 | ptr 0x0215AE9C
     add      r0, sp, #0xc             @ 020D7F00 0c008de2
@@ -6908,7 +6908,7 @@ sub_020D7F68:
 @ ======================================================================
 @ sub_020D7FA8  [arm]  addr=0x020D7FA8 size=0xA4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020D804C, sub_020AC8E4, sub_02106474, sub_0208927C, sub_020892A4, sub_020850AC
+@   - Calls: sub_020D804C, sub_020AC8E4, sub_02106474, sub_0208927C, sub_020892A4, obj_flags_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D7FA8:
@@ -6950,7 +6950,7 @@ sub_020D7FA8:
     mov      r1, #2                   @ 020D8030 0210a0e3
     add      r0, r0, r7, lsl #2       @ 020D8034 070180e0
     ldr      r0, [r0, #0x50]          @ 020D8038 500090e5
-    bl       sub_020850AC             @ 020D803C 1ab4feeb
+    bl       obj_flags_clear          @ 020D803C 1ab4feeb
     add      r0, r7, #1               @ 020D8040 010087e2
     lsl      r0, r0, #0x10            @ 020D8044 0008a0e1
     asr      r7, r0, #0x10            @ 020D8048 4078a0e1
@@ -7060,7 +7060,7 @@ loc_020D8164:
 @ ======================================================================
 @ sub_020D8194  [arm]  addr=0x020D8194 size=0xDC  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020DC4B0, sub_02084F00, sub_020850AC, sub_020B8788, sub_020D8194, sub_020AEB70, sub_020C88B4, sub_02106474 ...
+@   - Calls: sub_020DC4B0, sub_02084F00, obj_flags_clear, sub_020B8788, sub_020D8194, sub_020AEB70, sub_020C88B4, sub_02106474 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D8194:
@@ -7076,7 +7076,7 @@ sub_020D8194:
     mov      r1, sb                   @ 020D81B4 0910a0e1
     add      r0, r0, sl, lsl #2       @ 020D81B8 0a0180e0
     ldr      r0, [r0, #0x28]          @ 020D81BC 280090e5
-    bl       sub_020850AC             @ 020D81C0 b9b3feeb
+    bl       obj_flags_clear          @ 020D81C0 b9b3feeb
     ldr      r0, [r6, #0x8c]          @ 020D81C4 8c0096e5
     add      r1, sl, r5               @ 020D81C8 05108ae0
     ldr      r0, [r0, #4]             @ 020D81CC 040090e5
@@ -7210,7 +7210,7 @@ loc_020D836C:
 @ ======================================================================
 @ sub_020D839C  [arm]  addr=0x020D839C size=0xE0  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020DC4B0, sub_02084F00, sub_020850AC, sub_020B8788, sub_020D839C, sub_020AEBE4, sub_020C88B4, sub_02106474 ...
+@   - Calls: sub_020DC4B0, sub_02084F00, obj_flags_clear, sub_020B8788, sub_020D839C, sub_020AEBE4, sub_020C88B4, sub_02106474 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D839C:
@@ -7226,7 +7226,7 @@ sub_020D839C:
     mov      r1, sb                   @ 020D83BC 0910a0e1
     add      r0, r0, sl, lsl #2       @ 020D83C0 0a0180e0
     ldr      r0, [r0, #0x28]          @ 020D83C4 280090e5
-    bl       sub_020850AC             @ 020D83C8 37b3feeb
+    bl       obj_flags_clear          @ 020D83C8 37b3feeb
     ldr      r0, [r6, #0x8c]          @ 020D83CC 8c0096e5
     add      r1, sl, r5               @ 020D83D0 05108ae0
     ldr      r0, [r0, #4]             @ 020D83D4 040090e5
@@ -7368,7 +7368,7 @@ sub_020D850C:
 @ ======================================================================
 @ sub_020D8544  [arm]  addr=0x020D8544 size=0x90  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_020DC4B0, sub_02084F00, sub_020850AC, sub_020B8788, sub_020D8544
+@   - Calls: sub_020DC4B0, sub_02084F00, obj_flags_clear, sub_020B8788, sub_020D8544
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D8544:
@@ -7384,7 +7384,7 @@ sub_020D8544:
     mov      r1, r5                   @ 020D8564 0510a0e1
     add      r0, r0, r7, lsl #2       @ 020D8568 070180e0
     ldr      r0, [r0, #0x28]          @ 020D856C 280090e5
-    bl       sub_020850AC             @ 020D8570 cdb2feeb
+    bl       obj_flags_clear          @ 020D8570 cdb2feeb
     ldr      r0, [r4, #0x8c]          @ 020D8574 8c0094e5
     lsl      r1, r7, #1               @ 020D8578 8710a0e1
     ldr      r0, [r0, #4]             @ 020D857C 040090e5
@@ -7690,26 +7690,26 @@ sub_020D885C:
 @ ======================================================================
 @ sub_020D88FC  [arm]  addr=0x020D88FC size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020D8DC0
+@   - Calls: task_get_current, sub_020D8DC0
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D88FC:
     .arm
     push     {r3, lr}                 @ 020D88FC 08402de9
-    bl       thunk_02079140           @ 020D8900 0e82feeb
+    bl       task_get_current         @ 020D8900 0e82feeb
     bl       sub_020D8DC0             @ 020D8904 2d0100eb
     pop      {r3, pc}                 @ 020D8908 0880bde8
 
 @ ======================================================================
 @ sub_020D890C  [arm]  addr=0x020D890C size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D890C:
     .arm
     push     {r3, r4, r5, lr}         @ 020D890C 38402de9
-    bl       thunk_02079140           @ 020D8910 0a82feeb
+    bl       task_get_current         @ 020D8910 0a82feeb
     mov      r5, r0                   @ 020D8914 0050a0e1
     mov      r4, #0                   @ 020D8918 0040a0e3
 
@@ -7974,7 +7974,7 @@ sub_020D8BB8:
 @ ======================================================================
 @ sub_020D8C04  [arm]  addr=0x020D8C04 size=0xAC  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020C6E30, sub_02084F00, sub_020850AC, sub_020D8C04, sub_020AE81C, sub_020D8CB0
+@   - Calls: obj_flags_set, sub_020C6E30, sub_02084F00, obj_flags_clear, sub_020D8C04, sub_020AE81C, sub_020D8CB0
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D8C04:
@@ -7983,7 +7983,7 @@ sub_020D8C04:
     mov      r1, r8                   @ 020D8C08 0810a0e1
     add      r0, r0, sl, lsl #2       @ 020D8C0C 0a0180e0
     ldr      r0, [r0, #0x34]          @ 020D8C10 340090e5
-    bl       sub_02085084             @ 020D8C14 1ab1feeb
+    bl       obj_flags_set            @ 020D8C14 1ab1feeb
     lsl      r0, sl, #1               @ 020D8C18 8a00a0e1
     ldrsh    r1, [sb, r0]             @ 020D8C1C f01099e1
     cmp      r1, r5                   @ 020D8C20 050051e1
@@ -8000,7 +8000,7 @@ sub_020D8C04:
     mov      r1, r8                   @ 020D8C4C 0810a0e1
     add      r0, r0, sl, lsl #2       @ 020D8C50 0a0180e0
     ldr      r0, [r0, #0x34]          @ 020D8C54 340090e5
-    bl       sub_020850AC             @ 020D8C58 13b1feeb
+    bl       obj_flags_clear          @ 020D8C58 13b1feeb
 loc_020D8C5C:
     add      r0, sl, #1               @ 020D8C5C 01008ae2
     lsl      r0, r0, #0x10            @ 020D8C60 0008a0e1
@@ -8036,7 +8036,7 @@ sub_020D8CB0:
 @ ======================================================================
 @ sub_020D8CB4  [arm]  addr=0x020D8CB4 size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020D8CB4, sub_020850AC
+@   - Calls: obj_flags_set, sub_020D8CB4, obj_flags_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D8CB4:
@@ -8045,7 +8045,7 @@ sub_020D8CB4:
     mov      r1, r6                   @ 020D8CB8 0610a0e1
     add      r0, r0, r5, lsl #2       @ 020D8CBC 050180e0
     ldr      r0, [r0, #0x48]          @ 020D8CC0 480090e5
-    bl       sub_02085084             @ 020D8CC4 eeb0feeb
+    bl       obj_flags_set            @ 020D8CC4 eeb0feeb
     add      r0, r5, #1               @ 020D8CC8 010085e2
     lsl      r0, r0, #0x10            @ 020D8CCC 0008a0e1
     asr      r5, r0, #0x10            @ 020D8CD0 4058a0e1
@@ -8058,7 +8058,7 @@ loc_020D8CDC:
     beq      loc_020D8CF8             @ 020D8CE8 0200000a
     ldr      r0, [r1, #0x50]          @ 020D8CEC 500091e5
     mov      r1, #2                   @ 020D8CF0 0210a0e3
-    bl       sub_020850AC             @ 020D8CF4 ecb0feeb
+    bl       obj_flags_clear          @ 020D8CF4 ecb0feeb
 loc_020D8CF8:
     ldr      r0, [r4, #0x8c]          @ 020D8CF8 8c0094e5
     ldr      r0, [r0, #0x1d4]         @ 020D8CFC d40190e5
@@ -8070,7 +8070,7 @@ loc_020D8CF8:
 @ ======================================================================
 @ sub_020D8D10  [arm]  addr=0x020D8D10 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020D8D10
+@   - Calls: obj_flags_set, sub_020D8D10
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D8D10:
@@ -8079,7 +8079,7 @@ sub_020D8D10:
     mov      r1, r6                   @ 020D8D14 0610a0e1
     add      r0, r0, r5, lsl #2       @ 020D8D18 050180e0
     ldr      r0, [r0, #0x28]          @ 020D8D1C 280090e5
-    bl       sub_02085084             @ 020D8D20 d7b0feeb
+    bl       obj_flags_set            @ 020D8D20 d7b0feeb
     add      r0, r5, #1               @ 020D8D24 010085e2
     lsl      r0, r0, #0x10            @ 020D8D28 0008a0e1
     asr      r5, r0, #0x10            @ 020D8D2C 4058a0e1
@@ -8091,7 +8091,7 @@ sub_020D8D10:
 @ ======================================================================
 @ sub_020D8D40  [arm]  addr=0x020D8D40 size=0x80  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020DC4B0, sub_02084DA4, thunk_020DC4A0, sub_020B806C
+@   - Calls: sub_020DC4B0, obj_destroy, thunk_020DC4A0, sub_020B806C
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D8D40:
@@ -8110,7 +8110,7 @@ sub_020D8D40:
     ldr      r1, [r4, #0x8c]          @ 020D8D6C 8c1094e5
     mov      r5, r0                   @ 020D8D70 0050a0e1
     ldr      r0, [r1, #0x44]          @ 020D8D74 440091e5
-    bl       sub_02084DA4             @ 020D8D78 09b0feeb
+    bl       obj_destroy              @ 020D8D78 09b0feeb
     mov      r0, #7                   @ 020D8D7C 0700a0e3
     bl       thunk_020DC4A0           @ 020D8D80 c60d00eb
     mov      r3, r5                   @ 020D8D84 0530a0e1
@@ -8262,7 +8262,7 @@ sub_020D8F44:
 @ ======================================================================
 @ sub_020D8F68  [arm]  addr=0x020D8F68 size=0x194  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020C8314, sub_0208C1D4, sub_020D8970, sub_020D8D40, sub_02084E64, sub_020BBA54
+@   - Calls: sub_020C8314, sub_0208C1D4, sub_020D8970, sub_020D8D40, obj_set_position, sub_020BBA54
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020D8F68:
@@ -8347,12 +8347,12 @@ loc_020D9068:
     ldr      r0, [r2, #0x28]          @ 020D906C 280092e5
     add      r2, r4, #0x48            @ 020D9070 482084e2
     mov      r1, #0x18                @ 020D9074 1810a0e3
-    bl       sub_02084E64             @ 020D9078 79affeeb
+    bl       obj_set_position         @ 020D9078 79affeeb
     ldr      r0, [sb, #0x8c]          @ 020D907C 8c0099e5
     add      r2, r4, #0x48            @ 020D9080 482084e2
     ldr      r0, [r0, #0x2c]          @ 020D9084 2c0090e5
     mov      r1, #0xe8                @ 020D9088 e810a0e3
-    bl       sub_02084E64             @ 020D908C 74affeeb
+    bl       obj_set_position         @ 020D908C 74affeeb
     ldr      r1, [sb, #0x8c]          @ 020D9090 8c1099e5
     mov      r3, #7                   @ 020D9094 0730a0e3
     add      r0, r1, #0x100           @ 020D9098 010c81e2
@@ -8712,13 +8712,13 @@ sub_020D93B8:
 @ ======================================================================
 @ sub_020D94A8  [arm]  addr=0x020D94A8 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D94A8:
     .arm
     push     {r4, r5, r6, lr}         @ 020D94A8 70402de9
-    bl       thunk_02079140           @ 020D94AC 237ffeeb
+    bl       task_get_current         @ 020D94AC 237ffeeb
     mov      r6, r0                   @ 020D94B0 0060a0e1
     mov      r4, #0                   @ 020D94B4 0040a0e3
 
@@ -9084,13 +9084,13 @@ sub_020D98EC:
 @ ======================================================================
 @ sub_020D9960  [arm]  addr=0x020D9960 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020D99D8, sub_020D9B28, sub_020D9C0C, sub_020D9D70
+@   - Calls: task_get_current, sub_020D99D8, sub_020D9B28, sub_020D9C0C, sub_020D9D70
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D9960:
     .arm
     push     {r4, lr}                 @ 020D9960 10402de9
-    bl       thunk_02079140           @ 020D9964 f57dfeeb
+    bl       task_get_current         @ 020D9964 f57dfeeb
     mov      r4, r0                   @ 020D9968 0040a0e1
     bl       sub_020D99D8             @ 020D996C 190000eb
     mov      r0, r4                   @ 020D9970 0400a0e1
@@ -9104,13 +9104,13 @@ sub_020D9960:
 @ ======================================================================
 @ sub_020D998C  [arm]  addr=0x020D998C size=0x4C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020C6B4C, sub_020B8308, resource_ref_release, thunk_020D9E70, sub_020C7EFC, sub_020C812C
+@   - Calls: task_get_current, sub_020C6B4C, sub_020B8308, resource_ref_release, thunk_020D9E70, sub_020C7EFC, sub_020C812C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D998C:
     .arm
     push     {r3, r4, r5, lr}         @ 020D998C 38402de9
-    bl       thunk_02079140           @ 020D9990 ea7dfeeb
+    bl       task_get_current         @ 020D9990 ea7dfeeb
     mov      r4, #1                   @ 020D9994 0140a0e3
     mov      r5, r0                   @ 020D9998 0050a0e1
     mov      r1, r4                   @ 020D999C 0410a0e1
@@ -9619,13 +9619,13 @@ sub_020D9E7C:
 @ ======================================================================
 @ sub_020D9FAC  [arm]  addr=0x020D9FAC size=0x50  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, sub_020C6B4C, sub_020C7EFC, sub_020C812C
+@   - Calls: task_get_current, sub_020B8308, resource_ref_release, sub_020C6B4C, sub_020C7EFC, sub_020C812C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020D9FAC:
     .arm
     push     {r3, r4, r5, lr}         @ 020D9FAC 38402de9
-    bl       thunk_02079140           @ 020D9FB0 627cfeeb
+    bl       task_get_current         @ 020D9FB0 627cfeeb
     mov      r5, r0                   @ 020D9FB4 0050a0e1
     ldr      r0, [r5, #0x8c]          @ 020D9FB8 8c0095e5
     ldr      r0, [r0]                 @ 020D9FBC 000090e5
@@ -9791,7 +9791,7 @@ sub_020DA06C:
     popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 020DA1D4 f08fbd08
     ldr      r0, [sl, #0x8c]          @ 020DA1D8 8c009ae5
     ldr      r0, [r0, #0x28]          @ 020DA1DC 280090e5
-    bl       sub_02084DA4             @ 020DA1E0 efaafeeb
+    bl       obj_destroy              @ 020DA1E0 efaafeeb
     mov      r0, r5                   @ 020DA1E4 0500a0e1
     bl       thunk_020DC58C           @ 020DA1E8 e70800eb
     ldr      r3, [r6, #4]             @ 020DA1EC 043096e5
@@ -9808,7 +9808,7 @@ sub_020DA06C:
     str      r0, [r2, #0x28]          @ 020DA218 280082e5
     ldr      r0, [sl, #0x8c]          @ 020DA21C 8c009ae5
     ldr      r0, [r0, #0x28]          @ 020DA220 280090e5
-    bl       sub_020850AC             @ 020DA224 a0abfeeb
+    bl       obj_flags_clear          @ 020DA224 a0abfeeb
     add      r1, sp, #0x10            @ 020DA228 10108de2
     mov      r0, fp                   @ 020DA22C 0b00a0e1
     bl       sub_020C8590             @ 020DA230 d6b8ffeb
@@ -9830,14 +9830,14 @@ sub_020DA06C:
     str      r2, [sp, #0xc]           @ 020DA270 0c208de5
     ldr      r0, [sl, #0x8c]          @ 020DA274 8c009ae5
     ldr      r0, [r0, #0x28]          @ 020DA278 280090e5
-    bl       sub_02084E64             @ 020DA27C f8aafeeb
+    bl       obj_set_position         @ 020DA27C f8aafeeb
     add      sp, sp, #0x14            @ 020DA280 14d08de2
     pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 020DA284 f08fbde8
 loc_020DA288:
     ldr      r0, [sl, #0x8c]          @ 020DA288 8c009ae5
     mov      r1, sb                   @ 020DA28C 0910a0e1
     ldr      r0, [r0, #0x28]          @ 020DA290 280090e5
-    bl       sub_02085084             @ 020DA294 7aabfeeb
+    bl       obj_flags_set            @ 020DA294 7aabfeeb
     add      sp, sp, #0x14            @ 020DA298 14d08de2
     pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 020DA29C f08fbde8
 
@@ -10062,13 +10062,13 @@ loc_020DA57C:
 @ ======================================================================
 @ sub_020DA5BC  [arm]  addr=0x020DA5BC size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020DA93C, sub_020DA660
+@   - Calls: task_get_current, sub_020DA93C, sub_020DA660
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DA5BC:
     .arm
     push     {r4, lr}                 @ 020DA5BC 10402de9
-    bl       thunk_02079140           @ 020DA5C0 de7afeeb
+    bl       task_get_current         @ 020DA5C0 de7afeeb
     mov      r4, r0                   @ 020DA5C4 0040a0e1
     ldr      r1, [r4, #0x8c]          @ 020DA5C8 8c1094e5
     ldr      r1, [r1, #0x1d4]         @ 020DA5CC d41191e5
@@ -10082,13 +10082,13 @@ sub_020DA5BC:
 @ ======================================================================
 @ sub_020DA5E8  [arm]  addr=0x020DA5E8 size=0x34  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020B8308, resource_ref_release, thunk_02092F3C, sub_020C6B4C
+@   - Calls: task_get_current, sub_020B8308, resource_ref_release, thunk_02092F3C, sub_020C6B4C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DA5E8:
     .arm
     push     {r3, r4, r5, lr}         @ 020DA5E8 38402de9
-    bl       thunk_02079140           @ 020DA5EC d37afeeb
+    bl       task_get_current         @ 020DA5EC d37afeeb
     mov      r4, r0                   @ 020DA5F0 0040a0e1
     ldr      r0, [r4, #0x8c]          @ 020DA5F4 8c0094e5
     ldr      r0, [r0]                 @ 020DA5F8 000090e5
@@ -10855,26 +10855,26 @@ loc_020DAEFC:
 @ ======================================================================
 @ sub_020DAF48  [arm]  addr=0x020DAF48 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020DB15C
+@   - Calls: task_get_current, sub_020DB15C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DAF48:
     .arm
     push     {r3, lr}                 @ 020DAF48 08402de9
-    bl       thunk_02079140           @ 020DAF4C 7b78feeb
+    bl       task_get_current         @ 020DAF4C 7b78feeb
     bl       sub_020DB15C             @ 020DAF50 810000eb
     pop      {r3, pc}                 @ 020DAF54 0880bde8
 
 @ ======================================================================
 @ sub_020DAF58  [arm]  addr=0x020DAF58 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DAF58:
     .arm
     push     {r3, r4, r5, lr}         @ 020DAF58 38402de9
-    bl       thunk_02079140           @ 020DAF5C 7778feeb
+    bl       task_get_current         @ 020DAF5C 7778feeb
     mov      r5, r0                   @ 020DAF60 0050a0e1
     mov      r4, #0                   @ 020DAF64 0040a0e3
 
@@ -11187,26 +11187,26 @@ sub_020DB2AC:
 @ ======================================================================
 @ sub_020DB344  [arm]  addr=0x020DB344 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020DB37C
+@   - Calls: task_get_current, sub_020DB37C
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DB344:
     .arm
     push     {r3, lr}                 @ 020DB344 08402de9
-    bl       thunk_02079140           @ 020DB348 7c77feeb
+    bl       task_get_current         @ 020DB348 7c77feeb
     bl       sub_020DB37C             @ 020DB34C 0a0000eb
     pop      {r3, pc}                 @ 020DB350 0880bde8
 
 @ ======================================================================
 @ sub_020DB354  [arm]  addr=0x020DB354 size=0x28  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020C6B4C, sub_020C7EFC
+@   - Calls: task_get_current, sub_020C6B4C, sub_020C7EFC
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DB354:
     .arm
     push     {r3, r4, r5, lr}         @ 020DB354 38402de9
-    bl       thunk_02079140           @ 020DB358 7877feeb
+    bl       task_get_current         @ 020DB358 7877feeb
     mov      r4, #1                   @ 020DB35C 0140a0e3
     mov      r5, r0                   @ 020DB360 0050a0e1
     mov      r1, r4                   @ 020DB364 0410a0e1
@@ -11401,7 +11401,7 @@ sub_020DB5C8:
 @ ======================================================================
 @ sub_020DB5E8  [arm]  addr=0x020DB5E8 size=0x98  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020DB70C, sub_020DB5E8, sub_02085084, sub_020850AC
+@   - Calls: sub_020DB70C, sub_020DB5E8, obj_flags_set, obj_flags_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020DB5E8:
@@ -11422,11 +11422,11 @@ sub_020DB5E8:
     mov      r4, #2                   @ 020DB61C 0240a0e3
     ldr      r0, [r0, #0x2c]          @ 020DB620 2c0090e5
     mov      r1, r4                   @ 020DB624 0410a0e1
-    bl       sub_02085084             @ 020DB628 95a6feeb
+    bl       obj_flags_set            @ 020DB628 95a6feeb
     ldr      r0, [r6, #0x8c]          @ 020DB62C 8c0096e5
     mov      r1, r4                   @ 020DB630 0410a0e1
     ldr      r0, [r0, #0x30]          @ 020DB634 300090e5
-    bl       sub_02085084             @ 020DB638 91a6feeb
+    bl       obj_flags_set            @ 020DB638 91a6feeb
     ldr      r1, [r6, #0x8c]          @ 020DB63C 8c1096e5
     add      r0, r1, #0x200           @ 020DB640 020c81e2
     ldrsh    r0, [r0, #0x18]          @ 020DB644 f801d0e1
@@ -11436,14 +11436,14 @@ sub_020DB5E8:
     beq      loc_020DB664             @ 020DB654 0200000a
     ldr      r0, [r1, #0x2c]          @ 020DB658 2c0091e5
     mov      r1, r4                   @ 020DB65C 0410a0e1
-    bl       sub_020850AC             @ 020DB660 91a6feeb
+    bl       obj_flags_clear          @ 020DB660 91a6feeb
 loc_020DB664:
     cmp      r5, #9                   @ 020DB664 090055e3
     popeq    {r4, r5, r6, pc}         @ 020DB668 7080bd08
     ldr      r0, [r6, #0x8c]          @ 020DB66C 8c0096e5
     mov      r1, #2                   @ 020DB670 0210a0e3
     ldr      r0, [r0, #0x30]          @ 020DB674 300090e5
-    bl       sub_020850AC             @ 020DB678 8ba6feeb
+    bl       obj_flags_clear          @ 020DB678 8ba6feeb
     pop      {r4, r5, r6, pc}         @ 020DB67C 7080bde8
 
 @ ======================================================================
@@ -11501,7 +11501,7 @@ sub_020DB6A0:
 @ ======================================================================
 @ sub_020DB70C  [arm]  addr=0x020DB70C size=0x1D4  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02084F00, sub_020AE7F8, sub_020C6BC8, sub_02084DA4, thunk_020DC678, sub_020B806C, sub_02085084
+@   - Calls: sub_02084F00, sub_020AE7F8, sub_020C6BC8, obj_destroy, thunk_020DC678, sub_020B806C, obj_flags_set
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020DB70C:
@@ -11598,7 +11598,7 @@ loc_020DB7D0:
     ldr      r0, [r0, #0x28]          @ 020DB868 280090e5
     add      r1, r1, #0x1a4           @ 020DB86C 691f81e2
     strh     r1, [sp, #0xc]           @ 020DB870 bc10cde1
-    bl       sub_02084DA4             @ 020DB874 4aa5feeb
+    bl       obj_destroy              @ 020DB874 4aa5feeb
     mov      r0, r5                   @ 020DB878 0500a0e1
     bl       thunk_020DC678           @ 020DB87C 7d0300eb
     ldr      r1, [r4, #0x20]          @ 020DB880 201094e5
@@ -11619,7 +11619,7 @@ loc_020DB8B0:
     add      r0, r1, r0, lsl #2       @ 020DB8B8 000181e0
     ldr      r0, [r0, #0x28]          @ 020DB8BC 280090e5
     mov      r1, #2                   @ 020DB8C0 0210a0e3
-    bl       sub_02085084             @ 020DB8C4 eea5feeb
+    bl       obj_flags_set            @ 020DB8C4 eea5feeb
 loc_020DB8C8:
     mov      fp, #0                   @ 020DB8C8 00b0a0e3
     lsl      sl, r7, #1               @ 020DB8CC 87a0a0e1
@@ -11631,7 +11631,7 @@ loc_020DB8C8:
 @ ======================================================================
 @ sub_020DB8E0  [arm]  addr=0x020DB8E0 size=0x11C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084, sub_020850AC, sub_020AC7D8, sub_020C6E30, sub_02084F00, sub_02084DA4, thunk_020DC678, sub_020B806C ...
+@   - Calls: obj_flags_set, obj_flags_clear, sub_020AC7D8, sub_020C6E30, sub_02084F00, obj_destroy, thunk_020DC678, sub_020B806C ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020DB8E0:
@@ -11641,13 +11641,13 @@ sub_020DB8E0:
     add      r0, r0, sl, lsl #2       @ 020DB8E8 0a0180e0
     add      r0, r0, sb, lsl #2       @ 020DB8EC 090180e0
     ldr      r0, [r0, #0x40]          @ 020DB8F0 400090e5
-    bl       sub_02085084             @ 020DB8F4 e2a5feeb
+    bl       obj_flags_set            @ 020DB8F4 e2a5feeb
     ldr      r0, [r4, #0x8c]          @ 020DB8F8 8c0094e5
     mov      r1, r8                   @ 020DB8FC 0810a0e1
     add      r0, r0, sl, lsl #2       @ 020DB900 0a0180e0
     add      r0, r0, sb, lsl #2       @ 020DB904 090180e0
     ldr      r0, [r0, #0x94]          @ 020DB908 940090e5
-    bl       sub_02085084             @ 020DB90C dca5feeb
+    bl       obj_flags_set            @ 020DB90C dca5feeb
     add      r0, r7, sb, lsl #1       @ 020DB910 890087e0
     ldrsh    r6, [r0, #4]             @ 020DB914 f460d0e1
     cmp      r6, r5                   @ 020DB918 050056e1
@@ -11657,13 +11657,13 @@ sub_020DB8E0:
     add      r0, r0, sl, lsl #2       @ 020DB928 0a0180e0
     add      r0, r0, sb, lsl #2       @ 020DB92C 090180e0
     ldr      r0, [r0, #0x40]          @ 020DB930 400090e5
-    bl       sub_020850AC             @ 020DB934 dca5feeb
+    bl       obj_flags_clear          @ 020DB934 dca5feeb
     ldr      r0, [r4, #0x8c]          @ 020DB938 8c0094e5
     mov      r1, r8                   @ 020DB93C 0810a0e1
     add      r0, r0, sl, lsl #2       @ 020DB940 0a0180e0
     add      r0, r0, sb, lsl #2       @ 020DB944 090180e0
     ldr      r0, [r0, #0x94]          @ 020DB948 940090e5
-    bl       sub_020850AC             @ 020DB94C d6a5feeb
+    bl       obj_flags_clear          @ 020DB94C d6a5feeb
     mov      r0, r6                   @ 020DB950 0600a0e1
     bl       sub_020AC7D8             @ 020DB954 9f43ffeb
     mov      r6, r0                   @ 020DB958 0060a0e1
@@ -11682,7 +11682,7 @@ sub_020DB8E0:
     add      r0, r0, sl, lsl #2       @ 020DB98C 0a0180e0
     add      r0, r0, sb, lsl #2       @ 020DB990 090180e0
     ldr      r0, [r0, #0x94]          @ 020DB994 940090e5
-    bl       sub_02084DA4             @ 020DB998 01a5feeb
+    bl       obj_destroy              @ 020DB998 01a5feeb
     add      r0, sb, sl               @ 020DB99C 0a0089e0
     add      r0, r0, #0x1b            @ 020DB9A0 1b0080e2
     bl       thunk_020DC678           @ 020DB9A4 330300eb
@@ -11900,13 +11900,13 @@ sub_020DBC08:
 @ ======================================================================
 @ sub_020DBC38  [arm]  addr=0x020DBC38 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DBC38:
     .arm
     push     {r3, r4, r5, lr}         @ 020DBC38 38402de9
-    bl       thunk_02079140           @ 020DBC3C 3f75feeb
+    bl       task_get_current         @ 020DBC3C 3f75feeb
     mov      r5, r0                   @ 020DBC40 0050a0e1
     mov      r4, #0                   @ 020DBC44 0040a0e3
 
@@ -12293,26 +12293,26 @@ sub_020DBF94:
 @ ======================================================================
 @ sub_020DC064  [arm]  addr=0x020DC064 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020DC0D8
+@   - Calls: task_get_current, sub_020DC0D8
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DC064:
     .arm
     push     {r3, lr}                 @ 020DC064 08402de9
-    bl       thunk_02079140           @ 020DC068 3474feeb
+    bl       task_get_current         @ 020DC068 3474feeb
     bl       sub_020DC0D8             @ 020DC06C 190000eb
     pop      {r3, pc}                 @ 020DC070 0880bde8
 
 @ ======================================================================
 @ sub_020DC074  [arm]  addr=0x020DC074 size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020DC074:
     .arm
     push     {r3, r4, r5, lr}         @ 020DC074 38402de9
-    bl       thunk_02079140           @ 020DC078 3074feeb
+    bl       task_get_current         @ 020DC078 3074feeb
     mov      r5, r0                   @ 020DC07C 0050a0e1
     mov      r4, #0                   @ 020DC080 0040a0e3
 
@@ -12428,7 +12428,7 @@ loc_020DC1B0:
 @ sub_020DC1E4  [arm]  addr=0x020DC1E4 size=0x164  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_020B8F60, sub_020DC348, sub_0208C1D4, sub_020C8314, sub_02084E64
+@   - Calls: sub_020B8F60, sub_020DC348, sub_0208C1D4, sub_020C8314, obj_set_position
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020DC1E4:
@@ -12522,7 +12522,7 @@ loc_020DC304:
     ldr      r0, [r2, #0x2c]          @ 020DC30C 2c0092e5
     add      r2, r1, #0x38            @ 020DC310 382081e2
     mov      r1, #0x30                @ 020DC314 3010a0e3
-    bl       sub_02084E64             @ 020DC318 d1a2feeb
+    bl       obj_set_position         @ 020DC318 d1a2feeb
     ldr      r0, [r8, #0x8c]          @ 020DC31C 8c0098e5
     ldr      r0, [r0, #0x1d4]         @ 020DC320 d40190e5
     tst      r0, #2                   @ 020DC324 020010e3
@@ -13196,7 +13196,7 @@ sub_020DC72C:
 @ ======================================================================
 @ display_020DC758  [arm]  addr=0x020DC758 size=0x48  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C, display_02083B0C, sub_020DC7B0, sub_020DD6A4
+@   - Calls: task_create, mode_change, sub_020DC7B0, sub_020DD6A4
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020DC758:
@@ -13204,13 +13204,13 @@ display_020DC758:
     push     {r3, lr}                 @ 020DC758 08402de9
     ldr      r0, [pc, #0x2c]          @ 020DC75C 2c009fe5 | func pointer
     ldr      r1, [pc, #0x2c]          @ 020DC760 2c109fe5
-    bl       sub_0207902C             @ 020DC764 3072feeb
+    bl       task_create              @ 020DC764 3072feeb
     ldr      r1, [pc, #0x28]          @ 020DC768 28109fe5
     ldr      r2, [pc, #0x28]          @ 020DC76C 28209fe5 | func pointer
     str      r0, [r1]                 @ 020DC770 000081e5
     str      r2, [r0, #0x10]          @ 020DC774 102080e5
     mov      r0, #8                   @ 020DC778 0800a0e3
-    bl       display_02083B0C         @ 020DC77C e29cfeeb
+    bl       mode_change              @ 020DC77C e29cfeeb
     bl       #0x22483d0               @ 020DC780 12af05eb
     bl       sub_020DC7B0             @ 020DC784 090000eb
     bl       sub_020DD6A4             @ 020DC788 c50300eb

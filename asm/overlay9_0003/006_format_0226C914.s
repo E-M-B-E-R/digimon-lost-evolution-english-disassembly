@@ -11,7 +11,7 @@
 format_0226C914:
     .arm
     push     {r3, lr}                 @ 0226C914 08402de9
-    bl       thunk_02079140           @ 0226C918 0832f8eb
+    bl       task_get_current         @ 0226C918 0832f8eb
     bl       format_0226C9A4          @ 0226C91C 200000eb
     pop      {r3, pc}                 @ 0226C920 0880bde8
 
@@ -24,7 +24,7 @@ format_0226C914:
 format_0226C924:
     .arm
     push     {r3, r4, r5, lr}         @ 0226C924 38402de9
-    bl       thunk_02079140           @ 0226C928 0432f8eb
+    bl       task_get_current         @ 0226C928 0432f8eb
     mov      r4, r0                   @ 0226C92C 0040a0e1
     ldr      r5, [r4, #0x60]          @ 0226C930 605094e5
     cmp      r5, #0                   @ 0226C934 000055e3
@@ -350,9 +350,9 @@ loc_0226CD90:
     bl       thunk_0207B370           @ 0226CD98 7439f8eb
     cmp      r0, #0                   @ 0226CD9C 000050e3
     beq      loc_0226CDF0             @ 0226CDA0 1200000a
-    bl       thunk_0207B3B0           @ 0226CDA4 8139f8eb
+    bl       touch_get_x              @ 0226CDA4 8139f8eb
     mov      r6, r0                   @ 0226CDA8 0060a0e1
-    bl       thunk_0207B3C0           @ 0226CDAC 8339f8eb
+    bl       touch_get_y              @ 0226CDAC 8339f8eb
     sub      r1, r8, #0x15            @ 0226CDB0 151048e2
     mov      r2, r6                   @ 0226CDB4 0620a0e1
     mov      r3, r0                   @ 0226CDB8 0030a0e1
@@ -640,9 +640,9 @@ loc_0226D190:
     bl       thunk_0207B370           @ 0226D190 7638f8eb
     cmp      r0, #0                   @ 0226D194 000050e3
     beq      loc_0226D1C8             @ 0226D198 0a00000a
-    bl       thunk_0207B3B0           @ 0226D19C 8338f8eb
+    bl       touch_get_x              @ 0226D19C 8338f8eb
     mov      r4, r0                   @ 0226D1A0 0040a0e1
-    bl       thunk_0207B3C0           @ 0226D1A4 8538f8eb
+    bl       touch_get_y              @ 0226D1A4 8538f8eb
     mov      r3, r0                   @ 0226D1A8 0030a0e1
     ldr      r0, [sl, #0x40]          @ 0226D1AC 40009ae5
     sub      r1, r8, #0x15            @ 0226D1B0 151048e2
@@ -837,9 +837,9 @@ loc_0226D43C:
     bl       thunk_0207B370           @ 0226D440 ca37f8eb
     cmp      r0, #0                   @ 0226D444 000050e3
     beq      loc_0226D4AC             @ 0226D448 1700000a
-    bl       thunk_0207B3B0           @ 0226D44C d737f8eb
+    bl       touch_get_x              @ 0226D44C d737f8eb
     mov      r7, r0                   @ 0226D450 0070a0e1
-    bl       thunk_0207B3C0           @ 0226D454 d937f8eb
+    bl       touch_get_y              @ 0226D454 d937f8eb
     mov      r3, r0                   @ 0226D458 0030a0e1
     ldr      r0, [sl, #0x40]          @ 0226D45C 40009ae5
     mov      r2, r7                   @ 0226D460 0720a0e1
@@ -848,9 +848,9 @@ loc_0226D43C:
     cmp      r0, #0                   @ 0226D46C 000050e3
     moveq    r4, #1                   @ 0226D470 0140a003
     beq      loc_0226D584             @ 0226D474 4200000a
-    bl       thunk_0207B3B0           @ 0226D478 cc37f8eb
+    bl       touch_get_x              @ 0226D478 cc37f8eb
     mov      r6, r0                   @ 0226D47C 0060a0e1
-    bl       thunk_0207B3C0           @ 0226D480 ce37f8eb
+    bl       touch_get_y              @ 0226D480 ce37f8eb
     mov      r1, r0                   @ 0226D484 0010a0e1
     mov      r0, r6                   @ 0226D488 0600a0e1
     bl       sub_0226C6F8             @ 0226D48C 99fcffeb
@@ -862,12 +862,12 @@ loc_0226D43C:
     moveq    sb, #1                   @ 0226D4A4 0190a003
     b        loc_0226D584             @ 0226D4A8 350000ea
 loc_0226D4AC:
-    bl       thunk_0207B360           @ 0226D4AC ab37f8eb
+    bl       touch_get_flag           @ 0226D4AC ab37f8eb
     cmp      r0, #0                   @ 0226D4B0 000050e3
     beq      loc_0226D4DC             @ 0226D4B4 0800000a
-    bl       thunk_0207B3B0           @ 0226D4B8 bc37f8eb
+    bl       touch_get_x              @ 0226D4B8 bc37f8eb
     mov      r6, r0                   @ 0226D4BC 0060a0e1
-    bl       thunk_0207B3C0           @ 0226D4C0 be37f8eb
+    bl       touch_get_y              @ 0226D4C0 be37f8eb
     mov      r1, r0                   @ 0226D4C4 0010a0e1
     mov      r0, r6                   @ 0226D4C8 0600a0e1
     bl       sub_0226C6F8             @ 0226D4CC 89fcffeb
@@ -1078,9 +1078,9 @@ loc_0226D784:
     bl       thunk_0207B370           @ 0226D784 f936f8eb
     cmp      r0, #0                   @ 0226D788 000050e3
     beq      loc_0226D7BC             @ 0226D78C 0a00000a
-    bl       thunk_0207B3B0           @ 0226D790 0637f8eb
+    bl       touch_get_x              @ 0226D790 0637f8eb
     mov      r4, r0                   @ 0226D794 0040a0e1
-    bl       thunk_0207B3C0           @ 0226D798 0837f8eb
+    bl       touch_get_y              @ 0226D798 0837f8eb
     mov      r3, r0                   @ 0226D79C 0030a0e1
     ldr      r0, [sl, #0x40]          @ 0226D7A0 40009ae5
     sub      r1, r8, #0x15            @ 0226D7A4 151048e2

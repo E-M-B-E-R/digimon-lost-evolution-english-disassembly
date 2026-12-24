@@ -3309,7 +3309,7 @@ thunk_020B1A4E:
 @ ======================================================================
 @ sub_020B1A60  [arm]  addr=0x020B1A60 size=0x94  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C, heap_alloc, alloc_count_inc, mi_cpu_fill8, sub_020B1C34, mi_cpu_copy8
+@   - Calls: task_create, heap_alloc, alloc_count_inc, mi_cpu_fill8, sub_020B1C34, mi_cpu_copy8
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020B1A60:
@@ -3319,7 +3319,7 @@ sub_020B1A60:
     mov      r4, r1                   @ 020B1A68 0140a0e1
     ldr      r0, [pc, #0x70]          @ 020B1A6C 70009fe5 | func pointer
     mov      r1, r2                   @ 020B1A70 0210a0e1
-    bl       sub_0207902C             @ 020B1A74 6c1dffeb
+    bl       task_create              @ 020B1A74 6c1dffeb
     ldr      r1, [pc, #0x68]          @ 020B1A78 68109fe5
     ldr      r2, [pc, #0x68]          @ 020B1A7C 68209fe5 | func pointer
     str      r0, [r1]                 @ 020B1A80 000081e5

@@ -11,7 +11,7 @@
 format_0226DD38:
     .arm
     push     {r3, lr}                 @ 0226DD38 08402de9
-    bl       thunk_02079140           @ 0226DD3C ff2cf8eb
+    bl       task_get_current         @ 0226DD3C ff2cf8eb
     bl       format_0226DDA8          @ 0226DD40 180000eb
     pop      {r3, pc}                 @ 0226DD44 0880bde8
 
@@ -23,7 +23,7 @@ format_0226DD38:
 format_0226DD48:
     .arm
     push     {r3, r4, r5, lr}         @ 0226DD48 38402de9
-    bl       thunk_02079140           @ 0226DD4C fb2cf8eb
+    bl       task_get_current         @ 0226DD4C fb2cf8eb
     mov      r4, r0                   @ 0226DD50 0040a0e1
     ldr      r5, [r4, #0x60]          @ 0226DD54 605094e5
     cmp      r5, #0                   @ 0226DD58 000055e3
@@ -475,7 +475,7 @@ sub_0226E320:
     ldr      r1, [r5, #0x14]          @ 0226E35C 141095e5
     mov      r0, #0xe                 @ 0226E360 0e00a0e3
     str      r1, [r4]                 @ 0226E364 001084e5
-    bl       display_02083B0C         @ 0226E368 e755f8eb
+    bl       mode_change              @ 0226E368 e755f8eb
     mov      r4, #1                   @ 0226E36C 0140a0e3
     str      r4, [r5, #0x28]          @ 0226E370 284085e5
     str      r8, [r5, #0x34]          @ 0226E374 348085e5
@@ -526,7 +526,7 @@ sub_0226E3D0:
     ldr      r1, [r4, #0x14]          @ 0226E408 141094e5
     mov      r0, #0xe                 @ 0226E40C 0e00a0e3
     str      r1, [r8]                 @ 0226E410 001088e5
-    bl       display_02083B0C         @ 0226E414 bc55f8eb
+    bl       mode_change              @ 0226E414 bc55f8eb
     mov      r8, #0                   @ 0226E418 0080a0e3
     str      r8, [r4, #0x28]          @ 0226E41C 288084e5
     str      r6, [r4, #0x34]          @ 0226E420 346084e5
@@ -559,7 +559,7 @@ sub_0226E3D0:
 format_0226E470:
     .arm
     push     {r3, lr}                 @ 0226E470 08402de9
-    bl       thunk_02079140           @ 0226E474 312bf8eb
+    bl       task_get_current         @ 0226E474 312bf8eb
     bl       format_0226E780          @ 0226E478 c00000eb
     pop      {r3, pc}                 @ 0226E47C 0880bde8
 
@@ -571,7 +571,7 @@ format_0226E470:
 sub_0226E480:
     .arm
     push     {r3, r4, r5, lr}         @ 0226E480 38402de9
-    bl       thunk_02079140           @ 0226E484 2d2bf8eb
+    bl       task_get_current         @ 0226E484 2d2bf8eb
     mov      r5, r0                   @ 0226E488 0050a0e1
     ldr      r0, [r5, #0x50]          @ 0226E48C 500095e5
     mvn      r4, #0                   @ 0226E490 0040e0e3

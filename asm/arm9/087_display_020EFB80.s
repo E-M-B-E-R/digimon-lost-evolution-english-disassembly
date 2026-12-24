@@ -5,13 +5,13 @@
 @ ======================================================================
 @ display_020EFB80  [arm]  addr=0x020EFB80 size=0x30  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, msg_free_slot, display_02083B54
+@   - Calls: task_get_current, msg_free_slot, display_02083B54
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020EFB80:
     .arm
     push     {r3, lr}                 @ 020EFB80 08402de9
-    bl       thunk_02079140           @ 020EFB84 6d25feeb
+    bl       task_get_current         @ 020EFB84 6d25feeb
     ldr      r1, [r0, #0x20]          @ 020EFB88 201090e5
     tst      r1, #4                   @ 020EFB8C 040011e3
     beq      loc_020EFB9C             @ 020EFB90 0100000a
@@ -907,13 +907,13 @@ loc_020F0604:
 @ ======================================================================
 @ display_020F0624  [arm]  addr=0x020F0624 size=0x30  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, msg_free_slot, display_02083B54
+@   - Calls: task_get_current, msg_free_slot, display_02083B54
 @   - Called from 0 known site(s)
 @ ======================================================================
 display_020F0624:
     .arm
     push     {r3, lr}                 @ 020F0624 08402de9
-    bl       thunk_02079140           @ 020F0628 c422feeb
+    bl       task_get_current         @ 020F0628 c422feeb
     ldr      r1, [r0, #0x20]          @ 020F062C 201090e5
     tst      r1, #4                   @ 020F0630 040011e3
     beq      loc_020F0640             @ 020F0634 0100000a

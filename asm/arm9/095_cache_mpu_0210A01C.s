@@ -88,14 +88,14 @@ sub_0210A0BC:
 @ ======================================================================
 @ sub_0210A0FC  [arm]  addr=0x0210A0FC size=0x268  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_0210A364, sub_0210A574, cache_mpu_02106774, sub_02079920, thunk_020930A8, sub_020931C0, sub_0210A634 ...
+@   - Calls: task_get_current, sub_0210A364, sub_0210A574, cache_mpu_02106774, sub_02079920, thunk_020930A8, sub_020931C0, sub_0210A634 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0210A0FC:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 0210A0FC f8402de9
     sub      sp, sp, #0x10            @ 0210A100 10d04de2
-    bl       thunk_02079140           @ 0210A104 0dbcfdeb
+    bl       task_get_current         @ 0210A104 0dbcfdeb
     mov      r4, r0                   @ 0210A108 0040a0e1
     ldr      r1, [r4, #0x28]          @ 0210A10C 281094e5
     ldr      r5, [pc, #0x230]         @ 0210A110 30529fe5
@@ -164,9 +164,9 @@ loc_0210A1E0:
     bl       thunk_0207B370           @ 0210A1F4 5dc4fdeb
     cmp      r0, #0                   @ 0210A1F8 000050e3
     beq      loc_0210A23C             @ 0210A1FC 0e00000a
-    bl       thunk_0207B3B0           @ 0210A200 6ac4fdeb
+    bl       touch_get_x              @ 0210A200 6ac4fdeb
     mov      r7, r0                   @ 0210A204 0070a0e1
-    bl       thunk_0207B3C0           @ 0210A208 6cc4fdeb
+    bl       touch_get_y              @ 0210A208 6cc4fdeb
     mov      r3, r0                   @ 0210A20C 0030a0e1
     mov      r6, #0                   @ 0210A210 0060a0e3
     ldr      r0, [r4, #0x3c]          @ 0210A214 3c0094e5
@@ -266,7 +266,7 @@ loc_0210A320:
 @ ======================================================================
 @ sub_0210A364  [arm]  addr=0x0210A364 size=0x94  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020849AC, heap_alloc
+@   - Calls: obj_create, heap_alloc
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210A364:
@@ -290,7 +290,7 @@ sub_0210A364:
     mov      r1, #1                   @ 0210A3A4 0110a0e3
     mov      r2, #0xf                 @ 0210A3A8 0f20a0e3
     str      r4, [sp]                 @ 0210A3AC 00408de5
-    bl       sub_020849AC             @ 0210A3B0 7de9fdeb
+    bl       obj_create               @ 0210A3B0 7de9fdeb
     sub      r3, r5, #1               @ 0210A3B4 013045e2
     mov      r2, #0x23                @ 0210A3B8 2320a0e3
     strh     r2, [r8, #0x44]          @ 0210A3BC b424c8e1
@@ -390,7 +390,7 @@ loc_0210A464:
 @ ======================================================================
 @ sub_0210A4F8  [arm]  addr=0x0210A4F8 size=0x7C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4, sub_020ECE34, alloc_count_dec, heap_free, sub_020DFFD8
+@   - Calls: obj_destroy, sub_020ECE34, alloc_count_dec, heap_free, sub_020DFFD8
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0210A4F8:
@@ -401,7 +401,7 @@ sub_0210A4F8:
     mvn      r4, #0                   @ 0210A504 0040e0e3
     cmp      r0, r4                   @ 0210A508 040050e1
     beq      loc_0210A518             @ 0210A50C 0100000a
-    bl       sub_02084DA4             @ 0210A510 23eafdeb
+    bl       obj_destroy              @ 0210A510 23eafdeb
     str      r4, [r5, #0x34]          @ 0210A514 344085e5
 loc_0210A518:
     ldr      r0, [r5, #0x40]          @ 0210A518 400095e5

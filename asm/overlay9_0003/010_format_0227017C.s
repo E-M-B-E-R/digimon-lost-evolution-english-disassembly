@@ -11,7 +11,7 @@
 format_0227017C:
     .arm
     push     {r3, r4, r5, lr}         @ 0227017C 38402de9
-    bl       thunk_02079140           @ 02270180 ee23f8eb
+    bl       task_get_current         @ 02270180 ee23f8eb
     mov      r5, r0                   @ 02270184 0050a0e1
     mov      r4, #0x14                @ 02270188 1440a0e3
     ldr      r3, [r5, #0x20]          @ 0227018C 203095e5
@@ -106,7 +106,7 @@ format_022702AC:
     mov      r4, r0                   @ 022702B0 0040a0e1
     ldr      r0, [pc, #0x1c]          @ 022702B4 1c009fe5 | func pointer
     mov      r1, #0x200               @ 022702B8 021ca0e3
-    bl       sub_0207902C             @ 022702BC 5a23f8eb
+    bl       task_create              @ 022702BC 5a23f8eb
     str      r4, [r0, #0x1c]          @ 022702C0 1c4080e5
     mov      r1, #0                   @ 022702C4 0010a0e3
     str      r1, [r4]                 @ 022702C8 001084e5
@@ -124,7 +124,7 @@ format_022702AC:
 format_022702DC:
     .arm
     push     {r3, r4, r5, lr}         @ 022702DC 38402de9
-    bl       thunk_02079140           @ 022702E0 9623f8eb
+    bl       task_get_current         @ 022702E0 9623f8eb
     mov      r4, r0                   @ 022702E4 0040a0e1
     mov      r5, #0x14                @ 022702E8 1450a0e3
     ldr      r3, [r4, #0x24]          @ 022702EC 243094e5
@@ -210,7 +210,7 @@ format_022703E4:
     mov      r4, r1                   @ 022703EC 0140a0e1
     ldr      r0, [pc, #0x38]          @ 022703F0 38009fe5 | func pointer
     mov      r1, #0x200               @ 022703F4 021ca0e3
-    bl       sub_0207902C             @ 022703F8 0b23f8eb
+    bl       task_create              @ 022703F8 0b23f8eb
     str      r5, [r0, #0x1c]          @ 022703FC 1c5080e5
     mov      r1, #0                   @ 02270400 0010a0e3
     str      r1, [r0, #0x24]          @ 02270404 241080e5
@@ -235,7 +235,7 @@ format_022703E4:
 format_02270434:
     .arm
     push     {r3, r4, r5, lr}         @ 02270434 38402de9
-    bl       thunk_02079140           @ 02270438 4023f8eb
+    bl       task_get_current         @ 02270438 4023f8eb
     mov      r4, r0                   @ 0227043C 0040a0e1
     mov      r5, #0x14                @ 02270440 1450a0e3
     ldr      r3, [r4, #0x24]          @ 02270444 243094e5

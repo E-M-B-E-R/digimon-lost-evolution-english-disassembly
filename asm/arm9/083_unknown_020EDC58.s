@@ -5,13 +5,13 @@
 @ ======================================================================
 @ sub_020EDC58  [arm]  addr=0x020EDC58 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, msg_free_slot
+@   - Calls: task_get_current, msg_free_slot
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020EDC58:
     .arm
     push     {r3, lr}                 @ 020EDC58 08402de9
-    bl       thunk_02079140           @ 020EDC5C 372dfeeb
+    bl       task_get_current         @ 020EDC5C 372dfeeb
     ldr      r0, [r0, #0x24]          @ 020EDC60 240090e5
     bl       msg_free_slot            @ 020EDC64 ebdefeeb
     ldr      r0, [pc, #8]             @ 020EDC68 08009fe5
@@ -450,7 +450,7 @@ sub_020EE020:
 @ ======================================================================
 @ sub_020EE034  [arm]  addr=0x020EE034 size=0x74  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4, sub_020EE034, sub_0207B7B0, sub_0207D4F4
+@   - Calls: obj_destroy, sub_020EE034, sub_0207B7B0, sub_0207D4F4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020EE034:
@@ -459,7 +459,7 @@ sub_020EE034:
     ldr      r0, [r0, #0x44]          @ 020EE038 440090e5
     cmp      r0, r5                   @ 020EE03C 050050e1
     beq      loc_020EE050             @ 020EE040 0200000a
-    bl       sub_02084DA4             @ 020EE044 565bfeeb
+    bl       obj_destroy              @ 020EE044 565bfeeb
     add      r0, r4, r6, lsl #2       @ 020EE048 060184e0
     str      r5, [r0, #0x44]          @ 020EE04C 445080e5
 loc_020EE050:
@@ -489,7 +489,7 @@ loc_020EE050:
 @ ======================================================================
 @ sub_020EE0A8  [arm]  addr=0x020EE0A8 size=0x104  category=unknown
 @   - Uses multiply instructions
-@   - Calls: sub_02085084, sub_020850AC, sub_02084F00
+@   - Calls: obj_flags_set, obj_flags_clear, sub_02084F00
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020EE0A8:
@@ -504,10 +504,10 @@ sub_020EE0A8:
     ldr      r0, [r4, #0x44]          @ 020EE0C4 440094e5
     mov      r1, #2                   @ 020EE0C8 0210a0e3
     bge      loc_020EE0D8             @ 020EE0CC 010000aa
-    bl       sub_02085084             @ 020EE0D0 eb5bfeeb
+    bl       obj_flags_set            @ 020EE0D0 eb5bfeeb
     b        loc_020EE110             @ 020EE0D4 0d0000ea
 loc_020EE0D8:
-    bl       sub_020850AC             @ 020EE0D8 f35bfeeb
+    bl       obj_flags_clear          @ 020EE0D8 f35bfeeb
     ldr      r2, [pc, #0xc0]          @ 020EE0DC c0209fe5
     lsr      r0, r5, #0x1f            @ 020EE0E0 a50fa0e1
     smull    r1, ip, r2, r5           @ 020EE0E4 9215cce0
@@ -527,10 +527,10 @@ loc_020EE110:
     cmp      r5, #0xa                 @ 020EE118 0a0055e3
     mov      r1, #2                   @ 020EE11C 0210a0e3
     bge      loc_020EE12C             @ 020EE120 010000aa
-    bl       sub_02085084             @ 020EE124 d65bfeeb
+    bl       obj_flags_set            @ 020EE124 d65bfeeb
     b        loc_020EE160             @ 020EE128 0c0000ea
 loc_020EE12C:
-    bl       sub_020850AC             @ 020EE12C de5bfeeb
+    bl       obj_flags_clear          @ 020EE12C de5bfeeb
     ldr      r3, [pc, #0x70]          @ 020EE130 70309fe5
     lsr      r0, r5, #0x1f            @ 020EE134 a50fa0e1
     smull    r1, ip, r3, r5           @ 020EE138 9315cce0
@@ -554,7 +554,7 @@ loc_020EE160:
     ldr      r0, [r4, #0x4c]          @ 020EE17C 4c0094e5
     mov      r1, #2                   @ 020EE180 0210a0e3
     sub      r5, r3, r2               @ 020EE184 025043e0
-    bl       sub_020850AC             @ 020EE188 c75bfeeb
+    bl       obj_flags_clear          @ 020EE188 c75bfeeb
     ldr      r0, [r4, #0x4c]          @ 020EE18C 4c0094e5
     mov      r1, r5                   @ 020EE190 0510a0e1
     bl       sub_02084F00             @ 020EE194 595bfeeb
@@ -791,13 +791,13 @@ sub_020EE33C:
 @ ======================================================================
 @ sub_020EE34C  [arm]  addr=0x020EE34C size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020EE588
+@   - Calls: task_get_current, sub_020EE588
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020EE34C:
     .arm
     push     {r3, lr}                 @ 020EE34C 08402de9
-    bl       thunk_02079140           @ 020EE350 7a2bfeeb
+    bl       task_get_current         @ 020EE350 7a2bfeeb
     bl       sub_020EE588             @ 020EE354 8b0000eb
     pop      {r3, pc}                 @ 020EE358 0880bde8
     .word    0xE59F0008          @ 020EE35C
@@ -1412,7 +1412,7 @@ sub_020EEAFC:
 @ ======================================================================
 @ sub_020EEB04  [arm]  addr=0x020EEB04 size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4, sub_020EEB04, sub_020EEAFC
+@   - Calls: obj_destroy, sub_020EEB04, sub_020EEAFC
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020EEB04:
@@ -1421,7 +1421,7 @@ sub_020EEB04:
     ldr      r0, [r0, #0x30]          @ 020EEB08 300090e5
     cmp      r0, sb                   @ 020EEB0C 090050e1
     beq      loc_020EEB20             @ 020EEB10 0200000a
-    bl       sub_02084DA4             @ 020EEB14 a258feeb
+    bl       obj_destroy              @ 020EEB14 a258feeb
     add      r0, r4, r6, lsl #2       @ 020EEB18 060184e0
     str      sb, [r0, #0x30]          @ 020EEB1C 309080e5
 loc_020EEB20:

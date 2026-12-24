@@ -74,7 +74,7 @@ loc_02109B78:
 @ ======================================================================
 @ format_02109B98  [arm]  addr=0x02109B98 size=0x1F8  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: thunk_02088138, sub_02087A48, sub_02088154, sub_020881FC, sub_0208D780, sub_020849AC, sub_020CF544, sub_02106474 ...
+@   - Calls: thunk_02088138, sub_02087A48, sub_02088154, sub_020881FC, sub_0208D780, obj_create, sub_020CF544, sub_02106474 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02109B98:
@@ -174,7 +174,7 @@ format_02109B98:
     mov      r2, r7                   @ 02109D08 0720a0e1
     mov      r0, #0x37                @ 02109D0C 3700a0e3
     mov      r3, sb                   @ 02109D10 0930a0e1
-    bl       sub_020849AC             @ 02109D14 24ebfdeb
+    bl       obj_create               @ 02109D14 24ebfdeb
     str      r0, [r4, #0x54]          @ 02109D18 540084e5
     ldr      r0, [r4, #0x24]          @ 02109D1C 240094e5
     ldrsh    r0, [r0]                 @ 02109D20 f000d0e1
@@ -347,7 +347,7 @@ loc_02109EA0:
 @ ======================================================================
 @ sub_02109F70  [arm]  addr=0x02109F70 size=0x6C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4, sub_0208D7D4
+@   - Calls: obj_destroy, sub_0208D7D4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02109F70:
@@ -358,7 +358,7 @@ sub_02109F70:
     mvn      r4, #0                   @ 02109F7C 0040e0e3
     cmp      r0, r4                   @ 02109F80 040050e1
     beq      loc_02109F90             @ 02109F84 0100000a
-    bl       sub_02084DA4             @ 02109F88 85ebfdeb
+    bl       obj_destroy              @ 02109F88 85ebfdeb
     str      r4, [r5, #0x54]          @ 02109F8C 544085e5
 loc_02109F90:
     ldr      r0, [r5, #0x58]          @ 02109F90 580095e5

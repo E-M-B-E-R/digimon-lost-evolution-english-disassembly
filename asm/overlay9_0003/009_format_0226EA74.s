@@ -824,9 +824,9 @@ sub_0226F50C:
     bl       thunk_0207B370           @ 0226F528 902ff8eb
     cmp      r0, #0                   @ 0226F52C 000050e3
     beq      loc_0226F560             @ 0226F530 0a00000a
-    bl       thunk_0207B3B0           @ 0226F534 9d2ff8eb
+    bl       touch_get_x              @ 0226F534 9d2ff8eb
     mov      r4, r0                   @ 0226F538 0040a0e1
-    bl       thunk_0207B3C0           @ 0226F53C 9f2ff8eb
+    bl       touch_get_y              @ 0226F53C 9f2ff8eb
     mov      r3, r0                   @ 0226F540 0030a0e1
     ldr      r0, [r6, #0x50]          @ 0226F544 500096e5
     mov      r2, r4                   @ 0226F548 0420a0e1
@@ -1460,7 +1460,7 @@ format_0226FD28:
     push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} @ 0226FD28 f8472de9
     sub      sp, sp, #0x144           @ 0226FD2C 51df4de2
     ldr      r4, [pc, #0x3c4]         @ 0226FD30 c4439fe5
-    bl       thunk_02079140           @ 0226FD34 0125f8eb
+    bl       task_get_current         @ 0226FD34 0125f8eb
     mov      r6, r0                   @ 0226FD38 0060a0e1
     mov      r7, #0                   @ 0226FD3C 0070a0e3
     mov      r5, #0x14                @ 0226FD40 1450a0e3
@@ -1746,7 +1746,7 @@ loc_022700E0:
 sub_02270114:
     .arm
     push     {r4, lr}                 @ 02270114 10402de9
-    bl       thunk_02079140           @ 02270118 0824f8eb
+    bl       task_get_current         @ 02270118 0824f8eb
     ldr      r4, [r0, #0x28]          @ 0227011C 284090e5
     cmp      r4, #0                   @ 02270120 000054e3
     beq      loc_0227012C             @ 02270124 0000000a
@@ -1771,7 +1771,7 @@ sub_02270144:
     mov      r4, r1                   @ 0227014C 0140a0e1
     ldr      r0, [pc, #0x20]          @ 02270150 20009fe5 | func pointer
     mov      r1, #0x200               @ 02270154 021ca0e3
-    bl       sub_0207902C             @ 02270158 b323f8eb
+    bl       task_create              @ 02270158 b323f8eb
     str      r5, [r0, #0x1c]          @ 0227015C 1c5080e5
     mov      r1, #0                   @ 02270160 0010a0e3
     str      r1, [r5]                 @ 02270164 001085e5

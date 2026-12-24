@@ -11,7 +11,7 @@
 display_02266000:
     .arm
     push     {r4, r5, r6, lr}         @ 02266000 70402de9
-    bl       thunk_02079140           @ 02266004 4d4cf8eb
+    bl       task_get_current         @ 02266004 4d4cf8eb
     mov      r4, r0                   @ 02266008 0040a0e1
     ldr      r0, [r4, #0x1c]          @ 0226600C 1c0094e5
     cmp      r0, #0                   @ 02266010 000050e3
@@ -84,7 +84,7 @@ loc_022660D0:
 sub_022660F4:
     .arm
     push     {r4, lr}                 @ 022660F4 10402de9
-    bl       thunk_02079140           @ 022660F8 104cf8eb
+    bl       task_get_current         @ 022660F8 104cf8eb
     mov      r4, r0                   @ 022660FC 0040a0e1
     ldr      r0, [r4, #0x24]          @ 02266100 240094e5
     bl       sub_022670C8             @ 02266104 ef0300eb
@@ -928,13 +928,13 @@ sub_022669BC:
     bl       sub_02266A38             @ 022669C0 1c0000eb
     ldr      r0, [pc, #0x28]          @ 022669C4 28009fe5 | func pointer
     ldr      r1, [pc, #0x28]          @ 022669C8 28109fe5
-    bl       sub_0207902C             @ 022669CC 9649f8eb
+    bl       task_create              @ 022669CC 9649f8eb
     bl       sub_0207919C             @ 022669D0 f149f8eb
     ldr      r4, [pc, #0x20]          @ 022669D4 20409fe5
     ldr      r1, [pc, #0x20]          @ 022669D8 20109fe5
     str      r0, [r4]                 @ 022669DC 000084e5
     ldr      r0, [pc, #0x1c]          @ 022669E0 1c009fe5 | func pointer
-    bl       sub_0207902C             @ 022669E4 9049f8eb
+    bl       task_create              @ 022669E4 9049f8eb
     bl       sub_0207919C             @ 022669E8 eb49f8eb
     str      r0, [r4, #4]             @ 022669EC 040084e5
     pop      {r4, pc}                 @ 022669F0 1080bde8

@@ -15,7 +15,7 @@ format_02272028:
     ldr      sb, [pc, #0x788]         @ 02272030 88979fe5
     mov      r8, #1                   @ 02272034 0180a0e3
     mov      r7, #0                   @ 02272038 0070a0e3
-    bl       thunk_02079140           @ 0227203C 3f1cf8eb
+    bl       task_get_current         @ 0227203C 3f1cf8eb
     mov      r4, r0                   @ 02272040 0040a0e1
     mov      r5, #0x13                @ 02272044 1350a0e3
     ldr      r3, [r4, #0x1c]          @ 02272048 1c3094e5
@@ -144,7 +144,7 @@ loc_022721F0:
     pop      {r3, r4, r5, r6, r7, r8, sb, pc} @ 02272200 f883bde8
 loc_02272204:
     mov      r0, #0xe                 @ 02272204 0e00a0e3
-    bl       display_02083B0C         @ 02272208 3f46f8eb
+    bl       mode_change              @ 02272208 3f46f8eb
     mov      r0, r4                   @ 0227220C 0400a0e1
     bl       sub_022727E8             @ 02272210 740100eb
     ldr      r0, [pc, #0x5bc]         @ 02272214 bc059fe5 | ptr 0x02271F00
@@ -228,9 +228,9 @@ loc_02272338:
     bl       thunk_0207B370           @ 02272338 0c24f8eb
     cmp      r0, #0                   @ 0227233C 000050e3
     beq      loc_02272370             @ 02272340 0a00000a
-    bl       thunk_0207B3B0           @ 02272344 1924f8eb
+    bl       touch_get_x              @ 02272344 1924f8eb
     mov      r5, r0                   @ 02272348 0050a0e1
-    bl       thunk_0207B3C0           @ 0227234C 1b24f8eb
+    bl       touch_get_y              @ 0227234C 1b24f8eb
     mov      r3, r0                   @ 02272350 0030a0e1
     ldr      r0, [r4, #0x38]          @ 02272354 380094e5
     mov      r1, r6                   @ 02272358 0610a0e1
@@ -865,7 +865,7 @@ sub_02272BC4:
     mov      r4, r1                   @ 02272BCC 0140a0e1
     ldr      r0, [pc, #0x40]          @ 02272BD0 40009fe5 | func pointer
     mov      r1, #0x200               @ 02272BD4 021ca0e3
-    bl       sub_0207902C             @ 02272BD8 1319f8eb
+    bl       task_create              @ 02272BD8 1319f8eb
     mov      r2, #0                   @ 02272BDC 0020a0e3
     str      r2, [r0, #0x1c]          @ 02272BE0 1c2080e5
     str      r5, [r0, #0x20]          @ 02272BE4 205080e5
@@ -894,7 +894,7 @@ sub_02272C1C:
     push     {r3, r4, r5, r6, r7, lr} @ 02272C1C f8402de9
     mov      r7, #0                   @ 02272C20 0070a0e3
     ldr      r4, [pc, #0x4d0]         @ 02272C24 d0449fe5
-    bl       thunk_02079140           @ 02272C28 4419f8eb
+    bl       task_get_current         @ 02272C28 4419f8eb
     mov      r5, r0                   @ 02272C2C 0050a0e1
     ldr      r0, [r5, #0x1c]          @ 02272C30 1c0095e5
     cmp      r0, #0x960               @ 02272C34 960e50e3
@@ -967,7 +967,7 @@ loc_02272D14:
     pop      {r3, r4, r5, r6, r7, pc} @ 02272D20 f880bde8
 loc_02272D24:
     mov      r0, #0xe                 @ 02272D24 0e00a0e3
-    bl       display_02083B0C         @ 02272D28 7743f8eb
+    bl       mode_change              @ 02272D28 7743f8eb
     ldr      r0, [pc, #0x3dc]         @ 02272D2C dc039fe5 | func pointer
     mov      r1, r5                   @ 02272D30 0510a0e1
     bl       sub_02266F80             @ 02272D34 91d0ffeb
@@ -1285,7 +1285,7 @@ loc_02273160:
     mov      r1, r5                   @ 022731B0 0510a0e1
     mov      r2, r6                   @ 022731B4 0620a0e1
     mov      r3, r6                   @ 022731B8 0630a0e1
-    bl       sub_020849AC             @ 022731BC fa45f8eb
+    bl       obj_create               @ 022731BC fa45f8eb
     str      r0, [r4, #0x24]          @ 022731C0 240084e5
     add      r0, sp, #0x2c            @ 022731C4 2c008de2
     mov      r1, r0                   @ 022731C8 0010a0e1
@@ -1390,7 +1390,7 @@ loc_02273304:
     str      r0, [r4, #0x38]          @ 02273318 380084e5
 loc_0227331C:
     ldr      r0, [r4, #0x24]          @ 0227331C 240094e5
-    bl       sub_02084DA4             @ 02273320 9f46f8eb
+    bl       obj_destroy              @ 02273320 9f46f8eb
     bl       sub_0226A0C4             @ 02273324 66dbffeb
     ldr      r0, [r4, #0x28]          @ 02273328 280094e5
     bl       sub_02106358             @ 0227332C 094cfaeb
@@ -1720,7 +1720,7 @@ sub_02273688:
     mov      r6, r1                   @ 02273690 0160a0e1
     ldr      r0, [pc, #0x60]          @ 02273694 60009fe5 | func pointer
     mov      r1, #0x200               @ 02273698 021ca0e3
-    bl       sub_0207902C             @ 0227369C 6216f8eb
+    bl       task_create              @ 0227369C 6216f8eb
     mov      r5, r0                   @ 022736A0 0050a0e1
     mov      r4, #0                   @ 022736A4 0040a0e3
     str      r4, [r5, #0x1c]          @ 022736A8 1c4085e5
@@ -1757,7 +1757,7 @@ sub_02273700:
     push     {r3, r4, r5, r6, r7, lr} @ 02273700 f8402de9
     mov      r5, #0                   @ 02273704 0050a0e3
     ldr      r6, [pc, #0x3b8]         @ 02273708 b8639fe5
-    bl       thunk_02079140           @ 0227370C 8b16f8eb
+    bl       task_get_current         @ 0227370C 8b16f8eb
     mov      r7, r0                   @ 02273710 0070a0e1
     ldr      r0, [r7, #0x30]          @ 02273714 300097e5
     mvn      r4, #0                   @ 02273718 0040e0e3
@@ -1829,7 +1829,7 @@ loc_022737F4:
     pop      {r3, r4, r5, r6, r7, pc} @ 02273800 f880bde8
 loc_02273804:
     mov      r0, #0xe                 @ 02273804 0e00a0e3
-    bl       display_02083B0C         @ 02273808 bf40f8eb
+    bl       mode_change              @ 02273808 bf40f8eb
     ldr      r0, [pc, #0x2bc]         @ 0227380C bc029fe5 | func pointer
     mov      r1, r7                   @ 02273810 0710a0e1
     bl       sub_02266F80             @ 02273814 d9cdffeb
@@ -2058,7 +2058,7 @@ sub_02273AD8:
     mov      r2, r5                   @ 02273B3C 0520a0e1
     mov      r3, r5                   @ 02273B40 0530a0e1
     mov      r0, #0xae                @ 02273B44 ae00a0e3
-    bl       sub_020849AC             @ 02273B48 9743f8eb
+    bl       obj_create               @ 02273B48 9743f8eb
     str      r0, [r6, #0x28]          @ 02273B4C 280086e5
     add      sp, sp, #0x2c            @ 02273B50 2cd08de2
     pop      {r3, r4, r5, r6, pc}     @ 02273B54 7880bde8
@@ -2078,7 +2078,7 @@ sub_02273B5C:
     mvn      r4, #0                   @ 02273B68 0040e0e3
     cmp      r0, r4                   @ 02273B6C 040050e1
     beq      loc_02273B7C             @ 02273B70 0100000a
-    bl       sub_02084DA4             @ 02273B74 8a44f8eb
+    bl       obj_destroy              @ 02273B74 8a44f8eb
     str      r4, [r5, #0x28]          @ 02273B78 284085e5
 loc_02273B7C:
     bl       sub_0226A0C4             @ 02273B7C 50d9ffeb
@@ -2098,7 +2098,7 @@ sub_02273B8C:
     mov      r5, r1                   @ 02273B94 0150a0e1
     ldr      r0, [pc, #0x38]          @ 02273B98 38009fe5 | func pointer
     mov      r1, #0x200               @ 02273B9C 021ca0e3
-    bl       sub_0207902C             @ 02273BA0 2115f8eb
+    bl       task_create              @ 02273BA0 2115f8eb
     mov      r1, #0                   @ 02273BA4 0010a0e3
     mov      r4, r0                   @ 02273BA8 0040a0e1
     str      r1, [r4, #0x1c]          @ 02273BAC 1c1084e5
@@ -2125,7 +2125,7 @@ sub_02273BDC:
     push     {r3, r4, r5, r6, lr}     @ 02273BDC 78402de9
     sub      sp, sp, #0x34            @ 02273BE0 34d04de2
     mov      r5, #0                   @ 02273BE4 0050a0e3
-    bl       thunk_02079140           @ 02273BE8 5415f8eb
+    bl       task_get_current         @ 02273BE8 5415f8eb
     mov      r4, r0                   @ 02273BEC 0040a0e1
     ldr      r1, [r4, #0x1c]          @ 02273BF0 1c1094e5
     cmp      r1, #0x7d0               @ 02273BF4 7d0e51e3
@@ -2182,7 +2182,7 @@ loc_02273C98:
     pop      {r3, r4, r5, r6, pc}     @ 02273CA8 7880bde8
 loc_02273CAC:
     mov      r0, #0xe                 @ 02273CAC 0e00a0e3
-    bl       display_02083B0C         @ 02273CB0 953ff8eb
+    bl       mode_change              @ 02273CB0 953ff8eb
     ldr      r0, [pc, #0x2a4]         @ 02273CB4 a4029fe5 | ptr 0x02274B80
     mov      r1, r0                   @ 02273CB8 0010a0e1
     bl       sub_021061D0             @ 02273CBC 4349faeb
@@ -2199,7 +2199,7 @@ loc_02273CAC:
     mov      r3, r5                   @ 02273CE8 0530a0e1
     mov      r0, #0xae                @ 02273CEC ae00a0e3
     mov      r1, #1                   @ 02273CF0 0110a0e3
-    bl       sub_020849AC             @ 02273CF4 2c43f8eb
+    bl       obj_create               @ 02273CF4 2c43f8eb
     str      r0, [r4, #0x28]          @ 02273CF8 280084e5
     mov      r0, #3                   @ 02273CFC 0300a0e3
     mov      r1, r5                   @ 02273D00 0510a0e1
@@ -2352,7 +2352,7 @@ loc_02273EFC:
     ldr      r0, [r4, #0x28]          @ 02273F28 280094e5
     cmp      r0, r1                   @ 02273F2C 010050e1
     beq      loc_02273F40             @ 02273F30 0200000a
-    bl       sub_02084DA4             @ 02273F34 9a43f8eb
+    bl       obj_destroy              @ 02273F34 9a43f8eb
     sub      r0, r5, #2               @ 02273F38 020045e2
     str      r0, [r4, #0x28]          @ 02273F3C 280084e5
 loc_02273F40:

@@ -5,13 +5,13 @@
 @ ======================================================================
 @ sub_02117168  [arm]  addr=0x02117168 size=0x148  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_0207EC24, sub_020797EC, sub_02111110, sub_02111140, sub_021111B0, sub_02111304, sub_020AD398 ...
+@   - Calls: task_get_current, sub_0207EC24, sub_020797EC, sub_02111110, sub_02111140, sub_021111B0, sub_02111304, sub_020AD398 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02117168:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 02117168 f8402de9
-    bl       thunk_02079140           @ 0211716C f387fdeb
+    bl       task_get_current         @ 0211716C f387fdeb
     mov      r4, r0                   @ 02117170 0040a0e1
     ldr      r1, [r4, #0x1c]          @ 02117174 1c1094e5
     cmp      r1, #0x7d0               @ 02117178 7d0e51e3
@@ -104,7 +104,7 @@ loc_02117280:
 @ ======================================================================
 @ sub_021172B0  [arm]  addr=0x021172B0 size=0x30  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C
+@   - Calls: task_create
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_021172B0:
@@ -112,7 +112,7 @@ sub_021172B0:
     push     {r3, r4, r5, lr}         @ 021172B0 38402de9
     ldr      r0, [pc, #0x88]          @ 021172B4 88009fe5 | func pointer
     mov      r1, #0x200               @ 021172B8 021ca0e3
-    bl       sub_0207902C             @ 021172BC 5a87fdeb
+    bl       task_create              @ 021172BC 5a87fdeb
     ldr      r2, [pc, #0x80]          @ 021172C0 80209fe5 | func pointer
     ldr      r1, [pc, #0x80]          @ 021172C4 80109fe5
     str      r2, [r0, #0x10]          @ 021172C8 102080e5
@@ -170,7 +170,7 @@ display_021172E0:
 @ ======================================================================
 @ display_02117370  [arm]  addr=0x02117370 size=0x1EC  category=display (inferred)
 @   - Contains a loop
-@   - Calls: display_02083B0C, thunk_0207B418, sub_020BAAD0, sub_020BAA78
+@   - Calls: mode_change, thunk_0207B418, sub_020BAAD0, sub_020BAA78
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_02117370:
@@ -183,7 +183,7 @@ display_02117370:
     cmp      r0, #1                   @ 02117384 010050e3
     bne      loc_021173AC             @ 02117388 0700001a
     mov      r0, #9                   @ 0211738C 0900a0e3
-    bl       display_02083B0C         @ 02117390 ddb1fdeb
+    bl       mode_change              @ 02117390 ddb1fdeb
     mov      r0, r5                   @ 02117394 0500a0e1
     mov      r2, r5                   @ 02117398 0520a0e1
     mov      r1, #0xf                 @ 0211739C 0f10a0e3

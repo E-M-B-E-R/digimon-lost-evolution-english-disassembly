@@ -1007,7 +1007,7 @@ loc_02092E3C:
 @ ======================================================================
 @ sub_02092E88  [arm]  addr=0x02092E88 size=0x44  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C, sub_0209407C
+@   - Calls: task_create, sub_0209407C
 @   - Called from 9 known site(s)
 @ ======================================================================
 sub_02092E88:
@@ -1016,7 +1016,7 @@ sub_02092E88:
     mov      r5, r0                   @ 02092E8C 0050a0e1
     ldr      r0, [pc, #0x28]          @ 02092E90 28009fe5 | func pointer
     mov      r1, r5                   @ 02092E94 0510a0e1
-    bl       sub_0207902C             @ 02092E98 6398ffeb
+    bl       task_create              @ 02092E98 6398ffeb
     ldr      r1, [pc, #0x20]          @ 02092E9C 20109fe5 | func pointer
     ldr      r4, [pc, #0x20]          @ 02092EA0 20409fe5
     str      r1, [r0, #0x10]          @ 02092EA4 101080e5

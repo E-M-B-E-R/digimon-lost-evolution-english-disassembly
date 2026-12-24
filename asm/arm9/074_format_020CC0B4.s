@@ -1495,7 +1495,7 @@ loc_020CD280:
 @ ======================================================================
 @ sub_020CD2F0  [arm]  addr=0x020CD2F0 size=0x154  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CA4BC, sub_020CD444, sub_020CA5C0, thunk_0207B390, thunk_0207B3C0, sub_0208C2DC, sub_0208C1D4
+@   - Calls: sub_020CA4BC, sub_020CD444, sub_020CA5C0, thunk_0207B390, touch_get_y, sub_0208C2DC, sub_0208C1D4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020CD2F0:
@@ -1552,7 +1552,7 @@ loc_020CD368:
     bl       thunk_0207B390           @ 020CD3AC f7b7feeb
     cmp      r0, #0                   @ 020CD3B0 000050e3
     beq      loc_020CD3C8             @ 020CD3B4 0300000a
-    bl       thunk_0207B3C0           @ 020CD3B8 00b8feeb
+    bl       touch_get_y              @ 020CD3B8 00b8feeb
     cmp      r0, #0xa0                @ 020CD3BC a00050e3
     movhi    r0, #0x97                @ 020CD3C0 9700a083
     subhi    r8, r0, #0x98            @ 020CD3C4 98804082
@@ -2500,7 +2500,7 @@ loc_020CDEE8:
 @ ======================================================================
 @ display_020CDF18  [arm]  addr=0x020CDF18 size=0x40  category=display (inferred)
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C, display_02083B0C, sub_020CDF68
+@   - Calls: task_create, mode_change, sub_020CDF68
 @   - Called from 1 known site(s)
 @ ======================================================================
 display_020CDF18:
@@ -2508,13 +2508,13 @@ display_020CDF18:
     push     {r3, lr}                 @ 020CDF18 08402de9
     ldr      r0, [pc, #0x24]          @ 020CDF1C 24009fe5 | func pointer
     ldr      r1, [pc, #0x24]          @ 020CDF20 24109fe5
-    bl       sub_0207902C             @ 020CDF24 40acfeeb
+    bl       task_create              @ 020CDF24 40acfeeb
     ldr      r1, [pc, #0x20]          @ 020CDF28 20109fe5
     ldr      r2, [pc, #0x20]          @ 020CDF2C 20209fe5 | func pointer
     str      r0, [r1, #4]             @ 020CDF30 040081e5
     str      r2, [r0, #0x10]          @ 020CDF34 102080e5
     mov      r0, #0xf                 @ 020CDF38 0f00a0e3
-    bl       display_02083B0C         @ 020CDF3C f2d6feeb
+    bl       mode_change              @ 020CDF3C f2d6feeb
     bl       sub_020CDF68             @ 020CDF40 080000eb
     pop      {r3, pc}                 @ 020CDF44 0880bde8
     .word    0x020CE08C          @ 020CDF48 | func pointer -> sub_020CE08C
@@ -2630,7 +2630,7 @@ loc_020CE050:
 @ ======================================================================
 @ sub_020CE08C  [arm]  addr=0x020CE08C size=0x38  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020CE1D0, sub_020CBE18, thunk_02079140, sub_02079118
+@   - Calls: sub_020CE1D0, sub_020CBE18, task_get_current, sub_02079118
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020CE08C:
@@ -2645,7 +2645,7 @@ sub_020CE08C:
     ldrsh    r0, [r0, #0xe8]          @ 020CE0A8 f80ed0e1
     cmp      r0, #0                   @ 020CE0AC 000050e3
     popne    {r3, pc}                 @ 020CE0B0 0880bd18
-    bl       thunk_02079140           @ 020CE0B4 21acfeeb
+    bl       task_get_current         @ 020CE0B4 21acfeeb
     bl       sub_02079118             @ 020CE0B8 16acfeeb
     pop      {r3, pc}                 @ 020CE0BC 0880bde8
     .word    0x0223B2F4          @ 020CE0C0
@@ -2929,7 +2929,7 @@ loc_020CE46C:
     bl       sub_020CD920             @ 020CE470 2afdffeb
     pop      {r3, r4, r5, r6, r7, pc} @ 020CE474 f880bde8
 loc_020CE478:
-    bl       thunk_0207B360           @ 020CE478 b8b3feeb
+    bl       touch_get_flag           @ 020CE478 b8b3feeb
     cmp      r0, #0                   @ 020CE47C 000050e3
     popne    {r3, r4, r5, r6, r7, pc} @ 020CE480 f880bd18
     ldr      r0, [r4, #4]             @ 020CE484 040094e5

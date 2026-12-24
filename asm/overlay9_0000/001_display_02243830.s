@@ -11,7 +11,7 @@
 display_02243830:
     .arm
     push     {r4, lr}                 @ 02243830 10402de9
-    bl       thunk_02079140           @ 02243834 41d6f8eb
+    bl       task_get_current         @ 02243834 41d6f8eb
     mov      r4, r0                   @ 02243838 0040a0e1
     ldr      r1, [r4, #0x24]          @ 0224383C 241094e5
     mvn      r0, #0                   @ 02243840 0000e0e3
@@ -267,7 +267,7 @@ sub_02243B44:
     popne    {r3, r4, r5, pc}         @ 02243B58 3880bd18
     ldr      r0, [pc, #0x30]          @ 02243B5C 30009fe5 | func pointer
     mov      r1, #0x200               @ 02243B60 021ca0e3
-    bl       sub_0207902C             @ 02243B64 30d5f8eb
+    bl       task_create              @ 02243B64 30d5f8eb
     ldr      r1, [pc, #0x28]          @ 02243B68 28109fe5 | func pointer
     mov      r2, #0                   @ 02243B6C 0020a0e3
     str      r1, [r0, #0x10]          @ 02243B70 101080e5
@@ -292,7 +292,7 @@ sub_02243B9C:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 02243B9C f8402de9
     mov      r6, #0                   @ 02243BA0 0060a0e3
-    bl       thunk_02079140           @ 02243BA4 65d5f8eb
+    bl       task_get_current         @ 02243BA4 65d5f8eb
     mov      r4, r0                   @ 02243BA8 0040a0e1
     ldr      r1, [r4, #0x24]          @ 02243BAC 241094e5
     mvn      r0, #0                   @ 02243BB0 0000e0e3
@@ -540,7 +540,7 @@ loc_02243EDC:
     mov      r5, #2                   @ 02243EDC 0250a0e3
     ldr      r0, [r4, #0x8c]          @ 02243EE0 8c0094e5
     mov      r1, r5                   @ 02243EE4 0510a0e1
-    bl       sub_020850AC             @ 02243EE8 6f04f9eb
+    bl       obj_flags_clear          @ 02243EE8 6f04f9eb
     ldrsh    r1, [r4, #0x4a]          @ 02243EEC fa14d4e1
     add      r0, r4, #0x48            @ 02243EF0 480084e2
     bl       sub_022445F4             @ 02243EF4 be0100eb
@@ -626,7 +626,7 @@ loc_02243FC4:
 sub_02244004:
     .arm
     push     {r3, r4, r5, lr}         @ 02244004 38402de9
-    bl       thunk_02079140           @ 02244008 4cd4f8eb
+    bl       task_get_current         @ 02244008 4cd4f8eb
     mov      r4, #0x42                @ 0224400C 4240a0e3
     mov      r5, r0                   @ 02244010 0050a0e1
     mov      r0, r4                   @ 02244014 0400a0e1
@@ -646,7 +646,7 @@ sub_02244004:
 sub_02244034:
     .arm
     push     {r3, lr}                 @ 02244034 08402de9
-    bl       thunk_02079140           @ 02244038 40d4f8eb
+    bl       task_get_current         @ 02244038 40d4f8eb
     mov      r0, #0x42                @ 0224403C 4200a0e3
     bl       thunk_02088148           @ 02244040 4010f9eb
     ldr      r0, [pc, #8]             @ 02244044 08009fe5
@@ -788,7 +788,7 @@ loc_0224410C:
     mov      r1, r5                   @ 02244238 0510a0e1
     mov      r2, r5                   @ 0224423C 0520a0e1
     mov      r3, r5                   @ 02244240 0530a0e1
-    bl       sub_020849AC             @ 02244244 d801f9eb
+    bl       obj_create               @ 02244244 d801f9eb
     str      r0, [sl, #0x44]          @ 02244248 44008ae5
     ldrsh    r0, [sl, #0x58]          @ 0224424C f805dae1
     cmp      r0, #0                   @ 02244250 000050e3
@@ -823,7 +823,7 @@ sub_02244258:
     strb     r8, [sp, #0x71]          @ 0224429C 7180cde5
     add      ip, sp, #0x58            @ 022442A0 58c08de2
     str      ip, [sp]                 @ 022442A4 00c08de5
-    bl       sub_020849AC             @ 022442A8 bf01f9eb
+    bl       obj_create               @ 022442A8 bf01f9eb
     add      r2, sl, r5, lsl #2       @ 022442AC 05218ae0
     str      r0, [r2, #8]             @ 022442B0 080082e5
     add      r1, r6, #9               @ 022442B4 091086e2
@@ -839,11 +839,11 @@ sub_02244258:
     mov      r0, #0x37                @ 022442DC 3700a0e3
     mov      r2, #4                   @ 022442E0 0420a0e3
     mov      r3, r4                   @ 022442E4 0430a0e1
-    bl       sub_020849AC             @ 022442E8 af01f9eb
+    bl       obj_create               @ 022442E8 af01f9eb
     add      r1, sl, r5, lsl #2       @ 022442EC 05118ae0
     str      r0, [r1, #0x20]          @ 022442F0 200081e5
     mov      r1, fp                   @ 022442F4 0b10a0e1
-    bl       sub_02085084             @ 022442F8 6103f9eb
+    bl       obj_flags_set            @ 022442F8 6103f9eb
     mov      r0, #4                   @ 022442FC 0400a0e3
     sub      r0, r0, #5               @ 02244300 050040e2
     str      r0, [sp, #0x34]          @ 02244304 34008de5
@@ -888,7 +888,7 @@ sub_02244258:
     add      r0, sl, r5, lsl #2       @ 022443A0 05018ae0
     ldr      r0, [r0, #0x20]          @ 022443A4 200090e5
     mov      r1, fp                   @ 022443A8 0b10a0e1
-    bl       sub_020850AC             @ 022443AC 3e03f9eb
+    bl       obj_flags_clear          @ 022443AC 3e03f9eb
 loc_022443B0:
     mov      r0, r6                   @ 022443B0 0600a0e1
     bl       sub_020AC8E4             @ 022443B4 4aa1f9eb
@@ -899,7 +899,7 @@ loc_022443C4:
     add      r0, sl, r5, lsl #2       @ 022443C4 05018ae0
     ldr      r0, [r0, #8]             @ 022443C8 080090e5
     mov      r1, fp                   @ 022443CC 0b10a0e1
-    bl       sub_02085084             @ 022443D0 2b03f9eb
+    bl       obj_flags_set            @ 022443D0 2b03f9eb
     ldr      r0, [pc, #0xfc]          @ 022443D4 fc009fe5 | ptr 0x022610BC
 loc_022443D8:
     ldr      r4, [sl, #4]             @ 022443D8 04409ae5
@@ -1117,7 +1117,7 @@ loc_0224467C:
     ldr      r0, [r5, #0x40]          @ 0224467C 400095e5
     bl       sub_02089218             @ 02244680 e412f9eb
     ldr      r0, [r5, #0x44]          @ 02244684 440095e5
-    bl       sub_02084DA4             @ 02244688 c501f9eb
+    bl       obj_destroy              @ 02244688 c501f9eb
     ldrsh    r0, [r5, #0x58]          @ 0224468C f805d5e1
     mov      r4, #0                   @ 02244690 0040a0e3
     cmp      r0, #0                   @ 02244694 000050e3
@@ -1134,10 +1134,10 @@ sub_022446A0:
     .arm
     add      r0, r5, r4, lsl #2       @ 022446A0 040185e0
     ldr      r0, [r0, #0x20]          @ 022446A4 200090e5
-    bl       sub_02084DA4             @ 022446A8 bd01f9eb
+    bl       obj_destroy              @ 022446A8 bd01f9eb
     add      r0, r5, r4, lsl #2       @ 022446AC 040185e0
     ldr      r0, [r0, #8]             @ 022446B0 080090e5
-    bl       sub_02084DA4             @ 022446B4 ba01f9eb
+    bl       obj_destroy              @ 022446B4 ba01f9eb
     ldr      r0, [r5, #4]             @ 022446B8 040095e5
     mla      r0, r4, r6, r0           @ 022446BC 940620e0
     bl       sub_02089218             @ 022446C0 d412f9eb
@@ -1406,7 +1406,7 @@ sub_022449F4:
     mov      r2, r1                   @ 02244A40 0120a0e1
     mov      r3, r1                   @ 02244A44 0130a0e1
     add      r0, ip, #0xb00           @ 02244A48 0b0c8ce2
-    bl       sub_020849AC             @ 02244A4C d6fff8eb
+    bl       obj_create               @ 02244A4C d6fff8eb
     str      r0, [r4, #0x144]         @ 02244A50 440184e5
     add      sp, sp, #0x28            @ 02244A54 28d08de2
     pop      {r4, pc}                 @ 02244A58 1080bde8
@@ -1440,7 +1440,7 @@ sub_02244A84:
     push     {r3, lr}                 @ 02244A84 08402de9
     bl       sub_02093754             @ 02244A88 313bf9eb
     ldr      r0, [r0, #0x144]         @ 02244A8C 440190e5
-    bl       sub_02084DA4             @ 02244A90 c300f9eb
+    bl       obj_destroy              @ 02244A90 c300f9eb
     pop      {r3, pc}                 @ 02244A94 0880bde8
 
 @ ======================================================================
@@ -1843,7 +1843,7 @@ sub_02244F50:
     popne    {r3, r4, r5, pc}         @ 02244F64 3880bd18
     ldr      r0, [pc, #0x30]          @ 02244F68 30009fe5 | func pointer
     mov      r1, #0x200               @ 02244F6C 021ca0e3
-    bl       sub_0207902C             @ 02244F70 2dd0f8eb
+    bl       task_create              @ 02244F70 2dd0f8eb
     ldr      r1, [pc, #0x28]          @ 02244F74 28109fe5 | ptr 0x022456BC
     mov      r2, #0                   @ 02244F78 0020a0e3
     str      r1, [r0, #0x10]          @ 02244F7C 101080e5
@@ -1869,7 +1869,7 @@ sub_02244FA8:
     push     {r3, r4, r5, r6, r7, lr} @ 02244FA8 f8402de9
     sub      sp, sp, #0x50            @ 02244FAC 50d04de2
     mov      r7, #0                   @ 02244FB0 0070a0e3
-    bl       thunk_02079140           @ 02244FB4 61d0f8eb
+    bl       task_get_current         @ 02244FB4 61d0f8eb
     mov      r5, r0                   @ 02244FB8 0050a0e1
     ldr      r1, [r5, #0x24]          @ 02244FBC 241095e5
     mvn      r0, #0                   @ 02244FC0 0000e0e3
@@ -1967,7 +1967,7 @@ loc_022450F0:
     ldr      r0, [r5, #0xb4]          @ 022450F0 b40095e5
     mov      r1, #2                   @ 022450F4 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 022450F8 c80090e5
-    bl       sub_020850AC             @ 022450FC eafff8eb
+    bl       obj_flags_clear          @ 022450FC eafff8eb
     ldr      r0, [r5, #0x20]          @ 02245100 200095e5
     add      sp, sp, #0x50            @ 02245104 50d08de2
     add      r0, r0, #1               @ 02245108 010080e2
@@ -2043,7 +2043,7 @@ loc_0224513C:
     ldr      r0, [r5, #0xb4]          @ 02245218 b40095e5
     mov      r1, #2                   @ 0224521C 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 02245220 c80090e5
-    bl       sub_02085084             @ 02245224 96fff8eb
+    bl       obj_flags_set            @ 02245224 96fff8eb
     ldr      r0, [r5, #0x20]          @ 02245228 200095e5
     add      sp, sp, #0x50            @ 0224522C 50d08de2
     add      r0, r0, #1               @ 02245230 010080e2
@@ -2100,7 +2100,7 @@ loc_022452EC:
     ldr      r0, [r5, #0xb4]          @ 022452EC b40095e5
     mov      r1, #2                   @ 022452F0 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 022452F4 c80090e5
-    bl       sub_02085084             @ 022452F8 61fff8eb
+    bl       obj_flags_set            @ 022452F8 61fff8eb
     ldr      r0, [pc, #0xfc]          @ 022452FC fc009fe5
     mov      r1, #0x80                @ 02245300 8010a0e3
     ldr      r0, [r0]                 @ 02245304 000090e5
@@ -2136,7 +2136,7 @@ loc_02245364:
     ldr      r0, [r5, #0xb4]          @ 02245374 b40095e5
     mov      r1, #2                   @ 02245378 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 0224537C c80090e5
-    bl       sub_020850AC             @ 02245380 49fff8eb
+    bl       obj_flags_clear          @ 02245380 49fff8eb
     ldr      r4, [r5, #0xc0]          @ 02245384 c04095e5
     cmp      r4, #0                   @ 02245388 000054e3
     beq      loc_02245394             @ 0224538C 0000000a
@@ -2266,7 +2266,7 @@ loc_02245430:
     mov      r1, r4                   @ 02245548 0410a0e1
     mov      r2, r4                   @ 0224554C 0420a0e1
     mov      r3, r4                   @ 02245550 0430a0e1
-    bl       sub_020849AC             @ 02245554 14fdf8eb
+    bl       obj_create               @ 02245554 14fdf8eb
     str      r0, [r7, #0xc8]          @ 02245558 c80087e5
     ldr      r0, [pc, #0x20]          @ 0224555C 20009fe5
     ldr      r0, [r0]                 @ 02245560 000090e5
@@ -2452,7 +2452,7 @@ sub_02245768:
     push     {r4, lr}                 @ 02245768 10402de9
     mov      r4, r0                   @ 0224576C 0040a0e1
     ldr      r0, [r4, #0xc8]          @ 02245770 c80094e5
-    bl       sub_02084DA4             @ 02245774 8afdf8eb
+    bl       obj_destroy              @ 02245774 8afdf8eb
     ldr      r0, [r4, #4]             @ 02245778 040094e5
     bl       sub_020A5530             @ 0224577C 6b7ff9eb
     ldr      r0, [r4, #8]             @ 02245780 080094e5
@@ -2658,7 +2658,7 @@ sub_022459F0:
     popne    {r3, r4, r5, pc}         @ 02245A04 3880bd18
     ldr      r0, [pc, #0x30]          @ 02245A08 30009fe5 | func pointer
     mov      r1, #0x200               @ 02245A0C 021ca0e3
-    bl       sub_0207902C             @ 02245A10 85cdf8eb
+    bl       task_create              @ 02245A10 85cdf8eb
     ldr      r1, [pc, #0x28]          @ 02245A14 28109fe5 | func pointer
     mov      r2, #0                   @ 02245A18 0020a0e3
     str      r1, [r0, #0x10]          @ 02245A1C 101080e5
@@ -2684,7 +2684,7 @@ sub_02245A48:
     push     {r3, r4, r5, r6, r7, lr} @ 02245A48 f8402de9
     sub      sp, sp, #0x50            @ 02245A4C 50d04de2
     mov      r7, #0                   @ 02245A50 0070a0e3
-    bl       thunk_02079140           @ 02245A54 b9cdf8eb
+    bl       task_get_current         @ 02245A54 b9cdf8eb
     mov      r5, r0                   @ 02245A58 0050a0e1
     ldr      r1, [r5, #0x24]          @ 02245A5C 241095e5
     mvn      r0, #0                   @ 02245A60 0000e0e3
@@ -2781,7 +2781,7 @@ loc_02245B8C:
     ldr      r0, [r5, #0xb4]          @ 02245B8C b40095e5
     mov      r1, #2                   @ 02245B90 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 02245B94 c80090e5
-    bl       sub_020850AC             @ 02245B98 43fdf8eb
+    bl       obj_flags_clear          @ 02245B98 43fdf8eb
     ldr      r0, [r5, #0x20]          @ 02245B9C 200095e5
     add      sp, sp, #0x50            @ 02245BA0 50d08de2
     add      r0, r0, #1               @ 02245BA4 010080e2
@@ -2854,7 +2854,7 @@ loc_02245BC8:
     ldr      r0, [r5, #0xb4]          @ 02245CA8 b40095e5
     mov      r1, #2                   @ 02245CAC 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 02245CB0 c80090e5
-    bl       sub_02085084             @ 02245CB4 f2fcf8eb
+    bl       obj_flags_set            @ 02245CB4 f2fcf8eb
     ldr      r0, [r5, #0x20]          @ 02245CB8 200095e5
     add      sp, sp, #0x50            @ 02245CBC 50d08de2
     add      r0, r0, #1               @ 02245CC0 010080e2
@@ -2901,7 +2901,7 @@ loc_02245D54:
     ldr      r0, [r5, #0xb4]          @ 02245D54 b40095e5
     mov      r1, #2                   @ 02245D58 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 02245D5C c80090e5
-    bl       sub_02085084             @ 02245D60 c7fcf8eb
+    bl       obj_flags_set            @ 02245D60 c7fcf8eb
     ldr      r0, [pc, #0xfc]          @ 02245D64 fc009fe5
     mov      r1, #0x80                @ 02245D68 8010a0e3
     ldr      r0, [r0]                 @ 02245D6C 000090e5
@@ -2937,7 +2937,7 @@ loc_02245DCC:
     ldr      r0, [r5, #0xb4]          @ 02245DDC b40095e5
     mov      r1, #2                   @ 02245DE0 0210a0e3
     ldr      r0, [r0, #0xc8]          @ 02245DE4 c80090e5
-    bl       sub_020850AC             @ 02245DE8 affcf8eb
+    bl       obj_flags_clear          @ 02245DE8 affcf8eb
     ldr      r4, [r5, #0xc0]          @ 02245DEC c04095e5
     cmp      r4, #0                   @ 02245DF0 000054e3
     beq      loc_02245DFC             @ 02245DF4 0000000a
@@ -3067,7 +3067,7 @@ loc_02245E98:
     mov      r1, r4                   @ 02245FB0 0410a0e1
     mov      r2, r4                   @ 02245FB4 0420a0e1
     mov      r3, r4                   @ 02245FB8 0430a0e1
-    bl       sub_020849AC             @ 02245FBC 7afaf8eb
+    bl       obj_create               @ 02245FBC 7afaf8eb
     str      r0, [r7, #0xc8]          @ 02245FC0 c80087e5
     ldr      r0, [pc, #0x20]          @ 02245FC4 20009fe5
     ldr      r0, [r0]                 @ 02245FC8 000090e5
@@ -3178,7 +3178,7 @@ thunk_022460E4:
 sub_022460F8:
     .arm
     push     {r4, lr}                 @ 022460F8 10402de9
-    bl       thunk_02079140           @ 022460FC 0fccf8eb
+    bl       task_get_current         @ 022460FC 0fccf8eb
     mov      r4, r0                   @ 02246100 0040a0e1
     ldr      r0, [r4, #0xb4]          @ 02246104 b40094e5
     bl       sub_022461DC             @ 02246108 330000eb
@@ -3264,7 +3264,7 @@ sub_022461DC:
     push     {r4, lr}                 @ 022461DC 10402de9
     mov      r4, r0                   @ 022461E0 0040a0e1
     ldr      r0, [r4, #0xc8]          @ 022461E4 c80094e5
-    bl       sub_02084DA4             @ 022461E8 edfaf8eb
+    bl       obj_destroy              @ 022461E8 edfaf8eb
     ldr      r0, [r4, #4]             @ 022461EC 040094e5
     bl       sub_020A5530             @ 022461F0 ce7cf9eb
     ldr      r0, [r4, #8]             @ 022461F4 080094e5
@@ -3496,7 +3496,7 @@ sub_022464AC:
     popne    {r3, r4, r5, pc}         @ 022464C0 3880bd18
     ldr      r0, [pc, #0x68]          @ 022464C4 68009fe5 | func pointer
     mov      r1, #0x200               @ 022464C8 021ca0e3
-    bl       sub_0207902C             @ 022464CC d6caf8eb
+    bl       task_create              @ 022464CC d6caf8eb
     ldr      r1, [pc, #0x60]          @ 022464D0 60109fe5 | func pointer
     mov      r2, #0                   @ 022464D4 0020a0e3
     str      r1, [r0, #0x10]          @ 022464D8 101080e5
@@ -3549,7 +3549,7 @@ sub_0224653C:
 sub_02246558:
     .arm
     push     {r4, lr}                 @ 02246558 10402de9
-    bl       thunk_02079140           @ 0224655C f7caf8eb
+    bl       task_get_current         @ 0224655C f7caf8eb
     mov      r4, r0                   @ 02246560 0040a0e1
     ldr      r1, [r4, #0x24]          @ 02246564 241094e5
     mvn      r0, #0                   @ 02246568 0000e0e3
@@ -3626,7 +3626,7 @@ sub_02246648:
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 02246648 f84f2de9
     sub      sp, sp, #0xd0            @ 0224664C d0d04de2
     mov      sl, #0                   @ 02246650 00a0a0e3
-    bl       thunk_02079140           @ 02246654 b9caf8eb
+    bl       task_get_current         @ 02246654 b9caf8eb
     mov      r7, r0                   @ 02246658 0070a0e1
     ldr      r0, [r7, #0x54]          @ 0224665C 540097e5
     mvn      r1, #2                   @ 02246660 0210e0e3
@@ -3717,7 +3717,7 @@ loc_02246710:
     mov      r1, sl                   @ 022467A8 0a10a0e1
     mov      r2, sb                   @ 022467AC 0920a0e1
     mov      r3, sl                   @ 022467B0 0a30a0e1
-    bl       sub_020849AC             @ 022467B4 7cf8f8eb
+    bl       obj_create               @ 022467B4 7cf8f8eb
     str      r0, [r7, #0x3c]          @ 022467B8 3c0087e5
     rsb      r1, fp, #0x4d0           @ 022467BC 4d1e6be2
     str      r1, [sp, #0x5c]          @ 022467C0 5c108de5
@@ -3732,7 +3732,7 @@ loc_02246710:
     mov      r1, sl                   @ 022467E4 0a10a0e1
     mov      r2, sb                   @ 022467E8 0920a0e1
     mov      r3, sl                   @ 022467EC 0a30a0e1
-    bl       sub_020849AC             @ 022467F0 6df8f8eb
+    bl       obj_create               @ 022467F0 6df8f8eb
     str      r0, [r7, #0x40]          @ 022467F4 400087e5
     mov      r0, #8                   @ 022467F8 0800a0e3
     str      r0, [sp, #0x38]          @ 022467FC 38008de5
@@ -3749,7 +3749,7 @@ loc_02246710:
     mov      r1, sl                   @ 02246828 0a10a0e1
     mov      r2, sl                   @ 0224682C 0a20a0e1
     mov      r3, sl                   @ 02246830 0a30a0e1
-    bl       sub_020849AC             @ 02246834 5cf8f8eb
+    bl       obj_create               @ 02246834 5cf8f8eb
     str      r0, [r7, #0x44]          @ 02246838 440087e5
     ldr      r0, [r7, #0x50]          @ 0224683C 500097e5
     bl       #0x20aed9c               @ 02246840 55a1f9eb
@@ -3871,7 +3871,7 @@ loc_022469A4:
     mov      r1, r5                   @ 022469E4 0510a0e1
     mov      r3, r5                   @ 022469E8 0530a0e1
     and      r2, r2, #0xff            @ 022469EC ff2002e2
-    bl       sub_020849AC             @ 022469F0 edf7f8eb
+    bl       obj_create               @ 022469F0 edf7f8eb
     ldr      r1, [r7, #0x38]          @ 022469F4 381097e5
     ldr      r2, [r7, #0x30]          @ 022469F8 302097e5
     mla      r1, r2, r4, r1           @ 022469FC 921421e0
@@ -3995,7 +3995,7 @@ sub_02246B00:
     .arm
     push     {r3, r4, r5, r6, lr}     @ 02246B00 78402de9
     sub      sp, sp, #0xc             @ 02246B04 0cd04de2
-    bl       thunk_02079140           @ 02246B08 8cc9f8eb
+    bl       task_get_current         @ 02246B08 8cc9f8eb
     mov      r4, r0                   @ 02246B0C 0040a0e1
     ldr      r0, [r4, #0x30]          @ 02246B10 300094e5
     mov      r6, #0                   @ 02246B14 0060a0e3
@@ -4014,7 +4014,7 @@ sub_02246B24:
     ldr      r0, [r4, #0x38]          @ 02246B24 380094e5
     mla      r0, r6, r5, r0           @ 02246B28 960520e0
     ldr      r0, [r0, #4]             @ 02246B2C 040090e5
-    bl       sub_02084DA4             @ 02246B30 9bf8f8eb
+    bl       obj_destroy              @ 02246B30 9bf8f8eb
     ldr      r0, [r4, #0x30]          @ 02246B34 300094e5
     add      r6, r6, #1               @ 02246B38 016086e2
     cmp      r6, r0                   @ 02246B3C 000056e1
@@ -4028,11 +4028,11 @@ sub_02246B24:
 sub_02246B44:
     .arm
     ldr      r0, [r4, #0x40]          @ 02246B44 400094e5
-    bl       sub_02084DA4             @ 02246B48 95f8f8eb
+    bl       obj_destroy              @ 02246B48 95f8f8eb
     ldr      r0, [r4, #0x3c]          @ 02246B4C 3c0094e5
-    bl       sub_02084DA4             @ 02246B50 93f8f8eb
+    bl       obj_destroy              @ 02246B50 93f8f8eb
     ldr      r0, [r4, #0x44]          @ 02246B54 440094e5
-    bl       sub_02084DA4             @ 02246B58 91f8f8eb
+    bl       obj_destroy              @ 02246B58 91f8f8eb
     mov      r3, #0xd                 @ 02246B5C 0d30a0e3
     str      r3, [sp]                 @ 02246B60 00308de5
     mov      r0, #2                   @ 02246B64 0200a0e3
@@ -4097,8 +4097,8 @@ sub_02246C04:
     mov      r6, r0                   @ 02246C20 0060a0e1
     bl       thunk_0207A3F0           @ 02246C24 f1cdf8eb
     mov      r7, r0                   @ 02246C28 0070a0e1
-    bl       thunk_0207B3B0           @ 02246C2C dfd1f8eb
-    bl       thunk_0207B3C0           @ 02246C30 e2d1f8eb
+    bl       touch_get_x              @ 02246C2C dfd1f8eb
+    bl       touch_get_y              @ 02246C30 e2d1f8eb
     mov      r0, r5                   @ 02246C34 0500a0e1
     bl       sub_02246D20             @ 02246C38 380000eb
     sub      r1, r4, #2               @ 02246C3C 021044e2
@@ -4188,8 +4188,8 @@ sub_02246D20:
     mov      r7, r0                   @ 02246D24 0070a0e1
     ldr      r4, [r7, #0x38]          @ 02246D28 384097e5
     mvn      r6, #0                   @ 02246D2C 0060e0e3
-    bl       thunk_0207B3B0           @ 02246D30 9ed1f8eb
-    bl       thunk_0207B3C0           @ 02246D34 a1d1f8eb
+    bl       touch_get_x              @ 02246D30 9ed1f8eb
+    bl       touch_get_y              @ 02246D34 a1d1f8eb
     ldr      r0, [r7, #0x30]          @ 02246D38 300097e5
     mov      r5, #0                   @ 02246D3C 0050a0e3
     cmp      r0, #0                   @ 02246D40 000050e3
@@ -4392,7 +4392,7 @@ sub_02246EBC:
 loc_02246EF0:
     ldr      r1, [pc, #0xf4]          @ 02246EF0 f4109fe5
 loc_02246EF4:
-    bl       sub_02084E64             @ 02246EF4 daf7f8eb
+    bl       obj_set_position         @ 02246EF4 daf7f8eb
     ldr      r0, [r6, #0x1c]          @ 02246EF8 1c0096e5
     tst      r0, #8                   @ 02246EFC 080010e3
     beq      loc_02246F84             @ 02246F00 1f00000a
@@ -4526,7 +4526,7 @@ sub_0224707C:
     mov      r1, r7                   @ 02247080 0710a0e1
     mla      r0, r4, r6, r0           @ 02247084 940620e0
     ldr      r0, [r0, #4]             @ 02247088 040090e5
-    bl       sub_020850AC             @ 0224708C 06f8f8eb
+    bl       obj_flags_clear          @ 0224708C 06f8f8eb
     ldr      r0, [r5, #0x30]          @ 02247090 300095e5
     add      r4, r4, #1               @ 02247094 014084e2
     cmp      r4, r0                   @ 02247098 000054e1
@@ -4543,13 +4543,13 @@ sub_022470A0:
     mov      r4, #2                   @ 022470A0 0240a0e3
     ldr      r0, [r5, #0x44]          @ 022470A4 440095e5
     mov      r1, r4                   @ 022470A8 0410a0e1
-    bl       sub_020850AC             @ 022470AC fef7f8eb
+    bl       obj_flags_clear          @ 022470AC fef7f8eb
     ldr      r0, [r5, #0x3c]          @ 022470B0 3c0095e5
     mov      r1, r4                   @ 022470B4 0410a0e1
-    bl       sub_020850AC             @ 022470B8 fbf7f8eb
+    bl       obj_flags_clear          @ 022470B8 fbf7f8eb
     ldr      r0, [r5, #0x40]          @ 022470BC 400095e5
     mov      r1, r4                   @ 022470C0 0410a0e1
-    bl       sub_020850AC             @ 022470C4 f8f7f8eb
+    bl       obj_flags_clear          @ 022470C4 f8f7f8eb
     pop      {r3, r4, r5, r6, r7, pc} @ 022470C8 f880bde8
 loc_022470CC:
     cmp      r0, #0                   @ 022470CC 000050e3
@@ -4569,7 +4569,7 @@ sub_022470DC:
     mov      r1, r7                   @ 022470E0 0710a0e1
     mla      r0, r4, r6, r0           @ 022470E4 940620e0
     ldr      r0, [r0, #4]             @ 022470E8 040090e5
-    bl       sub_02085084             @ 022470EC e4f7f8eb
+    bl       obj_flags_set            @ 022470EC e4f7f8eb
     ldr      r0, [r5, #0x30]          @ 022470F0 300095e5
     add      r4, r4, #1               @ 022470F4 014084e2
     cmp      r4, r0                   @ 022470F8 000054e1
@@ -4585,13 +4585,13 @@ sub_02247100:
     mov      r4, #2                   @ 02247100 0240a0e3
     ldr      r0, [r5, #0x44]          @ 02247104 440095e5
     mov      r1, r4                   @ 02247108 0410a0e1
-    bl       sub_02085084             @ 0224710C dcf7f8eb
+    bl       obj_flags_set            @ 0224710C dcf7f8eb
     ldr      r0, [r5, #0x3c]          @ 02247110 3c0095e5
     mov      r1, r4                   @ 02247114 0410a0e1
-    bl       sub_02085084             @ 02247118 d9f7f8eb
+    bl       obj_flags_set            @ 02247118 d9f7f8eb
     ldr      r0, [r5, #0x40]          @ 0224711C 400095e5
     mov      r1, r4                   @ 02247120 0410a0e1
-    bl       sub_02085084             @ 02247124 d6f7f8eb
+    bl       obj_flags_set            @ 02247124 d6f7f8eb
     pop      {r3, r4, r5, r6, r7, pc} @ 02247128 f880bde8
 
 @ ======================================================================
@@ -5201,7 +5201,7 @@ loc_022477AC:
     mov      r3, sb                   @ 022477E8 0930a0e1
     str      r5, [sp]                 @ 022477EC 00508de5
     add      r0, r8, #0xb00           @ 022477F0 0b0c88e2
-    bl       sub_020849AC             @ 022477F4 6cf4f8eb
+    bl       obj_create               @ 022477F4 6cf4f8eb
     ldrh     r1, [r4]                 @ 022477F8 b010d4e1
     str      r0, [r4, #8]             @ 022477FC 080084e5
     tst      r1, #0x800               @ 02247800 020b11e3
@@ -5219,7 +5219,7 @@ loc_022477AC:
     mov      r0, #0x4f                @ 02247830 4f00a0e3
     mov      r2, #4                   @ 02247834 0420a0e3
     str      r5, [sp]                 @ 02247838 00508de5
-    bl       sub_020849AC             @ 0224783C 5af4f8eb
+    bl       obj_create               @ 0224783C 5af4f8eb
 loc_02247840:
     str      r0, [r4, #4]             @ 02247840 040084e5
     mov      r7, #0                   @ 02247844 0070a0e3
@@ -5241,7 +5241,7 @@ loc_02247840:
     mov      r1, r7                   @ 02247884 0710a0e1
     mov      r2, r8                   @ 02247888 0820a0e1
     mov      r3, r7                   @ 0224788C 0730a0e1
-    bl       sub_020849AC             @ 02247890 45f4f8eb
+    bl       obj_create               @ 02247890 45f4f8eb
     str      r0, [r4, #0x10]          @ 02247894 100084e5
     rsb      r1, r8, #0x3e8           @ 02247898 fa1f68e2
     mov      r2, #0x65                @ 0224789C 6520a0e3
@@ -5257,7 +5257,7 @@ loc_02247840:
     mov      r3, r7                   @ 022478C4 0730a0e1
     str      r5, [sp]                 @ 022478C8 00508de5
     mov      r0, #0x5c                @ 022478CC 5c00a0e3
-    bl       sub_020849AC             @ 022478D0 35f4f8eb
+    bl       obj_create               @ 022478D0 35f4f8eb
     ldrh     r1, [r4]                 @ 022478D4 b010d4e1
     str      r0, [r4, #0xc]           @ 022478D8 0c0084e5
     orr      r0, r1, #2               @ 022478DC 020081e3
@@ -5313,7 +5313,7 @@ sub_02247914:
     sub      r2, r3, r2               @ 02247984 022043e0
     sub      r2, r2, #0x10            @ 02247988 102042e2
     str      r2, [r4, #0x18]          @ 0224798C 182084e5
-    bl       sub_02084E64             @ 02247990 33f5f8eb
+    bl       obj_set_position         @ 02247990 33f5f8eb
     add      sp, sp, #0x10            @ 02247994 10d08de2
     pop      {r4, r5, r6, pc}         @ 02247998 7080bde8
 
@@ -5332,22 +5332,22 @@ sub_0224799C:
     ldr      r0, [r4, #0x10]          @ 022479B0 100094e5
     cmn      r0, #1                   @ 022479B4 010070e3
     beq      loc_022479C0             @ 022479B8 0000000a
-    bl       sub_02084DA4             @ 022479BC f8f4f8eb
+    bl       obj_destroy              @ 022479BC f8f4f8eb
 loc_022479C0:
     ldr      r0, [r4, #8]             @ 022479C0 080094e5
     cmn      r0, #1                   @ 022479C4 010070e3
     beq      loc_022479D0             @ 022479C8 0000000a
-    bl       sub_02084DA4             @ 022479CC f4f4f8eb
+    bl       obj_destroy              @ 022479CC f4f4f8eb
 loc_022479D0:
     ldr      r0, [r4, #0xc]           @ 022479D0 0c0094e5
     cmn      r0, #1                   @ 022479D4 010070e3
     beq      loc_022479E0             @ 022479D8 0000000a
-    bl       sub_02084DA4             @ 022479DC f0f4f8eb
+    bl       obj_destroy              @ 022479DC f0f4f8eb
 loc_022479E0:
     ldr      r0, [r4, #4]             @ 022479E0 040094e5
     cmn      r0, #1                   @ 022479E4 010070e3
     beq      loc_022479F0             @ 022479E8 0000000a
-    bl       sub_02084DA4             @ 022479EC ecf4f8eb
+    bl       obj_destroy              @ 022479EC ecf4f8eb
 loc_022479F0:
     ldrh     r1, [r4]                 @ 022479F0 b010d4e1
     ldr      r0, [pc, #0x14]          @ 022479F4 14009fe5
@@ -5377,28 +5377,28 @@ sub_02247A14:
     ldr      r0, [r5, #0x10]          @ 02247A30 100095e5
     mov      r1, r4                   @ 02247A34 0410a0e1
     beq      loc_02247A68             @ 02247A38 0a00000a
-    bl       sub_020850AC             @ 02247A3C 9af5f8eb
+    bl       obj_flags_clear          @ 02247A3C 9af5f8eb
     ldr      r0, [r5, #8]             @ 02247A40 080095e5
     mov      r1, r4                   @ 02247A44 0410a0e1
-    bl       sub_020850AC             @ 02247A48 97f5f8eb
+    bl       obj_flags_clear          @ 02247A48 97f5f8eb
     ldr      r0, [r5, #4]             @ 02247A4C 040095e5
     sub      r1, r4, #3               @ 02247A50 031044e2
     cmp      r0, r1                   @ 02247A54 010050e1
     popeq    {r3, r4, r5, pc}         @ 02247A58 3880bd08
     mov      r1, r4                   @ 02247A5C 0410a0e1
-    bl       sub_020850AC             @ 02247A60 91f5f8eb
+    bl       obj_flags_clear          @ 02247A60 91f5f8eb
     pop      {r3, r4, r5, pc}         @ 02247A64 3880bde8
 loc_02247A68:
-    bl       sub_02085084             @ 02247A68 85f5f8eb
+    bl       obj_flags_set            @ 02247A68 85f5f8eb
     ldr      r0, [r5, #8]             @ 02247A6C 080095e5
     mov      r1, r4                   @ 02247A70 0410a0e1
-    bl       sub_02085084             @ 02247A74 82f5f8eb
+    bl       obj_flags_set            @ 02247A74 82f5f8eb
     ldr      r0, [r5, #4]             @ 02247A78 040095e5
     sub      r1, r4, #3               @ 02247A7C 031044e2
     cmp      r0, r1                   @ 02247A80 010050e1
     popeq    {r3, r4, r5, pc}         @ 02247A84 3880bd08
     mov      r1, r4                   @ 02247A88 0410a0e1
-    bl       sub_02085084             @ 02247A8C 7cf5f8eb
+    bl       obj_flags_set            @ 02247A8C 7cf5f8eb
     pop      {r3, r4, r5, pc}         @ 02247A90 3880bde8
 
 @ ======================================================================
@@ -5581,11 +5581,11 @@ sub_02247BEC:
     bl       thunk_0207A3F0           @ 02247C0C f7c9f8eb
     bl       thunk_0207A3B0           @ 02247C10 e6c9f8eb
     mov      sb, r0                   @ 02247C14 0090a0e1
-    bl       thunk_0207B3B0           @ 02247C18 e4cdf8eb
+    bl       touch_get_x              @ 02247C18 e4cdf8eb
     mov      r6, r0                   @ 02247C1C 0060a0e1
-    bl       thunk_0207B3C0           @ 02247C20 e6cdf8eb
+    bl       touch_get_y              @ 02247C20 e6cdf8eb
     mov      r7, r0                   @ 02247C24 0070a0e1
-    bl       thunk_0207B360           @ 02247C28 cccdf8eb
+    bl       touch_get_flag           @ 02247C28 cccdf8eb
     cmp      r0, #0                   @ 02247C2C 000050e3
     ldrheq   r1, [sl]                 @ 02247C30 b010da01
     ldreq    r0, [pc, #0x49c]         @ 02247C34 9c049f05
@@ -5799,7 +5799,7 @@ loc_02247EBC:
     strne    r0, [sl, #0x14]          @ 02247F00 14008a15
     b        loc_02247F3C             @ 02247F04 0c0000ea
 loc_02247F08:
-    bl       thunk_0207B360           @ 02247F08 14cdf8eb
+    bl       touch_get_flag           @ 02247F08 14cdf8eb
     cmp      r0, #0                   @ 02247F0C 000050e3
     beq      loc_02247F3C             @ 02247F10 0900000a
     ldr      r1, [sl, #0x14]          @ 02247F14 14109ae5
@@ -5842,7 +5842,7 @@ sub_02247F80:
     ldr      r0, [sl, #0x18]          @ 02247F80 18009ae5
     sub      r4, r1, #0x80            @ 02247F84 804041e2
     sub      r5, r0, #0x60            @ 02247F88 605040e2
-    bl       thunk_0207B360           @ 02247F8C f3ccf8eb
+    bl       touch_get_flag           @ 02247F8C f3ccf8eb
     cmp      r0, #0                   @ 02247F90 000050e3
     beq      loc_02247FB8             @ 02247F94 0700000a
     ldr      r1, [sp, #0xc]           @ 02247F98 0c109de5
@@ -5941,7 +5941,7 @@ loc_022480BC:
     ldr      r0, [sl, #0x10]          @ 022480BC 10009ae5
     ldr      r1, [sl, #0x14]          @ 022480C0 14109ae5
     ldr      r2, [sl, #0x18]          @ 022480C4 18209ae5
-    bl       sub_02084E64             @ 022480C8 65f3f8eb
+    bl       obj_set_position         @ 022480C8 65f3f8eb
 loc_022480CC:
     ldr      r0, [sp]                 @ 022480CC 00009de5
     add      sp, sp, #0x28            @ 022480D0 28d08de2
@@ -6017,7 +6017,7 @@ sub_02248160:
     ldr      r0, [r6, #0xc]           @ 0224819C 0c0096e5
     ldr      r1, [sp, #4]             @ 022481A0 04109de5
     ldr      r2, [sp]                 @ 022481A4 00209de5
-    bl       sub_02084E64             @ 022481A8 2df3f8eb
+    bl       obj_set_position         @ 022481A8 2df3f8eb
     mov      r0, r4                   @ 022481AC 0400a0e1
     mov      r1, r5                   @ 022481B0 0510a0e1
     bl       sub_020AB960             @ 022481B4 e98df9eb
@@ -6068,7 +6068,7 @@ loc_0224821C:
     ldr      r1, [pc, #0xc]           @ 0224821C 0c109fe5
     ldr      r0, [r4, #0xc]           @ 02248220 0c0094e5
     mov      r2, r1                   @ 02248224 0120a0e1
-    bl       sub_02084E64             @ 02248228 0df3f8eb
+    bl       obj_set_position         @ 02248228 0df3f8eb
     pop      {r4, pc}                 @ 0224822C 1080bde8
     .word    0x000003E7          @ 02248230
 
@@ -6145,7 +6145,7 @@ sub_022482B0:
     str      r4, [sp, #0xc]           @ 022482E4 0c408de5
     str      lr, [sp, #0x14]          @ 022482E8 14e08de5
     str      ip, [sp]                 @ 022482EC 00c08de5
-    bl       sub_020849AC             @ 022482F0 adf1f8eb
+    bl       obj_create               @ 022482F0 adf1f8eb
     add      sp, sp, #0x28            @ 022482F4 28d08de2
     pop      {r4, r5, r6, r7, r8, pc} @ 022482F8 f081bde8
     .word    0x00020065          @ 022482FC
@@ -6492,7 +6492,7 @@ sub_0224864C:
     popne    {r3, r4, r5, pc}         @ 02248660 3880bd18
     ldr      r0, [pc, #0x30]          @ 02248664 30009fe5 | func pointer
     mov      r1, #0x200               @ 02248668 021ca0e3
-    bl       sub_0207902C             @ 0224866C 6ec2f8eb
+    bl       task_create              @ 0224866C 6ec2f8eb
     ldr      r1, [pc, #0x28]          @ 02248670 28109fe5 | func pointer
     mov      r2, #0                   @ 02248674 0020a0e3
     str      r1, [r0, #0x10]          @ 02248678 101080e5
@@ -6521,7 +6521,7 @@ sub_022486A4:
     mov      r4, #0x190               @ 022486B0 194ea0e3
     mov      r7, #0                   @ 022486B4 0070a0e3
     mov      r6, #1                   @ 022486B8 0160a0e3
-    bl       thunk_02079140           @ 022486BC 9fc2f8eb
+    bl       task_get_current         @ 022486BC 9fc2f8eb
     mov      r8, r0                   @ 022486C0 0080a0e1
     ldr      r1, [r8, #0x24]          @ 022486C4 241098e5
     mvn      r0, #0                   @ 022486C8 0000e0e3
@@ -7123,7 +7123,7 @@ loc_02248EE4:
 sub_02248F18:
     .arm
     push     {r3, r4, r5, lr}         @ 02248F18 38402de9
-    bl       thunk_02079140           @ 02248F1C 87c0f8eb
+    bl       task_get_current         @ 02248F1C 87c0f8eb
     ldr      r1, [pc, #0x3c]          @ 02248F20 3c109fe5
     mov      r4, r0                   @ 02248F24 0040a0e1
     ldr      r0, [r1]                 @ 02248F28 000091e5
@@ -7153,7 +7153,7 @@ loc_02248F44:
 sub_02248F68:
     .arm
     push     {r4, lr}                 @ 02248F68 10402de9
-    bl       thunk_02079140           @ 02248F6C 73c0f8eb
+    bl       task_get_current         @ 02248F6C 73c0f8eb
     mov      r4, r0                   @ 02248F70 0040a0e1
     bl       sub_022474D8             @ 02248F74 57f9ffeb
     ldr      r4, [r4, #0x2c]          @ 02248F78 2c4094e5
@@ -7224,7 +7224,7 @@ sub_02249004:
     popne    {r3, r4, r5, pc}         @ 02249018 3880bd18
     ldr      r0, [pc, #0x30]          @ 0224901C 30009fe5 | func pointer
     mov      r1, #0x200               @ 02249020 021ca0e3
-    bl       sub_0207902C             @ 02249024 00c0f8eb
+    bl       task_create              @ 02249024 00c0f8eb
     ldr      r1, [pc, #0x28]          @ 02249028 28109fe5 | func pointer
     mov      r2, #0                   @ 0224902C 0020a0e3
     str      r1, [r0, #0x10]          @ 02249030 101080e5
@@ -7250,7 +7250,7 @@ sub_0224905C:
     push     {r4, r5, r6, lr}         @ 0224905C 70402de9
     sub      sp, sp, #0x10            @ 02249060 10d04de2
     mov      r5, #0                   @ 02249064 0050a0e3
-    bl       thunk_02079140           @ 02249068 34c0f8eb
+    bl       task_get_current         @ 02249068 34c0f8eb
     mov      r4, r0                   @ 0224906C 0040a0e1
     ldr      r1, [r4, #0x24]          @ 02249070 241094e5
     mvn      r0, #0                   @ 02249074 0000e0e3
@@ -7554,7 +7554,7 @@ sub_0224943C:
 sub_0224946C:
     .arm
     push     {r3, r4, r5, lr}         @ 0224946C 38402de9
-    bl       thunk_02079140           @ 02249470 32bff8eb
+    bl       task_get_current         @ 02249470 32bff8eb
     ldr      r1, [pc, #0x34]          @ 02249474 34109fe5
     mov      r4, r0                   @ 02249478 0040a0e1
     ldr      r0, [r1]                 @ 0224947C 000091e5
@@ -7583,7 +7583,7 @@ loc_02249498:
 sub_022494B8:
     .arm
     push     {r4, lr}                 @ 022494B8 10402de9
-    bl       thunk_02079140           @ 022494BC 1fbff8eb
+    bl       task_get_current         @ 022494BC 1fbff8eb
     mov      r4, r0                   @ 022494C0 0040a0e1
     bl       sub_022474D8             @ 022494C4 03f8ffeb
     ldr      r4, [r4, #0x2c]          @ 022494C8 2c4094e5
@@ -7754,7 +7754,7 @@ sub_02249648:
     popne    {r3, r4, r5, pc}         @ 0224965C 3880bd18
     ldr      r0, [pc, #0x30]          @ 02249660 30009fe5 | func pointer
     mov      r1, #0x200               @ 02249664 021ca0e3
-    bl       sub_0207902C             @ 02249668 6fbef8eb
+    bl       task_create              @ 02249668 6fbef8eb
     ldr      r1, [pc, #0x28]          @ 0224966C 28109fe5 | func pointer
     mov      r2, #0                   @ 02249670 0020a0e3
     str      r1, [r0, #0x10]          @ 02249674 101080e5
@@ -7781,7 +7781,7 @@ sub_022496A0:
     sub      sp, sp, #0x24            @ 022496A4 24d04de2
     mov      r4, #1                   @ 022496A8 0140a0e3
     mov      r5, #0                   @ 022496AC 0050a0e3
-    bl       thunk_02079140           @ 022496B0 a2bef8eb
+    bl       task_get_current         @ 022496B0 a2bef8eb
     mov      r6, r0                   @ 022496B4 0060a0e1
     ldr      r1, [r6, #0x24]          @ 022496B8 241096e5
     mvn      r0, #0                   @ 022496BC 0000e0e3
@@ -8161,7 +8161,7 @@ sub_02249B7C:
 sub_02249BB0:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 02249BB0 f8402de9
-    bl       thunk_02079140           @ 02249BB4 61bdf8eb
+    bl       task_get_current         @ 02249BB4 61bdf8eb
     ldr      r1, [pc, #0x80]          @ 02249BB8 80109fe5
     mov      r4, r0                   @ 02249BBC 0040a0e1
     ldr      r0, [r1]                 @ 02249BC0 000091e5
@@ -8208,7 +8208,7 @@ loc_02249C34:
 sub_02249C44:
     .arm
     push     {r3, r4, r5, lr}         @ 02249C44 38402de9
-    bl       thunk_02079140           @ 02249C48 3cbdf8eb
+    bl       task_get_current         @ 02249C48 3cbdf8eb
     mov      r4, r0                   @ 02249C4C 0040a0e1
     ldr      r5, [r4, #0x2c]          @ 02249C50 2c5094e5
     cmp      r5, #0                   @ 02249C54 000055e3
@@ -8687,7 +8687,7 @@ sub_0224A260:
     popne    {r3, r4, r5, pc}         @ 0224A274 3880bd18
     ldr      r0, [pc, #0x70]          @ 0224A278 70009fe5 | func pointer
     mov      r1, #0x200               @ 0224A27C 021ca0e3
-    bl       sub_0207902C             @ 0224A280 69bbf8eb
+    bl       task_create              @ 0224A280 69bbf8eb
     mov      r4, r0                   @ 0224A284 0040a0e1
     ldr      r1, [pc, #0x64]          @ 0224A288 64109fe5 | func pointer
     mov      r0, #0                   @ 0224A28C 0000a0e3
@@ -8728,7 +8728,7 @@ loc_0224A2E0:
 sub_0224A2F8:
     .arm
     push     {r3, r4, r5, lr}         @ 0224A2F8 38402de9
-    bl       thunk_02079140           @ 0224A2FC 8fbbf8eb
+    bl       task_get_current         @ 0224A2FC 8fbbf8eb
     mov      r4, r0                   @ 0224A300 0040a0e1
     ldr      r1, [r4, #0x24]          @ 0224A304 241094e5
     mvn      r0, #0                   @ 0224A308 0000e0e3
@@ -8984,14 +8984,14 @@ sub_0224A630:
     push     {r3, r4, r5, r6, r7, lr} @ 0224A630 f8402de9
     sub      sp, sp, #0x60            @ 0224A634 60d04de2
     mov      r6, #0                   @ 0224A638 0060a0e3
-    bl       thunk_02079140           @ 0224A63C bfbaf8eb
+    bl       task_get_current         @ 0224A63C bfbaf8eb
     mov      r7, r0                   @ 0224A640 0070a0e1
     ldr      r0, [r7, #0x1c]          @ 0224A644 1c0097e5
     tst      r0, #1                   @ 0224A648 010010e3
     bne      loc_0224A6E8             @ 0224A64C 2500001a
     mov      r4, #0xd                 @ 0224A650 0d40a0e3
     mov      r0, r4                   @ 0224A654 0400a0e1
-    bl       display_02083B0C         @ 0224A658 2be5f8eb
+    bl       mode_change              @ 0224A658 2be5f8eb
     mov      r0, r6                   @ 0224A65C 0600a0e1
     mov      r2, r6                   @ 0224A660 0620a0e1
     mov      r3, r6                   @ 0224A664 0630a0e1
@@ -9150,10 +9150,10 @@ loc_0224A7D4:
     mov      r1, r5                   @ 0224A874 0510a0e1
     mov      r3, r6                   @ 0224A878 0630a0e1
     mov      r0, #0x37                @ 0224A87C 3700a0e3
-    bl       sub_020849AC             @ 0224A880 49e8f8eb
+    bl       obj_create               @ 0224A880 49e8f8eb
     mov      r1, r4                   @ 0224A884 0410a0e1
     str      r0, [r7, #0x94]          @ 0224A888 940087e5
-    bl       sub_02085084             @ 0224A88C fce9f8eb
+    bl       obj_flags_set            @ 0224A88C fce9f8eb
     add      sp, sp, #0x60            @ 0224A890 60d08de2
     pop      {r3, r4, r5, r6, r7, pc} @ 0224A894 f880bde8
     .word    0x02173614          @ 0224A898
@@ -9168,10 +9168,10 @@ sub_0224A8A0:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0224A8A0 f04f2de9
     sub      sp, sp, #0xc             @ 0224A8A4 0cd04de2
-    bl       thunk_02079140           @ 0224A8A8 24baf8eb
+    bl       task_get_current         @ 0224A8A8 24baf8eb
     mov      sl, r0                   @ 0224A8AC 00a0a0e1
     ldr      r0, [sl, #0x94]          @ 0224A8B0 94009ae5
-    bl       sub_02084DA4             @ 0224A8B4 3ae9f8eb
+    bl       obj_destroy              @ 0224A8B4 3ae9f8eb
     ldr      r0, [sl, #0x98]          @ 0224A8B8 98009ae5
     bl       sub_02089218             @ 0224A8BC 55faf8eb
     ldr      r4, [sl, #0x98]          @ 0224A8C0 98409ae5
@@ -9633,7 +9633,7 @@ sub_0224AEC0:
     ldr      r0, [sl, #0x34]          @ 0224AF08 34009ae5
     sub      r2, r3, r2               @ 0224AF0C 022043e0
     sub      r2, r2, #0x18            @ 0224AF10 182042e2
-    bl       sub_02084E64             @ 0224AF14 d2e7f8eb
+    bl       obj_set_position         @ 0224AF14 d2e7f8eb
     cmp      r7, #2                   @ 0224AF18 020057e3
     ldrgt    r3, [pc, #0xa8]          @ 0224AF1C a8309fc5 | ptr 0x022609CC
     bgt      loc_0224AF30             @ 0224AF20 020000ca
@@ -9674,7 +9674,7 @@ loc_0224AF30:
     bl       sub_02084F00             @ 0224AFA8 d4e7f8eb
     ldr      r0, [sl, #0x94]          @ 0224AFAC 94009ae5
     mov      r1, #2                   @ 0224AFB0 0210a0e3
-    bl       sub_020850AC             @ 0224AFB4 3ce8f8eb
+    bl       obj_flags_clear          @ 0224AFB4 3ce8f8eb
 loc_0224AFB8:
     add      r7, r7, #1               @ 0224AFB8 017087e2
     cmp      r7, #7                   @ 0224AFBC 070057e3
@@ -9766,7 +9766,7 @@ sub_0224AFF8:
     str      r3, [sp]                 @ 0224B0D0 00308de5
     mov      r3, r1                   @ 0224B0D4 0130a0e1
     mov      r0, #0xb9                @ 0224B0D8 b900a0e3
-    bl       sub_020849AC             @ 0224B0DC 32e6f8eb
+    bl       obj_create               @ 0224B0DC 32e6f8eb
     str      r0, [r7, #0x28]          @ 0224B0E0 280087e5
 loc_0224B0E4:
     ldrsh    r0, [r5, #0x60]          @ 0224B0E4 f006d5e1
@@ -9803,7 +9803,7 @@ loc_0224B0E4:
     str      r3, [sp]                 @ 0224B160 00308de5
     mov      r3, r1                   @ 0224B164 0130a0e1
     mov      r0, #0xb9                @ 0224B168 b900a0e3
-    bl       sub_020849AC             @ 0224B16C 0ee6f8eb
+    bl       obj_create               @ 0224B16C 0ee6f8eb
     str      r0, [r7, #0x2c]          @ 0224B170 2c0087e5
 loc_0224B174:
     ldrsh    r0, [r5, #0x64]          @ 0224B174 f406d5e1
@@ -9840,7 +9840,7 @@ loc_0224B174:
     and      r2, r0, #0xff            @ 0224B1F0 ff2000e2
     mov      r3, r1                   @ 0224B1F4 0130a0e1
     mov      r0, #0xb9                @ 0224B1F8 b900a0e3
-    bl       sub_020849AC             @ 0224B1FC eae5f8eb
+    bl       obj_create               @ 0224B1FC eae5f8eb
     str      r0, [r7, #0x30]          @ 0224B200 300087e5
 loc_0224B204:
     mov      r5, #0                   @ 0224B204 0050a0e3
@@ -9856,7 +9856,7 @@ loc_0224B204:
     add      r0, r0, #0xb00           @ 0224B22C 0b0c80e2
     and      r2, r2, #0xff            @ 0224B230 ff2002e2
     str      r4, [sp]                 @ 0224B234 00408de5
-    bl       sub_020849AC             @ 0224B238 dbe5f8eb
+    bl       obj_create               @ 0224B238 dbe5f8eb
     str      r0, [r7]                 @ 0224B23C 000087e5
     ldr      ip, [pc, #0x3c]          @ 0224B240 3cc09fe5
     mov      r2, #0x1e                @ 0224B244 1e20a0e3
@@ -9870,7 +9870,7 @@ loc_0224B204:
     str      r5, [sp, #0x1c]          @ 0224B264 1c508de5
     mov      r0, #0x7a                @ 0224B268 7a00a0e3
     str      r4, [sp]                 @ 0224B26C 00408de5
-    bl       sub_020849AC             @ 0224B270 cde5f8eb
+    bl       obj_create               @ 0224B270 cde5f8eb
     str      r0, [r7, #8]             @ 0224B274 080087e5
     add      sp, sp, #0x30            @ 0224B278 30d08de2
     pop      {r4, r5, r6, r7, r8, pc} @ 0224B27C f081bde8
@@ -9932,19 +9932,19 @@ sub_0224B310:
     mvn      r4, #0                   @ 0224B31C 0040e0e3
     cmp      r0, r4                   @ 0224B320 040050e1
     beq      loc_0224B330             @ 0224B324 0100000a
-    bl       sub_02084DA4             @ 0224B328 9de6f8eb
+    bl       obj_destroy              @ 0224B328 9de6f8eb
     str      r4, [r6]                 @ 0224B32C 004086e5
 loc_0224B330:
     ldr      r0, [r6, #4]             @ 0224B330 040096e5
     cmp      r0, r4                   @ 0224B334 040050e1
     beq      loc_0224B344             @ 0224B338 0100000a
-    bl       sub_02084DA4             @ 0224B33C 98e6f8eb
+    bl       obj_destroy              @ 0224B33C 98e6f8eb
     str      r4, [r6, #4]             @ 0224B340 044086e5
 loc_0224B344:
     ldr      r0, [r6, #8]             @ 0224B344 080096e5
     cmp      r0, r4                   @ 0224B348 040050e1
     beq      loc_0224B358             @ 0224B34C 0100000a
-    bl       sub_02084DA4             @ 0224B350 93e6f8eb
+    bl       obj_destroy              @ 0224B350 93e6f8eb
     str      r4, [r6, #8]             @ 0224B354 084086e5
 loc_0224B358:
     mov      r5, #0                   @ 0224B358 0050a0e3
@@ -9967,7 +9967,7 @@ sub_0224B360:
     bl       sub_020AB2C0             @ 0224B378 d07ff9eb
     add      r0, r6, r5, lsl #2       @ 0224B37C 050186e0
     ldr      r0, [r0, #0xc]           @ 0224B380 0c0090e5
-    bl       sub_02084DA4             @ 0224B384 86e6f8eb
+    bl       obj_destroy              @ 0224B384 86e6f8eb
     add      r0, r6, r5, lsl #2       @ 0224B388 050186e0
     str      r4, [r0, #0xc]           @ 0224B38C 0c4080e5
 loc_0224B390:
@@ -9988,7 +9988,7 @@ sub_0224B3A0:
     ldr      r0, [r0, #0x28]          @ 0224B3A4 280090e5
     cmp      r0, r4                   @ 0224B3A8 040050e1
     beq      loc_0224B3BC             @ 0224B3AC 0200000a
-    bl       sub_02084DA4             @ 0224B3B0 7be6f8eb
+    bl       obj_destroy              @ 0224B3B0 7be6f8eb
     add      r0, r6, r5, lsl #2       @ 0224B3B4 050186e0
     str      r4, [r0, #0x28]          @ 0224B3B8 284080e5
 loc_0224B3BC:
@@ -10053,7 +10053,7 @@ sub_0224B3CC:
     str      r2, [sp]                 @ 0224B484 00208de5
     ldrb     r2, [sp, #0x78]          @ 0224B488 7820dde5
     mov      r3, r6                   @ 0224B48C 0630a0e1
-    bl       sub_020849AC             @ 0224B490 45e5f8eb
+    bl       obj_create               @ 0224B490 45e5f8eb
     add      sp, sp, #0x58            @ 0224B494 58d08de2
     pop      {r4, r5, r6, r7, r8, pc} @ 0224B498 f081bde8
     .word    0x00020065          @ 0224B49C

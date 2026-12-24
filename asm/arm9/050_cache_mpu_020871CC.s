@@ -88,14 +88,14 @@ sub_02087250:
 @ ======================================================================
 @ sub_020872A8  [arm]  addr=0x020872A8 size=0x3C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C, sub_02087468
+@   - Calls: task_create, sub_02087468
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020872A8:
     .arm
     ldr      r0, [pc, #0x2c]          @ 020872A8 2c009fe5 | func pointer
     mov      r1, r6                   @ 020872AC 0610a0e1
-    bl       sub_0207902C             @ 020872B0 5dc7ffeb
+    bl       task_create              @ 020872B0 5dc7ffeb
     mov      r4, r0                   @ 020872B4 0040a0e1
     ldr      r3, [pc, #0x20]          @ 020872B8 20309fe5
     mov      r1, r7                   @ 020872BC 0710a0e1
@@ -265,13 +265,13 @@ sub_02087424:
 @ ======================================================================
 @ sub_0208744C  [arm]  addr=0x0208744C size=0x1C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020877DC
+@   - Calls: task_get_current, sub_020877DC
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_0208744C:
     .arm
     push     {r3, lr}                 @ 0208744C 08402de9
-    bl       thunk_02079140           @ 02087450 3ac7ffeb
+    bl       task_get_current         @ 02087450 3ac7ffeb
     cmp      r0, #0                   @ 02087454 000050e3
     popeq    {r3, pc}                 @ 02087458 0880bd08
     add      r0, r0, #0x20            @ 0208745C 200080e2

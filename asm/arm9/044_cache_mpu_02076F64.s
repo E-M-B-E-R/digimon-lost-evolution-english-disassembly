@@ -3013,11 +3013,11 @@ loc_02079000:
     .word    0xE12FFF1E          @ 02079028
 
 @ ======================================================================
-@ sub_0207902C  [arm]  addr=0x0207902C size=0x14  category=unknown
+@ task_create  [arm]  addr=0x0207902C size=0x14  category=unknown
 @   - Leaf function (calls nothing)
 @   - Called from 64 known site(s)
 @ ======================================================================
-sub_0207902C:
+task_create:
     .arm
     ldr      ip, [pc, #8]             @ 0207902C 08c09fe5 | func pointer
     mov      r2, r1                   @ 02079030 0120a0e1
@@ -3096,14 +3096,14 @@ thunk_020790EC:
 @ ======================================================================
 @ sub_02079104  [arm]  addr=0x02079104 size=0x14  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C
+@   - Calls: task_create
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02079104:
     .arm
     push     {r4, lr}                 @ 02079104 10402de9
     mov      r4, r2                   @ 02079108 0240a0e1
-    bl       sub_0207902C             @ 0207910C c6ffffeb
+    bl       task_create              @ 0207910C c6ffffeb
     strh     r4, [r0, #0x1a]          @ 02079110 ba41c0e1
     pop      {r4, pc}                 @ 02079114 1080bde8
 
@@ -3135,11 +3135,11 @@ sub_02079128:
     pop      {r3, pc}                 @ 0207913C 0880bde8
 
 @ ======================================================================
-@ thunk_02079140  [arm]  addr=0x02079140 size=0x10  category=unknown
+@ task_get_current  [arm]  addr=0x02079140 size=0x10  category=unknown
 @   - Thunk/veneer: forwards control to another routine
 @   - Called from 190 known site(s)
 @ ======================================================================
-thunk_02079140:
+task_get_current:
     .arm
     ldr      r0, [pc, #4]             @ 02079140 04009fe5
     ldr      r0, [r0, #4]             @ 02079144 040090e5
@@ -3267,7 +3267,7 @@ sub_020791F4:
 @ ======================================================================
 @ sub_0207922C  [arm]  addr=0x0207922C size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_0207902C
+@   - Calls: task_create
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_0207922C:
@@ -3275,7 +3275,7 @@ sub_0207922C:
     push     {r3, lr}                 @ 0207922C 08402de9
     ldr      r0, [pc, #0x14]          @ 02079230 14009fe5 | func pointer
     ldr      r1, [pc, #0x14]          @ 02079234 14109fe5
-    bl       sub_0207902C             @ 02079238 7bffffeb
+    bl       task_create              @ 02079238 7bffffeb
     ldr      r0, [pc, #0x10]          @ 0207923C 10009fe5
     mov      r1, #0                   @ 02079240 0010a0e3
     str      r1, [r0]                 @ 02079244 001080e5
@@ -3856,7 +3856,7 @@ sub_020797C4:
 @ ======================================================================
 @ sub_020797EC  [arm]  addr=0x020797EC size=0x134  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: gx3d_02079980, sub_02079754, gx3d_0207979C, sub_0207902C, math_02079A2C, sub_020797C4
+@   - Calls: gx3d_02079980, sub_02079754, gx3d_0207979C, task_create, math_02079A2C, sub_020797C4
 @   - Called from 42 known site(s)
 @ ======================================================================
 sub_020797EC:
@@ -3889,7 +3889,7 @@ loc_02079844:
     ldr      r0, [pc, #0xc8]          @ 02079844 c8009fe5 | func pointer
     ldr      r1, [pc, #0xc8]          @ 02079848 c8109fe5
     movlt    r4, #0x10                @ 0207984C 1040a0b3
-    bl       sub_0207902C             @ 02079850 f5fdffeb
+    bl       task_create              @ 02079850 f5fdffeb
     ldr      r1, [pc, #0xc0]          @ 02079854 c0109fe5 | func pointer
     mov      r8, r0                   @ 02079858 0080a0e1
     str      r1, [r8, #0x10]          @ 0207985C 101088e5
@@ -3927,7 +3927,7 @@ loc_020798CC:
     ldr      r0, [pc, #0x40]          @ 020798CC 40009fe5 | func pointer
     ldr      r1, [pc, #0x40]          @ 020798D0 40109fe5
     movlt    r4, #0x10                @ 020798D4 1040a0b3
-    bl       sub_0207902C             @ 020798D8 d3fdffeb
+    bl       task_create              @ 020798D8 d3fdffeb
     ldr      r1, [pc, #0x38]          @ 020798DC 38109fe5 | func pointer
     mov      r7, r0                   @ 020798E0 0070a0e1
     str      r1, [r7, #0x10]          @ 020798E4 101087e5
@@ -4108,13 +4108,13 @@ loc_02079AB8:
 @ ======================================================================
 @ sub_02079AC0  [arm]  addr=0x02079AC0 size=0x60  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, gx3d_02079A98, sub_02079118, gx3d_0207979C, sub_020797C4
+@   - Calls: task_get_current, gx3d_02079A98, sub_02079118, gx3d_0207979C, sub_020797C4
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02079AC0:
     .arm
     push     {r4, lr}                 @ 02079AC0 10402de9
-    bl       thunk_02079140           @ 02079AC4 9dfdffeb
+    bl       task_get_current         @ 02079AC4 9dfdffeb
     mov      r4, r0                   @ 02079AC8 0040a0e1
     ldr      r1, [r4, #0x20]          @ 02079ACC 201094e5
     subs     r1, r1, #1               @ 02079AD0 011051e2
@@ -4143,13 +4143,13 @@ loc_02079B18:
 @ ======================================================================
 @ sub_02079B20  [arm]  addr=0x02079B20 size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140
+@   - Calls: task_get_current
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_02079B20:
     .arm
     push     {r3, lr}                 @ 02079B20 08402de9
-    bl       thunk_02079140           @ 02079B24 85fdffeb
+    bl       task_get_current         @ 02079B24 85fdffeb
     ldr      r1, [r0, #0x1c]          @ 02079B28 1c1090e5
     ldr      r0, [pc, #8]             @ 02079B2C 08009fe5
     mov      r2, #0                   @ 02079B30 0020a0e3
@@ -6343,11 +6343,11 @@ thunk_0207B350:
     .word    0x0221B9A8          @ 0207B35C
 
 @ ======================================================================
-@ thunk_0207B360  [arm]  addr=0x0207B360 size=0x10  category=unknown
+@ touch_get_flag  [arm]  addr=0x0207B360 size=0x10  category=unknown
 @   - Thunk/veneer: forwards control to another routine
 @   - Called from 11 known site(s)
 @ ======================================================================
-thunk_0207B360:
+touch_get_flag:
     .arm
     ldr      r0, [pc, #4]             @ 0207B360 04009fe5
     ldrh     r0, [r0]                 @ 0207B364 b000d0e1
@@ -6403,11 +6403,11 @@ thunk_0207B3A0:
     .word    0x0221B9AC          @ 0207B3AC
 
 @ ======================================================================
-@ thunk_0207B3B0  [arm]  addr=0x0207B3B0 size=0x10  category=unknown
+@ touch_get_x  [arm]  addr=0x0207B3B0 size=0x10  category=unknown
 @   - Thunk/veneer: forwards control to another routine
 @   - Called from 25 known site(s)
 @ ======================================================================
-thunk_0207B3B0:
+touch_get_x:
     .arm
     ldr      r0, [pc, #4]             @ 0207B3B0 04009fe5
     ldrh     r0, [r0, #0x14]          @ 0207B3B4 b401d0e1
@@ -6415,11 +6415,11 @@ thunk_0207B3B0:
     .word    0x0221B9AC          @ 0207B3BC
 
 @ ======================================================================
-@ thunk_0207B3C0  [arm]  addr=0x0207B3C0 size=0x10  category=unknown
+@ touch_get_y  [arm]  addr=0x0207B3C0 size=0x10  category=unknown
 @   - Thunk/veneer: forwards control to another routine
 @   - Called from 26 known site(s)
 @ ======================================================================
-thunk_0207B3C0:
+touch_get_y:
     .arm
     ldr      r0, [pc, #4]             @ 0207B3C0 04009fe5
     ldrh     r0, [r0, #0x16]          @ 0207B3C4 b601d0e1

@@ -323,7 +323,7 @@ sub_02095BB8:
 @ sub_02095BE8  [arm]  addr=0x02095BE8 size=0x2B8  category=unknown
 @   - Uses multiply instructions
 @   - Contains a loop
-@   - Calls: sub_02096608, sub_020CA964, sub_020943A8, sub_02097838, sub_0208C2DC, sub_0208C1D4, thunk_0207B360, thunk_0207B3B0 ...
+@   - Calls: sub_02096608, sub_020CA964, sub_020943A8, sub_02097838, sub_0208C2DC, sub_0208C1D4, touch_get_flag, touch_get_x ...
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_02095BE8:
@@ -449,16 +449,16 @@ loc_02095D1C:
     beq      sub_02095EA0             @ 02095DB0 3a00000a
     b        loc_02095D08             @ 02095DB4 d3ffffea
 loc_02095DB8:
-    bl       thunk_0207B360           @ 02095DB8 6895ffeb
+    bl       touch_get_flag           @ 02095DB8 6895ffeb
     cmp      r0, #0                   @ 02095DBC 000050e3
     beq      sub_02095EA0             @ 02095DC0 3600000a
     ldr      r0, [r4, #4]             @ 02095DC4 040094e5
     ldr      r0, [r0, #0x1c]          @ 02095DC8 1c0090e5
     ldrsh    sl, [r0, #0xc2]          @ 02095DCC f2acd0e1
-    bl       thunk_0207B3B0           @ 02095DD0 7695ffeb
+    bl       touch_get_x              @ 02095DD0 7695ffeb
     lsl      r0, r0, #0x10            @ 02095DD4 0008a0e1
     asr      r5, r0, #0x10            @ 02095DD8 4058a0e1
-    bl       thunk_0207B3C0           @ 02095DDC 7795ffeb
+    bl       touch_get_y              @ 02095DDC 7795ffeb
     lsl      r0, r0, #0x10            @ 02095DE0 0008a0e1
     cmp      r5, #0xe8                @ 02095DE4 e80055e3
     asr      r1, r0, #0x10            @ 02095DE8 4018a0e1

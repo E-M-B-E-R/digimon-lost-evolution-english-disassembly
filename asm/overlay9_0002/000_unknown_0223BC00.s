@@ -4382,7 +4382,7 @@ loc_0223F3DC:
     lsleq    r0, r0, #0x10            @ 0223F3F4 0008a001
     asreq    r4, r0, #0x10            @ 0223F3F8 4048a001
 loc_0223F3FC:
-    bl       thunk_0207B360           @ 0223F3FC d7eff8eb
+    bl       touch_get_flag           @ 0223F3FC d7eff8eb
     cmp      r0, #0                   @ 0223F400 000050e3
     beq      loc_0223F41C             @ 0223F404 0400000a
     ldrsh    r0, [sp, #0x1c]          @ 0223F408 fc01dde1
@@ -4393,10 +4393,10 @@ loc_0223F3FC:
 loc_0223F41C:
     cmp      r4, #0                   @ 0223F41C 000054e3
     beq      sub_0223F4B4             @ 0223F420 2300000a
-    bl       thunk_0207B3B0           @ 0223F424 e1eff8eb
+    bl       touch_get_x              @ 0223F424 e1eff8eb
     lsl      r0, r0, #0x10            @ 0223F428 0008a0e1
     asr      r4, r0, #0x10            @ 0223F42C 4048a0e1
-    bl       thunk_0207B3C0           @ 0223F430 e2eff8eb
+    bl       touch_get_y              @ 0223F430 e2eff8eb
     ldrsh    r1, [sp, #0x18]          @ 0223F434 f811dde1
     lsl      r0, r0, #0x10            @ 0223F438 0008a0e1
     asr      r0, r0, #0x10            @ 0223F43C 4008a0e1
@@ -4463,14 +4463,14 @@ sub_0223F4BC:
     bl       thunk_0207B3A0           @ 0223F4E8 aceff8eb
     cmp      r0, #0                   @ 0223F4EC 000050e3
     beq      loc_0223F60C             @ 0223F4F0 4500000a
-    bl       thunk_0207B3B0           @ 0223F4F4 adeff8eb
+    bl       touch_get_x              @ 0223F4F4 adeff8eb
     ldr      r4, [pc, #0x11c]         @ 0223F4F8 1c419fe5
     ldr      r1, [r4]                 @ 0223F4FC 001094e5
     ldr      r1, [r1, #4]             @ 0223F500 041091e5
     add      r0, r1, r0               @ 0223F504 000081e0
     lsl      r0, r0, #0x10            @ 0223F508 0008a0e1
     asr      r6, r0, #0x10            @ 0223F50C 4068a0e1
-    bl       thunk_0207B3C0           @ 0223F510 aaeff8eb
+    bl       touch_get_y              @ 0223F510 aaeff8eb
     ldr      r1, [r4]                 @ 0223F514 001094e5
     ldr      r1, [r1, #8]             @ 0223F518 081091e5
     add      r0, r1, r0               @ 0223F51C 000081e0
@@ -4553,7 +4553,7 @@ sub_0223F5E0:
 @ ======================================================================
 sub_0223F5F4:
     .arm
-    bl       thunk_0207B3B0           @ 0223F5F4 6deff8eb
+    bl       touch_get_x              @ 0223F5F4 6deff8eb
     cmp      r0, #0x80                @ 0223F5F8 800050e3
     mvnlo    r0, #1                   @ 0223F5FC 0100e033
     add      sp, sp, #0x30            @ 0223F600 30d08de2

@@ -90,26 +90,26 @@ sub_020A5AE0:
 @ ======================================================================
 @ sub_020A5AFC  [arm]  addr=0x020A5AFC size=0x10  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020A5C00
+@   - Calls: task_get_current, sub_020A5C00
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020A5AFC:
     .arm
     push     {r3, lr}                 @ 020A5AFC 08402de9
-    bl       thunk_02079140           @ 020A5B00 8e4dffeb
+    bl       task_get_current         @ 020A5B00 8e4dffeb
     bl       sub_020A5C00             @ 020A5B04 3d0000eb
     pop      {r3, pc}                 @ 020A5B08 0880bde8
 
 @ ======================================================================
 @ sub_020A5B0C  [arm]  addr=0x020A5B0C size=0x20  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_02079140, sub_020A5ED0
+@   - Calls: task_get_current, sub_020A5ED0
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020A5B0C:
     .arm
     push     {r3, lr}                 @ 020A5B0C 08402de9
-    bl       thunk_02079140           @ 020A5B10 8a4dffeb
+    bl       task_get_current         @ 020A5B10 8a4dffeb
     bl       sub_020A5ED0             @ 020A5B14 ed0000eb
     ldr      r0, [pc, #8]             @ 020A5B18 08009fe5
     mov      r1, #0                   @ 020A5B1C 0010a0e3
@@ -120,7 +120,7 @@ sub_020A5B0C:
 @ ======================================================================
 @ sub_020A5B2C  [arm]  addr=0x020A5B2C size=0xD4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: thunk_0207B3B0, thunk_0207B3C0, sub_020849AC, sub_0208C1D4
+@   - Calls: touch_get_x, touch_get_y, obj_create, sub_0208C1D4
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A5B2C:
@@ -139,10 +139,10 @@ sub_020A5B2C:
     str      ip, [r7, #0x44]          @ 020A5B58 44c087e5
     str      r3, [r7, #0x48]          @ 020A5B5C 483087e5
     str      r0, [r7, #0x20]          @ 020A5B60 200087e5
-    bl       thunk_0207B3B0           @ 020A5B64 1156ffeb
+    bl       touch_get_x              @ 020A5B64 1156ffeb
     lsl      r0, r0, #0xc             @ 020A5B68 0006a0e1
     str      r0, [r7, #0x2c]          @ 020A5B6C 2c0087e5
-    bl       thunk_0207B3C0           @ 020A5B70 1256ffeb
+    bl       touch_get_y              @ 020A5B70 1256ffeb
     lsl      r2, r0, #0xc             @ 020A5B74 0026a0e1
     ldr      r1, [r7, #0x2c]          @ 020A5B78 2c1097e5
     cmp      r6, #0                   @ 020A5B7C 000056e3
@@ -163,7 +163,7 @@ sub_020A5B2C:
     mov      r3, r6                   @ 020A5BB8 0630a0e1
     mov      r0, #0xf                 @ 020A5BBC 0f00a0e3
     str      ip, [sp]                 @ 020A5BC0 00c08de5
-    bl       sub_020849AC             @ 020A5BC4 787bffeb
+    bl       obj_create               @ 020A5BC4 787bffeb
     mov      r4, #1                   @ 020A5BC8 0140a0e3
     str      r0, [r7, #0x20]          @ 020A5BCC 200087e5
     mov      r0, r4                   @ 020A5BD0 0400a0e1
@@ -390,7 +390,7 @@ thunk_020A5E66:
 @ ======================================================================
 @ sub_020A5ED0  [arm]  addr=0x020A5ED0 size=0x28  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4
+@   - Calls: obj_destroy
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A5ED0:
@@ -401,7 +401,7 @@ sub_020A5ED0:
     mvn      r4, #0                   @ 020A5EDC 0040e0e3
     cmp      r0, r4                   @ 020A5EE0 040050e1
     beq      loc_020A5EF0             @ 020A5EE4 0100000a
-    bl       sub_02084DA4             @ 020A5EE8 ad7bffeb
+    bl       obj_destroy              @ 020A5EE8 ad7bffeb
     str      r4, [r5, #0x20]          @ 020A5EEC 204085e5
 loc_020A5EF0:
     mov      r0, #1                   @ 020A5EF0 0100a0e3
@@ -2574,7 +2574,7 @@ sub_020A7578:
 @ ======================================================================
 @ sub_020A75A4  [arm]  addr=0x020A75A4 size=0x74  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02085084
+@   - Calls: obj_flags_set
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A75A4:
@@ -2592,7 +2592,7 @@ sub_020A75A4:
     cmn      r0, #1                   @ 020A75CC 010070e3
     beq      loc_020A75DC             @ 020A75D0 0100000a
     mov      r1, #2                   @ 020A75D4 0210a0e3
-    bl       sub_02085084             @ 020A75D8 a976ffeb
+    bl       obj_flags_set            @ 020A75D8 a976ffeb
 loc_020A75DC:
     ldr      r0, [r4, #0x1c]          @ 020A75DC 1c0094e5
     orr      r0, r0, #0x20            @ 020A75E0 200080e3
@@ -2621,7 +2621,7 @@ loc_020A7610:
 @ ======================================================================
 @ sub_020A7618  [arm]  addr=0x020A7618 size=0x7C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020850AC
+@   - Calls: obj_flags_clear
 @   - Called from 1 known site(s)
 @ ======================================================================
 sub_020A7618:
@@ -2657,7 +2657,7 @@ loc_020A7660:
     beq      loc_020A7680             @ 020A7670 0200000a
     ldr      r0, [r4, #0x10]          @ 020A7674 100094e5
     mov      r1, #2                   @ 020A7678 0210a0e3
-    bl       sub_020850AC             @ 020A767C 8a76ffeb
+    bl       obj_flags_clear          @ 020A767C 8a76ffeb
 loc_020A7680:
     ldr      r0, [r4, #0x1c]          @ 020A7680 1c0094e5
     bic      r0, r0, #0x40            @ 020A7684 4000c0e3
@@ -3044,7 +3044,7 @@ loc_020A7B5A:
 @ ======================================================================
 @ sub_020A7B80  [arm]  addr=0x020A7B80 size=0xC4  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A67B4, sub_0208AFC0, sub_02084DA4, sub_020A67E8, sub_020A67D4
+@   - Calls: sub_020A67B4, sub_0208AFC0, obj_destroy, sub_020A67E8, sub_020A67D4
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020A7B80:
@@ -3081,21 +3081,21 @@ loc_020A7BD8:
     mvn      r5, #0                   @ 020A7BDC 0050e0e3
     cmp      r0, r5                   @ 020A7BE0 050050e1
     beq      loc_020A7BF0             @ 020A7BE4 0100000a
-    bl       sub_02084DA4             @ 020A7BE8 6d74ffeb
+    bl       obj_destroy              @ 020A7BE8 6d74ffeb
     str      r5, [r4, #0x10]          @ 020A7BEC 105084e5
 loc_020A7BF0:
     ldr      r0, [r4, #0x14]          @ 020A7BF0 140094e5
     mvn      r5, #0                   @ 020A7BF4 0050e0e3
     cmp      r0, r5                   @ 020A7BF8 050050e1
     beq      loc_020A7C08             @ 020A7BFC 0100000a
-    bl       sub_02084DA4             @ 020A7C00 6774ffeb
+    bl       obj_destroy              @ 020A7C00 6774ffeb
     str      r5, [r4, #0x14]          @ 020A7C04 145084e5
 loc_020A7C08:
     ldr      r0, [r4, #0x18]          @ 020A7C08 180094e5
     mvn      r5, #0                   @ 020A7C0C 0050e0e3
     cmp      r0, r5                   @ 020A7C10 050050e1
     beq      loc_020A7C20             @ 020A7C14 0100000a
-    bl       sub_02084DA4             @ 020A7C18 6174ffeb
+    bl       obj_destroy              @ 020A7C18 6174ffeb
     str      r5, [r4, #0x18]          @ 020A7C1C 185084e5
 loc_020A7C20:
     ldr      r0, [r4, #8]             @ 020A7C20 080094e5
@@ -3289,7 +3289,7 @@ loc_020A7E28:
 @ ======================================================================
 @ sub_020A7E7C  [arm]  addr=0x020A7E7C size=0xB0  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020A7F88, sub_020849AC, sub_02085084
+@   - Calls: sub_020A7F88, obj_create, obj_flags_set
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020A7E7C:
@@ -3331,10 +3331,10 @@ loc_020A7EA0:
     mov      r2, #0                   @ 020A7F00 0020a0e3
     mov      r3, #0xa                 @ 020A7F04 0a30a0e3
     str      r4, [sp]                 @ 020A7F08 00408de5
-    bl       sub_020849AC             @ 020A7F0C a672ffeb
+    bl       obj_create               @ 020A7F0C a672ffeb
     mov      r1, #4                   @ 020A7F10 0410a0e3
     str      r0, [r6, #0x18]          @ 020A7F14 180086e5
-    bl       sub_02085084             @ 020A7F18 5974ffeb
+    bl       obj_flags_set            @ 020A7F18 5974ffeb
     mov      r0, #1                   @ 020A7F1C 0100a0e3
     add      sp, sp, #0x28            @ 020A7F20 28d08de2
     pop      {r4, r5, r6, pc}         @ 020A7F24 7080bde8
@@ -3343,7 +3343,7 @@ loc_020A7EA0:
 @ ======================================================================
 @ sub_020A7F2C  [arm]  addr=0x020A7F2C size=0x5C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_020850D8, sub_020A7F88, sub_02084E64
+@   - Calls: sub_020850D8, sub_020A7F88, obj_set_position
 @   - Called from 0 known site(s)
 @ ======================================================================
 sub_020A7F2C:
@@ -3369,14 +3369,14 @@ loc_020A7F60:
     ldr      r0, [r4, #0x18]          @ 020A7F70 180094e5
     add      r1, r1, ip, asr #12      @ 020A7F74 4c1681e0
     add      r2, r2, r3, asr #12      @ 020A7F78 432682e0
-    bl       sub_02084E64             @ 020A7F7C b873ffeb
+    bl       obj_set_position         @ 020A7F7C b873ffeb
     mov      r0, #0                   @ 020A7F80 0000a0e3
     pop      {r4, pc}                 @ 020A7F84 1080bde8
 
 @ ======================================================================
 @ sub_020A7F88  [arm]  addr=0x020A7F88 size=0x2C  category=unknown
 @   - General logic (not yet identified)
-@   - Calls: sub_02084DA4
+@   - Calls: obj_destroy
 @   - Called from 2 known site(s)
 @ ======================================================================
 sub_020A7F88:
@@ -3388,7 +3388,7 @@ sub_020A7F88:
     cmp      r0, r4                   @ 020A7F98 040050e1
     moveq    r0, #0                   @ 020A7F9C 0000a003
     popeq    {r3, r4, r5, pc}         @ 020A7FA0 3880bd08
-    bl       sub_02084DA4             @ 020A7FA4 7e73ffeb
+    bl       obj_destroy              @ 020A7FA4 7e73ffeb
     str      r4, [r5, #0x18]          @ 020A7FA8 184085e5
     mov      r0, #1                   @ 020A7FAC 0100a0e3
     pop      {r3, r4, r5, pc}         @ 020A7FB0 3880bde8
