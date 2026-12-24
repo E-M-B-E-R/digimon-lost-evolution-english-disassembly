@@ -1,0 +1,191 @@
+# Scripted battles (script op 101).  <script> <offset> battle_enemies <e0..e4>  # enemy names
+# Enemy ids index data/enemies.txt; -1 = empty slot.  Edit, then `make build`.  See docs/enemies.md.
+2 0x159C battle_enemies -1 84 -1 -1 56  # -, Beelzemon, -, -, Aquilamon
+19 0x2A44 battle_enemies -1 -1 0 -1 -1  # -, -, Numemon, -, -
+20 0x1B50 battle_enemies 384 -1 -1 388 -1  # Reppamon, -, -, Garudamon, -
+20 0x1B88 battle_enemies 385 -1 -1 389 -1  # Reppamon, -, -, Garudamon, -
+20 0x1BC0 battle_enemies 386 -1 -1 390 -1  # Reppamon, -, -, Garudamon, -
+20 0x1BE8 battle_enemies 387 -1 -1 391 -1  # Reppamon, -, -, Garudamon, -
+20 0x1DFC battle_enemies -1 396 392 400 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x1E34 battle_enemies -1 397 393 401 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x1E6C battle_enemies -1 398 394 402 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x1E94 battle_enemies -1 399 395 403 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x20A8 battle_enemies 408 -1 404 -1 412  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x20E0 battle_enemies 409 -1 405 -1 413  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x2118 battle_enemies 410 -1 406 -1 414  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x2140 battle_enemies 411 -1 407 -1 415  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x2354 battle_enemies -1 420 416 -1 424  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+20 0x238C battle_enemies -1 421 417 -1 425  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+20 0x23C4 battle_enemies -1 422 418 -1 426  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+20 0x23EC battle_enemies -1 423 419 -1 427  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+20 0x2724 battle_enemies 384 -1 -1 388 -1  # Reppamon, -, -, Garudamon, -
+20 0x275C battle_enemies 385 -1 -1 389 -1  # Reppamon, -, -, Garudamon, -
+20 0x2794 battle_enemies 386 -1 -1 390 -1  # Reppamon, -, -, Garudamon, -
+20 0x27BC battle_enemies 387 -1 -1 391 -1  # Reppamon, -, -, Garudamon, -
+20 0x29D0 battle_enemies -1 396 392 400 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x2A08 battle_enemies -1 397 393 401 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x2A40 battle_enemies -1 398 394 402 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x2A68 battle_enemies -1 399 395 403 -1  # -, Knightmon, Digitamamon, Knightmon, -
+20 0x2C7C battle_enemies 408 -1 404 -1 412  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x2CB4 battle_enemies 409 -1 405 -1 413  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x2CEC battle_enemies 410 -1 406 -1 414  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x2D14 battle_enemies 411 -1 407 -1 415  # Megidramon, -, IPDramonDM, -, Plesiomon
+20 0x2F28 battle_enemies -1 420 416 -1 424  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+20 0x2F60 battle_enemies -1 421 417 -1 425  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+20 0x2F98 battle_enemies -1 422 418 -1 426  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+20 0x2FC0 battle_enemies -1 423 419 -1 427  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x32EC battle_enemies -1 11 -1 12 -1  # -, Leomon, -, Ogremon, -
+23 0x3740 battle_enemies -1 13 -1 14 -1  # -, Shift Eraser, -, Shift Eraser, -
+23 0x3EC0 battle_enemies 384 -1 -1 388 -1  # Reppamon, -, -, Garudamon, -
+23 0x3EF8 battle_enemies 385 -1 -1 389 -1  # Reppamon, -, -, Garudamon, -
+23 0x3F30 battle_enemies 386 -1 -1 390 -1  # Reppamon, -, -, Garudamon, -
+23 0x3F58 battle_enemies 387 -1 -1 391 -1  # Reppamon, -, -, Garudamon, -
+23 0x416C battle_enemies -1 396 392 400 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x41A4 battle_enemies -1 397 393 401 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x41DC battle_enemies -1 398 394 402 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x4204 battle_enemies -1 399 395 403 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x4418 battle_enemies 408 -1 404 -1 412  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x4450 battle_enemies 409 -1 405 -1 413  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x4488 battle_enemies 410 -1 406 -1 414  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x44B0 battle_enemies 411 -1 407 -1 415  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x46C4 battle_enemies -1 420 416 -1 424  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x46FC battle_enemies -1 421 417 -1 425  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x4734 battle_enemies -1 422 418 -1 426  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x475C battle_enemies -1 423 419 -1 427  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x4A94 battle_enemies 384 -1 -1 388 -1  # Reppamon, -, -, Garudamon, -
+23 0x4ACC battle_enemies 385 -1 -1 389 -1  # Reppamon, -, -, Garudamon, -
+23 0x4B04 battle_enemies 386 -1 -1 390 -1  # Reppamon, -, -, Garudamon, -
+23 0x4B2C battle_enemies 387 -1 -1 391 -1  # Reppamon, -, -, Garudamon, -
+23 0x4D40 battle_enemies -1 396 392 400 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x4D78 battle_enemies -1 397 393 401 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x4DB0 battle_enemies -1 398 394 402 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x4DD8 battle_enemies -1 399 395 403 -1  # -, Knightmon, Digitamamon, Knightmon, -
+23 0x4FEC battle_enemies 408 -1 404 -1 412  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x5024 battle_enemies 409 -1 405 -1 413  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x505C battle_enemies 410 -1 406 -1 414  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x5084 battle_enemies 411 -1 407 -1 415  # Megidramon, -, IPDramonDM, -, Plesiomon
+23 0x5298 battle_enemies -1 420 416 -1 424  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x52D0 battle_enemies -1 421 417 -1 425  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x5308 battle_enemies -1 422 418 -1 426  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+23 0x5330 battle_enemies -1 423 419 -1 427  # -, Zanbamon, GigaSeadramon, -, ArgomonM
+29 0xBD0 battle_enemies -1 9 8 10 -1  # -, BomberNanimon, Numemon, Devidramon, -
+31 0xDF8 battle_enemies -1 16 15 -1 17  # -, Bakemon, Kimeramon, -, Airdramon
+34 0xD48 battle_enemies -1 -1 18 -1 -1  # -, -, DemiDevimon, -, -
+34 0x1D2C battle_enemies -1 -1 47 -1 -1  # -, -, Dracumon, -, -
+37 0x1860 battle_enemies -1 -1 19 -1 -1  # -, -, Devimon, -, -
+38 0xB68 battle_enemies -1 21 20 -1 -1  # -, Ankylomon, HKabuterimon, -, -
+39 0x32C battle_enemies -1 -1 56 -1 -1  # -, -, Aquilamon, -, -
+39 0x5E4 battle_enemies -1 -1 -1 49 -1  # -, -, -, Sunflowmon, -
+39 0x844 battle_enemies -1 -1 64 -1 -1  # -, -, Yatagaramon, -, -
+40 0x29C battle_enemies -1 55 -1 -1 -1  # -, Okuwamon, -, -, -
+48 0x1C0 battle_enemies -1 -1 54 -1 -1  # -, -, Floramon, -, -
+49 0x438 battle_enemies -1 -1 48 -1 -1  # -, -, Biyomon, -, -
+56 0x2A0 battle_enemies -1 -1 -1 -1 46  # -, -, -, -, Ebidramon
+67 0x27C battle_enemies -1 -1 50 -1 -1  # -, -, Raptordramon, -, -
+68 0x250 battle_enemies -1 52 51 53 -1  # -, Hagurumon, Hookmon, Gotsumon, -
+72 0xDE4 battle_enemies -1 22 -1 23 -1  # -, Kuwagamon, -, Kuwagamon, -
+72 0x1E5C battle_enemies 25 -1 24 -1 26  # Kuwagamon, -, WarGrowlmon, -, Kuwagamon
+74 0x308 battle_enemies -1 -1 -1 63 -1  # -, -, -, Dracumon, -
+77 0x2FC battle_enemies 270 269 -1 272 271  # DotFalcomon, DotAgumon, -, DSGreymon, DMGaogamon
+78 0x854 battle_enemies 28 -1 27 29 -1  # Gawappamon, -, Lilamon, Lynxmon, -
+79 0x2A8 battle_enemies -1 274 273 275 -1  # -, Paildramon, Shakkoumon, Silphymon, -
+84 0xAD8 battle_enemies -1 30 -1 31 -1  # -, VNMyotismon, -, Scorpiomon, -
+88 0x228 battle_enemies -1 -1 72 -1 -1  # -, -, Deputymon, -, -
+88 0x364 battle_enemies -1 -1 73 -1 -1  # -, -, Deputymon, -, -
+89 0x9A8 battle_enemies -1 32 -1 -1 33  # -, EXEraser Á, -, -, Botamon
+90 0x7CC battle_enemies -1 -1 34 -1 -1  # -, -, WarGrowlmon, -, -
+94 0x260 battle_enemies -1 -1 276 -1 -1  # -, -, MegaGargomon, -, -
+97 0x8B4 battle_enemies 36 -1 35 -1 37  # DinoBeemon, -, WarGrowlmon, -, MTyrannomon
+97 0xEA8 battle_enemies 70 -1 69 -1 71  # Lalamon, -, Lillymon, -, Lalamon
+100 0x964 battle_enemies -1 -1 38 -1 39  # -, -, GrapLeomon, -, Mermaidmon
+100 0x1314 battle_enemies 298 295 294 296 297  # Chicchimon, Butenmon, Chronomon HM, Buraimon, Hyokomon
+101 0xFA4 battle_enemies -1 41 40 42 -1  # -, MagnaAngemon, SlashAngemon, Angewomon, -
+101 0x131C battle_enemies 43 44 -1 -1 45  # Shift Eraser, Shift Eraser, -, -, Shift Eraser
+101 0x28FC battle_enemies -1 127 -1 128 -1  # -, Apollomon, -, Dianamon, -
+109 0x320 battle_enemies -1 65 -1 -1 -1  # -, Matadormon, -, -, -
+111 0x4BC battle_enemies -1 -1 66 -1 -1  # -, -, Tyilinmon, -, -
+113 0x3A8 battle_enemies -1 -1 59 60 -1  # -, -, MetalGreymon, Guardromon, -
+113 0x7C4 battle_enemies -1 -1 86 -1 -1  # -, -, ASphinxmon, -, -
+113 0xA14 battle_enemies -1 141 -1 -1 142  # -, EXEraser ¿, -, -, Kentaurosmon
+113 0xC30 battle_enemies 278 280 277 281 279  # METyranomon, DarkTyranomon, MTyrannomon, Tyranomon, MameTyranomon
+114 0x418 battle_enemies -1 91 -1 92 -1  # -, Sakuyamon, -, Lunamon, -
+115 0x274 battle_enemies 87 -1 -1 -1 88  # Antylamon, -, -, -, Lopmon
+115 0x4D4 battle_enemies -1 138 137 -1 -1  # -, AVolcamon, EXEraser À, -, -
+116 0x210 battle_enemies -1 57 -1 -1 58  # -, Cyberdramon, -, -, Strikedramon
+116 0x4D8 battle_enemies -1 139 -1 140 -1  # -, EXEraser Á, -, Chaosmon, -
+117 0x668 battle_enemies 144 143 -1 -1 -1  # Numemon, GiantNumemon, -, -, -
+117 0x834 battle_enemies -1 145 -1 -1 146  # -, EXEraser ¶, -, -, Numemon
+117 0xB84 battle_enemies 62 -1 61 -1 -1  # Tankmon, -, Volcamon, -, -
+117 0xE3C battle_enemies -1 67 -1 68 -1  # -, Kenkimon, -, BomberNanimon, -
+117 0x1118 battle_enemies -1 90 89 -1 -1  # -, Coronamon, SuperStarmon, -, -
+125 0x190 battle_enemies -1 282 -1 283 -1  # -, AGarurumon, -, AGreymon, -
+133 0x764 battle_enemies 95 -1 93 -1 94  # Piximon, -, Grademon, -, Flaremon
+133 0x10F0 battle_enemies -1 96 -1 -1 97  # -, SkBaluchimon, -, -, Puppetmon
+133 0x172C battle_enemies -1 98 -1 99 -1  # -, MMyotismon, -, Pukumon, -
+133 0x2514 battle_enemies 101 -1 -1 100 -1  # Boltmon, -, -, EXEraser À, -
+138 0x29C battle_enemies -1 -1 -1 82 -1  # -, -, -, WereGarurumonB, -
+141 0x234 battle_enemies -1 -1 284 285 -1  # -, -, MMillenniummon, Wisemon, -
+144 0x308 battle_enemies -1 -1 83 -1 -1  # -, -, Merukimon, -, -
+146 0x56C battle_enemies -1 116 117 -1 118  # -, Ebemon, Ebemon, -, Ebemon
+150 0x680 battle_enemies -1 103 102 -1 -1  # -, Budmon, Numemon, -, -
+150 0xC28 battle_enemies -1 -1 105 104 -1  # -, -, Tokomon, Numemon, -
+150 0x15E4 battle_enemies -1 106 -1 107 108  # -, Numemon, -, Numemon, Numemon
+151 0x6A0 battle_enemies 109 -1 110 -1 -1  # Numemon, -, Moonmon, -, -
+151 0xC48 battle_enemies -1 -1 111 -1 112  # -, -, Numemon, -, Chibomon
+152 0xA0C battle_enemies -1 119 -1 -1 -1  # -, GiantNumemon, -, -, -
+152 0x1490 battle_enemies -1 322 -1 323 -1  # -, EXEraser ¿, -, Lilithmon, -
+154 0xAC8 battle_enemies 113 -1 114 -1 115  # Numemon, -, Numemon, -, Numemon
+160 0x86C battle_enemies -1 78 -1 -1 -1  # -, Dracumon, -, -, -
+163 0x250 battle_enemies -1 -1 79 -1 80  # -, -, Zudomon, -, Frigimon
+166 0x6EC battle_enemies -1 -1 330 -1 -1  # -, -, BanchoLeomon, -, -
+169 0x744 battle_enemies -1 325 324 -1 326  # -, ExTyranomon, Brachiomon, -, Cherrymon
+170 0x480 battle_enemies 331 -1 333 332 -1  # Argomon UT, -, Dragomon, Wendigomon, -
+170 0xEA8 battle_enemies -1 335 334 -1 336  # -, Valkyrimon, BanchoLeomon, -, Justimon
+172 0x6FC battle_enemies 329 -1 327 -1 328  # MetalMamemon, -, Mamemon, -, MarinAngemon
+182 0x248 battle_enemies -1 -1 286 -1 -1  # -, -, Neptunemon, -, -
+186 0x52C battle_enemies 346 -1 -1 347 -1  # AWisemon, -, -, Armagemon, -
+186 0xCAC battle_enemies 300 -1 299 -1 301  # Minervamon, -, SaberLeomon, -, Leopardmon
+189 0xA40 battle_enemies -1 338 337 339 -1  # -, Darkdramon, Spinomon, Lotosmon, -
+189 0x1184 battle_enemies 341 340 -1 342 -1  # Butenmon, WaruSeadramon, -, HiAndromon, -
+189 0x1C88 battle_enemies 345 -1 343 -1 344  # TGVespamon, -, WarGrowlmon, -, Gaiomon
+194 0xB0C battle_enemies -1 -1 120 -1 -1  # -, -, GranDracmon, -, -
+195 0x220 battle_enemies -1 85 -1 -1 -1  # -, Mummymon, -, -, -
+200 0x634 battle_enemies -1 349 348 -1 350  # -, Dorugoramon, Barbamon, -, ATroiamon
+200 0x12E8 battle_enemies 351 -1 353 -1 352  # AIrismon, -, ABeatmon, -, AMermaidmon
+200 0x1F9C battle_enemies 354 -1 -1 356 355  # Beelzemon BM, -, -, ZdMilleniummon, SGreymon RM
+200 0x2610 battle_enemies 359 -1 357 -1 580  # Susanoomon, -, Omnimon, -, IPDramon FM
+200 0x37BC battle_enemies -1 362 361 -1 360  # -, Varodurumon, AMTheriumon, -, Rosemon BM
+200 0x45C4 battle_enemies -1 363 -1 -1 -1  # -, EXEraser ¶, -, -, -
+200 0x57F4 battle_enemies -1 375 -1 377 376  # -, CGallantmon, -, MGaogamon BM, Demon
+200 0x5E50 battle_enemies -1 379 378 380 -1  # -, Gallantmon CM, Ophanimon, SGreymon BM, -
+200 0x647C battle_enemies 383 -1 381 -1 382  # Apocalymon, -, Minomon, -, Examon
+200 0x7FE0 battle_enemies -1 365 364 366 -1  # -, Shift Eraser, Shift Eraser, Shift Eraser, -
+205 0x274 battle_enemies -1 -1 81 -1 -1  # -, -, Ghoulmon, -, -
+206 0x850 battle_enemies -1 -1 74 -1 -1  # -, -, LadyDevimon, -, -
+208 0x1C8 battle_enemies 304 305 302 306 303  # Shurimon, Ninjamon, Ravemon BM, Ninjamon, Ravemon
+210 0x7C4 battle_enemies -1 76 -1 77 -1  # -, Gigimon, -, Puttimon, -
+210 0xEE8 battle_enemies -1 -1 84 -1 -1  # -, -, Beelzemon, -, -
+213 0x35C battle_enemies 288 287 -1 289 290  # Puppetmon, Piedmon, -, Machinedramon, MESeadramon
+214 0x3DC battle_enemies -1 -1 -1 75 -1  # -, -, -, Piedmon, -
+227 0x6AC battle_enemies -1 368 -1 367 369  # -, Shift Eraser, -, Shift Eraser, Shift Eraser
+230 0x5C8 battle_enemies 371 370 -1 -1 372  # Shift Eraser, Shift Eraser, -, -, Shift Eraser
+231 0x1E4 battle_enemies -1 292 291 293 -1  # -, Dynasmon, Lucemon FM, Crusadermon, -
+234 0x13F4 battle_enemies -1 373 -1 -1 -1  # -, Giga Devast, -, -, -
+234 0x1848 battle_enemies -1 374 -1 -1 -1  # -, Tera Devast, -, -, -
+237 0x344 battle_enemies -1 121 -1 -1 -1  # -, Cherubimon(G), -, -, -
+238 0x6A4 battle_enemies -1 123 -1 124 -1  # -, Cherubimon(G), -, Cherubimon(E), -
+238 0xF54 battle_enemies 309 -1 307 -1 308  # Karatenmon, -, Alphamon, -, Anubismon
+238 0x1114 battle_enemies -1 311 310 312 -1  # -, Ebonwumon, Seraphimon, Baihumon, -
+240 0x35C battle_enemies -1 -1 -1 122 -1  # -, -, -, Cherubimon(E), -
+240 0x8D8 battle_enemies -1 315 313 314 -1  # -, Magnamon, Vikemon, Craniamon, -
+244 0x350 battle_enemies -1 316 581 -1 -1  # -, Lilithmon, Machinedramon, -, -
+245 0x1F8 battle_enemies -1 -1 317 -1 -1  # -, -, Zhuqiaomon, -, -
+246 0x8A0 battle_enemies 125 -1 -1 -1 126  # Jijimon, -, -, -, Babamon
+246 0x10C8 battle_enemies -1 -1 129 130 -1  # -, -, Eaglemon, SuperStarmon, -
+246 0x15C4 battle_enemies -1 -1 131 132 -1  # -, -, Goldramon, Eaglemon, -
+246 0x1B94 battle_enemies -1 -1 133 134 -1  # -, -, PrinceMamemon, Goldramon, -
+246 0x2104 battle_enemies -1 -1 135 136 -1  # -, -, Pharaohmon, PrinceMamemon, -
+246 0x2AC0 battle_enemies 319 -1 318 -1 320  # Kuramon, -, IPDramon PM, -, Azulongmon
+250 0x1D0 battle_enemies -1 -1 321 -1 -1  # -, -, Lotosmon, -, -
+348 0x708 battle_enemies -1 574 575 576 -1  # -, Neptunemon, Anubismon, JumboGamemon, -
+349 0xB20 battle_enemies 578 577 -1 -1 579  # Dynasmon, Barbamon, -, -, Crusadermon

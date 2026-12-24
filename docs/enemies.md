@@ -28,6 +28,23 @@ The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array
 The other words are not understood yet. A second table of 953 records of 0x10 bytes at `0x021559B0`
 (`0x020AC8E4`) is read through another getter; it is probably the skill table.
 
+## Scripted battles (bosses and tamers)
+Fixed fights are set up by event scripts, not by `STAGE_DATA.PAK`. Before script op 96 (`encounter_start`) the
+script runs a few ops that fill the battle struct (`0x022328F0 + 0xC`):
+
+| op | handler | effect |
+|---|---|---|
+| 101 | `0x020A0BA0` | five operands: enemy id per formation slot (-1 = empty); writes ids at +0xC and slot numbers at +0x1C |
+| 102 | `0x020A0C20` | bit mask, sets battle option flags in byte +0x21 (e.g. 0x08, 0x10, 0x02, 0x04, 0x20, 0x40) |
+| 103 | `0x020A0CAC` | stores the operand at +0x26 |
+| 104 | `0x020A0CC8` | stores the operand at +0x24 |
+| 105 | `0x020A0CE4` | `EncounterStructInit` (clears the struct from the context values) |
+
+Op 96 only rolls a wild party when the first enemy id is still -1, so a script that used op 101 gets exactly
+those enemies. `data/battles.txt` (`tools/battles.py`) lists all 189 op-101 sites (script, offset, enemy ids with
+names) and `make build` applies edits. The enemy ids index `data/enemies.txt`.
+
 ## Randomizing
 Setting word 0 of a record changes which Digimon an enemy id is (name, sprite, learnable skills). Keep the
-level/stats/rewards in step with the new species. Tamer (trainer) teams were not found in this path.
+level/stats/rewards in step with the new species. To change one specific boss or tamer fight, edit its line in
+`data/battles.txt` instead (records are shared by every use of an enemy id).
