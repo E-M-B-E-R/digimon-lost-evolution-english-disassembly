@@ -1044,13 +1044,13 @@ loc_022689CC:
     pop      {r4, pc}                 @ 022689F4 1080bde8
 
 @ ======================================================================
-@ sub_022689F8  [arm]  addr=0x022689F8 size=0xC0  category=unknown
+@ net_set_gamespy_game_keys  [arm]  addr=0x022689F8 size=0xC0  category=unknown
 @   - References strings: "game_mode" | "game_grade"
 @   - Uses multiply instructions
 @   - Leaf function (calls nothing)
 @   - Called from 0 known site(s)
 @ ======================================================================
-sub_022689F8:
+net_set_gamespy_game_keys:
     .arm
     push     {r3, r4, r5, r6, r7, lr} @ 022689F8 f8402de9
     mov      r6, r1                   @ 022689FC 0160a0e1
@@ -1812,7 +1812,7 @@ loc_022694AC:
     .word    0x02275880          @ 022694CC | ptr to string "game_grade"
     .word    0x022782CC          @ 022694D0
     .word    0x0227588C          @ 022694D4 | ptr to string "game_region='jp' and game_debug=%d"
-    .word    0x022689F8          @ 022694D8 | func pointer -> sub_022689F8
+    .word    0x022689F8          @ 022694D8 | func pointer -> net_set_gamespy_game_keys
     .word    0x0226894C          @ 022694DC | func pointer -> sub_0226894C
     .word    0x022758B0          @ 022694E0 | ptr to string "game_region"
     .word    0x022758BC          @ 022694E4

@@ -5,14 +5,14 @@
 @ ======================================================================
 @ format_0226DD38  [arm]  addr=0x0226DD38 size=0x10  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_0226DDA8
+@   - Calls: net_step_wl_b
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_0226DD38:
     .arm
     push     {r3, lr}                 @ 0226DD38 08402de9
     bl       task_get_current         @ 0226DD3C ff2cf8eb
-    bl       format_0226DDA8          @ 0226DD40 180000eb
+    bl       net_step_wl_b            @ 0226DD40 180000eb
     pop      {r3, pc}                 @ 0226DD44 0880bde8
 
 @ ======================================================================
@@ -50,12 +50,12 @@ loc_0226DD80:
     .word    0x02278364          @ 0226DDA4
 
 @ ======================================================================
-@ format_0226DDA8  [arm]  addr=0x0226DDA8 size=0x4DC  category=format
+@ net_step_wl_b  [arm]  addr=0x0226DDA8 size=0x4DC  category=format
 @   - References strings: "wlStep=%d"
 @   - Calls: sub_0226AFE8, sub_02269FF0, sub_0226A11C, sub_02270A84, sub_02266FA8, sub_02266F0C, sub_02266FFC, sub_02267038 ...
 @   - Called from 1 known site(s)
 @ ======================================================================
-format_0226DDA8:
+net_step_wl_b:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0226DDA8 f04f2de9
     sub      sp, sp, #0x14            @ 0226DDAC 14d04de2
@@ -553,14 +553,14 @@ sub_0226E3D0:
 @ ======================================================================
 @ format_0226E470  [arm]  addr=0x0226E470 size=0x10  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_0226E780
+@   - Calls: net_step_wf
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_0226E470:
     .arm
     push     {r3, lr}                 @ 0226E470 08402de9
     bl       task_get_current         @ 0226E474 312bf8eb
-    bl       format_0226E780          @ 0226E478 c00000eb
+    bl       net_step_wf              @ 0226E478 c00000eb
     pop      {r3, pc}                 @ 0226E47C 0880bde8
 
 @ ======================================================================
@@ -817,13 +817,13 @@ loc_0226E76C:
     pop      {r3, r4, r5, r6, r7, pc} @ 0226E77C f880bde8
 
 @ ======================================================================
-@ format_0226E780  [arm]  addr=0x0226E780 size=0xC8  category=format
+@ net_step_wf  [arm]  addr=0x0226E780 size=0xC8  category=format
 @   - References strings: "wfStep=%d"
 @   - Uses multiply instructions
-@   - Calls: sub_0226E84C, sub_0226EA74, sub_0226EBAC, sub_0226F24C, sub_0226F3A0, sub_0226F608, sub_0226F634, sub_0226F7DC ...
+@   - Calls: sub_0226E84C, sub_0226EA74, sub_0226EBAC, sub_0226F24C, sub_0226F3A0, sub_0226F608, sub_0226F634, net_format_friend_code ...
 @   - Called from 1 known site(s)
 @ ======================================================================
-format_0226E780:
+net_step_wf:
     .arm
     push     {r3, r4, r5, lr}         @ 0226E780 38402de9
     mov      r5, r0                   @ 0226E784 0050a0e1
@@ -874,7 +874,7 @@ loc_0226E81C:
     cmp      r4, #8                   @ 0226E81C 080054e3
     bne      loc_0226E82C             @ 0226E820 0100001a
     mov      r0, r5                   @ 0226E824 0500a0e1
-    bl       sub_0226F7DC             @ 0226E828 eb0300eb
+    bl       net_format_friend_code   @ 0226E828 eb0300eb
 loc_0226E82C:
     cmp      r4, #9                   @ 0226E82C 090054e3
     bne      loc_0226E83C             @ 0226E830 0100001a

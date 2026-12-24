@@ -3,12 +3,12 @@
     .text
 
 @ ======================================================================
-@ format_02264A2C  [arm]  addr=0x02264A2C size=0xC4  category=format
+@ WH_StateOutStartScan  [arm]  addr=0x02264A2C size=0xC4  category=format
 @   - References strings: "WH_StateOutStartScan : bssDescCount=%d\n" | "pictochat parent find\n" | " parent: MAC=%02x%02x%02x%02x%02x%02x "
-@   - Calls: format_022641C4, format_02264144, format_02264D28
+@   - Calls: format_022641C4, wh_log_state_transition, format_02264D28
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02264A2C:
+WH_StateOutStartScan:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 02264A2C f84f2de9
     sub      sp, sp, #0x10            @ 02264A30 10d04de2
@@ -19,7 +19,7 @@ format_02264A2C:
     beq      loc_02264A5C             @ 02264A44 0400000a
     bl       format_022641C4          @ 02264A48 ddfdffeb
     mov      r0, #9                   @ 02264A4C 0900a0e3
-    bl       format_02264144          @ 02264A50 bbfdffeb
+    bl       wh_log_state_transition  @ 02264A50 bbfdffeb
     add      sp, sp, #0x10            @ 02264A54 10d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02264A58 f88fbde8
 loc_02264A5C:
@@ -33,7 +33,7 @@ loc_02264A5C:
     addne    sp, sp, #0x10            @ 02264A78 10d08d12
     popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02264A7C f88fbd18
     mov      r0, #9                   @ 02264A80 0900a0e3
-    bl       format_02264144          @ 02264A84 aefdffeb
+    bl       wh_log_state_transition  @ 02264A84 aefdffeb
     add      sp, sp, #0x10            @ 02264A88 10d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02264A8C f88fbde8
 loc_02264A90:
@@ -123,7 +123,7 @@ loc_02264B7C:
 @ ======================================================================
 @ format_02264B9C  [arm]  addr=0x02264B9C size=0x158  category=format (inferred)
 @   - References strings: "not my parent ggid \n" | "not recieve entry\n" | "parent find\n"
-@   - Calls: format_02264AF0, format_02264D28, format_02264144, sub_02264900
+@   - Calls: format_02264AF0, format_02264D28, wh_log_state_transition, sub_02264900
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02264B9C:
@@ -203,7 +203,7 @@ loc_02264C80:
     addne    sp, sp, #0x10            @ 02264C94 10d08d12
     popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02264C98 f88fbd18
     mov      r0, #9                   @ 02264C9C 0900a0e3
-    bl       format_02264144          @ 02264CA0 27fdffeb
+    bl       wh_log_state_transition  @ 02264CA0 27fdffeb
     add      sp, sp, #0x10            @ 02264CA4 10d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02264CA8 f88fbde8
 loc_02264CAC:
@@ -212,7 +212,7 @@ loc_02264CAC:
     addne    sp, sp, #0x10            @ 02264CB4 10d08d12
     popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02264CB8 f88fbd18
     mov      r0, #9                   @ 02264CBC 0900a0e3
-    bl       format_02264144          @ 02264CC0 1ffdffeb
+    bl       wh_log_state_transition  @ 02264CC0 1ffdffeb
     add      sp, sp, #0x10            @ 02264CC4 10d08de2
     pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} @ 02264CC8 f88fbde8
     .word    0x022759C0          @ 02264CCC
@@ -229,7 +229,7 @@ loc_02264CAC:
 @ ======================================================================
 @ format_02264CF4  [arm]  addr=0x02264CF4 size=0x34  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144
+@   - Calls: wh_log_state_transition
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02264CF4:
@@ -243,7 +243,7 @@ format_02264CF4:
     mov      r2, #0                   @ 02264D0C 0020a0e3
     mov      r0, #3                   @ 02264D10 0300a0e3
     strh     r2, [r1, #4]             @ 02264D14 b420c1e1
-    bl       format_02264144          @ 02264D18 09fdffeb
+    bl       wh_log_state_transition  @ 02264D18 09fdffeb
     mov      r0, #1                   @ 02264D1C 0100a0e3
     pop      {r3, pc}                 @ 02264D20 0880bde8
     .word    0x022759C0          @ 02264D24
@@ -265,15 +265,15 @@ format_02264D28:
     bl       format_022641C4          @ 02264D40 1ffdffeb
     mov      r0, #0                   @ 02264D44 0000a0e3
     pop      {r3, pc}                 @ 02264D48 0880bde8
-    .word    0x02264D50          @ 02264D4C | func pointer -> format_02264D50
+    .word    0x02264D50          @ 02264D4C | func pointer -> WH_StateOutEndScan
 
 @ ======================================================================
-@ format_02264D50  [arm]  addr=0x02264D50 size=0x90  category=format (inferred)
+@ WH_StateOutEndScan  [arm]  addr=0x02264D50 size=0x90  category=format (inferred)
 @   - References strings: "WH_StateOutEndScan : startchild failed\n"
-@   - Calls: format_022641C4, format_02264144, format_02264DE0, format_02264E9C
+@   - Calls: format_022641C4, wh_log_state_transition, format_02264DE0, WH_StateInStartChild
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02264D50:
+WH_StateOutEndScan:
     .arm
     push     {r4, lr}                 @ 02264D50 10402de9
     ldrh     r0, [r0, #2]             @ 02264D54 b200d0e1
@@ -283,7 +283,7 @@ format_02264D50:
     pop      {r4, pc}                 @ 02264D64 1080bde8
 loc_02264D68:
     mov      r0, #1                   @ 02264D68 0100a0e3
-    bl       format_02264144          @ 02264D6C f4fcffeb
+    bl       wh_log_state_transition  @ 02264D6C f4fcffeb
     ldr      r4, [pc, #0x60]          @ 02264D70 60409fe5
     ldrh     r0, [r4, #4]             @ 02264D74 b400d4e1
     cmp      r0, #0                   @ 02264D78 000050e3
@@ -297,10 +297,10 @@ loc_02264D68:
     cmp      r0, #0                   @ 02264D98 000050e3
     popne    {r4, pc}                 @ 02264D9C 1080bd18
     mov      r0, #9                   @ 02264DA0 0900a0e3
-    bl       format_02264144          @ 02264DA4 e6fcffeb
+    bl       wh_log_state_transition  @ 02264DA4 e6fcffeb
     pop      {r4, pc}                 @ 02264DA8 1080bde8
 loc_02264DAC:
-    bl       format_02264E9C          @ 02264DAC 3a0000eb
+    bl       WH_StateInStartChild     @ 02264DAC 3a0000eb
     cmp      r0, #0                   @ 02264DB0 000050e3
     popne    {r4, pc}                 @ 02264DB4 1080bd18
     ldr      r1, [r4, #0x24]          @ 02264DB8 241094e5
@@ -310,7 +310,7 @@ loc_02264DAC:
     blx      r1                       @ 02264DC8 31ff2fe1
 loc_02264DCC:
     mov      r0, #9                   @ 02264DCC 0900a0e3
-    bl       format_02264144          @ 02264DD0 dbfcffeb
+    bl       wh_log_state_transition  @ 02264DD0 dbfcffeb
     pop      {r4, pc}                 @ 02264DD4 1080bde8
     .word    0x022759C0          @ 02264DD8
     .word    0x0227546C          @ 02264DDC | ptr to string "WH_StateOutEndScan : startchild failed\n"
@@ -318,14 +318,14 @@ loc_02264DCC:
 @ ======================================================================
 @ format_02264DE0  [arm]  addr=0x02264DE0 size=0x64  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144, format_022641C4
+@   - Calls: wh_log_state_transition, format_022641C4
 @   - Called from 2 known site(s)
 @ ======================================================================
 format_02264DE0:
     .arm
     push     {r4, lr}                 @ 02264DE0 10402de9
     mov      r0, #3                   @ 02264DE4 0300a0e3
-    bl       format_02264144          @ 02264DE8 d5fcffeb
+    bl       wh_log_state_transition  @ 02264DE8 d5fcffeb
     ldr      r0, [pc, #0x40]          @ 02264DEC 40009fe5
     ldr      r4, [pc, #0x40]          @ 02264DF0 40409fe5
     ldr      r2, [r0, #0x1c]          @ 02264DF4 1c2090e5
@@ -341,21 +341,21 @@ format_02264DE0:
     popeq    {r4, pc}                 @ 02264E1C 1080bd08
     bl       format_022641C4          @ 02264E20 e7fcffeb
     mov      r0, #9                   @ 02264E24 0900a0e3
-    bl       format_02264144          @ 02264E28 c5fcffeb
+    bl       wh_log_state_transition  @ 02264E28 c5fcffeb
     mov      r0, #0                   @ 02264E2C 0000a0e3
     pop      {r4, pc}                 @ 02264E30 1080bde8
     .word    0x022759C0          @ 02264E34
     .word    0x02275A20          @ 02264E38
     .word    0x02275B00          @ 02264E3C
-    .word    0x02264E44          @ 02264E40 | func pointer -> format_02264E44
+    .word    0x02264E44          @ 02264E40 | func pointer -> WH_StateOutSetChildWEPKey
 
 @ ======================================================================
-@ format_02264E44  [arm]  addr=0x02264E44 size=0x58  category=format (inferred)
+@ WH_StateOutSetChildWEPKey  [arm]  addr=0x02264E44 size=0x58  category=format (inferred)
 @   - References strings: "WH_StateOutSetChildWEPKey : startchild f"
-@   - Calls: format_022641C4, format_02264144, format_02264E9C
+@   - Calls: format_022641C4, wh_log_state_transition, WH_StateInStartChild
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02264E44:
+WH_StateOutSetChildWEPKey:
     .arm
     push     {r3, lr}                 @ 02264E44 08402de9
     ldrh     r0, [r0, #2]             @ 02264E48 b200d0e1
@@ -363,10 +363,10 @@ format_02264E44:
     beq      loc_02264E64             @ 02264E50 0300000a
     bl       format_022641C4          @ 02264E54 dafcffeb
     mov      r0, #9                   @ 02264E58 0900a0e3
-    bl       format_02264144          @ 02264E5C b8fcffeb
+    bl       wh_log_state_transition  @ 02264E5C b8fcffeb
     pop      {r3, pc}                 @ 02264E60 0880bde8
 loc_02264E64:
-    bl       format_02264E9C          @ 02264E64 0c0000eb
+    bl       WH_StateInStartChild     @ 02264E64 0c0000eb
     cmp      r0, #0                   @ 02264E68 000050e3
     popne    {r3, pc}                 @ 02264E6C 0880bd18
     ldr      r0, [pc, #0x1c]          @ 02264E70 1c009fe5
@@ -377,18 +377,18 @@ loc_02264E64:
     blx      r1                       @ 02264E84 31ff2fe1
 loc_02264E88:
     mov      r0, #9                   @ 02264E88 0900a0e3
-    bl       format_02264144          @ 02264E8C acfcffeb
+    bl       wh_log_state_transition  @ 02264E8C acfcffeb
     pop      {r3, pc}                 @ 02264E90 0880bde8
     .word    0x022759C0          @ 02264E94
     .word    0x02275494          @ 02264E98 | ptr to string "WH_StateOutSetChildWEPKey : startchild failed\n"
 
 @ ======================================================================
-@ format_02264E9C  [arm]  addr=0x02264E9C size=0xB8  category=format (inferred)
+@ WH_StateInStartChild  [arm]  addr=0x02264E9C size=0xB8  category=format (inferred)
 @   - References strings: "WH_StateInStartChild : already connected"
-@   - Calls: format_02264144, format_022641C4
+@   - Calls: wh_log_state_transition, format_022641C4
 @   - Called from 3 known site(s)
 @ ======================================================================
-format_02264E9C:
+WH_StateInStartChild:
     .arm
     push     {r3, r4, lr}             @ 02264E9C 18402de9
     sub      sp, sp, #4               @ 02264EA0 04d04de2
@@ -412,7 +412,7 @@ loc_02264ED8:
     pop      {r3, r4, pc}             @ 02264EE0 1880bde8
 loc_02264EE4:
     mov      r0, #3                   @ 02264EE4 0300a0e3
-    bl       format_02264144          @ 02264EE8 95fcffeb
+    bl       wh_log_state_transition  @ 02264EE8 95fcffeb
     ldr      r0, [r4, #0x1c]          @ 02264EEC 1c0094e5
     mov      r4, #1                   @ 02264EF0 0140a0e3
     cmp      r0, #0                   @ 02264EF4 000050e3
@@ -436,17 +436,17 @@ loc_02264EE4:
     pop      {r3, r4, pc}             @ 02264F3C 1880bde8
     .word    0x022759C0          @ 02264F40
     .word    0x022754C4          @ 02264F44 | ptr to string "WH_StateInStartChild : already connected?\n"
-    .word    0x02264F54          @ 02264F48 | func pointer -> filesys_02264F54
+    .word    0x02264F54          @ 02264F48 | func pointer -> WH_StateInStartChildMP
     .word    0x02275B00          @ 02264F4C
     .word    0x02275A34          @ 02264F50
 
 @ ======================================================================
-@ filesys_02264F54  [arm]  addr=0x02264F54 size=0x154  category=filesys
+@ WH_StateInStartChildMP  [arm]  addr=0x02264F54 size=0x154  category=filesys
 @   - References strings: "Connect to Parent\n" | "WH_StateInStartChildMP failed\n" | "Disconnected from Parent\n"
-@   - Calls: format_022641C4, format_02264144, sub_022650A8, sub_02264128
+@   - Calls: format_022641C4, wh_log_state_transition, sub_022650A8, sub_02264128
 @   - Called from 0 known site(s)
 @ ======================================================================
-filesys_02264F54:
+WH_StateInStartChildMP:
     .arm
     push     {r3, r4, r5, lr}         @ 02264F54 38402de9
     mov      r5, r0                   @ 02264F58 0050a0e1
@@ -459,23 +459,23 @@ filesys_02264F54:
     cmp      r0, #0xc                 @ 02264F74 0c0050e3
     bne      loc_02264F88             @ 02264F78 0200001a
     mov      r0, #9                   @ 02264F7C 0900a0e3
-    bl       format_02264144          @ 02264F80 6ffcffeb
+    bl       wh_log_state_transition  @ 02264F80 6ffcffeb
     pop      {r3, r4, r5, pc}         @ 02264F84 3880bde8
 loc_02264F88:
     cmp      r0, #0xb                 @ 02264F88 0b0050e3
     bne      loc_02264F9C             @ 02264F8C 0200001a
     mov      r0, #9                   @ 02264F90 0900a0e3
-    bl       format_02264144          @ 02264F94 6afcffeb
+    bl       wh_log_state_transition  @ 02264F94 6afcffeb
     pop      {r3, r4, r5, pc}         @ 02264F98 3880bde8
 loc_02264F9C:
     cmp      r0, #1                   @ 02264F9C 010050e3
     bne      loc_02264FB0             @ 02264FA0 0200001a
     mov      r0, #8                   @ 02264FA4 0800a0e3
-    bl       format_02264144          @ 02264FA8 65fcffeb
+    bl       wh_log_state_transition  @ 02264FA8 65fcffeb
     pop      {r3, r4, r5, pc}         @ 02264FAC 3880bde8
 loc_02264FB0:
     mov      r0, #9                   @ 02264FB0 0900a0e3
-    bl       format_02264144          @ 02264FB4 62fcffeb
+    bl       wh_log_state_transition  @ 02264FB4 62fcffeb
     pop      {r3, r4, r5, pc}         @ 02264FB8 3880bde8
 loc_02264FBC:
     ldrh     r0, [r5, #8]             @ 02264FBC b800d5e1
@@ -490,7 +490,7 @@ loc_02264FBC:
     blx      r1                       @ 02264FE0 31ff2fe1
 loc_02264FE4:
     mov      r0, #4                   @ 02264FE4 0400a0e3
-    bl       format_02264144          @ 02264FE8 55fcffeb
+    bl       wh_log_state_transition  @ 02264FE8 55fcffeb
     bl       sub_022650A8             @ 02264FEC 2d0000eb
     cmp      r0, #0                   @ 02264FF0 000050e3
     bne      loc_02265018             @ 02264FF4 0700001a
@@ -501,7 +501,7 @@ loc_02264FE4:
     blx      r1                       @ 02265008 31ff2fe1
 loc_0226500C:
     mov      r0, #3                   @ 0226500C 0300a0e3
-    bl       format_02264144          @ 02265010 4bfcffeb
+    bl       wh_log_state_transition  @ 02265010 4bfcffeb
     pop      {r3, r4, r5, pc}         @ 02265014 3880bde8
 loc_02265018:
     ldrh     r0, [r5, #0xa]           @ 02265018 ba00d5e1
@@ -521,7 +521,7 @@ loc_02265048:
     mov      r0, #0x14                @ 02265048 1400a0e3
     bl       format_022641C4          @ 0226504C 5cfcffeb
     mov      r0, #9                   @ 02265050 0900a0e3
-    bl       format_02264144          @ 02265054 3afcffeb
+    bl       wh_log_state_transition  @ 02265054 3afcffeb
     pop      {r3, r4, r5, pc}         @ 02265058 3880bde8
 loc_0226505C:
     cmp      r0, #0x1a                @ 0226505C 1a0050e3
@@ -537,7 +537,7 @@ loc_0226505C:
     blx      r3                       @ 02265084 33ff2fe1
 loc_02265088:
     mov      r0, #9                   @ 02265088 0900a0e3
-    bl       format_02264144          @ 0226508C 2cfcffeb
+    bl       wh_log_state_transition  @ 0226508C 2cfcffeb
     pop      {r3, r4, r5, pc}         @ 02265090 3880bde8
     .word    0x022759C0          @ 02265094
     .word    0x022754F0          @ 02265098 | ptr to string "Connect to Parent\n"
@@ -577,7 +577,7 @@ sub_022650A8:
     add      sp, sp, #8               @ 022650FC 08d08de2
     pop      {r4, pc}                 @ 02265100 1080bde8
     .word    0x022759C0          @ 02265104
-    .word    0x02265114          @ 02265108 | func pointer -> format_02265114
+    .word    0x02265114          @ 02265108 | func pointer -> WH_StateInStartChildKeyShare
     .word    0x02275CE0          @ 0226510C
     .word    0x02275BC0          @ 02265110
 

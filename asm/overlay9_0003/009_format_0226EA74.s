@@ -1036,12 +1036,12 @@ loc_0226F7B8:
     .word    0x000DBBA0          @ 0226F7D8
 
 @ ======================================================================
-@ sub_0226F7DC  [arm]  addr=0x0226F7DC size=0x192  category=unknown
+@ net_format_friend_code  [arm]  addr=0x0226F7DC size=0x192  category=unknown
 @   - General logic (not yet identified)
 @   - Calls: sub_0226E6D0, sub_0226AE7C
 @   - Called from 1 known site(s)
 @ ======================================================================
-sub_0226F7DC:
+net_format_friend_code:
     .arm
     push     {r4, r5, r6, r7, r8, lr} @ 0226F7DC f0412de9
     sub      sp, sp, #0x80            @ 0226F7E0 80d04de2
@@ -1445,17 +1445,17 @@ loc_0226FD04:
     str      r0, [r4, #0x30]          @ 0226FD10 300084e5
     mov      r0, #1                   @ 0226FD14 0100a0e3
     pop      {r3, r4, r5, pc}         @ 0226FD18 3880bde8
-    .word    0x0226FD28          @ 0226FD1C | func pointer -> format_0226FD28
+    .word    0x0226FD28          @ 0226FD1C | func pointer -> net_step_battle
     .word    0x02270114          @ 0226FD20 | func pointer -> sub_02270114
     .word    0x02173614          @ 0226FD24
 
 @ ======================================================================
-@ format_0226FD28  [arm]  addr=0x0226FD28 size=0x284  category=format
+@ net_step_battle  [arm]  addr=0x0226FD28 size=0x284  category=format
 @   - References strings: "btl step=%d"
 @   - Calls: sub_0227059C, sub_02266FA8, sub_02270FA8, sub_02271538
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_0226FD28:
+net_step_battle:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} @ 0226FD28 f8472de9
     sub      sp, sp, #0x144           @ 0226FD2C 51df4de2
@@ -1779,5 +1779,5 @@ sub_02270144:
     str      r4, [r0, #0x28]          @ 0227016C 284080e5
     mov      r0, #1                   @ 02270170 0100a0e3
     pop      {r3, r4, r5, pc}         @ 02270174 3880bde8
-    .word    0x0227017C          @ 02270178 | func pointer -> format_0227017C
+    .word    0x0227017C          @ 02270178 | func pointer -> net_step_match
 

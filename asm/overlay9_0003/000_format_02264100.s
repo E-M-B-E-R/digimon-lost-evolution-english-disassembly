@@ -45,12 +45,12 @@ sub_02264128:
     .word    0x02275278          @ 02264140
 
 @ ======================================================================
-@ format_02264144  [arm]  addr=0x02264144 size=0x80  category=format
+@ wh_log_state_transition  [arm]  addr=0x02264144 size=0x80  category=format
 @   - References strings: "%s -> "
 @   - Leaf function (calls nothing)
 @   - Called from 43 known site(s)
 @ ======================================================================
-format_02264144:
+wh_log_state_transition:
     .arm
     push     {r3, r4, r5, lr}         @ 02264144 38402de9
     ldr      r1, [pc, #0x64]          @ 02264148 64109fe5
@@ -105,14 +105,14 @@ format_022641C4:
 @ ======================================================================
 @ format_022641E0  [arm]  addr=0x022641E0 size=0x40  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144, format_022641C4
+@   - Calls: wh_log_state_transition, format_022641C4
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_022641E0:
     .arm
     push     {r3, lr}                 @ 022641E0 08402de9
     mov      r0, #3                   @ 022641E4 0300a0e3
-    bl       format_02264144          @ 022641E8 d5ffffeb
+    bl       wh_log_state_transition  @ 022641E8 d5ffffeb
     ldr      r0, [pc, #0x24]          @ 022641EC 24009fe5 | func pointer
     ldr      r1, [pc, #0x24]          @ 022641F0 24109fe5
     bl       sub_0201268C             @ 022641F4 24b9f6eb
@@ -121,7 +121,7 @@ format_022641E0:
     popeq    {r3, pc}                 @ 02264200 0880bd08
     bl       format_022641C4          @ 02264204 eeffffeb
     mov      r0, #9                   @ 02264208 0900a0e3
-    bl       format_02264144          @ 0226420C ccffffeb
+    bl       wh_log_state_transition  @ 0226420C ccffffeb
     mov      r0, #0                   @ 02264210 0000a0e3
     pop      {r3, pc}                 @ 02264214 0880bde8
     .word    0x02264220          @ 02264218 | func pointer -> format_02264220
@@ -130,7 +130,7 @@ format_022641E0:
 @ ======================================================================
 @ format_02264220  [arm]  addr=0x02264220 size=0x64  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_022641C4, format_02264144, format_02264284, sub_02264320
+@   - Calls: format_022641C4, wh_log_state_transition, format_02264284, sub_02264320
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_02264220:
@@ -141,7 +141,7 @@ format_02264220:
     beq      loc_02264240             @ 0226422C 0300000a
     bl       format_022641C4          @ 02264230 e3ffffeb
     mov      r0, #9                   @ 02264234 0900a0e3
-    bl       format_02264144          @ 02264238 c1ffffeb
+    bl       wh_log_state_transition  @ 02264238 c1ffffeb
     pop      {r3, pc}                 @ 0226423C 0880bde8
 loc_02264240:
     ldr      r0, [pc, #0x38]          @ 02264240 38009fe5
@@ -152,28 +152,28 @@ loc_02264240:
     cmp      r0, #0                   @ 02264254 000050e3
     popne    {r3, pc}                 @ 02264258 0880bd18
     mov      r0, #9                   @ 0226425C 0900a0e3
-    bl       format_02264144          @ 02264260 b7ffffeb
+    bl       wh_log_state_transition  @ 02264260 b7ffffeb
     pop      {r3, pc}                 @ 02264264 0880bde8
 loc_02264268:
     bl       sub_02264320             @ 02264268 2c0000eb
     cmp      r0, #0                   @ 0226426C 000050e3
     popne    {r3, pc}                 @ 02264270 0880bd18
     mov      r0, #9                   @ 02264274 0900a0e3
-    bl       format_02264144          @ 02264278 b1ffffeb
+    bl       wh_log_state_transition  @ 02264278 b1ffffeb
     pop      {r3, pc}                 @ 0226427C 0880bde8
     .word    0x022759C0          @ 02264280
 
 @ ======================================================================
 @ format_02264284  [arm]  addr=0x02264284 size=0x64  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144, format_022641C4
+@   - Calls: wh_log_state_transition, format_022641C4
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02264284:
     .arm
     push     {r4, lr}                 @ 02264284 10402de9
     mov      r0, #3                   @ 02264288 0300a0e3
-    bl       format_02264144          @ 0226428C acffffeb
+    bl       wh_log_state_transition  @ 0226428C acffffeb
     ldr      r0, [pc, #0x40]          @ 02264290 40009fe5
     ldr      r4, [pc, #0x40]          @ 02264294 40409fe5
     ldr      r2, [r0, #0x48]          @ 02264298 482090e5
@@ -189,7 +189,7 @@ format_02264284:
     popeq    {r4, pc}                 @ 022642C0 1080bd08
     bl       format_022641C4          @ 022642C4 beffffeb
     mov      r0, #9                   @ 022642C8 0900a0e3
-    bl       format_02264144          @ 022642CC 9cffffeb
+    bl       wh_log_state_transition  @ 022642CC 9cffffeb
     mov      r0, #0                   @ 022642D0 0000a0e3
     pop      {r4, pc}                 @ 022642D4 1080bde8
     .word    0x022759C0          @ 022642D8
@@ -200,7 +200,7 @@ format_02264284:
 @ ======================================================================
 @ format_022642E8  [arm]  addr=0x022642E8 size=0x38  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_022641C4, format_02264144, sub_02264320
+@   - Calls: format_022641C4, wh_log_state_transition, sub_02264320
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_022642E8:
@@ -211,14 +211,14 @@ format_022642E8:
     beq      loc_02264308             @ 022642F4 0300000a
     bl       format_022641C4          @ 022642F8 b1ffffeb
     mov      r0, #9                   @ 022642FC 0900a0e3
-    bl       format_02264144          @ 02264300 8fffffeb
+    bl       wh_log_state_transition  @ 02264300 8fffffeb
     pop      {r3, pc}                 @ 02264304 0880bde8
 loc_02264308:
     bl       sub_02264320             @ 02264308 040000eb
     cmp      r0, #0                   @ 0226430C 000050e3
     popne    {r3, pc}                 @ 02264310 0880bd18
     mov      r0, #9                   @ 02264314 0900a0e3
-    bl       format_02264144          @ 02264318 89ffffeb
+    bl       wh_log_state_transition  @ 02264318 89ffffeb
     pop      {r3, pc}                 @ 0226431C 0880bde8
 
 @ ======================================================================
@@ -248,15 +248,15 @@ sub_02264320:
     mov      r0, #0                   @ 02264360 0000a0e3
     pop      {r4, pc}                 @ 02264364 1080bde8
     .word    0x022759C0          @ 02264368
-    .word    0x02264370          @ 0226436C | func pointer -> filesys_02264370
+    .word    0x02264370          @ 0226436C | func pointer -> WH_StateInStartParent_indicate
 
 @ ======================================================================
-@ filesys_02264370  [arm]  addr=0x02264370 size=0x16C  category=filesys
+@ WH_StateInStartParent_indicate  [arm]  addr=0x02264370 size=0x16C  category=filesys
 @   - References strings: "StartParent - new child (aid 0x%x) conne" | "StartParent - child (aid 0x%x) disconnec" | "StartParent - child (aid 0x%x) disconnec"
-@   - Calls: format_022641C4, format_02264144, format_022644DC, format_0226450C
+@   - Calls: format_022641C4, wh_log_state_transition, format_022644DC, format_0226450C
 @   - Called from 0 known site(s)
 @ ======================================================================
-filesys_02264370:
+WH_StateInStartParent_indicate:
     .arm
     push     {r4, r5, r6, lr}         @ 02264370 70402de9
     mov      r4, r0                   @ 02264374 0040a0e1
@@ -270,7 +270,7 @@ filesys_02264370:
     beq      loc_022643A8             @ 02264394 0300000a
     bl       format_022641C4          @ 02264398 89ffffeb
     mov      r0, #9                   @ 0226439C 0900a0e3
-    bl       format_02264144          @ 022643A0 67ffffeb
+    bl       wh_log_state_transition  @ 022643A0 67ffffeb
     pop      {r4, r5, r6, pc}         @ 022643A4 7080bde8
 loc_022643A8:
     ldrh     r3, [r4, #8]             @ 022643A8 b830d4e1
@@ -315,7 +315,7 @@ loc_02264408:
     popeq    {r4, r5, r6, pc}         @ 02264434 7080bd08
     bl       format_022641C4          @ 02264438 61ffffeb
     mov      r0, #9                   @ 0226443C 0900a0e3
-    bl       format_02264144          @ 02264440 3fffffeb
+    bl       wh_log_state_transition  @ 02264440 3fffffeb
     pop      {r4, r5, r6, pc}         @ 02264444 7080bde8
 loc_02264448:
     ldrh     r0, [r6, #0xa]           @ 02264448 ba00d6e1
@@ -357,7 +357,7 @@ loc_022644C4:
     cmp      r0, #0                   @ 022644C8 000050e3
     popne    {r4, r5, r6, pc}         @ 022644CC 7080bd18
     mov      r0, #9                   @ 022644D0 0900a0e3
-    bl       format_02264144          @ 022644D4 1affffeb
+    bl       wh_log_state_transition  @ 022644D4 1affffeb
     pop      {r4, r5, r6, pc}         @ 022644D8 7080bde8
 
 @ ======================================================================
@@ -384,7 +384,7 @@ format_022644DC:
 @ ======================================================================
 @ format_0226450C  [arm]  addr=0x0226450C size=0x90  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144, format_022641C4
+@   - Calls: wh_log_state_transition, format_022641C4
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_0226450C:
@@ -400,7 +400,7 @@ format_0226450C:
     moveq    r0, #1                   @ 0226452C 0100a003
     popeq    {r3, r4, r5, pc}         @ 02264530 3880bd08
     mov      r0, #4                   @ 02264534 0400a0e3
-    bl       format_02264144          @ 02264538 01ffffeb
+    bl       wh_log_state_transition  @ 02264538 01ffffeb
     ldr      r0, [r4, #0x18]          @ 0226453C 180094e5
     mov      r5, #1                   @ 02264540 0150a0e3
     lsl      r0, r0, #0x10            @ 02264544 0008a0e1
@@ -422,17 +422,17 @@ format_0226450C:
     add      sp, sp, #8               @ 02264584 08d08de2
     pop      {r3, r4, r5, pc}         @ 02264588 3880bde8
     .word    0x022759C0          @ 0226458C
-    .word    0x0226459C          @ 02264590 | func pointer -> format_0226459C
+    .word    0x0226459C          @ 02264590 | func pointer -> WH_StateInStartParentKeyShare
     .word    0x02275CE0          @ 02264594
     .word    0x02275BC0          @ 02264598
 
 @ ======================================================================
-@ format_0226459C  [arm]  addr=0x0226459C size=0x154  category=format
+@ WH_StateInStartParentKeyShare  [arm]  addr=0x0226459C size=0x154  category=format
 @   - References strings: "unknown indicate, state = %d\n"
-@   - Calls: format_022641C4, format_02264144
+@   - Calls: format_022641C4, wh_log_state_transition
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_0226459C:
+WH_StateInStartParentKeyShare:
     .arm
     push     {r3, r4, r5, lr}         @ 0226459C 38402de9
     mov      r4, r0                   @ 022645A0 0040a0e1
@@ -441,7 +441,7 @@ format_0226459C:
     beq      loc_022645C0             @ 022645AC 0300000a
     bl       format_022641C4          @ 022645B0 03ffffeb
     mov      r0, #9                   @ 022645B4 0900a0e3
-    bl       format_02264144          @ 022645B8 e1feffeb
+    bl       wh_log_state_transition  @ 022645B8 e1feffeb
     pop      {r3, r4, r5, pc}         @ 022645BC 3880bde8
 loc_022645C0:
     ldrh     r0, [r4, #4]             @ 022645C0 b400d4e1
@@ -525,14 +525,14 @@ loc_022646BC:
 @ ======================================================================
 @ format_022646F0  [arm]  addr=0x022646F0 size=0x34  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144, format_022641C4
+@   - Calls: wh_log_state_transition, format_022641C4
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_022646F0:
     .arm
     push     {r3, lr}                 @ 022646F0 08402de9
     mov      r0, #6                   @ 022646F4 0600a0e3
-    bl       format_02264144          @ 022646F8 91feffeb
+    bl       wh_log_state_transition  @ 022646F8 91feffeb
     ldr      r0, [pc, #0x1c]          @ 022646FC 1c009fe5
     mov      r1, #0xd                 @ 02264700 0d10a0e3
     bl       sub_02013D38             @ 02264704 8bbdf6eb
@@ -545,12 +545,12 @@ format_022646F0:
     .word    0x02276360          @ 02264720
 
 @ ======================================================================
-@ format_02264724  [arm]  addr=0x02264724 size=0x64  category=format (inferred)
+@ WH_StateInEndParentMP  [arm]  addr=0x02264724 size=0x64  category=format (inferred)
 @   - References strings: "WH_StateInEndParentMP failed\n"
 @   - Calls: format_022641C4, format_02264788, sub_02265D98
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02264724:
+WH_StateInEndParentMP:
     .arm
     push     {r3, lr}                 @ 02264724 08402de9
     ldr      r0, [pc, #0x4c]          @ 02264728 4c009fe5
@@ -584,14 +584,14 @@ loc_02264774:
 @ ======================================================================
 @ format_02264788  [arm]  addr=0x02264788 size=0x30  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144, format_022641C4
+@   - Calls: wh_log_state_transition, format_022641C4
 @   - Called from 1 known site(s)
 @ ======================================================================
 format_02264788:
     .arm
     push     {r3, lr}                 @ 02264788 08402de9
     mov      r0, #3                   @ 0226478C 0300a0e3
-    bl       format_02264144          @ 02264790 6bfeffeb
+    bl       wh_log_state_transition  @ 02264790 6bfeffeb
     ldr      r0, [pc, #0x18]          @ 02264794 18009fe5 | func pointer
     bl       sub_02012F88             @ 02264798 fab9f6eb
     cmp      r0, #2                   @ 0226479C 020050e3
@@ -600,15 +600,15 @@ format_02264788:
     bl       format_022641C4          @ 022647A8 85feffeb
     mov      r0, #0                   @ 022647AC 0000a0e3
     pop      {r3, pc}                 @ 022647B0 0880bde8
-    .word    0x022647B8          @ 022647B4 | func pointer -> sub_022647B8
+    .word    0x022647B8          @ 022647B4 | func pointer -> WH_StateInEndParent
 
 @ ======================================================================
-@ sub_022647B8  [arm]  addr=0x022647B8 size=0x50  category=unknown
+@ WH_StateInEndParent  [arm]  addr=0x022647B8 size=0x50  category=unknown
 @   - References strings: "WH_StateInEndParent failed\n"
 @   - Calls: format_022641C4, sub_02265D98, sub_02264808
 @   - Called from 0 known site(s)
 @ ======================================================================
-sub_022647B8:
+WH_StateInEndParent:
     .arm
     push     {r3, lr}                 @ 022647B8 08402de9
     ldrh     r0, [r0, #2]             @ 022647BC b200d0e1
@@ -655,7 +655,7 @@ sub_02264808:
 @ ======================================================================
 @ format_02264830  [arm]  addr=0x02264830 size=0x24  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_022641C4, format_02264144
+@   - Calls: format_022641C4, wh_log_state_transition
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_02264830:
@@ -668,13 +668,13 @@ format_02264830:
     pop      {r3, pc}                 @ 02264844 0880bde8
 loc_02264848:
     mov      r0, #1                   @ 02264848 0100a0e3
-    bl       format_02264144          @ 0226484C 3cfeffeb
+    bl       wh_log_state_transition  @ 0226484C 3cfeffeb
     pop      {r3, pc}                 @ 02264850 0880bde8
 
 @ ======================================================================
 @ format_02264854  [arm]  addr=0x02264854 size=0xAC  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_02264144, sub_02264900
+@   - Calls: wh_log_state_transition, sub_02264900
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_02264854:
@@ -690,7 +690,7 @@ format_02264854:
     bl       cache_mpu_020076A4       @ 02264874 8a8bf6eb
 loc_02264878:
     mov      r0, #2                   @ 02264878 0200a0e3
-    bl       format_02264144          @ 0226487C 30feffeb
+    bl       wh_log_state_transition  @ 0226487C 30feffeb
     ldr      r1, [pc, #0x6c]          @ 02264880 6c109fe5
     ldr      r0, [pc, #0x6c]          @ 02264884 6c009fe5
     str      r5, [r1, #0x30]          @ 02264888 305081e5
@@ -719,7 +719,7 @@ loc_022648D4:
     movne    r0, #1                   @ 022648DC 0100a013
     popne    {r4, r5, r6, pc}         @ 022648E0 7080bd18
     mov      r0, #9                   @ 022648E4 0900a0e3
-    bl       format_02264144          @ 022648E8 15feffeb
+    bl       wh_log_state_transition  @ 022648E8 15feffeb
     mov      r0, #0                   @ 022648EC 0000a0e3
     pop      {r4, r5, r6, pc}         @ 022648F0 7080bde8
     .word    0x022759C0          @ 022648F4
@@ -816,5 +816,5 @@ sub_02264918:
     .word    0x02275AA0          @ 02264A1C
     .word    0x02275F60          @ 02264A20
     .word    0x02275AB4          @ 02264A24
-    .word    0x02264A2C          @ 02264A28 | func pointer -> format_02264A2C
+    .word    0x02264A2C          @ 02264A28 | func pointer -> WH_StateOutStartScan
 

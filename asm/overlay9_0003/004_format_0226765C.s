@@ -3,12 +3,12 @@
     .text
 
 @ ======================================================================
-@ format_0226765C  [arm]  addr=0x0226765C size=0x710  category=format
+@ net_matching_debug_print  [arm]  addr=0x0226765C size=0x710  category=format
 @   - References strings: "step=%d" | "myAid=%d" | "opAid=%d"
-@   - Calls: thunk_02265628, thunk_02265638, thunk_02265618, format_02265DE0
+@   - Calls: thunk_02265628, thunk_02265638, thunk_02265618, WH_Finalize
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_0226765C:
+net_matching_debug_print:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 0226765C f8432de9
     sub      sp, sp, #8               @ 02267660 08d04de2
@@ -124,7 +124,7 @@ loc_0226780C:
     cmp      r6, #0                   @ 0226780C 000056e3
     beq      loc_02267824             @ 02267810 0300000a
     str      r6, [r8, #0x24]          @ 02267814 246088e5
-    bl       format_02265DE0          @ 02267818 70f9ffeb
+    bl       WH_Finalize              @ 02267818 70f9ffeb
     mov      r0, #0xe                 @ 0226781C 0e00a0e3
     str      r0, [r8, #0x20]          @ 02267820 200088e5
 loc_02267824:

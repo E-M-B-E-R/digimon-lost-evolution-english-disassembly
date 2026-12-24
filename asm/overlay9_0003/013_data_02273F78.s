@@ -1514,7 +1514,7 @@
     .word    0x0A642520          @ 02275708
     .word    0x00000000          @ 0227570C
     .word    0x00000000          @ 02275710
-    .word    0x0226765C          @ 02275714 | func pointer -> format_0226765C
+    .word    0x0226765C          @ 02275714 | func pointer -> net_matching_debug_print
     .word    0x02267D6C          @ 02275718 | func pointer -> sub_02267D6C
     .word    0x02267DBC          @ 0227571C
     .word    0x02267E08          @ 02275720 | func pointer -> sub_02267E08

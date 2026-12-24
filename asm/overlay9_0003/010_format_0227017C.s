@@ -3,12 +3,12 @@
     .text
 
 @ ======================================================================
-@ format_0227017C  [arm]  addr=0x0227017C size=0x130  category=format
+@ net_step_match  [arm]  addr=0x0227017C size=0x130  category=format
 @   - References strings: "mat step=%d"
 @   - Calls: sub_0227059C, sub_02266FA8, sub_02272BC4
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_0227017C:
+net_step_match:
     .arm
     push     {r3, r4, r5, lr}         @ 0227017C 38402de9
     bl       task_get_current         @ 02270180 ee23f8eb
@@ -113,15 +113,15 @@ format_022702AC:
     str      r1, [r0, #0x24]          @ 022702CC 241080e5
     mov      r0, #1                   @ 022702D0 0100a0e3
     pop      {r4, pc}                 @ 022702D4 1080bde8
-    .word    0x022702DC          @ 022702D8 | func pointer -> format_022702DC
+    .word    0x022702DC          @ 022702D8 | func pointer -> net_step_exchange
 
 @ ======================================================================
-@ format_022702DC  [arm]  addr=0x022702DC size=0x108  category=format
+@ net_step_exchange  [arm]  addr=0x022702DC size=0x108  category=format
 @   - References strings: "exc step=%d"
 @   - Calls: sub_0227059C, sub_02266FA8
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_022702DC:
+net_step_exchange:
     .arm
     push     {r3, r4, r5, lr}         @ 022702DC 38402de9
     bl       task_get_current         @ 022702E0 9623f8eb
@@ -224,15 +224,15 @@ format_022703E4:
     str      r1, [r0]                 @ 02270424 001080e5
     mov      r0, #1                   @ 02270428 0100a0e3
     pop      {r3, r4, r5, pc}         @ 0227042C 3880bde8
-    .word    0x02270434          @ 02270430 | func pointer -> format_02270434
+    .word    0x02270434          @ 02270430 | func pointer -> net_step_tng
 
 @ ======================================================================
-@ format_02270434  [arm]  addr=0x02270434 size=0x168  category=format
+@ net_step_tng  [arm]  addr=0x02270434 size=0x168  category=format
 @   - References strings: "tng step=%d"
 @   - Calls: sub_0227059C, sub_02266FA8
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02270434:
+net_step_tng:
     .arm
     push     {r3, r4, r5, lr}         @ 02270434 38402de9
     bl       task_get_current         @ 02270438 4023f8eb

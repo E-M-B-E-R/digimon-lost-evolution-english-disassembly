@@ -5,14 +5,14 @@
 @ ======================================================================
 @ format_0226C914  [arm]  addr=0x0226C914 size=0x10  category=format (inferred)
 @   - General logic (not yet identified)
-@   - Calls: format_0226C9A4
+@   - Calls: net_step_wl_a
 @   - Called from 0 known site(s)
 @ ======================================================================
 format_0226C914:
     .arm
     push     {r3, lr}                 @ 0226C914 08402de9
     bl       task_get_current         @ 0226C918 0832f8eb
-    bl       format_0226C9A4          @ 0226C91C 200000eb
+    bl       net_step_wl_a            @ 0226C91C 200000eb
     pop      {r3, pc}                 @ 0226C920 0880bde8
 
 @ ======================================================================
@@ -60,13 +60,13 @@ loc_0226C978:
     .word    0x02278364          @ 0226C9A0
 
 @ ======================================================================
-@ format_0226C9A4  [arm]  addr=0x0226C9A4 size=0x4F4  category=format
+@ net_step_wl_a  [arm]  addr=0x0226C9A4 size=0x4F4  category=format
 @   - References strings: "wlStep=%d"
 @   - Contains a loop
 @   - Calls: sub_0226AFE8, sub_0226A11C, sub_0226CE98
 @   - Called from 1 known site(s)
 @ ======================================================================
-format_0226C9A4:
+net_step_wl_a:
     .arm
     push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} @ 0226C9A4 f04f2de9
     sub      sp, sp, #0xbc            @ 0226C9A8 bcd04de2

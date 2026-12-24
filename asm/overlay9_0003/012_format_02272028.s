@@ -3,12 +3,12 @@
     .text
 
 @ ======================================================================
-@ format_02272028  [arm]  addr=0x02272028 size=0x7C0  category=format
+@ net_step_battle_result  [arm]  addr=0x02272028 size=0x7C0  category=format
 @   - References strings: "btl result step=%d"
 @   - Calls: sub_02266F0C, sub_02266F44, sub_022727E8, sub_02266F80, sub_02266FA8, sub_02266FFC, sub_02267038, sub_02267054 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_02272028:
+net_step_battle_result:
     .arm
     push     {r3, r4, r5, r6, r7, r8, sb, lr} @ 02272028 f8432de9
     sub      sp, sp, #0x58            @ 0227202C 58d04de2

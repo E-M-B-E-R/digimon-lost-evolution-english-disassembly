@@ -1362,16 +1362,16 @@ loc_02271598:
     .word    0xE5801050          @ 022715A4
     .word    0xE5801054          @ 022715A8
     .word    0xE8BD8070          @ 022715AC
-    .word    0x022715B4          @ 022715B0 | func pointer -> format_022715B4
+    .word    0x022715B4          @ 022715B0 | func pointer -> net_step_handicap
 
 @ ======================================================================
-@ format_022715B4  [arm]  addr=0x022715B4 size=0x7F4  category=format
+@ net_step_handicap  [arm]  addr=0x022715B4 size=0x7F4  category=format
 @   - References strings: "handicap step=%d"
 @   - Contains a loop
 @   - Calls: sub_02266F0C, sub_02266F44, sub_02271DA8, sub_02266F80, sub_02266FA8, sub_02266FFC, sub_02267038, sub_02267054 ...
 @   - Called from 0 known site(s)
 @ ======================================================================
-format_022715B4:
+net_step_handicap:
     .arm
     push     {r4, r5, r6, r7, r8, lr} @ 022715B4 f0412de9
     sub      sp, sp, #0x58            @ 022715B8 58d04de2
@@ -2113,7 +2113,7 @@ loc_02271FE4:
     .word    0xE58450A4          @ 02272010
     .word    0xEBF657DB          @ 02272014
     .word    0xE8BD81F0          @ 02272018
-    .word    0x02272028          @ 0227201C | func pointer -> format_02272028
+    .word    0x02272028          @ 0227201C | func pointer -> net_step_battle_result
     .word    0x000003E7          @ 02272020
     .word    0x02173614          @ 02272024
 
