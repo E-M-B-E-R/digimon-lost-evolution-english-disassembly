@@ -5726,10 +5726,10 @@ Sub_0225C7F4::
 Sub_0225C904::
 ; General logic (not yet identified)
 ; arm at 0x0225C904, 0x4 bytes
-; calls: Sub_02242634
+; calls: BattleHpMpBarRetarget
 ; called from 1 known site(s)
 	.arm
-	bl       Sub_02242634             ; 0225C904 4a97ffeb
+	bl       BattleHpMpBarRetarget    ; 0225C904 4a97ffeb
 
 
 Sub_0225C908::
@@ -5790,7 +5790,7 @@ Sub_0225C974::
 Sub_0225C9A0::
 ; Uses multiply instructions
 ; arm at 0x0225C9A0, 0x50 bytes
-; calls: Sub_02247250, BattleFindUnitIndex, Sub_0225C9F0, Sub_02250EEC, Sub_02242634
+; calls: Sub_02247250, BattleFindUnitIndex, Sub_0225C9F0, Sub_02250EEC, BattleHpMpBarRetarget
 ; called from 1 known site(s)
 	.arm
 	lsl      r0, r7, #1               ; 0225C9A0 8700a0e1
@@ -5812,7 +5812,7 @@ Sub_0225C9A0::
 	sub      r1, r2, r1               ; 0225C9E0 011042e0
 	strh     r1, [r3, #0x3c]          ; 0225C9E4 bc13c3e1
 	bl       Sub_02250EEC             ; 0225C9E8 3fd1ffeb
-	bl       Sub_02242634             ; 0225C9EC 1097ffeb
+	bl       BattleHpMpBarRetarget    ; 0225C9EC 1097ffeb
 
 
 Sub_0225C9F0::
@@ -6358,7 +6358,7 @@ Sub_0225D048::
 Sub_0225D074::
 ; Contains a loop
 ; arm at 0x0225D074, 0x100 bytes
-; calls: Sub_0225CEF8, Sub_02242634, Sub_02247B9C, Sub_02244198, Sub_022420F8, Sub_02242158, Sub_022501B0
+; calls: Sub_0225CEF8, BattleHpMpBarRetarget, Sub_02247B9C, Sub_02244198, Sub_022420F8, Sub_02242158, Sub_022501B0
 ; called from 1 known site(s)
 	.arm
 	add      r7, r7, #1               ; 0225D074 017087e2
@@ -6380,7 +6380,7 @@ Sub_0225D074::
 	.word    0xE3A00012          ; 0225D0B4
 	.word    0xEBF8BC45          ; 0225D0B8
 .loc_0225D0BC:
-	bl       Sub_02242634             ; 0225D0BC 5c95ffeb
+	bl       BattleHpMpBarRetarget    ; 0225D0BC 5c95ffeb
 	bl       Sub_02247B9C             ; 0225D0C0 b5aaffeb
 	ldr      r0, [pc, #0x98]          ; 0225D0C4 98009fe5
 	ldrb     r1, [r0]                 ; 0225D0C8 0010d0e5
@@ -6470,7 +6470,7 @@ Sub_0225D190::
 Sub_0225D1BC::
 ; General logic (not yet identified)
 ; arm at 0x0225D1BC, 0x2C bytes
-; calls: Sub_0225D190, Sub_02242634, BattleDrawHpTextA, Sub_02247B9C
+; calls: Sub_0225D190, BattleHpMpBarRetarget, BattleDrawHpTextA, Sub_02247B9C
 ; called from 1 known site(s)
 	.arm
 	add      r0, r7, #1               ; 0225D1BC 010087e2
@@ -6478,7 +6478,7 @@ Sub_0225D1BC::
 	asr      r7, r0, #0x10            ; 0225D1C4 4078a0e1
 	cmp      r7, #5                   ; 0225D1C8 050057e3
 	blt      Sub_0225D190             ; 0225D1CC efffffba
-	bl       Sub_02242634             ; 0225D1D0 1795ffeb
+	bl       BattleHpMpBarRetarget    ; 0225D1D0 1795ffeb
 	bl       BattleDrawHpTextA        ; 0225D1D4 9c7affeb
 	bl       Sub_02247B9C             ; 0225D1D8 6faaffeb
 	mov      r0, #1                   ; 0225D1DC 0100a0e3
@@ -7211,10 +7211,10 @@ Sub_0225D998::
 Sub_0225DAAC::
 ; General logic (not yet identified)
 ; arm at 0x0225DAAC, 0x4 bytes
-; calls: Sub_02242634
+; calls: BattleHpMpBarRetarget
 ; called from 1 known site(s)
 	.arm
-	bl       Sub_02242634             ; 0225DAAC e092ffeb
+	bl       BattleHpMpBarRetarget    ; 0225DAAC e092ffeb
 
 
 Sub_0225DAB0::
@@ -7275,7 +7275,7 @@ Sub_0225DB1C::
 Sub_0225DB48::
 ; Uses multiply instructions
 ; arm at 0x0225DB48, 0x50 bytes
-; calls: Sub_02247250, BattleFindUnitIndex, Sub_0225DB98, Sub_02250EEC, Sub_02242634
+; calls: Sub_02247250, BattleFindUnitIndex, Sub_0225DB98, Sub_02250EEC, BattleHpMpBarRetarget
 ; called from 1 known site(s)
 	.arm
 	lsl      r0, r7, #1               ; 0225DB48 8700a0e1
@@ -7297,7 +7297,7 @@ Sub_0225DB48::
 	sub      r1, r2, r1               ; 0225DB88 011042e0
 	strh     r1, [r3, #0x3c]          ; 0225DB8C bc13c3e1
 	bl       Sub_02250EEC             ; 0225DB90 d5ccffeb
-	bl       Sub_02242634             ; 0225DB94 a692ffeb
+	bl       BattleHpMpBarRetarget    ; 0225DB94 a692ffeb
 
 
 Sub_0225DB98::
@@ -7848,7 +7848,7 @@ Sub_0225E1E4::
 Sub_0225E22C::
 ; Contains a loop
 ; arm at 0x0225E22C, 0x104 bytes
-; calls: Sub_0225E098, Sub_02242634, Sub_02247B9C, BattleDrawHpTextA, Sub_02244198, Sub_022420F8, Sub_02242158, Sub_022501B0
+; calls: Sub_0225E098, BattleHpMpBarRetarget, Sub_02247B9C, BattleDrawHpTextA, Sub_02244198, Sub_022420F8, Sub_02242158, Sub_022501B0
 ; called from 1 known site(s)
 	.arm
 	add      r7, r7, #1               ; 0225E22C 017087e2
@@ -7870,7 +7870,7 @@ Sub_0225E22C::
 	.word    0xE3A00012          ; 0225E26C
 	.word    0xEBF8B7D7          ; 0225E270
 .loc_0225E274:
-	bl       Sub_02242634             ; 0225E274 ee90ffeb
+	bl       BattleHpMpBarRetarget    ; 0225E274 ee90ffeb
 	bl       Sub_02247B9C             ; 0225E278 47a6ffeb
 	bl       BattleDrawHpTextA        ; 0225E27C 7276ffeb
 	ldr      r0, [pc, #0x98]          ; 0225E280 98009fe5
@@ -7960,7 +7960,7 @@ Sub_0225E348::
 Sub_0225E374::
 ; General logic (not yet identified)
 ; arm at 0x0225E374, 0x2C bytes
-; calls: Sub_0225E348, Sub_02242634, BattleDrawHpTextA, Sub_02247B9C
+; calls: Sub_0225E348, BattleHpMpBarRetarget, BattleDrawHpTextA, Sub_02247B9C
 ; called from 1 known site(s)
 	.arm
 	add      r0, r6, #1               ; 0225E374 010086e2
@@ -7968,7 +7968,7 @@ Sub_0225E374::
 	asr      r6, r0, #0x10            ; 0225E37C 4068a0e1
 	cmp      r6, #5                   ; 0225E380 050056e3
 	blt      Sub_0225E348             ; 0225E384 efffffba
-	bl       Sub_02242634             ; 0225E388 a990ffeb
+	bl       BattleHpMpBarRetarget    ; 0225E388 a990ffeb
 	bl       BattleDrawHpTextA        ; 0225E38C 2e76ffeb
 	bl       Sub_02247B9C             ; 0225E390 01a6ffeb
 	mov      r0, #1                   ; 0225E394 0100a0e3
@@ -8180,7 +8180,7 @@ Sub_0225E534::
 	bl       Sub_0223BFF8             ; 0225E618 7676ffeb
 	mov      r0, #0                   ; 0225E61C 0000a0e3
 	bl       Sub_0223BC00             ; 0225E620 7675ffeb
-	bl       Sub_02242634             ; 0225E624 0290ffeb
+	bl       BattleHpMpBarRetarget    ; 0225E624 0290ffeb
 	bl       Sub_02247B9C             ; 0225E628 5ba5ffeb
 	add      sp, sp, #4               ; 0225E62C 04d08de2
 	mov      r0, #1                   ; 0225E630 0100a0e3
@@ -8254,11 +8254,11 @@ Sub_0225E6C0::
 Sub_0225E6D8::
 ; General logic (not yet identified)
 ; arm at 0x0225E6D8, 0x18 bytes
-; calls: Sub_02242634, BattleDrawHpTextA, Sub_02247B9C
+; calls: BattleHpMpBarRetarget, BattleDrawHpTextA, Sub_02247B9C
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0225E6D8 08402de9
-	bl       Sub_02242634             ; 0225E6DC d48fffeb
+	bl       BattleHpMpBarRetarget    ; 0225E6DC d48fffeb
 	bl       BattleDrawHpTextA        ; 0225E6E0 5975ffeb
 	bl       Sub_02247B9C             ; 0225E6E4 2ca5ffeb
 	mov      r0, #1                   ; 0225E6E8 0100a0e3

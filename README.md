@@ -63,6 +63,7 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 `make build` also applies five text files:
 - `data/encounters.txt` (`tools/data_text.py export`): map records, drop rows and wild-encounter
   tables of `STAGE_DATA.PAK`. Changing an enemy id changes which Digimon appear (`docs/encounters.md`).
+- `docs/battle_animation.md`: how fast HP/MP bars drain (editable float constant) and other battle timers.
 - `data/gifts.txt` (`tools/gifts.py export`): every `give_digimon`/`scan_rate_set` in the event
   scripts (starters, partners, farm friends) with its species and level operands.
 - `data/items.txt` (`tools/item_data.py export`): the 953 item records (name, price, ...; `docs/items.md`).
