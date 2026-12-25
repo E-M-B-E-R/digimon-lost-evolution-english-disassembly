@@ -26,7 +26,11 @@ The same pair appears at `0x02247E6C`/`0x02247E60` (a second bar-update function
 `unknown_02243A6C.s`, which also calls `bar_set` at `0x02247C5C`, `0x02247CEC`, `0x02247DE8`), and
 other 0.01 literals sit at `0x0223BE0C`, `0x02251248`, `0x02251748`. Other `bar_set` callers:
 `0x0223BD24`/`0x0223BD6C` (`battle_draw_hp_text_a`), `0x020B8E3C`, `0x02113698`.
-Not boot-tested: patching `0x022427CC` is the first thing to try.
+Boot test result: patching only `0x022427CC` did **not** change the bar speed. The bars are driven by
+three updaters that each have their own copy of the literal: `0x02242634` (literal `0x022427CC`),
+`0x02247B9C` (literal `0x02247E6C`) and `0x0223BC4C` (literal `0x0223BE0C`). All three have to be
+changed (`build/test_effect2x_v2.nds`; result pending). The copies at `0x02251248`/`0x02251748` are
+not used by these.
 
 ## Sprite animation speed (attack / effect animations)
 
@@ -95,5 +99,5 @@ tick per frame at `0x0208E104` (`add r0, r0, #1`) and goes to the next frame whe
 (`add r0, r0, #2`). Scripts stay in step because op 7 waits for the slots to finish.
 
 Sprite effects (op 4) are ordinary sprite objects and follow the sprite speed constant at
-`0x02084BAC`. The HP/MP bar drain is its own constant (`0x022427CC`, above). Boot test of all three
+`0x02084BAC`. The HP/MP bar drain is three constants (`0x0223BE0C`, `0x022427CC`, `0x02247E6C`, above). Boot test of all three
 (sprite 2x, effect timer 2x, HP bar 0.02): `build/test_effect2x.nds` (patch not committed).
