@@ -10,10 +10,13 @@ every record with its name; `make build` applies edits.
 | 1 | +2 | sub-type / rank 0-6 (inferred) |
 | 2 | +4 | name message id (read by `0x0223EDBC`) |
 | 3 | +6 | description message id |
-| 4 | +8 | 50 for Bandage, 10000 for Full Restore; looks like a price but no code that reads it was found (unconfirmed) |
-| 5 | +0xA | always 0 |
+| 4-5 | +8 | u32 price: the item detail code (`0x020908BC`..) reads `[rec,#8]` as a whole word, uses it as is when buying and halved (`lsr #1`) when selling. Word 5 is non-zero only above 65535 (not yet boot-tested) |
 | 6 | +0xC | index into the category's effect table; `0x020ACC0C` turns it into a pointer at boot (a pointer in RAM, an index in the ROM) |
 | 7 | +0xE | always 0 |
+
+## Shops
+
+`data/shops.txt` (`tools/shop_data.py`) covers the shop stock in overlay 0: 12 shop records (5 bytes at `0x0226137E`: four stock-list numbers and a type byte 0/1/2; 0 = consumables, 1 = equipment/farm goods lists, 2 = special) and 18 stock lists of s16 item ids ended by -1 (pointer table `0x022613BC`). The shop id is the operand of script op 120 `spawn_task` (id 0 = the Item Shop in script 6 and 9). Lists are packed tightly, so a list may shrink but not grow. Starting items and item pickups are not located yet.
 
 Effect tables (pointer = base + index * record size, selected by the category in word 0): category 0 `0x021246C4`,
 1 `0x02124C18`, 2 `0x0212500C`, 3 `0x02125400`, 4 `0x02125928`, 5 `0x02126BE8`, 6 `0x02124478` (see
