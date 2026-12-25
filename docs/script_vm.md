@@ -56,6 +56,29 @@ Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at
 Most actor/sprite/camera ops are only known by number; their operand
 counts are right but their meaning is not yet identified.
 
+## Editable script source (`data/scripts/NNNN.s`)
+
+Every script is also committed as assembler-style source, one file per `SCRIPT_DATA_ROM.PAK`
+entry, and `make build` assembles them back into the ROM (`tools/script_asm.py`). It runs before the
+`gifts`/`item_gifts`/`battles` tables, which patch operands in the same files and therefore win on
+conflict. Unedited sources rebuild the original bytes exactly (`script_asm.py verify` checks all
+343 scripts).
+
+```
+L0044:
+    op149                  1
+    if_var_goto_21         L0064, 1, 3
+    goto_10                L0044
+```
+
+- The number after the last `_` of a mnemonic is the opcode; `opNN` is used for opcodes without a
+  name. Operands are numbers, variables (`v0`-`v7`) or labels.
+- `.word` / `.byte` lines hold the header, data tables and code not reachable from any entry point.
+- A script must keep its size: data tables after the code hold offsets that are not relocated, so
+  the assembler rejects a script that grew or shrank. Change operands, replace an instruction by
+  one with the same operand count, or re-aim a label.
+- `make export` writes a fresh copy to `build/export/scripts` for comparison with your edits.
+
 ## Handler table
 | Op | Handler | Notable calls |
 |---:|---------|---------------|
