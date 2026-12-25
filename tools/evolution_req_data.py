@@ -16,6 +16,8 @@ GameFAQs evolution guide by garmmon, e.g. Geo/Metal/WarGreymon):
    6 aptitude (times evolved/degenerated) >= value
 Type 1 is unused.  The first slot is always the level requirement.
 
+Editing a record also regenerates its Conditions-screen text in MESPAK04 (string index = species id).
+
 Text format (data/evolution_requirements.txt):
   <species id> <slot0> .. <slot4>   # name        slots are  type:value  or  -  (empty)
 """
@@ -27,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import species_table  # noqa: E402
+import tables  # noqa: E402
 
 DEFAULT_TXT = os.path.join(ROOT, "data", "evolution_requirements.txt")
 BASE = species_table.BASE
@@ -53,11 +56,58 @@ def export(ex, out):
     print("wrote %s (%d records)" % (out, COUNT))
 
 
+LABELS = {2: "Attack", 3: "Defense", 4: "Speed", 5: "Max Level", 6: "Ability", 7: "Friendship"}
+PER_PAGE = 50
+
+
+def _item_names():
+    out = {}
+    for line in open(os.path.join(ROOT, "data", "items.txt")):
+        if "#" in line and not line.startswith("#"):
+            out.setdefault(int(line.split()[0]), line.split("#", 1)[1].strip())
+    return out
+
+
+def _condition_text(words, names, items, kind):
+    out = []
+    for w in words:
+        if w == 0xFF:
+            continue
+        t, v = w & 0xFF, w >> 8
+        if t == 0:
+            out.append("Required %s Level: %d" % (kind, v))
+        elif t == 10:
+            out.append("Revived " + names.get(v, "?"))
+        elif t in (8, 9):
+            out.append("Befriended " + names.get(v, "?"))
+        elif t == 11:
+            out.append(items.get(v, "?"))
+        else:
+            out.append("%s: %d" % (LABELS.get(t, "?"), v))
+    return "\n".join(out)
+
+
+def _update_text(rom, changed):
+    """The Conditions screen shows static strings (MESPAK04, string index = species id), not the
+    table.  Rewrite the string of every record whose slots were edited."""
+    pak = rom.pak("MSG/MESPAK04.PAK")
+    ex = os.path.join(ROOT, "extracted")
+    names = {r["id"]: r["name"] for r in species_table.load(ex)}
+    items = _item_names()
+    for sid, words in changed:
+        page, idx = divmod(sid, PER_PAGE)
+        strs = tables.decode_msg_page(pak.entries[page])
+        kind = "Degeneration" if strs[idx].startswith("Required Degeneration") else "Digivolution"
+        strs[idx] = _condition_text(words, names, items, kind)
+        pak.entries[page] = bytearray(tables.encode_msg_page(strs))
+
+
 def apply(rom, txt=DEFAULT_TXT):
     if not os.path.exists(txt):
         return False
     blob = rom.arm9
     before = bytes(blob.data)
+    edited = []
     for n, line in enumerate(open(txt), 1):
         s = line.split("#")[0].split()
         if not s:
@@ -75,9 +125,15 @@ def apply(rom, txt=DEFAULT_TXT):
                     if not 0 <= t < 0xFF or not 0 <= v < 1 << 24:
                         raise ValueError
                     words.append(t | v << 8)
-            blob.write(TABLE + (sid - FIRST_ID) * REC_SIZE + 8, struct.pack("<%dI" % SLOTS, *words))
+            at = TABLE + (sid - FIRST_ID) * REC_SIZE + 8
+            packed = struct.pack("<%dI" % SLOTS, *words)
+            if blob.read(at, len(packed)) != packed:
+                edited.append((sid, words))
+            blob.write(at, packed)
         except ValueError:
             sys.exit("%s:%d: bad line: %s" % (txt, n, line.strip()))
+    if edited:
+        _update_text(rom, edited)
     return bytes(blob.data) != before
 
 

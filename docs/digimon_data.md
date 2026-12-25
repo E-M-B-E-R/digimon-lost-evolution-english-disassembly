@@ -62,3 +62,5 @@ slots `type | value<<8`, `0xFF` = empty). Types: 0 level, 2 attack, 3 defense, 4
 10 revived species. Verified against the GameFAQs evolution guide by garmmon (Koromon Lv5, Greymon Lv17 + FND 50,
 GeoGreymon Lv19 ATK 115, MetalGreymon Lv27 DEF 100 FND 70, Baihumon Lv61 ATK 360 SPD 300 Apt 10). Levels are the
 game's own values. Species word 8's high byte is therefore not the level requirement.
+
+Note: the Conditions screen text is static (MESPAK04, string index = species id). `evolution_req_data.py` regenerates the string of any record you edit, so the display follows the table; unedited records keep their original text.
