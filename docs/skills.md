@@ -31,6 +31,8 @@ offset added.
 
 Boot tests (enemy id 0 set to use skill 1, one word changed at a time):
 * skill 1 word 4 (3) = 999: the enemy's attack was a critical hit with maximum damage.
-* Earlier tests, done with an alignment 10 bytes off so they hit the skill 2 record (Ice Blast): word 4 (30) = 999
-  made every attack hit, word 1 (12) = 24 or 999 gave 1 damage, word 0 (9) = 999 had no visible effect.
-  It is unclear why an enemy set to skill 1 reacted to skill 2's record (the enemy may also use skill 2).
+* skill 2 word 4 (30) = 999 with the enemy on skill 1 only: normal damage, so the enemy uses only the skill id it is
+  given and a skill record edit only affects that skill.
+* Earlier tests used the same bytes (skill 2 words 0, 1, 4) and seemed to change the fight (always hit, 1 damage).
+  They are superseded: the always-hit result was probably luck, and the 1 damage result for words 1 = 24/999 is
+  unexplained, so word 1 is not labelled.
