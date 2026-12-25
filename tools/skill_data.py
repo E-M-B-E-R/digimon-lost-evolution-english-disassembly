@@ -38,7 +38,9 @@ def export(ex, out):
     arm9 = open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb").read()
     names = tables._names(ex)
     L = ["# Skill records (ARM9 0x0212D9C0, 0x1E bytes each).  <skill id> <15 u16 words>  # name",
-         "# Edit, then `make build`.  See tools/skill_data.py and docs/skills.md."]
+         "# Edit, then `make build`.  See tools/skill_data.py and docs/skills.md.",
+         "# words: 0 w0(?) 1 MP-cost 2 element|kind<<8 3 effA type|sub<<8 4 effA value 5 effB type|sub<<8 6 effB value",
+         "#        7 flags (bits 11-15 target mask, 8-10 support) 8 lo?|hi accuracy% 9 lo,hi bytes (+0x12,+0x13) 10 +0x14 11-12 use msgs 13 name msg 14 desc msg"]
     for rec in range(RECORDS):
         w = struct.unpack_from("<%dH" % WORDS, arm9, TABLE + rec * REC_SIZE - BASE)
         name = names[w[13]] if w[13] < len(names) else "?"

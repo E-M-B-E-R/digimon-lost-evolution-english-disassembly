@@ -1,5 +1,7 @@
 # Skill records (ARM9 0x0212D9C0, 0x1E bytes each).  <skill id> <15 u16 words>  # name
 # Edit, then `make build`.  See tools/skill_data.py and docs/skills.md.
+# words: 0 w0(?) 1 MP-cost 2 element|kind<<8 3 effA type|sub<<8 4 effA value 5 effB type|sub<<8 6 effB value
+#        7 flags (bits 11-15 target mask, 8-10 support) 8 lo?|hi accuracy% 9 lo,hi bytes (+0x12,+0x13) 10 +0x14 11-12 use msgs 13 name msg 14 desc msg
 0 3 2 2 0 5 0x00FF 0x0000 0x2000 0x6400 0x0005 0x0000 0 1 969 476  # Charge
 1 2 1 4 0 3 0x00FF 0x0000 0x2000 0x5F00 0x0000 0x0000 2 3 970 477  # Frothy Spit
 2 9 12 4 0 30 0x0103 0xFFF6 0x2000 0x6400 0x0005 0x0000 4 5 971 478  # Ice Blast
