@@ -66,6 +66,7 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
   scripts (starters, partners, farm friends) with its species and level operands.
 - `data/items.txt` (`tools/item_data.py export`): the 953 item records (name, price, ...; `docs/items.md`).
 - `data/shops.txt` (`tools/shop_data.py export`): the 12 shop records and 18 stock lists (item ids; `docs/items.md`).
+- `data/quests.txt` (`tools/quest_data.py export`): the 52 quest reward records (items, counts, Bits; `docs/items.md`).
 - `data/skills.txt` (`tools/skill_data.py export`): the 650 skill records (`docs/skills.md`).
 - `data/enemies.txt` (`tools/enemy_data.py export`): the 582 enemy records (species, level, HP, stats,
   skills, Bits/EXP rewards) that wild enemy ids point to (`docs/enemies.md`).
