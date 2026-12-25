@@ -2,7 +2,7 @@ ROM     ?= Digimon Story - Lost Evolution Patched.nds
 PY      ?= .venv/bin/python
 OUT     := build/rebuilt.nds
 
-.PHONY: build all setup extract asm verify rom check clean pak scripts patched tables
+.PHONY: export build all setup extract asm verify rom check clean pak scripts patched tables
 all: extract asm verify rom check
 
 setup:
@@ -39,6 +39,15 @@ rom:
 
 check: rom
 	@echo "$$(cat rom.sha1)  $(OUT)" | sha1sum -c -
+
+# Re-export every data/*.txt table from the extracted ROM into build/export/ (data/ is left untouched;
+# `diff -r build/export data` shows your edits)
+EXPORTS := data_text:encounters gifts:gifts battles:battles enemy_data:enemies item_data:items \
+           skill_data:skills item_effect_data:item_effects shop_data:shops quest_data:quests \
+           evolution_data:evolution evolution_req_data:evolution_requirements species_data:species
+export:
+	@mkdir -p build/export
+	@for e in $(EXPORTS); do $(PY) tools/$${e%%:*}.py export extracted build/export/$${e##*:}.txt || exit 1; done
 
 # Build a ROM from the (possibly edited) asm/ sources -> build/asm_rom.nds
 build:
