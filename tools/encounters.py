@@ -9,7 +9,7 @@ STAGE_DATA.PAK entries
           [12],[13] event-flag conditions (-1 = none)
           [14] group size  [15] percent: with rand(100) >= [15] the battle has [14] enemies, else 1
   1     247 drop rows of 0x30 bytes = 6 x (chance in 1/1000, item id); rolled once per enemy
-  2..   one entry per stage = "encounter table": u32 h0,h1,count,16 then `count` x 7 u32:
+  2..   one entry per stage = "encounter table": u32 h0,h1 (battle frequency, see docs/encounters.md),count,16 then `count` x 7 u32:
           [0] enemy species id (script species id space, see docs/digimon_data.md)
           [1],[2],[3],[4] event-flag conditions: -1 none, n>0 flag n must be set, n<0 flag -n must be clear
           [5] weight in the random pick  [6] drop row index in entry 1

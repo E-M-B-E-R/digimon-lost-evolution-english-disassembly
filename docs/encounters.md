@@ -16,6 +16,26 @@ script op 96 encounter_start
 `battle_struct` is the global at `0x022328F0 + 0xC`.  Stage id comes from script op 96's map
 (`stage_map_default_stage`) or from op 99's argument.
 
+## How often battles trigger
+Walking battles are not random per step in a script; the map keeps a counter that ARM9 code updates every frame
+(`field_encounter_step_check`, `0x020AA4CC`).  The event that starts the battle is registered by script op 99
+(`script_op_099_stage_trigger` -> `script_encounter_zone_set` -> `field_encounter_zone_set`), which stores the
+stage table's first two header words **h0** and **h1** (`stage <id> <h0> <h1>` in `data/encounters.txt`):
+
+* The counter starts at 50000 (`field_encounter_counter_reset`).
+* Only frames where the player is moving count.  Each one subtracts a step value `h0 + rand_range(h1 - h0)`;
+  the step value is re-rolled every 100 frames.
+* When the counter reaches 0 the event runs (script op 96 `encounter_start`) and the counter resets.
+* So a battle starts after about `50000 / ((h0 + h1) / 2)` moving frames.  Typical values are h0 70-130 and
+  h1 220-340 (roughly 250-330 frames, i.e. 4-5 seconds of walking at 60 fps).  **Larger h0/h1 = more battles**;
+  scale both by the same factor to change the rate (halve them for twice as many battles, or set them so that
+  `h0 >= h1` or negative to disable the zone).
+* The map records' `group_size` / `group_percent` only set how many enemies join a battle, and the weights in a stage
+  table only choose which enemy appears; neither changes how often battles start.
+* The 50000 counter start value is the literal at `0x020AA084` (shared by every map).
+
+Not boot-tested yet: change h0/h1 of one stage in `data/encounters.txt`, `make build`, and count steps.
+
 ## Data layout
 See the header of `tools/encounters.py`.  Summary:
 * entry 0: 265 map records of 16 u32 (map id, default stage, flags, flag conditions, group size, group percent).

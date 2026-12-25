@@ -515,7 +515,7 @@ drop 10 2 200 701 30 223 0 -1 0 -1 0 -1
 drop 10 2 200 706 30 224 0 -1 0 -1 0 -1
 drop 10 2 200 739 30 225 0 -1 0 -1 0 -1
 
-# stage <id> <h0> <h1>, then: enemy cond1 cond2 cond3 cond4 weight drop_row
+# stage <id> <h0> <h1> (battle frequency: h0/h1 = min/max per-frame step value, bigger = more battles), then: enemy cond1 cond2 cond3 cond4 weight drop_row
 # cond: -1 none, n>0 flag n must be set, n<0 flag -n must be clear
 
 stage 0 70 250

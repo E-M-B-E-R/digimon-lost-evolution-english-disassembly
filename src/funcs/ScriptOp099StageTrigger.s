@@ -63,7 +63,7 @@
 	mov r0, r5
 	mov r1, r4
 	ldm r6, {r2, r3}
-	bl ScriptSub_020ABCC4
+	bl ScriptEncounterZoneSet
 ScriptSub_020A0E20:
 	bl StageEncountersFree
 	bl StageDataClose

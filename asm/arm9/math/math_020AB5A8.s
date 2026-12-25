@@ -639,10 +639,12 @@ ScriptSub_020ABC60::
 	.word    0x022366E0          ; 020ABCC0
 
 
-ScriptSub_020ABCC4::
-; General logic (not yet identified)
+ScriptEncounterZoneSet::
+; Finds the map object task for a slot and calls
+; field_encounter_zone_set(handler, h0, h1) on its +0x44 object.  Called from
+; script op 99 with the stage table's first two header words.
 ; arm at 0x020ABCC4, 0x50 bytes
-; calls: TaskFindById, Sub_020A9FE8
+; calls: TaskFindById, FieldEncounterZoneSet
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ABCC4 70402de9
@@ -663,7 +665,7 @@ ScriptSub_020ABCC4::
 	mov      r1, r6                   ; 020ABCFC 0610a0e1
 	mov      r2, r5                   ; 020ABD00 0520a0e1
 	mov      r3, r4                   ; 020ABD04 0430a0e1
-	bl       Sub_020A9FE8             ; 020ABD08 b6f8ffeb
+	bl       FieldEncounterZoneSet    ; 020ABD08 b6f8ffeb
 	pop      {r4, r5, r6, pc}         ; 020ABD0C 7080bde8
 	.word    0x022366E0          ; 020ABD10
 
@@ -671,7 +673,7 @@ ScriptSub_020ABCC4::
 ScriptSub_020ABD14::
 ; General logic (not yet identified)
 ; arm at 0x020ABD14, 0x44 bytes
-; calls: TaskFindById, Sub_020A9FE8
+; calls: TaskFindById, FieldEncounterZoneSet
 ; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020ABD14 08402de9
@@ -689,7 +691,7 @@ ScriptSub_020ABD14::
 	ldr      r0, [r0, #0x44]          ; 020ABD40 440090e5
 	mov      r2, r1                   ; 020ABD44 0120a0e1
 	mov      r3, r1                   ; 020ABD48 0130a0e1
-	bl       Sub_020A9FE8             ; 020ABD4C a5f8ffeb
+	bl       FieldEncounterZoneSet    ; 020ABD4C a5f8ffeb
 	pop      {r3, pc}                 ; 020ABD50 0880bde8
 	.word    0x022366E0          ; 020ABD54
 

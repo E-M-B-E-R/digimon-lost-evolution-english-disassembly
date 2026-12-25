@@ -2308,7 +2308,7 @@ ScriptOp099StageTrigger::
 	mov      r0, r5                   ; 020A0E10 0500a0e1
 	mov      r1, r4                   ; 020A0E14 0410a0e1
 	ldm      r6, {r2, r3}             ; 020A0E18 0c0096e8
-	bl       ScriptSub_020ABCC4       ; 020A0E1C a82b00eb
+	bl       ScriptEncounterZoneSet   ; 020A0E1C a82b00eb
 
 
 ScriptSub_020A0E20::

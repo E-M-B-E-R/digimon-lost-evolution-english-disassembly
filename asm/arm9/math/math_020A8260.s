@@ -2382,7 +2382,7 @@ Sub_020A9E80::
 Sub_020A9EA4::
 ; Uses multiply instructions
 ; arm at 0x020A9EA4, 0x5C bytes
-; calls: MiCpuFill8, Sub_020A9FE8
+; calls: MiCpuFill8, FieldEncounterZoneSet
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A9EA4 70402de9
@@ -2402,7 +2402,7 @@ Sub_020A9EA4::
 	mov      r1, r4                   ; 020A9EDC 0410a0e1
 	mov      r2, r4                   ; 020A9EE0 0420a0e1
 	mov      r3, r4                   ; 020A9EE4 0430a0e1
-	bl       Sub_020A9FE8             ; 020A9EE8 3e0000eb
+	bl       FieldEncounterZoneSet    ; 020A9EE8 3e0000eb
 	str      r4, [r5, #0x21c]         ; 020A9EEC 1c4285e5
 	mov      r0, r5                   ; 020A9EF0 0500a0e1
 	str      r6, [r5, #4]             ; 020A9EF4 046085e5
@@ -2515,8 +2515,10 @@ ScriptSub_020A9FE0::
 	pop      {r3, r4, r5, pc}         ; 020A9FE4 3880bde8
 
 
-Sub_020A9FE8::
-; General logic (not yet identified)
+FieldEncounterZoneSet::
+; Configures the field encounter zone from op 99: arg 0 clears it; otherwise
+; stores the handler (+0x20C) and the stage table header words h0 (+0x204) and
+; h1 (+0x208) when 0 <= h0 < h1, then resets the counter.
 ; arm at 0x020A9FE8, 0x48 bytes
 ; calls: Thunk_020AA030, Sub_020AA038
 ; called from 3 known site(s)
@@ -2555,7 +2557,7 @@ Thunk_020AA030::
 Sub_020AA038::
 ; General logic (not yet identified)
 ; arm at 0x020AA038, 0x28 bytes
-; calls: Sub_020AA060
+; calls: FieldEncounterCounterReset
 ; called from 1 known site(s)
 	.arm
 	mov      ip, #0                   ; 020AA038 00c0a0e3
@@ -2565,13 +2567,14 @@ Sub_020AA038::
 	str      ip, [r0, #0x210]         ; 020AA048 10c280e5
 	str      ip, [r0, #0x214]         ; 020AA04C 14c280e5
 	str      ip, [r0, #0x218]         ; 020AA050 18c280e5
-	bl       Sub_020AA060             ; 020AA054 010000eb
+	bl       FieldEncounterCounterReset ; 020AA054 010000eb
 	mov      r0, #1                   ; 020AA058 0100a0e3
 	pop      {r3, pc}                 ; 020AA05C 0880bde8
 
 
-Sub_020AA060::
-; Leaf function (calls nothing)
+FieldEncounterCounterReset::
+; Resets the encounter counter: when a handler is set, +0x210 = 50000
+; (0xC350), +0x214 = 0 (re-roll the step value) and +0x218 = 0.
 ; arm at 0x020AA060, 0x28 bytes
 ; called from 2 known site(s)
 	.arm
@@ -2600,7 +2603,7 @@ ScriptSub_020AA088::
 Sub_020AA094::
 ; General logic (not yet identified)
 ; arm at 0x020AA094, 0x88 bytes
-; calls: ChrGet, Sub_020AA2B4, Sub_020AA3F0, Sub_020AA4CC, Sub_020AA5AC
+; calls: ChrGet, Sub_020AA2B4, Sub_020AA3F0, FieldEncounterStepCheck, Sub_020AA5AC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020AA094 38402de9
@@ -2628,7 +2631,7 @@ Sub_020AA094::
 	popne    {r3, r4, r5, pc}         ; 020AA0EC 3880bd18
 	mov      r0, r5                   ; 020AA0F0 0500a0e1
 	mov      r1, r4                   ; 020AA0F4 0410a0e1
-	bl       Sub_020AA4CC             ; 020AA0F8 f30000eb
+	bl       FieldEncounterStepCheck  ; 020AA0F8 f30000eb
 	cmp      r0, #0                   ; 020AA0FC 000050e3
 	popne    {r3, r4, r5, pc}         ; 020AA100 3880bd18
 	mov      r0, r5                   ; 020AA104 0500a0e1
@@ -2722,7 +2725,7 @@ Sub_020AA1C4::
 Sub_020AA200::
 ; Uses multiply instructions
 ; arm at 0x020AA200, 0x8C bytes
-; calls: MiCpuCopy8, Sub_020AA200, Sub_020AA060, Thunk_020AA28C
+; calls: MiCpuCopy8, Sub_020AA200, FieldEncounterCounterReset, Thunk_020AA28C
 ; called from 1 known site(s)
 	.arm
 	mul      sb, r7, r4               ; 020AA200 970409e0
@@ -2742,7 +2745,7 @@ Sub_020AA200::
 	str      r0, [r1, #0x24]          ; 020AA238 240081e5
 	blt      Sub_020AA200             ; 020AA23C efffffba
 	mov      r0, r8                   ; 020AA240 0800a0e1
-	bl       Sub_020AA060             ; 020AA244 85ffffeb
+	bl       FieldEncounterCounterReset ; 020AA244 85ffffeb
 	ldr      r0, [sl, #0x1fc]         ; 020AA248 fc019ae5
 	str      r0, [r8, #0x204]         ; 020AA24C 040288e5
 	ldr      r0, [sl, #0x200]         ; 020AA250 00029ae5
@@ -2964,8 +2967,17 @@ Sub_020AA420::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} ; 020AA4C8 f887bde8
 
 
-Sub_020AA4CC::
-; Leaf function (calls nothing)
+FieldEncounterStepCheck::
+; Per-frame wild-encounter check for the field map object (obj+0x204 = stage
+; table word h0 "min", +0x208 = h1 "max", +0x20C = event handler to run, 0 =
+; disabled).  Does nothing while the player is standing still (player
+; +0x38/+0x3C velocity both 0).  While moving: every 100 frames it rolls a
+; step value = h0 + rand_range(h1-h0) (+0x214), and every frame subtracts it
+; from the counter at +0x210 (reset to 50000 by
+; field_encounter_counter_reset).  When the counter reaches 0 it resets the
+; counter and starts the handler, which runs script op 96 encounter_start.
+; Average moving frames per battle = 50000 / ((h0+h1)/2); raising h0/h1 makes
+; battles MORE frequent.
 ; arm at 0x020AA4CC, 0xE0 bytes
 ; called from 1 known site(s)
 	.arm

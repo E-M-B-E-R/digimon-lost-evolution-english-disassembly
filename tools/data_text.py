@@ -7,7 +7,7 @@
 Text format (comments start with '#', numbers are decimal or 0x hex, -1 = none):
   map  <16 words>                       one per map record  (see encounters.py for the fields)
   drop <6 x (chance_per_mille item)>    one per drop row
-  stage <id> <h0> <h1>                  starts the encounter table of stage <id> (PAK entry id+2)
+  stage <id> <h0> <h1>                  starts the encounter table of stage <id> (PAK entry id+2); h0<h1 set how often battles trigger
     <enemy> <cond1> <cond2> <cond3> <cond4> <weight> <drop_row>
 Only stages listed in the file are rewritten, and only if they differ from the ROM.
 Order of `map`/`drop` lines is the table order.
@@ -40,7 +40,7 @@ def export(ex, out):
     L += ["", "# drop: 6 x (chance in 1/1000, item id)"]
     for d in drops:
         L.append("drop " + fmt(d))
-    L += ["", "# stage <id> <h0> <h1>, then: enemy cond1 cond2 cond3 cond4 weight drop_row",
+    L += ["", "# stage <id> <h0> <h1> (battle frequency: h0/h1 = min/max per-frame step value, bigger = more battles), then: enemy cond1 cond2 cond3 cond4 weight drop_row",
           "# cond: -1 none, n>0 flag n must be set, n<0 flag -n must be clear"]
     for sid, st in stages.items():
         if st["kind"] != "records":

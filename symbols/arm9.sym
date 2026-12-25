@@ -240,6 +240,9 @@
 020a59c8 msg_alloc_slot
 020a6920 chr_get
 020a6f3c chr_valid
+020a9fe8 field_encounter_zone_set
+020aa060 field_encounter_counter_reset
+020aa4cc field_encounter_step_check
 020ab340 actor_exists
 020ab390 actor_set_pose
 020ab4e8 actor_set_frame
@@ -248,6 +251,7 @@
 020ab690 actor_get_pos
 020ab7a0 actor_show
 020abb30 camera_set
+020abcc4 script_encounter_zone_set
 020ac7d8 species_get_info
 020ac914 species_tables_init
 020ad05c event_flag_set
