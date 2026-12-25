@@ -310,3 +310,7 @@
 02085c28 obj_tick_list
 02085c60 obj_tick
 02029110 nns_anim_tick
+0208e000 btleff_slots_tick
+0208dd44 btleff_slot_start
+0208decc btleff_slots_busy
+0208ed34 btleff_script_run

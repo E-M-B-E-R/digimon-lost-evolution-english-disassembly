@@ -725,8 +725,9 @@ Sub_0208DCE0::
 	.word    0x02232300          ; 0208DD40
 
 
-Sub_0208DD44::
-; Uses multiply instructions
+BtleffSlotStart::
+; Starts a BTLEFFPK FRMD effect in a slot: copies the pack entry header (0x14
+; bytes) and its 12-byte frame table into the slot.
 ; arm at 0x0208DD44, 0x140 bytes
 ; calls: Sub_0208DE84, FsLoadFile, MiCpuCopy8
 ; called from 0 known site(s)
@@ -841,8 +842,8 @@ Sub_0208DE84::
 	.word    0x02173614          ; 0208DEC8
 
 
-Sub_0208DECC::
-; General logic (not yet identified)
+BtleffSlotsBusy::
+; Returns 1 while any effect slot is playing (BTLEFF op 7 waits on this).
 ; arm at 0x0208DECC, 0xC bytes
 ; called from 1 known site(s)
 	.arm
@@ -971,8 +972,10 @@ Sub_0208DFD4::
 	pop      {r4, pc}                 ; 0208DFFC 1080bde8
 
 
-Sub_0208E000::
-; Leaf function (calls nothing)
+BtleffSlotsTick::
+; Per-frame tick of the 8 BTLEFFPK effect slots (0x274 bytes each at
+; 0x02231300). The frame timer at 0x0208E104 (add r0,r0,#1) advances a frame
+; when duration < ticks>>1.
 ; arm at 0x0208E000, 0x50 bytes
 ; called from 1 known site(s)
 	.arm
@@ -2101,10 +2104,11 @@ Sub_0208ED1C::
 	.word    0x02232700          ; 0208ED30
 
 
-Sub_0208ED34::
-; Contains a loop
+BtleffScriptRun::
+; BTLEFF.BIN script interpreter: 8-byte commands (s16 op,a,b,c) at
+; [0x02232300+0x41C]; see tools/btleff.py and docs/battle_animation.md.
 ; arm at 0x0208ED34, 0x400 bytes
-; calls: GfxDrawClipped, Sub_0208D648, Sub_0208DECC, Sub_0208E000
+; calls: GfxDrawClipped, Sub_0208D648, BtleffSlotsBusy, BtleffSlotsTick
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0208ED34 f04f2de9
@@ -2314,7 +2318,7 @@ Sub_0208ED34::
 .loc_0208F054:
 	cmp      r0, #2                   ; 0208F054 020050e3
 	bne      .loc_0208F088            ; 0208F058 0a00001a
-	bl       Sub_0208DECC             ; 0208F05C 9afbffeb
+	bl       BtleffSlotsBusy          ; 0208F05C 9afbffeb
 	cmp      r0, #0                   ; 0208F060 000050e3
 	bne      .loc_0208F110            ; 0208F064 2900001a
 	ldr      r1, [pc, #0xb4]          ; 0208F068 b4109fe5
@@ -2362,7 +2366,7 @@ Sub_0208ED34::
 	mov      r0, #1                   ; 0208F108 0100a0e3
 	strh     r0, [r5, #0x18]          ; 0208F10C b801c5e1
 .loc_0208F110:
-	bl       Sub_0208E000             ; 0208F110 bafbffeb
+	bl       BtleffSlotsTick          ; 0208F110 bafbffeb
 	add      sp, sp, #0x1c            ; 0208F114 1cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0208F118 f08fbde8
 	.word    0x02121D64          ; 0208F11C

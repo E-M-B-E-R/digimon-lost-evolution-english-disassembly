@@ -78,3 +78,7 @@
 02085C28 Runs obj_tick for every object in one of the three object lists (0x022211D8, 0x022211E4, 0x022211F0).
 02085C60 Per-frame object update: unless obj+0x28 bit 0 is set, calls nns_anim_tick(obj+0x48, obj+0xBC).
 02029110 NNS cell animation tick: currentTime += frames * controller speed (+0x14); advances through frames while currentTime >= frame duration (<< 12).
+0208E000 Per-frame tick of the 8 BTLEFFPK effect slots (0x274 bytes each at 0x02231300). The frame timer at 0x0208E104 (add r0,r0,#1) advances a frame when duration < ticks>>1.
+0208DD44 Starts a BTLEFFPK FRMD effect in a slot: copies the pack entry header (0x14 bytes) and its 12-byte frame table into the slot.
+0208DECC Returns 1 while any effect slot is playing (BTLEFF op 7 waits on this).
+0208ED34 BTLEFF.BIN script interpreter: 8-byte commands (s16 op,a,b,c) at [0x02232300+0x41C]; see tools/btleff.py and docs/battle_animation.md.

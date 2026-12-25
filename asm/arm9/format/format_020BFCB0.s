@@ -6163,7 +6163,7 @@ Sub_020C4C1C::
 Sub_020C4C6C::
 ; General logic (not yet identified)
 ; arm at 0x020C4C6C, 0x70 bytes
-; calls: Sub_0208ED34, Sub_0208EC44, Sub_020C4F4C, Sub_0208ED1C, Sub_020C4CDC, Sub_0208C1D4
+; calls: BtleffScriptRun, Sub_0208EC44, Sub_020C4F4C, Sub_0208ED1C, Sub_020C4CDC, Sub_0208C1D4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020C4C6C 10402de9
@@ -6172,7 +6172,7 @@ Sub_020C4C6C::
 	ldr      r0, [r0, #0x1d4]         ; 020C4C78 d40190e5
 	tst      r0, #0x400               ; 020C4C7C 010b10e3
 	popeq    {r4, pc}                 ; 020C4C80 1080bd08
-	bl       Sub_0208ED34             ; 020C4C84 2a28ffeb
+	bl       BtleffScriptRun          ; 020C4C84 2a28ffeb
 	bl       Sub_0208EC44             ; 020C4C88 ed27ffeb
 	cmp      r0, #0                   ; 020C4C8C 000050e3
 	bne      .loc_020C4CBC            ; 020C4C90 0900001a

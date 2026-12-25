@@ -4282,7 +4282,7 @@ Sub_0223F32C::
 	ldr      r1, [r4]                 ; 0223F360 001094e5
 	ldmib    r1, {r0, r1}             ; 0223F364 030091e9
 	bl       #0x208dd30               ; 0223F368 703af9eb
-	bl       Sub_0208ED34             ; 0223F36C 703ef9eb
+	bl       BtleffScriptRun          ; 0223F36C 703ef9eb
 	bl       BattleDrawHpTextB        ; 0223F370 96f3ffeb
 	bl       Sub_0224CF68             ; 0223F374 fb3600eb
 	bl       Memcpy_022442BC          ; 0223F378 cf1300eb

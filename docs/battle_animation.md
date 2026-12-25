@@ -53,13 +53,47 @@ animations (cursors, icons). Field actors keep their own speed. Other values: `0
 overlay 2, e.g. the setup around `0x02245874`). Boot test: `build/test_anim2x.nds` (patch not committed).
 
 Not affected: fixed-length waits counted in frames (the 50-frame waits below), HP bar drain, camera
-moves, sound, and battle effect timing stored in `BTLEFF.BIN`. Edit those separately.
+moves, sound, and BTLEFFPK effect timing (see below). Edit those separately.
 
 ## Other battle timers found
 
-- `0x0223C800` effect state machine: two 50-frame (`cmp #50`) waits at `0x0223C8B0` and `0x0223C968`.
+- `0x0223C800`: a small state machine with two 50-frame (`cmp #50`) waits at `0x0223C8B0` and
+  `0x0223C968` (it starts and stops a screen effect; it is not part of BTLEFF).
 - `0x0223DFA8`: 6-frame counter. `0x02241810`, `0x02241B04`, `0x02241B4C`: 6-frame counters in
   `battle_result_screen`.
-- Effect scripts live in `BTLEFF.BIN` (table of u32 offsets into itself, entries are small
-  command records) and `BTLEFFPK.PAK` (FRMD/NARC graphics); loaded by `battle_load_effect_data`
-  (`0x0223F188`). The command format is not decoded yet.
+
+## BTLEFF.BIN battle effect scripts
+
+`BTLEFF.BIN` (174528 bytes) is 1300 u32 offsets followed by 1300 scripts, loaded with
+`BTLEFFPK.PAK` by `battle_load_effect_data` (`0x0223F188`). Each script is a list of 8-byte commands
+`(s16 op, s16 a, s16 b, s16 c)` ended by a negative op. `tools/btleff.py [id]` prints them. The
+interpreter is `btleff_script_run` (arm9 `0x0208ED34`, current pointer at `0x0223271C`).
+
+| op | meaning (a, b, c) |
+|----|-------------------|
+| 0 | `fade_target`: screen brightness target = a + 31 (a is -8..0) |
+| 1 | `fade_wait`: ramp the brightness one step per frame toward the target, then continue |
+| 4 | `spawn_sprite`: effect sprite id a at x = b, y = c (`0x0208DF28`) |
+| 5, 8 | `spawn_frmd`: start BTLEFFPK entry a at (b, c) in the next effect slot (`0x0208DD44`); 8 is the same with flag 1 |
+| 6 | `marker`: publish event number a (20, 60, ...); battle logic polls and clears it (`0x0208ED1C`) |
+| 7 | `wait_effects`: wait until no effect slot is playing (`0x0208DECC`) |
+| 9 | `set_flags`: non-zero a / b set coordinate-mode bits 0 / 1 in `0x02232736` |
+| 10 | float based motion (a = vector index, c = duration), 63 scripts; not fully decoded |
+
+So there are **no frame counts in BTLEFF.BIN**. Effect timing comes from each BTLEFFPK entry and the
+playback code, and the script waits for it with op 7. Example, script 10: fade, spawn two sprites,
+marker 3, wait, spawn two FRMD effects, marker 60, wait, fade back, end.
+
+### Effect (FRMD) timing
+
+Each `BTLEFFPK.PAK` entry starts with `FRMD`, a u32 frame count at +4 and 12-byte frame records at
++0x18; the first s16 of a record is the frame duration. `btleff_slots_tick` (`0x0208E000`) adds one
+tick per frame at `0x0208E104` (`add r0, r0, #1`) and goes to the next frame when
+`duration < ticks >> 1`, so a frame lasts `2 * duration + 2` ticks.
+
+**2x effect speed:** change the word at `0x0208E104` from `01 00 80 E2` to `02 00 80 E2`
+(`add r0, r0, #2`). Scripts stay in step because op 7 waits for the slots to finish.
+
+Sprite effects (op 4) are ordinary sprite objects and follow the sprite speed constant at
+`0x02084BAC`. The HP/MP bar drain is its own constant (`0x022427CC`, above). Boot test of all three
+(sprite 2x, effect timer 2x, HP bar 0.02): `build/test_effect2x.nds` (patch not committed).
