@@ -35,6 +35,7 @@ import shop_data  # noqa: E402
 import quest_data  # noqa: E402
 import item_effect_data  # noqa: E402
 import evolution_data  # noqa: E402
+import evolution_req_data  # noqa: E402
 import battles  # noqa: E402
 
 INSN = re.compile(r"^\s+(\S+)(?:\s+(.*?))?\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
@@ -155,6 +156,8 @@ def main(rom_path, out_path, asm_dir="asm"):
         changed.append("data/quests.txt")
     if evolution_data.apply(rom):
         changed.append("data/evolution.txt")
+    if evolution_req_data.apply(rom):
+        changed.append("data/evolution_requirements.txt")
     if species_data.apply(rom):
         changed.append("data/species.txt")
     rom.finish(out_path)
