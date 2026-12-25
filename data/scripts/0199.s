@@ -14,59 +14,59 @@ L0020:
 L0080:
     flag_goto_47           L00D0, 0x451, 1
     flag_goto_47           L00D0, 0x529, 0
-    op53                   0x64, L0530, 0x12, 0x191, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x64, L0530, 0x12, 0x191, 3, 1, 7, 2, 0, 0, 0
 L00D0:
     flag_goto_47           L0110, 0x453, 1
-    op53                   0x64, L0530, 0x12, 0x191, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x64, L0530, 0x12, 0x191, 3, 1, 7, 2, 0, 0, 0
 L0110:
     flag_goto_47           L0160, 0x451, 1
     flag_goto_47           L0160, 0x529, 0
-    op53                   0x65, L0960, 0x13, 0x18B, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x65, L0960, 0x13, 0x18B, 3, 1, 7, 2, 0, 0, 0
 L0160:
     flag_goto_47           L01A0, 0x453, 1
-    op53                   0x65, L0960, 0x13, 0x18B, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x65, L0960, 0x13, 0x18B, 3, 1, 7, 2, 0, 0, 0
 L01A0:
     flag_goto_47           L01F0, 0x451, 1
     flag_goto_47           L01F0, 0x529, 0
-    op53                   0x66, L0D90, 0x14, 0x190, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x66, L0D90, 0x14, 0x190, 3, 1, 7, 2, 0, 0, 0
 L01F0:
     flag_goto_47           L0230, 0x453, 1
-    op53                   0x66, L0D90, 0x14, 0x190, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x66, L0D90, 0x14, 0x190, 3, 1, 7, 2, 0, 0, 0
 L0230:
     flag_goto_47           L0280, 0x451, 1
     flag_goto_47           L0280, 0x529, 0
-    op53                   0x67, L5014, 0x15, 0x1EA, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x67, L5014, 0x15, 0x1EA, 3, 1, 7, 2, 0, 0, 0
 L0280:
     flag_goto_47           L02C0, 0x453, 1
-    op53                   0x67, L5014, 0x15, 0x1EA, 3, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x67, L5014, 0x15, 0x1EA, 3, 1, 7, 2, 0, 0, 0
 L02C0:
     flag_goto_47           L0310, 0x451, 1
     flag_goto_47           L0310, 0x529, 0
-    op53                   0x68, L11C0, 0x16, 0x216, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x68, L11C0, 0x16, 0x216, 5, 1, 7, 2, 0, 0, 0
 L0310:
     flag_goto_47           L0350, 0x453, 1
-    op53                   0x68, L11C0, 0x16, 0x216, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x68, L11C0, 0x16, 0x216, 5, 1, 7, 2, 0, 0, 0
 L0350:
     flag_goto_47           L03A0, 0x451, 1
     flag_goto_47           L03A0, 0x529, 0
-    op53                   0x69, L15F0, 0x17, 0x18C, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x69, L15F0, 0x17, 0x18C, 5, 1, 7, 2, 0, 0, 0
 L03A0:
     flag_goto_47           L03E0, 0x453, 1
-    op53                   0x69, L15F0, 0x17, 0x18C, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x69, L15F0, 0x17, 0x18C, 5, 1, 7, 2, 0, 0, 0
 L03E0:
     flag_goto_47           L0430, 0x451, 1
     flag_goto_47           L0430, 0x529, 0
-    op53                   0x6A, L1A20, 0x18, 0x194, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x6A, L1A20, 0x18, 0x194, 5, 1, 7, 2, 0, 0, 0
 L0430:
     flag_goto_47           L0470, 0x453, 1
-    op53                   0x6A, L1A20, 0x18, 0x194, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x6A, L1A20, 0x18, 0x194, 5, 1, 7, 2, 0, 0, 0
 L0470:
     flag_goto_47           L04C0, 0x451, 1
     flag_goto_47           L04C0, 0x529, 0
-    op53                   0x6B, L5014, 0x19, 0x1F3, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x6B, L5014, 0x19, 0x1F3, 5, 1, 7, 2, 0, 0, 0
 L04C0:
     flag_goto_47           L0500, 0x453, 1
-    op53                   0x6B, L5014, 0x19, 0x1F3, 5, 1, 7, 2, 0, 0, 0
+    actor_spawn_53         0x6B, L5014, 0x19, 0x1F3, 5, 1, 7, 2, 0, 0, 0
 L0500:
     ret_7
 L0504:
@@ -775,8 +775,8 @@ L1EC0:
     flag_test_192          0x6A, 0
     flag_goto_47           L1F60, 0xBE, 1
     op58
-    op43                   0x1B
-    op44                   0x1B
+    sound_play_43          0x1B
+    sound_wait_44          0x1B
     msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
     op153                  3, 0
     if_var_goto_21         L1F40, 0, 0
@@ -796,7 +796,7 @@ L1F70:
     exit_0
 L1F7C:
     wait_frames_11         1
-    op43                   5
+    sound_play_43          5
     op153                  3, 0
     op146
     op153                  0, 0
@@ -808,9 +808,9 @@ L1FC0:
     ret_7
 L1FD0:
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -844,7 +844,7 @@ L2148:
     set_handler_55         L2154
     exit_0
 L2154:
-    op43                   0xA
+    sound_play_43          0xA
     op97
     op153                  3, 2
     flag_clear_46          0x74
@@ -860,8 +860,8 @@ L2154:
     screen_fade_86         0, 1, 0x10
     spawn_task_109
     wait_frames_11         0x1E
-    op43                   0x8A
-    op44                   0x8A
+    sound_play_43          0x8A
+    sound_wait_44          0x8A
     draw_68                0, 0, 0x12, 0xF
     draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x16, 0, 1
     wait_frames_11         4
@@ -937,9 +937,9 @@ L2708:
     op58
     op19                   0, 0
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -950,17 +950,17 @@ L2708:
     if_var_goto_21         L27F4, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op125
+    party_actors_place_125
     op57
 L27F4:
     if_var_goto_21         L2830, 0, 0
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op125
+    party_actors_place_125
     op57
 L2830:
     if_var_goto_21         L2928, 0x2000, 0
-    op53                   0xC8, 0, 8, 0x17B, 5, 0, 7, 2, 0, 0, 0
+    actor_spawn_53         0xC8, 0, 8, 0x17B, 5, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
     op84
     actor_place_77         8, -1, 0xC9, 0x1000, 0
@@ -984,9 +984,9 @@ L2934:
     op58
     op19                   0, 0
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -997,20 +997,20 @@ L2934:
     if_var_goto_21         L2A20, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op125
+    party_actors_place_125
     op57
 L2A20:
     if_var_goto_21         L2BF0, 0x5000, -1
-    op53                   0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
+    actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
     op84
     obj_create_59          0, 0x9D9, 0, 0x1F2, 0x28, 0xE, 0, 0x48, 2, 0
-    op43                   0x6F
+    sound_play_43          0x6F
     op63                   0x170, 0x6A, 0x2000
     op60                   1, 1
     op65
     op60                   0, 0
-    op43                   0x277F
+    sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1044,9 +1044,9 @@ L2BFC:
     op58
     op19                   0, 0
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -1057,20 +1057,20 @@ L2BFC:
     if_var_goto_21         L2CE8, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op125
+    party_actors_place_125
     op57
 L2CE8:
     if_var_goto_21         L2EB8, 0x5000, -1
-    op53                   0xC8, 0, 8, 0x17B, 7, 0, 7, 2, 0, 0, 0
+    actor_spawn_53         0xC8, 0, 8, 0x17B, 7, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
     op84
     obj_create_59          0, 0x9D9, 0, 0x140, 0x10, 0xE, 0, 0x48, 2, 0
-    op43                   0x6F
+    sound_play_43          0x6F
     op63                   0x92, 0x6A, 0x2000
     op60                   1, 1
     op65
     op60                   0, 0
-    op43                   0x277F
+    sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1104,9 +1104,9 @@ L2EC4:
     op58
     op19                   0, 0
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -1117,20 +1117,20 @@ L2EC4:
     if_var_goto_21         L2FB0, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op125
+    party_actors_place_125
     op57
 L2FB0:
     if_var_goto_21         L3180, 0x5000, -1
-    op53                   0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
+    actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
     op84
     obj_create_59          0, 0x9D9, 0, 0x1E6, 0x18, 0xE, 0, 0x48, 2, 0
-    op43                   0x6F
+    sound_play_43          0x6F
     op63                   0x150, 0x6A, 0x2000
     op60                   1, 1
     op65
     op60                   0, 0
-    op43                   0x277F
+    sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1164,9 +1164,9 @@ L318C:
     op58
     op19                   0, 0
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -1177,20 +1177,20 @@ L318C:
     if_var_goto_21         L3278, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op125
+    party_actors_place_125
     op57
 L3278:
     if_var_goto_21         L3448, 0x5000, -1
-    op53                   0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
+    actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
     op84
     obj_create_59          0, 0x9D9, 0, 0x1C0, 0x30, 0xE, 0, 0x48, 2, 0
-    op43                   0x6F
+    sound_play_43          0x6F
     op63                   0x150, 0x6A, 0x2000
     op60                   1, 1
     op65
     op60                   0, 0
-    op43                   0x277F
+    sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1351,23 +1351,23 @@ L3948:
     ret_7
 L394C:
     obj_create_59          0, 0x9D5, 0, 0xB2, 0x12A, 0xF, 0, 0xF, 0, 0
-    op43                   0x65
-    op44                   0x65
+    sound_play_43          0x65
+    sound_wait_44          0x65
     exit_0
 L398C:
     obj_create_59          0, 0x9D5, 0, 0x170, 0x6A, 0xF, 0, 0xF, 0, 0
-    op43                   0x65
-    op44                   0x65
+    sound_play_43          0x65
+    sound_wait_44          0x65
     exit_0
 L39CC:
     obj_create_59          0, 0x9D5, 0, 0x92, 0x6A, 0xF, 0, 0xF, 0, 0
-    op43                   0x65
-    op44                   0x65
+    sound_play_43          0x65
+    sound_wait_44          0x65
     exit_0
 L3A0C:
     obj_create_59          0, 0x9D5, 0, 0x150, 0x6A, 0xF, 0, 0xF, 0, 0
-    op43                   0x65
-    op44                   0x65
+    sound_play_43          0x65
+    sound_wait_44          0x65
     exit_0
 L3A4C:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
@@ -1380,7 +1380,7 @@ L3A4C:
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 1, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L3B24:
@@ -1394,7 +1394,7 @@ L3B24:
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 3, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L3BFC:
@@ -1408,7 +1408,7 @@ L3BFC:
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 7, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L3CD4:
@@ -1422,7 +1422,7 @@ L3CD4:
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 5, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L3DAC:
@@ -1436,7 +1436,7 @@ L3DAC:
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 1, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L3E84:
@@ -1450,7 +1450,7 @@ L3E84:
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 5, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L3F5C:
@@ -1464,7 +1464,7 @@ L3F5C:
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 7, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L4034:
@@ -1478,7 +1478,7 @@ L4034:
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 3, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L410C:
@@ -1492,7 +1492,7 @@ L410C:
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 1, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L41E4:
@@ -1506,7 +1506,7 @@ L41E4:
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 3, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L42BC:
@@ -1520,7 +1520,7 @@ L42BC:
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 7, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L4394:
@@ -1534,7 +1534,7 @@ L4394:
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 5, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L446C:
@@ -1543,7 +1543,7 @@ L446C:
     actor_set_frame_79     0, 0x2C, -1, 0
     op80                   0, 0
     actor_show_134         0, 0, 0
-    op43                   0x1C
+    sound_play_43          0x1C
     actor_move_rel_76      0, -1, 8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
@@ -1554,13 +1554,13 @@ L446C:
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
     actor_show_134         0, 0, 1
-    op43                   0x72
+    sound_play_43          0x72
     actor_set_frame_79     0, 0x2F, 1, 0
     op80                   0, 0
     actor_move_rel_76      0, -1, 0x10, 8, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 3, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L4600:
@@ -1569,7 +1569,7 @@ L4600:
     actor_set_frame_79     0, 0x2D, -1, 0
     op80                   0, 0
     actor_show_134         0, 0, 0
-    op43                   0x1C
+    sound_play_43          0x1C
     actor_move_rel_76      0, -1, -8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
@@ -1580,21 +1580,21 @@ L4600:
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
     actor_show_134         0, 0, 1
-    op43                   0x72
+    sound_play_43          0x72
     actor_set_frame_79     0, 0x30, 1, 0
     op80                   0, 0
     actor_move_rel_76      0, -1, -16, 8, 0x1000, 0
     wait_actor_idle_78     0, 0
     op132                  0, 0, -1, 3, 0, 7, 2
-    op125
+    party_actors_place_125
     op57
     ret_7
 L4794:
     op58
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -1611,15 +1611,15 @@ L4794:
     ret_7
 L4890:
     obj_create_128         0, 0x9D5, 0, 0x384, 0xF, 0, 0, 0, 0
-    op43                   0x65
-    op44                   0x65
+    sound_play_43          0x65
+    sound_wait_44          0x65
     exit_0
 L48CC:
     op58
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -1636,15 +1636,15 @@ L48CC:
     ret_7
 L49C8:
     obj_create_128         0, 0x9D5, 0, 0x385, 0xF, 0, 0, 0, 0
-    op43                   0x65
-    op44                   0x65
+    sound_play_43          0x65
+    sound_wait_44          0x65
     exit_0
 L4A04:
     op58
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -1687,15 +1687,15 @@ L4A04:
     ret_7
 L4C6C:
     obj_create_128         0, 0x9EA, 0, 0x384, 0xE, 0, 0, 0, 0
-    op43                   0x81
-    op44                   0x81
+    sound_play_43          0x81
+    sound_wait_44          0x81
     exit_0
 L4CA8:
     op58
     op129
-    op127                  1, -1, 0, 0x1333, 0
-    op127                  2, -1, 0, 0x1333, 0
-    op127                  3, -1, 0, 0x1333, 0
+    actor_move_to_part_127 1, -1, 0, 0x1333, 0
+    actor_move_to_part_127 2, -1, 0, 0x1333, 0
+    actor_move_to_part_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
@@ -1738,25 +1738,25 @@ L4CA8:
     ret_7
 L4F10:
     obj_create_128         0, 0x9EA, 0, 0x385, 0xE, 0, 0, 0, 0
-    op43                   0x81
+    sound_play_43          0x81
     wait_frames_11         0x5A
     exit_0
 L4F4C:
     obj_create_128         0, 0x9E8, 0, 0x321, 0xD, 0, 0, 0, 0
-    op43                   0x7A
+    sound_play_43          0x7A
     wait_frames_11         0x5A
     exit_0
 L4F88:
     obj_create_128         0, 0x9E9, 0, 0x321, 0xD, 0, 0, 0, 0
-    op43                   0x7B
+    sound_play_43          0x7B
     wait_frames_11         0x5A
     exit_0
 L4FC4:
     op182                  0, 1
     op84
     obj_create_59          0, 0x9E1, 0, v0, v1, 0xE, 0, 0, 0, 0
-    op43                   0x65
-    op44                   0x65
+    sound_play_43          0x65
+    sound_wait_44          0x65
     exit_0
 L5014:
     exit_0

@@ -56,6 +56,13 @@ Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at
 Most actor/sprite/camera ops are only known by number; their operand
 counts are right but their meaning is not yet identified.
 
+Tentative names from the handlers' behaviour and how scripts use them (operand meanings are partly guessed):
+`sound_play` (43: id; ids >= 10000 stop id-10000 instead) and `sound_wait` (44: id; rewinds the pc until the
+sound manager at `0x0208C3C0` reports it finished), `actor_spawn` (53: creates an actor at a position-table
+entry with x/y offsets and flag bits; `0x020AB25C`), `party_actors_place` (125: creates an actor for each of the
+five party slots that is occupied; `0x020A1F0C`) and `actor_move_to_part` (127: moves actor part a0 to where
+part a2 of group a4 is, at speed a3; `0x020AB5A8`, followed by `wait_actor_idle`).
+
 ## Editable script source (`data/scripts/NNNN.s`)
 
 Every script is also committed as assembler-style source, one file per `SCRIPT_DATA_ROM.PAK`

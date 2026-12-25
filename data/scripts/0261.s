@@ -183,8 +183,8 @@ L0C98:
     op161                  0
     op160                  0
     op167                  1, -1, 0x18, -8, 0
-    op53                   -1, 0, 9, 0x28F, 0, 2, 0xC, 2, 1, 0, 0
-    op53                   -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
+    actor_spawn_53         -1, 0, 9, 0x28F, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
     wait_frames_11         0x1E
     op81                   8, 0, 1
     op82                   8, 1
@@ -246,7 +246,7 @@ L0FF8:
     flag_goto_47           L107C, 0x7C, 1
     wait_frames_11         0x1E
     op81                   8, 2, 1
-    op43                   0x6A
+    sound_play_43          0x6A
     op82                   8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1

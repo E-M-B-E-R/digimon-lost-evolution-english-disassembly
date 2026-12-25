@@ -183,8 +183,8 @@ L0C98:
     op161                  0
     op160                  0
     op167                  1, -1, 0x18, -8, 0
-    op53                   -1, 0, 9, 0x2B8, 0, 2, 0xC, 2, 1, 0, 0
-    op53                   -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
+    actor_spawn_53         -1, 0, 9, 0x2B8, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
     actor_move_rel_76      8, 1, 0xC, -4, 0x1000, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x1E
@@ -211,7 +211,7 @@ L0E34:
     flag_goto_47           L0F28, 0x7A, 1
     wait_frames_11         0x1E
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2B9, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2B9, 0, 2, 0xC, 2, 1, 0, 0
     wait_frames_11         0x3C
     op178                  1, 8, 0x7FFF, 4, 0xA
     op179                  1, 8
@@ -227,7 +227,7 @@ L0F28:
     flag_goto_47           L1014, 0x7B, 1
     wait_frames_11         0x1E
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2B9, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2B9, 0, 2, 0xC, 2, 1, 0, 0
     wait_frames_11         0x3C
     op178                  1, 8, 0x7FFF, 4, 0xA
     op179                  1, 8

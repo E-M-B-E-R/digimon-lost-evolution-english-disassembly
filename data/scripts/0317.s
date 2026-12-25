@@ -10,26 +10,26 @@ L0020:
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    op43                   0x7F
+    sound_play_43          0x7F
     give_item_121          0x327, 1
     say_93                 0, 0, 0x9C1
-    op44                   0x7F
+    sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    op43                   0x7F
+    sound_play_43          0x7F
     give_item_121          0x328, 1
     say_93                 0, 0, 0x9C2
-    op44                   0x7F
+    sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    op43                   0x7F
+    sound_play_43          0x7F
     give_item_121          0x329, 1
     say_93                 0, 0, 0x9C3
-    op44                   0x7F
+    sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     actor_set_frame_79     v0, -1, -1, 0
@@ -53,13 +53,13 @@ L0224:
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    op43                   0x7F
+    sound_play_43          0x7F
     op172                  0
     op172                  1
     op172                  2
     op172                  3
     op172                  4
-    op44                   0x7F
+    sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     op173

@@ -40,13 +40,13 @@ L0100:
     op41                   1
 L0160:
     op13                   L0184, 0xFFF
-    op43                   1
-    op44                   1
+    sound_play_43          1
+    sound_wait_44          1
     branch2_2              L01C4
 L0184:
     touch_112              L01B4, 0, 0, 0x100, 0xC0
-    op43                   1
-    op44                   1
+    sound_play_43          1
+    sound_wait_44          1
     branch2_2              L01C4
 L01B4:
     wait_frames_11         0
@@ -61,13 +61,13 @@ L01C4:
     wait_fade_87           0
 L0224:
     op13                   L0248, 1
-    op43                   1
-    op44                   1
+    sound_play_43          1
+    sound_wait_44          1
     branch2_2              L0288
 L0248:
     touch_112              L0278, 0xA6, 0xA0, 0x100, 0xB6
-    op43                   1
-    op44                   1
+    sound_play_43          1
+    sound_wait_44          1
     branch2_2              L0288
 L0278:
     wait_frames_11         0

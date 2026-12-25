@@ -29,21 +29,21 @@ L011C:
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    op43                   0x7F
+    sound_play_43          0x7F
     give_item_121          0x2AE, 1
     say_93                 0, 0, 0xAC1
-    op44                   0x7F
+    sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    op43                   0x7F
+    sound_play_43          0x7F
     op172                  0
     op172                  1
     op172                  2
     op172                  3
     op172                  4
-    op44                   0x7F
+    sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     op173

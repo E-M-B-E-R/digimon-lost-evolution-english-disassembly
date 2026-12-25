@@ -183,8 +183,8 @@ L0C98:
     op161                  0
     op160                  0
     op167                  1, -1, 0x18, -8, 0
-    op53                   -1, 0, 9, 0x2AC, 0, 2, 0xC, 2, 1, 0, 0
-    op53                   -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
+    actor_spawn_53         -1, 0, 9, 0x2AC, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
     actor_move_rel_76      8, 1, 0x10, -8, 0x1000, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x1E
@@ -216,17 +216,17 @@ L0E90:
     flag_goto_47           L1054, 0x7A, 1
     actor_set_frame_79     9, 1, -1, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
+    actor_spawn_53         -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
     wait_frames_11         0x1E
     op83                   0xA, 1
     actor_set_frame_79     9, 1, -1, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
+    actor_spawn_53         -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
     wait_frames_11         0x1E
     op83                   0xA, 1
     actor_set_frame_79     9, 1, -1, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
+    actor_spawn_53         -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
     wait_frames_11         0x1E
     op83                   0xA, 1
     camera_look_at_74      8, 0, 0, 0x800, 1
@@ -243,17 +243,17 @@ L1054:
     flag_goto_47           L1210, 0x7B, 1
     actor_set_frame_79     9, 1, -1, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
+    actor_spawn_53         -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
     wait_frames_11         0x1E
     op83                   0xA, 1
     actor_set_frame_79     9, 1, -1, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
+    actor_spawn_53         -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
     wait_frames_11         0x1E
     op83                   0xA, 1
     actor_set_frame_79     9, 1, -1, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
+    actor_spawn_53         -1, 0, 0xA, 0x2AC, 2, 2, 2, 2, 1, 0, -64
     wait_frames_11         0x1E
     op83                   0xA, 1
     camera_look_at_74      8, 0, 0, 0x800, 1

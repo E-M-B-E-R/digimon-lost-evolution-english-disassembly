@@ -183,8 +183,8 @@ L0C98:
     op161                  0
     op160                  0
     op167                  1, -1, 0x18, -8, 0
-    op53                   -1, 0, 9, 0x2C5, 0, 2, 0xC, 2, 1, 0, 0
-    op53                   -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
+    actor_spawn_53         -1, 0, 9, 0x2C5, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
     actor_move_rel_76      8, 1, 0x10, -8, 0x1000, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x1E
@@ -200,13 +200,13 @@ L0C98:
     actor_move_rel_76      8, -1, 0x20, -16, 0x1333, 1
     wait_actor_idle_78     8, 1
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2C5, 0, 2, 2, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2C5, 0, 2, 2, 2, 1, 0, 0
     actor_move_rel_76      8, -1, -32, -16, 0x1333, 1
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, -1, -32, 0x10, 0x1333, 1
     wait_actor_idle_78     8, 1
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2C5, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2C5, 0, 2, 0xC, 2, 1, 0, 0
     actor_move_rel_76      8, 5, 0, 0x10, 0x1333, 1
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, -1, 0x18, -12, 0x1800, 1
@@ -225,7 +225,7 @@ L0F80:
     op27                   0
     flag_goto_47           L1078, 0x7A, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -8, 4
+    actor_spawn_53         -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -8, 4
     actor_move_rel_76      8, -1, -24, 0xC, 0x1000, 1
     wait_actor_idle_78     8, 1
     actor_set_pose_114     8, 3, 5, 1
@@ -240,7 +240,7 @@ L0F80:
 L1078:
     flag_goto_47           L1168, 0x7B, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -8, 4
+    actor_spawn_53         -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -8, 4
     actor_move_rel_76      8, -1, -24, 0xC, 0x1000, 1
     wait_actor_idle_78     8, 1
     actor_set_pose_114     8, 3, 5, 1
@@ -255,7 +255,7 @@ L1078:
 L1168:
     flag_goto_47           L1250, 0x7C, 1
     wait_frames_11         0x1E
-    op53                   -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -8, 4
+    actor_spawn_53         -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -8, 4
     actor_move_rel_76      8, -1, -24, 0xC, 0x1000, 1
     wait_actor_idle_78     8, 1
     actor_set_pose_114     8, 3, 5, 1

@@ -183,8 +183,8 @@ L0C98:
     op161                  0
     op160                  0
     op167                  1, -1, 0x18, -8, 0
-    op53                   -1, 0, 9, 0x2AD, 0, 2, 0xC, 2, 1, 0, 0
-    op53                   -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
+    actor_spawn_53         -1, 0, 9, 0x2AD, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
     actor_move_rel_76      8, 1, 0x10, -8, 0x1000, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x1E
@@ -218,7 +218,7 @@ L0EC0:
     flag_goto_47           L1138, 0x7A, 1
     wait_frames_11         0x1E
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2AE, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2AE, 0, 2, 0xC, 2, 1, 0, 0
     actor_move_rel_76      8, 7, 0, -16, 0xCCD, 1
     actor_move_rel_76      9, 7, 0, -16, 0xCCD, 1
     wait_actor_idle_78     9, 1
@@ -230,7 +230,7 @@ L0EC0:
     wait_actor_idle_78     9, 1
     wait_frames_11         0xA
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2AD, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2AD, 0, 2, 0xC, 2, 1, 0, 0
     camera_look_at_74      9, 0x10, -8, 0x800, 1
     actor_move_rel_76      8, 5, -12, -12, 0x2000, 1
     wait_actor_idle_78     8, 1
@@ -251,7 +251,7 @@ L1138:
     flag_goto_47           L13A8, 0x7B, 1
     wait_frames_11         0x1E
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2AE, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2AE, 0, 2, 0xC, 2, 1, 0, 0
     actor_move_rel_76      8, 7, 0, -16, 0xCCD, 1
     actor_move_rel_76      9, 7, 0, -16, 0xCCD, 1
     wait_actor_idle_78     9, 1
@@ -263,7 +263,7 @@ L1138:
     wait_actor_idle_78     9, 1
     wait_frames_11         0xA
     op83                   9, 1
-    op53                   -1, 0, 9, 0x2AD, 0, 2, 0xC, 2, 1, 0, 0
+    actor_spawn_53         -1, 0, 9, 0x2AD, 0, 2, 0xC, 2, 1, 0, 0
     camera_look_at_74      9, 0x10, -8, 0x800, 1
     actor_move_rel_76      8, 5, -12, -12, 0x2000, 1
     wait_actor_idle_78     8, 1
