@@ -27,8 +27,7 @@ The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array
 | 22 | Bits reward (`battle_calc_reward` sums unit+0x24) |
 | 24 | EXP reward (unit+0x20) |
 
-The other words are not understood yet. A second table of 953 records of 0x10 bytes at `0x021559B0`
-(`0x020AC8E4`) is read through another getter; it is probably the skill table.
+The other words are not understood yet. The table at `0x021559B0` is the item table (`docs/items.md`), not skills.
 
 ## Scripted battles (bosses and tamers)
 Fixed fights are set up by event scripts, not by `STAGE_DATA.PAK`. Before script op 96 (`encounter_start`) the

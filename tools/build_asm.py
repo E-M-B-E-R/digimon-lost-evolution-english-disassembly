@@ -29,6 +29,7 @@ import data_text  # noqa: E402
 import gifts  # noqa: E402
 import species_data  # noqa: E402
 import enemy_data  # noqa: E402
+import item_data  # noqa: E402
 import battles  # noqa: E402
 
 INSN = re.compile(r"^\s+(\S+)(?:\s+(.*?))?\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
@@ -137,6 +138,8 @@ def main(rom_path, out_path, asm_dir="asm"):
         changed.append("data/battles.txt")
     if enemy_data.apply(rom):
         changed.append("data/enemies.txt")
+    if item_data.apply(rom):
+        changed.append("data/items.txt")
     if species_data.apply(rom):
         changed.append("data/species.txt")
     rom.finish(out_path)
