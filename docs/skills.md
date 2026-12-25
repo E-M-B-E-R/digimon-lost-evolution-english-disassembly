@@ -15,7 +15,7 @@ Byte offsets read by the overlay 2 accessors (`asm/overlay9_0002/unknown/unknown
 | 1 | +2 | s16 | numeric, used through a table lookup (0x0223EC9C) |
 | 2 | +4 | s8 | numeric |
 | 3 | +6 | s8 | numeric |
-| 4 | +8 | s16 | numeric (an alternative value at +0xC is chosen by a flag argument) |
+| 4 | +8 | s16 | chance value, boot-verified on skill 1: 999 gave a critical hit with maximum damage (an alternative value at +0xC is chosen by a flag argument) |
 | 5 | +0xA | s8 | |
 | 6 | +0xC | s16 | |
 | 7 | +0xE | u16 | bit flags |
@@ -24,8 +24,8 @@ Byte offsets read by the overlay 2 accessors (`asm/overlay9_0002/unknown/unknown
 | 13 | +0x1A | s16 | name message id (969 + id) |
 | 14 | +0x1C | | description message id |
 
-Earlier boot tests used an alignment 10 bytes off, so they changed the record of skill id + 1 (Ice Blast) while
-the enemy was set to skill 1 (Frothy Spit). On that record: word 4 (30) at 999 made every enemy attack hit,
-word 1 (12) at 24 or 999 gave only 1 damage, and word 0 (9) at 999 had no visible effect. Why an enemy using
-skill 1 reacted to skill 2's record is not resolved yet; `build/test_skill1_w4.nds` (skill 1, word 4 = 999) is
-the test for that.
+Boot tests (enemy id 0 set to use skill 1, one word changed at a time):
+* skill 1 word 4 (3) = 999: the enemy's attack was a critical hit with maximum damage.
+* Earlier tests, done with an alignment 10 bytes off so they hit the skill 2 record (Ice Blast): word 4 (30) = 999
+  made every attack hit, word 1 (12) = 24 or 999 gave 1 damage, word 0 (9) = 999 had no visible effect.
+  It is unclear why an enemy set to skill 1 reacted to skill 2's record (the enemy may also use skill 2).
