@@ -29,6 +29,27 @@ The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array
 
 The other words are not understood yet. The table at `0x021559B0` is the item table (`docs/items.md`), not skills.
 
+## How the battle unit is built from a record (`Sub_0225309C`, overlay 2 `0x02253308`)
+Disassembled with capstone (the asm listing has this part as data). For an enemy slot the record is `r6`:
+
+| record offset | goes to | note |
+|---|---|---|
+| +0 (s16) | unit+0x28 | species id |
+| +2 low byte >> 1 | unit+0x6F; bit 0 -> unit+0x72 | flags |
+| +3 | unit+0x70 | level |
+| +4 (u32) | unit+0x34, +0x38 | HP |
+| +8, +0xA, +0xC (s16), +0xE (s8) | unit+0x90..0x9C | stats via `0x02023CB0` (attack, defense, speed, ...) |
+| +0xF | unit+0xA0 | via `0x02023CF8` |
+| +0x10, +0x11 | unit+0xAA, +0xAC | |
+| +0x12 + 2i (words 9-12) | unit+0x62 | |
+| +0x1A + 2i (words 13-16) | unit+0x40 + 2i | skill ids, used directly as skill table indexes |
+| +0x22 + 2i (words 17-20) | unit+0x50 + 2i | per-skill value (0x64 in the Numemon record) |
+| +0x2C | unit+0x24 | Bits reward |
+| +0x30 | unit+0x20 | EXP reward |
+
+If the first skill id is negative the unit gets default skill 0x206 (518). The species record is only used for
+other unit fields (+0x6A, +0xAE..+0xB1, ...), not for the skill list.
+
 ## Scripted battles (bosses and tamers)
 Fixed fights are set up by event scripts, not by `STAGE_DATA.PAK`. Before script op 96 (`encounter_start`) the
 script runs a few ops that fill the battle struct (`0x022328F0 + 0xC`):
