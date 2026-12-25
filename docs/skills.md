@@ -39,6 +39,10 @@ Effect types seen (type, sub-type -> value), from the names of the skills that u
 * Effect B on attacks (a rider on the damage): (3,1) / (4,1) / (5,1) with a negative value lower the target's
   attack / guard / speed by that percent; (7,0) 80-200; (8..11,0) 300-900 are status ailment style values
   (chance-like); (14,1) and (16,1) value 255 on the healing skills.
+* Boot-tested: effect B (3,1) on an enemy attack shows the attack-down graphic on the target, and the target's
+  "Offense has returned to normal" message appears at the start of its next turn. Setting +0x12=99, +0x13=7,
+  +0x14=99 or the sub-type to 9 did not lengthen it, so the duration is not stored in those bytes (probably fixed
+  in the battle code). The -90 value could therefore not be measured and stays unconfirmed.
 * Attack-skill effect A is (0,0) with the value as the damage power (boot-verified).
 
 Each skill has two effect slots. The battle action builder (`0x02257A04`, `0x02257B38`) loops i = 0, 1 and calls
