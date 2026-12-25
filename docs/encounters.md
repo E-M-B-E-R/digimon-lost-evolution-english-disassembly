@@ -34,7 +34,7 @@ stage table's first two header words **h0** and **h1** (`stage <id> <h0> <h1>` i
   table only choose which enemy appears; neither changes how often battles start.
 * The 50000 counter start value is the literal at `0x020AA084` (shared by every map).
 
-Not boot-tested yet: change h0/h1 of one stage in `data/encounters.txt`, `make build`, and count steps.
+Boot-tested: multiplying every stage's h0/h1 by 8 made battles about 8x more frequent while walking.
 
 ## Data layout
 See the header of `tools/encounters.py`.  Summary:
