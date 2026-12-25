@@ -26,11 +26,12 @@ The same pair appears at `0x02247E6C`/`0x02247E60` (a second bar-update function
 `unknown_02243A6C.s`, which also calls `bar_set` at `0x02247C5C`, `0x02247CEC`, `0x02247DE8`), and
 other 0.01 literals sit at `0x0223BE0C`, `0x02251248`, `0x02251748`. Other `bar_set` callers:
 `0x0223BD24`/`0x0223BD6C` (`battle_draw_hp_text_a`), `0x020B8E3C`, `0x02113698`.
-Boot test result: patching only `0x022427CC` did **not** change the bar speed. The bars are driven by
+Boot test results: patching only `0x022427CC` did **not** change the bar speed. The bars are driven by
 three updaters that each have their own copy of the literal: `0x02242634` (literal `0x022427CC`),
-`0x02247B9C` (literal `0x02247E6C`) and `0x0223BC4C` (literal `0x0223BE0C`). All three have to be
-changed (`build/test_effect2x_v2.nds`; result pending). The copies at `0x02251248`/`0x02251748` are
-not used by these.
+`0x02247B9C` (literal `0x02247E6C`) and `0x0223BC4C` (literal `0x0223BE0C`). All three must be
+changed together. A factor of 100.0 makes the bar jump instantly, 0.02 (2x) was too small to notice,
+and 0.1 (10x, `0x3DCCCCCD`) was confirmed visibly faster in a boot test. Use roughly 0.04-0.1 for
+a noticeable speed-up. The copies at `0x02251248`/`0x02251748` are not used by these.
 
 ## Sprite animation speed (attack / effect animations)
 
