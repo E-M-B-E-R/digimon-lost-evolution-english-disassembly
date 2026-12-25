@@ -65,6 +65,7 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 - `data/gifts.txt` (`tools/gifts.py export`): every `give_digimon`/`scan_rate_set` in the event
   scripts (starters, partners, farm friends) with its species and level operands.
 - `data/items.txt` (`tools/item_data.py export`): the 953 item records (name, price, ...; `docs/items.md`).
+- `data/skills.txt` (`tools/skill_data.py export`): the 650 skill records (`docs/skills.md`).
 - `data/enemies.txt` (`tools/enemy_data.py export`): the 582 enemy records (species, level, HP, stats,
   skills, Bits/EXP rewards) that wild enemy ids point to (`docs/enemies.md`).
 - `data/battles.txt` (`tools/battles.py export`): the 189 scripted boss/tamer battles (script op 101) and
