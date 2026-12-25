@@ -305,3 +305,8 @@
 02106688 msg_free_slot
 021066a8 msg_setup_pack5
 02106744 msg_free_slot
+020849ac obj_create
+02085648 obj_set_anim_speed
+02085c28 obj_tick_list
+02085c60 obj_tick
+02029110 nns_anim_tick

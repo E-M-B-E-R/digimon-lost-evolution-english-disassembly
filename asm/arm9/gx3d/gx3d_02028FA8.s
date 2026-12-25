@@ -128,9 +128,9 @@ Thunk_02029104::
 	bx       lr                       ; 0202910C 1eff2fe1
 
 
-Sub_02029110::
-; Uses multiply instructions
-; Contains a loop
+NnsAnimTick::
+; NNS cell animation tick: currentTime += frames * controller speed (+0x14);
+; advances through frames while currentTime >= frame duration (<< 12).
 ; arm at 0x02029110, 0x1B4 bytes
 ; calls: Thunk_0201C338, Sub_02028FB8
 ; called from 1 known site(s)
@@ -352,7 +352,7 @@ Sub_02029354::
 	str      r2, [r0, #4]             ; 020293A4 042080e5
 	str      r1, [r0, #0x10]          ; 020293A8 101080e5
 	bx       ip                       ; 020293AC 1cff2fe1
-	; func pointer -> Sub_02029110
+	; func pointer -> NnsAnimTick
 	.word    0x02029110          ; 020293B0
 
 
@@ -1520,12 +1520,12 @@ Sub_0202A06C::
 Sub_0202A084::
 ; General logic (not yet identified)
 ; arm at 0x0202A084, 0x20 bytes
-; calls: Sub_02029110, Sub_02029EBC
+; calls: NnsAnimTick, Sub_02029EBC
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0202A084 10402de9
 	mov      r4, r0                   ; 0202A088 0040a0e1
-	bl       Sub_02029110             ; 0202A08C 1ffcffeb
+	bl       NnsAnimTick              ; 0202A08C 1ffcffeb
 	cmp      r0, #0                   ; 0202A090 000050e3
 	popeq    {r4, pc}                 ; 0202A094 1080bd08
 	mov      r0, r4                   ; 0202A098 0400a0e1

@@ -73,3 +73,8 @@
 020AA060 Resets the encounter counter: when a handler is set, +0x210 = 50000 (0xC350), +0x214 = 0 (re-roll the step value) and +0x218 = 0.
 020A9FE8 Configures the field encounter zone from op 99: arg 0 clears it; otherwise stores the handler (+0x20C) and the stage table header words h0 (+0x204) and h1 (+0x208) when 0 <= h0 < h1, then resets the counter.
 020ABCC4 Finds the map object task for a slot and calls field_encounter_zone_set(handler, h0, h1) on its +0x44 object.  Called from script op 99 with the stage table's first two header words.
+020849ac Creates a sprite object (NNS cell animation). Sets the per-object animation tick obj+0xBC = 0x1000 (1.0 frame, 20.12) at 0x02084BAC.
+02085648 obj_set_anim_speed(handle, speed): obj+0xBC = speed (20.12 frames advanced per game frame); ignores speed <= 0. Only the field actor update calls it (0x1000 normally, 0x1800 when flag (state & 3) == 3).
+02085C28 Runs obj_tick for every object in one of the three object lists (0x022211D8, 0x022211E4, 0x022211F0).
+02085C60 Per-frame object update: unless obj+0x28 bit 0 is set, calls nns_anim_tick(obj+0x48, obj+0xBC).
+02029110 NNS cell animation tick: currentTime += frames * controller speed (+0x14); advances through frames while currentTime >= frame duration (<< 12).

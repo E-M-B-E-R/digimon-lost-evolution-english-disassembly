@@ -4951,7 +4951,8 @@ Sub_0208491C::
 
 
 ObjCreate::
-; General logic (not yet identified)
+; Creates a sprite object (NNS cell animation). Sets the per-object animation
+; tick obj+0xBC = 0x1000 (1.0 frame, 20.12) at 0x02084BAC.
 ; arm at 0x020849AC, 0x1B4 bytes
 ; calls: ObjSub_0208451C, ObjSub_02084468, ObjSub_02084B60, ObjSub_02084B64
 ; called from 37 known site(s)
@@ -6095,8 +6096,10 @@ Sub_020855E8::
 	pop      {r4, pc}                 ; 02085644 1080bde8
 
 
-Sub_02085648::
-; General logic (not yet identified)
+ObjSetAnimSpeed::
+; obj_set_anim_speed(handle, speed): obj+0xBC = speed (20.12 frames advanced
+; per game frame); ignores speed <= 0. Only the field actor update calls it
+; (0x1000 normally, 0x1800 when flag (state & 3) == 3).
 ; arm at 0x02085648, 0x2C bytes
 ; calls: ObjHandleLookup
 ; called from 0 known site(s)
@@ -6603,26 +6606,27 @@ Gx3d_02085900::
 Sub_02085BFC::
 ; General logic (not yet identified)
 ; arm at 0x02085BFC, 0x2C bytes
-; calls: Sub_02085C28
+; calls: ObjTickList
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02085BFC 08402de9
 	ldr      r0, [pc, #0x14]          ; 02085C00 14009fe5
-	bl       Sub_02085C28             ; 02085C04 070000eb
+	bl       ObjTickList              ; 02085C04 070000eb
 	ldr      r0, [pc, #0x10]          ; 02085C08 10009fe5
-	bl       Sub_02085C28             ; 02085C0C 050000eb
+	bl       ObjTickList              ; 02085C0C 050000eb
 	ldr      r0, [pc, #0xc]           ; 02085C10 0c009fe5
-	bl       Sub_02085C28             ; 02085C14 030000eb
+	bl       ObjTickList              ; 02085C14 030000eb
 	pop      {r3, pc}                 ; 02085C18 0880bde8
 	.word    0x022211D8          ; 02085C1C
 	.word    0x022211E4          ; 02085C20
 	.word    0x022211F0          ; 02085C24
 
 
-Sub_02085C28::
-; Contains a loop
+ObjTickList::
+; Runs obj_tick for every object in one of the three object lists (0x022211D8,
+; 0x022211E4, 0x022211F0).
 ; arm at 0x02085C28, 0x38 bytes
-; calls: Sub_02028040, Sub_02085C60
+; calls: Sub_02028040, ObjTick
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02085C28 38402de9
@@ -6633,7 +6637,7 @@ Sub_02085C28::
 	popeq    {r3, r4, r5, pc}         ; 02085C3C 3880bd08
 .loc_02085C40:
 	mov      r0, r4                   ; 02085C40 0400a0e1
-	bl       Sub_02085C60             ; 02085C44 050000eb
+	bl       ObjTick                  ; 02085C44 050000eb
 	mov      r0, r5                   ; 02085C48 0500a0e1
 	mov      r1, r4                   ; 02085C4C 0410a0e1
 	bl       Sub_02028040             ; 02085C50 fa88feeb
@@ -6642,8 +6646,9 @@ Sub_02085C28::
 	pop      {r3, r4, r5, pc}         ; 02085C5C 3880bde8
 
 
-Sub_02085C60::
-; General logic (not yet identified)
+ObjTick::
+; Per-frame object update: unless obj+0x28 bit 0 is set, calls
+; nns_anim_tick(obj+0x48, obj+0xBC).
 ; arm at 0x02085C60, 0xAC bytes
 ; calls: Sub_0202A084, Sub_020292E0, Sub_02085D0C
 ; called from 1 known site(s)
