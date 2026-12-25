@@ -11,7 +11,7 @@ applies edits.
 | 6-7 | message ids (2k, 2k+1) |
 | 8 | name message id (always 969 + skill id) |
 | 9 | description message id |
-| 10-14 | gameplay numbers (probably cost, power, accuracy/priority, ...; for Frothy Spit 9, 12, 4, 0, 30) |
-
-Words 10, 11 and 14 are being boot-tested with `build/test_skill_w*.nds` (Frothy Spit with one word set to 999).
-Until then the names above are guesses.
+| 10 | probably the user's cost (999 on an enemy's skill had no visible effect) |
+| 11 | damage-related, effect unclear: 999 made Frothy Spit deal only 1 damage (may be a clamp or overflow; originally 12) |
+| 12-13 | not tested (Frothy Spit: 4, 0) |
+| 14 | accuracy (verified: 999 made every enemy attack hit; originally 30) |
