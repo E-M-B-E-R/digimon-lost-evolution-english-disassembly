@@ -24,9 +24,44 @@ every record with its name; `make build` applies edits.
 
 Starting inventory (new game) is not located; item add goes through `InventoryAddItem` (`0x020AD428`), whose callers are mostly UI/shop/quest code.
 
-Effect tables (pointer = base + index * record size, selected by the category in word 0): category 0 `0x021246C4`,
-1 `0x02124C18`, 2 `0x0212500C`, 3 `0x02125400`, 4 `0x02125928`, 5 `0x02126BE8`, 6 `0x02124478` (see
-`0x020ACC4C` for the sizes). The overlay 2 accessors (`0x0223EE1C`-`0x0223EEE8`) read fields at +0, +2, +4, +6 and
-+8 of that effect record (flag bits and small numbers); they are not decoded yet.
+## Effect records
+
+`data/item_effects.txt` (`tools/item_effect_data.py`) lists the per-category effect tables (953 records in total,
+one per item). Item word 6 is the index into the table of its category (`0x020ACC0C` builds the pointers):
+
+| cat | kind | table | record | count |
+|---|---|---|---|---|
+| 0 | consumables | `0x02124478` | 10 bytes (5 words) | 24 |
+| 1 | weapons | `0x02126BE8` | 34 bytes (17 words) | 132 |
+| 2 | armor / accessories | `0x02125928` | 34 bytes | 70 |
+| 3 | farm goods | `0x02125400` | 22 bytes (11 words) | 60 |
+| 4 | digimon items | `0x0212500C` | 4 bytes | 253 |
+| 5 | digimon links | `0x02124C18` | 4 bytes | 253 |
+| 6 | key items | `0x021246C4` | 4 bytes | 161 |
+
+(An earlier version of this file had the table addresses shifted by one category; the counts and the boot code
+at `0x020ACC4C` confirm the mapping above.)
+
+Consumables (cat 0), read by the overlay 2 accessors `0x0223EE1C`-`0x0223EEE8` and the item-use code at
+`0x02257F2C`:
+
+| word | offset | meaning |
+|---|---|---|
+| 0 | +0 | low byte read by `0x0223EE98` (class 0-4); high byte 1-3, unknown |
+| 1 | +2 | effect/animation id passed to the battle command queue (`0x0223EEE8`) |
+| 2 | +4 | effect kind (`0x0223EE84`): 1 = restore HP, 2 = restore MP, 9 = special (revive-like), 3-8 stat boosts, 10-11 EXP; the item-use code branches on 1, 2 and 9 |
+| 3 | +6 | bit 0 = value is a percentage of the maximum (`0x0223EEAC`), bits 1-15 = amount / 2 (`0x0223EECC`). `EXP8000` has 0x3E80 and gives 8000 |
+| 4 | +8 | target mask, same layout as skill flags: bits 11-15 are a 5-bit mask (`0x0223EE1C`); 0x2100 = one target, 0xF910 = all |
+
+Weapons and armor (cat 1/2): the words after the first two are stat bonuses. Word 2 is attack on weapons
+(Novice Dagger 20, Master Dagger 250) and word 3 is defense on guards (Novice Guard 20, Master Guard 250); word 1
+is 0x01FF (none) or a skill id (0x0123 on One-Shot Claws). The remaining words hold extra bonuses (words 4, 5, 7,
+9, 10, 12) that are not labelled yet.
+
+Farm goods (cat 3): words 0-1 are small ids, word 2 looks like a pair of bytes (0x41, 0x64), 4-8 are numeric
+(growth/size/capacity) and 10 is an id (0x1F41...). Not decoded.
+
+Cat 4 words: 0 is 0/1 and 1 is 0xFFFF or a text id (0x0B30..). Cat 5 word 0 is the item id of the matching cat 4
+item (cat 5 item 539 + i points at item 286 + i). Cat 6 word 0 is a message id (0x09EC = 2540...).
 
 An earlier note guessed this was the skill table; the skill table is `docs/skills.md`.
