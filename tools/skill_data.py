@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Editable skill table (650 x 0x1E-byte records at 0x0212D9CA in ARM9).
+"""Editable skill table (650 x 0x1E-byte records at 0x0212D9C0 in ARM9).
 
-Skill ids are the ones in enemy records (data/enemies.txt words 13-16) and species stats.  The name
-message id of record k is 969 + k.
+Skill ids are the ones in enemy records (data/enemies.txt words 13-16) and species stats.  The record
+pointer table (0x02153850, filled by 0x020ACA00 as 0x0212D9C0 + 30 * id) shows the real record start, so
+the numeric fields come BEFORE the name.  Word 13 is the name message id (969 + id).
 
   skill_data.py export [extracted_dir] [out.txt]    -> data/skills.txt
   skill_data.py apply  <rom.nds> <out.nds> [txt]
 
-One line per record:
-  <skill id> <15 u16 words>   # name
-Words 6-7 = message ids (use text), word 8 = name message id, word 9 = description message id (all
-unchanged by hand normally); words 10-14 are the gameplay numbers (power/cost/etc, see docs/skills.md).
-Words 0-5 are hex, 6-14 decimal.
+One line per record:  <skill id> <15 u16 words>   # name
+Fields: see docs/skills.md (byte offsets used by the battle code: +2 s16, +4 s8, +6/+7 s8, +8 s16,
++0xA/+0xB s8, +0xC s16, +0xE flags u16, +0x11..+0x14 u8, +0x1A name msg, +0x1C description msg).
 """
 import os
 import struct
@@ -24,10 +23,10 @@ import species_table  # noqa: E402
 import tables  # noqa: E402
 
 DEFAULT_TXT = os.path.join(ROOT, "data", "skills.txt")
-BASE, TABLE, REC_SIZE = species_table.BASE, 0x0212D9CA, 0x1E
+BASE, TABLE, REC_SIZE = species_table.BASE, 0x0212D9C0, 0x1E
 WORDS = REC_SIZE // 2
 RECORDS = 650
-DEC = tuple(range(6, 15))
+DEC = (0, 1, 2, 3, 4, 11, 12, 13, 14)
 
 
 def fmt(rec, w):
@@ -38,11 +37,11 @@ def fmt(rec, w):
 def export(ex, out):
     arm9 = open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb").read()
     names = tables._names(ex)
-    L = ["# Skill records (ARM9 0x0212D9CA, 0x1E bytes each).  <skill id> <15 u16 words>  # name",
+    L = ["# Skill records (ARM9 0x0212D9C0, 0x1E bytes each).  <skill id> <15 u16 words>  # name",
          "# Edit, then `make build`.  See tools/skill_data.py and docs/skills.md."]
     for rec in range(RECORDS):
         w = struct.unpack_from("<%dH" % WORDS, arm9, TABLE + rec * REC_SIZE - BASE)
-        name = names[w[8]] if w[8] < len(names) else "?"
+        name = names[w[13]] if w[13] < len(names) else "?"
         L.append("%s  # %s" % (fmt(rec, w), name))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write("\n".join(L) + "\n")
