@@ -8,8 +8,9 @@ Read through the getter at 0x020AC8E4.  Item ids are the ids used by drop rows, 
 
 One line per record:
   <item id> <8 u16 words>   # name
-Known fields (see docs/items.md): word 0 = category (0x300..0x306), word 1 = sub-type/rank (0-6),
-word 2 = name message id, word 3 = description message id, word 4 = price (Bits), word 6 = icon/sort index.
+Known fields (see docs/items.md): word 0 low byte = category (0-6), word 1 = sub-type/rank (0-6),
+word 2 = name message id, word 3 = description message id, word 4 = looks like a price (unconfirmed),
+word 6 = index into the category's effect table.
 Words 0-1 and 5, 7 are hex/unverified; the rest are decimal.
 """
 import os
