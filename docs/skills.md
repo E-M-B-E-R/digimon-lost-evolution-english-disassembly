@@ -12,14 +12,14 @@ Byte offsets read by the overlay 2 accessors (`asm/overlay9_0002/unknown/unknown
 | word | offset | read as | meaning (confidence) |
 |---|---|---|---|
 | 0 | +0 | u16 | no accessor reads it. 2-80 on normal skills, 99 on boss/placeholder skills (484-503, 612+). Unknown (maybe learn level) |
-| 1 | +2 | s16 | MP cost (high): `0x0223EC9C` subtracts a unit-stat percentage from it and the result is compared with the unit's current resource |
+| 1 | +2 | s16 | MP cost (boot-verified: the enemy AI at `0x02257248` picks the cheapest affordable attack skill, so a Numemon with skills 1-4 only used Frothy Spit, cost 1): `0x0223EC9C` subtracts a unit-stat percentage from it and the result is compared with the unit's current MP (enemies have 9999) |
 | 2 | +4 (s8), +5 | | +4 = element/attack type 0-5 (0 wind-like, 1 dark, 2 neutral/steel, 3 fire, 4 water/ice, 5 thunder/light, from skill names; medium). +5 = kind: 0 attack, 1 buff/support, 2 recovery (from names; medium) |
 | 3 | +6, +7 | s8, s8 | effect A: type, sub-type |
 | 4 | +8 | s16 | effect A value (boot-verified on skill 1: 999 gave maximum damage) |
 | 5 | +0xA, +0xB | s8, s8 | effect B: type, sub-type (type 255 = none) |
 | 6 | +0xC | s16 | effect B value |
 | 7 | +0xE | u16 | flags, see below |
-| 8 | +0x10, +0x11 | u8, u8 | +0x11 is a 95-130 (255 = heals) scale read by `0x022510A8` through `0x0223ED28`; accuracy-like (unconfirmed). +0x10 is 0 or 2, unknown |
+| 8 | +0x10, +0x11 | u8, u8 | +0x11 is accuracy in percent (95-130, 255 = heals; boot-verified: Ice Blast with 0 always missed, Frothy Spit at 95 missed now and then), read by `0x022510A8` through `0x0223ED28`. +0x10 is 0 or 2, unknown |
 | 9 | +0x12, +0x13 | u8, u8 | +0x12 is 0/5/8/9/10, +0x13 is 0-7. Accessors `0x0223EDA0` / `0x0223ED68` exist but have no direct callers. Unknown |
 | 10 | +0x14 | u8 | 0 except 6 skills (20-50, boss moves). Accessor `0x0223ED84`, no direct callers |
 | 11-12 | +0x16.. | | message ids (use text) |
