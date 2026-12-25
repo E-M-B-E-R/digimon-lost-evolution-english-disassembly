@@ -176,7 +176,7 @@
 020a17dc script_op_116_spawn_task
 020a1b20 script_op_117
 020a1b30 script_op_120_spawn_task
-020a1e0c script_op_121_say_b
+020a1e0c script_op_121_give_item
 020a1e54 script_op_122
 020a1e74 script_op_123
 020a1e94 script_op_124

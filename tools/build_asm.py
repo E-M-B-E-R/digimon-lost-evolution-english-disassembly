@@ -27,6 +27,7 @@ import keystone as ks  # noqa: E402
 from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
+import item_gifts  # noqa: E402
 import species_data  # noqa: E402
 import enemy_data  # noqa: E402
 import item_data  # noqa: E402
@@ -140,6 +141,8 @@ def main(rom_path, out_path, asm_dir="asm"):
         changed.append("data/encounters.txt")
     if gifts.apply(rom):
         changed.append("data/gifts.txt")
+    if item_gifts.apply(rom):
+        changed.append("data/item_gifts.txt")
     if battles.apply(rom):
         changed.append("data/battles.txt")
     if enemy_data.apply(rom):

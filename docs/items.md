@@ -22,7 +22,11 @@ every record with its name; `make build` applies edits.
 
 `data/quests.txt` (`tools/quest_data.py`) covers `SUBQUEST.PAK` entry 0: 52 records of 0x108 bytes. Script op 172 (handler `0x020A2A18`) hands out the reward when a quest is turned in. Fields: three item ids (s16 at +0x1C/+0x1E/+0x20, -1 = empty) with counts (+0x22/+0x24/+0x26), u32 Bits at +0x28, and a u32 at +0x2C (1500-2500, probably EXP, unconfirmed). Other bytes are preserved. This is how most "Obtained ..." pickups work.
 
-Starting inventory (new game) is not located; item add goes through `InventoryAddItem` (`0x020AD428`), whose callers are mostly UI/shop/quest code.
+### Item gifts and the starting inventory
+
+Script op 121 (`script_op_121_give_item`, `0x020A1E0C`, operands item id, count) hands out an item: category 4 items go through `0x020AD52C`, everything else through `InventoryAddItem` (`0x020AD428`), then the "Obtained" popup runs. It used to be mislabelled `say_b`. `data/item_gifts.txt` (`tools/item_gifts.py export`) lists the 596 sites with constant operands (the rest use script variables); edit item/count and `make build`. Scripts 4 and 5 hold most of them (they look like debug item rooms).
+
+There is no starting-inventory table: new-game init (`0x020ACD34`) zero-fills the whole save block (including the inventory at save+0x2AF0), so the game starts with an empty bag and every starting item comes from a `give_item` in the opening scripts (`data/item_gifts.txt`).
 
 ## Effect records
 

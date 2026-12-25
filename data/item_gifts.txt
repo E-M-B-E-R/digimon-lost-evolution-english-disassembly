@@ -1,0 +1,598 @@
+# Items handed out by event scripts (op 121).  <script> <offset> give_item <item id> <count>
+# Edit the item/count, then `make build`.  Item ids: data/items.txt.  See docs/items.md.
+2 0x200 give_item 18 10  # Gate Disk
+2 0x734 give_item 893 1  # Loop Swamp Key
+2 0x750 give_item 20 60  # Leftover Plate
+2 0x7A0 give_item 20 60  # Leftover Plate
+4 0x424 give_item 884 1  # Mega Laser
+4 0x430 give_item 887 1  # Putty
+4 0x43C give_item 889 1  # File
+4 0x448 give_item 890 1  # Cleaner
+4 0xD48 give_item 230 1  # Tarot Cards
+4 0xD54 give_item 244 1  # Fiery Road
+4 0xD60 give_item 245 1  # Flaming Wheel
+4 0xD6C give_item 249 1  # Circus Tent
+4 0xD78 give_item 261 1  # Large Waterfall
+4 0xD84 give_item 253 1  # Mysterious Jar
+4 0x144C give_item 542 1  # Greymon
+4 0x14A8 give_item 884 1  # Mega Laser
+4 0x14B4 give_item 887 1  # Putty
+4 0x14C0 give_item 889 1  # File
+4 0x14CC give_item 890 1  # Cleaner
+4 0x1550 give_item 884 1  # Mega Laser
+4 0x155C give_item 887 1  # Putty
+4 0x1568 give_item 889 1  # File
+4 0x1574 give_item 890 1  # Cleaner
+4 0x1600 give_item 884 1  # Mega Laser
+4 0x160C give_item 887 1  # Putty
+4 0x1618 give_item 889 1  # File
+4 0x1624 give_item 890 1  # Cleaner
+4 0x16C0 give_item 884 1  # Mega Laser
+4 0x16CC give_item 887 1  # Putty
+4 0x16D8 give_item 889 1  # File
+4 0x16E4 give_item 890 1  # Cleaner
+4 0x1790 give_item 884 1  # Mega Laser
+4 0x179C give_item 887 1  # Putty
+4 0x17A8 give_item 889 1  # File
+4 0x17B4 give_item 890 1  # Cleaner
+4 0x1868 give_item 884 1  # Mega Laser
+4 0x1874 give_item 887 1  # Putty
+4 0x1880 give_item 889 1  # File
+4 0x188C give_item 890 1  # Cleaner
+4 0x18D0 give_item 290 100  # Devimon
+4 0x196C give_item 884 1  # Mega Laser
+4 0x1978 give_item 887 1  # Putty
+4 0x1984 give_item 889 1  # File
+4 0x1990 give_item 890 1  # Cleaner
+4 0x19D4 give_item 290 100  # Devimon
+4 0x1A78 give_item 884 1  # Mega Laser
+4 0x1A84 give_item 887 1  # Putty
+4 0x1A90 give_item 889 1  # File
+4 0x1A9C give_item 890 1  # Cleaner
+4 0x1AE0 give_item 290 100  # Devimon
+4 0x1B84 give_item 884 1  # Mega Laser
+4 0x1B90 give_item 887 1  # Putty
+4 0x1B9C give_item 889 1  # File
+4 0x1BA8 give_item 890 1  # Cleaner
+4 0x1BEC give_item 290 100  # Devimon
+4 0x1C98 give_item 884 1  # Mega Laser
+4 0x1CA4 give_item 887 1  # Putty
+4 0x1CB0 give_item 889 1  # File
+4 0x1CBC give_item 890 1  # Cleaner
+4 0x1D00 give_item 290 100  # Devimon
+4 0x1DAC give_item 884 1  # Mega Laser
+4 0x1DB8 give_item 887 1  # Putty
+4 0x1DC4 give_item 889 1  # File
+4 0x1DD0 give_item 890 1  # Cleaner
+4 0x1EC4 give_item 884 1  # Mega Laser
+4 0x1ED0 give_item 887 1  # Putty
+4 0x1EDC give_item 889 1  # File
+4 0x1EE8 give_item 890 1  # Cleaner
+4 0x1FE4 give_item 884 1  # Mega Laser
+4 0x1FF0 give_item 887 1  # Putty
+4 0x1FFC give_item 889 1  # File
+4 0x2008 give_item 890 1  # Cleaner
+4 0x2114 give_item 884 1  # Mega Laser
+4 0x2120 give_item 887 1  # Putty
+4 0x212C give_item 889 1  # File
+4 0x2138 give_item 890 1  # Cleaner
+4 0x224C give_item 884 1  # Mega Laser
+4 0x2258 give_item 887 1  # Putty
+4 0x2264 give_item 889 1  # File
+4 0x2270 give_item 890 1  # Cleaner
+4 0x2384 give_item 884 1  # Mega Laser
+4 0x2390 give_item 887 1  # Putty
+4 0x239C give_item 889 1  # File
+4 0x23A8 give_item 890 1  # Cleaner
+4 0x24D4 give_item 884 1  # Mega Laser
+4 0x24E0 give_item 887 1  # Putty
+4 0x24EC give_item 889 1  # File
+4 0x24F8 give_item 890 1  # Cleaner
+4 0x2614 give_item 884 1  # Mega Laser
+4 0x2620 give_item 887 1  # Putty
+4 0x262C give_item 889 1  # File
+4 0x2638 give_item 890 1  # Cleaner
+4 0x2824 give_item 884 1  # Mega Laser
+4 0x2830 give_item 887 1  # Putty
+4 0x283C give_item 889 1  # File
+4 0x2848 give_item 890 1  # Cleaner
+4 0x32E4 give_item 884 1  # Mega Laser
+4 0x32F0 give_item 887 1  # Putty
+4 0x32FC give_item 889 1  # File
+4 0x3308 give_item 890 1  # Cleaner
+4 0x6754 give_item 884 1  # Mega Laser
+4 0x6760 give_item 887 1  # Putty
+4 0x676C give_item 889 1  # File
+4 0x6778 give_item 890 1  # Cleaner
+4 0x6E94 give_item 884 1  # Mega Laser
+4 0x6EA0 give_item 887 1  # Putty
+4 0x6EAC give_item 889 1  # File
+4 0x6EB8 give_item 890 1  # Cleaner
+4 0x785C give_item 863 1  # Digivice
+4 0x7AF8 give_item 226 1  # Scales
+4 0x7B04 give_item 0 2  # Bandage
+4 0x7B10 give_item 1 2  # Bandage ¿
+4 0x7B1C give_item 5 3  # Ether
+4 0x7B38 give_item 863 1  # Digivice
+4 0x7B44 give_item 864 1  # Crash Site Address
+4 0x7B50 give_item 892 1  # Login Mountain Key
+4 0x7B6C give_item 865 1  # Black Box
+4 0x7B78 give_item 930 1  # Chip Forest Address
+4 0x7B84 give_item 931 1  # Label Forest Address
+4 0x7B90 give_item 918 1  # Login Mountain Card
+4 0x7BA4 give_item 549 1  # Leomon
+4 0x7BB0 give_item 554 1  # ExVeemon
+4 0x7BBC give_item 289 100  # Greymon
+4 0x7BC8 give_item 290 20  # Devimon
+4 0x7BD4 give_item 884 1  # Mega Laser
+4 0x7BE0 give_item 887 1  # Putty
+4 0x7BEC give_item 889 1  # File
+4 0x7BF8 give_item 890 1  # Cleaner
+4 0x7FB4 give_item 226 1  # Scales
+4 0x7FC0 give_item 0 2  # Bandage
+4 0x7FCC give_item 1 2  # Bandage ¿
+4 0x7FD8 give_item 5 3  # Ether
+4 0x7FE4 give_item 0 2  # Bandage
+4 0x7FF0 give_item 2 2  # Medicine
+4 0x7FFC give_item 6 2  # Ether ¿
+4 0x8008 give_item 10 2  # Full Restore
+4 0x8014 give_item 21 1  # EXP500
+4 0x8020 give_item 24 1  # Novice Dagger
+4 0x802C give_item 25 1  # Veteran Dagger
+4 0x8038 give_item 157 1  # Veteran Guard
+4 0x8044 give_item 550 1  # Gatomon
+4 0x8060 give_item 863 1  # Digivice
+4 0x806C give_item 864 1  # Crash Site Address
+4 0x8078 give_item 892 1  # Login Mountain Key
+4 0x8094 give_item 895 1  # Palette Amazon Key
+4 0x80B0 give_item 865 1  # Black Box
+4 0x80BC give_item 930 1  # Chip Forest Address
+4 0x80C8 give_item 931 1  # Label Forest Address
+4 0x80D4 give_item 918 1  # Login Mountain Card
+4 0x80E8 give_item 549 1  # Leomon
+4 0x80F4 give_item 554 1  # ExVeemon
+4 0x8100 give_item 919 1  # Register Jungle Card
+4 0x811C give_item 896 1  # Tamer Town Key
+4 0x8130 give_item 932 1  # Task Canyon North Address
+4 0x813C give_item 920 1  # Limit Valley Card
+4 0x8158 give_item 898 1  # Limit Valley Key
+4 0x8174 give_item 289 100  # Greymon
+4 0x8180 give_item 290 20  # Devimon
+4 0x818C give_item 884 1  # Mega Laser
+4 0x8198 give_item 887 1  # Putty
+4 0x81A4 give_item 889 1  # File
+4 0x81B0 give_item 890 1  # Cleaner
+4 0x87A4 give_item 226 1  # Scales
+4 0x87B0 give_item 0 2  # Bandage
+4 0x87BC give_item 1 2  # Bandage ¿
+4 0x87C8 give_item 5 3  # Ether
+4 0x87D4 give_item 0 2  # Bandage
+4 0x87E0 give_item 2 2  # Medicine
+4 0x87EC give_item 6 2  # Ether ¿
+4 0x87F8 give_item 10 2  # Full Restore
+4 0x8804 give_item 21 1  # EXP500
+4 0x8810 give_item 24 1  # Novice Dagger
+4 0x881C give_item 25 1  # Veteran Dagger
+4 0x8828 give_item 157 1  # Veteran Guard
+4 0x8834 give_item 550 1  # Gatomon
+4 0x8840 give_item 3 3  # Medicine ¿
+4 0x884C give_item 8 3  # MP-Boost ¿
+4 0x8858 give_item 10 2  # Full Restore
+4 0x8864 give_item 17 2  # Revive
+4 0x8870 give_item 230 1  # Tarot Cards
+4 0x887C give_item 263 1  # Highjump
+4 0x8888 give_item 617 1  # ExTyranomon
+4 0x8894 give_item 884 1  # Mega Laser
+4 0x88A0 give_item 887 1  # Putty
+4 0x88AC give_item 889 1  # File
+4 0x88B8 give_item 890 1  # Cleaner
+4 0x88D4 give_item 863 1  # Digivice
+4 0x88E0 give_item 864 1  # Crash Site Address
+4 0x88EC give_item 892 1  # Login Mountain Key
+4 0x8908 give_item 895 1  # Palette Amazon Key
+4 0x8924 give_item 865 1  # Black Box
+4 0x8930 give_item 930 1  # Chip Forest Address
+4 0x893C give_item 931 1  # Label Forest Address
+4 0x8948 give_item 918 1  # Login Mountain Card
+4 0x895C give_item 549 1  # Leomon
+4 0x8968 give_item 554 1  # ExVeemon
+4 0x8974 give_item 919 1  # Register Jungle Card
+4 0x8990 give_item 896 1  # Tamer Town Key
+4 0x89A4 give_item 932 1  # Task Canyon North Address
+4 0x89B0 give_item 920 1  # Limit Valley Card
+4 0x89CC give_item 898 1  # Limit Valley Key
+4 0x89E8 give_item 922 1  # Thriller Ruins Card
+4 0x8A04 give_item 866 1  # Ebe-Soda
+4 0x8A10 give_item 867 1  # Ginseng
+4 0x8A1C give_item 926 1  # East City Address
+4 0x8A28 give_item 928 1  # West City Address
+4 0x8A34 give_item 929 1  # North City Address
+4 0x8A40 give_item 933 1  # Graphics Board Central Address
+4 0x8A4C give_item 934 1  # Risk Factory Address
+4 0x8A58 give_item 289 100  # Greymon
+4 0x8A64 give_item 290 20  # Devimon
+4 0x90B4 give_item 226 1  # Scales
+4 0x90C0 give_item 0 2  # Bandage
+4 0x90CC give_item 1 2  # Bandage ¿
+4 0x90D8 give_item 5 3  # Ether
+4 0x90E4 give_item 0 2  # Bandage
+4 0x90F0 give_item 2 2  # Medicine
+4 0x90FC give_item 6 2  # Ether ¿
+4 0x9108 give_item 10 2  # Full Restore
+4 0x9114 give_item 21 1  # EXP500
+4 0x9120 give_item 24 1  # Novice Dagger
+4 0x912C give_item 25 1  # Veteran Dagger
+4 0x9138 give_item 157 1  # Veteran Guard
+4 0x9144 give_item 550 1  # Gatomon
+4 0x9150 give_item 3 3  # Medicine ¿
+4 0x915C give_item 8 3  # MP-Boost ¿
+4 0x9168 give_item 10 2  # Full Restore
+4 0x9174 give_item 17 2  # Revive
+4 0x9180 give_item 230 1  # Tarot Cards
+4 0x918C give_item 263 1  # Highjump
+4 0x9198 give_item 617 1  # ExTyranomon
+4 0x91B4 give_item 863 1  # Digivice
+4 0x91C0 give_item 864 1  # Crash Site Address
+4 0x91CC give_item 892 1  # Login Mountain Key
+4 0x91E8 give_item 895 1  # Palette Amazon Key
+4 0x9204 give_item 865 1  # Black Box
+4 0x9210 give_item 930 1  # Chip Forest Address
+4 0x921C give_item 931 1  # Label Forest Address
+4 0x9228 give_item 918 1  # Login Mountain Card
+4 0x923C give_item 549 1  # Leomon
+4 0x9248 give_item 554 1  # ExVeemon
+4 0x9254 give_item 919 1  # Register Jungle Card
+4 0x9270 give_item 896 1  # Tamer Town Key
+4 0x9284 give_item 932 1  # Task Canyon North Address
+4 0x9290 give_item 920 1  # Limit Valley Card
+4 0x92AC give_item 898 1  # Limit Valley Key
+4 0x92C8 give_item 922 1  # Thriller Ruins Card
+4 0x92E4 give_item 866 1  # Ebe-Soda
+4 0x92F0 give_item 867 1  # Ginseng
+4 0x92FC give_item 926 1  # East City Address
+4 0x9308 give_item 928 1  # West City Address
+4 0x9314 give_item 929 1  # North City Address
+4 0x9320 give_item 933 1  # Graphics Board Central Address
+4 0x932C give_item 934 1  # Risk Factory Address
+4 0x9338 give_item 924 1  # Risk Factory Card
+4 0x9354 give_item 868 1  # cigiBase Address
+4 0x9360 give_item 289 100  # Greymon
+4 0x936C give_item 290 20  # Devimon
+4 0x9378 give_item 884 1  # Mega Laser
+4 0x9384 give_item 887 1  # Putty
+4 0x9390 give_item 889 1  # File
+4 0x939C give_item 890 1  # Cleaner
+5 0x444 give_item 230 1  # Tarot Cards
+5 0x450 give_item 244 1  # Fiery Road
+5 0x45C give_item 245 1  # Flaming Wheel
+5 0x468 give_item 249 1  # Circus Tent
+5 0x474 give_item 261 1  # Large Waterfall
+5 0x480 give_item 253 1  # Mysterious Jar
+5 0x90C give_item 226 1  # Scales
+5 0x918 give_item 0 2  # Bandage
+5 0x924 give_item 1 2  # Bandage ¿
+5 0x930 give_item 5 3  # Ether
+5 0x93C give_item 0 2  # Bandage
+5 0x948 give_item 2 2  # Medicine
+5 0x954 give_item 6 2  # Ether ¿
+5 0x960 give_item 10 2  # Full Restore
+5 0x96C give_item 21 1  # EXP500
+5 0x978 give_item 24 1  # Novice Dagger
+5 0x984 give_item 25 1  # Veteran Dagger
+5 0x990 give_item 157 1  # Veteran Guard
+5 0x99C give_item 550 1  # Gatomon
+5 0x9A8 give_item 3 3  # Medicine ¿
+5 0x9B4 give_item 8 3  # MP-Boost ¿
+5 0x9C0 give_item 10 2  # Full Restore
+5 0x9CC give_item 17 2  # Revive
+5 0x9D8 give_item 230 1  # Tarot Cards
+5 0x9E4 give_item 263 1  # Highjump
+5 0x9F0 give_item 617 1  # ExTyranomon
+5 0xA0C give_item 863 1  # Digivice
+5 0xA18 give_item 864 1  # Crash Site Address
+5 0xA24 give_item 892 1  # Login Mountain Key
+5 0xA40 give_item 895 1  # Palette Amazon Key
+5 0xA5C give_item 865 1  # Black Box
+5 0xA68 give_item 930 1  # Chip Forest Address
+5 0xA74 give_item 931 1  # Label Forest Address
+5 0xA80 give_item 918 1  # Login Mountain Card
+5 0xA94 give_item 549 1  # Leomon
+5 0xAA0 give_item 554 1  # ExVeemon
+5 0xAAC give_item 919 1  # Register Jungle Card
+5 0xAC8 give_item 896 1  # Tamer Town Key
+5 0xADC give_item 932 1  # Task Canyon North Address
+5 0xAE8 give_item 920 1  # Limit Valley Card
+5 0xB04 give_item 898 1  # Limit Valley Key
+5 0xB20 give_item 922 1  # Thriller Ruins Card
+5 0xB3C give_item 866 1  # Ebe-Soda
+5 0xB48 give_item 867 1  # Ginseng
+5 0xB54 give_item 926 1  # East City Address
+5 0xB60 give_item 928 1  # West City Address
+5 0xB6C give_item 929 1  # North City Address
+5 0xB78 give_item 933 1  # Graphics Board Central Address
+5 0xB84 give_item 934 1  # Risk Factory Address
+5 0xB90 give_item 924 1  # Risk Factory Card
+5 0xBAC give_item 868 1  # cigiBase Address
+5 0xBB8 give_item 289 100  # Greymon
+5 0xBC4 give_item 290 20  # Devimon
+5 0xBD0 give_item 884 1  # Mega Laser
+5 0xBDC give_item 887 1  # Putty
+5 0xBE8 give_item 889 1  # File
+5 0xBF4 give_item 890 1  # Cleaner
+5 0xC34 give_item 289 100  # Greymon
+5 0x3F70 give_item 49 99  # Omnimon Blade
+5 0x3F7C give_item 84 99  # Mjolnir
+5 0x3F88 give_item 67 99  # Gungnir
+5 0x3F94 give_item 161 99  # Tentacle Guard
+5 0x3FA0 give_item 23 99  # EXP8000
+5 0x5D54 give_item 230 1  # Tarot Cards
+5 0x5D60 give_item 244 1  # Fiery Road
+5 0x5D6C give_item 245 1  # Flaming Wheel
+5 0x5D78 give_item 249 1  # Circus Tent
+5 0x5D84 give_item 261 1  # Large Waterfall
+5 0x5D90 give_item 253 1  # Mysterious Jar
+5 0x626C give_item 226 1  # Scales
+5 0x6278 give_item 0 2  # Bandage
+5 0x6284 give_item 1 2  # Bandage ¿
+5 0x6290 give_item 5 3  # Ether
+5 0x629C give_item 0 2  # Bandage
+5 0x62A8 give_item 2 2  # Medicine
+5 0x62B4 give_item 6 2  # Ether ¿
+5 0x62C0 give_item 10 2  # Full Restore
+5 0x62CC give_item 21 1  # EXP500
+5 0x62D8 give_item 24 1  # Novice Dagger
+5 0x62E4 give_item 25 1  # Veteran Dagger
+5 0x62F0 give_item 157 1  # Veteran Guard
+5 0x62FC give_item 550 1  # Gatomon
+5 0x6308 give_item 3 3  # Medicine ¿
+5 0x6314 give_item 8 3  # MP-Boost ¿
+5 0x6320 give_item 10 2  # Full Restore
+5 0x632C give_item 17 2  # Revive
+5 0x6338 give_item 230 1  # Tarot Cards
+5 0x6344 give_item 263 1  # Highjump
+5 0x6350 give_item 617 1  # ExTyranomon
+5 0x636C give_item 863 1  # Digivice
+5 0x6378 give_item 864 1  # Crash Site Address
+5 0x6384 give_item 892 1  # Login Mountain Key
+5 0x63A0 give_item 895 1  # Palette Amazon Key
+5 0x63BC give_item 865 1  # Black Box
+5 0x63C8 give_item 930 1  # Chip Forest Address
+5 0x63D4 give_item 931 1  # Label Forest Address
+5 0x63E0 give_item 918 1  # Login Mountain Card
+5 0x63F4 give_item 549 1  # Leomon
+5 0x6400 give_item 554 1  # ExVeemon
+5 0x640C give_item 919 1  # Register Jungle Card
+5 0x6428 give_item 896 1  # Tamer Town Key
+5 0x643C give_item 932 1  # Task Canyon North Address
+5 0x6448 give_item 920 1  # Limit Valley Card
+5 0x6464 give_item 898 1  # Limit Valley Key
+5 0x6480 give_item 922 1  # Thriller Ruins Card
+5 0x649C give_item 866 1  # Ebe-Soda
+5 0x64A8 give_item 867 1  # Ginseng
+5 0x64B4 give_item 926 1  # East City Address
+5 0x64C0 give_item 928 1  # West City Address
+5 0x64CC give_item 929 1  # North City Address
+5 0x64D8 give_item 933 1  # Graphics Board Central Address
+5 0x64E4 give_item 934 1  # Risk Factory Address
+5 0x64F0 give_item 924 1  # Risk Factory Card
+5 0x650C give_item 868 1  # cigiBase Address
+5 0x6518 give_item 289 100  # Greymon
+5 0x6524 give_item 290 20  # Devimon
+5 0x6530 give_item 884 1  # Mega Laser
+5 0x653C give_item 887 1  # Putty
+5 0x6548 give_item 889 1  # File
+5 0x6554 give_item 890 1  # Cleaner
+5 0x6570 give_item 289 100  # Greymon
+6 0x50A0 give_item 28 1  # Peacemaker
+8 0x1C54 give_item 819 1  # Entrusted Letter A
+9 0x38F8 give_item 542 1  # Greymon
+9 0x399C give_item 884 1  # Mega Laser
+9 0x39D4 give_item 887 1  # Putty
+9 0x3A0C give_item 889 1  # File
+9 0x3A44 give_item 890 1  # Cleaner
+9 0x4548 give_item 542 1  # Greymon
+9 0x8168 give_item 933 1  # Graphics Board Central Address
+11 0xCB8 give_item 930 1  # Chip Forest Address
+11 0x104C give_item 793 1  # Agumon's Lunchbox
+11 0x13BC give_item 931 1  # Label Forest Address
+11 0x2C78 give_item 819 1  # Entrusted Letter A
+17 0x1A3C give_item 868 1  # cigiBase Address
+22 0x1258 give_item 863 1  # Digivice
+22 0x2620 give_item 840 1  # Map Frame
+22 0x277C give_item 845 1  # D World Map
+25 0x2384 give_item 4 1  # Medicine ¶
+25 0x2478 give_item 218 1  # Rice Cake Ring
+25 0x256C give_item 29 1  # Assassin Knife
+25 0x2660 give_item 219 1  # Pure Ring
+25 0x2754 give_item 220 1  # Master Ring
+25 0x2848 give_item 221 1  # Lucky Ring
+25 0x293C give_item 30 1  # Ninja Sword
+25 0x2A30 give_item 31 1  # Millionaire Dagger
+25 0x2B24 give_item 161 1  # Tentacle Guard
+25 0x2C18 give_item 32 1  # Octomon Shooter
+25 0x2ECC give_item 942 1  # Blue USB
+25 0x2FC8 give_item 943 1  # Black USB
+25 0x30C4 give_item 944 1  # Red USB
+25 0x31C0 give_item 945 1  # Yellow USB
+26 0xA50 give_item 935 1  # Tamer Town Address
+27 0xB6C give_item 0 3  # Bandage
+28 0x1A8 give_item 5 3  # Ether
+29 0x2240 give_item 864 1  # Crash Site Address
+29 0x2A40 give_item 13 3  # Paralysis Heal
+30 0x194 give_item 847 1  # Blue Patch
+30 0x274 give_item 13 3  # Paralysis Heal
+33 0x344 give_item 0 1  # Bandage
+34 0x2090 give_item 892 1  # Login Mountain Key
+35 0x418 give_item 290 20  # Devimon
+36 0x258 give_item 17 3  # Revive
+36 0x330 give_item 810 1  # DigiPower X
+37 0x1B64 give_item 865 1  # Black Box
+37 0x2074 give_item 918 1  # Login Mountain Card
+38 0xEEC give_item 549 1  # Leomon
+38 0xF24 give_item 554 1  # ExVeemon
+39 0x450 give_item 801 1  # Victory Medal
+39 0xA78 give_item 1 3  # Bandage ¿
+39 0xB50 give_item 18 1  # Gate Disk
+40 0x46C give_item 849 1  # Red Patch
+42 0x358 give_item 799 1  # Striking Sap
+43 0x260 give_item 792 1  # Tanemon's Goods
+43 0x2F0 give_item 798 1  # Sap Branch
+43 0x3D0 give_item 0 1  # Bandage
+44 0x90C give_item 2 1  # Medicine
+45 0x1D0 give_item 13 3  # Paralysis Heal
+48 0x2F8 give_item 800 1  # Beauty Shampoo
+50 0x180 give_item 846 1  # Leafy Branch
+50 0x260 give_item 21 1  # EXP500
+51 0x210 give_item 0 3  # Bandage
+51 0x2E8 give_item 156 1  # Novice Guard
+54 0x220 give_item 893 1  # Loop Swamp Key
+56 0x4C0 give_item 5 3  # Ether
+58 0x154 give_item 850 1  # Yellow Patch
+60 0x154 give_item 848 1  # Black Patch
+66 0x36C give_item 794 1  # Handmade Cookies
+67 0x3B4 give_item 797 1  # DigiStone
+67 0x52C give_item 894 1  # Magnet Mine Key
+67 0x604 give_item 229 1  # Crystal Ball
+68 0x484 give_item 5 2  # Ether
+69 0x220 give_item 18 1  # Gate Disk
+70 0x210 give_item 17 1  # Revive
+72 0x22E8 give_item 895 1  # Palette Amazon Key
+73 0x1A8 give_item 15 3  # Awakening
+76 0x1E8 give_item 21 3  # EXP500
+77 0x234 give_item 806 1  # Purple Stone
+77 0x3FC give_item 841 1  # Map Piece A
+78 0xF74 give_item 10 1  # Full Restore
+79 0x1E8 give_item 22 1  # EXP2000
+79 0x3A8 give_item 137 1  # Rapid-Fire Bow
+80 0x9A0 give_item 812 1  # Kyubi Tail B
+80 0xA80 give_item 919 1  # Register Jungle Card
+81 0x37C give_item 12 3  # Confusion Heal
+82 0x1F8 give_item 811 1  # Kyubi Tail A
+82 0x2D8 give_item 897 1  # Register Jungle Key
+86 0x234 give_item 815 1  # Silk Cloth
+86 0x314 give_item 920 1  # Limit Valley Card
+88 0x598 give_item 5 5  # Ether
+89 0x10C4 give_item 814 1  # Crest Feather
+90 0xD54 give_item 898 1  # Limit Valley Key
+93 0x1E4 give_item 26 1  # Elite Dagger
+94 0x360 give_item 274 1  # Weapons Factory
+94 0x438 give_item 14 3  # Antidote
+96 0x1A8 give_item 6 3  # Ether ¿
+97 0xFE0 give_item 817 1  # Diet Fruit
+99 0x20C give_item 17 1  # Revive
+100 0x1414 give_item 842 1  # Map Piece B
+101 0x15A8 give_item 932 1  # Task Canyon North Address
+101 0x15E8 give_item 926 1  # East City Address
+107 0x2B0 give_item 802 1  # Golden Apple
+107 0x390 give_item 22 1  # EXP2000
+109 0x458 give_item 813 1  # Caterpiller Track
+109 0x5D0 give_item 899 1  # Pixel Desert Key
+111 0x6F0 give_item 14 3  # Antidote
+113 0x4CC give_item 804 1  # Courage Piece C
+113 0xD30 give_item 50 1  # Sure-Fire Sword
+114 0x64C give_item 900 1  # Shadow Hell Key
+115 0x708 give_item 54 1  # Finned Spear
+116 0x334 give_item 803 1  # Courage Piece B
+117 0xCA8 give_item 805 1  # Courage Piece D
+117 0xF74 give_item 816 1  # Lava Juice
+117 0x14A0 give_item 245 1  # Flaming Wheel
+119 0x464 give_item 833 1  # Beauty Soap
+121 0x378 give_item 820 1  # Entrusted Letter B
+121 0x4B4 give_item 822 1  # Entrusted Letter D
+121 0x5E0 give_item 824 1  # Reply Letter
+121 0x758 give_item 921 1  # Task Canyon Card
+122 0x2B0 give_item 259 1  # Mini-Shower
+123 0x2A8 give_item 821 1  # Entrusted Letter C
+123 0x47C give_item 823 1  # Entrusted Letter E
+124 0x1F8 give_item 832 1  # Red Soap
+125 0x290 give_item 155 1  # One-Shot Claws
+126 0x354 give_item 72 1  # Cactus Hammer
+128 0x1A8 give_item 901 1  # Access South Key
+129 0x1E4 give_item 17 3  # Revive
+133 0x2840 give_item 927 1  # South City Address
+138 0x4D0 give_item 922 1  # Thriller Ruins Card
+139 0x2B0 give_item 18 3  # Gate Disk
+139 0x388 give_item 241 1  # Keychain
+141 0x334 give_item 279 1  # Armor Factory
+143 0x234 give_item 902 1  # Thriller East Key
+144 0x53C give_item 68 1  # Dependable Spear
+145 0xDBC give_item 903 1  # Thriller West Key
+146 0x6D8 give_item 866 1  # Ebe-Soda
+147 0x1C0 give_item 22 6  # EXP2000
+147 0x298 give_item 216 1  # Attack Ring
+149 0x194 give_item 12 3  # Confusion Heal
+152 0x17E0 give_item 928 1  # West City Address
+156 0x368 give_item 904 1  # Access South Key
+156 0x440 give_item 0 9  # Bandage
+159 0x2C4 give_item 825 1  # Ice Shavings
+159 0x3A4 give_item 206 1  # Gamemon Shield
+160 0xF24 give_item 3 3  # Medicine ¿
+161 0x1F8 give_item 10 3  # Full Restore
+162 0x1FC give_item 177 1  # Arukeni-Armor
+163 0x388 give_item 826 1  # Giant Iceberg
+164 0x1FC give_item 905 1  # Access North Key
+164 0x2D4 give_item 22 2  # EXP2000
+170 0x1574 give_item 929 1  # North City Address
+175 0x380 give_item 13 2  # Paralysis Heal
+178 0x4B0 give_item 837 1  # ??? Shard
+178 0x604 give_item 906 1  # Proxy East Key
+181 0x460 give_item 103 1  # Sniper Gun
+182 0x348 give_item 67 1  # Gungnir
+182 0x420 give_item 907 1  # Proxy West Key
+185 0x2EC give_item 5 9  # Ether
+186 0x85C give_item 867 1  # Ginseng
+186 0xDAC give_item 844 1  # Map Piece D
+195 0x358 give_item 831 1  # Petition
+198 0x3694 give_item 177 1  # Arukeni-Armor
+198 0x3878 give_item 187 1  # Saint's Robe
+198 0x3A5C give_item 167 1  # Andro-Suit
+198 0x3C40 give_item 217 1  # Holy Ring
+198 0x3E1C give_item 51 1  # Legendary Sword
+201 0x194 give_item 827 1  # Ruby Ring
+201 0x274 give_item 17 1  # Revive
+203 0x7B4 give_item 828 1  # Onyx Ring
+203 0x894 give_item 909 1  # Wizard Temple Key
+205 0x3AC give_item 829 1  # Diamond Ring
+205 0x5F8 give_item 85 1  # Dependable Axe
+208 0x2C8 give_item 843 1  # Map Piece C
+209 0x1F8 give_item 908 1  # Angler Tunnel Key
+210 0x111C give_item 923 1  # Angler Tunnel Card
+213 0x29C give_item 138 1  # Homing Bow
+213 0x45C give_item 830 1  # Spare Gun
+214 0x500 give_item 818 1  # Practice Recipe
+214 0x768 give_item 10 3  # Full Restore
+228 0x1A8 give_item 4 5  # Medicine ¶
+229 0x1D0 give_item 924 1  # Risk Factory Card
+230 0xAC0 give_item 9 3  # MP-Boost ¶
+231 0x2E4 give_item 102 1  # Positron Laser
+233 0x2B0 give_item 17 3  # Revive
+236 0x52C give_item 838 1  # Hot Spring Water
+236 0x680 give_item 910 1  # Chrome Mine Key
+237 0x7D8 give_item 120 1  # Queen Whip
+238 0xD2C give_item 839 1  # Bath Salt
+238 0xDDC give_item 17 1  # Revive
+238 0xE8C give_item 17 1  # Revive
+238 0x1054 give_item 275 1  # Weapons Sanctuary
+238 0x1214 give_item 136 1  # Muspelheimr
+240 0x818 give_item 925 1  # Chrome Mine Address
+240 0x9D8 give_item 84 1  # Mjolnir
+242 0x2B0 give_item 835 1  # Golden Shard
+242 0x7D0 give_item 23 6  # EXP8000
+243 0x1E4 give_item 215 1  # Unkempt Ring
+244 0x290 give_item 911 1  # Class Desert Key
+244 0x450 give_item 154 1  # Machinedra-Claw
+245 0x2F8 give_item 280 1  # Armor Sanctuary
+246 0xD20 give_item 836 1  # Golden Mask
+246 0x25B0 give_item 834 1  # Gem Fragment
+246 0x2BC0 give_item 49 1  # Omnimon Blade
+250 0x2D0 give_item 119 1  # Thorn Whip
+308 0xA8 give_item 795 1  # Business Card A
+308 0x100 give_item 796 1  # Business Card B
+317 0xA8 give_item 807 1  # Special Medicine A
+317 0x100 give_item 808 1  # Special Medicine B
+317 0x158 give_item 809 1  # Special Medicine C
+334 0x1A4 give_item 686 1  # GranDracmon
+346 0x1A64 give_item 895 1  # Palette Amazon Key
+347 0x1D0 give_item 2 5  # Medicine
+349 0x118C give_item 865 1  # Black Box
+349 0x1AE0 give_item 865 1  # Black Box

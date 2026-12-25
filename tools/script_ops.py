@@ -128,7 +128,7 @@ OPS = {
     118: ("", 1, ()),
     119: ("spawn_task", 1, ()),
     120: ("spawn_task", 1, ()),
-    121: ("say_b", 2, ()),
+    121: ("give_item", 2, ()),
     122: ("", 1, ()),
     123: ("", 1, ()),
     124: ("", 2, ()),
@@ -213,7 +213,6 @@ OPS = {
 MSG_ARGS = {
     93: (3, (2,)),
     110: (3, (3, 4, 5, 6)),
-    121: (3, (0,)),
 }
 
 # Opcodes after which execution never falls through to the next word.

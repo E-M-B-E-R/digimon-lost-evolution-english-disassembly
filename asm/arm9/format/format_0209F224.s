@@ -3586,7 +3586,7 @@ Sub_020A1DAC::
 	.word    0x022328F0          ; 020A1E08
 
 
-ScriptOp121SayB::
+ScriptOp121GiveItem::
 ; General logic (not yet identified)
 ; arm at 0x020A1E0C, 0x48 bytes
 ; calls: ScriptReadArg, Sub_020AD3AC, Sub_020AD52C, InventoryAddItem, ScriptSub_020A5444

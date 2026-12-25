@@ -42,7 +42,7 @@ check: rom
 
 # Re-export every data/*.txt table from the extracted ROM into build/export/ (data/ is left untouched;
 # `diff -r build/export data` shows your edits)
-EXPORTS := data_text:encounters gifts:gifts battles:battles enemy_data:enemies item_data:items \
+EXPORTS := data_text:encounters gifts:gifts item_gifts:item_gifts battles:battles enemy_data:enemies item_data:items \
            skill_data:skills item_effect_data:item_effects shop_data:shops quest_data:quests \
            evolution_data:evolution evolution_req_data:evolution_requirements species_data:species
 export:

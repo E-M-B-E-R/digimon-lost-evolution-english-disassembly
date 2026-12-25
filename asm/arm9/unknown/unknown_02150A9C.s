@@ -2872,7 +2872,7 @@ Sub_02150F08::
 	.word    0x020A15D4          ; 02153250
 	; func pointer -> ScriptOp120SpawnTask
 	.word    0x020A1B30          ; 02153254
-	; func pointer -> ScriptOp121SayB
+	; func pointer -> ScriptOp121GiveItem
 	.word    0x020A1E0C          ; 02153258
 	; func pointer -> ScriptOp122
 	.word    0x020A1E54          ; 0215325C
