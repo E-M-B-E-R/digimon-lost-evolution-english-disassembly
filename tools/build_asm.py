@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a ROM from the asm/ sources.
 
-Also applies the code hooks in src/ (hooks.py), data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py) and data/species.txt (species_data.py).
+Also applies the code hooks in src/ (hooks.py), data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py) and data/species.txt (species_data.py), data/evolution.txt (evolution_data.py).
 
 Usage: build_asm.py <base.nds> <out.nds> [asm_dir]
 
@@ -34,6 +34,7 @@ import skill_data  # noqa: E402
 import shop_data  # noqa: E402
 import quest_data  # noqa: E402
 import item_effect_data  # noqa: E402
+import evolution_data  # noqa: E402
 import battles  # noqa: E402
 
 INSN = re.compile(r"^\s+(\S+)(?:\s+(.*?))?\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
@@ -152,6 +153,8 @@ def main(rom_path, out_path, asm_dir="asm"):
         changed.append("data/shops.txt")
     if quest_data.apply(rom):
         changed.append("data/quests.txt")
+    if evolution_data.apply(rom):
+        changed.append("data/evolution.txt")
     if species_data.apply(rom):
         changed.append("data/species.txt")
     rom.finish(out_path)

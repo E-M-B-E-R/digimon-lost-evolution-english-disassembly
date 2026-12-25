@@ -32,4 +32,26 @@ Randomising a starter would mean changing the species operand of op 143 in those
 ## Editing species stats
 `data/species.txt` lists every 0x38-byte stat record as 28 u16 words (base stats in decimal), and `make build`
 writes it back. Words 3-7 are the base stats; word 1's low byte is the evolution stage. Several script ids may
-share one record. The remaining words are not yet understood.
+share one record. Words 15-19 are skill ids (indexes into `data/skills.txt`, 0xFFFF = none): Agumon has Petite
+Breath, Sharp Claw and Pepper Breath, Numemon Petite Water, Hydro Water, Nume-Sludge. The number of skills a Digimon
+can use is derived from words 16-18 (`0x0225B648`). The other words are not yet understood.
+
+## Digivolution tree (`data/evolution.txt`, `tools/evolution_data.py`)
+The game stores the evolution lines as a 35-record table at `0x0215AB08` (0x18 bytes each; `0x020CF544` indexes it).
+Each record has a pointer to a node list and the main chain of the line:
+
+| offset | meaning |
+|---|---|
+| +0 | u32 pointer to the node list (0x02141xxx-0x02142xxx) |
+| +4 | name message id (`Agumon Tree`, MESPAK00) |
+| +6 | second id (name id + 364, unknown use) |
+| +8 | 6 x u16 species ids: key Digimon, in-training, rookie, champion, ultimate, mega (0xFFFF = none) |
+| +20 | extra species id (a special form such as Gallantmon CM), 0xFFFF = none |
+
+The node list is the tree grid shown in the Digivolution Tree screen: 12-byte nodes
+`col, row, kind, flag, species(u16), w6, w8, links`. Row 5 is the baby, 4 rookie, 3 champion, 2 ultimate, 1 mega and
+row 0 the special forms. `kind` 0 is a normal species node, 3 a special node (species ids 531-536, the "Spots Eggs",
+whose extra words are not understood), and 255 ends the list. `links` bits 0-4 connect a node to the node in that column
+of the row above and bit 11 to the node on its right (`0x020CF624`); the remaining bits are not understood.
+The per-evolution requirements (level, stats) were not found in this table; the checks live elsewhere.
+Only existing nodes can be edited (the lists have a fixed size) and the edit is not boot-tested.

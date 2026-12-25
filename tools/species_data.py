@@ -8,8 +8,9 @@ One line per stat record:
   <record> <28 u16 words>   # <species ids and names that use the record>
 Words 3-7 are the base stats and are written in decimal; every other word is hex.  Known fields
 (see docs/digimon_data.md): word 0 = record id, word 1 low byte = evolution stage,
-words 3-7 = base stats, word 8 = growth/attribute class, word 10 = first skill (?).  The other
-words are not understood yet, so edit them only when copying values from another record.
+words 3-7 = base stats, word 8 = growth/attribute class, words 15-19 = skill ids (index into
+data/skills.txt, 0xFFFF = none; the skill count shown for a Digimon is derived from words 16-18, see
+0x0225B648).  The other words are not understood yet, so edit them only when copying values from another record.
 Only these words are written; ids, record numbers and the index table are not changed.
 """
 import os
@@ -39,7 +40,7 @@ def export(ex, out):
     for r in species_table.load(ex):
         users.setdefault(r["stat_rec"], []).append("%d %s" % (r["id"], r["name"]))
     L = ["# Species stat records (ARM9 0x021325EC, 0x38 bytes each).  <record> <28 u16 words>  # species",
-         "# Words 3-7 decimal base stats; see tools/species_data.py for what is known.  Edit, then `make build`."]
+         "# Words 3-7 decimal base stats, words 15-19 skill ids; see tools/species_data.py for what is known.  Edit, then `make build`."]
     for rec in range(RECORDS):
         w = struct.unpack_from("<%dH" % WORDS, arm9, STATS + rec * STAT_SIZE - BASE)
         L.append("%s  # %s" % (fmt(rec, w), ", ".join(users.get(rec, ["unused"]))))

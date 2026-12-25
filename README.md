@@ -67,6 +67,7 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 - `data/items.txt` (`tools/item_data.py export`): the 953 item records (name, price, ...; `docs/items.md`).
 - `data/shops.txt` (`tools/shop_data.py export`): the 12 shop records and 18 stock lists (item ids; `docs/items.md`).
 - `data/quests.txt` (`tools/quest_data.py export`): the 52 quest reward records (items, counts, Bits; `docs/items.md`).
+- `data/evolution.txt` (`tools/evolution_data.py export`): the 35 Digivolution tree lines and their node grids (`docs/digimon_data.md`).
 - `data/item_effects.txt` (`tools/item_effect_data.py export`): the per-category item effect records (heal amounts, equipment stats; `docs/items.md`).
 - `data/skills.txt` (`tools/skill_data.py export`): the 650 skill records (`docs/skills.md`).
 - `data/enemies.txt` (`tools/enemy_data.py export`): the 582 enemy records (species, level, HP, stats,
