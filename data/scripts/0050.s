@@ -1069,6 +1069,7 @@ L33E8:
     exit_0
 L3438:
     exit_0
+.data
 ; data tables
     .word 0x2600190, 0x2580060, 0x580070, 0x2B00000, 0xFFFF0048, 0x3000000, 0x2E10030, 0x2C00040
     .word 0x2E00030, 0xFFFF0020

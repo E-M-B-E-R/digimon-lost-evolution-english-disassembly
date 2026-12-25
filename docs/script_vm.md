@@ -81,9 +81,15 @@ L0044:
 - The number after the last `_` of a mnemonic is the opcode; `opNN` is used for opcodes without a
   name. Operands are numbers, variables (`v0`-`v7`) or labels.
 - `.word` / `.byte` lines hold the header, data tables and code not reachable from any entry point.
-- A script must keep its size: data tables after the code hold offsets that are not relocated, so
-  the assembler rejects a script that grew or shrank. Change operands, replace an instruction by
-  one with the same operand count, or re-aim a label.
+- Original code cannot move: the engine starts some blocks by address without any reference in the
+  script, so a label named after an original offset (`L0044`) must stay at that offset (the assembler
+  checks this). Operands and same-size instruction swaps can be edited anywhere.
+- To add code, put it after the last original instruction and before the `.data` line under a label
+  of your own, and jump to it from an existing instruction (for example replace a 12-byte
+  `give_item_121` with `jump_1 my_hook` + `.word 0`, and end the hook with `jump_1` back to the next
+  original instruction, which needs an `Lxxxx:` label). The assembler moves the data tables behind
+  the new code and updates the two header words (`code_end` at +8 and the table end at +12) that locate
+  them. Nothing else was found that points into the tables; a boot test of a grown script is pending.
 - `make export` writes a fresh copy to `build/export/scripts` for comparison with your edits.
 
 ## Handler table

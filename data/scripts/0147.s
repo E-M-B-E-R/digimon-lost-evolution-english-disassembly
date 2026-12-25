@@ -1073,6 +1073,7 @@ L3420:
     exit_0
 L3470:
     exit_0
+.data
 ; data tables
     .word 0x1900259, 0x2580148, 0x580070, 0x1300000, 0xFFFF01F8, 0x1800000, 0x1610210, 0x1400220
     .word 0x1600210, 0xFFFF0200

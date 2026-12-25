@@ -14,10 +14,13 @@ Source format (see docs/script_vm.md for the opcodes):
 Operands are decimal or 0x hex numbers, `v0`..`v7` (script variables) or a label (jump targets).
 Text after `;` is a comment.
 
-Editing rules: a script must keep its original size, because the data tables after the code and the
-offsets inside them are not relocated.  Change operands, swap an instruction for one of the same
-length, or reorder code only if every label still points where you want it.  The assembler refuses a
-script whose size changed.
+Editing rules:
+  * Operands and same-size instruction swaps can be done anywhere.
+  * A label named after an original offset (L0044) must stay at that offset: the engine starts some
+    blocks by address without any reference from the script, so original code cannot move.
+  * To add code, put it after the last original instruction and before the `.data` line, under a label
+    of your own (e.g. `my_hook:`), and jump to it from an existing instruction.  The assembler moves the
+    data tables after it and updates the two header words that locate them.
 """
 import os
 import re
@@ -56,6 +59,8 @@ def disassemble(raw):
     out = ["; script source, see tools/script_asm.py"]
     pc = 0
     while pc < len(raw):
+        if pc == s.code_end:
+            out.append(".data")
         if pc in s.insns:
             op, args = s.insns[pc]
             if pc in labels:
@@ -66,8 +71,10 @@ def disassemble(raw):
             pc += 4 + 4 * len(args)
         else:
             end = pc
-            while end < len(raw) and end not in s.insns:
+            while end < len(raw) and end not in s.insns and not (pc < s.code_end < end):
                 end += 4
+            if pc < s.code_end < end:
+                end = s.code_end
             end = min(end, len(raw))
             if pc == 0:
                 out.append("; header")
@@ -82,6 +89,8 @@ def disassemble(raw):
             if wend < end:
                 out.append("    .byte " + ", ".join("0x%X" % b for b in raw[wend:end]))
             pc = end
+    if s.code_end >= len(raw):
+        out.append(".data")
     return "\n".join(out) + "\n"
 
 
@@ -99,6 +108,9 @@ def assemble(text, name="<script>"):
             continue
         head, _, rest = line.partition(" ")
         toks = [t.strip() for t in rest.split(",") if t.strip()]
+        if head == ".data":
+            items.append(("data", n))
+            continue
         if head in (".word", ".byte"):
             items.append((head[1:], toks, n))
             continue
@@ -111,7 +123,7 @@ def assemble(text, name="<script>"):
         items.append(("insn", op, toks, n))
 
     # pass 1: addresses
-    labels, pc = {}, 0
+    labels, pc, data_pos = {}, 0, None
     sizes = []
     for it in items:
         if it[0] == "label":
@@ -123,9 +135,21 @@ def assemble(text, name="<script>"):
             sizes.append(4 * len(it[1]))
         elif it[0] == "byte":
             sizes.append(len(it[1]))
+        elif it[0] == "data":
+            if data_pos is not None:
+                raise ValueError("%s:%d: duplicate .data" % (name, it[1]))
+            data_pos = pc
+            sizes.append(0)
         else:
             sizes.append(4 + 4 * len(it[2]))
         pc += sizes[-1]
+
+    for lab, at in labels.items():
+        m = re.fullmatch(r"L([0-9A-F]{4})", lab)
+        if m and int(m.group(1), 16) != at and (data_pos is None or at <= data_pos):
+            raise ValueError("%s: label %s moved to 0x%X; labels named after an original offset must stay "
+                             "there (put new code after the last original instruction, before .data)"
+                             % (name, lab, at))
 
     def value(tok, n, label_ok):
         if re.fullmatch(r"v[0-7]", tok):
@@ -140,7 +164,7 @@ def assemble(text, name="<script>"):
     # pass 2: encode
     out = bytearray()
     for it in items:
-        if it[0] == "label":
+        if it[0] in ("label", "data"):
             continue
         if it[0] == "byte":
             out += bytes(value(t, it[2], False) & 0xFF for t in it[1])
@@ -161,6 +185,12 @@ def assemble(text, name="<script>"):
         out += struct.pack("<I", op)
         for w in ws:
             out += struct.pack("<I", w)
+    if data_pos is not None and len(out) >= 16:
+        code_end, size = struct.unpack_from("<2I", out, 8)
+        delta = data_pos - code_end
+        if delta:
+            # the data tables are found through these two header words, so they follow the new code
+            struct.pack_into("<2I", out, 8, code_end + delta, size + delta)
     return bytes(out)
 
 
@@ -211,9 +241,6 @@ def apply(rom, src=DEFAULT_DIR):
             data = assemble(open(os.path.join(src, f)).read(), f)
         except ValueError as e:
             sys.exit(str(e))
-        if len(data) != len(p.entries[idx]):
-            sys.exit("%s: size changed (%d -> %d bytes); scripts must keep their size"
-                     % (f, len(p.entries[idx]), len(data)))
         p.entries[idx][:] = data
     return p.dirty()
 

@@ -48,5 +48,6 @@ L011C:
     actor_set_frame_79     v0, -1, -1, 0
 L024C:
     exit_0
+.data
 ; data tables
     .byte 0xFF, 0xFF
