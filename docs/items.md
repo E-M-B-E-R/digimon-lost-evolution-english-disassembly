@@ -20,7 +20,7 @@ every record with its name; `make build` applies edits.
 
 ## Quest rewards
 
-`data/quests.txt` (`tools/quest_data.py`) covers `SUBQUEST.PAK` entry 0: 52 records of 0x108 bytes. Script op 172 (handler `0x020A2A18`) hands out the reward when a quest is turned in. Fields: three item ids (s16 at +0x1C/+0x1E/+0x20, -1 = empty) with counts (+0x22/+0x24/+0x26), u32 Bits at +0x28, and a u32 at +0x2C (1500-2500, probably EXP, unconfirmed). Other bytes are preserved. This is how most "Obtained ..." pickups work.
+`data/quests.txt` (`tools/quest_data.py`) covers `SUBQUEST.PAK` entry 0: 52 records of 0x108 bytes. Script op 172 (handler `0x020A2A18`) hands out the reward when a quest is turned in. Fields: three item ids (s16 at +0x1C/+0x1E/+0x20, -1 = empty) with counts (+0x22/+0x24/+0x26), u32 Bits at +0x28, and a u32 at +0x2C (1500-2500; Tamer Points, passed to `tamer_points_add` by `quest_give_rewards` at `0x020D627C`). Other bytes are preserved. This is how most "Obtained ..." pickups work.
 
 ### Item gifts and the starting inventory
 
@@ -69,3 +69,15 @@ Cat 4 words: 0 is 0/1 and 1 is 0xFFFF or a text id (0x0B30..). Cat 5 word 0 is t
 item (cat 5 item 539 + i points at item 286 + i). Cat 6 word 0 is a message id (0x09EC = 2540...).
 
 An earlier note guessed this was the skill table; the skill table is `docs/skills.md`.
+
+## Instant-use items and starting inventory (traced)
+There is no starting-inventory table; new-game init is `0x020ACD34` (inventory container init, then return at
+`0x020ACE4C`).  Item records are 8 u16: category (0x0300 | cat), sub-type, name msg, desc msg, price u32, effect
+index, 0.  Cat-0 effect 18 (Gate Disk) is kind 10 and is used straight from the field menu by `0x020D4704`.
+Names are MESPAK00 entry 0 (msg id = index); descriptions are MESPAK04, page `id // 50`, string `id % 50`.
+
+### Key Items screen
+Category 6 items are not stored in the bag: ownership is the event flag in word 0 of their effect record
+(`0x021246C4` + 4 * index); `inventory_add_item` (`0x020AD428`) sets/clears it.  The Key Items screen has its own
+list draw (`0x020D175C`) and per-frame handler (`0x020D1688`, update entry `0x020D161C`; `0x020D5424` is a near-identical sibling screen that is not the Key Items list), which only reacts to B.
+The highlighted item id is the s16 at `[[ctx+0x8c]+0x218]`, the same slot the Items screen uses.
