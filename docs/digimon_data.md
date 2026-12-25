@@ -54,4 +54,14 @@ row 0 the special forms. `kind` 0 is a normal species node, 3 a special node (sp
 whose extra words are not understood), and 255 ends the list. `links` bits 0-4 connect a node to the node in that column
 of the row above and bit 11 to the node on its right (`0x020CF624`); the remaining bits are not understood.
 The per-evolution requirements (level, stats) were not found in this table; the checks live elsewhere.
+
+### Requirements search (unresolved)
+Ruled out as holding the conditions: the line/node tables (`0x0215AB08`), the tree UI (`0x020D06D8`), the
+Digivolve menu screens (`Sub_02107EDC`, `Format_02109B98`, `Sub_0210A3F8`, which only fetch the line name and
+the species' stat word), and the message-id lookup lists at `0x02124F60`/`0x02154020`.
+Best remaining candidate: species words 8-9 (`0x1404` Agumon, `0x0C03` Koromon, `0x2104` Greymon, `0x2C05`
+MetalGreymon). The high byte of w8 rises along a line (12/20/33/44), matching the "MAX LVL" UI label or a
+level threshold; w9 low byte (0x18-0x1D) is unexplained. Neither is confirmed. Confirming needs a boot test
+(edit w8 high byte on one species, check the Digivolution Conditions screen) or tracing the condition screen
+code in the overlays, which was not located statically.
 Only existing nodes can be edited (the lists have a fixed size) and the edit is not boot-tested.
