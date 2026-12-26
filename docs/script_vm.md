@@ -89,7 +89,7 @@ L0044:
   `give_item_121` with `jump_1 my_hook` + `.word 0`, and end the hook with `jump_1` back to the next
   original instruction, which needs an `Lxxxx:` label). The assembler moves the data tables behind
   the new code and updates the two header words (`code_end` at +8 and the table end at +12) that locate
-  them. Nothing else was found that points into the tables; a script must stay within 0xFA74 (64116) bytes, the engine's load buffer (literal in the loader `0x0209CBFC`; the assembler enforces it), which leaves script 9 (64114 bytes) no room. Growing script 9 past it made the save fail to load (black screens).
+  them. Nothing else was found that points into the tables; a script must stay within 0xFA74 (64116) bytes, the engine's load buffer (literal in the loader `0x0209CBFC`; the assembler enforces it), which leaves script 9 (64114 bytes) no room. Boot-tested: scripts 2 and 6 grown by 16 bytes load fine. Growing script 9 past it made the save fail to load (black screens).
 - `make export` writes a fresh copy to `build/export/scripts` for comparison with your edits.
 
 ## Handler table
