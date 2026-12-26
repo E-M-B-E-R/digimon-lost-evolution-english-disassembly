@@ -17,6 +17,7 @@ every record with its name; `make build` applies edits.
 Boot-tested categories (word 0 low byte): 0 = consumable, 1 = equipment (weapons), 2 = equipment (guards), 3 = farm goods (Scales, sold under Farm Goods), 4 and 5 = Digimon-named items (ids 286-791) that can be bought but appear in no sell tab and no inventory list, 6 = key items (Tanemon's Goods). Buying and selling use word 4 as the price; the sale price is half. Equipping bought Novice Dagger/Guard works.
 
 The buy-screen section labels follow the shop's stock-list slot (slot 0 "Consumable Items", slot 1 "Equipment"), not the item's category; the sell screen sorts by the item's category.
+Stack cap: 99 per item (boot-tested with Bandage: the buy entry greys out and says you already have 99).
 
 ## Shops
 
