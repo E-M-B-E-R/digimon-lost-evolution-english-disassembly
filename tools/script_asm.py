@@ -229,6 +229,11 @@ def verify(ex):
     return bad == 0
 
 
+# Size of the engine's script load buffer (literal 0xFA74 in the loader at 0x0209CBFC); the largest
+# original script (9) is 64114 bytes, so it has almost no room to grow.
+MAX_SCRIPT_SIZE = 0xFA74
+
+
 def apply(rom, src=DEFAULT_DIR):
     if not os.path.isdir(src):
         return False
@@ -241,6 +246,8 @@ def apply(rom, src=DEFAULT_DIR):
             data = assemble(open(os.path.join(src, f)).read(), f)
         except ValueError as e:
             sys.exit(str(e))
+        if len(data) > MAX_SCRIPT_SIZE:
+            sys.exit("%s: %d bytes exceeds the engine's script buffer (%d bytes)" % (f, len(data), MAX_SCRIPT_SIZE))
         p.entries[idx][:] = data
     return p.dirty()
 
