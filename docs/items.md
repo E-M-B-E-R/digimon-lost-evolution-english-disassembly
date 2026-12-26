@@ -14,6 +14,10 @@ every record with its name; `make build` applies edits.
 | 6 | +0xC | index into the category's effect table; `0x020ACC0C` turns it into a pointer at boot (a pointer in RAM, an index in the ROM) |
 | 7 | +0xE | always 0 |
 
+Boot-tested categories (word 0 low byte): 0 = consumable, 1 = equipment (weapons), 2 = equipment (guards), 3 = farm goods (Scales, sold under Farm Goods), 4 and 5 = Digimon-named items (ids 286-791) that can be bought but appear in no sell tab and no inventory list, 6 = key items (Tanemon's Goods). Buying and selling use word 4 as the price; the sale price is half. Equipping bought Novice Dagger/Guard works.
+
+The buy-screen section labels follow the shop's stock-list slot (slot 0 "Consumable Items", slot 1 "Equipment"), not the item's category; the sell screen sorts by the item's category.
+
 ## Shops
 
 `data/shops.txt` (`tools/shop_data.py`) covers the shop stock in overlay 0: 12 shop records (5 bytes at `0x0226137E`: four stock-list numbers and a type byte 0/1/2; 0 = consumables, 1 = equipment/farm goods lists, 2 = special) and 18 stock lists of s16 item ids ended by -1 (pointer table `0x022613BC`). The shop id is the operand of script op 120 `spawn_task` (id 0 = the Item Shop in script 6 and 9). Lists are packed tightly, so a list may shrink but not grow. Which list slot is used where (inferred from the shop code at `0x02250110`): slot 0 = menu state 3, slot 1 = state 2, slot 2 = state 8, slot 3 = state 9. Boot-tested: the type byte selects the shop *screen* and which single slot it reads. Type 0 = item shop menu (Buy Items / Sell, slots 0 and 1). Type 1 = island shop menu (Buy Goods, Buy Island, Renovate Island, Sell Items) reading only slot 2, which must hold island goods (items 226-277); a type 1 shop with an item-shop list in slot 2 or an empty (-1) slot 2 freezes on Buy Goods. Type 2 = tool shop menu (Buy Tools, Sell Items), reading only slot 3. Boot-tested with item-shop stock in slot 3: the list shows, but buying reports "you already own the tool", so the tool shop treats stock as own-once tools (see lists 5 and 17 for valid contents). A shop's type and its populated slots must therefore be changed together.
