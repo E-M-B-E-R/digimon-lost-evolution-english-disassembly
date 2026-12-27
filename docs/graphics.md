@@ -1,7 +1,7 @@
 # Graphics
 
 ## Files
-`make graphics` writes every sprite, plate picture, background and map to `extracted/graphics/` in a few seconds:
+`make graphics` writes every sprite, plate picture, background, map and wall mask (`docs/maps.md`) to `extracted/graphics/` in a few seconds:
 
     sprites/1061_agumon_battle.png   the picture
     sprites/1061_agumon_battle.pal   its colours (JASC-PAL text, one `red green blue` line per palette number)
@@ -11,7 +11,7 @@
 
 Sprites in the species table carry the Digimon's name and `field`, `face`, `battle`, `small` or `plate_outline`.
 Maps carry the place name and id of the first map that shows them (`data/encounters.txt`) and their layer: `ground`, or
-`upper` for what is drawn over the ground (on the map tested, characters are drawn over both). The rest have only their number.
+`upper` for what is drawn over the ground (`data/maps.txt` says whether characters go over or under it). The rest have only their number.
 
 `make` applies the files in `graphics/sprites/`, `graphics/plates/`, `graphics/backgrounds/` and
 `graphics/maps/`. The name must start with the 4-digit number of
@@ -79,8 +79,9 @@ Table at ARM9 `0x02151BF4`, three u32 per background id: entries of `BG_NSCR` (s
 (palette). Read by `0x02087E08`; the loader is `0x02088220`.
 
 ## Maps (262)
-Table at ARM9 `0x02121F68`, 16 bytes per map id, eight s16. The first three are the `MAP_NSCR`, `MAP_NCGR` and `MAP_NCLR`
-entries of the ground, the next three those of the upper layer (-1 = none). The last two are not decoded. Read by
+Table at ARM9 `0x02121F68`, 16 bytes per map: six s16 with the `MAP_NSCR`, `MAP_NCGR` and `MAP_NCLR`
+entries of the ground, then those of the upper layer (-1 = none). Each row starts 4 bytes earlier, with the objects and walls of
+the map (`docs/maps.md`). Read by
 `0x020AA848`. The map records in `STAGE_DATA` give the row for each map (second number) and its place name (sixth number,
 page 3 of `MESPAK01`).
 

@@ -35,6 +35,7 @@ import data_text  # noqa: E402
 import gifts  # noqa: E402
 import graphics  # noqa: E402
 import item_gifts  # noqa: E402
+import map_data  # noqa: E402
 import script_asm  # noqa: E402
 import species_data  # noqa: E402
 import enemy_data  # noqa: E402
@@ -144,7 +145,7 @@ def find_line(moddir, addr):
 # Tables stored inside a code module, which asm/ also lists as raw words
 MODULE_TABLES = [(enemy_data, "enemies"), (item_data, "items"), (skill_data, "skills"),
                  (item_effect_data, "item_effects"), (shop_data, "shops"), (evolution_data, "evolution"),
-                 (evolution_req_data, "evolution_requirements"), (species_data, "species")]
+                 (evolution_req_data, "evolution_requirements"), (species_data, "species"), (map_data, "maps")]
 
 
 def module_blob(rom, name):
@@ -203,7 +204,7 @@ def main(rom_path, out_path, asm_dir="asm"):
     for tool, path in [(data_text, "data/encounters.txt"), (script_asm, "data/scripts"), (gifts, "data/gifts.txt"),
                        (item_gifts, "data/item_gifts.txt"), (battles, "data/battles.txt"),
                        (quest_data, "data/quests.txt")]:
-        if tool.apply(rom):
+        if tool.apply(rom, warnings=warnings) if tool is script_asm else tool.apply(rom):
             changed.append(path)
     # after evolution_req_data, which regenerates some descriptions: a string edited by hand wins
     if text_data.apply(rom, warnings=warnings):

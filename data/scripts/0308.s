@@ -63,5 +63,4 @@ L01CC:
 L02E4:
     exit_0
 .data
-; data tables
-    .byte 0xFF, 0xFF
+.areas  ; id, then the x, y of 4 corners, clockwise

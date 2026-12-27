@@ -16,7 +16,8 @@ into `extracted/` (about 220 MB). The conversion is therefore the main work.
 | Text | Editable source in `text/*.tsv`, built into the MSG packs |
 | Scripts | Editable source in `data/scripts/` |
 | Sprites, plates, backgrounds, map pictures | PNG export and import (`make graphics`, `docs/graphics.md`); the originals stay in `extracted/` |
-| Everything else (map layout, sound, effects) | Opaque blobs in `extracted/` |
+| Maps | Editable: walls as PNG, objects in `data/maps.txt`, exits and positions in `data/scripts/` (`docs/maps.md`) |
+| Everything else (sound, effects) | Opaque blobs in `extracted/` |
 
 Size of what is left to convert (from `extracted/data`): `SPR_NCGR.PAK` 20 MB (sprite graphics),
 `sound_data.sdat` 8.8 MB, `P2D_DATA.PAK` 6.5 MB (UI), `SCRIPT_DATA_ROM.PAK` 4.6 MB (event scripts),
@@ -35,7 +36,7 @@ Size of what is left to convert (from `extracted/data`): `SPR_NCGR.PAK` 20 MB (s
 4. **Graphics.** Convert NCGR/NCLR/NCER/NANR sprites, backgrounds and map tiles to PNG plus small
    metadata, with a converter in `tools/` that reproduces the original bytes. Start with `SPR_*`
    (largest), then `BG_*`, `MAP_*`, `P2D_DATA`.
-5. **Maps and battle effects.** Maps (`MAP_COLL`, `MAP_NSCR`) and `BTLEFF.BIN` / `BTLEFFPK` as
+5. **Battle effects.** `BTLEFF.BIN` / `BTLEFFPK` as
    readable text.
 6. **Audio.** Unpack the SDAT into sequences, banks and waves; store sequences as text, samples as WAV.
 7. **Drop the ROM requirement.** When `extracted/` is empty, remove the extract step, keep

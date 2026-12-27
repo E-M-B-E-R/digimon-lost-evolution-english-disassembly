@@ -10,7 +10,10 @@ Source format (see docs/script_vm.md for the opcodes):
       name_NN  arg, arg, ...     instruction; NN is the opcode number and is what the assembler uses
       opNN     arg, ...          same, for opcodes that have no name yet
   .word 0x1, 2, -3, ...          raw 32-bit words (file header, data tables, unreached code)
-  .byte 0x1, 2                   raw bytes (only the odd tail of a file)
+  .byte 0x1, 2                   raw bytes
+  .points / .areas               start the two position lists at the end (after .data):
+      .point id, x, y                                  a spot on the map, in pixels
+      .area  id, x1, y1, x2, y2, x3, y3, x4, y4        four corners, clockwise
 Operands are decimal or 0x hex numbers, `v0`..`v7` (script variables) or a label (jump targets).
 Text after `;` is a comment.  `;= "..."` comments show dialogue and names; tools/script_comments.py writes them.
 
@@ -21,6 +24,7 @@ Editing rules:
   * To add code, put it after the last original instruction and before the `.data` line, under a label
     of your own (e.g. `my_hook:`), and jump to it from an existing instruction.  The assembler moves the
     data tables after it and updates the two header words that locate them.
+  * Points and areas can be changed, added and removed; docs/maps.md says what uses them.
 """
 import os
 import re
@@ -38,6 +42,8 @@ PAK_NAME = "SCRIPT_DATA_ROM.PAK"
 VAR_LIMIT = -0x7FFFFFF8
 MASK = 0xFFFFFFFF
 WORDS_PER_LINE = 8
+POINT_ARGS = {53: 0, 54: 1, 77: 2, 167: 1}      # op -> operand that is the id of a point
+AREA_ARGS = {52: 0}
 
 
 def _num(v):
@@ -53,14 +59,57 @@ def mnemonic(op):
     return "%s_%d" % (name, op) if name else "op%d" % op
 
 
+def position_lists(raw):
+    """(points, areas) of a script file, or None when its end holds something else.  points is None without a list."""
+    start, mid = struct.unpack_from("<2I", raw, 8)
+
+    def rows(o, end, n):
+        out = []
+        while o + 2 <= end:
+            if struct.unpack_from("<h", raw, o)[0] == -1:
+                return out if o + 2 == end else None
+            if o + 2 * n > end:
+                break
+            out.append(struct.unpack_from("<%dh" % n, raw, o))
+            o += 2 * n
+        return None
+
+    points = rows(start, mid, 3) if start < mid else []
+    areas = rows(mid, len(raw), 9)
+    if not start <= mid <= len(raw) or points is None or areas is None:
+        return None
+    return points if start < mid else None, areas
+
+
+def show_lists(points, areas):
+    out = []
+    if points is not None:
+        out += [".points  ; id, x, y"] + ["    .point %d, %d, %d" % p for p in points]
+    return out + [".areas  ; id, then the x, y of 4 corners, clockwise"] + [
+        "    .area %d,  %s" % (a[0], ",  ".join("%d, %d" % a[i:i + 2] for i in range(1, 9, 2))) for a in areas]
+
+
+def check_area(v):
+    """The game's test needs corners that go clockwise around a shape without dents."""
+    p = [v[i:i + 2] for i in range(1, 9, 2)]
+    for k in range(4):
+        (ax, ay), (bx, by), (cx, cy) = p[k], p[(k + 1) % 4], p[(k + 2) % 4]
+        if (bx - ax) * (cy - by) - (by - ay) * (cx - bx) < 0:
+            raise ValueError("the corners of area %d must go clockwise around a shape without dents, or the game never "
+                             "finds the player inside" % v[0])
+
+
 def disassemble(raw):
     s = script_dis.Script(raw)
     labels = {pc for pc in s.labels if pc in s.insns}
     out = ["; script source, see tools/script_asm.py"]
     pc = 0
+    lists = position_lists(raw)
     while pc < len(raw):
         if pc == s.code_end:
             out.append(".data")
+            if lists:
+                return "\n".join(out + show_lists(*lists)) + "\n"
         if pc in s.insns:
             op, args = s.insns[pc]
             if pc in labels:
@@ -111,6 +160,32 @@ def assemble(text, name="<script>"):
         if head == ".data":
             items.append(("data", n))
             continue
+        if head in (".points", ".areas"):
+            if any(i[0] == head[1:] for i in items) or (head == ".points" and any(i[0] == "areas" for i in items)):
+                raise ValueError("%s:%d: one .points list, then one .areas list" % (name, n))
+            if not any(i[0] == "data" for i in items):
+                raise ValueError("%s:%d: %s must come after .data" % (name, n, head))
+            items.append((head[1:], n))
+            continue
+        if head in (".point", ".area"):
+            part = next((i[0] for i in reversed(items) if i[0] in ("points", "areas")), "")
+            if part != head[1:] + "s":
+                raise ValueError("%s:%d: %s lines belong below .%ss" % (name, n, head, head[1:]))
+            want = 3 if head == ".point" else 9
+            try:
+                v = [int(t, 0) for t in toks]
+            except ValueError:
+                raise ValueError("%s:%d: %s takes plain numbers" % (name, n, head))
+            if len(v) != want or not all(-32768 <= x <= 32767 for x in v) or v[0] < 0:
+                raise ValueError("%s:%d: %s takes %d numbers up to 32767, starting with an id of 0 or more" % (
+                    name, n, head, want))
+            if want == 9:
+                try:
+                    check_area(v)
+                except ValueError as e:
+                    raise ValueError("%s:%d: %s" % (name, n, e))
+            items.append(("row", v, n))
+            continue
         if head in (".word", ".byte"):
             items.append((head[1:], toks, n))
             continue
@@ -121,6 +196,17 @@ def assemble(text, name="<script>"):
         if op not in OPS:
             raise ValueError("%s:%d: unknown opcode %d" % (name, n, op))
         items.append(("insn", op, toks, n))
+
+    lists = [i for i in items if i[0] in ("points", "areas", "row")]
+    if lists:
+        if not any(i[0] == "areas" for i in lists):
+            raise ValueError("%s: .points needs an .areas line after it, even without areas" % name)
+        first = items.index(lists[0])
+        if any(i[0] not in ("points", "areas", "row") for i in items[first:]):
+            raise ValueError("%s: nothing can follow the .points and .areas lists" % name)
+        if items[first - 1][0] != "data":
+            raise ValueError("%s: .points and .areas must come right after .data" % name)
+        del items[first:]
 
     # pass 1: addresses
     labels, pc, data_pos = {}, 0, None
@@ -191,6 +277,15 @@ def assemble(text, name="<script>"):
         if delta:
             # the data tables are found through these two header words, so they follow the new code
             struct.pack_into("<2I", out, 8, code_end + delta, size + delta)
+    if lists:
+        for it in lists:
+            if it[0] == "row":
+                out += struct.pack("<%dh" % len(it[1]), *it[1])
+            elif it[0] == "areas":
+                if lists[0][0] == "points":
+                    out += b"\xff\xff"
+                struct.pack_into("<2I", out, 8, data_pos, len(out))
+        out += b"\xff\xff"
     return bytes(out)
 
 
@@ -215,6 +310,29 @@ def export(ex, out):
     print("wrote %d scripts to %s" % (n, out))
 
 
+def convert(path):
+    """Rewrite the `.word` lists at the end of a script source as .points and .areas; everything above stays."""
+    with open(path, encoding="utf-8", newline="") as fh:
+        old = fh.read()
+    lines = old.splitlines()
+    at = next((i for i, ln in enumerate(lines) if ln.split(";")[0].strip() == ".data"), None)
+    if at is None or any(ln.split(";")[0].strip() in (".points", ".areas") for ln in lines[at:]):
+        return False
+    raw = assemble(old, os.path.basename(path))
+    lists = position_lists(raw)
+    if not lists:
+        return False
+    notes = ["; " + ln.partition(";")[2].strip() for ln in lines[at + 1:] if ";" in ln]
+    notes = [n for n in notes if n != "; data tables"]
+    eol = "\r\n" if "\r\n" in old else "\n"
+    new = eol.join(lines[:at + 1] + notes + show_lists(*lists)) + eol
+    if assemble(new, os.path.basename(path)) != raw:
+        raise ValueError("%s: could not convert the position lists" % path)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(new)
+    return True
+
+
 def verify(ex):
     bad = 0
     for idx, raw in _entries(ex):
@@ -235,9 +353,45 @@ def verify(ex):
 MAX_SCRIPT_SIZE = 0xFA74
 
 
-def apply(rom, src=DEFAULT_DIR):
+def position_problems(raw):
+    """What is wrong with the ids of points and areas: repeated ones, and ones the code uses that do not exist."""
+    lists = position_lists(raw)
+    if not lists:
+        return set()
+    ids = [[r[0] for r in rows or []] for rows in lists]
+    out = {"%s %d is in the list twice; the game uses the first" % (w, i)
+           for w, have in zip(("point", "area"), ids) for i in have if have.count(i) > 1}
+    for op, a in script_dis.Script(raw).insns.values():
+        for users, at, w, have in ((POINT_ARGS, POINT_ARGS.get(op), "point", ids[0]),
+                                   (AREA_ARGS, AREA_ARGS.get(op), "area", ids[1])):
+            if at is not None and a[at] >= 0 and a[at] not in have:
+                out.add("%s uses %s %d, which is not in the list" % (mnemonic(op), w, a[at]))
+    return out
+
+
+def warp_problems(pak, get):
+    """Warps to a script or point that does not exist; get(i) = the bytes of script i."""
+    points, out = {}, set()
+    for i in range(len(pak.orig)):
+        raw = get(i)
+        if raw[:4] != b"daeh":
+            continue
+        lists = position_lists(raw)
+        points[i] = {p[0] for p in lists[0] or []} if lists else None
+    for i in points:
+        for op, a in script_dis.Script(get(i)).insns.values():
+            if op == 70 and a[0] >= 0 and a[1] >= 0:
+                if a[0] not in points:
+                    out.add((i, "warp_70 goes to script %d, which does not exist" % a[0]))
+                elif points[a[0]] is not None and a[1] not in points[a[0]]:
+                    out.add((i, "warp_70 goes to point %d of script %04d, which is not in its list" % (a[1], a[0])))
+    return out
+
+
+def apply(rom, src=DEFAULT_DIR, warnings=None):
     if not os.path.isdir(src):
         return False
+    warnings = [] if warnings is None else warnings
     p = rom.pak(PAK_NAME)
     for f in sorted(os.listdir(src)):
         if not f.endswith(".s"):
@@ -250,7 +404,13 @@ def apply(rom, src=DEFAULT_DIR):
         if len(data) > MAX_SCRIPT_SIZE:
             sys.exit("%s: %d bytes exceeds the engine's script buffer (%d bytes)" % (f, len(data), MAX_SCRIPT_SIZE))
         p.entries[idx][:] = data
-    return p.dirty()
+        if data != p.orig[idx]:
+            warnings += ["data/scripts/%s: %s" % (f, t) for t in sorted(position_problems(data) - position_problems(p.orig[idx]))]
+    if not p.dirty():
+        return False
+    warnings += ["data/scripts/%04d.s: %s" % t for t in sorted(
+        warp_problems(p, lambda i: bytes(p.entries[i])) - warp_problems(p, lambda i: p.orig[i]))]
+    return True
 
 
 def apply_operands(pak, idx, pc, op, args, where):

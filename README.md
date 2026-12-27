@@ -46,7 +46,8 @@ make setup     # venv with capstone + keystone
 make init      # once: extract the ROM, rebuild it untouched and check the SHA-1
 make           # build your hack: asm/ + src/ + data/ + text/ + graphics/  ->  build/asm_rom.nds (same as `make build`)
 make comments  # refresh the dialogue/name comments in data/scripts after editing text/ or data/
-make graphics  # write sprites, plates, backgrounds and maps as PNG to extracted/graphics/
+make graphics  # write sprites, plates, backgrounds, maps and walls as PNG to extracted/graphics/
+make maps      # build, then draw every map with walls, exits and positions marked to build/maps/
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
 make convert   # turn old-layout data tables (enemies, items, skills, ...) into named fields (keeps your edits)
 ```
@@ -77,8 +78,10 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 `make build` also applies these files:
 - `text/MESPAK00-05.tsv` (`tools/text_data.py export`): every string of the game, keyed by message id: dialogue (03), names (00),
   menus (01), descriptions (02, 04). Strings can get longer and new ones can be added (`docs/text_system.md`).
-- `graphics/{sprites,plates,backgrounds,maps}/` (`make graphics`): copies of the exported PNG and palette files. Only what you
+- `graphics/{sprites,plates,backgrounds,maps,walls}/` (`make graphics`): copies of the exported PNG and palette files. Only what you
   changed is written (`docs/graphics.md`).
+- `data/maps.txt` (`tools/map_data.py export`): pictures, walls, scenery objects and moving colours of every map. Exits and
+  positions are at the end of each `data/scripts/*.s` (`docs/maps.md`).
 - `data/encounters.txt` (`tools/data_text.py export`): map records, drop rows and wild-encounter
   tables of `STAGE_DATA.PAK`. Changing an enemy id changes which Digimon appear (`docs/encounters.md`).
 - `docs/battle_animation.md`: how fast HP/MP bars drain (editable float constant), battle UI and death animations, and other battle timers.

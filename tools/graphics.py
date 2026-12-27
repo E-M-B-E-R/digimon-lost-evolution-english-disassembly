@@ -4,8 +4,8 @@
     graphics.py export [extracted] [outdir] [--png kind number ...]   (`make graphics`: everything)
     graphics.py area <kind> <number> <out.png>   the drawable area of a picture, in white
 
-Kinds: sprites, plates, backgrounds, maps.  The build applies graphics/<kind>/NNNN*.png (pixels) and NNNN*.pal (colours).
-Only pixels and colours that differ from the original are written.
+Kinds: sprites, plates, backgrounds, maps, walls.  The build applies graphics/<kind>/NNNN*.png (pixels) and NNNN*.pal (colours).
+Only pixels and colours that differ from the original are written.  Walls are black (blocked) and white PNGs without colours to edit.
 """
 import math
 import os
@@ -18,10 +18,11 @@ import png  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER = os.path.join(ROOT, "graphics")
-KINDS = {"sprites": 3025, "plates": 749, "backgrounds": 241, "maps": 349}
+KINDS = {"sprites": 3025, "plates": 749, "backgrounds": 241, "maps": 349, "walls": 212}
 BITMAP_TABLE = 0x0211D160       # s16 per sprite: its entry in SPR_NCBR, a second copy of the tiles, or -1
 BACKGROUND_TABLE = 0x02151BF4   # 3 u32 per background: screen, tiles, palette
-MAP_TABLE, MAPS = 0x02121F68, 262   # 8 s16 per map: screen, tiles, palette of the ground, the same of the upper layer, 2 unknown
+MAP_TABLE, MAPS = 0x02121F68, 262   # 8 s16 per map: screen, tiles, palette of the ground, the same of the upper layer
+                                    # (each row really starts 4 bytes earlier, see map_data.py)
 TILE_UNIT = 128                 # bytes per step of a piece's tile number
 SIZES = (((8, 8), (16, 16), (32, 32), (64, 64)), ((16, 8), (32, 8), (32, 16), (64, 32)),
          ((8, 16), (8, 32), (16, 32), (32, 64)))
@@ -442,16 +443,58 @@ class Screen(Picture):
         return []
 
 
+class Walls:
+    """Where nobody can walk: one bit per pixel, in 32-bit words with the leftmost pixel in the highest bit."""
+    kind, cells, columns, palette, group = "walls", 1, 1, [0x7FFF, 0], 2
+
+    def __init__(self, get, n):
+        d = get("MAP_COLL", n)
+        self.n = n
+        self.w, self.h, stride, size = struct.unpack_from("<4I", d)
+        self.cw, self.ch = self.w, self.h
+        if stride != self.w or size * 8 != self.w * self.h or len(d) != 16 + size:
+            raise GraphicsError("walls %d: unexpected size" % n)
+        bits = bytearray(d[16:])
+        bits[::4], bits[1::4], bits[2::4], bits[3::4] = bits[3::4], bits[2::4], bits[1::4], bits[::4]
+        self.sheet = b"".join(map(BITS.__getitem__, bits))
+
+    def read(self, path):
+        """The sheet drawn in a PNG: black is blocked, white or transparent is free."""
+        img = open_png(self, path)
+        kinds = []
+        for r, g, b, a in img.colors:
+            level = (r + g + b) // 3
+            kinds.append(0 if a < 128 or min(r, g, b) >= 224 else 1 if max(r, g, b) < 32 else 2 + level)
+        sheet = bytearray(min(kinds[p], 2) for p in img.pixels)
+        wrong = sheet.count(2)
+        if wrong:
+            p = sheet.index(2)
+            raise GraphicsError("%s: use only black (blocked) and white (free); %d pixel(s) have another colour, the first "
+                                "at %d,%d" % (rel(path), wrong, p % self.w, p // self.w))
+        return bytes(sheet)
+
+    def pack(self, sheet):
+        out = bytearray(int(sheet[p:p + 8].translate(DIGITS), 2) for p in range(0, len(sheet), 8))
+        out[::4], out[1::4], out[2::4], out[3::4] = out[3::4], out[2::4], out[1::4], out[::4]
+        return out
+
+
+BITS = [bytes(v >> 7 - i & 1 for i in range(8)) for v in range(256)]
+DIGITS = bytes([48, 49]) + bytes(254)
+
+
 def load(kind, get, n, tables):
     """The original picture n of a kind."""
     if kind == "sprites":
         return Sprite(get, n)
+    if kind == "walls":
+        return Walls(get, n)
     return Plate(get, n) if kind == "plates" else Screen(kind, get, n, tables)
 
 
 # --- export ------------------------------------------------------------------
 def from_extracted(ex):
-    ext = {"NCGR": "ncg", "NCLR": "ncl", "NCER": "nce", "NSCR": "nsc", "DATA": "bin"}
+    ext = {"NCGR": "ncg", "NCLR": "ncl", "NCER": "nce", "NSCR": "nsc", "DATA": "bin", "COLL": "bin"}
 
     def get(pak, i):
         with open(os.path.join(ex, "pak", pak, "%04d.%s" % (i, ext[pak[-4:]])), "rb") as fh:
@@ -500,6 +543,15 @@ def map_names(ex, tables):
     return {screen: "%s_%s" % (records.get(uses[0][0], "unused"), uses[0][1]) for screen, uses in tables.used_by.items()}
 
 
+def wall_names(ex):
+    """{walls: "chip_forest_map2061"}: place name and id of the first map that uses them."""
+    import map_data
+    names, out = map_data.Places.from_extracted(ex).rows(), {}
+    for m, r in enumerate(map_data.map_rows(read_arm9(ex))):
+        out.setdefault(r[1], plain(re.sub(r"map (\d+).*", r"map\1", names.get(m, "unused"))))
+    return out
+
+
 def write_pal(path, palette):
     with open(path, "w", newline="\r\n") as fh:
         fh.write("JASC-PAL\n0100\n%d\n" % len(palette))
@@ -511,8 +563,10 @@ def _export_one(job):
     pic = load(kind, from_extracted(ex), n, Tables(read_arm9(ex)))
     stem = "%04d%s" % (n, "_" + name if name else "")
     path = os.path.join(out, kind, stem)
-    png.write(path + ".png", pic.w, pic.h, pic.sheet, [rgb(c) for c in pic.palette], clear_numbers(pic))
-    write_pal(path + ".pal", pic.palette)
+    png.write(path + ".png", pic.w, pic.h, pic.sheet, [rgb(c) for c in pic.palette],
+              () if kind == "walls" else clear_numbers(pic))
+    if kind != "walls":
+        write_pal(path + ".pal", pic.palette)
     line = "%s/%s.png\t%d\t%dx%d\t%d\t%d" % (kind, stem, pic.cells, pic.cw, pic.ch, pic.columns, len(pic.palette))
     return line + ("\t%d of %d" % (len({e & 1023 for e in pic.entries}), len(pic.tiles)) if isinstance(pic, Screen) else "")
 
@@ -520,7 +574,7 @@ def _export_one(job):
 def export(ex="extracted", out=None, only=None):
     import multiprocessing
     out = out or os.path.join(ex, "graphics")
-    names, jobs = {"sprites": sprite_names(ex), "maps": map_names(ex, Tables(read_arm9(ex)))}, []
+    names, jobs = {"sprites": sprite_names(ex), "maps": map_names(ex, Tables(read_arm9(ex))), "walls": wall_names(ex)}, []
     for kind, count in KINDS.items():
         os.makedirs(os.path.join(out, kind), exist_ok=True)
         jobs += [(ex, out, kind, n, names.get(kind, {}).get(n))
@@ -813,6 +867,17 @@ def apply(rom, folder=FOLDER, warnings=None):
         jobs, errors, count = [], [], 0
         for (kind, n), f in sorted(files.items()):
             pic = load(kind, entry.original, n, tables)
+            if kind == "walls":
+                try:
+                    if ".pal" in f:
+                        raise GraphicsError("%s: walls have no palette" % rel(f[".pal"]))
+                    sheet = pic.read(f[".png"])
+                    if sheet != pic.sheet:
+                        entry("MAP_COLL", n)[16:] = pic.pack(sheet)
+                        count += 1
+                except GraphicsError as e:
+                    errors.append(str(e))
+                continue
             try:
                 jobs.append((pic, f, palette_edit(pic, f.get(".png"), f.get(".pal"))))
             except GraphicsError as e:

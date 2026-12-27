@@ -11,7 +11,7 @@ FLAT     := extracted/ghidra/arm9_02000000.bin
 PAKS     := extracted/pak/.done
 
 .DEFAULT_GOAL := build
-.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert graphics
+.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert graphics maps
 all: build
 
 setup:
@@ -83,14 +83,14 @@ convert: | $(FLAT)
 # and the text into build/export_text/
 EXPORTS := data_text:encounters gifts:gifts item_gifts:item_gifts battles:battles enemy_data:enemies item_data:items \
            skill_data:skills item_effect_data:item_effects shop_data:shops quest_data:quests \
-           evolution_data:evolution evolution_req_data:evolution_requirements species_data:species
+           evolution_data:evolution evolution_req_data:evolution_requirements species_data:species map_data:maps
 export: | $(PAKS) $(FLAT)
 	@mkdir -p build/export
 	@$(PY) tools/script_asm.py export extracted build/export/scripts
 	@$(PY) tools/text_data.py export extracted build/export_text
 	@for e in $(EXPORTS); do $(PY) tools/$${e%%:*}.py export extracted build/export/$${e##*:}.txt || exit 1; done
 
-# Sprites, plates, backgrounds and maps as PNG -> extracted/graphics/ (your edits go in graphics/, which is left untouched)
+# Sprites, plates, backgrounds, maps and walls as PNG -> extracted/graphics/ (your edits go in graphics/, which is left untouched)
 graphics: | $(PAKS) $(FLAT)
 	@$(PY) tools/graphics.py export
 
@@ -98,6 +98,10 @@ graphics: | $(PAKS) $(FLAT)
 build: | $(FLAT)
 	@mkdir -p build
 	$(PY) tools/build_asm.py "$(ROM)" build/asm_rom.nds
+
+# Build, then draw the maps of your ROM with walls, points, areas and objects marked -> build/maps/ (SCRIPT="44 60": only those)
+maps: build
+	@$(PY) tools/map_view.py build/asm_rom.nds build/maps $(SCRIPT)
 
 # Apply patches/*.py (those with ENABLED = True) to the original ROM -> build/patched.nds
 patched: | $(FLAT)
