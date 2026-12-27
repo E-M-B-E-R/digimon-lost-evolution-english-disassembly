@@ -184,16 +184,15 @@ def cmp_imm(n):
 
 def raise_count(rom, pack, old, new):
     """Tell the game that a pack now has `new` strings instead of `old`."""
-    arm9 = rom.arm9
-    for addr in COUNTS.get(pack, ()):
-        word = arm9.u32(addr)
+    for addr in (a for word in COUNTS.get(pack, ()) for a in rom.places(word)):
+        word = rom.code_word(addr)
         if word == old:
-            arm9.set32(addr, new)
+            rom.set_code_word(addr, new)
         elif word & 0x0FF0FFFF == 0x03500000 | cmp_imm(old):
             n = new
             while cmp_imm(n) is None:  # not every number fits; the next one that does is close
                 n += 1
-            arm9.set32(addr, word & ~0xFFF | cmp_imm(n))
+            rom.set_code_word(addr, word & ~0xFFF | cmp_imm(n))
         # anything else was changed by hand in asm/: leave it
 
 

@@ -7,8 +7,10 @@ freeze the console (`mov r0, #286` becomes `movw`).  Every source instruction is
 capstone, and one that needs a newer CPU is an error.  `nop` is emitted as the ARMv5 `mov r0, r0` /
 `mov r8, r8`, because the dedicated nop encodings do not exist there either.
 """
+import os
 import re
 import sys
+import tempfile
 
 import capstone as cs
 from capstone import arm as carm
@@ -22,6 +24,8 @@ _OLD_MULS = {carm.ARM_INS_MUL, carm.ARM_INS_MLA, carm.ARM_INS_UMULL, carm.ARM_IN
              carm.ARM_INS_SMLAL}
 _LABEL = re.compile(r"^\s*(?:\.?[A-Za-z_$][\w.$]*:\s*)+")
 _NOP = re.compile(r"^((?:\s*\.?[A-Za-z_$][\w.$]*:)?\s*)nop\s*$", re.I)
+# Thumb instructions that name a label: b, beq ..., ldr rN, label
+_FAR = re.compile(r"^(?:b(?!l\b|lx?\b|x\b|ic|kpt)\w*\s+[.A-Za-z_][\w.]*|ldr\w*\s+\w+\s*,\s*[.A-Za-z_][\w.]*)$", re.I)
 _KS, _CS = {}, {}
 
 try:
@@ -80,9 +84,41 @@ def asm(addr, text, thumb=False, check=True):
         lines = [_NOP.sub(lambda m: m.group(1) + ("mov r8, r8" if thumb else "mov r0, r0"), ln) for ln in lines]
         for ln in lines:
             _check(ln, addr, thumb)
-    engine = _ks(thumb)
-    try:
-        out, _ = engine.asm("\n".join(lines), addr)
-    except ks.KsError as e:
-        raise AsmError(str(e))
-    return bytes(out or b"")
+    probes = []
+    if check and thumb:         # keystone makes a 4-byte instruction of a newer CPU if a label is too far for 2 bytes
+        for k, ln in enumerate(lines):
+            m = _FAR.match(_LABEL.sub("", ln).strip())
+            if m:
+                head = ln[:len(ln) - len(_LABEL.sub("", ln))]
+                lines[k] = "%s\n__s%d:\n%s\n__e%d:" % (head, k, _LABEL.sub("", ln), k)
+                probes.append((k, m.group(0)))
+        lines += [".hword __e%d - __s%d" % (k, k) for k, _ in probes]
+    out, printed = _quiet(_ks(thumb), "\n".join(lines), addr)
+    out = bytes(out or b"")
+    if check and "out of range" in printed:
+        bad = [ln.strip() for ln in printed.split("\n")[1:2]]
+        raise AsmError("the target of `%s` is too far away" % "".join(bad))
+    if probes:
+        sizes, out = out[-2 * len(probes):], out[:-2 * len(probes)]
+        for (_, text), n in zip(probes, sizes[::2]):
+            if n != 2:
+                raise AsmError("the target of `%s` is too far away" % text)
+    return out
+
+
+def _quiet(engine, text, addr):
+    """(code, what keystone printed): it only prints a message if a target is out of range, and returns wrong code."""
+    sys.stderr.flush()
+    keep = os.dup(2)
+    with tempfile.TemporaryFile() as f:
+        os.dup2(f.fileno(), 2)
+        try:
+            out, _ = engine.asm(text, addr)
+        except ks.KsError as e:
+            raise AsmError(str(e))
+        finally:
+            os.dup2(keep, 2)
+            os.close(keep)
+            f.seek(0)
+            printed = f.read().decode("latin-1")
+    return out, printed

@@ -201,6 +201,7 @@ class Rom:
         self._paks = {}
         self.free = []                      # places in the ROM that files left
         self.messages = []
+        self.relocated = []                 # functions that were laid out again (hooks.py)
 
     def u32(self, o):
         return struct.unpack_from("<I", self.buf, o)[0]
@@ -265,12 +266,38 @@ class Rom:
             sys.exit("the extra code block is full: new records and new code need %d bytes, it holds %d" % (len(self.extra), EXTRA_MAX))
         return addr
 
+    def places(self, addr):
+        """Where the ARM9 word that was at `addr` is now: functions of asm/ may have moved.  Empty if it is gone."""
+        out = [addr]
+        for r in self.relocated:
+            if r["module"] == "arm9":
+                if r["start"] <= addr < r["end"]:
+                    out = [] if r["gone"](addr) else out
+                    if not r["copies"].get(addr):
+                        return []
+                out = out + r["copies"].get(addr, [])
+        return out
+
+    def code_word(self, addr):
+        """A word of the ARM9 code, or of the extra code block."""
+        if addr >= EXTRA_BASE:
+            return struct.unpack_from("<I", self.extra, addr - EXTRA_BASE)[0]
+        return self.arm9.u32(addr)
+
+    def set_code_word(self, addr, value):
+        if addr >= EXTRA_BASE:
+            struct.pack_into("<I", self.extra, addr - EXTRA_BASE, value)
+        else:
+            self.arm9.set32(addr, value)
+
     def patch_word(self, addr, value):
         """Change a word of the ARM9 code after the edits of asm/ are in; stops if one of them is at the same place."""
-        old, now = (struct.unpack_from("<I", d, addr - ARM9_BASE)[0] for d in (self.arm9.orig, self.arm9.data))
-        if now not in (old, value):
-            sys.exit("asm/arm9 changes the word at 0x%08X, which new records of data/ or sound/ need too" % addr)
-        self.arm9.set32(addr, value)
+        old = struct.unpack_from("<I", self.arm9.orig, addr - ARM9_BASE)[0]
+        places = self.places(addr)
+        if not places or any(self.code_word(a) not in (old, value) for a in places):
+            sys.exit("asm/arm9 or src/ changes the word at 0x%08X, which new records of data/ or sound/ need too" % addr)
+        for a in places:
+            self.set_code_word(a, value)
 
     def memory(self, addr, size):
         """Bytes at an address of a built ROM's ARM9 image or of its extra code block."""
@@ -373,15 +400,24 @@ class Rom:
             return body
         if len(self.extra) > EXTRA_MAX:
             sys.exit("the extra code block is %d bytes, the limit is %d" % (len(self.extra), EXTRA_MAX))
-        data = bytes(self.extra) + b"\0" * (-len(self.extra) % 32)
+        size = len(self.extra) + -len(self.extra) % 32
+        heap = self.places(HEAP_START)              # its function may have moved into the extra block itself
+        if not heap or any(self.code_word(a) != EXTRA_BASE for a in heap):
+            sys.exit("cannot load the extra code block: the heap start (0x%08X) was edited" % HEAP_START)
+        for a in heap:
+            if a >= EXTRA_BASE:
+                self.set_code_word(a, EXTRA_BASE + size)
+        data = bytes(self.extra) + b"\0" * (size - len(self.extra))
         mp = self._module_params(body) - 4         # list start, list end, data start, BSS start, BSS end, ...
         start, end = (a - ARM9_BASE for a in struct.unpack_from("<II", body, mp))
-        if end != len(body) or end - start != 24 or struct.unpack_from("<I", body, HEAP_START - ARM9_BASE)[0] != EXTRA_BASE:
-            sys.exit("cannot load the extra code block: the autoload list or the heap start (0x%08X) was edited" % HEAP_START)
+        if end != len(body) or end - start != 24:
+            sys.exit("cannot load the extra code block: the autoload list was edited")
         blocks = bytes(body[start:end]) + struct.pack("<3I", EXTRA_BASE, len(data), 0)
         body[start:] = data + blocks
         struct.pack_into("<II", body, mp, ARM9_BASE + start + len(data), ARM9_BASE + len(body))
-        struct.pack_into("<I", body, HEAP_START - ARM9_BASE, EXTRA_BASE + len(data))
+        for a in heap:
+            if a < EXTRA_BASE:
+                struct.pack_into("<I", body, a - ARM9_BASE, EXTRA_BASE + size)
         return body
 
     def finish(self, out):

@@ -48,8 +48,8 @@ tested in its heaviest scenes.
 ## `@hook` and `@replace`
 
 - `@hook <addr>` (ARM only) replaces the instruction at `<addr>` with a branch to a stub in free space. The stub saves r0-r3, r12, lr and flags, runs your code, restores them, runs the displaced instruction and returns to `addr+4`. Branches, calls, returns and PC-relative instructions cannot be displaced.
-- `@replace <Name> <addr> <size> [arm|thumb] [pinned]` replaces a whole function. If the new code fits it is nop-padded. If an ARM function grows it moves to free space and the old entry jumps to it. Thumb and `pinned` functions must fit.
-- `python tools/extract_func.py <module> <Name|0xADDR>` writes a verified, editable `src/funcs/<Name>.s`. Edit it, then `make build`. Functions that do not disassemble cleanly are refused.
+- `@replace <Name> <addr> <size> [arm|thumb]` replaces a whole function. If the new code fits it stays in place, else it moves to free space and the old address jumps to it, as with [functions of `asm/` that change their length](asm.md#functions-that-change-their-length). (`pinned` in older files has no effect.)
+- `python tools/extract_func.py <module> <Name|0xADDR>` writes a verified, editable `src/funcs/<Name>.s`. Edit it, then `make build`. The same can be done in `asm/` itself; a file of its own is easier to share and survives `make asm`. Functions that do not disassemble cleanly are refused.
 
 The ARM9 is ARMv5TE. The build refuses instructions it does not have, such as `movw`/`movt`, `uxtb` or `cbz`, because
 they freeze the DS. The usual cause is an immediate that is not an encodable rotated byte (`mov r0, #286`). Use

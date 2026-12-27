@@ -32,9 +32,45 @@ name) and every file, so search there first.
 ## Editing it
 
 * **Numbers:** change the value of a `.word`, `.hword` or `.byte` line.
-* **Instructions:** change the text and delete the hex bytes after the address (`; 02000222`). The new instruction must have the same size;
-  fill up with `nop`. Labels may be used.
-* Keep the `; address` of every line. Code here cannot grow. To add code or make a function longer, use `src/` ([hooks](hooks.md)).
+* **Instructions:** change the text and delete the hex bytes after the address (`; 02000222`). Labels may be used.
+* **More or fewer lines:** inside a function, lines can be added, deleted and moved. A new line has no `; address`. Lines that stay keep
+  theirs. See [Functions that change their length](#functions-that-change-their-length).
+* Outside of functions every line keeps its `; address`. New functions and tables go into `src/` ([hooks](hooks.md)).
+
+### Functions that change their length
+This adds two instructions to `RandRange`:
+
+        ldr      r0, [r2]                 ; 02079200 000092e5
+        cmp      r1, #0x64
+        movhi    r1, #0x64
+        moveq    r1, #1                   ; 02079204 0110a003
+
+The build lays such a function out again (`tools/relocate.py`) and prints its new size and place. If it still fits, it stays where it was.
+Otherwise it moves to free space, normally the extra code block of 128 KB ([hooks](hooks.md)), and a jump at the old address leads to it.
+Jumps, jump tables and the numbers a function loads are adjusted, and so are the places where other code enters it in the middle. The
+flags can be in use where you add a line, as in this example between `movs` and `moveq`: then the new line must not change them.
+
+A jump goes to the place of its label. A line added behind the label runs after the jump, a line in front of it does not.
+
+In new lines:
+
+| | |
+|---|---|
+| `ldr r0, =0x12345678`, `ldr r0, =ItemGetRecord` | any number or address. The build stores it behind the function, or in a gap of the code if that is too far away |
+| `b .loc_0207AABB`, `bl MyFunction` | labels of all listings (not of `arm7`), of `src/`, and your own (`.loop:`) |
+| `.word`, `.hword`, `.byte`, `.space`, `.align`, `.ascii`, `.asciz` | data |
+| `.ltorg` | stores the numbers of the `ldr` lines before it here. Only needed when the build asks for it |
+| `[pc, #8]` | not possible. Use one of the forms above |
+
+A jump table (`addls pc, pc, r0, lsl #2`) is followed by one `b` line for each value. More `b` lines can be added at its end; the `cmp` before
+it holds the highest value.
+
+The build stops and says why if a function cannot change its length. That is so for:
+
+* the start-up code before `0x02000C5C`, which runs before the extra code block is loaded (it can change as long as it does not grow),
+  and the code at `0x0215C100`-`0x0215C640`, which runs at `0x01FF8000`
+* a few functions that calculate a jump into their own code, mostly divisions and the like
+* very short Thumb functions, where the jump to the new place does not fit (12 bytes, or 14)
 
 An edited module is stored uncompressed in the ROM.
 
