@@ -34,6 +34,15 @@ PACKS = {
     5: (100, True, "lines spoken by your Digimon: 6 personalities x 151 messages (op159 in data/scripts)"),
 }
 PAGE_MAX = 0xFFFF      # page buffer of the loader MsgLoadPack (sizes at ARM9 0x02121F30)
+# The game keeps the number of strings of a pack in its code and shows string 0 of pack 00 ("ERROR") for any id past it.
+# pack -> addresses of that number (ARM9): plain words, or the instruction `cmp rN, #number`
+COUNTS = {
+    0: (0x02106478,),
+    2: (0x02106604, 0x02106664),
+    3: (0x021064D0, 0x0210652C),
+    4: (0x021065EC,),
+    5: (0x021066E8, 0x02106740),
+}
 DIALOGUE_MAX = 0x7FF   # buffer MsgBoxTask expands a message into (0x020A4D18)
 SLOT_MAX = 41          # a ^0-^9 name slot is 42 bytes
 _ESC = {"n": "\n", "t": "\t", "r": "\r", "\\": "\\"}
@@ -151,6 +160,30 @@ def check(pack, text, old, page, longest_line, known, where, warnings):
         warnings.append("%s: %s never appears in the original text, so the fonts may not have it" % (where, odd))
 
 
+def cmp_imm(n):
+    """The 12-bit operand of `cmp rN, #n`, or None if the instruction cannot hold n."""
+    for rot in range(16):
+        v = (n << 2 * rot | n >> (32 - 2 * rot)) & 0xFFFFFFFF
+        if v < 256:
+            return rot << 8 | v
+    return None
+
+
+def raise_count(rom, pack, old, new):
+    """Tell the game that a pack now has `new` strings instead of `old`."""
+    arm9 = rom.arm9
+    for addr in COUNTS.get(pack, ()):
+        word = arm9.u32(addr)
+        if word == old:
+            arm9.set32(addr, new)
+        elif word & 0x0FF0FFFF == 0x03500000 | cmp_imm(old):
+            n = new
+            while cmp_imm(n) is None:  # not every number fits; the next one that does is close
+                n += 1
+            arm9.set32(addr, word & ~0xFFF | cmp_imm(n))
+        # anything else was changed by hand in asm/: leave it
+
+
 def apply(rom, src=DEFAULT_DIR, warnings=None):
     """Write the edited strings.  A string left at its original keeps whatever the ROM has now, so the
     descriptions data/evolution_requirements.txt regenerates survive unless the text itself was edited."""
@@ -194,6 +227,10 @@ def apply(rom, src=DEFAULT_DIR, warnings=None):
                          % (path, show_id(pack, page, 0), show_id(pack, page, len(out) - 1), len(data), PAGE_MAX))
             p.entries[page][:] = data
             changed = True
+        total, was = ([(len(c) - 1) * (per or 0) + len(c[-1]) for c in (
+            [range(max(k, len(o))) for k, o in zip(counts, orig)], orig)])
+        if total > was:
+            raise_count(rom, pack, was, total)
     return changed
 
 

@@ -23,6 +23,8 @@ Edit `text/MESPAK0N.tsv` and run `make`. Each line is `<message id> TAB <text>`:
 - To find where a line is used, search `data/scripts/` for it. `make comments` refreshes that text after your edits.
 - Do not delete or renumber lines; leave the text empty instead.
 - New messages take the next free ids at the end of a file (pack 03: `0x12D1` to `0x1387`), or of a page in pack 01.
+  The game keeps the number of messages in its code (`COUNTS` in `tools/text_data.py`) and shows "ERROR" for higher ids;
+  the build raises that number. Boot-tested with a new message in pack 03.
 - `data/evolution_requirements.txt` regenerates the description of each species you edit there. A description also
   edited in `MESPAK04.tsv` keeps your own text.
 
