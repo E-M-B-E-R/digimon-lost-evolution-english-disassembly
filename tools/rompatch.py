@@ -8,6 +8,7 @@ Usage: rompatch.py <orig.nds> <out.nds> [patch.py ...]
 A patch script defines `apply(rom)`.  `rom` is a Rom (see below):
     rom.arm9                    Blob of the decompressed ARM9 (base 0x02000000)
     rom.overlay(n)              Blob of decompressed overlay n (base from the overlay table)
+    rom.extra                   bytearray loaded at EXTRA_BASE at boot; empty unless new code is added
     rom.file("MSG/MESPAK03.PAK")  bytearray of a data file (path relative to data/)
     rom.pak("MAP_INFO.PAK")     Pak: .entries[i] is a bytearray, edit in place or assign
     rom.force_rewrite("arm9", 0, ...)  store modules uncompressed even if unchanged
@@ -37,6 +38,10 @@ import pak as pakmod  # noqa: E402
 from disasm import blz_decompress  # noqa: E402
 
 ARM9_BASE = 0x02000000
+# Extra code block: loaded at boot right after the last overlay, where the game's heap used to start.
+EXTRA_BASE = 0x02278380
+EXTRA_MAX = 0x20000
+HEAP_START = 0x02006514     # literal of the SDK's "start of the main memory arena" function, holds EXTRA_BASE
 
 
 class Blob:
@@ -151,6 +156,7 @@ class Rom:
             oid, ram, rsz, bss, a, b, fid, comp = struct.unpack_from("<8I", self.buf, self.y9_off + i * 32)
             self.ovl.append(dict(id=oid, ram=ram, fid=fid, comp=comp))
         self._arm9 = None
+        self.extra = bytearray()
         self._force = set()
         self._ovl_blobs = {}
         self._files = {}
@@ -236,10 +242,31 @@ class Rom:
         self.buf += data
         return s
 
+    def _with_extra(self, body):
+        """Add rom.extra to the ARM9 image as a third autoload block and start the heap after it.
+
+        The start-up code (0x020009FC) copies each block of the autoload list from the end of the image to its
+        address, then clears the memory the image occupied beyond its static part.  The list follows the data."""
+        if not self.extra:
+            return body
+        if len(self.extra) > EXTRA_MAX:
+            sys.exit("the extra code block is %d bytes, the limit is %d" % (len(self.extra), EXTRA_MAX))
+        data = bytes(self.extra) + b"\0" * (-len(self.extra) % 32)
+        mp = self._module_params(body) - 4         # list start, list end, data start, BSS start, BSS end, ...
+        start, end = (a - ARM9_BASE for a in struct.unpack_from("<II", body, mp))
+        if end != len(body) or end - start != 24 or struct.unpack_from("<I", body, HEAP_START - ARM9_BASE)[0] != EXTRA_BASE:
+            sys.exit("cannot load the extra code block: the autoload list or the heap start (0x%08X) was edited" % HEAP_START)
+        blocks = bytes(body[start:end]) + struct.pack("<3I", EXTRA_BASE, len(data), 0)
+        body[start:] = data + blocks
+        struct.pack_into("<II", body, mp, ARM9_BASE + start + len(data), ARM9_BASE + len(body))
+        struct.pack_into("<I", body, HEAP_START - ARM9_BASE, EXTRA_BASE + len(data))
+        return body
+
     def finish(self, out):
         changed = []
-        if self._arm9 is not None and (bytes(self._arm9.data) != self._arm9_orig or "arm9" in self._force):
-            body = bytearray(self._arm9.data)
+        if self.extra or (self._arm9 is not None and (
+                bytes(self._arm9.data) != self._arm9_orig or "arm9" in self._force)):
+            body = self._with_extra(bytearray(self.arm9.data))
             mp = self._module_params(body)
             struct.pack_into("<I", body, mp + 0x10, 0)  # compressed_static_end = 0 -> stored uncompressed
             off = self._append(bytes(body) + self._arm9_footer)

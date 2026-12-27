@@ -28,10 +28,10 @@ of a Thumb function for `bx`/function pointers write `.word MyFunc+1`.
 Branches between ARM and Thumb need `blx`/`bx` as on real hardware; `bl` reaches +-32MB (ARM) /
 +-4MB (Thumb).  Registers r4-r11 must be preserved by new functions (AAPCS).
 
-Free space is listed in src/freespace.txt:  `<module> <addr> <size>`.  Blocks are placed
-word-aligned, in file order; an overflow aborts the build.  Ranges must currently hold only zero
-bytes.  The ARM9 has no spare RAM after its image (the BSS follows immediately), so new code can only
-live in such padding or dead code - run a boot test after adding a range.
+Free space is listed in src/freespace.txt:  `<module> <addr> <size>`.  Blocks are placed word-aligned, in file
+order.  Ranges must currently hold only zero bytes.  A block that fits in no range of its module goes to the extra
+code block (rompatch.py): up to 128 KB that the start-up code loads after the last overlay.  It is always in memory,
+so code of any module can use it.  The game's heap starts after it, so it costs only as much heap as it is long.
 """
 import glob
 import os
@@ -43,6 +43,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import armasm  # noqa: E402
 import build_asm  # noqa: E402
+from rompatch import EXTRA_BASE, EXTRA_MAX  # noqa: E402
 
 IDENT = build_asm.IDENT
 DIRECTIVE = re.compile(r"^\s*@(module|org|free|hook|replace)\s+(.*?)\s*(?:;.*)?$")
@@ -204,6 +205,7 @@ def apply(rom, src_dir=None):
     blocks = placed
 
     # pass 1: size and place the free blocks
+    extra = 0
     for b in (b for b in blocks if b["kind"] == "free"):
         size = len(assemble(b, 0, {**{f["name"]: 0 for f in blocks if f["kind"] == "free"}, **syms}))
         for pool in pools.get(b["module"], []):
@@ -214,16 +216,25 @@ def apply(rom, src_dir=None):
                 pool[1] -= step
                 break
         else:
-            sys.exit("%s: no free space for %d bytes in %s (see src/freespace.txt)" % (b["where"], size, b["module"]))
+            b["addr"], b["extra"] = EXTRA_BASE + extra, True
+            extra += (size + 3) & ~3
+            if extra > EXTRA_MAX:
+                sys.exit("%s: no room for %d bytes: the extra code block holds %d bytes and %d are in use"
+                         % (b["where"], size, EXTRA_MAX, extra - ((size + 3) & ~3)))
         syms[b["name"]] = b["addr"]
 
     # pass 2: assemble for real and write
-    changed = False
+    changed = extra > 0
+    rom.extra[:] = bytes(extra)
     for b in blocks:
         data = assemble(b, b["addr"] & ~1, syms)
         if b.get("pad"):
             nop = armasm.NOP[b["thumb"]]
             data += nop * (b["pad"] // len(nop))
+        if b.get("extra"):
+            o = b["addr"] - EXTRA_BASE
+            rom.extra[o:o + len(data)] = data
+            continue
         bl = blob(b["module"])
         if b["kind"] == "free" and any(bl.read(b["addr"], len(data))):
             sys.exit("%s: free space at 0x%08X is not zero-filled" % (b["where"], b["addr"]))

@@ -102,8 +102,8 @@ The enemy, item, item effect, skill and species files use named fields, and spec
 (`docs/data_tables.md`). If your fork still has them as rows of numbers, run `make convert`.
 
 ### Adding code
-`src/*.s` (`@free` / `@org` blocks, see `docs/hooks.md`) is assembled by `make build`; new
-routines go into the zero-filled ranges of `src/freespace.txt`.
+`src/*.s` (`@free` / `@org` blocks, see `docs/hooks.md`) is assembled by `make build`. There is
+room for about 130 KB of new code; the build finds the place for it.
 
 - `@hook <addr>` patches one ARM instruction with a trampoline into your code.
 - `@replace <Name> <addr> <size>` replaces a whole function (it moves to free space if it grows).

@@ -197,7 +197,7 @@ def main(rom_path, out_path, asm_dir="asm"):
 
     import hooks
     if hooks.apply(rom):
-        changed.append("src/*.s hooks")
+        changed.append("src/*.s hooks" + (", %d bytes in the extra code block" % len(rom.extra) if rom.extra else ""))
     # scripts first: gifts/item_gifts/battles merge into operands of the same script files
     for tool, path in [(data_text, "data/encounters.txt"), (script_asm, "data/scripts"), (gifts, "data/gifts.txt"),
                        (item_gifts, "data/item_gifts.txt"), (battles, "data/battles.txt"),
