@@ -4,6 +4,8 @@ Tooling and disassembly for `Digimon Story - Lost Evolution Patched.nds`
 (game code `BLEJ`). The ROM itself is **never committed** (`*.nds` is git-ignored);
 place your own copy in the repo root (SHA-1 in `rom.sha1`).
 
+New to ROM hacking? Start with [the tutorial](docs/tutorial.md): six small edits you can see in the first minutes of the game.
+
 ## Layout
 - `tools/nds.py` – splits the ROM into header, ARM9/ARM7, overlays, FNT/FAT, banner and
   all data files (`extracted/`, git-ignored), and rebuilds a byte-identical ROM.
