@@ -173,6 +173,15 @@ The function is now longer than the original. The build finds a place for it and
 
 More: `docs/hooks.md`
 
+## Share your hack
+
+    make patch NAME=my-first-hack
+
+This writes `build/my-first-hack.bps`, a file with only the differences. Share that file, never the ROM. Players apply it to their
+own copy of the English-patched ROM with a program for BPS patches, such as Flips.
+
+More: `docs/patching.md`
+
 ## When something goes wrong
 
 * **The build stops:** read the last line it prints. It names the file and what does not fit.

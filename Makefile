@@ -11,7 +11,7 @@ FLAT     := extracted/ghidra/arm9_02000000.bin
 PAKS     := extracted/pak/.done
 
 .DEFAULT_GOAL := build
-.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert graphics maps
+.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert graphics maps patch
 all: build
 
 setup:
@@ -102,6 +102,11 @@ build: | $(FLAT)
 # Build, then draw the maps of your ROM with walls, points, areas and objects marked -> build/maps/ (SCRIPT="44 60": only those)
 maps: build
 	@$(PY) tools/map_view.py build/asm_rom.nds build/maps $(SCRIPT)
+
+# Build, then write the difference to the original ROM as a BPS patch to share -> build/hack.bps (NAME=my-hack: build/my-hack.bps)
+NAME ?= hack
+patch: build
+	@$(PY) tools/bps.py create "$(ROM)" build/asm_rom.nds "build/$(NAME).bps" rom.sha1
 
 # Apply patches/*.py (those with ENABLED = True) to the original ROM -> build/patched.nds
 patched: | $(FLAT)
