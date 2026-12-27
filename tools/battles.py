@@ -18,6 +18,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
 import script_asm  # noqa: E402
 import script_dis  # noqa: E402
 import species_table  # noqa: E402
@@ -65,20 +66,17 @@ def apply(rom, txt=DEFAULT_TXT):
         return False
     p = rom.pak(PAK_NAME)
     changed = False
-    for n, line in enumerate(open(txt), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            idx, pc = int(s[0]), int(s[1], 0)
-            if s[2] != "battle_enemies":
-                raise ValueError
-            args = [int(x, 0) for x in s[3:]]
-            if len(args) != NARGS or any(not -1 <= a < ENEMY_COUNT for a in args):
-                raise ValueError
-            changed |= script_asm.apply_operands(p, idx, pc, OP, args, "%s:%d" % (os.path.relpath(txt, ROOT), n))
-        except (ValueError, IndexError, struct.error):
-            sys.exit("%s:%d: bad or stale line: %s" % (txt, n, line.strip()))
+    rows = checks.Rows(txt)
+    for n, w in rows:
+        with rows.line(n):
+            checks.columns(w, ("script", "offset", "operation") + tuple("enemy %d" % (i + 1) for i in range(NARGS)))
+            if w[2] != "battle_enemies":
+                raise ValueError("unknown operation '%s' (battle_enemies)" % w[2])
+            args = [checks.number(x, "enemy", 0, ENEMY_COUNT - 1, none=-1) for x in w[3:]]
+            if all(a == -1 for a in args):
+                raise ValueError("a battle needs at least one enemy")
+            changed |= script_asm.apply_row(p, rows, n, w, OP, args)
+    rows.done()
     return changed
 
 

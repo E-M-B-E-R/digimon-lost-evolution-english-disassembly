@@ -34,8 +34,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
 import script_dis  # noqa: E402
-from script_ops import OPS, extra_args  # noqa: E402
+import text_data  # noqa: E402
+from script_ops import MSG_ARGS, OPS, extra_args  # noqa: E402
 
 DEFAULT_DIR = os.path.join(ROOT, "data", "scripts")
 PAK_NAME = "SCRIPT_DATA_ROM.PAK"
@@ -44,6 +46,15 @@ MASK = 0xFFFFFFFF
 WORDS_PER_LINE = 8
 POINT_ARGS = {53: 0, 54: 1, 77: 2, 167: 1}      # op -> operand that is the id of a point
 AREA_ARGS = {52: 0}
+# op -> (operand, what it is, lowest, highest); negative operands are variables or "none"
+VALUE_ARGS = {
+    50: [(1, "map picture row", 0, 261)],
+    101: [(i, "enemy", 0, checks.ENEMIES - 1) for i in range(5)],
+    121: [(0, "item", 0, checks.ITEMS - 1)],
+    141: [(1, "item", 0, checks.ITEMS - 1)],
+    142: [(0, "species", 0, checks.SPECIES - 1)],
+    143: [(0, "species", 0, checks.SPECIES - 1), (1, "level", 1, checks.MAX_LEVEL)],
+}
 
 
 def _num(v):
@@ -369,6 +380,21 @@ def position_problems(raw):
     return out
 
 
+def value_problems(raw):
+    """Ids of items, species, enemies, maps and messages that do not exist."""
+    out = set()
+    for op, a in script_dis.Script(raw).insns.values():
+        for at, what, lo, hi in VALUE_ARGS.get(op, ()):
+            if a[at] >= 0 and not lo <= a[at] <= hi:
+                out.add("%s uses %s %d, but they go from %d to %d" % (mnemonic(op), what, a[at], lo, hi))
+        pack, at = MSG_ARGS.get(op, (0, ()))
+        for i in at:
+            if a[i] >= text_data.count(pack):
+                out.add("%s shows message 0x%X, which is not in text/%s.tsv" % (
+                    mnemonic(op), a[i], text_data.file_name(pack)))
+    return out
+
+
 def warp_problems(pak, get):
     """Warps to a script or point that does not exist; get(i) = the bytes of script i."""
     points, out = {}, set()
@@ -405,12 +431,21 @@ def apply(rom, src=DEFAULT_DIR, warnings=None):
             sys.exit("%s: %d bytes exceeds the engine's script buffer (%d bytes)" % (f, len(data), MAX_SCRIPT_SIZE))
         p.entries[idx][:] = data
         if data != p.orig[idx]:
-            warnings += ["data/scripts/%s: %s" % (f, t) for t in sorted(position_problems(data) - position_problems(p.orig[idx]))]
+            warnings += ["data/scripts/%s: %s" % (f, t) for t in sorted(
+                (position_problems(data) | value_problems(data)) - position_problems(p.orig[idx]) - value_problems(p.orig[idx]))]
     if not p.dirty():
         return False
     warnings += ["data/scripts/%04d.s: %s" % t for t in sorted(
         warp_problems(p, lambda i: bytes(p.entries[i])) - warp_problems(p, lambda i: p.orig[i]))]
     return True
+
+
+def apply_row(pak, rows, n, words, op, args):
+    """apply_operands for a `<script> <offset> <operation> ...` line of a checks.Rows table."""
+    idx = checks.number(words[0], "script", 0, len(pak.orig) - 1)
+    pc = checks.number(words[1], "offset", 0, len(pak.orig[idx]))
+    rows.once(n, (idx, pc), "script %d, offset 0x%X" % (idx, pc))
+    return apply_operands(pak, idx, pc, op, args, "%s:%d" % (rows.path, n))
 
 
 def apply_operands(pak, idx, pc, op, args, where):
@@ -419,14 +454,13 @@ def apply_operands(pak, idx, pc, op, args, where):
     data/scripts/*.s holds the same operands, so the row is merged three ways against the original ROM: an
     unedited row leaves the script source alone, and a row and a source edited differently stop the build.
     """
-    if idx < 0 or pc < 0:
-        raise ValueError("negative script or offset")
     new = struct.pack("<I%di" % len(args), op, *args)
     end = pc + len(new)
     ent, base = pak.entries[idx], pak.orig[idx][pc:end]
     cur = bytes(ent[pc:end])
     if base[:4] != new[:4] or len(base) != len(new):
-        raise ValueError("no such instruction in the original script")
+        raise ValueError("script %d of the original game has no %s at 0x%X. The first three values say which place in the "
+                         "scripts this line is about; keep them as they are" % (idx, OPS[op][0] or "op%d" % op, pc))
     if new == base or new == cur:
         return False
     if cur != base:

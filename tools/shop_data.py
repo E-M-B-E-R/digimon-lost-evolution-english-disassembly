@@ -23,6 +23,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
 import tables  # noqa: E402
 
 DEFAULT_TXT = os.path.join(ROOT, "data", "shops.txt")
@@ -77,25 +78,26 @@ def apply(rom, txt=DEFAULT_TXT):
     blob = rom.overlay(0)
     before = bytes(blob.data)
     orig = read_lists(blob.u32, lambda a: struct.unpack("<h", blob.read(a, 2))[0])
-    for n, line in enumerate(open(txt), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            kind, nums = s[0], [int(x, 0) for x in s[1:]]
-            if kind == "shop" and len(nums) == 6 and 0 <= nums[0] < N_SHOPS:
-                blob.write(SHOPS + 5 * nums[0], struct.pack("<4bB", *nums[1:]))
-            elif kind == "list" and nums and 0 <= nums[0] < N_LISTS:
-                p, old = orig[nums[0]]
-                ids = nums[1:]
+    rows = checks.Rows(txt)
+    for n, w in rows:
+        with rows.line(n):
+            if w[0] == "shop":
+                checks.columns(w[1:], ("shop", "list0", "list1", "list2", "list3", "type"))
+                shop = checks.number(w[1], "shop", 0, N_SHOPS - 1)
+                rows.once(n, ("shop", shop), "shop %d" % shop)
+                slots = [checks.number(x, "list", 0, N_LISTS - 1, none=-1) for x in w[2:6]]
+                blob.write(SHOPS + 5 * shop, struct.pack("<4bB", *slots, checks.number(w[6], "type", 0, 255)))
+            elif w[0] == "list" and len(w) > 1:
+                num = checks.number(w[1], "list", 0, N_LISTS - 1)
+                rows.once(n, ("list", num), "list %d" % num)
+                p, old = orig[num]
+                ids = [checks.number(x, "item", 0, checks.ITEMS - 1) for x in w[2:]]
                 if len(ids) > len(old):
-                    sys.exit("%s:%d: list %d holds at most %d items" % (txt, n, nums[0], len(old)))
-                data = struct.pack("<%dh" % (len(old) + 1), *(ids + [-1] * (len(old) + 1 - len(ids))))
-                blob.write(p, data)
+                    raise ValueError("list %d holds at most %d items, found %d" % (num, len(old), len(ids)))
+                blob.write(p, struct.pack("<%dh" % (len(old) + 1), *(ids + [-1] * (len(old) + 1 - len(ids)))))
             else:
-                raise ValueError
-        except (ValueError, struct.error):
-            sys.exit("%s:%d: bad line: %s" % (txt, n, line.strip()))
+                raise ValueError("a line starts with `shop <id>` or `list <n>`")
+    rows.done()
     return bytes(blob.data) != before
 
 

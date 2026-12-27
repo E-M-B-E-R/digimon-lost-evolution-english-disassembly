@@ -130,6 +130,19 @@ def parse(path, pack):
     return out
 
 
+_counts = {}
+
+
+def count(pack, src=DEFAULT_DIR):
+    """How many messages text/MESPAK0N.tsv has (packs that are numbered from start to end)."""
+    if (pack, src) not in _counts:
+        path = os.path.join(src, file_name(pack) + ".tsv")
+        if not os.path.exists(path):
+            return 1 << 32
+        _counts[pack, src] = 1 + max((page * (PACKS[pack][0] or 0) + i for page, i in parse(path, pack)), default=-1)
+    return _counts[pack, src]
+
+
 def expanded_size(raw):
     """Worst-case bytes after the engine fills in ^ codes (names are up to 41 bytes)."""
     return len(raw) + (SLOT_MAX - 2) * len(re.findall(rb"\^[0-9PpOoNnIiBbTt]", raw))

@@ -19,6 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
 import encounters  # noqa: E402
 import species_table  # noqa: E402
 
@@ -54,30 +55,58 @@ def export(ex, out):
     print("wrote %s (%d maps, %d drop rows, %d stages)" % (out, len(maps), len(drops), len(stages)))
 
 
+MAP_FIELDS = 16
+MAP_ROWS, STAGES = 262, 113     # rows of data/maps.txt, stages in STAGE_DATA
+
+
 def parse(path):
     maps, drops, stages, cur = [], [], {}, None
-    for n, line in enumerate(open(path), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            if s[0] == "map":
-                v = [int(x, 0) & 0xFFFFFFFF for x in s[1:]]
-                assert len(v) == 16
-                maps.append(v)
-            elif s[0] == "drop":
-                v = [int(x, 0) & 0xFFFFFFFF for x in s[1:]]
-                assert len(v) == 12
-                drops.append(v)
-            elif s[0] == "stage":
-                sid, h0, h1 = (int(x, 0) for x in s[1:4])
-                cur = stages[sid + 2] = {"kind": "records", "header": (h0, h1), "records": []}
+    rows, used = checks.Rows(path), []
+    word = lambda x, what: checks.number(x, what, -0x80000000, 0xFFFFFFFF) & 0xFFFFFFFF
+    for n, w in rows:
+        with rows.line(n):
+            if w[0] == "map":
+                checks.columns(w[1:], ["value %d" % (i + 1) for i in range(MAP_FIELDS)])
+                rows.once(n, ("map", checks.integer(w[1], "map id")), "map %s" % w[1])
+                checks.number(w[2], "map picture row (data/maps.txt)", 0, MAP_ROWS - 1)
+                checks.number(w[4], "stage", 0, STAGES - 1, none=-1)
+                maps.append([word(x, "value") for x in w[1:]])
+            elif w[0] == "drop":
+                checks.columns(w[1:], [t % i for i in range(1, 7) for t in ("chance %d", "item %d")])
+                drops.append(None)      # keeps the numbering when the row is bad
+                v = []
+                for chance, item in zip(w[1::2], w[2::2]):
+                    v += [checks.number(chance, "chance", 0, 1000),
+                          checks.number(item, "item", 0, checks.ITEMS - 1, none=-1) & 0xFFFFFFFF]
+                drops[-1] = v
+            elif w[0] == "stage":
+                cur = None
+                checks.columns(w[1:], ("stage", "h0", "h1"))
+                sid = checks.number(w[1], "stage", 0, STAGES - 1)
+                cur = {"kind": "records", "header": (0, 0), "records": []}
+                rows.once(n, ("stage", sid), "stage %d" % sid)
+                h = checks.number(w[2], "h0", 0, 0x7FFFFFFF), checks.number(w[3], "h1", 0, 0x7FFFFFFF)
+                if h[0] > h[1]:
+                    raise ValueError("h0 (%d) is the lower limit and must not be above h1 (%d)" % h)
+                cur["header"] = h
+                stages[sid + 2] = cur
             else:
-                v = [int(x, 0) & 0xFFFFFFFF for x in s]
-                assert len(v) == 7 and cur is not None
+                checks.integer(w[0], "expected `map`, `drop`, `stage` or an enemy id")
+                if cur is None:
+                    if not stages and not rows.bad:
+                        raise ValueError("this enemy comes before any `stage` line")
+                    continue            # the stage line itself was bad
+                checks.columns(w, ("enemy", "cond1", "cond2", "cond3", "cond4", "weight", "drop_row"))
+                v = [checks.number(w[0], "enemy", 0, checks.ENEMIES - 1)]
+                v += [checks.number(x, "event flag", 1 - checks.FLAGS, checks.FLAGS - 1) & 0xFFFFFFFF for x in w[1:5]]
+                v += [checks.number(w[5], "weight", 0, 0x7FFFFFFF), checks.number(w[6], "drop row", 0, 0x7FFFFFFF)]
+                used.append((n, v[6]))
                 cur["records"].append(tuple(v))
-        except (ValueError, AssertionError):
-            sys.exit("%s:%d: bad line: %s" % (path, n, line.strip()))
+    if drops:
+        for n, row in used:
+            if row >= len(drops):
+                rows.error(n, "drop row %d does not exist (0 to %d)" % (row, len(drops) - 1))
+    rows.done()
     return maps, drops, stages
 
 

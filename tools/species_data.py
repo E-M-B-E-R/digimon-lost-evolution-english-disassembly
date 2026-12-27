@@ -31,7 +31,7 @@ def users(names, rec, values):
 
 LAYOUT = records.Layout(
     "species", species_table.STATS, species_table.STAT_SIZE, 376,
-    [("unk_00", "u16", "hex"), ("stage", "u8", STAGES), ("family", "u8", FAMILIES), ("unk_04", "u16", "hex"),
+    [("unk_00", "u16", "hex"), ("stage", "u8", STAGES, (0, 6)), ("family", "u8", FAMILIES, (0, 8)), ("unk_04", "u16", "hex"),
      ("hp", "s16"), ("mp", "s16"), ("attack", "s16"), ("defense", "s16"), ("speed", "s16"),
      ("unk_10", "u8"), ("unk_11", "s8"), ("growth_flags", "u16", "hex"),
      ("unk_14", "u16", "hex"), ("unk_16", "u16", "hex"), ("unk_18", "u16", "hex"), ("unk_1A", "u16", "hex"),
