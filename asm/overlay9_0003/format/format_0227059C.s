@@ -1568,7 +1568,7 @@ NetStepHandicap::
 	popeq    {r4, r5, r6, r7, r8, pc} ; 022719C4 f081bd08
 	mov      r0, r7                   ; 022719C8 0700a0e1
 	str      r5, [r4, #0x3c]          ; 022719CC 3c5084e5
-	bl       Sub_0208C2DC             ; 022719D0 416af8eb
+	bl       SoundEffectStop          ; 022719D0 416af8eb
 	mov      r0, r7                   ; 022719D4 0700a0e1
 	bl       SoundEffectPlay          ; 022719D8 fd69f8eb
 	ldr      r0, [r4, #0x34]          ; 022719DC 340094e5

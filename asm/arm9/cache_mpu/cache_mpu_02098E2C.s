@@ -1960,7 +1960,7 @@ Sub_0209A7C0::
 .loc_0209A8EC:
 	mov      r4, #3                   ; 0209A8EC 0340a0e3
 	mov      r0, r4                   ; 0209A8F0 0400a0e1
-	bl       Sub_0208C2DC             ; 0209A8F4 78c6ffeb
+	bl       SoundEffectStop          ; 0209A8F4 78c6ffeb
 	mov      r0, r4                   ; 0209A8F8 0400a0e1
 	bl       SoundEffectPlay          ; 0209A8FC 34c6ffeb
 	pop      {r3, r4, r5, pc}         ; 0209A900 3880bde8
@@ -6728,7 +6728,7 @@ ScriptOp042MusicWait::
 ScriptOp043SoundPlay::
 ; General logic (not yet identified)
 ; arm at 0x0209DD0C, 0x44 bytes
-; calls: ScriptGetContext, ScriptReadArg, Sub_0208C2DC, Sub_0208BE88, Sub_0208BEB4, SoundEffectPlay
+; calls: ScriptGetContext, ScriptReadArg, SoundEffectStop, SoundMark, SoundLoadMarked, SoundEffectPlay
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0209DD0C 10402de9
@@ -6740,11 +6740,11 @@ ScriptOp043SoundPlay::
 	blt      .loc_0209DD38            ; 0209DD24 030000ba
 	rsb      r0, r1, #0               ; 0209DD28 000061e2
 	add      r0, r4, r0               ; 0209DD2C 000084e0
-	bl       Sub_0208C2DC             ; 0209DD30 69b9ffeb
+	bl       SoundEffectStop          ; 0209DD30 69b9ffeb
 	pop      {r4, pc}                 ; 0209DD34 1080bde8
 .loc_0209DD38:
-	bl       Sub_0208BE88             ; 0209DD38 52b8ffeb
-	bl       Sub_0208BEB4             ; 0209DD3C 5cb8ffeb
+	bl       SoundMark                ; 0209DD38 52b8ffeb
+	bl       SoundLoadMarked          ; 0209DD3C 5cb8ffeb
 	mov      r0, r4                   ; 0209DD40 0400a0e1
 	bl       SoundEffectPlay          ; 0209DD44 22b9ffeb
 	pop      {r4, pc}                 ; 0209DD48 1080bde8
@@ -8220,7 +8220,7 @@ ScriptOp070Warp::
 	mov      r1, r5                   ; 0209EDE8 0510a0e1
 	bl       ScriptEnterMap           ; 0209EDEC 030000eb
 	bl       StageDataClose           ; 0209EDF0 505100eb
-	bl       Sub_0208BF10             ; 0209EDF4 45b4ffeb
+	bl       SoundFreeLoaded          ; 0209EDF4 45b4ffeb
 	pop      {r4, r5, r6, pc}         ; 0209EDF8 7080bde8
 	.word    0x022328F0          ; 0209EDFC
 

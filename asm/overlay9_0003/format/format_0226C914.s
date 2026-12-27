@@ -440,7 +440,7 @@ NetStepWlA::
 	beq      .loc_0226D928            ; 0226CED0 9402000a
 	mov      r0, #0                   ; 0226CED4 0000a0e3
 	str      r4, [sl, #0x48]          ; 0226CED8 48408ae5
-	bl       Sub_0208C2DC             ; 0226CEDC fe7cf8eb
+	bl       SoundEffectStop          ; 0226CEDC fe7cf8eb
 	mov      r0, #0                   ; 0226CEE0 0000a0e3
 	bl       SoundEffectPlay          ; 0226CEE4 ba7cf8eb
 	ldr      r1, [sl, #0x48]          ; 0226CEE8 48109ae5
@@ -939,7 +939,7 @@ NetStepWlA::
 	beq      .loc_0226D928            ; 0226D5E4 cf00000a
 	mov      r0, #0                   ; 0226D5E8 0000a0e3
 	str      r6, [sl, #0x4c]          ; 0226D5EC 4c608ae5
-	bl       Sub_0208C2DC             ; 0226D5F0 397bf8eb
+	bl       SoundEffectStop          ; 0226D5F0 397bf8eb
 	mov      r0, #0                   ; 0226D5F4 0000a0e3
 	bl       SoundEffectPlay          ; 0226D5F8 f57af8eb
 	ldr      r1, [sl, #0x4c]          ; 0226D5FC 4c109ae5

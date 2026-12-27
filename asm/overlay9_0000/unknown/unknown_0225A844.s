@@ -2555,7 +2555,7 @@ Sub_0225C68C::
 	cmp      r4, #3                   ; 0225C78C 030054e3
 	beq      .loc_0225C7B4            ; 0225C790 0700000a
 	mov      r0, #0xe7                ; 0225C794 e700a0e3
-	bl       Sub_0208C2DC             ; 0225C798 cfbef8eb
+	bl       SoundEffectStop          ; 0225C798 cfbef8eb
 	ldr      r0, [r6, #0x2c]          ; 0225C79C 2c0096e5
 	mov      r1, #2                   ; 0225C7A0 0210a0e3
 	bl       ObjFlagsSet              ; 0225C7A4 36a2f8eb

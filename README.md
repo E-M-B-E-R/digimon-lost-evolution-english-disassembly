@@ -33,9 +33,10 @@ Edit a file, run `make`, open `build/asm_rom.nds` in an emulator. Without edits 
 | Scenes and events | `data/scripts/*.s` | [script_vm](docs/script_vm.md) |
 | Maps: walls, exits, positions, scenery | `graphics/walls/`, `data/scripts/*.s`, `data/maps.txt` | [maps](docs/maps.md) |
 | Sprites, DigiPlates, backgrounds, map pictures | `graphics/` | [graphics](docs/graphics.md) |
+| Music, sound effects | `sound/` | [sound](docs/sound.md) |
 | The game's code | `src/`, `asm/` | [hooks](docs/hooks.md), [asm](docs/asm.md) |
 
-Not editable yet: music and sound, battle effects, movies.
+Not editable yet: battle effects, movies.
 
 ## Commands
 
@@ -44,6 +45,7 @@ Not editable yet: music and sound, battle effects, movies.
 | `make` | build your hack |
 | `make patch NAME=my-hack` | build, then write `build/my-hack.bps`, a file to share your hack without the ROM ([patching](docs/patching.md)) |
 | `make graphics` | write all pictures as PNG to `extracted/graphics/` |
+| `make sound` | write all music and sounds as text, MIDI and WAV to `extracted/sound/` |
 | `make maps` | build, then draw every map with walls, exits and positions to `build/maps/` |
 | `make flags` | write the [list of event flags](docs/flag_list.md) again |
 | `make comments` | refresh the dialogue, names, flag names and command names shown in `data/scripts/` after editing `text/` or `data/` |

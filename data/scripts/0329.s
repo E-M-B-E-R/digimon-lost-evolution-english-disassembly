@@ -30,13 +30,13 @@ L011C:
     give_item_121          0x33E, -1    ;= "Spare Gun"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173

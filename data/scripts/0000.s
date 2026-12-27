@@ -37,16 +37,16 @@ L0100:
     spawn_slot_22          1, L02F8
     screen_fade_86         2, 3, 0x10
     wait_fade_87           3
-    music_play_41          1
+    music_play_41          1    ;= "bm001: title screen (inferred)"
 L0160:
     if_pad_13              L0184, 0xFFF
-    sound_play_43          1
-    sound_wait_44          1
+    sound_play_43          1    ;= "se002: confirm"
+    sound_wait_44          1    ;= "se002: confirm"
     jump_2                 L01C4
 L0184:
     if_touch_box_112       L01B4, 0, 0, 0x100, 0xC0
-    sound_play_43          1
-    sound_wait_44          1
+    sound_play_43          1    ;= "se002: confirm"
+    sound_wait_44          1    ;= "se002: confirm"
     jump_2                 L01C4
 L01B4:
     wait_frames_11         0
@@ -61,13 +61,13 @@ L01C4:
     wait_fade_87           0
 L0224:
     if_pad_13              L0248, 1
-    sound_play_43          1
-    sound_wait_44          1
+    sound_play_43          1    ;= "se002: confirm"
+    sound_wait_44          1    ;= "se002: confirm"
     jump_2                 L0288
 L0248:
     if_touch_box_112       L0278, 0xA6, 0xA0, 0x100, 0xB6
-    sound_play_43          1
-    sound_wait_44          1
+    sound_play_43          1    ;= "se002: confirm"
+    sound_wait_44          1    ;= "se002: confirm"
     jump_2                 L0288
 L0278:
     wait_frames_11         0
@@ -80,7 +80,7 @@ L0290:
     wait_fade_87           3
     image_show_68          1, 0, -1, 0
     image_show_68          0, 1, -1, 0
-    music_play_41          -1
+    music_play_41          -1    ;= "stop"
     spawn_file_slot_23     0, 0x15A, 0x8000000
     slot_wait_27           0
     goto_10                L0100

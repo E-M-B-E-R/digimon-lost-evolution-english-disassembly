@@ -18,7 +18,7 @@ FLAT     := extracted/ghidra/arm9_02000000.bin
 PAKS     := extracted/pak/.done
 
 .DEFAULT_GOAL := build
-.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments flags convert graphics maps patch
+.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments flags convert graphics sound sound_list maps patch
 all: build
 
 setup:
@@ -80,7 +80,7 @@ rom: | $(MANIFEST)
 check: rom
 	@python3 tools/checks.py $(OUT)
 
-# Refresh the ;= "..." comments (dialogue, item, place and flag names) and command names in data/scripts after editing text/ or data/
+# Refresh the ;= "..." comments (dialogue, item, place, flag and sound names) and command names in data/scripts after editing text/ or data/
 comments: | $(FLAT)
 	@$(PY) tools/script_comments.py
 
@@ -108,7 +108,15 @@ export: | $(PAKS) $(FLAT)
 graphics: | $(PAKS) $(FLAT)
 	@$(PY) tools/graphics.py export
 
-# Build the hacked ROM from asm/, src/, data/, text/ and graphics/ -> build/asm_rom.nds
+# Music and sounds as text, MIDI and WAV -> extracted/sound/ (your edits go in sound/, which is left untouched)
+sound: | $(MANIFEST)
+	@$(PY) tools/sound.py export
+
+# Write docs/sound_list.md: every song and sound with its name and the maps and scripts that play it
+sound_list: | $(FLAT)
+	@$(PY) tools/sound.py doc
+
+# Build the hacked ROM from asm/, src/, data/, text/, graphics/ and sound/ -> build/asm_rom.nds
 build: | $(FLAT)
 	@mkdir -p build
 	$(PY) tools/build_asm.py "$(ROM)" build/asm_rom.nds

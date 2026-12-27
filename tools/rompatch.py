@@ -21,7 +21,7 @@ Blob helpers (addresses are RAM addresses):
 
 Only files that actually changed are written.  Files that still fit are
 rewritten in place; larger ones are appended to the end of the ROM and the
-FAT/header are repointed.  A patch run with no patches yields the original ROM
+FAT/header are repointed.  Behind a big archive, its neighbours move instead if they are smaller.  A patch run with no patches yields the original ROM
 byte for byte.  Code (ARM9/overlays) is stored uncompressed when modified.
 """
 import glob
@@ -42,6 +42,7 @@ ARM9_BASE = 0x02000000
 # Extra code block: loaded at boot right after the last overlay, where the game's heap used to start.
 EXTRA_BASE = 0x02278380
 EXTRA_MAX = 0x20000
+BIG_FILE = 0x400000         # files from this size on stay where they are when they grow, see _make_room
 HEAP_START = 0x02006514     # literal of the SDK's "start of the main memory arena" function, holds EXTRA_BASE
 
 
@@ -260,9 +261,29 @@ class Rom:
             self.buf[s:s + len(data)] = data
             struct.pack_into("<II", self.buf, self.fat_off + fid * 8, s, s + len(data))
             return s
-        s = self._append(data)
+        s = s if self._make_room(s, e, len(data)) else self._append(data)
+        self.buf[s:s + len(data)] = data
         struct.pack_into("<II", self.buf, self.fat_off + fid * 8, s, s + len(data))
         return s
+
+    def _make_room(self, s, e, size):
+        """Move the files behind a big one to the end of the ROM, if that takes less space than moving the big one."""
+        if size < BIG_FILE:
+            return False
+        fat = [struct.unpack_from("<II", self.buf, self.fat_off + i * 8) for i in range(self.u32(0x4C) // 8)]
+        other = [(self.u32(o), self.u32(n)) for o, n in ((0x20, 0x2C), (0x30, 0x3C), (0x40, 0x44), (0x48, 0x4C), (0x50, 0x54), (0x58, 0x5C))]
+        other.append((self.u32(0x68), 0x840))
+        behind = [(a, i) for i, (a, b) in enumerate(fat) if b > a and a < s + size and b > e]
+        if s + size > len(self.buf) or any(n and a < s + size and a + n > e for a, n in other):
+            return False
+        if sum(fat[i][1] - fat[i][0] for _, i in behind) >= size:
+            return False
+        for a, i in sorted(behind):
+            new = self._append(bytes(self.buf[a:fat[i][1]]))
+            struct.pack_into("<II", self.buf, self.fat_off + i * 8, new, new + fat[i][1] - a)
+        end = min([a for a, _ in fat if a >= s + size] + [self.orig_size])
+        self.buf[e:end] = b"\xFF" * (end - e)
+        return True
 
     def _append(self, data):
         self.buf += b"\xFF" * (-len(self.buf) % 0x200)
@@ -307,14 +328,11 @@ class Rom:
                 self._store(o["fid"], bytes(blob.data))
                 struct.pack_into("<I", self.buf, self.y9_off + n * 32 + 28, 0)  # not BLZ-compressed
                 changed.append("overlay%d" % n)
-        for rel, (data, orig) in self._files.items():
-            if bytes(data) != orig:
-                self._store(self._fid(rel), bytes(data))
-                changed.append(rel)
-        for rel, p in self._paks.items():
-            if p.dirty():
-                self._store(self._fid(rel), p.build())
-                changed.append(rel)
+        files = [(rel, bytes(data)) for rel, (data, orig) in self._files.items() if bytes(data) != orig]
+        files += [(rel, p.build()) for rel, p in self._paks.items() if p.dirty()]
+        for rel, data in sorted(files, key=lambda x: len(x[1]) >= BIG_FILE):       # small ones may move out of the way first
+            self._store(self._fid(rel), data)
+            changed.append(rel)
         total = len(self.buf)
         if total != self.orig_size:
             self.buf += b"\xFF" * (-len(self.buf) % 4)

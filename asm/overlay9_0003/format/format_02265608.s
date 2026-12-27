@@ -896,7 +896,7 @@ Sub_02265F7C::
 	str      r0, [r5, #0x34]          ; 02265FBC 340085e5
 	bl       Sub_0208C0BC             ; 02265FC0 3d98f8eb
 	sub      r0, r4, #1               ; 02265FC4 010044e2
-	bl       Sub_0208C2DC             ; 02265FC8 c398f8eb
+	bl       SoundEffectStop          ; 02265FC8 c398f8eb
 	mov      r0, #0x1e                ; 02265FCC 1e00a0e3
 	str      r0, [r5, #0x20]          ; 02265FD0 200085e5
 	pop      {r3, r4, r5, pc}         ; 02265FD4 3880bde8

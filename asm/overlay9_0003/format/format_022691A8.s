@@ -2531,10 +2531,10 @@ Sub_0226AEC4::
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0226AEC4 08402de9
-	bl       Sub_0208BF10             ; 0226AEC8 1084f8eb
+	bl       SoundFreeLoaded          ; 0226AEC8 1084f8eb
 	mov      r0, #0x1b                ; 0226AECC 1b00a0e3
-	bl       Sub_0208BE88             ; 0226AED0 ec83f8eb
-	bl       Sub_0208BEB4             ; 0226AED4 f683f8eb
+	bl       SoundMark                ; 0226AED0 ec83f8eb
+	bl       SoundLoadMarked          ; 0226AED4 f683f8eb
 	pop      {r3, pc}                 ; 0226AED8 0880bde8
 
 
@@ -3557,7 +3557,7 @@ Sub_0226B4A4::
 	beq      .loc_0226C6E8            ; 0226BB6C dd02000a
 	mov      r0, #0                   ; 0226BB70 0000a0e3
 	str      r4, [sl, #0x34]          ; 0226BB74 34408ae5
-	bl       Sub_0208C2DC             ; 0226BB78 d781f8eb
+	bl       SoundEffectStop          ; 0226BB78 d781f8eb
 	mov      r0, #0                   ; 0226BB7C 0000a0e3
 	bl       SoundEffectPlay          ; 0226BB80 9381f8eb
 	ldr      r1, [sl, #0x34]          ; 0226BB84 34109ae5
@@ -3842,7 +3842,7 @@ Sub_0226B4A4::
 	beq      .loc_0226C6E8            ; 0226BF84 d701000a
 	mov      r0, #0                   ; 0226BF88 0000a0e3
 	str      r6, [sl, #0x38]          ; 0226BF8C 38608ae5
-	bl       Sub_0208C2DC             ; 0226BF90 d180f8eb
+	bl       SoundEffectStop          ; 0226BF90 d180f8eb
 	mov      r0, #0                   ; 0226BF94 0000a0e3
 	bl       SoundEffectPlay          ; 0226BF98 8d80f8eb
 	ldr      r1, [sl, #0x38]          ; 0226BF9C 38109ae5
@@ -4128,7 +4128,7 @@ Sub_0226B4A4::
 	beq      .loc_0226C6E8            ; 0226C3A4 cf00000a
 	mov      r0, #0                   ; 0226C3A8 0000a0e3
 	str      r6, [sl, #0x38]          ; 0226C3AC 38608ae5
-	bl       Sub_0208C2DC             ; 0226C3B0 c97ff8eb
+	bl       SoundEffectStop          ; 0226C3B0 c97ff8eb
 	mov      r0, #0                   ; 0226C3B4 0000a0e3
 	bl       SoundEffectPlay          ; 0226C3B8 857ff8eb
 	ldr      r1, [sl, #0x38]          ; 0226C3BC 38109ae5

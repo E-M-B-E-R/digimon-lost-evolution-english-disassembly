@@ -10,18 +10,18 @@ L0020:
     textbox_close_92
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x31B, 1    ;= "Business Card A"
     say_93                 0, 0, 0x937    ;= "Obtained a key item! Popularity Card A"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x31C, 1    ;= "Business Card B"
     say_93                 0, 0, 0x938    ;= "Obtained a key item! Popularity Card B"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     actor_set_frame_79     v0, -1, -1, 0
@@ -45,13 +45,13 @@ L01CC:
     textbox_close_92
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173

@@ -9,7 +9,7 @@ Display_0210DFB4::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x0210DFB4, 0x57C bytes, class: display
-; calls: TaskGetCurrent, Sub_0210F2EC, ScreenEffectIsIdle, SoundEffectPlay, Sub_02087A8C, PaletteFlashStart, Sub_0208C2DC, PaletteAnimIsRunning ...
+; calls: TaskGetCurrent, Sub_0210F2EC, ScreenEffectIsIdle, SoundEffectPlay, Sub_02087A8C, PaletteFlashStart, SoundEffectStop, PaletteAnimIsRunning ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0210DFB4 f8432de9
@@ -174,7 +174,7 @@ Display_0210DFB4::
 	bl       PaletteFlashStart        ; 0210E1F4 31f3fdeb
 	str      r0, [r4, #0xb8]          ; 0210E1F8 b80084e5
 	mov      r0, #0xf8                ; 0210E1FC f800a0e3
-	bl       Sub_0208C2DC             ; 0210E200 35f8fdeb
+	bl       SoundEffectStop          ; 0210E200 35f8fdeb
 	mov      r0, #6                   ; 0210E204 0600a0e3
 	bl       SoundEffectPlay          ; 0210E208 f1f7fdeb
 	str      r5, [r4, #0x2c]          ; 0210E20C 2c5084e5

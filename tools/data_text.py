@@ -35,7 +35,7 @@ def export(ex, out):
     names = {r["id"]: r["name"] for r in species_table.load(ex)}
     maps, drops, stages = encounters.load(ex)
     L = ["# Wild encounter data (STAGE_DATA.PAK).  Edit, then `make build`.  See docs/encounters.md.",
-         "# map: id, ?, ?, default_stage, ?, ?, ?, ?, flags, ?, ?, ?, cond1, cond2, group_size, group_percent"]
+         "# map: id, ?, ?, default_stage, ?, ?, music, ?, flags, ?, ?, ?, cond1, cond2, group_size, group_percent"]
     for m in maps:
         L.append("map  " + fmt(m))
     L += ["", "# drop: 6 x (chance in 1/1000, item id)"]

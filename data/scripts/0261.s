@@ -246,7 +246,7 @@ L0FF8:
     if_flag_47             L107C, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     wait_frames_11         0x1E
     actor_emote_81         8, 2, 1
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1

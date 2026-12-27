@@ -241,7 +241,7 @@ L0FF0:
     wait_actor_idle_78     8, 1
     wait_frames_11         0x1E
     actor_emote_81         8, 2, 1
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1

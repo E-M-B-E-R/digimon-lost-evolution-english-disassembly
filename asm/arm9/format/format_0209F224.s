@@ -1870,7 +1870,7 @@ EncounterTransitionTask::
 Sub_020A09A4::
 ; General logic (not yet identified)
 ; arm at 0x020A09A4, 0x44 bytes
-; calls: TaskGetCurrent, AllocCountDec, HeapFree, Sub_0208BF10
+; calls: TaskGetCurrent, AllocCountDec, HeapFree, SoundFreeLoaded
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A09A4 10402de9
@@ -1884,7 +1884,7 @@ Sub_020A09A4::
 	mov      r1, r4                   ; 020A09C0 0410a0e1
 	ldr      r0, [r0]                 ; 020A09C4 000090e5
 	bl       HeapFree                 ; 020A09C8 4b1ffeeb
-	bl       Sub_0208BF10             ; 020A09CC 4fadffeb
+	bl       SoundFreeLoaded          ; 020A09CC 4fadffeb
 	ldr      r0, [pc, #0xc]           ; 020A09D0 0c009fe5
 	mov      r1, #0                   ; 020A09D4 0010a0e3
 	str      r1, [r0, #0x18]          ; 020A09D8 181080e5
@@ -6408,7 +6408,7 @@ Sub_020A3C54::
 Sub_020A3DB0::
 ; General logic (not yet identified)
 ; arm at 0x020A3DB0, 0x38 bytes
-; calls: Sub_020BAAB4, Sub_020BAD38, ScriptScreenTask, Sub_0208BF10
+; calls: Sub_020BAAB4, Sub_020BAD38, ScriptScreenTask, SoundFreeLoaded
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A3DB0 10402de9
@@ -6421,7 +6421,7 @@ Sub_020A3DB0::
 	bne      .loc_020A3DE0            ; 020A3DCC 0300001a
 	mov      r0, r4                   ; 020A3DD0 0400a0e1
 	bl       ScriptScreenTask         ; 020A3DD4 19feffeb
-	bl       Sub_0208BF10             ; 020A3DD8 4ca0ffeb
+	bl       SoundFreeLoaded          ; 020A3DD8 4ca0ffeb
 	mov      r4, #1                   ; 020A3DDC 0140a0e3
 .loc_020A3DE0:
 	mov      r0, r4                   ; 020A3DE0 0400a0e1
@@ -9206,7 +9206,7 @@ Sub_020A5B2C::
 Sub_020A5C00::
 ; Uses multiply instructions
 ; arm at 0x020A5C00, 0x2D0 bytes
-; calls: TouchGetFlag, SoundEffectPlay, TouchGetX, Math_020011E8, TouchGetY, ObjSetPosition, Sub_0208C2DC, TaskDelete ...
+; calls: TouchGetFlag, SoundEffectPlay, TouchGetX, Math_020011E8, TouchGetY, ObjSetPosition, SoundEffectStop, TaskDelete ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020A5C00 38402de9
@@ -9277,7 +9277,7 @@ Sub_020A5C00::
 	ble      .loc_020A5D1C            ; 020A5CFC 060000da
 	mov      r5, #2                   ; 020A5D00 0250a0e3
 	mov      r0, r5                   ; 020A5D04 0500a0e1
-	bl       Sub_0208C2DC             ; 020A5D08 7399ffeb
+	bl       SoundEffectStop          ; 020A5D08 7399ffeb
 	mov      r0, r5                   ; 020A5D0C 0500a0e1
 	bl       SoundEffectPlay          ; 020A5D10 2f99ffeb
 	mov      r0, #0                   ; 020A5D14 0000a0e3

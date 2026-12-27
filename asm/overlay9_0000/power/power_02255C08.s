@@ -1771,38 +1771,38 @@ Sub_02257250::
 	.arm
 	push     {r3, lr}                 ; 02257250 08402de9
 	mov      r0, #9                   ; 02257254 0900a0e3
-	bl       Sub_0208BE88             ; 02257258 0ad3f8eb
+	bl       SoundMark                ; 02257258 0ad3f8eb
 	mov      r0, #0x18                ; 0225725C 1800a0e3
-	bl       Sub_0208BE88             ; 02257260 08d3f8eb
+	bl       SoundMark                ; 02257260 08d3f8eb
 	mov      r0, #0x26                ; 02257264 2600a0e3
-	bl       Sub_0208BE88             ; 02257268 06d3f8eb
+	bl       SoundMark                ; 02257268 06d3f8eb
 	mov      r0, #0xd0                ; 0225726C d000a0e3
-	bl       Sub_0208BE88             ; 02257270 04d3f8eb
+	bl       SoundMark                ; 02257270 04d3f8eb
 	mov      r0, #0xd1                ; 02257274 d100a0e3
-	bl       Sub_0208BE88             ; 02257278 02d3f8eb
+	bl       SoundMark                ; 02257278 02d3f8eb
 	mov      r0, #0xd8                ; 0225727C d800a0e3
-	bl       Sub_0208BE88             ; 02257280 00d3f8eb
+	bl       SoundMark                ; 02257280 00d3f8eb
 	mov      r0, #0xda                ; 02257284 da00a0e3
-	bl       Sub_0208BE88             ; 02257288 fed2f8eb
+	bl       SoundMark                ; 02257288 fed2f8eb
 	mov      r0, #0xdb                ; 0225728C db00a0e3
-	bl       Sub_0208BE88             ; 02257290 fcd2f8eb
+	bl       SoundMark                ; 02257290 fcd2f8eb
 	mov      r0, #0xdd                ; 02257294 dd00a0e3
-	bl       Sub_0208BE88             ; 02257298 fad2f8eb
+	bl       SoundMark                ; 02257298 fad2f8eb
 	mov      r0, #0xde                ; 0225729C de00a0e3
-	bl       Sub_0208BE88             ; 022572A0 f8d2f8eb
+	bl       SoundMark                ; 022572A0 f8d2f8eb
 	mov      r0, #0xe1                ; 022572A4 e100a0e3
-	bl       Sub_0208BE88             ; 022572A8 f6d2f8eb
+	bl       SoundMark                ; 022572A8 f6d2f8eb
 	mov      r0, #0xf1                ; 022572AC f100a0e3
-	bl       Sub_0208BE88             ; 022572B0 f4d2f8eb
+	bl       SoundMark                ; 022572B0 f4d2f8eb
 	mov      r0, #0xf4                ; 022572B4 f400a0e3
-	bl       Sub_0208BE88             ; 022572B8 f2d2f8eb
+	bl       SoundMark                ; 022572B8 f2d2f8eb
 	mov      r0, #0xf5                ; 022572BC f500a0e3
-	bl       Sub_0208BE88             ; 022572C0 f0d2f8eb
+	bl       SoundMark                ; 022572C0 f0d2f8eb
 	mov      r0, #0xe2                ; 022572C4 e200a0e3
-	bl       Sub_0208BE88             ; 022572C8 eed2f8eb
+	bl       SoundMark                ; 022572C8 eed2f8eb
 	mov      r0, #0xe4                ; 022572CC e400a0e3
-	bl       Sub_0208BE88             ; 022572D0 ecd2f8eb
-	bl       Sub_0208BEB4             ; 022572D4 f6d2f8eb
+	bl       SoundMark                ; 022572D0 ecd2f8eb
+	bl       SoundLoadMarked          ; 022572D4 f6d2f8eb
 	bl       Sub_02255A08             ; 022572D8 caf9ffeb
 	pop      {r3, pc}                 ; 022572DC 0880bde8
 
@@ -1989,7 +1989,7 @@ Sub_0225749C::
 	ldr      r0, [r0]                 ; 022574EC 000090e5
 	bl       HeapFree                 ; 022574F0 8144f7eb
 	bl       Display_02083B54         ; 022574F4 96b1f8eb
-	bl       Sub_0208BF10             ; 022574F8 84d2f8eb
+	bl       SoundFreeLoaded          ; 022574F8 84d2f8eb
 	bl       Sub_0208C178             ; 022574FC 1dd3f8eb
 	mov      r0, #3                   ; 02257500 0300a0e3
 	bl       Gx3d_02079980            ; 02257504 1d89f8eb
@@ -5268,7 +5268,7 @@ Sub_02259B5C::
 	cmp      r0, #0                   ; 02259F30 000050e3
 	beq      .loc_02259F4C            ; 02259F34 0400000a
 	mov      r0, #0x14                ; 02259F38 1400a0e3
-	bl       Sub_0208C2DC             ; 02259F3C e6c8f8eb
+	bl       SoundEffectStop          ; 02259F3C e6c8f8eb
 	mov      r0, #0x320               ; 02259F40 320ea0e3
 	str      r0, [r6, #0x24]          ; 02259F44 240086e5
 	b        .loc_02259F68            ; 02259F48 060000ea
@@ -5277,7 +5277,7 @@ Sub_02259B5C::
 	mov      r1, #3                   ; 02259F50 0310a0e3
 	mov      r0, r4                   ; 02259F54 0400a0e1
 	str      r1, [r6, #0x28]          ; 02259F58 281086e5
-	bl       Sub_0208C2DC             ; 02259F5C dec8f8eb
+	bl       SoundEffectStop          ; 02259F5C dec8f8eb
 	mov      r0, r4                   ; 02259F60 0400a0e1
 	bl       SoundEffectPlay          ; 02259F64 9ac8f8eb
 .loc_02259F68:

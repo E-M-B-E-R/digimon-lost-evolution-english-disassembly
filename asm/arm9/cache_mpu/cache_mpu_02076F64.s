@@ -3081,7 +3081,7 @@ Display_0207941C::
 	bl       Memcpy_02078E04          ; 02079500 3ffeffeb
 	bl       Sub_0207A158             ; 02079504 130300eb
 	bl       Sub_0207ADC0             ; 02079508 2c0600eb
-	bl       Sub_0207AC64             ; 0207950C d40500eb
+	bl       SoundHeapsCreate         ; 0207950C d40500eb
 	bl       Timing_0200738C          ; 02079510 9d37feeb
 	bl       Display_02001974         ; 02079514 1621feeb
 	; HW: Engine B display regs
@@ -5230,7 +5230,7 @@ Sub_0207ABF8::
 	.word    0x0207A844          ; 0207AC60
 
 
-Sub_0207AC64::
+SoundHeapsCreate::
 ; References strings: "/sound_data.sdat"
 ; arm at 0x0207AC64, 0x9C bytes
 ; calls: Sub_020256B4, Sub_02026BEC, Sub_0202652C, Sub_02026C74, CacheMpu_0207AD00

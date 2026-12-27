@@ -1404,7 +1404,7 @@ Sub_020CCE78::
 .loc_020CD410:
 	mov      r0, #0                   ; 020CD410 0000a0e3
 	strh     r2, [r1, #0x2e]          ; 020CD414 be22c1e1
-	bl       Sub_0208C2DC             ; 020CD418 affbfeeb
+	bl       SoundEffectStop          ; 020CD418 affbfeeb
 	mov      r0, #0                   ; 020CD41C 0000a0e3
 	bl       SoundEffectPlay          ; 020CD420 6bfbfeeb
 	ldr      r0, [sb]                 ; 020CD424 000099e5
@@ -1440,7 +1440,7 @@ Sub_020CCE78::
 	mov      r0, r4                   ; 020CD48C 0400a0e1
 	strh     r2, [r1, #0x2e]          ; 020CD490 be22c1e1
 .loc_020CD494:
-	bl       Sub_0208C2DC             ; 020CD494 90fbfeeb
+	bl       SoundEffectStop          ; 020CD494 90fbfeeb
 	mov      r0, r4                   ; 020CD498 0400a0e1
 	bl       SoundEffectPlay          ; 020CD49C 4cfbfeeb
 	ldr      r0, [sb]                 ; 020CD4A0 000099e5
@@ -1497,7 +1497,7 @@ Sub_020CCE78::
 	mov      r0, r4                   ; 020CD55C 0400a0e1
 	add      r2, r2, #1               ; 020CD560 012082e2
 	strh     r2, [r1, #0x2a]          ; 020CD564 ba22c1e1
-	bl       Sub_0208C2DC             ; 020CD568 5bfbfeeb
+	bl       SoundEffectStop          ; 020CD568 5bfbfeeb
 	mov      r0, r4                   ; 020CD56C 0400a0e1
 	bl       SoundEffectPlay          ; 020CD570 17fbfeeb
 	b        .loc_020CD61C            ; 020CD574 280000ea
@@ -1589,7 +1589,7 @@ Sub_020CCE78::
 	cmp      r0, #0                   ; 020CD6B0 000050e3
 	beq      .loc_020CD80C            ; 020CD6B4 5400000a
 	mov      r0, r4                   ; 020CD6B8 0400a0e1
-	bl       Sub_0208C2DC             ; 020CD6BC 06fbfeeb
+	bl       SoundEffectStop          ; 020CD6BC 06fbfeeb
 	mov      r0, r4                   ; 020CD6C0 0400a0e1
 	bl       SoundEffectPlay          ; 020CD6C4 c2fafeeb
 	bl       Sub_020CC99C             ; 020CD6C8 b3fcffeb

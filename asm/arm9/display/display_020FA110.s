@@ -809,7 +809,7 @@ Sub_020FAAA4::
 Sub_020FAAD0::
 ; General logic (not yet identified)
 ; arm at 0x020FAAD0, 0x84 bytes
-; calls: ModeChange, Thunk_0207B418, ResourceRefAcquire, Sub_0208BE88, Sub_0208BEB4
+; calls: ModeChange, Thunk_0207B418, ResourceRefAcquire, SoundMark, SoundLoadMarked
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020FAAD0 10402de9
@@ -837,10 +837,10 @@ Sub_020FAAD0::
 	mov      r0, #4                   ; 020FAB24 0400a0e3
 	bl       ResourceRefAcquire       ; 020FAB28 7f38feeb
 	mov      r0, #9                   ; 020FAB2C 0900a0e3
-	bl       Sub_0208BE88             ; 020FAB30 d444feeb
+	bl       SoundMark                ; 020FAB30 d444feeb
 	mov      r0, #0x7f                ; 020FAB34 7f00a0e3
-	bl       Sub_0208BE88             ; 020FAB38 d244feeb
-	bl       Sub_0208BEB4             ; 020FAB3C dc44feeb
+	bl       SoundMark                ; 020FAB38 d244feeb
+	bl       SoundLoadMarked          ; 020FAB3C dc44feeb
 	pop      {r4, pc}                 ; 020FAB40 1080bde8
 	.word    0x0223B700          ; 020FAB44
 	.word    0x0223B6E0          ; 020FAB48
@@ -1362,7 +1362,7 @@ Sub_020FB0FC::
 	bl       Thunk_0207B41C           ; 020FB278 6700feeb
 	bl       Display_02083B54         ; 020FB27C 3422feeb
 .loc_020FB280:
-	bl       Sub_0208BF10             ; 020FB280 2243feeb
+	bl       SoundFreeLoaded          ; 020FB280 2243feeb
 	ldr      r1, [pc, #0x98]          ; 020FB284 98109fe5
 	mov      r0, #0                   ; 020FB288 0000a0e3
 	str      r0, [r1]                 ; 020FB28C 000081e5

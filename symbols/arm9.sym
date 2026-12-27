@@ -52,6 +52,7 @@
 0207a3b0 pad_get_held
 0207a3c0 pad_get_pressed
 0207a3f0 pad_get_repeat
+0207ac64 sound_heaps_create
 0207b360 touch_get_flag
 0207b3b0 touch_get_x
 0207b3c0 touch_get_y
@@ -106,14 +107,19 @@
 0208aec0 palette_flash_start
 0208af4c palette_anim_is_running
 0208afc0 palette_anim_stop
+0208be88 sound_mark
+0208beb4 sound_load_marked
+0208bf10 sound_free_loaded
 0208bfe0 music_play
 0208c0d0 music_stop
 0208c118 music_get_current
 0208c15c music_is_playing
 0208c1d4 sound_effect_play
+0208c2dc sound_effect_stop
 0208c3c0 sound_effect_is_playing
 0208c438 music_set_volume
 0208c458 sound_set_volume
+0208c518 sound_load
 0208c5d0 soft_reset
 0208c648 soft_reset_allow
 0208c660 soft_reset_forbid
