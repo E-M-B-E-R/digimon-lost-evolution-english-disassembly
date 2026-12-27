@@ -86,25 +86,52 @@ class Blob:
         return out
 
 
+class _Lazy:
+    """List whose items are made when first used: an archive can hold thousands of compressed entries."""
+
+    def __init__(self, n, load):
+        self.n, self.load, self.loaded = n, load, {}
+
+    def _index(self, i):
+        if not -self.n <= i < self.n:
+            raise IndexError("entry %d of %d" % (i, self.n))
+        return i % self.n
+
+    def __len__(self):
+        return self.n
+
+    def __getitem__(self, i):
+        i = self._index(i)
+        if i not in self.loaded:
+            self.loaded[i] = self.load(i)
+        return self.loaded[i]
+
+    def __setitem__(self, i, v):
+        self.loaded[self._index(i)] = v
+
+
 class Pak:
     def __init__(self, raw):
         self.raw = raw
         ents = pakmod.entries(raw)
         self.flags = [e[3] for e in ents]
-        self.entries = [bytearray(pakmod.read_entry(raw, e)) for e in ents]
-        self.orig = [bytes(e) for e in self.entries]
+        self.orig = _Lazy(len(ents), lambda i: bytes(pakmod.read_entry(raw, ents[i])))
+        self.entries = _Lazy(len(ents), lambda i: bytearray(self.orig[i]))
+
+    def changed(self, i):
+        return i in self.entries.loaded and bytes(self.entries[i]) != self.orig[i]
 
     def dirty(self):
-        return any(bytes(a) != b for a, b in zip(self.entries, self.orig))
+        return any(self.changed(i) for i in self.entries.loaded)
 
     def build(self):
         ents = pakmod.entries(self.raw)
         items = []
-        for i, e in enumerate(self.entries):
-            if bytes(e) == self.orig[i]:
-                items.append(("keep", ents[i]))
+        for i, ent in enumerate(ents):
+            if self.changed(i):
+                items.append(("new", (bytes(self.entries[i]), not self.flags[i] & pakmod.RAW)))
             else:
-                items.append(("new", (bytes(e), not self.flags[i] & pakmod.RAW)))
+                items.append(("keep", ent))
         # Unchanged entries keep their original stored bytes (exact LZSS stream).
         hdr = 0x10 + 16 * len(items)
         body = bytearray()

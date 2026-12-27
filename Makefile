@@ -11,7 +11,7 @@ FLAT     := extracted/ghidra/arm9_02000000.bin
 PAKS     := extracted/pak/.done
 
 .DEFAULT_GOAL := build
-.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert
+.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert graphics
 all: build
 
 setup:
@@ -90,7 +90,11 @@ export: | $(PAKS) $(FLAT)
 	@$(PY) tools/text_data.py export extracted build/export_text
 	@for e in $(EXPORTS); do $(PY) tools/$${e%%:*}.py export extracted build/export/$${e##*:}.txt || exit 1; done
 
-# Build the hacked ROM from asm/, src/, data/ and text/ -> build/asm_rom.nds
+# Sprites and plate pictures as PNG -> extracted/graphics/ (your edits go in graphics/, which is left untouched)
+graphics: | $(PAKS) $(FLAT)
+	@$(PY) tools/graphics.py export
+
+# Build the hacked ROM from asm/, src/, data/, text/ and graphics/ -> build/asm_rom.nds
 build: | $(FLAT)
 	@mkdir -p build
 	$(PY) tools/build_asm.py "$(ROM)" build/asm_rom.nds

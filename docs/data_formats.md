@@ -30,7 +30,7 @@ PAK archives to `extracted/pak/<name>/NNNN.<ext>` (git-ignored).
 | `STAGE_DATA.PAK` | 115 | Map records, drop rows and per-stage wild encounter tables, see `encounters.md` |
 | `BPLAYER.BIN` | 506 | Battle arena layouts (inferred): u32 count, 7 zero words, then count (x,y) u32 pairs; not tamer teams; no code reference found |
 | `BTLEFFPK.PAK` | 224 | Battle effects; entries are `FRMD` blocks or `NARC` archives |
-| `P2D_DATA.PAK` | 749 | 2D data blocks |
+| `P2D_DATA.PAK` | 749 | DigiPlate pictures, see `graphics.md` |
 | `FONT_NFTR.PAK` | 8 | Fonts (NFTR) |
 | `SUBQUEST.PAK` | 1 | Sub-quest table (u32 values, `0xFFFF` padding) |
 | `MSG/MESPAK00-05.PAK` | 1-45 | Text (see `text_system.md`, source in `text/`) |
