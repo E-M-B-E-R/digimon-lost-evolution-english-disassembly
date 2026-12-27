@@ -198,17 +198,17 @@ L0C98:
     digimon_say_159        1, 8, 0x75, 0x4000    ;= "What's this? What a weird aura! Looks like its a Cursed Chest. I better take a closer look!"
     textbox_clear_91       0
     wait_frames_11         0x3C
-    if_flag_47             L0DFC, 0x7A, 1
+    if_flag_47             L0DFC, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L0DFC:
-    if_flag_47             L0E18, 0x7B, 1
+    if_flag_47             L0E18, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L0E18:
-    if_flag_47             L0E34, 0x7C, 1
+    if_flag_47             L0E34, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L0E34:
     slot_wait_27           0
-    if_flag_47             L0F28, 0x7A, 1
+    if_flag_47             L0F28, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     wait_frames_11         0x1E
     actor_remove_83        9, 1
     actor_spawn_53         -1, 0, 9, 0x2B9, 0, 2, 0xC, 2, 1, 0, 0
@@ -224,7 +224,7 @@ L0E34:
     digimon_say_159        1, 8, 0x76, 0x4000    ;= "Amazing! This is Dark Power! My EXP went up!"
     textbox_clear_91       0
 L0F28:
-    if_flag_47             L1014, 0x7B, 1
+    if_flag_47             L1014, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     wait_frames_11         0x1E
     actor_remove_83        9, 1
     actor_spawn_53         -1, 0, 9, 0x2B9, 0, 2, 0xC, 2, 1, 0, 0
@@ -240,7 +240,7 @@ L0F28:
     digimon_say_159        1, 8, 0x76, 0x4000    ;= "Amazing! This is Dark Power! My EXP went up!"
     textbox_clear_91       0
 L1014:
-    if_flag_47             L1090, 0x7C, 1
+    if_flag_47             L1090, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     wait_frames_11         0x1E
     actor_set_pose_114     8, 3, 1, 1
     actor_emote_81         8, 2, 1

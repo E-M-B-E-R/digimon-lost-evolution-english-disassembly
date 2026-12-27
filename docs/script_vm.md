@@ -69,7 +69,7 @@ L0044:
 - The number after the last `_` of a command is its opcode, and only that number is read. `opNN` works too. Operands are numbers, variables (`v0`-`v7`) or labels.
 - `;= "..."` comments show what an operand means: the text of `say`, `choice` and `digimon_say`, and the names in `give_item`,
   `if_item`, `give_digimon`, `scan_rate_set`, `battle_enemies` and `warp`. Search `data/scripts/` for a sentence to find its scene.
-  After editing `text/` or `data/`, run `make comments` to refresh them. It only rewrites the `;= "..."` part and the names of the commands, so your own
+  After editing `text/`, `data/` or `symbols/flags.txt`, run `make comments` to refresh them. It only rewrites the `;= "..."` part and the names of the commands, so your own
   `; comments` are safe, and comments never change the ROM.
 - `.point` and `.area` lines are positions on the map (`docs/maps.md`).
 - `.word` / `.byte` lines hold the header and code not reachable from any entry point.

@@ -257,17 +257,17 @@ L0C98:
     wait_frames_11         5
     actor_set_pose_114     8, 3, 5, 1
     wait_frames_11         0x3C
-    if_flag_47             L11E0, 0x7A, 1
+    if_flag_47             L11E0, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L11E0:
-    if_flag_47             L11FC, 0x7B, 1
+    if_flag_47             L11FC, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L11FC:
-    if_flag_47             L1218, 0x7C, 1
+    if_flag_47             L1218, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L1218:
     slot_wait_27           0
-    if_flag_47             L129C, 0x7A, 1
+    if_flag_47             L129C, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     wait_frames_11         0x1E
     actor_emote_81         8, 5, 1
     actor_wait_emote_82    8, 1
@@ -277,7 +277,7 @@ L1218:
     digimon_say_159        1, 8, 0x8C, 0x4000    ;= "Standing up high on a Tree Stump is so fun! My EXP went up!"
     textbox_clear_91       0
 L129C:
-    if_flag_47             L1318, 0x7B, 1
+    if_flag_47             L1318, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     wait_frames_11         0x1E
     actor_emote_81         8, 5, 1
     actor_wait_emote_82    8, 1
@@ -287,7 +287,7 @@ L129C:
     digimon_say_159        1, 8, 0x8C, 0x4000    ;= "Standing up high on a Tree Stump is so fun! My EXP went up!"
     textbox_clear_91       0
 L1318:
-    if_flag_47             L1380, 0x7C, 1
+    if_flag_47             L1380, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     wait_frames_11         0x1E
     actor_emote_81         8, 2, 1
     actor_wait_emote_82    8, 1

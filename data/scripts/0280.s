@@ -199,17 +199,17 @@ L0C98:
     wait_actor_idle_78     8, 1
     actor_remove_83        8, 1
     wait_frames_11         0x3C
-    if_flag_47             L0E08, 0x7A, 1
+    if_flag_47             L0E08, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L0E08:
-    if_flag_47             L0E24, 0x7B, 1
+    if_flag_47             L0E24, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L0E24:
-    if_flag_47             L0E40, 0x7C, 1
+    if_flag_47             L0E40, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L0E40:
     slot_wait_27           0
-    if_flag_47             L0F1C, 0x7A, 1
+    if_flag_47             L0F1C, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     actor_spawn_53         -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -16, 8
     actor_move_rel_76      8, -1, -16, 8, 0x1000, 1
     wait_actor_idle_78     8, 1
@@ -222,7 +222,7 @@ L0E40:
     digimon_say_159        1, 8, 0x46, 0x4000    ;= "Wow! They taught me all about the trapeze! My EXP went up a lot!"
     textbox_clear_91       0
 L0F1C:
-    if_flag_47             L0FF0, 0x7B, 1
+    if_flag_47             L0FF0, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     actor_spawn_53         -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -16, 8
     actor_move_rel_76      8, -1, -16, 8, 0x1000, 1
     wait_actor_idle_78     8, 1
@@ -235,7 +235,7 @@ L0F1C:
     digimon_say_159        1, 8, 0x46, 0x4000    ;= "Wow! They taught me all about the trapeze! My EXP went up a lot!"
     textbox_clear_91       0
 L0FF0:
-    if_flag_47             L10CC, 0x7C, 1
+    if_flag_47             L10CC, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     actor_spawn_53         -1, 0, 8, 0x2E6, 5, 1, 7, 2, 1, -16, 8
     actor_move_rel_76      8, -1, -32, 0x10, 0x2000, 1
     wait_actor_idle_78     8, 1

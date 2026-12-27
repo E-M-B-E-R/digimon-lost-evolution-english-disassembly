@@ -13,19 +13,19 @@ L0020:
     call_6                 L0EE4
     goto_10                L0C78
 L008C:
-    if_flag_47             L00DC, 0x6EE, 1
-    if_flag_47             L00DC, 0x6F0, 0
+    if_flag_47             L00DC, 0x6EE, 1    ;= "quest 27 step 2 done: Secret Training! Take back the scroll!"
+    if_flag_47             L00DC, 0x6F0, 0    ;= "quest 27 step 4 done: Secret Training! Take back the scroll!"
     actor_spawn_53         0x190, L0328, 0x12, 0x1EA, 3, 1, 7, 2, 0, 0, 0
 L00DC:
-    if_flag_47             L012C, 0x6F7, 1
-    if_flag_47             L012C, 0x6F8, 0
+    if_flag_47             L012C, 0x6F7, 1    ;= "quest 28 started: The adorable pairs big fight?!"
+    if_flag_47             L012C, 0x6F8, 0    ;= "quest 28 step 2 done: The adorable pairs big fight?!"
     actor_spawn_53         0x191, L05BC, 0x13, 0x1EB, 5, 1, 7, 2, 0, 0, 0
 L012C:
-    if_flag_47             L019C, 0x9D0, 0
+    if_flag_47             L019C, 0x9D0, 0    ;= "opened with: Angler Tunnel Key"
     actor_spawn_53         0x1F5, L3DE4, 0x14, 0x26F, 0, 3, 7, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L3DE4, 0x15, 0x271, 4, 3, 7, 2, 0, 0, 0
 L019C:
-    if_flag_47             L020C, 0x9D0, 1
+    if_flag_47             L020C, 0x9D0, 1    ;= "opened with: Angler Tunnel Key"
     actor_spawn_53         0x1F5, L3DE4, 0x14, 0x270, 1, 2, 0xC, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L3DE4, 0x15, 0x271, 5, 3, 7, 2, 0, 0, 0
 L020C:
@@ -33,7 +33,7 @@ L020C:
     actor_spawn_53         0x12D, L3DE4, 0x16, 0x280, 0, 3, 7, 2, 0, 0, 0
     actor_spawn_53         0x12D, L3DE4, 0x17, 0x281, 0, 3, 7, 2, 0, 0, 0
 L027C:
-    if_flag_47             L02BC, 0x82E, 0
+    if_flag_47             L02BC, 0x82E, 0    ;= "got: Full Restore"
     actor_spawn_53         0x258, L06D0, 0x1B, 0x269, 3, 3, 7, 2, 0, 0, 0
 L02BC:
     ret_7
@@ -45,12 +45,12 @@ L02C0:
     area_trigger_52        4, L0878, 3, 0
     ret_7
 L0328:
-    if_flag_47             L0354, 0x6EE, 1
-    if_flag_47             L0354, 0x6EF, 0
+    if_flag_47             L0354, 0x6EE, 1    ;= "quest 27 step 2 done: Secret Training! Take back the scroll!"
+    if_flag_47             L0354, 0x6EF, 0    ;= "quest 27 step 3 done: Secret Training! Take back the scroll!"
     set_handler_55         L0374
     run_handler_56
 L0354:
-    if_flag_47             L0370, 0x6EF, 1
+    if_flag_47             L0370, 0x6EF, 1    ;= "quest 27 step 3 done: Secret Training! Take back the scroll!"
     set_handler_55         L055C
     run_handler_56
 L0370:
@@ -73,13 +73,13 @@ L0374:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L048C, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L0464, 0x453, 0
+    if_flag_47             L048C, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L0464, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0464:
-    if_flag_47             L048C, 0x453, 1
+    if_flag_47             L048C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L048C:
@@ -98,7 +98,7 @@ L048C:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x6EF
+    flag_set_45            0x6EF    ;= "quest 27 step 3 done: Secret Training! Take back the scroll!"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -114,12 +114,12 @@ L055C:
     set_handler_55         0
     ret_7
 L05BC:
-    if_flag_47             L05E8, 0x6F7, 1
-    if_flag_47             L05E8, 0x6F8, 0
+    if_flag_47             L05E8, 0x6F7, 1    ;= "quest 28 started: The adorable pairs big fight?!"
+    if_flag_47             L05E8, 0x6F8, 0    ;= "quest 28 step 2 done: The adorable pairs big fight?!"
     set_handler_55         L0608
     run_handler_56
 L05E8:
-    if_flag_47             L0604, 0x6F8, 1
+    if_flag_47             L0604, 0x6F8, 1    ;= "quest 28 step 2 done: The adorable pairs big fight?!"
     set_handler_55         L0670
     run_handler_56
 L0604:
@@ -130,7 +130,7 @@ L0608:
     textbox_open_90        0, 7, 0
     say_93                 0x13, 0x1EB, 0xA2B    ;= "Hm? You met with Andromon?? Oh? Andromon wants us to make up and be friends again?? Well, if Puttmon apologizes, then I'll forgive them. Okay, I'll wait inside for that apology. Bye bye!"
     textbox_close_92
-    flag_set_45            0x6F8
+    flag_set_45            0x6F8    ;= "quest 28 step 2 done: The adorable pairs big fight?!"
     actor_set_pose_114     0x13, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -146,7 +146,7 @@ L0670:
     set_handler_55         0
     ret_7
 L06D0:
-    if_flag_47             L0700, 0x82E, 0
+    if_flag_47             L0700, 0x82E, 0    ;= "got: Full Restore"
     if_facing_115          L0700, 0, 0xC1, 0
     set_handler_55         L0704
     run_handler_56
@@ -166,7 +166,7 @@ L0704:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x82E
+    flag_set_45            0x82E    ;= "got: Full Restore"
     control_on_57
     ret_7
 L07A8:
@@ -194,7 +194,7 @@ L0820:
     call_6                 L281C
     ret_7
 L0878:
-    if_flag_47             L0894, 0x9D0, 0
+    if_flag_47             L0894, 0x9D0, 0    ;= "opened with: Angler Tunnel Key"
     set_handler_55         L0898
     run_handler_56
 L0894:
@@ -218,7 +218,7 @@ L0898:
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
     if_item_141            L0B78, 0x38C, 1    ;= "Angler Tunnel Key"
-    flag_set_45            0x9D0
+    flag_set_45            0x9D0    ;= "opened with: Angler Tunnel Key"
     area_unlock_118        0x14
     actor_set_frame_79     0x15, 6, -1, 0
     sound_play_43          0x6C
@@ -290,8 +290,8 @@ L0C78:
     control_on_57
 L0C90:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0D30, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0D30, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -303,7 +303,7 @@ L0C90:
 L0D10:
     digireport_175         0
 L0D18:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0D30:
@@ -318,7 +318,7 @@ L0D4C:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L0D90, 0x77, 1
+    if_flag_47             L0D90, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L0DA0
 L0D90:
     control_on_57
@@ -341,11 +341,11 @@ L0DA0:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L0EC8
-    if_flag_47             L0EA0, 0x453, 0
+    if_flag_47             L0EA0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L0EA0:
-    if_flag_47             L0EC8, 0x453, 1
+    if_flag_47             L0EC8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L0EC8:
@@ -365,9 +365,9 @@ L0F24:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L14B4, 0x65, 1
+    if_flag_47             L14B4, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -419,13 +419,13 @@ L0F24:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L13EC, 0x577, 1
     if_flag_47             L13EC, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L13EC:
-    if_flag_47             L148C, 0x453, 0
+    if_flag_47             L148C, 0x453, 0    ;= "story finished"
     if_flag_47             L1424, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -441,7 +441,7 @@ L1474:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L148C:
-    if_flag_47             L14B4, 0x453, 1
+    if_flag_47             L14B4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L14B4:
@@ -542,11 +542,11 @@ L17F0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1968, 0x453, 0
+    if_flag_47             L1968, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1968:
-    if_flag_47             L1990, 0x453, 1
+    if_flag_47             L1990, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1990:
@@ -602,11 +602,11 @@ L1AB8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1C30, 0x453, 0
+    if_flag_47             L1C30, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1C30:
-    if_flag_47             L1C58, 0x453, 1
+    if_flag_47             L1C58, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1C58:
@@ -662,11 +662,11 @@ L1D80:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1EF8, 0x453, 0
+    if_flag_47             L1EF8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1EF8:
-    if_flag_47             L1F20, 0x453, 1
+    if_flag_47             L1F20, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1F20:
@@ -722,11 +722,11 @@ L2048:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L21C0, 0x453, 0
+    if_flag_47             L21C0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L21C0:
-    if_flag_47             L21E8, 0x453, 1
+    if_flag_47             L21E8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L21E8:
@@ -758,11 +758,11 @@ L2284:
     control_on_57
 L22D0:
     if_var_21              L2330, 1, 0
-    if_flag_47             L2308, 0x453, 0
+    if_flag_47             L2308, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2308:
-    if_flag_47             L2330, 0x453, 1
+    if_flag_47             L2330, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2330:

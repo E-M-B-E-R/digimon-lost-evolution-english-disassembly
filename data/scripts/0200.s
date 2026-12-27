@@ -6,27 +6,27 @@ L0020:
     map_load_50            0, 0xCC, 0, 0
     music_play_41          0x13
     menu_script_69         L8BA4
-    if_flag_47             L0068, 0x461, 0
+    if_flag_47             L0068, 0x461, 0    ;= "Tamer Rank 1"
     call_6                 L0188
 L0068:
-    if_flag_47             L0090, 0x461, 1
-    if_flag_47             L0090, 0x462, 0
+    if_flag_47             L0090, 0x461, 1    ;= "Tamer Rank 1"
+    if_flag_47             L0090, 0x462, 0    ;= "Tamer Rank 2"
     call_6                 L0E3C
 L0090:
-    if_flag_47             L00B8, 0x462, 1
-    if_flag_47             L00B8, 0x463, 0
+    if_flag_47             L00B8, 0x462, 1    ;= "Tamer Rank 2"
+    if_flag_47             L00B8, 0x463, 0    ;= "Tamer Rank 3"
     call_6                 L1AF0
 L00B8:
-    if_flag_47             L00E0, 0x463, 1
-    if_flag_47             L00E0, 0x464, 0
+    if_flag_47             L00E0, 0x463, 1    ;= "Tamer Rank 3"
+    if_flag_47             L00E0, 0x464, 0    ;= "Tamer Rank 4"
     call_6                 L3200
 L00E0:
-    if_flag_47             L0118, 0x464, 1
+    if_flag_47             L0118, 0x464, 1    ;= "Tamer Rank 4"
     if_flag_47             L0118, 0x525, 1
-    if_flag_47             L0118, 0x465, 0
+    if_flag_47             L0118, 0x465, 0    ;= "Tamer Rank 5"
     call_6                 L5348
 L0118:
-    if_flag_47             L0150, 0x451, 1
+    if_flag_47             L0150, 0x451, 1    ;= "story part 4"
     if_flag_47             L0150, 0x524, 1
     if_flag_47             L0150, 0x525, 0
     call_6                 L743C
@@ -131,8 +131,8 @@ L0460:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L0A90, 0x64, 1
-    flag_set_45            0x461
+    if_flag_47             L0A90, 0x64, 1    ;= "battle won"
+    flag_set_45            0x461    ;= "Tamer Rank 1"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -200,7 +200,7 @@ L0460:
     actor_remove_83        8, 0
     wait_frames_11         0x3C
 L0A90:
-    if_flag_47             L0DD0, 0x65, 1
+    if_flag_47             L0DD0, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -359,8 +359,8 @@ L1114:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L1744, 0x64, 1
-    flag_set_45            0x462
+    if_flag_47             L1744, 0x64, 1    ;= "battle won"
+    flag_set_45            0x462    ;= "Tamer Rank 2"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -428,7 +428,7 @@ L1114:
     actor_remove_83        8, 0
     wait_frames_11         0x3C
 L1744:
-    if_flag_47             L1A84, 0x65, 1
+    if_flag_47             L1A84, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -587,7 +587,7 @@ L1DC8:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L2DE0, 0x64, 1
+    if_flag_47             L2DE0, 0x64, 1    ;= "battle won"
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
     wait_camera_73         0
@@ -704,8 +704,8 @@ L243C:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L2A64, 0x64, 1
-    flag_set_45            0x463
+    if_flag_47             L2A64, 0x64, 1    ;= "battle won"
+    flag_set_45            0x463    ;= "Tamer Rank 3"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -772,7 +772,7 @@ L243C:
     actor_remove_83        8, 0
     wait_frames_11         0x3C
 L2A64:
-    if_flag_47             L2DE0, 0x65, 1
+    if_flag_47             L2DE0, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -837,7 +837,7 @@ L2BF4:
     map_unload_51          0
     warp_70                0xC6, 2, 0    ;= "Colosseum Lobby, map 2427"
 L2DE0:
-    if_flag_47             L3188, 0x65, 1
+    if_flag_47             L3188, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -921,7 +921,7 @@ L3200:
     image_show_68          1, 0, 0x10, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 7, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x68, 0, 9, 0x232, 5, 0, 7, 2, 0, 0, 0
-    if_flag_47             L32D8, 0x97, 1
+    if_flag_47             L32D8, 0x97, 1    ;= "the player is the girl"
     actor_spawn_53         0x67, 0, 0xA, 0x17D, 3, 0, 7, 2, 0, 0, 0
     jump_5                 L3308
 L32D8:
@@ -954,7 +954,7 @@ L3308:
     sound_wait_44          0x44
     wait_frames_11         0xF
     if_flag_47             L3528, 0x47F, 0
-    if_flag_47             L34DC, 0x97, 1
+    if_flag_47             L34DC, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
     say_93                 0xA, 0x17D, 0x5AB    ;= "Aha... This is definitely not how I'd pictured things happening... It's a bit hard to believe, isn't it? And to be facing you, ^P, in a place like this... It feels a little weird saying this, but... don't underestimate me! Let your guard down for even a second and I'll make you regret it!"
@@ -969,7 +969,7 @@ L34DC:
     actor_set_pose_114     0xA, 1, -1, 0
 L3528:
     if_flag_47             L35E8, 0x47F, 1
-    if_flag_47             L359C, 0x97, 1
+    if_flag_47             L359C, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
     say_93                 0xA, 0x17D, 0x5AD    ;= "Don't disappoint me, 'kay?"
@@ -1026,7 +1026,7 @@ L35E8:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L4E14, 0x64, 1
+    if_flag_47             L4E14, 0x64, 1    ;= "battle won"
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
     wait_camera_73         0
@@ -1044,7 +1044,7 @@ L35E8:
     camera_set_72          0xE8, 0x64, 0x1800, 0
     wait_camera_73         0
     if_flag_47             L39E4, 0x480, 0
-    if_flag_47             L3998, 0x97, 1
+    if_flag_47             L3998, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
     say_93                 0xA, 0x17D, 0x5B2    ;= "Of course! That battle was so much fun! For the first time in my life, I felt the desire to just keep fighting! I think I finally understand how Ace... How BanchoLeomon felt. Thank you, ^P, I'm so happy to have met you."
@@ -1059,7 +1059,7 @@ L3998:
     actor_set_pose_114     0xA, 1, -1, 0
 L39E4:
     if_flag_47             L3AA4, 0x480, 1
-    if_flag_47             L3A58, 0x97, 1
+    if_flag_47             L3A58, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
     say_93                 0xA, 0x17D, 0x5B4    ;= "While I'd love to battle with you even just once more... You beat me, so you need to continue forward! Starting over from scratch wouldn't suit you, anyway!"
@@ -1282,9 +1282,9 @@ L4544:
     encounter_start_96
     music_play_41          0x13
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L4A94, 0x64, 1
+    if_flag_47             L4A94, 0x64, 1    ;= "battle won"
     flag_set_45            0x524
-    flag_set_45            0x464
+    flag_set_45            0x464    ;= "Tamer Rank 4"
     flag_clear_46          0x45F
     camera_look_at_74      9, 0, 0, 0xA000, 0
     wait_camera_73         0
@@ -1359,7 +1359,7 @@ L4544:
     actor_set_pose_114     8, 1, 7, 0
     wait_frames_11         0xF
 L4A94:
-    if_flag_47             L4E14, 0x65, 1
+    if_flag_47             L4E14, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     camera_look_at_74      9, 0, 0, 0xA000, 0
     wait_camera_73         0
@@ -1424,7 +1424,7 @@ L4C34:
     map_unload_51          0
     warp_70                0xC6, 2, 0    ;= "Colosseum Lobby, map 2427"
 L4E14:
-    if_flag_47             L52E8, 0x65, 1
+    if_flag_47             L52E8, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -1435,7 +1435,7 @@ L4E14:
     actor_place_77         9, -1, 0x68, 0x2000, 0
     wait_actor_idle_78     9, 0
     actor_set_pose_114     9, 1, 5, 0
-    if_flag_47             L4F20, 0x97, 1
+    if_flag_47             L4F20, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
     say_93                 9, 0x232, 0x5C5    ;= "And the winner is... Kizuna! ^P has been defeated!"
@@ -1452,7 +1452,7 @@ L4F6C:
     camera_set_72          0xE8, 0x64, 0x1800, 0
     wait_camera_73         0
     if_flag_47             L5048, 0x47F, 0
-    if_flag_47             L4FFC, 0x97, 1
+    if_flag_47             L4FFC, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
     say_93                 0xA, 0x17D, 0x5C7    ;= "................... I'm disappointed, ^P. To think the battle I dreamed of having turned out like this..."
@@ -1467,7 +1467,7 @@ L4FFC:
     actor_set_pose_114     0xA, 1, -1, 0
 L5048:
     if_flag_47             L5108, 0x47F, 1
-    if_flag_47             L50BC, 0x97, 1
+    if_flag_47             L50BC, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
     say_93                 0xA, 0x17D, 0x5C9    ;= "You can't let things end like this, can you...? But if this really is all you can do... Then don't worry about coming back."
@@ -1615,7 +1615,7 @@ L5620:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L7028, 0x64, 1
+    if_flag_47             L7028, 0x64, 1    ;= "battle won"
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
     wait_camera_73         0
@@ -1731,7 +1731,7 @@ L5C7C:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L6C80, 0x64, 1
+    if_flag_47             L6C80, 0x64, 1    ;= "battle won"
     camera_look_at_74      9, 0, 0, 0xA000, 0
     wait_camera_73         0
     camera_follow_71       9, 0
@@ -1844,8 +1844,8 @@ L62A8:
     encounter_start_96
     music_restore_98
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L68D8, 0x64, 1
-    flag_set_45            0x465
+    if_flag_47             L68D8, 0x64, 1    ;= "battle won"
+    flag_set_45            0x465    ;= "Tamer Rank 5"
     flag_clear_46          0x45F
     camera_look_at_74      9, 0, 0, 0xA000, 0
     wait_camera_73         0
@@ -1914,7 +1914,7 @@ L62A8:
     actor_remove_83        8, 0
     wait_frames_11         0x3C
 L68D8:
-    if_flag_47             L6C80, 0x65, 1
+    if_flag_47             L6C80, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -1981,7 +1981,7 @@ L6AA0:
     map_unload_51          0
     warp_70                0xC6, 2, 0    ;= "Colosseum Lobby, map 2427"
 L6C80:
-    if_flag_47             L7028, 0x65, 1
+    if_flag_47             L7028, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -2048,7 +2048,7 @@ L6E48:
     map_unload_51          0
     warp_70                0xC6, 2, 0    ;= "Colosseum Lobby, map 2427"
 L7028:
-    if_flag_47             L73D0, 0x65, 1
+    if_flag_47             L73D0, 0x65, 1    ;= "battle lost"
     flag_clear_46          0x45F
     actor_set_pose_114     9, 1, 5, 0
     camera_look_at_74      9, 0, 0, 0xA000, 0
@@ -2318,7 +2318,7 @@ L743C:
     field_screen_153       3, 0
     encounter_start_96
     image_show_68          1, 0, 0x10, 0
-    if_flag_47             L86AC, 0x64, 1
+    if_flag_47             L86AC, 0x64, 1    ;= "battle won"
     flag_set_45            0x526
     actor_set_pose_114     0xA, 1, 3, 0
     actor_set_pose_114     0xB, 1, 3, 0
@@ -2434,7 +2434,7 @@ L743C:
     map_unload_51          0
     warp_70                9, 0x6E, 0    ;= "Entrance Room, map 1006"
 L86AC:
-    if_flag_47             L873C, 0x65, 1
+    if_flag_47             L873C, 0x65, 1    ;= "battle lost"
     actor_remove_83        8, 0
     actor_remove_83        0xA, 0
     actor_remove_83        0xB, 0
@@ -2527,8 +2527,8 @@ L8ADC:
     control_on_57
 L8AF4:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L8B94, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L8B94, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -2540,7 +2540,7 @@ L8AF4:
 L8B74:
     digireport_175         0
 L8B7C:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L8B94:
@@ -2555,7 +2555,7 @@ L8BB0:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L8BF4, 0x77, 1
+    if_flag_47             L8BF4, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L8C04
 L8BF4:
     control_on_57
@@ -2578,11 +2578,11 @@ L8C04:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L8D2C
-    if_flag_47             L8D04, 0x453, 0
+    if_flag_47             L8D04, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L8D04:
-    if_flag_47             L8D2C, 0x453, 1
+    if_flag_47             L8D2C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L8D2C:
@@ -2602,9 +2602,9 @@ L8D88:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L9318, 0x65, 1
+    if_flag_47             L9318, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -2656,13 +2656,13 @@ L8D88:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L9250, 0x577, 1
     if_flag_47             L9250, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L9250:
-    if_flag_47             L92F0, 0x453, 0
+    if_flag_47             L92F0, 0x453, 0    ;= "story finished"
     if_flag_47             L9288, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -2678,7 +2678,7 @@ L92D8:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L92F0:
-    if_flag_47             L9318, 0x453, 1
+    if_flag_47             L9318, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L9318:
@@ -2779,11 +2779,11 @@ L9654:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L97CC, 0x453, 0
+    if_flag_47             L97CC, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L97CC:
-    if_flag_47             L97F4, 0x453, 1
+    if_flag_47             L97F4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L97F4:
@@ -2839,11 +2839,11 @@ L991C:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L9A94, 0x453, 0
+    if_flag_47             L9A94, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L9A94:
-    if_flag_47             L9ABC, 0x453, 1
+    if_flag_47             L9ABC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L9ABC:
@@ -2899,11 +2899,11 @@ L9BE4:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L9D5C, 0x453, 0
+    if_flag_47             L9D5C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L9D5C:
-    if_flag_47             L9D84, 0x453, 1
+    if_flag_47             L9D84, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L9D84:
@@ -2959,11 +2959,11 @@ L9EAC:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             LA024, 0x453, 0
+    if_flag_47             LA024, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 LA024:
-    if_flag_47             LA04C, 0x453, 1
+    if_flag_47             LA04C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 LA04C:
@@ -2995,11 +2995,11 @@ LA0E8:
     control_on_57
 LA134:
     if_var_21              LA194, 1, 0
-    if_flag_47             LA16C, 0x453, 0
+    if_flag_47             LA16C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 LA16C:
-    if_flag_47             LA194, 0x453, 1
+    if_flag_47             LA194, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 LA194:

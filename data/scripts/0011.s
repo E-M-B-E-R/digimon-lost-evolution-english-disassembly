@@ -4,14 +4,14 @@
 L0020:
     layers_show_88         0, 0
     map_load_50            0, 0xF, 0, 0
-    if_flags_all_48        L006C, 2, 0x44F, 1, 0x4B7, 0
+    if_flags_all_48        L006C, 2, 0x44F, 1, 0x4B7, 0    ;= "story part 2" | "?"
     music_play_41          0x2D
     jump_5                 L0074
 L006C:
     music_play_41          8
 L0074:
     menu_script_69         L4970
-    if_flag_47             L00B4, 0x44F, 1
+    if_flag_47             L00B4, 0x44F, 1    ;= "story part 2"
     if_flag_47             L00B4, 0x4B5, 1
     if_flag_47             L00B4, 0x4B6, 0
     call_6                 L0754
@@ -22,84 +22,84 @@ L00B4:
     call_6                 L4B14
     goto_10                L48A8
 L00E4:
-    if_flag_47             L0134, 0x5DE, 1
-    if_flag_47             L0134, 0x5E1, 0
+    if_flag_47             L0134, 0x5DE, 1    ;= "quest 0 accepted: Tanemon's Important Lost Goods"
+    if_flag_47             L0134, 0x5E1, 0    ;= "quest 0 finished: Tanemon's Important Lost Goods"
     actor_spawn_53         0x190, L0B64, 0x18, 0x1B4, 5, 1, 7, 2, 0, 0, 0
 L0134:
-    if_flag_47             L0184, 0x5E8, 1
-    if_flag_47             L0184, 0x5EC, 0
+    if_flag_47             L0184, 0x5E8, 1    ;= "quest 2 accepted: A Digging Digimon and Agumon's Lunchbox."
+    if_flag_47             L0184, 0x5EC, 0    ;= "quest 2 finished: A Digging Digimon and Agumon's Lunchbox."
     actor_spawn_53         0x190, L0F44, 0x18, 0x196, 5, 1, 7, 2, 0, 0, 0
 L0184:
-    if_flag_47             L01D4, 0x5F2, 1
-    if_flag_47             L01D4, 0x5F6, 0
+    if_flag_47             L01D4, 0x5F2, 1    ;= "quest 1 accepted: Gomamon's Test of Strength."
+    if_flag_47             L01D4, 0x5F6, 0    ;= "quest 1 finished: Gomamon's Test of Strength."
     actor_spawn_53         0x190, L1268, 0x18, 0x1A3, 5, 1, 7, 2, 0, 0, 0
 L01D4:
-    if_flag_47             L0224, 0x5FC, 1
-    if_flag_47             L0224, 0x600, 0
+    if_flag_47             L0224, 0x5FC, 1    ;= "quest 3 accepted: A mysterious shadow in Loop Swamp?!"
+    if_flag_47             L0224, 0x600, 0    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
     actor_spawn_53         0x190, L1624, 0x18, 0x1D6, 5, 1, 7, 2, 0, 0, 0
 L0224:
-    if_flag_47             L0274, 0x660, 1
-    if_flag_47             L0274, 0x663, 0
+    if_flag_47             L0274, 0x660, 1    ;= "quest 13 accepted: Defeat the one blocking Login Mountain!"
+    if_flag_47             L0274, 0x663, 0    ;= "quest 13 finished: Defeat the one blocking Login Mountain!"
     actor_spawn_53         0x190, L18C0, 0x18, 0x1C7, 5, 1, 7, 2, 0, 0, 0
 L0274:
-    if_flag_47             L02C4, 0x66A, 1
-    if_flag_47             L02C4, 0x66D, 0
+    if_flag_47             L02C4, 0x66A, 1    ;= "quest 14 accepted: Rival or friend?"
+    if_flag_47             L02C4, 0x66D, 0    ;= "quest 14 finished: Rival or friend?"
     actor_spawn_53         0x190, L1B5C, 0x18, 0x1C9, 5, 1, 7, 2, 0, 0, 0
 L02C4:
-    if_flag_47             L0314, 0x674, 1
-    if_flag_47             L0314, 0x679, 0
+    if_flag_47             L0314, 0x674, 1    ;= "quest 15 accepted: Desert Apple Discovery Operation?"
+    if_flag_47             L0314, 0x679, 0    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     actor_spawn_53         0x190, L1E04, 0x18, 0x1CB, 5, 1, 7, 2, 0, 0, 0
 L0314:
-    if_flag_47             L0364, 0x67E, 1
-    if_flag_47             L0364, 0x680, 0
+    if_flag_47             L0364, 0x67E, 1    ;= "quest 16 accepted: Set your sights at the Certificate of Courage!"
+    if_flag_47             L0364, 0x680, 0    ;= "quest 16 step 2 done: Set your sights at the Certificate of Courage!"
     actor_spawn_53         0x190, L20AC, 0x18, 0x1D7, 5, 1, 7, 2, 0, 0, 0
 L0364:
-    if_flag_47             L03D4, 0x681, 1
-    if_flag_47             L03D4, 0x682, 1
-    if_flag_47             L03D4, 0x683, 1
-    if_flag_47             L03D4, 0x684, 0
+    if_flag_47             L03D4, 0x681, 1    ;= "quest 16 step 3 done: Set your sights at the Certificate of Courage!"
+    if_flag_47             L03D4, 0x682, 1    ;= "quest 16 step 4 done: Set your sights at the Certificate of Courage!"
+    if_flag_47             L03D4, 0x683, 1    ;= "quest 16 step 5 done: Set your sights at the Certificate of Courage!"
+    if_flag_47             L03D4, 0x684, 0    ;= "quest 16 finished: Set your sights at the Certificate of Courage!"
     actor_spawn_53         0x190, L20AC, 0x18, 0x1D7, 5, 1, 7, 2, 0, 0, 0
 L03D4:
-    if_flag_47             L0424, 0x6E2, 1
-    if_flag_47             L0424, 0x6E4, 0
+    if_flag_47             L0424, 0x6E2, 1    ;= "quest 26 accepted: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L0424, 0x6E4, 0    ;= "quest 26 step 2 done: LadyDevimon's Maiden Heart?!"
     actor_spawn_53         0x190, L239C, 0x18, 0x1E6, 5, 1, 7, 2, 0, 0, 0
 L0424:
-    if_flag_47             L0474, 0x6E6, 1
-    if_flag_47             L0474, 0x6E7, 0
+    if_flag_47             L0474, 0x6E6, 1    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L0474, 0x6E7, 0    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
     actor_spawn_53         0x190, L239C, 0x18, 0x1E6, 5, 1, 7, 2, 0, 0, 0
 L0474:
-    if_flag_47             L04C4, 0x6EC, 1
-    if_flag_47             L04C4, 0x6F1, 0
+    if_flag_47             L04C4, 0x6EC, 1    ;= "quest 27 accepted: Secret Training! Take back the scroll!"
+    if_flag_47             L04C4, 0x6F1, 0    ;= "quest 27 finished: Secret Training! Take back the scroll!"
     actor_spawn_53         0x190, L2638, 0x18, 0x1E8, 5, 1, 7, 2, 0, 0, 0
 L04C4:
-    if_flag_47             L0514, 0x6F6, 1
-    if_flag_47             L0514, 0x6FB, 0
+    if_flag_47             L0514, 0x6F6, 1    ;= "quest 28 accepted: The adorable pairs big fight?!"
+    if_flag_47             L0514, 0x6FB, 0    ;= "quest 28 finished: The adorable pairs big fight?!"
     actor_spawn_53         0x190, L28D4, 0x18, 0x1AB, 5, 1, 7, 2, 0, 0, 0
 L0514:
-    if_flag_47             L0564, 0x700, 1
-    if_flag_47             L0564, 0x707, 0
+    if_flag_47             L0564, 0x700, 1    ;= "quest 29 accepted: What's the important matter? The three's letter."
+    if_flag_47             L0564, 0x707, 0    ;= "quest 29 finished: What's the important matter? The three's letter."
     actor_spawn_53         0x190, L2B70, 0x18, 0x1ED, 5, 1, 7, 2, 0, 0, 0
 L0564:
-    if_flag_47             L05B4, 0xB9B, 1
-    if_flag_47             L05B4, 0xB9F, 0
+    if_flag_47             L05B4, 0xB9B, 1    ;= "quest 48 accepted: Password Quest: UlforceVeedramon!"
+    if_flag_47             L05B4, 0xB9F, 0    ;= "quest 48 finished: Password Quest: UlforceVeedramon!"
     actor_spawn_53         0x190, L2E80, 0x18, 0x24B, 5, 1, 7, 2, 0, 0, 0
 L05B4:
-    if_flag_47             L0604, 0xBA2, 1
-    if_flag_47             L0604, 0xBA6, 0
+    if_flag_47             L0604, 0xBA2, 1    ;= "quest 49 accepted: Password Quest: Craniamon!"
+    if_flag_47             L0604, 0xBA6, 0    ;= "quest 49 finished: Password Quest: Craniamon!"
     actor_spawn_53         0x190, L31B4, 0x18, 0x24C, 5, 1, 7, 2, 0, 0, 0
 L0604:
-    if_flag_47             L0654, 0xBA9, 1
-    if_flag_47             L0654, 0xBAD, 0
+    if_flag_47             L0654, 0xBA9, 1    ;= "quest 50 accepted: Password Quest: Examon!"
+    if_flag_47             L0654, 0xBAD, 0    ;= "quest 50 finished: Password Quest: Examon!"
     actor_spawn_53         0x190, L34E8, 0x18, 0x24D, 5, 1, 7, 2, 0, 0, 0
 L0654:
-    if_flag_47             L06A4, 0xBB0, 1
-    if_flag_47             L06A4, 0xBB4, 0
+    if_flag_47             L06A4, 0xBB0, 1    ;= "quest 51 accepted: Password Quest: Aegisdramon!"
+    if_flag_47             L06A4, 0xBB4, 0    ;= "quest 51 finished: Password Quest: Aegisdramon!"
     actor_spawn_53         0x190, L381C, 0x18, 0x24E, 5, 1, 7, 2, 0, 0, 0
 L06A4:
-    if_flag_47             L06E4, 0x4B9, 1
+    if_flag_47             L06E4, 0x4B9, 1    ;= "opens an entry of the tamer menu"
     actor_spawn_53         0x6B, L412C, 0x12, 0x1A6, 1, 1, 7, 2, 0, 0, 0
 L06E4:
-    if_flag_47             L0724, 0x4B9, 1
+    if_flag_47             L0724, 0x4B9, 1    ;= "opens an entry of the tamer menu"
     actor_spawn_53         0x6C, L3B50, 0x13, 0x197, 5, 1, 7, 2, 0, 0, 0
 L0724:
     ret_7
@@ -174,29 +174,29 @@ L0754:
     warp_70                0xB, 0x69, 0    ;= "Yggdrasil Room, map 1008"
     ret_7
 L0B64:
-    if_flag_47             L0BA0, 0x5DE, 1
-    if_flag_47             L0BA0, 0x5DF, 0
-    if_flag_47             L0BA0, 0x12E, 0
+    if_flag_47             L0BA0, 0x5DE, 1    ;= "quest 0 accepted: Tanemon's Important Lost Goods"
+    if_flag_47             L0BA0, 0x5DF, 0    ;= "quest 0 started: Tanemon's Important Lost Goods"
+    if_flag_47             L0BA0, 0x12E, 0    ;= "area 2 open: Chip Forest Port"
     set_handler_55         L0C54
     run_handler_56
 L0BA0:
-    if_flag_47             L0BCC, 0x5DF, 1
-    if_flag_47             L0BCC, 0x5E0, 0
+    if_flag_47             L0BCC, 0x5DF, 1    ;= "quest 0 started: Tanemon's Important Lost Goods"
+    if_flag_47             L0BCC, 0x5E0, 0    ;= "quest 0 step 2 done: Tanemon's Important Lost Goods"
     set_handler_55         L0D40
     run_handler_56
 L0BCC:
-    if_flag_47             L0C08, 0x5DE, 1
-    if_flag_47             L0C08, 0x5DF, 0
-    if_flag_47             L0C08, 0x12E, 1
+    if_flag_47             L0C08, 0x5DE, 1    ;= "quest 0 accepted: Tanemon's Important Lost Goods"
+    if_flag_47             L0C08, 0x5DF, 0    ;= "quest 0 started: Tanemon's Important Lost Goods"
+    if_flag_47             L0C08, 0x12E, 1    ;= "area 2 open: Chip Forest Port"
     set_handler_55         L0DA0
     run_handler_56
 L0C08:
-    if_flag_47             L0C34, 0x5E0, 1
-    if_flag_47             L0C34, 0x5E1, 0
+    if_flag_47             L0C34, 0x5E0, 1    ;= "quest 0 step 2 done: Tanemon's Important Lost Goods"
+    if_flag_47             L0C34, 0x5E1, 0    ;= "quest 0 finished: Tanemon's Important Lost Goods"
     set_handler_55         L0E08
     run_handler_56
 L0C34:
-    if_flag_47             L0C50, 0x5E1, 1
+    if_flag_47             L0C50, 0x5E1, 1    ;= "quest 0 finished: Tanemon's Important Lost Goods"
     set_handler_55         L0EE4
     run_handler_56
 L0C50:
@@ -218,7 +218,7 @@ L0C54:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1B4, 0x907    ;= "With that, you can now fly there using the DigiShip."
     textbox_close_92
-    flag_set_45            0x5DF
+    flag_set_45            0x5DF    ;= "quest 0 started: Tanemon's Important Lost Goods"
     area_unlock_118        2
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
@@ -240,7 +240,7 @@ L0DA0:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1B4, 0x909    ;= "Are you ^P? Well, you see, I lost some very valuable goods... Have you heard about 'Farm Goods'? They're important items used to train Digimon in the Farm. But I must have dropped them somewhere in Chip Forest. I'll make it worth your while if you can go find them for me. So could you go take a look?"
     textbox_close_92
-    flag_set_45            0x5DF
+    flag_set_45            0x5DF    ;= "quest 0 started: Tanemon's Important Lost Goods"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -252,7 +252,7 @@ L0E08:
     say_93                 0x18, 0x1B4, 0x90A    ;= "Thank you! With these, I can train and become stronger! Here, take these 'Farm Goods' as a reward! ...Don't tell me you don't know how to set them up?? You gotta at least know that much if you wanna be a Tamer! Then I'd better teach you! First, while in the DigiFarm, select 'Manage Goods', From there, just choose which goods you'd like to set! By undergoing 'training' while using those goods... Your Digimon will gradually become much stronger! Got that? Then good luck!"
     textbox_close_92
     give_item_121          0x318, -1    ;= "Tanemon's Goods"
-    flag_set_45            0x5E1
+    flag_set_45            0x5E1    ;= "quest 0 finished: Tanemon's Important Lost Goods"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -280,22 +280,22 @@ L0EE4:
     set_handler_55         0
     ret_7
 L0F44:
-    if_flag_47             L0F70, 0x5E8, 1
-    if_flag_47             L0F70, 0x5E9, 0
+    if_flag_47             L0F70, 0x5E8, 1    ;= "quest 2 accepted: A Digging Digimon and Agumon's Lunchbox."
+    if_flag_47             L0F70, 0x5E9, 0    ;= "quest 2 started: A Digging Digimon and Agumon's Lunchbox."
     set_handler_55         L0FE8
     run_handler_56
 L0F70:
-    if_flag_47             L0F9C, 0x5E9, 1
-    if_flag_47             L0F9C, 0x5EB, 0
+    if_flag_47             L0F9C, 0x5E9, 1    ;= "quest 2 started: A Digging Digimon and Agumon's Lunchbox."
+    if_flag_47             L0F9C, 0x5EB, 0    ;= "quest 2 step 3 done: A Digging Digimon and Agumon's Lunchbox."
     set_handler_55         L10CC
     run_handler_56
 L0F9C:
-    if_flag_47             L0FC8, 0x5EB, 1
-    if_flag_47             L0FC8, 0x5EC, 0
+    if_flag_47             L0FC8, 0x5EB, 1    ;= "quest 2 step 3 done: A Digging Digimon and Agumon's Lunchbox."
+    if_flag_47             L0FC8, 0x5EC, 0    ;= "quest 2 finished: A Digging Digimon and Agumon's Lunchbox."
     set_handler_55         L112C
     run_handler_56
 L0FC8:
-    if_flag_47             L0FE4, 0x5EC, 1
+    if_flag_47             L0FE4, 0x5EC, 1    ;= "quest 2 finished: A Digging Digimon and Agumon's Lunchbox."
     set_handler_55         L1208
     run_handler_56
 L0FE4:
@@ -317,7 +317,7 @@ L0FE8:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x196, 0x910    ;= "Armadillomon knows more about how to use the 'Dig' skill, So try asking them over at Login Mountain!"
     textbox_close_92
-    flag_set_45            0x5E9
+    flag_set_45            0x5E9    ;= "quest 2 started: A Digging Digimon and Agumon's Lunchbox."
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -339,7 +339,7 @@ L112C:
     say_93                 0x18, 0x196, 0x912    ;= "^P! Welcome back! ...Are those...? Wormmon's cookies? I'm super hungry right now, too! Looks like Wormmon's doing just fine, too... You even brought their present back! Great work, Tamer! Here's your reward! Thanks!"
     textbox_close_92
     give_item_121          0x31A, -1    ;= "Handmade Cookies"
-    flag_set_45            0x5EC
+    flag_set_45            0x5EC    ;= "quest 2 finished: A Digging Digimon and Agumon's Lunchbox."
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -367,29 +367,29 @@ L1208:
     set_handler_55         0
     ret_7
 L1268:
-    if_flag_47             L12A4, 0x5F2, 1
-    if_flag_47             L12A4, 0x5F3, 0
-    if_flag_47             L12A4, 0x12F, 0
+    if_flag_47             L12A4, 0x5F2, 1    ;= "quest 1 accepted: Gomamon's Test of Strength."
+    if_flag_47             L12A4, 0x5F3, 0    ;= "quest 1 started: Gomamon's Test of Strength."
+    if_flag_47             L12A4, 0x12F, 0    ;= "area 3 open: Label Forest Port"
     set_handler_55         L1358
     run_handler_56
 L12A4:
-    if_flag_47             L12D0, 0x5F3, 1
-    if_flag_47             L12D0, 0x5F5, 0
+    if_flag_47             L12D0, 0x5F3, 1    ;= "quest 1 started: Gomamon's Test of Strength."
+    if_flag_47             L12D0, 0x5F5, 0    ;= "quest 1 step 3 done: Gomamon's Test of Strength."
     set_handler_55         L1420
     run_handler_56
 L12D0:
-    if_flag_47             L130C, 0x5F2, 1
-    if_flag_47             L130C, 0x5F3, 0
-    if_flag_47             L130C, 0x12F, 1
+    if_flag_47             L130C, 0x5F2, 1    ;= "quest 1 accepted: Gomamon's Test of Strength."
+    if_flag_47             L130C, 0x5F3, 0    ;= "quest 1 started: Gomamon's Test of Strength."
+    if_flag_47             L130C, 0x12F, 1    ;= "area 3 open: Label Forest Port"
     set_handler_55         L1480
     run_handler_56
 L130C:
-    if_flag_47             L1338, 0x5F5, 1
-    if_flag_47             L1338, 0x5F6, 0
+    if_flag_47             L1338, 0x5F5, 1    ;= "quest 1 step 3 done: Gomamon's Test of Strength."
+    if_flag_47             L1338, 0x5F6, 0    ;= "quest 1 finished: Gomamon's Test of Strength."
     set_handler_55         L14E8
     run_handler_56
 L1338:
-    if_flag_47             L1354, 0x5F6, 1
+    if_flag_47             L1354, 0x5F6, 1    ;= "quest 1 finished: Gomamon's Test of Strength."
     set_handler_55         L15C4
     run_handler_56
 L1354:
@@ -408,7 +408,7 @@ L1358:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x5F3
+    flag_set_45            0x5F3    ;= "quest 1 started: Gomamon's Test of Strength."
     area_unlock_118        3
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
@@ -430,7 +430,7 @@ L1480:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1A3, 0x91E    ;= "Hmmm... So you're ^P? Hey... Are you really as strong as they say you are...? Everyone's been making a big fuss because a Tamer showed up. But I'd like to see the true extent of your abilities. If you can use a 'Skill' to cut down a tree That's blocking the way to Label Forest, then find a 'Leafy Branch' Then I'll acknowledge you as a true Tamer! Palmon's more familiar with how to use 'Skill's, So I suggest you ask Palmon in Label Forest about it, first."
     textbox_close_92
-    flag_set_45            0x5F3
+    flag_set_45            0x5F3    ;= "quest 1 started: Gomamon's Test of Strength."
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -442,7 +442,7 @@ L14E8:
     say_93                 0x18, 0x1A3, 0x91F    ;= "Wow, you really are something else. Keep this up and grow to become a powerful Tamer! Skills are just the starting point, so work hard and don't give up! Here's your reward. Go ahead and take it."
     textbox_close_92
     give_item_121          0x34E, -1    ;= "Leafy Branch"
-    flag_set_45            0x5F6
+    flag_set_45            0x5F6    ;= "quest 1 finished: Gomamon's Test of Strength."
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -470,22 +470,22 @@ L15C4:
     set_handler_55         0
     ret_7
 L1624:
-    if_flag_47             L1650, 0x5FC, 1
-    if_flag_47             L1650, 0x5FD, 0
+    if_flag_47             L1650, 0x5FC, 1    ;= "quest 3 accepted: A mysterious shadow in Loop Swamp?!"
+    if_flag_47             L1650, 0x5FD, 0    ;= "quest 3 started: A mysterious shadow in Loop Swamp?!"
     set_handler_55         L16C8
     run_handler_56
 L1650:
-    if_flag_47             L167C, 0x5FD, 1
-    if_flag_47             L167C, 0x5FF, 0
+    if_flag_47             L167C, 0x5FD, 1    ;= "quest 3 started: A mysterious shadow in Loop Swamp?!"
+    if_flag_47             L167C, 0x5FF, 0    ;= "quest 3 step 3 done: A mysterious shadow in Loop Swamp?!"
     set_handler_55         L1730
     run_handler_56
 L167C:
-    if_flag_47             L16A8, 0x5FF, 1
-    if_flag_47             L16A8, 0x600, 0
+    if_flag_47             L16A8, 0x5FF, 1    ;= "quest 3 step 3 done: A mysterious shadow in Loop Swamp?!"
+    if_flag_47             L16A8, 0x600, 0    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
     set_handler_55         L1790
     run_handler_56
 L16A8:
-    if_flag_47             L16C4, 0x600, 1
+    if_flag_47             L16C4, 0x600, 1    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
     set_handler_55         L1860
     run_handler_56
 L16C4:
@@ -496,7 +496,7 @@ L16C8:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1D6, 0x926    ;= "Seems there's been a mysterious shadow in Loop Swamp lately... I went to investigate, but turns out it was an Ebidramon. I heard rumors you were an outstanding Tamer, ^P. So could you help make Ebidramon get out of the swamp? You can only get to Loop Swamp by going underwater, So you'll need a Digimon with the 'Dive' skill. You should go see Kamemon at Packet Coast first, And hear about using the 'Dive' skill."
     textbox_close_92
-    flag_set_45            0x5FD
+    flag_set_45            0x5FD    ;= "quest 3 started: A mysterious shadow in Loop Swamp?!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -517,7 +517,7 @@ L1790:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1D6, 0x928    ;= "I see, so you helped Ebidramon understand the situation? Now everyone should feel safe again. Thank you, ^P. Great job! Here's your reward."
     textbox_close_92
-    flag_set_45            0x600
+    flag_set_45            0x600    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -545,22 +545,22 @@ L1860:
     set_handler_55         0
     ret_7
 L18C0:
-    if_flag_47             L18EC, 0x660, 1
-    if_flag_47             L18EC, 0x661, 0
+    if_flag_47             L18EC, 0x660, 1    ;= "quest 13 accepted: Defeat the one blocking Login Mountain!"
+    if_flag_47             L18EC, 0x661, 0    ;= "quest 13 started: Defeat the one blocking Login Mountain!"
     set_handler_55         L1964
     run_handler_56
 L18EC:
-    if_flag_47             L1918, 0x661, 1
-    if_flag_47             L1918, 0x662, 0
+    if_flag_47             L1918, 0x661, 1    ;= "quest 13 started: Defeat the one blocking Login Mountain!"
+    if_flag_47             L1918, 0x662, 0    ;= "quest 13 step 2 done: Defeat the one blocking Login Mountain!"
     set_handler_55         L19CC
     run_handler_56
 L1918:
-    if_flag_47             L1944, 0x662, 1
-    if_flag_47             L1944, 0x663, 0
+    if_flag_47             L1944, 0x662, 1    ;= "quest 13 step 2 done: Defeat the one blocking Login Mountain!"
+    if_flag_47             L1944, 0x663, 0    ;= "quest 13 finished: Defeat the one blocking Login Mountain!"
     set_handler_55         L1A2C
     run_handler_56
 L1944:
-    if_flag_47             L1960, 0x663, 1
+    if_flag_47             L1960, 0x663, 1    ;= "quest 13 finished: Defeat the one blocking Login Mountain!"
     set_handler_55         L1AFC
     run_handler_56
 L1960:
@@ -571,7 +571,7 @@ L1964:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1C7, 0x980    ;= "Are you ^P? You're a Tamer, correct? Please help us! Please protect our home! There's an Ookuwamon rampaging about in Login Mountain. If this keeps going... Our home will be destroyed! So please, hurry and stop Ookuwamon!"
     textbox_close_92
-    flag_set_45            0x661
+    flag_set_45            0x661    ;= "quest 13 started: Defeat the one blocking Login Mountain!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -592,7 +592,7 @@ L1A2C:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1C7, 0x982    ;= "^P! You stopped Ookuwamon for us. That one has a tendancy to go on sudden rampages... And our home wasn't damaged at all! Thank you so much! Here, please take this as a reward!"
     textbox_close_92
-    flag_set_45            0x663
+    flag_set_45            0x663    ;= "quest 13 finished: Defeat the one blocking Login Mountain!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -620,22 +620,22 @@ L1AFC:
     set_handler_55         0
     ret_7
 L1B5C:
-    if_flag_47             L1B88, 0x66A, 1
-    if_flag_47             L1B88, 0x66B, 0
+    if_flag_47             L1B88, 0x66A, 1    ;= "quest 14 accepted: Rival or friend?"
+    if_flag_47             L1B88, 0x66B, 0    ;= "quest 14 started: Rival or friend?"
     set_handler_55         L1C00
     run_handler_56
 L1B88:
-    if_flag_47             L1BB4, 0x66B, 1
-    if_flag_47             L1BB4, 0x66C, 0
+    if_flag_47             L1BB4, 0x66B, 1    ;= "quest 14 started: Rival or friend?"
+    if_flag_47             L1BB4, 0x66C, 0    ;= "quest 14 step 2 done: Rival or friend?"
     set_handler_55         L1C68
     run_handler_56
 L1BB4:
-    if_flag_47             L1BE0, 0x66C, 1
-    if_flag_47             L1BE0, 0x66D, 0
+    if_flag_47             L1BE0, 0x66C, 1    ;= "quest 14 step 2 done: Rival or friend?"
+    if_flag_47             L1BE0, 0x66D, 0    ;= "quest 14 finished: Rival or friend?"
     set_handler_55         L1CC8
     run_handler_56
 L1BE0:
-    if_flag_47             L1BFC, 0x66D, 1
+    if_flag_47             L1BFC, 0x66D, 1    ;= "quest 14 finished: Rival or friend?"
     set_handler_55         L1DA4
     run_handler_56
 L1BFC:
@@ -646,7 +646,7 @@ L1C00:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1C9, 0x987    ;= "My name is Birdramon, and I have a rival. It's Aquilamon from Login Mountain. I'm in the middle of training, but still have a long way to go... I want to find out just how strong Aquilamon has become right now. In other words, I'd like you to challenge them to a fight for me."
     textbox_close_92
-    flag_set_45            0x66B
+    flag_set_45            0x66B    ;= "quest 14 started: Rival or friend?"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -668,7 +668,7 @@ L1CC8:
     say_93                 0x18, 0x1C9, 0x989    ;= "I see... Aquilamon's gotten stronger... I will accept this proof of our promise. In other words, I won't lose... Here's your reward. I'm grateful for your assistance."
     textbox_close_92
     give_item_121          0x321, -1    ;= "Victory Medal"
-    flag_set_45            0x66D
+    flag_set_45            0x66D    ;= "quest 14 finished: Rival or friend?"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -696,22 +696,22 @@ L1DA4:
     set_handler_55         0
     ret_7
 L1E04:
-    if_flag_47             L1E30, 0x674, 1
-    if_flag_47             L1E30, 0x675, 0
+    if_flag_47             L1E30, 0x674, 1    ;= "quest 15 accepted: Desert Apple Discovery Operation?"
+    if_flag_47             L1E30, 0x675, 0    ;= "quest 15 started: Desert Apple Discovery Operation?"
     set_handler_55         L1EA8
     run_handler_56
 L1E30:
-    if_flag_47             L1E5C, 0x675, 1
-    if_flag_47             L1E5C, 0x678, 0
+    if_flag_47             L1E5C, 0x675, 1    ;= "quest 15 started: Desert Apple Discovery Operation?"
+    if_flag_47             L1E5C, 0x678, 0    ;= "quest 15 step 4 done: Desert Apple Discovery Operation?"
     set_handler_55         L1F10
     run_handler_56
 L1E5C:
-    if_flag_47             L1E88, 0x678, 1
-    if_flag_47             L1E88, 0x679, 0
+    if_flag_47             L1E88, 0x678, 1    ;= "quest 15 step 4 done: Desert Apple Discovery Operation?"
+    if_flag_47             L1E88, 0x679, 0    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     set_handler_55         L1F70
     run_handler_56
 L1E88:
-    if_flag_47             L1EA4, 0x679, 1
+    if_flag_47             L1EA4, 0x679, 1    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     set_handler_55         L204C
     run_handler_56
 L1EA4:
@@ -722,7 +722,7 @@ L1EA8:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1CB, 0x991    ;= "Hey, ^P! Hear me out! I'm starving! I heard that eating a single Golden Apple, From Pixel Desert will totally fill you up! I really, REALLY wanna eat one! Go get one for me! You can ask Tentomon for the details!"
     textbox_close_92
-    flag_set_45            0x675
+    flag_set_45            0x675    ;= "quest 15 started: Desert Apple Discovery Operation?"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -744,7 +744,7 @@ L1F70:
     say_93                 0x18, 0x1CB, 0x993    ;= "Whoa! It's a Golden Apple! Thank you, ^P! This apple sure weighs a ton! I can't wait to dig in! Oh, but before that, Here's your reward!"
     textbox_close_92
     give_item_121          0x322, -1    ;= "Golden Apple"
-    flag_set_45            0x679
+    flag_set_45            0x679    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -772,24 +772,24 @@ L204C:
     set_handler_55         0
     ret_7
 L20AC:
-    if_flag_47             L20D8, 0x67E, 1
-    if_flag_47             L20D8, 0x67F, 0
+    if_flag_47             L20D8, 0x67E, 1    ;= "quest 16 accepted: Set your sights at the Certificate of Courage!"
+    if_flag_47             L20D8, 0x67F, 0    ;= "quest 16 started: Set your sights at the Certificate of Courage!"
     set_handler_55         L2170
     run_handler_56
 L20D8:
-    if_flag_47             L2104, 0x67F, 1
-    if_flag_47             L2104, 0x680, 0
+    if_flag_47             L2104, 0x67F, 1    ;= "quest 16 started: Set your sights at the Certificate of Courage!"
+    if_flag_47             L2104, 0x680, 0    ;= "quest 16 step 2 done: Set your sights at the Certificate of Courage!"
     set_handler_55         L21D8
     run_handler_56
 L2104:
-    if_flag_47             L2150, 0x681, 1
-    if_flag_47             L2150, 0x682, 1
-    if_flag_47             L2150, 0x683, 1
-    if_flag_47             L2150, 0x684, 0
+    if_flag_47             L2150, 0x681, 1    ;= "quest 16 step 3 done: Set your sights at the Certificate of Courage!"
+    if_flag_47             L2150, 0x682, 1    ;= "quest 16 step 4 done: Set your sights at the Certificate of Courage!"
+    if_flag_47             L2150, 0x683, 1    ;= "quest 16 step 5 done: Set your sights at the Certificate of Courage!"
+    if_flag_47             L2150, 0x684, 0    ;= "quest 16 finished: Set your sights at the Certificate of Courage!"
     set_handler_55         L2238
     run_handler_56
 L2150:
-    if_flag_47             L216C, 0x684, 1
+    if_flag_47             L216C, 0x684, 1    ;= "quest 16 finished: Set your sights at the Certificate of Courage!"
     set_handler_55         L233C
     run_handler_56
 L216C:
@@ -800,7 +800,7 @@ L2170:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1D7, 0x99B    ;= "I have a request for you, ^P... I want... to be brave... Apparently you can obtain the Proof of Courage by winning a tournament being held in Shadow Hell. You can get the Proof of Courage by gathering the four fragments. So... could you please help me collect the Courage Pieces?! I'll go on ahead and wait for you at Shadow Hell."
     textbox_close_92
-    flag_set_45            0x67F
+    flag_set_45            0x67F    ;= "quest 16 started: Set your sights at the Certificate of Courage!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -825,7 +825,7 @@ L2238:
     give_item_121          0x323, -1    ;= "Courage Piece B"
     give_item_121          0x324, -1    ;= "Courage Piece C"
     give_item_121          0x325, -1    ;= "Courage Piece D"
-    flag_set_45            0x684
+    flag_set_45            0x684    ;= "quest 16 finished: Set your sights at the Certificate of Courage!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -853,22 +853,22 @@ L233C:
     set_handler_55         0
     ret_7
 L239C:
-    if_flag_47             L23C8, 0x6E2, 1
-    if_flag_47             L23C8, 0x6E3, 0
+    if_flag_47             L23C8, 0x6E2, 1    ;= "quest 26 accepted: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L23C8, 0x6E3, 0    ;= "quest 26 started: LadyDevimon's Maiden Heart?!"
     set_handler_55         L2440
     run_handler_56
 L23C8:
-    if_flag_47             L23F4, 0x6E3, 1
-    if_flag_47             L23F4, 0x6E4, 0
+    if_flag_47             L23F4, 0x6E3, 1    ;= "quest 26 started: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L23F4, 0x6E4, 0    ;= "quest 26 step 2 done: LadyDevimon's Maiden Heart?!"
     set_handler_55         L24A8
     run_handler_56
 L23F4:
-    if_flag_47             L2420, 0x6E6, 1
-    if_flag_47             L2420, 0x6E7, 0
+    if_flag_47             L2420, 0x6E6, 1    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L2420, 0x6E7, 0    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
     set_handler_55         L2508
     run_handler_56
 L2420:
-    if_flag_47             L243C, 0x6E7, 1
+    if_flag_47             L243C, 0x6E7, 1    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
     set_handler_55         L25D8
     run_handler_56
 L243C:
@@ -879,7 +879,7 @@ L2440:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1E6, 0xA13    ;= "Hey, ^P! Listen to this! I met someone! He's attractive and wonderful! I've fallen head over heels! I'm sure he's interested in me, too! After all, our eyes met! He lives at Wizard Temple! Isn't that wonderful? Please go and tell him about my feelings for him! I'll follow after you, later!"
     textbox_close_92
-    flag_set_45            0x6E3
+    flag_set_45            0x6E3    ;= "quest 26 started: LadyDevimon's Maiden Heart?!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -900,7 +900,7 @@ L2508:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1E6, 0xA15    ;= "Aha, I'm really sorry. I'll be more careful next time. But I'm glad you were there for me ^P! This is a token of my gratitude."
     textbox_close_92
-    flag_set_45            0x6E7
+    flag_set_45            0x6E7    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -928,22 +928,22 @@ L25D8:
     set_handler_55         0
     ret_7
 L2638:
-    if_flag_47             L2664, 0x6EC, 1
-    if_flag_47             L2664, 0x6ED, 0
+    if_flag_47             L2664, 0x6EC, 1    ;= "quest 27 accepted: Secret Training! Take back the scroll!"
+    if_flag_47             L2664, 0x6ED, 0    ;= "quest 27 started: Secret Training! Take back the scroll!"
     set_handler_55         L26DC
     run_handler_56
 L2664:
-    if_flag_47             L2690, 0x6ED, 1
-    if_flag_47             L2690, 0x6F0, 0
+    if_flag_47             L2690, 0x6ED, 1    ;= "quest 27 started: Secret Training! Take back the scroll!"
+    if_flag_47             L2690, 0x6F0, 0    ;= "quest 27 step 4 done: Secret Training! Take back the scroll!"
     set_handler_55         L2744
     run_handler_56
 L2690:
-    if_flag_47             L26BC, 0x6F0, 1
-    if_flag_47             L26BC, 0x6F1, 0
+    if_flag_47             L26BC, 0x6F0, 1    ;= "quest 27 step 4 done: Secret Training! Take back the scroll!"
+    if_flag_47             L26BC, 0x6F1, 0    ;= "quest 27 finished: Secret Training! Take back the scroll!"
     set_handler_55         L27A4
     run_handler_56
 L26BC:
-    if_flag_47             L26D8, 0x6F1, 1
+    if_flag_47             L26D8, 0x6F1, 1    ;= "quest 27 finished: Secret Training! Take back the scroll!"
     set_handler_55         L2874
     run_handler_56
 L26D8:
@@ -954,7 +954,7 @@ L26DC:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1E8, 0xA1A    ;= "^P! I'm in trouble, zansu! I wrote down a secret onto a scroll, zansu... I planned to use that to train with Shurimon in order to make delici...- I mean, in order to become stronger, zansu. But Piedmon stole the scroll, zansu! Shurimon is in Angler Tunnel, so please go listen to them. Then take back that scroll for us, zansu!"
     textbox_close_92
-    flag_set_45            0x6ED
+    flag_set_45            0x6ED    ;= "quest 27 started: Secret Training! Take back the scroll!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -975,7 +975,7 @@ L27A4:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1E8, 0xA1C    ;= "You got the scroll back, zansu?! Really, zansu?! I'm so glad! With this, we can continue our cooking training, zansu! Thank you so very much, ^P, zansu! Here is your reward, as promised, zansu."
     textbox_close_92
-    flag_set_45            0x6F1
+    flag_set_45            0x6F1    ;= "quest 27 finished: Secret Training! Take back the scroll!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -1003,22 +1003,22 @@ L2874:
     set_handler_55         0
     ret_7
 L28D4:
-    if_flag_47             L2900, 0x6F6, 1
-    if_flag_47             L2900, 0x6F7, 0
+    if_flag_47             L2900, 0x6F6, 1    ;= "quest 28 accepted: The adorable pairs big fight?!"
+    if_flag_47             L2900, 0x6F7, 0    ;= "quest 28 started: The adorable pairs big fight?!"
     set_handler_55         L2978
     run_handler_56
 L2900:
-    if_flag_47             L292C, 0x6F7, 1
-    if_flag_47             L292C, 0x6FA, 0
+    if_flag_47             L292C, 0x6F7, 1    ;= "quest 28 started: The adorable pairs big fight?!"
+    if_flag_47             L292C, 0x6FA, 0    ;= "quest 28 step 4 done: The adorable pairs big fight?!"
     set_handler_55         L29E0
     run_handler_56
 L292C:
-    if_flag_47             L2958, 0x6FA, 1
-    if_flag_47             L2958, 0x6FB, 0
+    if_flag_47             L2958, 0x6FA, 1    ;= "quest 28 step 4 done: The adorable pairs big fight?!"
+    if_flag_47             L2958, 0x6FB, 0    ;= "quest 28 finished: The adorable pairs big fight?!"
     set_handler_55         L2A40
     run_handler_56
 L2958:
-    if_flag_47             L2974, 0x6FB, 1
+    if_flag_47             L2974, 0x6FB, 1    ;= "quest 28 finished: The adorable pairs big fight?!"
     set_handler_55         L2B10
     run_handler_56
 L2974:
@@ -1029,7 +1029,7 @@ L2978:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1AB, 0xA27    ;= "^P... Something terrible has happened...! Yesterday, Gigimon and Puttmon got into an argument... They disagreed on who was stronger... So they decided to go to Angler Tunnel to compete! Please stop their quarrel and convince them to come back! I'm counting on you!"
     textbox_close_92
-    flag_set_45            0x6F7
+    flag_set_45            0x6F7    ;= "quest 28 started: The adorable pairs big fight?!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -1050,7 +1050,7 @@ L2A40:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x1AB, 0xA29    ;= "Is that so... They've grown up so much... I guess I can't treat them like children forever, huh? Thanks, ^P. I'll continue to watch over them. Here is your reward for taking on this request."
     textbox_close_92
-    flag_set_45            0x6FB
+    flag_set_45            0x6FB    ;= "quest 28 finished: The adorable pairs big fight?!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -1078,22 +1078,22 @@ L2B10:
     set_handler_55         0
     ret_7
 L2B70:
-    if_flag_47             L2B9C, 0x700, 1
-    if_flag_47             L2B9C, 0x701, 0
+    if_flag_47             L2B9C, 0x700, 1    ;= "quest 29 accepted: What's the important matter? The three's letter."
+    if_flag_47             L2B9C, 0x701, 0    ;= "quest 29 started: What's the important matter? The three's letter."
     set_handler_55         L2C14
     run_handler_56
 L2B9C:
-    if_flag_47             L2BC8, 0x701, 1
-    if_flag_47             L2BC8, 0x706, 0
+    if_flag_47             L2BC8, 0x701, 1    ;= "quest 29 started: What's the important matter? The three's letter."
+    if_flag_47             L2BC8, 0x706, 0    ;= "quest 29 step 6 done: What's the important matter? The three's letter."
     set_handler_55         L2CD4
     run_handler_56
 L2BC8:
-    if_flag_47             L2BF4, 0x706, 1
-    if_flag_47             L2BF4, 0x707, 0
+    if_flag_47             L2BF4, 0x706, 1    ;= "quest 29 step 6 done: What's the important matter? The three's letter."
+    if_flag_47             L2BF4, 0x707, 0    ;= "quest 29 finished: What's the important matter? The three's letter."
     set_handler_55         L2D34
     run_handler_56
 L2BF4:
-    if_flag_47             L2C10, 0x707, 1
+    if_flag_47             L2C10, 0x707, 1    ;= "quest 29 finished: What's the important matter? The three's letter."
     set_handler_55         L2E20
     run_handler_56
 L2C10:
@@ -1112,7 +1112,7 @@ L2C14:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x701
+    flag_set_45            0x701    ;= "quest 29 started: What's the important matter? The three's letter."
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -1135,7 +1135,7 @@ L2D34:
     give_item_121          0x338, -1    ;= "Reply Letter"
     say_93                 0x18, 0x1ED, 0xA34    ;= "Hm, hmmm... I see... I see... Oh, right, I haven't given you my thanks yet, ^P. Please, take this."
     textbox_close_92
-    flag_set_45            0x707
+    flag_set_45            0x707    ;= "quest 29 finished: What's the important matter? The three's letter."
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -1163,27 +1163,27 @@ L2E20:
     set_handler_55         0
     ret_7
 L2E80:
-    if_flag_47             L2EAC, 0xB9B, 1
-    if_flag_47             L2EAC, 0xB9C, 0
+    if_flag_47             L2EAC, 0xB9B, 1    ;= "quest 48 accepted: Password Quest: UlforceVeedramon!"
+    if_flag_47             L2EAC, 0xB9C, 0    ;= "quest 48 started: Password Quest: UlforceVeedramon!"
     set_handler_55         L2F50
     run_handler_56
 L2EAC:
-    if_flag_47             L2ED8, 0xB9C, 1
-    if_flag_47             L2ED8, 0xB9D, 0
+    if_flag_47             L2ED8, 0xB9C, 1    ;= "quest 48 started: Password Quest: UlforceVeedramon!"
+    if_flag_47             L2ED8, 0xB9D, 0    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
     set_handler_55         L2FB8
     run_handler_56
 L2ED8:
-    if_flag_47             L2F04, 0xB9D, 1
-    if_flag_47             L2F04, 0xB9E, 0
+    if_flag_47             L2F04, 0xB9D, 1    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
+    if_flag_47             L2F04, 0xB9E, 0    ;= "quest 48 step 3 done: Password Quest: UlforceVeedramon!"
     set_handler_55         L3018
     run_handler_56
 L2F04:
-    if_flag_47             L2F30, 0xB9E, 1
-    if_flag_47             L2F30, 0xB9F, 0
+    if_flag_47             L2F30, 0xB9E, 1    ;= "quest 48 step 3 done: Password Quest: UlforceVeedramon!"
+    if_flag_47             L2F30, 0xB9F, 0    ;= "quest 48 finished: Password Quest: UlforceVeedramon!"
     set_handler_55         L3078
     run_handler_56
 L2F30:
-    if_flag_47             L2F4C, 0xB9F, 1
+    if_flag_47             L2F4C, 0xB9F, 1    ;= "quest 48 finished: Password Quest: UlforceVeedramon!"
     set_handler_55         L3154
     run_handler_56
 L2F4C:
@@ -1194,7 +1194,7 @@ L2F50:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x24B, 0xB18    ;= "So you're ^P? You entered a password, right? Due to that, I've been revived. I thank you for that. But I'm still not strong enough... I need to finish my training, Then I can be fully restored, and ready for this world! Go outside the DigiBase and accept training from the Tamers!"
     textbox_close_92
-    flag_set_45            0xB9C
+    flag_set_45            0xB9C    ;= "quest 48 started: Password Quest: UlforceVeedramon!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -1226,7 +1226,7 @@ L3078:
     say_93                 0x18, 0x24B, 0xB1B    ;= "You cleared the training, ^P! With this Blue Patch, I can be fully restored! Go to where the Patch was found and gather some scan data. When we meet again, we're gonna have some fun!"
     textbox_close_92
     give_item_121          0x34F, -1    ;= "Blue Patch"
-    flag_set_45            0xB9F
+    flag_set_45            0xB9F    ;= "quest 48 finished: Password Quest: UlforceVeedramon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -1254,27 +1254,27 @@ L3154:
     set_handler_55         0
     ret_7
 L31B4:
-    if_flag_47             L31E0, 0xBA2, 1
-    if_flag_47             L31E0, 0xBA3, 0
+    if_flag_47             L31E0, 0xBA2, 1    ;= "quest 49 accepted: Password Quest: Craniamon!"
+    if_flag_47             L31E0, 0xBA3, 0    ;= "quest 49 started: Password Quest: Craniamon!"
     set_handler_55         L3284
     run_handler_56
 L31E0:
-    if_flag_47             L320C, 0xBA3, 1
-    if_flag_47             L320C, 0xBA4, 0
+    if_flag_47             L320C, 0xBA3, 1    ;= "quest 49 started: Password Quest: Craniamon!"
+    if_flag_47             L320C, 0xBA4, 0    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
     set_handler_55         L32EC
     run_handler_56
 L320C:
-    if_flag_47             L3238, 0xBA4, 1
-    if_flag_47             L3238, 0xBA5, 0
+    if_flag_47             L3238, 0xBA4, 1    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
+    if_flag_47             L3238, 0xBA5, 0    ;= "quest 49 step 3 done: Password Quest: Craniamon!"
     set_handler_55         L334C
     run_handler_56
 L3238:
-    if_flag_47             L3264, 0xBA5, 1
-    if_flag_47             L3264, 0xBA6, 0
+    if_flag_47             L3264, 0xBA5, 1    ;= "quest 49 step 3 done: Password Quest: Craniamon!"
+    if_flag_47             L3264, 0xBA6, 0    ;= "quest 49 finished: Password Quest: Craniamon!"
     set_handler_55         L33AC
     run_handler_56
 L3264:
-    if_flag_47             L3280, 0xBA6, 1
+    if_flag_47             L3280, 0xBA6, 1    ;= "quest 49 finished: Password Quest: Craniamon!"
     set_handler_55         L3488
     run_handler_56
 L3280:
@@ -1285,7 +1285,7 @@ L3284:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x24C, 0xB24    ;= "^P! I am grateful for you restoring me! However... This isn't enough. In order to fully restore me to my former glory, There's one more task I need you to do for me! Please go and battle the Tamer outside the DigiBase!"
     textbox_close_92
-    flag_set_45            0xBA3
+    flag_set_45            0xBA3    ;= "quest 49 started: Password Quest: Craniamon!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -1317,7 +1317,7 @@ L33AC:
     say_93                 0x18, 0x24C, 0xB27    ;= "Well done, ^P! You sure are a great Tamer! With this Black Patch, I can finally be restored to my former glory! Now go to where the Patch was located and gather scan data! Then once you gather enough, we can become partners! Until we meet again, my friend!"
     textbox_close_92
     give_item_121          0x350, -1    ;= "Black Patch"
-    flag_set_45            0xBA6
+    flag_set_45            0xBA6    ;= "quest 49 finished: Password Quest: Craniamon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -1345,27 +1345,27 @@ L3488:
     set_handler_55         0
     ret_7
 L34E8:
-    if_flag_47             L3514, 0xBA9, 1
-    if_flag_47             L3514, 0xBAA, 0
+    if_flag_47             L3514, 0xBA9, 1    ;= "quest 50 accepted: Password Quest: Examon!"
+    if_flag_47             L3514, 0xBAA, 0    ;= "quest 50 started: Password Quest: Examon!"
     set_handler_55         L35B8
     run_handler_56
 L3514:
-    if_flag_47             L3540, 0xBAA, 1
-    if_flag_47             L3540, 0xBAB, 0
+    if_flag_47             L3540, 0xBAA, 1    ;= "quest 50 started: Password Quest: Examon!"
+    if_flag_47             L3540, 0xBAB, 0    ;= "quest 50 step 2 done: Password Quest: Examon!"
     set_handler_55         L3620
     run_handler_56
 L3540:
-    if_flag_47             L356C, 0xBAB, 1
-    if_flag_47             L356C, 0xBAC, 0
+    if_flag_47             L356C, 0xBAB, 1    ;= "quest 50 step 2 done: Password Quest: Examon!"
+    if_flag_47             L356C, 0xBAC, 0    ;= "quest 50 step 3 done: Password Quest: Examon!"
     set_handler_55         L3680
     run_handler_56
 L356C:
-    if_flag_47             L3598, 0xBAC, 1
-    if_flag_47             L3598, 0xBAD, 0
+    if_flag_47             L3598, 0xBAC, 1    ;= "quest 50 step 3 done: Password Quest: Examon!"
+    if_flag_47             L3598, 0xBAD, 0    ;= "quest 50 finished: Password Quest: Examon!"
     set_handler_55         L36E0
     run_handler_56
 L3598:
-    if_flag_47             L35B4, 0xBAD, 1
+    if_flag_47             L35B4, 0xBAD, 1    ;= "quest 50 finished: Password Quest: Examon!"
     set_handler_55         L37BC
     run_handler_56
 L35B4:
@@ -1376,7 +1376,7 @@ L35B8:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x24D, 0xB30    ;= "While I am indeed thankful to you for restoring me... I'm still not back to my full potential yet... Please do this task for me, then I will finally be restored! First, go battle the Tamer outside the DigiBase!"
     textbox_close_92
-    flag_set_45            0xBAA
+    flag_set_45            0xBAA    ;= "quest 50 started: Password Quest: Examon!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -1408,7 +1408,7 @@ L36E0:
     say_93                 0x18, 0x24D, 0xB33    ;= "I knew you could do it, ^P. You are indeed worthy of becoming my Tamer. With that Red Patch, I can finally be fully restored. Return to the location you found the Patch and gather scan data! Once you do that, I can finally fight by your side!"
     textbox_close_92
     give_item_121          0x351, -1    ;= "Red Patch"
-    flag_set_45            0xBAD
+    flag_set_45            0xBAD    ;= "quest 50 finished: Password Quest: Examon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -1436,27 +1436,27 @@ L37BC:
     set_handler_55         0
     ret_7
 L381C:
-    if_flag_47             L3848, 0xBB0, 1
-    if_flag_47             L3848, 0xBB1, 0
+    if_flag_47             L3848, 0xBB0, 1    ;= "quest 51 accepted: Password Quest: Aegisdramon!"
+    if_flag_47             L3848, 0xBB1, 0    ;= "quest 51 started: Password Quest: Aegisdramon!"
     set_handler_55         L38EC
     run_handler_56
 L3848:
-    if_flag_47             L3874, 0xBB1, 1
-    if_flag_47             L3874, 0xBB2, 0
+    if_flag_47             L3874, 0xBB1, 1    ;= "quest 51 started: Password Quest: Aegisdramon!"
+    if_flag_47             L3874, 0xBB2, 0    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
     set_handler_55         L3954
     run_handler_56
 L3874:
-    if_flag_47             L38A0, 0xBB2, 1
-    if_flag_47             L38A0, 0xBB3, 0
+    if_flag_47             L38A0, 0xBB2, 1    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
+    if_flag_47             L38A0, 0xBB3, 0    ;= "quest 51 step 3 done: Password Quest: Aegisdramon!"
     set_handler_55         L39B4
     run_handler_56
 L38A0:
-    if_flag_47             L38CC, 0xBB3, 1
-    if_flag_47             L38CC, 0xBB4, 0
+    if_flag_47             L38CC, 0xBB3, 1    ;= "quest 51 step 3 done: Password Quest: Aegisdramon!"
+    if_flag_47             L38CC, 0xBB4, 0    ;= "quest 51 finished: Password Quest: Aegisdramon!"
     set_handler_55         L3A14
     run_handler_56
 L38CC:
-    if_flag_47             L38E8, 0xBB4, 1
+    if_flag_47             L38E8, 0xBB4, 1    ;= "quest 51 finished: Password Quest: Aegisdramon!"
     set_handler_55         L3AF0
     run_handler_56
 L38E8:
@@ -1467,7 +1467,7 @@ L38EC:
     textbox_open_90        0, 9, 0
     say_93                 0x18, 0x24E, 0xB3C    ;= "Thank you so much for restoring me, ^P! But you see... There's one issue! I'm not quite back to my full strength yet... So if you could accept this grueling task I have to offer you... Please go outside the DigiBase and challenge the Tamer there!"
     textbox_close_92
-    flag_set_45            0xBB1
+    flag_set_45            0xBB1    ;= "quest 51 started: Password Quest: Aegisdramon!"
     actor_set_pose_114     0x18, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -1499,7 +1499,7 @@ L3A14:
     say_93                 0x18, 0x24E, 0xB3F    ;= "Amazing, ^P! You've even better than I expected! With this Yellow Patch, we can finally become partners! You now need to gather scan data from where you found the Patch! Though, that's only if you can defeat us...! I'm so excited! Hurry over there and face us!"
     textbox_close_92
     give_item_121          0x352, -1    ;= "Yellow Patch"
-    flag_set_45            0xBB4
+    flag_set_45            0xBB4    ;= "quest 51 finished: Password Quest: Aegisdramon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -1532,18 +1532,18 @@ L3B50:
     run_handler_56
 L3B6C:
     if_flag_47             L3B98, 0x4C0, 1
-    if_flag_47             L3B98, 0x4C8, 0
+    if_flag_47             L3B98, 0x4C8, 0    ;= "quest counter visited"
     set_handler_55         L3D8C
     run_handler_56
 L3B98:
     if_flag_47             L3BD4, 0x4C0, 1
-    if_flag_47             L3BD4, 0x4C8, 1
+    if_flag_47             L3BD4, 0x4C8, 1    ;= "quest counter visited"
     if_flag_47             L3BD4, 0xABF, 0
     set_handler_55         L3DEC
     run_handler_56
 L3BD4:
     if_flag_47             L3C10, 0x4C0, 1
-    if_flag_47             L3C10, 0x4C8, 1
+    if_flag_47             L3C10, 0x4C8, 1    ;= "quest counter visited"
     if_flag_47             L3C10, 0xABF, 1
     set_handler_55         L3E54
     run_handler_56
@@ -1891,8 +1891,8 @@ L48A8:
     control_on_57
 L48C0:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L4960, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L4960, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -1904,7 +1904,7 @@ L48C0:
 L4940:
     digireport_175         0
 L4948:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L4960:
@@ -1919,7 +1919,7 @@ L497C:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L49C0, 0x77, 1
+    if_flag_47             L49C0, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L49D0
 L49C0:
     control_on_57
@@ -1942,11 +1942,11 @@ L49D0:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L4AF8
-    if_flag_47             L4AD0, 0x453, 0
+    if_flag_47             L4AD0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L4AD0:
-    if_flag_47             L4AF8, 0x453, 1
+    if_flag_47             L4AF8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L4AF8:
@@ -1966,9 +1966,9 @@ L4B54:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L50E4, 0x65, 1
+    if_flag_47             L50E4, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -2020,13 +2020,13 @@ L4B54:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L501C, 0x577, 1
     if_flag_47             L501C, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L501C:
-    if_flag_47             L50BC, 0x453, 0
+    if_flag_47             L50BC, 0x453, 0    ;= "story finished"
     if_flag_47             L5054, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -2042,7 +2042,7 @@ L50A4:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L50BC:
-    if_flag_47             L50E4, 0x453, 1
+    if_flag_47             L50E4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L50E4:
@@ -2143,11 +2143,11 @@ L5420:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L5598, 0x453, 0
+    if_flag_47             L5598, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5598:
-    if_flag_47             L55C0, 0x453, 1
+    if_flag_47             L55C0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L55C0:
@@ -2203,11 +2203,11 @@ L56E8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L5860, 0x453, 0
+    if_flag_47             L5860, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5860:
-    if_flag_47             L5888, 0x453, 1
+    if_flag_47             L5888, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5888:
@@ -2263,11 +2263,11 @@ L59B0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L5B28, 0x453, 0
+    if_flag_47             L5B28, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5B28:
-    if_flag_47             L5B50, 0x453, 1
+    if_flag_47             L5B50, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5B50:
@@ -2323,11 +2323,11 @@ L5C78:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L5DF0, 0x453, 0
+    if_flag_47             L5DF0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5DF0:
-    if_flag_47             L5E18, 0x453, 1
+    if_flag_47             L5E18, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5E18:
@@ -2359,11 +2359,11 @@ L5EB4:
     control_on_57
 L5F00:
     if_var_21              L5F60, 1, 0
-    if_flag_47             L5F38, 0x453, 0
+    if_flag_47             L5F38, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5F38:
-    if_flag_47             L5F60, 0x453, 1
+    if_flag_47             L5F60, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5F60:

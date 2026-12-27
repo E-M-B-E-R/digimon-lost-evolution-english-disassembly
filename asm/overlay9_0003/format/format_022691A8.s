@@ -2600,7 +2600,7 @@ NetSub_0226AF08::
 	str      r0, [sp, #0x10]          ; 0226AF74 10008de5
 	bl       TamerPointsGet           ; 0226AF78 410af9eb
 	str      r0, [sp, #0x14]          ; 0226AF7C 14008de5
-	bl       MenuSub_020AD930         ; 0226AF80 6a0af9eb
+	bl       TamerRankGet             ; 0226AF80 6a0af9eb
 	strh     r0, [sp, #0x18]          ; 0226AF84 b801cde1
 	bl       Sub_020AF10C             ; 0226AF88 5f10f9eb
 	strh     r0, [sp, #0x1a]          ; 0226AF8C ba01cde1

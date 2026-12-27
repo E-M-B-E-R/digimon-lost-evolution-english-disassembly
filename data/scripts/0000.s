@@ -14,9 +14,9 @@ L0064:
     mode_change_32         2
     screen_fade_86         1, 3, 1
     wait_fade_87           3
-    if_flag_47             L00BC, 0x9A, 1
-    flag_clear_46          0x9A
-    flag_clear_46          0x75
+    if_flag_47             L00BC, 0x9A, 1    ;= "loading the save starts script 0012"
+    flag_clear_46          0x9A    ;= "loading the save starts script 0012"
+    flag_clear_46          0x75    ;= "a saved game is being resumed"
     spawn_file_slot_23     0, 0xC, 0x8000000
     jump_5                 L00E0
 L00BC:

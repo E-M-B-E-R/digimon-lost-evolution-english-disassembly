@@ -8,15 +8,7 @@ Items marked (?) are inferred, not verified.
   Examples: 77 Agumon, 80 Dorumon, 85 Palmon, 90 ToyAgumon, 101 Falcomon, 109 Kudamon. Ids 0-53 are eggs.
 * **BPDATA.BIN index** (253 records, battle data) is offset from the script id by about 18 for normal Digimon (Agumon: script 77, BPDATA 59).
 
-## Save struct sub-objects (offsets from the save base)
-| offset | object |
-|---|---|
-| +0x3AC | roster/party |
-| +0x414 / +0x418 | Bits / Tamer Points (u32) |
-| +0x460 | per-species dex: scan data % (field 2) |
-| +0x1830 | Digimon pool: 40 slots x 0x78 bytes, uid 0 = empty |
-| +0x2AF0 | item bag |
-| +0x4070 | unique id generator |
+The whole save is described in [save_data](save_data.md).
 
 ## Digimon record (0x78 bytes, partly inferred)
 +0x00 u64 uid, +0x08 owner, +0x0C s16 species, +0x0E char[0x12] nickname, +0x24 flags (0x40 set on creation),

@@ -13,19 +13,19 @@ L0020:
     call_6                 L0C0C
     goto_10                L09A0
 L008C:
-    if_flag_47             L00DC, 0x72A, 1
-    if_flag_47             L00DC, 0x72C, 0
+    if_flag_47             L00DC, 0x72A, 1    ;= "quest 33 step 2 done: The search for the fake WereGarurumon?!"
+    if_flag_47             L00DC, 0x72C, 0    ;= "quest 33 finished: The search for the fake WereGarurumon?!"
     actor_spawn_53         0x190, L0254, 0x12, 0x1F3, 5, 1, 7, 2, 0, 0, 0
 L00DC:
-    if_flag_47             L014C, 0x9D5, 0
+    if_flag_47             L014C, 0x9D5, 0    ;= "opened with: South City Address"
     actor_spawn_53         0x1F5, L3B0C, 0x13, 0x273, 0, 3, 7, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L3B0C, 0x14, 0x275, 4, 3, 7, 2, 0, 0, 0
 L014C:
-    if_flag_47             L01BC, 0x9D5, 1
+    if_flag_47             L01BC, 0x9D5, 1    ;= "opened with: South City Address"
     actor_spawn_53         0x1F5, L3B0C, 0x13, 0x273, 1, 2, 0xC, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L3B0C, 0x14, 0x275, 5, 3, 7, 2, 0, 0, 0
 L01BC:
-    if_flag_47             L01FC, 0x810, 0
+    if_flag_47             L01FC, 0x810, 0    ;= "got: Dependable Spear"
     actor_spawn_53         0x258, L04A4, 0x1B, 0x269, 0, 3, 7, 2, 0, 0, 0
 L01FC:
     ret_7
@@ -36,12 +36,12 @@ L0200:
     area_trigger_52        3, L057C, 3, 0
     ret_7
 L0254:
-    if_flag_47             L0280, 0x72A, 1
-    if_flag_47             L0280, 0x72B, 0
+    if_flag_47             L0280, 0x72A, 1    ;= "quest 33 step 2 done: The search for the fake WereGarurumon?!"
+    if_flag_47             L0280, 0x72B, 0    ;= "quest 33 step 3 done: The search for the fake WereGarurumon?!"
     set_handler_55         L02A0
     run_handler_56
 L0280:
-    if_flag_47             L029C, 0x72B, 1
+    if_flag_47             L029C, 0x72B, 1    ;= "quest 33 step 3 done: The search for the fake WereGarurumon?!"
     set_handler_55         L0444
     run_handler_56
 L029C:
@@ -64,13 +64,13 @@ L02A0:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L03B8, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L0390, 0x453, 0
+    if_flag_47             L03B8, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L0390, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0390:
-    if_flag_47             L03B8, 0x453, 1
+    if_flag_47             L03B8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L03B8:
@@ -82,7 +82,7 @@ L03B8:
     textbox_open_90        0, 9, 0
     say_93                 0x12, 0x1F3, 0xA7C    ;= "Damn! I can't believe it's a request from the real WereGarurumon! I messed up! I won't use their name again! I promise! So please, spare me!"
     textbox_close_92
-    flag_set_45            0x72B
+    flag_set_45            0x72B    ;= "quest 33 step 3 done: The search for the fake WereGarurumon?!"
     actor_set_pose_114     0x12, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -98,7 +98,7 @@ L0444:
     set_handler_55         0
     ret_7
 L04A4:
-    if_flag_47             L04D4, 0x810, 0
+    if_flag_47             L04D4, 0x810, 0    ;= "got: Dependable Spear"
     if_facing_115          L04D4, 0, 7, 0
     set_handler_55         L04D8
     run_handler_56
@@ -118,11 +118,11 @@ L04D8:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x810
+    flag_set_45            0x810    ;= "got: Dependable Spear"
     control_on_57
     ret_7
 L057C:
-    if_flag_47             L0598, 0x9D5, 0
+    if_flag_47             L0598, 0x9D5, 0    ;= "opened with: South City Address"
     set_handler_55         L059C
     run_handler_56
 L0598:
@@ -146,7 +146,7 @@ L059C:
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
     if_item_141            L0874, 0x39F, 1    ;= "South City Address"
-    flag_set_45            0x9D5
+    flag_set_45            0x9D5    ;= "opened with: South City Address"
     actor_set_frame_79     0x14, 6, -1, 0
     sound_play_43          0x6C
     actor_wait_anim_80     0x14, 0
@@ -224,8 +224,8 @@ L09A0:
     control_on_57
 L09B8:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0A58, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0A58, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -237,7 +237,7 @@ L09B8:
 L0A38:
     digireport_175         0
 L0A40:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0A58:
@@ -252,7 +252,7 @@ L0A74:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L0AB8, 0x77, 1
+    if_flag_47             L0AB8, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L0AC8
 L0AB8:
     control_on_57
@@ -275,11 +275,11 @@ L0AC8:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L0BF0
-    if_flag_47             L0BC8, 0x453, 0
+    if_flag_47             L0BC8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L0BC8:
-    if_flag_47             L0BF0, 0x453, 1
+    if_flag_47             L0BF0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L0BF0:
@@ -299,9 +299,9 @@ L0C4C:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L11DC, 0x65, 1
+    if_flag_47             L11DC, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -353,13 +353,13 @@ L0C4C:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L1114, 0x577, 1
     if_flag_47             L1114, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L1114:
-    if_flag_47             L11B4, 0x453, 0
+    if_flag_47             L11B4, 0x453, 0    ;= "story finished"
     if_flag_47             L114C, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -375,7 +375,7 @@ L119C:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L11B4:
-    if_flag_47             L11DC, 0x453, 1
+    if_flag_47             L11DC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L11DC:
@@ -476,11 +476,11 @@ L1518:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1690, 0x453, 0
+    if_flag_47             L1690, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1690:
-    if_flag_47             L16B8, 0x453, 1
+    if_flag_47             L16B8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L16B8:
@@ -536,11 +536,11 @@ L17E0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1958, 0x453, 0
+    if_flag_47             L1958, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1958:
-    if_flag_47             L1980, 0x453, 1
+    if_flag_47             L1980, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1980:
@@ -596,11 +596,11 @@ L1AA8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1C20, 0x453, 0
+    if_flag_47             L1C20, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1C20:
-    if_flag_47             L1C48, 0x453, 1
+    if_flag_47             L1C48, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1C48:
@@ -656,11 +656,11 @@ L1D70:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1EE8, 0x453, 0
+    if_flag_47             L1EE8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1EE8:
-    if_flag_47             L1F10, 0x453, 1
+    if_flag_47             L1F10, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1F10:
@@ -692,11 +692,11 @@ L1FAC:
     control_on_57
 L1FF8:
     if_var_21              L2058, 1, 0
-    if_flag_47             L2030, 0x453, 0
+    if_flag_47             L2030, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2030:
-    if_flag_47             L2058, 0x453, 1
+    if_flag_47             L2058, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2058:

@@ -1019,7 +1019,7 @@ Sub_02089F5C::
 	.word    0x02173614          ; 02089FB0
 
 
-EventSub_02089FB4::
+BitsetSet::
 ; General logic (not yet identified)
 ; arm at 0x02089FB4, 0x50 bytes
 ; calls: BitsetTest
@@ -1049,7 +1049,7 @@ EventSub_02089FB4::
 	pop      {r3, r4, r5, pc}         ; 0208A000 3880bde8
 
 
-Sub_0208A004::
+BitsetClear::
 ; General logic (not yet identified)
 ; arm at 0x0208A004, 0x54 bytes
 ; calls: BitsetTest

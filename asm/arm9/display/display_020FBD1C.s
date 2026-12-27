@@ -1043,7 +1043,7 @@ Sub_020FCA3C::
 Sub_020FCB64::
 ; General logic (not yet identified)
 ; arm at 0x020FCB64, 0x11C bytes
-; calls: NewGameInit, Sub_020ADA28, Sub_020ADAC0, OverlayLoad
+; calls: NewGameInit, Sub_020ADA28, PlayerSetGirl, OverlayLoad
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020FCB64 38402de9
@@ -1061,7 +1061,7 @@ Sub_020FCB64::
 	bl       Sub_020ADA28             ; 020FCB94 a3c3feeb
 	ldr      r0, [r4, #0x104]         ; 020FCB98 040194e5
 	rsb      r0, r0, #1               ; 020FCB9C 010060e2
-	bl       Sub_020ADAC0             ; 020FCBA0 c6c3feeb
+	bl       PlayerSetGirl            ; 020FCBA0 c6c3feeb
 	mov      r0, #4                   ; 020FCBA4 0400a0e3
 	bl       OverlayLoad              ; 020FCBA8 9a37feeb
 	; func pointer

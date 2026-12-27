@@ -56,4 +56,4 @@ stage table can get longer or shorter.
 
 ## Addresses
 * The check at `0x020AA568` computes `counter(obj+0x210) -= step(obj+0x214)`; `obj+0x218` counts down to the next re-roll.
-* Event flags are bits, tested by `0x020AD0DC`, set by `0x020AD05C` and cleared by `0x020AD09C`. There are 5000; the scripts use up to 2996.
+* Event flags are bits, tested by `0x020AD0DC`, set by `0x020AD05C` and cleared by `0x020AD09C`. See [flags](flags.md).

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Keep data/scripts/*.s readable: command names, and `;= "..."` comments with dialogue, item, Digimon, enemy and place names.
+"""Keep data/scripts/*.s readable: command names, and `;= "..."` comments with dialogue, item, Digimon, enemy, place and flag names.
 
   script_comments.py [scripts_dir]     (or `make comments`, after editing text/ or data/)
 
 Only the name in front of a command number and the `;= "..."` part belong to this tool: `op57` or an older name becomes
 the name of tools/script_ops.py.  Operands and your own `; comments` stay as they are.  The
 assembler ignores every comment, so the ROM never changes.  Text comes from text/ and names from data/, so the
-comments show your version of the game.  Line breaks are shown as spaces, so a whole sentence can be searched.
+comments show your version of the game.  Flag names come from tools/flags.py.  Line breaks are shown as spaces, so a whole sentence can be searched.
 """
 import os
 import re
@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import enemy_data  # noqa: E402
+import flags  # noqa: E402
 import item_data  # noqa: E402
 import map_data  # noqa: E402
 import records  # noqa: E402
@@ -38,6 +39,12 @@ class Names:
         self.enemies = {i: v["species"] for i, v in enemy_data.TABLE.load(rec)["enemy"].items()}
         self.digimon = rec.msgs["species"]
         self.places = map_data.Places.from_extracted(ex or os.path.join(ROOT, "extracted"))
+        self.ex, self.flag_names = ex, None
+
+    def flags(self, scripts=None):
+        """Look through the scripts and data for flags, so that describe() can name them."""
+        self.flag_names = flags.Flags(self, scripts, self.ex)
+        return self.flag_names
 
     def message(self, pack, mid):
         return self.text[pack].get(text_data.parse_id(pack, str(mid))) if mid is not None and mid >= 0 else None
@@ -76,6 +83,8 @@ class Names:
             return [self.place(a[0])]
         if op == 101:
             return [self.enemy(e) for e in a]
+        if self.flag_names:
+            return [self.flag_names.name(f) for f in flags.script_flags(op, a)]
         return []
 
 
@@ -117,6 +126,7 @@ def main(argv):
         sys.exit(__doc__)
     src = argv[1] if len(argv) > 1 else os.path.join(ROOT, "data", "scripts")
     names, changed = Names(), 0
+    names.flags(src)
     for f in sorted(os.listdir(src)):
         if not f.endswith(".s"):
             continue

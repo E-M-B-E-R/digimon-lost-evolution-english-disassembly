@@ -211,17 +211,17 @@ L0C98:
     wait_actor_idle_78     8, 1
     actor_set_pose_114     8, 2, 1, 1
     wait_frames_11         0x3C
-    if_flag_47             L0F28, 0x7A, 1
+    if_flag_47             L0F28, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L0F28:
-    if_flag_47             L0F44, 0x7B, 1
+    if_flag_47             L0F44, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L0F44:
-    if_flag_47             L0F60, 0x7C, 1
+    if_flag_47             L0F60, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L0F60:
     slot_wait_27           0
-    if_flag_47             L1010, 0x7A, 1
+    if_flag_47             L1010, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     wait_frames_11         0x1E
     actor_flash_178        1, 8, 0x7FFF, 4, 0xA
     actor_wait_flash_179   1, 8
@@ -234,7 +234,7 @@ L0F60:
     digimon_say_159        1, 8, 0x79, 0x4000    ;= "Uwaaah! I can feel the Dark Power flowing within me! My EXP went up a lot!"
     textbox_clear_91       0
 L1010:
-    if_flag_47             L10B8, 0x7B, 1
+    if_flag_47             L10B8, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     wait_frames_11         0x1E
     actor_flash_178        1, 8, 0x7FFF, 4, 0xA
     actor_wait_flash_179   1, 8
@@ -247,7 +247,7 @@ L1010:
     digimon_say_159        1, 8, 0x79, 0x4000    ;= "Uwaaah! I can feel the Dark Power flowing within me! My EXP went up a lot!"
     textbox_clear_91       0
 L10B8:
-    if_flag_47             L1134, 0x7C, 1
+    if_flag_47             L1134, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     wait_frames_11         0x1E
     actor_emote_81         8, 2, 1
     actor_wait_emote_82    8, 1

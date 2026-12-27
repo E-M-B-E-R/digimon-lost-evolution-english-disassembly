@@ -15,6 +15,7 @@
 | [skills](skills.md) | skill records |
 | [script_vm](script_vm.md) | event scripts: scenes, conditions, warps |
 | [script_commands](script_commands.md) | every script command with its operands |
+| [flags](flags.md) | event flags: what is known, which are free; [list](flag_list.md) |
 | [maps](maps.md) | walls, exits, positions, scenery |
 | [graphics](graphics.md) | sprites, DigiPlates, backgrounds, map pictures |
 
@@ -27,6 +28,8 @@
 | [battle](battle.md) | damage and hit formulas, units in memory, how a turn runs |
 | [battle_animation](battle_animation.md) | bars, effects, signs and their timing |
 | [menus](menus.md) | menu screens and saving |
+| [save_data](save_data.md) | what is where in a save file |
+| [memory](memory.md) | addresses of the running game |
 | [field_movement](field_movement.md) | how the player, partners and characters move |
 
 ## The project

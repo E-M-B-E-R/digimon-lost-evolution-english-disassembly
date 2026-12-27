@@ -7,7 +7,7 @@ L0020:
     music_play_41          0x17
     menu_script_69         L0FBC
     stage_trigger_99       -1, L1194
-    if_flag_47             L0094, 0x450, 1
+    if_flag_47             L0094, 0x450, 1    ;= "story part 3"
     if_flag_47             L0094, 0x4DA, 1
     if_flag_47             L0094, 0x4DB, 0
     call_6                 L0264
@@ -18,18 +18,18 @@ L0094:
     call_6                 L1160
     goto_10                L0EF4
 L00C4:
-    if_flag_47             L0114, 0x693, 1
-    if_flag_47             L0114, 0x694, 0
+    if_flag_47             L0114, 0x693, 1    ;= "quest 18 started: Wizardmon's Mysterious Medicine??"
+    if_flag_47             L0114, 0x694, 0    ;= "quest 18 step 2 done: Wizardmon's Mysterious Medicine??"
     actor_spawn_53         0x190, L0838, 0x12, 0x196, 5, 1, 7, 2, 0, 0, 0
 L0114:
-    if_flag_47             L0164, 0x6A7, 1
-    if_flag_47             L0164, 0x6A9, 0
+    if_flag_47             L0164, 0x6A7, 1    ;= "quest 20 started: They've disappeared? Search for the Kyubi Tails!"
+    if_flag_47             L0164, 0x6A9, 0    ;= "quest 20 step 3 done: They've disappeared? Search for the Kyubi Tails!"
     actor_spawn_53         0x191, L0958, 0x13, 0x26B, 0, 3, 7, 2, 0, 0, 0
 L0164:
-    if_flag_47             L01A4, 0x7EF, 0
+    if_flag_47             L01A4, 0x7EF, 0    ;= "got: Register Jungle Card"
     actor_spawn_53         0x258, L09E8, 0x1B, 0x269, 3, 3, 7, 2, 0, 0, 0
 L01A4:
-    if_flag_47             L01E4, 0x928, 0
+    if_flag_47             L01E4, 0x928, 0    ;= "way cleared with a field skill"
     actor_spawn_53         0x2BD, L4060, 0x14, 0x284, 0, 3, 7, 2, 0, 0, 0
 L01E4:
     ret_7
@@ -149,12 +149,12 @@ L0264:
     warp_70                0x50, 0x65, 0    ;= "Register Jungle, map 2201"
     ret_7
 L0838:
-    if_flag_47             L0864, 0x693, 1
-    if_flag_47             L0864, 0x694, 0
+    if_flag_47             L0864, 0x693, 1    ;= "quest 18 started: Wizardmon's Mysterious Medicine??"
+    if_flag_47             L0864, 0x694, 0    ;= "quest 18 step 2 done: Wizardmon's Mysterious Medicine??"
     set_handler_55         L0884
     run_handler_56
 L0864:
-    if_flag_47             L0880, 0x694, 1
+    if_flag_47             L0880, 0x694, 1    ;= "quest 18 step 2 done: Wizardmon's Mysterious Medicine??"
     set_handler_55         L08F8
     run_handler_56
 L0880:
@@ -166,7 +166,7 @@ L0884:
     say_93                 0x12, 0x196, 0x9C7    ;= "Oh, ^P! What's up? What a strong scent... What's that? Some sort of medicine? You're giving it to me? Wow! Thanks! I bet it's some incredible medicine! I'll try it once I get back!"
     textbox_close_92
     give_item_121          0x327, -1    ;= "Special Medicine A"
-    flag_set_45            0x694
+    flag_set_45            0x694    ;= "quest 18 step 2 done: Wizardmon's Mysterious Medicine??"
     actor_set_pose_114     0x12, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -196,12 +196,12 @@ L0968:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x6A9
+    flag_set_45            0x6A9    ;= "quest 20 step 3 done: They've disappeared? Search for the Kyubi Tails!"
     control_on_57
     set_handler_55         0
     ret_7
 L09E8:
-    if_flag_47             L0A18, 0x7EF, 0
+    if_flag_47             L0A18, 0x7EF, 0    ;= "got: Register Jungle Card"
     if_facing_115          L0A18, 0, 0xC1, 0
     set_handler_55         L0A1C
     run_handler_56
@@ -221,11 +221,11 @@ L0A1C:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x7EF
+    flag_set_45            0x7EF    ;= "got: Register Jungle Card"
     control_on_57
     ret_7
 L0AC0:
-    if_flag_47             L0ADC, 0x928, 0
+    if_flag_47             L0ADC, 0x928, 0    ;= "way cleared with a field skill"
     set_handler_55         L0AE0
     run_handler_56
 L0ADC:
@@ -248,7 +248,7 @@ L0AE0:
     actor_set_pose_114     0, 1, 7, 0
     party_find_field_skill_136 2, 0
     if_var_21              L0D34, 0x5000, -1
-    flag_set_45            0x928
+    flag_set_45            0x928    ;= "way cleared with a field skill"
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     actor_change_sprite_132 0, 0, v0, 7, 0, 7, 2
@@ -337,8 +337,8 @@ L0EF4:
     control_on_57
 L0F0C:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0FAC, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0FAC, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -350,7 +350,7 @@ L0F0C:
 L0F8C:
     digireport_175         0
 L0F94:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0FAC:
@@ -365,7 +365,7 @@ L0FC8:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L100C, 0x77, 1
+    if_flag_47             L100C, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L101C
 L100C:
     control_on_57
@@ -388,11 +388,11 @@ L101C:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L1144
-    if_flag_47             L111C, 0x453, 0
+    if_flag_47             L111C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L111C:
-    if_flag_47             L1144, 0x453, 1
+    if_flag_47             L1144, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L1144:
@@ -412,9 +412,9 @@ L11A0:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L1730, 0x65, 1
+    if_flag_47             L1730, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -466,13 +466,13 @@ L11A0:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L1668, 0x577, 1
     if_flag_47             L1668, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L1668:
-    if_flag_47             L1708, 0x453, 0
+    if_flag_47             L1708, 0x453, 0    ;= "story finished"
     if_flag_47             L16A0, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -488,7 +488,7 @@ L16F0:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L1708:
-    if_flag_47             L1730, 0x453, 1
+    if_flag_47             L1730, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1730:
@@ -589,11 +589,11 @@ L1A6C:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1BE4, 0x453, 0
+    if_flag_47             L1BE4, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1BE4:
-    if_flag_47             L1C0C, 0x453, 1
+    if_flag_47             L1C0C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1C0C:
@@ -649,11 +649,11 @@ L1D34:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1EAC, 0x453, 0
+    if_flag_47             L1EAC, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1EAC:
-    if_flag_47             L1ED4, 0x453, 1
+    if_flag_47             L1ED4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1ED4:
@@ -709,11 +709,11 @@ L1FFC:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L2174, 0x453, 0
+    if_flag_47             L2174, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2174:
-    if_flag_47             L219C, 0x453, 1
+    if_flag_47             L219C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L219C:
@@ -769,11 +769,11 @@ L22C4:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L243C, 0x453, 0
+    if_flag_47             L243C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L243C:
-    if_flag_47             L2464, 0x453, 1
+    if_flag_47             L2464, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2464:
@@ -805,11 +805,11 @@ L2500:
     control_on_57
 L254C:
     if_var_21              L25AC, 1, 0
-    if_flag_47             L2584, 0x453, 0
+    if_flag_47             L2584, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2584:
-    if_flag_47             L25AC, 0x453, 1
+    if_flag_47             L25AC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L25AC:

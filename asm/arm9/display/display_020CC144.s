@@ -679,7 +679,7 @@ Sub_020CC99C::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020CC99C, 0x4DC bytes
-; calls: CanvasClear, GfxResourceFree, ImageLoad, Sub_020CBF94, Sub_020D6324, Sub_020D6118, Sub_02087A48, Sub_020881FC ...
+; calls: CanvasClear, GfxResourceFree, ImageLoad, Sub_020CBF94, QuestCanAccept, QuestIsFinished, Sub_02087A48, Sub_020881FC ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020CC99C f84f2de9
@@ -740,11 +740,11 @@ Sub_020CC99C::
 	add      r1, sl, sl, lsl #2       ; 020CCA6C 0a118ae0
 	add      r1, r1, #1               ; 020CCA70 011081e2
 	strh     r1, [sp, #0xe]           ; 020CCA74 be10cde1
-	bl       Sub_020D6324             ; 020CCA78 292600eb
+	bl       QuestCanAccept           ; 020CCA78 292600eb
 	cmp      r0, #1                   ; 020CCA7C 010050e3
 	beq      .loc_020CCA94            ; 020CCA80 0300000a
 	mov      r0, sb                   ; 020CCA84 0900a0e1
-	bl       Sub_020D6118             ; 020CCA88 a22500eb
+	bl       QuestIsFinished          ; 020CCA88 a22500eb
 	cmp      r0, #0                   ; 020CCA8C 000050e3
 	beq      .loc_020CCAA4            ; 020CCA90 0300000a
 .loc_020CCA94:
@@ -804,11 +804,11 @@ Sub_020CC99C::
 	str      r6, [sp, #0x1c]          ; 020CCB54 1c608de5
 	str      fp, [sp, #0x20]          ; 020CCB58 20b08de5
 	str      r5, [sp, #0x24]          ; 020CCB5C 24508de5
-	bl       Sub_020D6324             ; 020CCB60 ef2500eb
+	bl       QuestCanAccept           ; 020CCB60 ef2500eb
 	cmp      r0, #1                   ; 020CCB64 010050e3
 	beq      .loc_020CCB7C            ; 020CCB68 0300000a
 	mov      r0, r8                   ; 020CCB6C 0800a0e1
-	bl       Sub_020D6118             ; 020CCB70 682500eb
+	bl       QuestIsFinished          ; 020CCB70 682500eb
 	cmp      r0, #0                   ; 020CCB74 000050e3
 	beq      .loc_020CCB84            ; 020CCB78 0100000a
 .loc_020CCB7C:
@@ -883,11 +883,11 @@ Sub_020CC99C::
 	str      fp, [sp, #0x1c]          ; 020CCC78 1cb08de5
 	str      r6, [sp, #0x20]          ; 020CCC7C 20608de5
 	str      r5, [sp, #0x24]          ; 020CCC80 24508de5
-	bl       Sub_020D6324             ; 020CCC84 a62500eb
+	bl       QuestCanAccept           ; 020CCC84 a62500eb
 	cmp      r0, #1                   ; 020CCC88 010050e3
 	beq      .loc_020CCCA0            ; 020CCC8C 0300000a
 	mov      r0, r8                   ; 020CCC90 0800a0e1
-	bl       Sub_020D6118             ; 020CCC94 1f2500eb
+	bl       QuestIsFinished          ; 020CCC94 1f2500eb
 	cmp      r0, #0                   ; 020CCC98 000050e3
 	beq      .loc_020CCCA8            ; 020CCC9C 0100000a
 .loc_020CCCA0:
@@ -1798,7 +1798,7 @@ Sub_020CD920::
 Sub_020CD948::
 ; Contains a loop
 ; arm at 0x020CD948, 0x44C bytes
-; calls: CanvasClear, Format_020CBE58, CanvasDrawText, CanvasUpload, UiObjSetFlag2, Sub_020D6118, Sub_020CBFB0, Format_020CBE7C ...
+; calls: CanvasClear, Format_020CBE58, CanvasDrawText, CanvasUpload, UiObjSetFlag2, QuestIsFinished, Sub_020CBFB0, Format_020CBE7C ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020CD948 f04f2de9
@@ -1838,7 +1838,7 @@ Sub_020CD948::
 	ldr      r4, [pc, #0x3bc]         ; 020CD9CC bc439fe5
 	ldr      r0, [r4]                 ; 020CD9D0 000094e5
 	ldrsh    r0, [r0, #0x6a]          ; 020CD9D4 fa06d0e1
-	bl       Sub_020D6118             ; 020CD9D8 ce2100eb
+	bl       QuestIsFinished          ; 020CD9D8 ce2100eb
 	cmp      r0, #0                   ; 020CD9DC 000050e3
 	beq      .loc_020CDAF0            ; 020CD9E0 4200000a
 	mov      r7, sl                   ; 020CD9E4 0a70a0e1

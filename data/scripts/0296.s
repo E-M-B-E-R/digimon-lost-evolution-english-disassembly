@@ -198,17 +198,17 @@ L0C98:
     actor_move_rel_76      8, 1, 0x10, -8, 0x1000, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x3C
-    if_flag_47             L0DFC, 0x7A, 1
+    if_flag_47             L0DFC, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L0DFC:
-    if_flag_47             L0E18, 0x7B, 1
+    if_flag_47             L0E18, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L0E18:
-    if_flag_47             L0E34, 0x7C, 1
+    if_flag_47             L0E34, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L0E34:
     slot_wait_27           0
-    if_flag_47             L0EE4, 0x7A, 1
+    if_flag_47             L0EE4, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     wait_frames_11         0x1E
     actor_flash_178        1, 8, 0x7FFF, 4, 0xA
     actor_wait_flash_179   1, 8
@@ -221,7 +221,7 @@ L0E34:
     digimon_say_159        1, 8, 0x73, 0x4000    ;= "Wow, this is Dark Medicine! My EXP went up a little."
     textbox_clear_91       0
 L0EE4:
-    if_flag_47             L0F8C, 0x7B, 1
+    if_flag_47             L0F8C, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     wait_frames_11         0x1E
     actor_flash_178        1, 8, 0x7FFF, 4, 0xA
     actor_wait_flash_179   1, 8
@@ -234,7 +234,7 @@ L0EE4:
     digimon_say_159        1, 8, 0x73, 0x4000    ;= "Wow, this is Dark Medicine! My EXP went up a little."
     textbox_clear_91       0
 L0F8C:
-    if_flag_47             L1038, 0x7C, 1
+    if_flag_47             L1038, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     wait_frames_11         0x1E
     actor_move_rel_76      8, 1, -4, 2, 0x333, 1
     wait_actor_idle_78     8, 1

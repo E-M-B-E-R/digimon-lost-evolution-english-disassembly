@@ -13,28 +13,28 @@ L0020:
     call_6                 L2F1C
     goto_10                L2CB0
 L008C:
-    if_flag_47             L011C, 0x77A, 1
-    if_flag_47             L011C, 0x77B, 1
-    if_flag_47             L011C, 0x77C, 0
+    if_flag_47             L011C, 0x77A, 1    ;= "quest 41 step 2 done: A Phantom? The Grave-Robbing culprit!"
+    if_flag_47             L011C, 0x77B, 1    ;= "quest 41 step 3 done: A Phantom? The Grave-Robbing culprit!"
+    if_flag_47             L011C, 0x77C, 0    ;= "quest 41 step 4 done: A Phantom? The Grave-Robbing culprit!"
     actor_spawn_53         0x190, L5E1C, 0x12, 0x212, 1, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x191, L5E1C, 0x13, 0x213, 1, 0, 7, 2, 0, 0, 0
 L011C:
-    if_flag_47             L01EC, 0x7A1, 1
-    if_flag_47             L016C, 0x7A2, 0
+    if_flag_47             L01EC, 0x7A1, 1    ;= "quest 45 started: The desert legend of the Golden clad Digimon."
+    if_flag_47             L016C, 0x7A2, 0    ;= "quest 45 step 2 done: The desert legend of the Golden clad Digimon."
     actor_spawn_53         0x193, L5E1C, 0x14, 0x235, 3, 0, 7, 2, 0, 0, 0
 L016C:
-    if_flag_47             L01AC, 0x7A3, 0
+    if_flag_47             L01AC, 0x7A3, 0    ;= "quest 45 step 3 done: The desert legend of the Golden clad Digimon."
     actor_spawn_53         0x194, L5E1C, 0x15, 0x236, 3, 0, 7, 2, 0, 0, 0
 L01AC:
-    if_flag_47             L01EC, 0x7A4, 0
+    if_flag_47             L01EC, 0x7A4, 0    ;= "quest 45 step 4 done: The desert legend of the Golden clad Digimon."
     actor_spawn_53         0x195, L5E1C, 0x16, 0x208, 5, 0, 7, 2, 0, 0, 0
 L01EC:
-    if_flag_47             L023C, 0x7A4, 1
-    if_flag_47             L023C, 0x7A6, 0
+    if_flag_47             L023C, 0x7A4, 1    ;= "quest 45 step 4 done: The desert legend of the Golden clad Digimon."
+    if_flag_47             L023C, 0x7A6, 0    ;= "quest 45 finished: The desert legend of the Golden clad Digimon."
     actor_spawn_53         0x6B, L29C0, 0x17, 0x237, 5, 1, 7, 2, 0, 0, 0
 L023C:
-    if_flag_47             L028C, 0x779, 1
-    if_flag_47             L028C, 0x77A, 0
+    if_flag_47             L028C, 0x779, 1    ;= "quest 41 started: A Phantom? The Grave-Robbing culprit!"
+    if_flag_47             L028C, 0x77A, 0    ;= "quest 41 step 2 done: A Phantom? The Grave-Robbing culprit!"
     actor_spawn_53         0x192, L2568, 0x18, 0x26B, 0, 3, 7, 2, 0, 0, 0
 L028C:
     if_flag_47             L02CC, 0x841, 0
@@ -52,14 +52,14 @@ L02D0:
     area_trigger_52        7, L18CC, 1, 0
     ret_7
 L0374:
-    if_flag_47             L03B0, 0x77A, 1
-    if_flag_47             L03B0, 0x77B, 1
-    if_flag_47             L03B0, 0x77C, 0
+    if_flag_47             L03B0, 0x77A, 1    ;= "quest 41 step 2 done: A Phantom? The Grave-Robbing culprit!"
+    if_flag_47             L03B0, 0x77B, 1    ;= "quest 41 step 3 done: A Phantom? The Grave-Robbing culprit!"
+    if_flag_47             L03B0, 0x77C, 0    ;= "quest 41 step 4 done: A Phantom? The Grave-Robbing culprit!"
     set_handler_55         L03E0
     run_handler_56
 L03B0:
-    if_flag_47             L03DC, 0x7A4, 1
-    if_flag_47             L03DC, 0x7A5, 0
+    if_flag_47             L03DC, 0x7A4, 1    ;= "quest 45 step 4 done: The desert legend of the Golden clad Digimon."
+    if_flag_47             L03DC, 0x7A5, 0    ;= "quest 45 step 5 done: The desert legend of the Golden clad Digimon."
     set_handler_55         L1E30
     run_handler_56
 L03DC:
@@ -69,7 +69,7 @@ L03E0:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0x12, 3, 1, 0
     actor_set_pose_114     0x13, 3, 1, 0
@@ -158,14 +158,14 @@ L03E0:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L0958, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L0958, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x9A2
-    if_flag_47             L0930, 0x453, 0
+    if_flag_47             L0930, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0930:
-    if_flag_47             L0958, 0x453, 1
+    if_flag_47             L0958, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L0958:
@@ -173,7 +173,7 @@ L0958:
     music_restore_98
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
-    flag_set_45            0x77C
+    flag_set_45            0x77C    ;= "quest 41 step 4 done: A Phantom? The Grave-Robbing culprit!"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
     say_93                 0x12, 0x212, 0xB94    ;= "Grrr... To think Tamers are this strong..."
@@ -266,8 +266,8 @@ L0E1C:
     wait_frames_11         0x5A
     exit_0
 L0E54:
-    if_flag_47             L0E80, 0x7A1, 1
-    if_flag_47             L0E80, 0x7A2, 0
+    if_flag_47             L0E80, 0x7A1, 1    ;= "quest 45 started: The desert legend of the Golden clad Digimon."
+    if_flag_47             L0E80, 0x7A2, 0    ;= "quest 45 step 2 done: The desert legend of the Golden clad Digimon."
     set_handler_55         L0E84
     run_handler_56
 L0E80:
@@ -277,7 +277,7 @@ L0E84:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0x14, 3, 3, 0
     screen_fade_86         0, 1, 0x10
@@ -322,14 +322,14 @@ L0E84:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L1180, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L1180, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x9A6
-    if_flag_47             L1158, 0x453, 0
+    if_flag_47             L1158, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L1158:
-    if_flag_47             L1180, 0x453, 1
+    if_flag_47             L1180, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1180:
@@ -338,7 +338,7 @@ L1180:
     music_restore_98
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
-    flag_set_45            0x7A2
+    flag_set_45            0x7A2    ;= "quest 45 step 2 done: The desert legend of the Golden clad Digimon."
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
     say_93                 0x14, 0x235, 0xBA9    ;= "You have golden talent, that's for sure. But... You've still got a long way ahead of you, haven't you?"
@@ -371,8 +371,8 @@ L1180:
     warp_70                0xF6, 0x6C, 0    ;= "Class Desert, map 2585"
     ret_7
 L1394:
-    if_flag_47             L13C0, 0x7A2, 1
-    if_flag_47             L13C0, 0x7A3, 0
+    if_flag_47             L13C0, 0x7A2, 1    ;= "quest 45 step 2 done: The desert legend of the Golden clad Digimon."
+    if_flag_47             L13C0, 0x7A3, 0    ;= "quest 45 step 3 done: The desert legend of the Golden clad Digimon."
     set_handler_55         L13C4
     run_handler_56
 L13C0:
@@ -382,7 +382,7 @@ L13C4:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0x15, 3, 3, 0
     screen_fade_86         0, 1, 0x10
@@ -422,14 +422,14 @@ L13C4:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L167C, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L167C, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x9A8
-    if_flag_47             L1654, 0x453, 0
+    if_flag_47             L1654, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L1654:
-    if_flag_47             L167C, 0x453, 1
+    if_flag_47             L167C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L167C:
@@ -437,7 +437,7 @@ L167C:
     music_restore_98
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
-    flag_set_45            0x7A3
+    flag_set_45            0x7A3    ;= "quest 45 step 3 done: The desert legend of the Golden clad Digimon."
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x15, 4, -1, 0
     say_93                 0x15, 0x236, 0xBAC    ;= "Hmph! You may not be golden-clad, but you're certainly strong! Do you intend on continuing?"
@@ -476,8 +476,8 @@ L167C:
     warp_70                0xF6, 0x6D, 0    ;= "Class Desert, map 2585"
     ret_7
 L18CC:
-    if_flag_47             L18F8, 0x7A3, 1
-    if_flag_47             L18F8, 0x7A4, 0
+    if_flag_47             L18F8, 0x7A3, 1    ;= "quest 45 step 3 done: The desert legend of the Golden clad Digimon."
+    if_flag_47             L18F8, 0x7A4, 0    ;= "quest 45 step 4 done: The desert legend of the Golden clad Digimon."
     set_handler_55         L18FC
     run_handler_56
 L18F8:
@@ -487,7 +487,7 @@ L18FC:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0x16, 3, 5, 0
     screen_fade_86         0, 1, 0x10
@@ -538,14 +538,14 @@ L18FC:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L1C4C, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L1C4C, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x9AA
-    if_flag_47             L1C24, 0x453, 0
+    if_flag_47             L1C24, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L1C24:
-    if_flag_47             L1C4C, 0x453, 1
+    if_flag_47             L1C4C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1C4C:
@@ -553,7 +553,7 @@ L1C4C:
     music_restore_98
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
-    flag_set_45            0x7A4
+    flag_set_45            0x7A4    ;= "quest 45 step 4 done: The desert legend of the Golden clad Digimon."
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x16, 4, -1, 0
     say_93                 0x16, 0x208, 0xBB0    ;= "You're quite powerful! In that case... Would you like to continue forward and see someone even more golden?"
@@ -590,7 +590,7 @@ L1E30:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0x17, 3, 5, 0
     screen_fade_86         0, 1, 0x10
@@ -645,14 +645,14 @@ L1E30:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L21BC, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L21BC, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x9AC
-    if_flag_47             L2194, 0x453, 0
+    if_flag_47             L2194, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L2194:
-    if_flag_47             L21BC, 0x453, 1
+    if_flag_47             L21BC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L21BC:
@@ -666,7 +666,7 @@ L21BC:
     music_restore_98
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
-    flag_set_45            0x7A5
+    flag_set_45            0x7A5    ;= "quest 45 step 5 done: The desert legend of the Golden clad Digimon."
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x17, 4, -1, 0
     say_93                 0x17, 0x237, 0xBB4    ;= "Look at that! That strength! That shine! Your body may not be golden... But you sure do shine!"
@@ -730,13 +730,13 @@ L2578:
     sound_wait_44          0x7F
     music_volume_95        -1
     textbox_close_92
-    flag_set_45            0x77A
+    flag_set_45            0x77A    ;= "quest 41 step 2 done: A Phantom? The Grave-Robbing culprit!"
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
     camera_follow_71       0, 0
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     screen_fade_86         0, 1, 0x10
     wait_fade_87           1
@@ -800,7 +800,7 @@ L2578:
     set_handler_55         0
     ret_7
 L29C0:
-    if_flag_47             L29DC, 0x7A5, 1
+    if_flag_47             L29DC, 0x7A5, 1    ;= "quest 45 step 5 done: The desert legend of the Golden clad Digimon."
     set_handler_55         L29E0
     run_handler_56
 L29DC:
@@ -838,13 +838,13 @@ L2A74:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L2B70, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L2B48, 0x453, 0
+    if_flag_47             L2B70, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L2B48, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L2B48:
-    if_flag_47             L2B70, 0x453, 1
+    if_flag_47             L2B70, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L2B70:
@@ -898,8 +898,8 @@ L2CB0:
     control_on_57
 L2CC8:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L2D68, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L2D68, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -911,7 +911,7 @@ L2CC8:
 L2D48:
     digireport_175         0
 L2D50:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L2D68:
@@ -926,7 +926,7 @@ L2D84:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L2DC8, 0x77, 1
+    if_flag_47             L2DC8, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L2DD8
 L2DC8:
     control_on_57
@@ -949,11 +949,11 @@ L2DD8:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L2F00
-    if_flag_47             L2ED8, 0x453, 0
+    if_flag_47             L2ED8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L2ED8:
-    if_flag_47             L2F00, 0x453, 1
+    if_flag_47             L2F00, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L2F00:
@@ -973,9 +973,9 @@ L2F5C:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L34EC, 0x65, 1
+    if_flag_47             L34EC, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -1027,13 +1027,13 @@ L2F5C:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L3424, 0x577, 1
     if_flag_47             L3424, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L3424:
-    if_flag_47             L34C4, 0x453, 0
+    if_flag_47             L34C4, 0x453, 0    ;= "story finished"
     if_flag_47             L345C, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -1049,7 +1049,7 @@ L34AC:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L34C4:
-    if_flag_47             L34EC, 0x453, 1
+    if_flag_47             L34EC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L34EC:
@@ -1150,11 +1150,11 @@ L3828:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L39A0, 0x453, 0
+    if_flag_47             L39A0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L39A0:
-    if_flag_47             L39C8, 0x453, 1
+    if_flag_47             L39C8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L39C8:
@@ -1210,11 +1210,11 @@ L3AF0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L3C68, 0x453, 0
+    if_flag_47             L3C68, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L3C68:
-    if_flag_47             L3C90, 0x453, 1
+    if_flag_47             L3C90, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L3C90:
@@ -1270,11 +1270,11 @@ L3DB8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L3F30, 0x453, 0
+    if_flag_47             L3F30, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L3F30:
-    if_flag_47             L3F58, 0x453, 1
+    if_flag_47             L3F58, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L3F58:
@@ -1330,11 +1330,11 @@ L4080:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L41F8, 0x453, 0
+    if_flag_47             L41F8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L41F8:
-    if_flag_47             L4220, 0x453, 1
+    if_flag_47             L4220, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L4220:
@@ -1366,11 +1366,11 @@ L42BC:
     control_on_57
 L4308:
     if_var_21              L4368, 1, 0
-    if_flag_47             L4340, 0x453, 0
+    if_flag_47             L4340, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L4340:
-    if_flag_47             L4368, 0x453, 1
+    if_flag_47             L4368, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L4368:

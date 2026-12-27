@@ -13,15 +13,15 @@ L0020:
     call_6                 L0BA4
     goto_10                L0938
 L008C:
-    if_flag_47             L00DC, 0x5F3, 1
-    if_flag_47             L00DC, 0x5F6, 0
+    if_flag_47             L00DC, 0x5F3, 1    ;= "quest 1 started: Gomamon's Test of Strength."
+    if_flag_47             L00DC, 0x5F6, 0    ;= "quest 1 finished: Gomamon's Test of Strength."
     actor_spawn_53         0x190, L01C4, 0x12, 0x19A, 3, 1, 7, 2, 0, 0, 0
 L00DC:
-    if_flag_47             L012C, 0x61B, 1
-    if_flag_47             L012C, 0x61D, 0
+    if_flag_47             L012C, 0x61B, 1    ;= "quest 6 started: Patamon and Biyomon's flying match?!"
+    if_flag_47             L012C, 0x61D, 0    ;= "quest 6 finished: Patamon and Biyomon's flying match?!"
     actor_spawn_53         0x191, L0384, 0x13, 0x197, 5, 1, 7, 2, 0, 0, 0
 L012C:
-    if_flag_47             L016C, 0x923, 0
+    if_flag_47             L016C, 0x923, 0    ;= "way cleared with a field skill"
     actor_spawn_53         0x2BD, L3AA4, 0x14, 0x285, 0, 3, 7, 2, 0, 0, 0
 L016C:
     ret_7
@@ -32,19 +32,19 @@ L0170:
     area_trigger_52        0x2BC, L05D4, 1, 0
     ret_7
 L01C4:
-    if_flag_47             L01F0, 0x5F3, 1
-    if_flag_47             L01F0, 0x5F4, 0
+    if_flag_47             L01F0, 0x5F3, 1    ;= "quest 1 started: Gomamon's Test of Strength."
+    if_flag_47             L01F0, 0x5F4, 0    ;= "quest 1 step 2 done: Gomamon's Test of Strength."
     set_handler_55         L025C
     run_handler_56
 L01F0:
-    if_flag_47             L022C, 0x5F4, 1
-    if_flag_47             L022C, 0x5F5, 0
-    if_flag_47             L022C, 0x5F6, 0
+    if_flag_47             L022C, 0x5F4, 1    ;= "quest 1 step 2 done: Gomamon's Test of Strength."
+    if_flag_47             L022C, 0x5F5, 0    ;= "quest 1 step 3 done: Gomamon's Test of Strength."
+    if_flag_47             L022C, 0x5F6, 0    ;= "quest 1 finished: Gomamon's Test of Strength."
     set_handler_55         L02C4
     run_handler_56
 L022C:
-    if_flag_47             L0258, 0x5F5, 1
-    if_flag_47             L0258, 0x5F6, 0
+    if_flag_47             L0258, 0x5F5, 1    ;= "quest 1 step 3 done: Gomamon's Test of Strength."
+    if_flag_47             L0258, 0x5F6, 0    ;= "quest 1 finished: Gomamon's Test of Strength."
     set_handler_55         L0324
     run_handler_56
 L0258:
@@ -55,7 +55,7 @@ L025C:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x19A, 0x922    ;= "You want to know how to use 'Skill's? Oh, that's easy. All you have to do is place a Digimon with the required Skill in your party Then you can clear objects in your way without issue. I recall you saying something about needing to cut down a tree, right? In that case, You'll need to bring a Digimon with the skill 'Tree Cut'. Let's see... Hyokomon and Falcomon can use that skill!"
     textbox_close_92
-    flag_set_45            0x5F4
+    flag_set_45            0x5F4    ;= "quest 1 step 2 done: Gomamon's Test of Strength."
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -81,12 +81,12 @@ L0324:
     set_handler_55         0
     ret_7
 L0384:
-    if_flag_47             L03B0, 0x61B, 1
-    if_flag_47             L03B0, 0x61C, 0
+    if_flag_47             L03B0, 0x61B, 1    ;= "quest 6 started: Patamon and Biyomon's flying match?!"
+    if_flag_47             L03B0, 0x61C, 0    ;= "quest 6 step 2 done: Patamon and Biyomon's flying match?!"
     set_handler_55         L03D0
     run_handler_56
 L03B0:
-    if_flag_47             L03CC, 0x61C, 1
+    if_flag_47             L03CC, 0x61C, 1    ;= "quest 6 step 2 done: Patamon and Biyomon's flying match?!"
     set_handler_55         L0574
     run_handler_56
 L03CC:
@@ -109,13 +109,13 @@ L03D0:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L04E8, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L04C0, 0x453, 0
+    if_flag_47             L04E8, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L04C0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L04C0:
-    if_flag_47             L04E8, 0x453, 1
+    if_flag_47             L04E8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L04E8:
@@ -127,7 +127,7 @@ L04E8:
     textbox_open_90        0, 9, 0
     say_93                 0x13, 0x197, 0x947    ;= "I'm so sorry! I let my anger take over! Even though Patamon's the cause of my anger... Ah, but I feel much better after letting it all out. Could you go let Patamon know I'll wait for them!"
     textbox_close_92
-    flag_set_45            0x61C
+    flag_set_45            0x61C    ;= "quest 6 step 2 done: Patamon and Biyomon's flying match?!"
     actor_set_pose_114     0x13, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -143,7 +143,7 @@ L0574:
     set_handler_55         0
     ret_7
 L05D4:
-    if_flag_47             L05F0, 0x923, 0
+    if_flag_47             L05F0, 0x923, 0    ;= "way cleared with a field skill"
     set_handler_55         L05F4
     run_handler_56
 L05F0:
@@ -166,7 +166,7 @@ L05F4:
     actor_set_pose_114     0, 1, 5, 0
     party_find_field_skill_136 2, 0
     if_var_21              L0848, 0x5000, -1
-    flag_set_45            0x923
+    flag_set_45            0x923    ;= "way cleared with a field skill"
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     actor_change_sprite_132 0, 0, v0, 5, 0, 7, 2
@@ -231,8 +231,8 @@ L0938:
     control_on_57
 L0950:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L09F0, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L09F0, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -244,7 +244,7 @@ L0950:
 L09D0:
     digireport_175         0
 L09D8:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L09F0:
@@ -259,7 +259,7 @@ L0A0C:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L0A50, 0x77, 1
+    if_flag_47             L0A50, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L0A60
 L0A50:
     control_on_57
@@ -282,11 +282,11 @@ L0A60:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L0B88
-    if_flag_47             L0B60, 0x453, 0
+    if_flag_47             L0B60, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L0B60:
-    if_flag_47             L0B88, 0x453, 1
+    if_flag_47             L0B88, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L0B88:
@@ -306,9 +306,9 @@ L0BE4:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L1174, 0x65, 1
+    if_flag_47             L1174, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -360,13 +360,13 @@ L0BE4:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L10AC, 0x577, 1
     if_flag_47             L10AC, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L10AC:
-    if_flag_47             L114C, 0x453, 0
+    if_flag_47             L114C, 0x453, 0    ;= "story finished"
     if_flag_47             L10E4, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -382,7 +382,7 @@ L1134:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L114C:
-    if_flag_47             L1174, 0x453, 1
+    if_flag_47             L1174, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1174:
@@ -483,11 +483,11 @@ L14B0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1628, 0x453, 0
+    if_flag_47             L1628, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1628:
-    if_flag_47             L1650, 0x453, 1
+    if_flag_47             L1650, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1650:
@@ -543,11 +543,11 @@ L1778:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L18F0, 0x453, 0
+    if_flag_47             L18F0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L18F0:
-    if_flag_47             L1918, 0x453, 1
+    if_flag_47             L1918, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1918:
@@ -603,11 +603,11 @@ L1A40:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1BB8, 0x453, 0
+    if_flag_47             L1BB8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1BB8:
-    if_flag_47             L1BE0, 0x453, 1
+    if_flag_47             L1BE0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1BE0:
@@ -663,11 +663,11 @@ L1D08:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1E80, 0x453, 0
+    if_flag_47             L1E80, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1E80:
-    if_flag_47             L1EA8, 0x453, 1
+    if_flag_47             L1EA8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1EA8:
@@ -699,11 +699,11 @@ L1F44:
     control_on_57
 L1F90:
     if_var_21              L1FF0, 1, 0
-    if_flag_47             L1FC8, 0x453, 0
+    if_flag_47             L1FC8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1FC8:
-    if_flag_47             L1FF0, 0x453, 1
+    if_flag_47             L1FF0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1FF0:

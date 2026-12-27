@@ -89,5 +89,4 @@ Text and numbers are drawn into canvases with `canvas_draw_text` and `canvas_dra
 | `save_data_restore` `0x020ACF84` | copies the buffer back into the game |
 | `backup_...` `0x0209BCA8` to `0x0209C974` | reading and writing the save chip (EEPROM or flash) in small steps |
 
-The save data is 0x407C bytes at the address in `0x02159540` (`save_data_get`). A save is written twice, so one copy survives a power cut.
-A number that counts up tells which copy is newer.
+What is in it: [save_data](save_data.md).
