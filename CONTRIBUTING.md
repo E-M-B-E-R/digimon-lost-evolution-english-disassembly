@@ -31,7 +31,7 @@ By sending a pull request you agree that your own work in it is published under 
 ## Naming and documenting
 
 * Function names go in `symbols/<module>.sym` (`<hex address> <name>`), then `make asm` updates the listings. Do not rename by hand in
-  `asm/`: the next `make asm` stops because of it.
+  `asm/`: the next `make asm` would undo it. See `docs/asm.md`.
 * Say how you know. "Changed 5 to 50 and the damage went up" and "guess from the neighbouring values" are both fine, as long as the
   reader can tell which it is. Unknown fields stay `unk_XX`.
 * Documentation describes what the game does and how the files work.
@@ -46,6 +46,8 @@ By sending a pull request you agree that your own work in it is published under 
     make
 
 Commit your work first. If a data file has a conflict because its layout changed, see the end of `docs/data_tables.md`.
+If only field names changed (`unk_14` became `trait_2`), keep your version: old names still work. The files in `asm/` are generated, so after
+a conflict there take the upstream version (`git checkout --theirs asm`) and make your edits in it again.
 
 ## Reporting a problem
 

@@ -1,7 +1,5 @@
 # Text / message system
 
-Findings from Ghidra analysis of `arm9_02000000.bin` (names are Ghidra labels, addresses are RAM).
-
 ## Files
 `data/MSG/MESPAK00-05.PAK` hold the game text as NUL-terminated, 4-byte aligned Shift-JIS
 (English patch). A pointer table at the start of each pack points to the strings.
@@ -34,14 +32,6 @@ buffers that are not mapped, so for other strings it only warns when one is long
 about over-long lines and characters the original text never uses. Check those strings in the game.
 
 Boot-tested: a longer item name (message 1619, "Test Bandage") and a longer opening line (pack 03, message 0) both display.
-
-| Pack | Content (observed) |
-|---|---|
-| 00 | names: places, items, boards, Digimon trees |
-| 01 | hints / directions |
-| 02 | Digimon descriptions |
-| 03 | story dialogue (largest) |
-| 04, 05 | more dialogue and UI text |
 
 ## Code
 | Address | Name | Role |

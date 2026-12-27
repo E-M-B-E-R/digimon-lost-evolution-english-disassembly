@@ -12,9 +12,7 @@ bytecode interpreter in ARM9 at `0x0209CAC4`-`0x020A48xx`.
 - `script_get_context` (0x0209CB00) returns the current script context (global + 0x14).
 - `script_read_arg` (0x0209CAC4) reads the next `u32` operand and advances pc; values
   below `-0x7FFFFFF8` are variable references resolved through `ctx+0x78+index*4`.
-- Handlers are named `script_op_<index>` with a suffix when the purpose is clear
-  (`exit`, `jump`, `wait_frames`, `flag_test` via `event_flag_test` 0x020AD0DC, `obj_*`,
-  `spawn_task`, `msg_setup`, `touch`). Everything else is only known by index.
+- Handlers are named `script_op_<index>` with a suffix when the purpose is known. The same names are in `tools/script_ops.py`.
 
 ## Bytecode format and disassembler
 
@@ -54,7 +52,7 @@ the first; the others are at id + 151, + 302, + 453, + 604 and + 755. Other mode
 id % 200 (page entry = `u32 0, u32 count`, then `u32` offsets from the page start).
 `script_dis.py` prints the resolved text under these ops when `extracted/data/MSG` exists.
 Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at a table position, `actor_move_rel` (76) offsets it, `wait_actor_idle` (78) waits for it; `warp` (70: script, point, 0) goes to another place. `map_load` (50), `area_trigger` (52) and `player_place` (54) are described in `docs/maps.md`.
-`actor_anim` (114) is a tentative name: it runs on actor `a0` just before each `say`.
+`actor_set_pose` (114) runs on actor `a0` just before each `say`.
 
 Most actor/sprite/camera ops are only known by number; their operand
 counts are right but their meaning is not yet identified.

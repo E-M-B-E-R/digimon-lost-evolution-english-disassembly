@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import records  # noqa: E402
 
 CATEGORIES = ("consumable", "weapon", "guard", "farm_goods", "digiplate", "digiplate_link", "key_item")
+
+
 def check(v):
     import item_effect_data
     import text_data

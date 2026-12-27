@@ -26,10 +26,11 @@ LAYOUT = records.Layout(
     [("unk_00", "u16"), ("mp_cost", "s16"), ("element", "s8", None, (0, 5)), ("kind", "s8", None, (0, 2)),
      ("effect_a_type", "s8"), ("effect_a_subtype", "s8"), ("effect_a_value", "s16"),
      ("effect_b_type", "s8"), ("effect_b_subtype", "s8"), ("effect_b_value", "s16"),
-     ("flags", "u16", "hex"), ("unk_10", "u8"), ("accuracy", "u8"),
-     ("unk_12", "u8"), ("unk_13", "u8"), ("unk_14", "u8"), ("unk_15", "u8"),
+     ("flags", "u16", "hex"), ("duration", "u8"), ("accuracy", "u8"),
+     ("critical_bonus", "u8"), ("stun_chance", "u8"), ("knock_back_chance", "u8"), ("unk_15", "u8"),
      ("use_msg_1", "u16"), ("use_msg_2", "u16"), ("name_msg", "u16"), ("description_msg", "u16", "message4")],
-    lambda names, rec, v: names.message(v["name_msg"]), check)
+    lambda names, rec, v: names.message(v["name_msg"]), check,
+    {"unk_10": "duration", "unk_12": "critical_bonus", "unk_13": "stun_chance", "unk_14": "knock_back_chance"})
 TABLE = records.File("skills", [LAYOUT],
     ["Skill records (ARM9 0x0212D9C0, 0x1E bytes each).  Fields: docs/skills.md.",
      "element: 0 wind, 1 dark, 2 neutral, 3 fire, 4 water, 5 thunder.  kind: 0 attack, 1 support, 2 recovery.",

@@ -2,7 +2,7 @@
 
 ## HP / MP bar drain speed
 
-Gauge bars are generic "BAR_" objects (arm9): `Sub_0209AC94` = `bar_set(bar, newTarget, rate)`,
+Gauge bars are generic "BAR_" objects (arm9): `bar_set(bar, newTarget, rate)` (`0x0209AC94`),
 per-frame update at `0x0209B030`. The bar value is 20.12 fixed point and moves by `rate` per
 frame (falling mode subtracts, rising mode adds; a negative rate is treated as 0).
 
@@ -22,13 +22,15 @@ Constants (32-bit float literals in the overlay 2 literal pool):
 | `0x022427CC` | `0x3C23D70A` (0.01) | fraction of the change per frame |
 | `0x022427C0` | `0x45800000` (4096.0) | 20.12 scale |
 
-The same pair appears at `0x02247E6C`/`0x02247E60` (a second bar-update function in
-`unknown_02243A6C.s`, which also calls `bar_set` at `0x02247C5C`, `0x02247CEC`, `0x02247DE8`), and
-other 0.01 literals sit at `0x0223BE0C`, `0x02251248`, `0x02251748`. Other `bar_set` callers:
-`0x0223BD24`/`0x0223BD6C` (`battle_draw_hp_text_a`), `0x020B8E3C`, `0x02113698`.
-The bars are driven by
-three updaters that each have their own copy of the literal: `0x02242634` (literal `0x022427CC`),
-`0x02247B9C` (literal `0x02247E6C`) and `0x0223BC4C` (literal `0x0223BE0C`). The copies at `0x02251248`/`0x02251748` are not used by these.
+Three functions of overlay 2 update the bars, each with its own copy of the 0.01:
+
+| Function | Address | 0.01 at |
+|---|---|---|
+| `battle_hp_mp_bar_retarget` | `0x02242634` | `0x022427CC` |
+| `battle_hp_mp_bar_retarget_b` | `0x02247B9C` | `0x02247E6C` (4096.0 at `0x02247E60`) |
+| `battle_draw_hp_text_a` | `0x0223BC4C` | `0x0223BE0C` |
+
+The bars do not use the 0.01 at `0x02251248` and `0x02251748`. Other callers of `bar_set`: `0x020B8E3C`, `0x02113698`.
 
 ## Sprite animation speed (attack / effect animations)
 
@@ -87,28 +89,22 @@ tick per frame at `0x0208E104` (`add r0, r0, #1`) and goes to the next frame whe
 
 Scripts stay in step with the effects because op 7 waits for the slots to finish.
 
-Sprite effects (op 4) are ordinary sprite objects and follow the sprite speed constant at
-`0x02084BAC`. The HP/MP bar drain is three constants (`0x0223BE0C`, `0x022427CC`, `0x02247E6C`, above).
-
-## HP/MP bar speed: the three updaters
-
-The three overlay 2 bar updaters are `battle_hp_mp_bar_retarget` (`0x02242634`, literal `0x022427CC`),
-`battle_hp_mp_bar_retarget_b` (`0x02247B9C`, literal `0x02247E6C`) and `battle_draw_hp_text_a`
-(`0x0223BC4C`, literal `0x0223BE0C`). Each stores `0.01` as its own float literal.
+Sprite effects (op 4) are ordinary sprite objects and follow the sprite speed constant at `0x02084BAC`.
 
 ## Effect sprite creation
 
-`btleff_spawn_sprite` (`0x0208EAFC`) is where BTLEFF op 4 creates an effect sprite: `ObjCreate`
+`btleff_spawn_sprite` (`0x0208EAFC`) is where BTLEFF op 4 creates an effect sprite: `obj_create`
 (`0x020849AC`) at `0x0208EB90`, then the handle is stored in the table at `0x022326B0`
 (`str r0, [r1, r6, lsl #2]` at `0x0208EB98`).
 The FRMD frame-table effects use their own timer (`0x0208E104`).
 
-## Battle rewards (traced)
+## Battle rewards
 
-`battle_calc_reward` (overlay 2, `0x02240214`): param 0 returns EXP, param 1 Bits. Loop at `0x02240240`..: per-enemy
-EXP (`[enemy+0x20]`, `0x02240244`) or Bits (`[enemy+0x24]`, `0x0224024C`) is summed, percent bonuses are applied,
-then a flat bonus is added to EXP at `0x022402B0`. The result screen, EXP distribution and Bits payout (callers
-`0x02240358`, `0x02241364`, `0x022413BC`) share it.
+`battle_calc_reward` (`0x02240214`) adds up what a battle gives. Parameter 0 returns EXP, 1 Bits. It sums the EXP (unit+0x20) or Bits
+(unit+0x24) of every enemy, adds the percent bonuses of the equipment (effect 0x17 EXP, 0x16 Bits) and, for EXP, a flat bonus.
+
+* `battle_result_setup` (`0x02240304`) stores and awards the EXP.
+* `battle_result_screen` (`0x02240E24`) shows it and pays the Bits.
 
 ## Battle sequencer
 

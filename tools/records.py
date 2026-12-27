@@ -6,8 +6,8 @@
         hp                 90
 
 * A record starts at the margin with the table's word and an id; its fields follow, one per line.
-* A value is a number (decimal or 0x hex), a word such as `rookie`, or a species or skill name.
-* A name shared by several entries needs the number instead.  `none` is an empty skill slot.
+* A value is a number (decimal or 0x hex), a word such as `rookie`, or a species, skill or trait name.
+* A name shared by several entries needs the number instead.  `none` is an empty skill or trait slot.
 * Fields and records that are left out keep the original game's value.
 * `#` starts a comment.
 
@@ -28,23 +28,27 @@ import tables  # noqa: E402
 
 BASE = 0x02000000
 SKILLS, SKILL_SIZE, SKILL_COUNT, SKILL_NAME = 0x0212D9C0, 0x1E, 650, 0x1A
+TRAITS, TRAIT_SIZE, TRAIT_COUNT, TRAIT_NAME = 0x02124948, 10, 72, 6
+CAN_BE_NONE = ("skill", "trait")
 NONE = 0xFFFF
 CODES = {"u8": "B", "s8": "b", "u16": "H", "s16": "h", "u32": "I"}
 MAX_ERRORS = 20
 
 
 class Names:
-    """Species and skill names <-> ids."""
+    """Species, skill and trait names <-> ids."""
 
     def __init__(self, arm9, strings):
         self.arm9, self.strings = bytes(arm9), strings
-        self.msgs = {"species": {}, "skill": {}}   # kind -> {id: name message id}
+        self.msgs = {"species": {}, "skill": {}, "trait": {}}   # kind -> {id: name message id}
         for sid in range(species_table.IDS):
             s, t = struct.unpack_from("<II", self.arm9, species_table.INDEX + sid * 8 - BASE)
             if NONE not in (s & NONE, t & NONE):
                 self.msgs["species"][sid] = self._u16(species_table.TEXT + t * species_table.TEXT_SIZE + 0xE)
         for i in range(SKILL_COUNT):
             self.msgs["skill"][i] = self._u16(SKILLS + i * SKILL_SIZE + SKILL_NAME)
+        for i in range(TRAIT_COUNT):
+            self.msgs["trait"][i] = self._u16(TRAITS + i * TRAIT_SIZE + TRAIT_NAME)
         self.ids = {k: self._index(k, self.message) for k in self.msgs}
         self.new = None
 
@@ -88,7 +92,7 @@ class Names:
 
     def show(self, kind, i):
         """(value, comment) for an id: its name, or the number when the name is not unique or unusable."""
-        if i == NONE and kind == "skill":
+        if i == NONE and kind in CAN_BE_NONE:
             return "none", ""
         name = self.name(kind, i)
         if len(self.ids[kind].get(name.casefold(), ())) == 1 and "#" not in name and _int(name) is None:
@@ -96,11 +100,11 @@ class Names:
         return str(i), name
 
     def find(self, kind, text):
-        if text.casefold() == "none" and kind == "skill":
+        if text.casefold() == "none" and kind in CAN_BE_NONE:
             return NONE
         v = _int(text)
         if v is not None:
-            if v in self.msgs[kind] or (v == NONE and kind == "skill"):
+            if v in self.msgs[kind] or (v == NONE and kind in CAN_BE_NONE):
                 return v
             raise ValueError("there is no %s %s" % (kind, text))
         key = " ".join(text.split()).casefold()
@@ -125,7 +129,7 @@ def _int(text):
 
 
 class Field:
-    """name, storage type, then how it is written: None (decimal), "hex", "skill", "species", "message4" (a string
+    """name, storage type, then how it is written: None (decimal), "hex", "skill", "species", "trait", "message4" (a string
     of text/MESPAK04.tsv), "amount" (`300` or `50%`; bit 0 = percent), a tuple of words for the values 0, 1, 2, ...
     or a list of words for bits 0, 1, 2, ... (written `beast bird`, `all` or `none`).  `limits`: the lowest and highest
     number the game can use, when the storage type holds more."""
@@ -138,7 +142,7 @@ class Field:
         self.lo, self.hi = limits or (self.lo, self.hi)
 
     def show(self, v, names):
-        if self.style in ("skill", "species"):
+        if self.style in ("skill", "species", "trait"):
             return names.show(self.style, v)
         if self.style == "hex":
             return "0x%0*X" % (self.size * 2, v), ""
@@ -156,7 +160,7 @@ class Field:
         return str(v), ""
 
     def parse(self, text, names):
-        if self.style in ("skill", "species"):
+        if self.style in ("skill", "species", "trait"):
             return names.find(self.style, text)
         v = _int(text)
         if self.style == "amount":
@@ -187,13 +191,15 @@ class Field:
 
 
 class Layout:
-    """One kind of record: `word` starts it in the text, `addr`, `size` and `count` place the table in ARM9."""
+    """One kind of record: `word` starts it in the text, `addr`, `size` and `count` place the table in ARM9.
+    `old`: {name a field had in earlier versions: its name now}; files may still use the old one."""
 
-    def __init__(self, word, addr, size, count, fields, title, check=None):
+    def __init__(self, word, addr, size, count, fields, title, check=None, old=None):
         self.word, self.addr, self.size, self.count, self.title = word, addr, size, count, title
         self.fields = [Field(*f) for f in fields]
         self.check = check      # check(values) -> warnings; raises ValueError for what the game cannot use
         self.by_name = {f.name: f for f in self.fields}
+        self.old = old or {}
         self.format = "<" + "".join(f.code for f in self.fields)
         assert struct.calcsize(self.format) == size and len(self.by_name) == len(self.fields)
 
@@ -254,6 +260,7 @@ class File:
                     cur = out[key][rec] = {}
                     where[key, rec] = n
                     continue
+                key = table.old.get(key, key)
                 f = table.by_name.get(key)
                 if f is None:
                     if not line[0].isspace():
