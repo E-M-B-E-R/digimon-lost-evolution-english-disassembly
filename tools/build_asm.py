@@ -33,6 +33,7 @@ import armasm  # noqa: E402
 from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
+import graphics  # noqa: E402
 import item_gifts  # noqa: E402
 import script_asm  # noqa: E402
 import species_data  # noqa: E402
@@ -207,6 +208,9 @@ def main(rom_path, out_path, asm_dir="asm"):
     # after evolution_req_data, which regenerates some descriptions: a string edited by hand wins
     if text_data.apply(rom, warnings=warnings):
         changed.append("text")
+    pictures = graphics.apply(rom, warnings=warnings)
+    if pictures:
+        changed.append("graphics (%d)" % pictures)
     rom.finish(out_path)
     print("built %s (modules changed: %s)" % (out_path, ", ".join(changed) or "none"))
     for w in warnings:

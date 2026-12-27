@@ -15,7 +15,8 @@ into `extracted/` (about 220 MB). The conversion is therefore the main work.
 | Game data tables | Editable text in `data/`: species, enemies, items, skills, shops, encounters, gifts, evolution, quests |
 | Text | Editable source in `text/*.tsv`, built into the MSG packs |
 | Scripts | Editable source in `data/scripts/` |
-| Everything else (graphics, maps, sound, effects) | Opaque blobs in `extracted/` |
+| Sprites, plates, backgrounds, map pictures | PNG export and import (`make graphics`, `docs/graphics.md`); the originals stay in `extracted/` |
+| Everything else (map layout, sound, effects) | Opaque blobs in `extracted/` |
 
 Size of what is left to convert (from `extracted/data`): `SPR_NCGR.PAK` 20 MB (sprite graphics),
 `sound_data.sdat` 8.8 MB, `P2D_DATA.PAK` 6.5 MB (UI), `SCRIPT_DATA_ROM.PAK` 4.6 MB (event scripts),
