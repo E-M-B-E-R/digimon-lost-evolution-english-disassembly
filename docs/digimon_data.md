@@ -36,7 +36,7 @@ writes it back. Several script ids may share one record.
 | offset | field | meaning |
 |---|---|---|
 | +2 | `stage` | evolution stage, `digiegg` to `mega`, then `special` (Omnimon, Armagemon, ...) |
-| +3 | `family` | nine groups, tested against the `families` of equipment at `0x020C7540`; the names come from the farm goods that favour them ("24 for Seraph Digimon") and fit the species in each group |
+| +3 | `family` | nine groups, tested against the `families` of equipment at `0x020C7540`; the names are the ones the game shows (`text/MESPAK01.tsv` 7:0 to 7:8) |
 | +6 to +0xE | `hp`, `mp`, `attack`, `defense`, `speed` | base stats, in the order `digimon_init_record` copies them |
 | +0x12 | `growth_flags` | bits 0-2: growth class used to scale the stats; bits 10-15: a mask of six choices, one of which is picked at random for a new Digimon (`0x020B0A08`) |
 | +0x1E to +0x28 | `skill_1` to `skill_6` | skills; `skill_1` goes into the first slot of a new Digimon. `skill_6` is inferred: only 25 records use it, always with a valid skill id |

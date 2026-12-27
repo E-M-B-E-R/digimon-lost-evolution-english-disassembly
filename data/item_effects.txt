@@ -388,7 +388,7 @@ weapon 9  # 33 Great Dagger
 
 weapon 10  # 34 Dragon Saber
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             80
     defense            20
     speed              0
@@ -407,7 +407,7 @@ weapon 10  # 34 Dragon Saber
 
 weapon 11  # 35 Beast Saber
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             100
     defense            30
     speed              0
@@ -426,7 +426,7 @@ weapon 11  # 35 Beast Saber
 
 weapon 12  # 36 Machine Sword
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             140
     defense            40
     speed              0
@@ -445,7 +445,7 @@ weapon 12  # 36 Machine Sword
 
 weapon 13  # 37 ExVee-Sword
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             160
     defense            50
     speed              0
@@ -464,7 +464,7 @@ weapon 13  # 37 ExVee-Sword
 
 weapon 14  # 38 Garuru-Fang
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             200
     defense            60
     speed              0
@@ -483,7 +483,7 @@ weapon 14  # 38 Garuru-Fang
 
 weapon 15  # 39 Ninja Blade
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             260
     defense            70
     speed              0
@@ -502,7 +502,7 @@ weapon 15  # 39 Ninja Blade
 
 weapon 16  # 40 Beast Sword
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             290
     defense            80
     speed              0
@@ -521,7 +521,7 @@ weapon 16  # 40 Beast Sword
 
 weapon 17  # 41 Sun Blade
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             320
     defense            90
     speed              0
@@ -540,7 +540,7 @@ weapon 17  # 41 Sun Blade
 
 weapon 18  # 42 Harmony Swords
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             340
     defense            100
     speed              0
@@ -559,7 +559,7 @@ weapon 18  # 42 Harmony Swords
 
 weapon 19  # 43 Gradalpha
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             360
     defense            110
     speed              0
@@ -578,7 +578,7 @@ weapon 19  # 43 Gradalpha
 
 weapon 20  # 44 Feral Sword
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             400
     defense            120
     speed              0
@@ -597,7 +597,7 @@ weapon 20  # 44 Feral Sword
 
 weapon 21  # 45 Dragon Beheader
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             450
     defense            130
     speed              0
@@ -616,7 +616,7 @@ weapon 21  # 45 Dragon Beheader
 
 weapon 22  # 46 Olympia
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             500
     defense            140
     speed              0
@@ -635,7 +635,7 @@ weapon 22  # 46 Olympia
 
 weapon 23  # 47 Blutgang
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             600
     defense            150
     speed              0
@@ -654,7 +654,7 @@ weapon 23  # 47 Blutgang
 
 weapon 24  # 48 Trancendent Sword
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             700
     defense            170
     speed              0
@@ -673,7 +673,7 @@ weapon 24  # 48 Trancendent Sword
 
 weapon 25  # 49 Omnimon Blade
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             999
     defense            250
     speed              0
@@ -692,7 +692,7 @@ weapon 25  # 49 Omnimon Blade
 
 weapon 26  # 50 Sure-Fire Sword
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             130
     defense            0
     speed              0
@@ -711,7 +711,7 @@ weapon 26  # 50 Sure-Fire Sword
 
 weapon 27  # 51 Legendary Sword
     type               sword
-    families           mythical_beast beast demon bird
+    families           mythical beast demon bird
     attack             900
     defense            200
     speed              0
@@ -730,7 +730,7 @@ weapon 27  # 51 Legendary Sword
 
 weapon 28  # 52 Angel's Lance
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             81
     defense            10
     speed              0
@@ -749,7 +749,7 @@ weapon 28  # 52 Angel's Lance
 
 weapon 29  # 53 Bee Spear
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             111
     defense            15
     speed              0
@@ -768,7 +768,7 @@ weapon 29  # 53 Bee Spear
 
 weapon 30  # 54 Finned Spear
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             151
     defense            20
     speed              0
@@ -787,7 +787,7 @@ weapon 30  # 54 Finned Spear
 
 weapon 31  # 55 Gawappa-Spear
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             171
     defense            30
     speed              0
@@ -806,7 +806,7 @@ weapon 31  # 55 Gawappa-Spear
 
 weapon 32  # 56 Reppa-Lance
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             211
     defense            40
     speed              0
@@ -825,7 +825,7 @@ weapon 32  # 56 Reppa-Lance
 
 weapon 33  # 57 Stinger
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             271
     defense            50
     speed              0
@@ -844,7 +844,7 @@ weapon 33  # 57 Stinger
 
 weapon 34  # 58 Atlas Spear
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             301
     defense            60
     speed              0
@@ -863,7 +863,7 @@ weapon 34  # 58 Atlas Spear
 
 weapon 35  # 59 Dinobee-Spear
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             331
     defense            70
     speed              0
@@ -882,7 +882,7 @@ weapon 35  # 59 Dinobee-Spear
 
 weapon 36  # 60 Fairytale
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             361
     defense            80
     speed              0
@@ -901,7 +901,7 @@ weapon 36  # 60 Fairytale
 
 weapon 37  # 61 Lightning Javelin
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             381
     defense            90
     speed              0
@@ -920,7 +920,7 @@ weapon 37  # 61 Lightning Javelin
 
 weapon 38  # 62 Witches Broom
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             411
     defense            100
     speed              0
@@ -939,7 +939,7 @@ weapon 38  # 62 Witches Broom
 
 weapon 39  # 63 Gram
     type               spear
-    families           mythical_beast seraph aquatic bug
+    families           mythical angel water insect
     attack             461
     defense            110
     speed              0
@@ -958,7 +958,7 @@ weapon 39  # 63 Gram
 
 weapon 40  # 64 Eden's Lance
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             511
     defense            120
     speed              0
@@ -977,7 +977,7 @@ weapon 40  # 64 Eden's Lance
 
 weapon 41  # 65 King's Bite
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             611
     defense            130
     speed              0
@@ -996,7 +996,7 @@ weapon 41  # 65 King's Bite
 
 weapon 42  # 66 Balmung
     type               spear
-    families           mythical_beast seraph aquatic bug
+    families           mythical angel water insect
     attack             711
     defense            140
     speed              0
@@ -1015,7 +1015,7 @@ weapon 42  # 66 Balmung
 
 weapon 43  # 67 Gungnir
     type               spear
-    families           mythical_beast seraph aquatic bug
+    families           mythical angel water insect
     attack             911
     defense            180
     speed              0
@@ -1034,7 +1034,7 @@ weapon 43  # 67 Gungnir
 
 weapon 44  # 68 Dependable Spear
     type               spear
-    families           seraph aquatic bug
+    families           angel water insect
     attack             241
     defense            0
     speed              0
@@ -1262,7 +1262,7 @@ weapon 55  # 79 Shadow Scythe
 
 weapon 56  # 80 Shining Staff
     type               hammer
-    families           beast seraph machine plant
+    families           beast angel machine plant
     attack             493
     defense            0
     speed              0
@@ -1661,7 +1661,7 @@ weapon 76  # 100 Berenjena
 
 weapon 77  # 101 Garuru-Cannon
     type               gun
-    families           mythical_beast demon machine plant
+    families           mythical demon machine plant
     attack             715
     defense            0
     speed              0
@@ -2041,7 +2041,7 @@ weapon 96  # 120 Queen Whip
 
 weapon 97  # 121 Quavering Arrow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             74
     defense            0
     speed              80
@@ -2060,7 +2060,7 @@ weapon 97  # 121 Quavering Arrow
 
 weapon 98  # 122 Feather Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             94
     defense            0
     speed              100
@@ -2079,7 +2079,7 @@ weapon 98  # 122 Feather Bow
 
 weapon 99  # 123 Angel Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             124
     defense            0
     speed              120
@@ -2098,7 +2098,7 @@ weapon 99  # 123 Angel Bow
 
 weapon 100  # 124 Cat Arrow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             144
     defense            0
     speed              150
@@ -2117,7 +2117,7 @@ weapon 100  # 124 Cat Arrow
 
 weapon 101  # 125 Hermit Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             184
     defense            0
     speed              170
@@ -2136,7 +2136,7 @@ weapon 101  # 125 Hermit Bow
 
 weapon 102  # 126 Meteor Arrow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             224
     defense            0
     speed              180
@@ -2155,7 +2155,7 @@ weapon 102  # 126 Meteor Arrow
 
 weapon 103  # 127 Crow Longbow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             254
     defense            0
     speed              200
@@ -2174,7 +2174,7 @@ weapon 103  # 127 Crow Longbow
 
 weapon 104  # 128 Sonic Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             274
     defense            0
     speed              220
@@ -2193,7 +2193,7 @@ weapon 104  # 128 Sonic Bow
 
 weapon 105  # 129 Holy Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             314
     defense            0
     speed              240
@@ -2212,7 +2212,7 @@ weapon 105  # 129 Holy Bow
 
 weapon 106  # 130 Lightning Arrow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             344
     defense            0
     speed              250
@@ -2231,7 +2231,7 @@ weapon 106  # 130 Lightning Arrow
 
 weapon 107  # 131 Eden's Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             374
     defense            0
     speed              270
@@ -2250,7 +2250,7 @@ weapon 107  # 131 Eden's Bow
 
 weapon 108  # 132 Seven Heaven's Arrow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             414
     defense            0
     speed              300
@@ -2269,7 +2269,7 @@ weapon 108  # 132 Seven Heaven's Arrow
 
 weapon 109  # 133 Burnshine
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             444
     defense            0
     speed              350
@@ -2288,7 +2288,7 @@ weapon 109  # 133 Burnshine
 
 weapon 110  # 134 Lightning Bolt
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             544
     defense            0
     speed              380
@@ -2307,7 +2307,7 @@ weapon 110  # 134 Lightning Bolt
 
 weapon 111  # 135 Susanoo-Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             644
     defense            0
     speed              400
@@ -2326,7 +2326,7 @@ weapon 111  # 135 Susanoo-Bow
 
 weapon 112  # 136 Muspelheimr
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             844
     defense            0
     speed              500
@@ -2345,7 +2345,7 @@ weapon 112  # 136 Muspelheimr
 
 weapon 113  # 137 Rapid-Fire Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             34
     defense            0
     speed              500
@@ -2364,7 +2364,7 @@ weapon 113  # 137 Rapid-Fire Bow
 
 weapon 114  # 138 Homing Bow
     type               bow
-    families           seraph bird
+    families           angel bird
     attack             244
     defense            0
     speed              360
@@ -2383,7 +2383,7 @@ weapon 114  # 138 Homing Bow
 
 weapon 115  # 139 Beast Claws
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             77
     defense            0
     speed              60
@@ -2402,7 +2402,7 @@ weapon 115  # 139 Beast Claws
 
 weapon 116  # 140 Dragon Claws
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             97
     defense            0
     speed              80
@@ -2421,7 +2421,7 @@ weapon 116  # 140 Dragon Claws
 
 weapon 117  # 141 Machine Claws
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             127
     defense            0
     speed              100
@@ -2440,7 +2440,7 @@ weapon 117  # 141 Machine Claws
 
 weapon 118  # 142 Thorned Gloves
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             157
     defense            0
     speed              110
@@ -2459,7 +2459,7 @@ weapon 118  # 142 Thorned Gloves
 
 weapon 119  # 143 Double Claw
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             187
     defense            0
     speed              130
@@ -2478,7 +2478,7 @@ weapon 119  # 143 Double Claw
 
 weapon 120  # 144 Moon Gloves
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             237
     defense            0
     speed              150
@@ -2497,7 +2497,7 @@ weapon 120  # 144 Moon Gloves
 
 weapon 121  # 145 Bomber Fist
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             277
     defense            0
     speed              160
@@ -2516,7 +2516,7 @@ weapon 121  # 145 Bomber Fist
 
 weapon 122  # 146 Wolf Claws
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             297
     defense            0
     speed              180
@@ -2535,7 +2535,7 @@ weapon 122  # 146 Wolf Claws
 
 weapon 123  # 147 Trident Arm
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             337
     defense            0
     speed              200
@@ -2554,7 +2554,7 @@ weapon 123  # 147 Trident Arm
 
 weapon 124  # 148 Gale Claw
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             357
     defense            0
     speed              220
@@ -2573,7 +2573,7 @@ weapon 124  # 148 Gale Claw
 
 weapon 125  # 149 Leomon Killer
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             397
     defense            0
     speed              250
@@ -2592,7 +2592,7 @@ weapon 125  # 149 Leomon Killer
 
 weapon 126  # 150 Dramon Killer
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             437
     defense            0
     speed              270
@@ -2611,7 +2611,7 @@ weapon 126  # 150 Dramon Killer
 
 weapon 127  # 151 Aegis Fang
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             477
     defense            0
     speed              300
@@ -2630,7 +2630,7 @@ weapon 127  # 151 Aegis Fang
 
 weapon 128  # 152 Lunar Slasher
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             577
     defense            0
     speed              320
@@ -2649,7 +2649,7 @@ weapon 128  # 152 Lunar Slasher
 
 weapon 129  # 153 Angel Strike
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             677
     defense            0
     speed              350
@@ -2668,7 +2668,7 @@ weapon 129  # 153 Angel Strike
 
 weapon 130  # 154 Machinedra-Claw
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             877
     defense            0
     speed              350
@@ -2687,7 +2687,7 @@ weapon 130  # 154 Machinedra-Claw
 
 weapon 131  # 155 One-Shot Claws
     type               claws
-    families           mythical_beast beast machine plant
+    families           mythical beast machine plant
     attack             307
     defense            0
     speed              0
@@ -2839,7 +2839,7 @@ guard 6  # 162 Great Guard
 
 guard 7  # 163 Goblin-Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             50
     defense            80
     speed              0
@@ -2858,7 +2858,7 @@ guard 7  # 163 Goblin-Chainmail
 
 guard 8  # 164 Ogre-Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             70
     defense            140
     speed              0
@@ -2877,7 +2877,7 @@ guard 8  # 164 Ogre-Chainmail
 
 guard 9  # 165 Fuga-Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            180
     speed              0
@@ -2896,7 +2896,7 @@ guard 9  # 165 Fuga-Chainmail
 
 guard 10  # 166 Ankylo-Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            260
     speed              0
@@ -2915,7 +2915,7 @@ guard 10  # 166 Ankylo-Chainmail
 
 guard 11  # 167 Andro-Suit
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             110
     defense            330
     speed              0
@@ -2934,7 +2934,7 @@ guard 11  # 167 Andro-Suit
 
 guard 12  # 168 Dramon Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             140
     defense            390
     speed              0
@@ -2953,7 +2953,7 @@ guard 12  # 168 Dramon Chainmail
 
 guard 13  # 169 Load-Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            460
     speed              0
@@ -2972,7 +2972,7 @@ guard 13  # 169 Load-Chainmail
 
 guard 14  # 170 GAKU-RAN
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            520
     speed              0
@@ -2991,7 +2991,7 @@ guard 14  # 170 GAKU-RAN
 
 guard 15  # 171 Omni-Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            600
     speed              220
@@ -3010,7 +3010,7 @@ guard 15  # 171 Omni-Chainmail
 
 guard 16  # 172 IPDP-Chainmail
     type               armor
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             190
     defense            750
     speed              0
@@ -3029,7 +3029,7 @@ guard 16  # 172 IPDP-Chainmail
 
 guard 17  # 173 Reef Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            88
     speed              0
@@ -3048,7 +3048,7 @@ guard 17  # 173 Reef Armor
 
 guard 18  # 174 Kabuteri-Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            148
     speed              0
@@ -3067,7 +3067,7 @@ guard 18  # 174 Kabuteri-Armor
 
 guard 19  # 175 Gawappa-Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            198
     speed              70
@@ -3086,7 +3086,7 @@ guard 19  # 175 Gawappa-Armor
 
 guard 20  # 176 Cactus Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            278
     speed              130
@@ -3105,7 +3105,7 @@ guard 20  # 176 Cactus Armor
 
 guard 21  # 177 Arukeni-Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            358
     speed              0
@@ -3124,7 +3124,7 @@ guard 21  # 177 Arukeni-Armor
 
 guard 22  # 178 Dagon Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            418
     speed              0
@@ -3143,7 +3143,7 @@ guard 22  # 178 Dagon Armor
 
 guard 23  # 179 Troy-Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             100
     defense            488
     speed              0
@@ -3162,7 +3162,7 @@ guard 23  # 179 Troy-Armor
 
 guard 24  # 180 Rose Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             110
     defense            548
     speed              0
@@ -3181,7 +3181,7 @@ guard 24  # 180 Rose Armor
 
 guard 25  # 181 Ashen Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             120
     defense            628
     speed              150
@@ -3200,7 +3200,7 @@ guard 25  # 181 Ashen Armor
 
 guard 26  # 182 Herakles-Armor
     type               armor
-    families           aquatic bug plant
+    families           water insect plant
     attack             140
     defense            788
     speed              180
@@ -3219,7 +3219,7 @@ guard 26  # 182 Herakles-Armor
 
 guard 27  # 183 Feather Robe
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             0
     defense            72
     speed              80
@@ -3238,7 +3238,7 @@ guard 27  # 183 Feather Robe
 
 guard 28  # 184 Angel's Robe
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             0
     defense            132
     speed              120
@@ -3257,7 +3257,7 @@ guard 28  # 184 Angel's Robe
 
 guard 29  # 185 Demon Cloak
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             90
     defense            172
     speed              0
@@ -3276,7 +3276,7 @@ guard 29  # 185 Demon Cloak
 
 guard 30  # 186 Sylph Robe
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             110
     defense            242
     speed              0
@@ -3295,7 +3295,7 @@ guard 30  # 186 Sylph Robe
 
 guard 31  # 187 Saint's Robe
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             0
     defense            312
     speed              190
@@ -3314,7 +3314,7 @@ guard 31  # 187 Saint's Robe
 
 guard 32  # 188 Devil's Tuxedo
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             0
     defense            372
     speed              240
@@ -3333,7 +3333,7 @@ guard 32  # 188 Devil's Tuxedo
 
 guard 33  # 189 Valkyrie Gloves
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             130
     defense            442
     speed              0
@@ -3352,7 +3352,7 @@ guard 33  # 189 Valkyrie Gloves
 
 guard 34  # 190 Aroura Robe
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             170
     defense            502
     speed              0
@@ -3371,7 +3371,7 @@ guard 34  # 190 Aroura Robe
 
 guard 35  # 191 Demon Tuxedo
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             200
     defense            582
     speed              0
@@ -3390,7 +3390,7 @@ guard 35  # 191 Demon Tuxedo
 
 guard 36  # 192 Heavenly Armor
     type               armor
-    families           seraph demon bird
+    families           angel demon bird
     attack             0
     defense            712
     speed              300
@@ -3504,7 +3504,7 @@ guard 41  # 197 Great Shield
 
 guard 42  # 198 Toy Shield
     type               shield
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            0
     speed              0
@@ -3523,7 +3523,7 @@ guard 42  # 198 Toy Shield
 
 guard 43  # 199 Chrono Shield
     type               shield
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            0
     speed              0
@@ -3542,7 +3542,7 @@ guard 43  # 199 Chrono Shield
 
 guard 44  # 200 Knight's Shield
     type               shield
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             100
     defense            0
     speed              0
@@ -3561,7 +3561,7 @@ guard 44  # 200 Knight's Shield
 
 guard 45  # 201 Aegis
     type               shield
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            0
     speed              0
@@ -3580,7 +3580,7 @@ guard 45  # 201 Aegis
 
 guard 46  # 202 Gorgon
     type               shield
-    families           mythical_beast beast machine
+    families           mythical beast machine
     attack             0
     defense            0
     speed              0
@@ -3599,7 +3599,7 @@ guard 46  # 202 Gorgon
 
 guard 47  # 203 Kokuwa-Shield
     type               shield
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            0
     speed              0
@@ -3618,7 +3618,7 @@ guard 47  # 203 Kokuwa-Shield
 
 guard 48  # 204 Shell Shield
     type               shield
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            0
     speed              0
@@ -3637,7 +3637,7 @@ guard 48  # 204 Shell Shield
 
 guard 49  # 205 Lotus Shield
     type               shield
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            0
     speed              0
@@ -3656,7 +3656,7 @@ guard 49  # 205 Lotus Shield
 
 guard 50  # 206 Gamemon Shield
     type               shield
-    families           aquatic bug plant
+    families           water insect plant
     attack             0
     defense            0
     speed              0
@@ -3675,7 +3675,7 @@ guard 50  # 206 Gamemon Shield
 
 guard 51  # 207 Vespa-Shield
     type               shield
-    families           aquatic bug plant
+    families           water insect plant
     attack             100
     defense            0
     speed              130
@@ -3694,7 +3694,7 @@ guard 51  # 207 Vespa-Shield
 
 guard 52  # 208 Fledgling Shield
     type               shield
-    families           seraph demon bird
+    families           angel demon bird
     attack             0
     defense            0
     speed              10
@@ -3713,7 +3713,7 @@ guard 52  # 208 Fledgling Shield
 
 guard 53  # 209 Ring Shield
     type               shield
-    families           seraph demon bird
+    families           angel demon bird
     attack             50
     defense            0
     speed              0
@@ -3732,7 +3732,7 @@ guard 53  # 209 Ring Shield
 
 guard 54  # 210 Devil Gloves
     type               shield
-    families           seraph demon bird
+    families           angel demon bird
     attack             0
     defense            0
     speed              80
@@ -3751,7 +3751,7 @@ guard 54  # 210 Devil Gloves
 
 guard 55  # 211 Beam Shield
     type               shield
-    families           seraph demon bird
+    families           angel demon bird
     attack             110
     defense            0
     speed              0
@@ -3770,7 +3770,7 @@ guard 55  # 211 Beam Shield
 
 guard 56  # 212 Phoenix Shield
     type               shield
-    families           seraph demon bird
+    families           angel demon bird
     attack             150
     defense            0
     speed              200
@@ -4273,7 +4273,7 @@ farm_goods 18  # 244 Fiery Road
     unk_02             12
     unk_04             0x4164
     unk_06             0x041F
-    effect             exp_mythical_beast
+    effect             exp_mythical
     amount             12
     family_amount      25
     limit              -1
@@ -4286,7 +4286,7 @@ farm_goods 19  # 245 Flaming Wheel
     unk_02             12
     unk_04             0x2364
     unk_06             0x0839
-    effect             exp_mythical_beast
+    effect             exp_mythical
     amount             30
     family_amount      60
     limit              -1
@@ -4299,7 +4299,7 @@ farm_goods 20  # 246 Fireworks
     unk_02             13
     unk_04             0x0564
     unk_06             0x0C53
-    effect             exp_mythical_beast
+    effect             exp_mythical
     amount             125
     family_amount      250
     limit              -1
@@ -4351,7 +4351,7 @@ farm_goods 24  # 250 Phonograph
     unk_02             16
     unk_04             0x4164
     unk_06             0x041F
-    effect             exp_seraph
+    effect             exp_angel
     amount             12
     family_amount      25
     limit              -1
@@ -4364,7 +4364,7 @@ farm_goods 25  # 251 Holy Bell
     unk_02             16
     unk_04             0x2364
     unk_06             0x0839
-    effect             exp_seraph
+    effect             exp_angel
     amount             30
     family_amount      60
     limit              -1
@@ -4377,7 +4377,7 @@ farm_goods 26  # 252 Stonehenge
     unk_02             17
     unk_04             0x0564
     unk_06             0x0C53
-    effect             exp_seraph
+    effect             exp_angel
     amount             125
     family_amount      250
     limit              -1
@@ -4468,7 +4468,7 @@ farm_goods 33  # 259 Mini-Shower
     unk_02             22
     unk_04             0x4164
     unk_06             0x041F
-    effect             exp_aquatic
+    effect             exp_water
     amount             12
     family_amount      25
     limit              -1
@@ -4481,7 +4481,7 @@ farm_goods 34  # 260 Mini-Pond
     unk_02             22
     unk_04             0x2364
     unk_06             0x0839
-    effect             exp_aquatic
+    effect             exp_water
     amount             30
     family_amount      60
     limit              -1
@@ -4494,7 +4494,7 @@ farm_goods 35  # 261 Large Waterfall
     unk_02             23
     unk_04             0x0564
     unk_06             0x0C53
-    effect             exp_aquatic
+    effect             exp_water
     amount             125
     family_amount      250
     limit              -1
@@ -4546,7 +4546,7 @@ farm_goods 39  # 265 Tree Climbing
     unk_02             26
     unk_04             0x4164
     unk_06             0x041F
-    effect             exp_bug
+    effect             exp_insect
     amount             12
     family_amount      25
     limit              -1
@@ -4559,7 +4559,7 @@ farm_goods 40  # 266 Stump
     unk_02             26
     unk_04             0x2364
     unk_06             0x0839
-    effect             exp_bug
+    effect             exp_insect
     amount             30
     family_amount      60
     limit              -1
@@ -4572,7 +4572,7 @@ farm_goods 41  # 267 Delicious Sap
     unk_02             27
     unk_04             0x0564
     unk_06             0x0C53
-    effect             exp_bug
+    effect             exp_insect
     amount             125
     family_amount      250
     limit              -1

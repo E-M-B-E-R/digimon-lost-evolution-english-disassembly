@@ -16,7 +16,7 @@ import records  # noqa: E402
 import species_table  # noqa: E402
 
 STAGES = ("digiegg", "in_training", "rookie", "champion", "ultimate", "mega", "special")
-FAMILIES = ("mythical_beast", "beast", "seraph", "demon", "aquatic", "machine", "bird", "bug", "plant")
+FAMILIES = ("mythical", "beast", "angel", "demon", "water", "machine", "bird", "insect", "plant")
 
 
 def users(names, rec, values):

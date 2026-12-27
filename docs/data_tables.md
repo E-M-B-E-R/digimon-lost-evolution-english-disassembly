@@ -20,8 +20,8 @@ enemy 0  # Numemon
 * Names are the original game's. If you rename something in `text/MESPAK00.tsv`, the new name works too, and the old
   one keeps working. If a name fits both, the original meaning wins.
 * Fields and records you delete keep the original game's value.
-* `families` (who can equip an item) takes any of `mythical_beast`, `beast`, `seraph`, `demon`, `aquatic`, `machine`,
-  `bird`, `bug` and `plant`, separated by spaces, or `all` or `none`.
+* `families` (who can equip an item) takes any of `mythical`, `beast`, `angel`, `demon`, `water`, `machine`,
+  `bird`, `insect` and `plant`, separated by spaces, or `all` or `none`.
 * The `amount` of a consumable is a number (`300`) or a percentage of the maximum (`50%`).
 * `unk_XX` fields are not understood yet. `XX` is the byte offset in the record, in hex.
 * Bad lines stop the build. Each is listed with its file and line number.

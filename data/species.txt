@@ -6,7 +6,7 @@
 species 0  # 0 Red DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 112
     mp                 109
@@ -70,7 +70,7 @@ species 1  # 1 Brown DigiEgg
 species 2  # 2 Pink DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             seraph
+    family             angel
     unk_04             0x0120
     hp                 108
     mp                 120
@@ -134,7 +134,7 @@ species 3  # 3 Purple DigiEgg
 species 4  # 4 Blue DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             aquatic
+    family             water
     unk_04             0x0120
     hp                 117
     mp                 114
@@ -230,7 +230,7 @@ species 6  # 6 Skyblue DigiEgg
 species 7  # 7 Yellow DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             bug
+    family             insect
     unk_04             0x0120
     hp                 113
     mp                 115
@@ -294,7 +294,7 @@ species 8  # 8 Green DigiEgg
 species 9  # 9 FeverSpots Egg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 217
     mp                 224
@@ -358,7 +358,7 @@ species 10  # 10 Fang Spots Egg
 species 11  # 11 Holy Spots Egg
     unk_00             0x0000
     stage              digiegg
-    family             seraph
+    family             angel
     unk_04             0x0120
     hp                 207
     mp                 240
@@ -422,7 +422,7 @@ species 12  # 12 Evil Spots Egg
 species 13  # 13 Sea Spots Egg
     unk_00             0x0000
     stage              digiegg
-    family             aquatic
+    family             water
     unk_04             0x0120
     hp                 231
     mp                 229
@@ -518,7 +518,7 @@ species 15  # 15 Cloud Spots Egg
 species 16  # 16 Bug Spots Egg
     unk_00             0x0000
     stage              digiegg
-    family             bug
+    family             insect
     unk_04             0x0120
     hp                 220
     mp                 230
@@ -582,7 +582,7 @@ species 17  # 17 Forest Spots Egg
 species 18  # 18 Dragon DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 312
     mp                 315
@@ -646,7 +646,7 @@ species 19  # 19 Beast DigiEgg
 species 20  # 20 Holy DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             seraph
+    family             angel
     unk_04             0x0120
     hp                 301
     mp                 360
@@ -710,7 +710,7 @@ species 21  # 21 Dark DigiEgg
 species 22  # 22 Water DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             aquatic
+    family             water
     unk_04             0x0120
     hp                 344
     mp                 333
@@ -806,7 +806,7 @@ species 24  # 24 Bird DigiEgg
 species 25  # 25 Bug DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             bug
+    family             insect
     unk_04             0x0120
     hp                 316
     mp                 336
@@ -870,7 +870,7 @@ species 26  # 26 Grass DigiEgg
 species 27  # 27 Dragon Egg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 425
     mp                 451
@@ -934,7 +934,7 @@ species 28  # 28 Nature Egg
 species 29  # 29 Busters Egg
     unk_00             0x0000
     stage              digiegg
-    family             seraph
+    family             angel
     unk_04             0x0120
     hp                 395
     mp                 505
@@ -998,7 +998,7 @@ species 30  # 30 Nightmare Egg
 species 31  # 31 Deep Egg
     unk_00             0x0000
     stage              digiegg
-    family             aquatic
+    family             water
     unk_04             0x0120
     hp                 472
     mp                 471
@@ -1094,7 +1094,7 @@ species 33  # 33 Wind Egg
 species 34  # 34 Bug Egg
     unk_00             0x0000
     stage              digiegg
-    family             bug
+    family             insect
     unk_04             0x0120
     hp                 436
     mp                 474
@@ -1158,7 +1158,7 @@ species 35  # 35 Jungle Egg
 species 36  # 36 High-Dragon Egg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 555
     mp                 620
@@ -1190,7 +1190,7 @@ species 36  # 36 High-Dragon Egg
 species 37  # 37 Royal Egg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 440
     mp                 440
@@ -1222,7 +1222,7 @@ species 37  # 37 Royal Egg
 species 38  # 38 Paladin Egg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 400
     mp                 500
@@ -1254,7 +1254,7 @@ species 38  # 38 Paladin Egg
 species 39  # 39 Kaiser Egg
     unk_00             0x0000
     stage              digiegg
-    family             mythical_beast
+    family             mythical
     unk_04             0x0120
     hp                 313
     mp                 333
@@ -1350,7 +1350,7 @@ species 41  # 41 Sun-Moon Egg
 species 42  # 42 Prayer DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             seraph
+    family             angel
     unk_04             0x0120
     hp                 480
     mp                 480
@@ -1382,7 +1382,7 @@ species 42  # 42 Prayer DigiEgg
 species 43  # 43 Spirit DigiEgg
     unk_00             0x0000
     stage              digiegg
-    family             seraph
+    family             angel
     unk_04             0x0120
     hp                 550
     mp                 636
@@ -1510,7 +1510,7 @@ species 46  # 46 Mummymon Egg
 species 47  # 47 Aqua Egg
     unk_00             0x0000
     stage              digiegg
-    family             aquatic
+    family             water
     unk_04             0x0120
     hp                 388
     mp                 477
@@ -1670,7 +1670,7 @@ species 51  # 51 Chrono Egg
 species 52  # 52 Beetle Egg
     unk_00             0x0000
     stage              digiegg
-    family             bug
+    family             insect
     unk_04             0x0120
     hp                 488
     mp                 508
@@ -1766,7 +1766,7 @@ species 54  # 54 Chicchimon
 species 55  # 55 Koromon
     unk_00             0x0002
     stage              in_training
-    family             mythical_beast
+    family             mythical
     unk_04             0x011F
     hp                 111
     mp                 91
@@ -1830,7 +1830,7 @@ species 56  # 56 Tsunomon
 species 57  # 57 Poyomon
     unk_00             0x0004
     stage              in_training
-    family             aquatic
+    family             water
     unk_04             0x011F
     hp                 113
     mp                 103
@@ -1862,7 +1862,7 @@ species 57  # 57 Poyomon
 species 58  # 58 Tokomon
     unk_00             0x0005
     stage              in_training
-    family             seraph
+    family             angel
     unk_04             0x011F
     hp                 90
     mp                 99
@@ -2022,7 +2022,7 @@ species 62  # 62 Kuramon
 species 63  # 63 Puttimon
     unk_00             0x000A
     stage              in_training
-    family             seraph
+    family             angel
     unk_04             0x011F
     hp                 95
     mp                 97
@@ -2054,7 +2054,7 @@ species 63  # 63 Puttimon
 species 64  # 64 Chibomon
     unk_00             0x000B
     stage              in_training
-    family             mythical_beast
+    family             mythical
     unk_04             0x011F
     hp                 100
     mp                 92
@@ -2086,7 +2086,7 @@ species 64  # 64 Chibomon
 species 65  # 65 Dorimon
     unk_00             0x000C
     stage              in_training
-    family             mythical_beast
+    family             mythical
     unk_04             0x011F
     hp                 108
     mp                 90
@@ -2118,7 +2118,7 @@ species 65  # 65 Dorimon
 species 66  # 66 Calumon
     unk_00             0x000D
     stage              in_training
-    family             seraph
+    family             angel
     unk_04             0x0102
     hp                 555
     mp                 777
@@ -2150,7 +2150,7 @@ species 66  # 66 Calumon
 species 67  # 67 Gigimon
     unk_00             0x000E
     stage              in_training
-    family             mythical_beast
+    family             mythical
     unk_04             0x011F
     hp                 106
     mp                 91
@@ -2246,7 +2246,7 @@ species 69  # 69 Tsumemon
 species 70  # 70 Minomon
     unk_00             0x0011
     stage              in_training
-    family             bug
+    family             insect
     unk_04             0x011F
     hp                 114
     mp                 109
@@ -2342,7 +2342,7 @@ species 72  # 72 Budmon
 species 73  # 73 Botamon
     unk_00             0x0014
     stage              in_training
-    family             mythical_beast
+    family             mythical
     unk_04             0x011F
     hp                 115
     mp                 104
@@ -2438,7 +2438,7 @@ species 75  # 75 Moonmon
 species 76  # 76 Monodramon
     unk_00             0x0017
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 128
     mp                 133
@@ -2470,7 +2470,7 @@ species 76  # 76 Monodramon
 species 77  # 77 Agumon
     unk_00             0x0018
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 135
     mp                 130
@@ -2502,7 +2502,7 @@ species 77  # 77 Agumon
 species 78  # 78 Veemon
     unk_00             0x0019
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 134
     mp                 128
@@ -2534,7 +2534,7 @@ species 78  # 78 Veemon
 species 79  # 79 Guilmon
     unk_00             0x001A
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 144
     mp                 127
@@ -2566,7 +2566,7 @@ species 79  # 79 Guilmon
 species 80  # 80 Dorumon
     unk_00             0x001B
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x010C
     hp                 131
     mp                 131
@@ -2598,7 +2598,7 @@ species 80  # 80 Dorumon
 species 81  # 81 Betamon
     unk_00             0x001C
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 140
     mp                 153
@@ -2662,7 +2662,7 @@ species 82  # 82 Gabumon
 species 83  # 83 Patamon
     unk_00             0x001E
     stage              rookie
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 121
     mp                 148
@@ -2758,7 +2758,7 @@ species 85  # 85 Palmon
 species 86  # 86 Tentomon
     unk_00             0x0021
     stage              rookie
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 153
     mp                 146
@@ -2950,7 +2950,7 @@ species 91  # 91 Hagurumon
 species 92  # 92 Salamon
     unk_00             0x0027
     stage              rookie
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 127
     mp                 148
@@ -2982,7 +2982,7 @@ species 92  # 92 Salamon
 species 93  # 93 Wormmon
     unk_00             0x0028
     stage              rookie
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 150
     mp                 156
@@ -3302,7 +3302,7 @@ species 102  # 102 Goburimon
 species 103  # 103 Shakomon
     unk_00             0x0032
     stage              rookie
-    family             aquatic
+    family             water
     unk_04             0x0104
     hp                 141
     mp                 143
@@ -3334,7 +3334,7 @@ species 103  # 103 Shakomon
 species 104  # 104 BlackAgumon
     unk_00             0x0033
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 132
     mp                 128
@@ -3494,7 +3494,7 @@ species 108  # 108 DotFalcomon
 species 109  # 109 Kudamon
     unk_00             0x0038
     stage              rookie
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 126
     mp                 140
@@ -3526,7 +3526,7 @@ species 109  # 109 Kudamon
 species 110  # 110 Kamemon
     unk_00             0x0039
     stage              rookie
-    family             aquatic
+    family             water
     unk_04             0x011D
     hp                 149
     mp                 138
@@ -3590,7 +3590,7 @@ species 111  # 111 Dracumon
 species 112  # 112 DotAgumon
     unk_00             0x003B
     stage              rookie
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 133
     mp                 133
@@ -3622,7 +3622,7 @@ species 112  # 112 DotAgumon
 species 113  # 113 Kokuwamon
     unk_00             0x003C
     stage              rookie
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 139
     mp                 148
@@ -3750,7 +3750,7 @@ species 116  # 116 Hyokomon
 species 117  # 117 Greymon
     unk_00             0x0040
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 210
     mp                 205
@@ -3782,7 +3782,7 @@ species 117  # 117 Greymon
 species 118  # 118 Tyranomon
     unk_00             0x0041
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 230
     mp                 235
@@ -3846,7 +3846,7 @@ species 119  # 119 Devimon
 species 120  # 120 Airdramon
     unk_00             0x0043
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 190
     mp                 225
@@ -3878,7 +3878,7 @@ species 120  # 120 Airdramon
 species 121  # 121 Seadramon
     unk_00             0x0044
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 256
     mp                 229
@@ -3910,7 +3910,7 @@ species 121  # 121 Seadramon
 species 122  # 122 Numemon
     unk_00             0x0045
     stage              champion
-    family             aquatic
+    family             water
     unk_04             0x011E
     hp                 237
     mp                 250
@@ -3942,7 +3942,7 @@ species 122  # 122 Numemon
 species 123  # 123 Kabuterimon
     unk_00             0x0046
     stage              champion
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 195
     mp                 212
@@ -4006,7 +4006,7 @@ species 124  # 124 Garurumon
 species 125  # 125 Angemon
     unk_00             0x0048
     stage              champion
-    family             seraph
+    family             angel
     unk_04             0x0102
     hp                 185
     mp                 232
@@ -4166,7 +4166,7 @@ species 129  # 129 Leomon
 species 130  # 130 Kuwagamon
     unk_00             0x004D
     stage              champion
-    family             bug
+    family             insect
     unk_04             0x011E
     hp                 188
     mp                 218
@@ -4198,7 +4198,7 @@ species 130  # 130 Kuwagamon
 species 131  # 131 Gatomon
     unk_00             0x004E
     stage              champion
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 208
     mp                 218
@@ -4326,7 +4326,7 @@ species 134  # 134 Guardromon
 species 135  # 135 ExVeemon
     unk_00             0x0052
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 217
     mp                 208
@@ -4358,7 +4358,7 @@ species 135  # 135 ExVeemon
 species 136  # 136 Stingmon
     unk_00             0x0053
     stage              champion
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 192
     mp                 214
@@ -4422,7 +4422,7 @@ species 137  # 137 Birdramon
 species 138  # 138 Ankylomon
     unk_00             0x0055
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x010C
     hp                 260
     mp                 226
@@ -4486,7 +4486,7 @@ species 139  # 139 Gargomon
 species 140  # 140 Growlmon
     unk_00             0x0057
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 217
     mp                 203
@@ -4646,7 +4646,7 @@ species 144  # 144 Hookmon
 species 145  # 145 Dorugamon
     unk_00             0x005C
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x010C
     hp                 253
     mp                 220
@@ -4678,7 +4678,7 @@ species 145  # 145 Dorugamon
 species 146  # 146 Raptordramon
     unk_00             0x005D
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 203
     mp                 202
@@ -4774,7 +4774,7 @@ species 148  # 148 BomberNanimon
 species 149  # 149 DarkTyranomon
     unk_00             0x0060
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 225
     mp                 211
@@ -4838,7 +4838,7 @@ species 150  # 150 Ikkakumon
 species 151  # 151 GeoGreymon
     unk_00             0x0062
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 210
     mp                 204
@@ -4902,7 +4902,7 @@ species 152  # 152 Gaogamon
 species 153  # 153 Reppamon
     unk_00             0x0064
     stage              champion
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 191
     mp                 222
@@ -4966,7 +4966,7 @@ species 154  # 154 Sunflowmon
 species 155  # 155 Gawappamon
     unk_00             0x0066
     stage              champion
-    family             aquatic
+    family             water
     unk_04             0x011D
     hp                 247
     mp                 235
@@ -5094,7 +5094,7 @@ species 158  # 158 Wendigomon
 species 159  # 159 Ebidramon
     unk_00             0x006A
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 204
     mp                 206
@@ -5126,7 +5126,7 @@ species 159  # 159 Ebidramon
 species 160  # 160 Octomon
     unk_00             0x006B
     stage              champion
-    family             aquatic
+    family             water
     unk_04             0x0104
     hp                 252
     mp                 227
@@ -5158,7 +5158,7 @@ species 160  # 160 Octomon
 species 161  # 161 Coelamon
     unk_00             0x006C
     stage              champion
-    family             aquatic
+    family             water
     unk_04             0x0104
     hp                 224
     mp                 228
@@ -5414,7 +5414,7 @@ species 168  # 168 Devidramon
 species 169  # 169 Dokugumon
     unk_00             0x0074
     stage              champion
-    family             bug
+    family             insect
     unk_04             0x011E
     hp                 193
     mp                 236
@@ -5446,7 +5446,7 @@ species 169  # 169 Dokugumon
 species 170  # 170 Veedramon
     unk_00             0x0075
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 215
     mp                 208
@@ -5574,7 +5574,7 @@ species 173  # 173 Lekismon
 species 174  # 174 Strikedramon
     unk_00             0x0079
     stage              champion
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 209
     mp                 209
@@ -5670,7 +5670,7 @@ species 176  # 176 Volcamon
 species 177  # 177 MetalGreymon
     unk_00             0x007C
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 316
     mp                 314
@@ -5702,7 +5702,7 @@ species 177  # 177 MetalGreymon
 species 178  # 178 Monzaemon
     unk_00             0x007D
     stage              ultimate
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 399
     mp                 353
@@ -5734,7 +5734,7 @@ species 178  # 178 Monzaemon
 species 179  # 179 SkullGreymon
     unk_00             0x007E
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 319
     mp                 301
@@ -5830,7 +5830,7 @@ species 181  # 181 Andromon
 species 182  # 182 Megadramon
     unk_00             0x0081
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 298
     mp                 324
@@ -5862,7 +5862,7 @@ species 182  # 182 Megadramon
 species 183  # 183 Piximon
     unk_00             0x0082
     stage              ultimate
-    family             seraph
+    family             angel
     unk_04             0x0102
     hp                 342
     mp                 397
@@ -5926,7 +5926,7 @@ species 184  # 184 Digitamamon
 species 185  # 185 Okuwamon
     unk_00             0x0084
     stage              ultimate
-    family             bug
+    family             insect
     unk_04             0x011E
     hp                 302
     mp                 294
@@ -5958,7 +5958,7 @@ species 185  # 185 Okuwamon
 species 186  # 186 Angewomon
     unk_00             0x0085
     stage              ultimate
-    family             seraph
+    family             angel
     unk_04             0x0102
     hp                 305
     mp                 322
@@ -5990,7 +5990,7 @@ species 186  # 186 Angewomon
 species 187  # 187 Scorpiomon
     unk_00             0x0086
     stage              ultimate
-    family             aquatic
+    family             water
     unk_04             0x0104
     hp                 390
     mp                 350
@@ -6022,7 +6022,7 @@ species 187  # 187 Scorpiomon
 species 188  # 188 MegaSeadramon
     unk_00             0x0087
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 347
     mp                 341
@@ -6054,7 +6054,7 @@ species 188  # 188 MegaSeadramon
 species 189  # 189 Dragomon
     unk_00             0x0088
     stage              ultimate
-    family             aquatic
+    family             water
     unk_04             0x011E
     hp                 317
     mp                 321
@@ -6310,7 +6310,7 @@ species 196  # 196 Lillymon
 species 197  # 197 MKabuterimonR
     unk_00             0x0090
     stage              ultimate
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 397
     mp                 343
@@ -6342,7 +6342,7 @@ species 197  # 197 MKabuterimonR
 species 198  # 198 Cyberdramon
     unk_00             0x0091
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 307
     mp                 296
@@ -6374,7 +6374,7 @@ species 198  # 198 Cyberdramon
 species 199  # 199 MagnaAngemon
     unk_00             0x0092
     stage              ultimate
-    family             seraph
+    family             angel
     unk_04             0x0102
     hp                 304
     mp                 324
@@ -6406,7 +6406,7 @@ species 199  # 199 MagnaAngemon
 species 200  # 200 Paildramon
     unk_00             0x0093
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 355
     mp                 340
@@ -6438,7 +6438,7 @@ species 200  # 200 Paildramon
 species 201  # 201 DinoBeemon
     unk_00             0x0094
     stage              ultimate
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 281
     mp                 322
@@ -6502,7 +6502,7 @@ species 202  # 202 Antylamon
 species 203  # 203 Arukenimon
     unk_00             0x0096
     stage              ultimate
-    family             bug
+    family             insect
     unk_04             0x011E
     hp                 299
     mp                 326
@@ -6566,7 +6566,7 @@ species 204  # 204 Mummymon
 species 205  # 205 WarGrowlmon
     unk_00             0x0098
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 317
     mp                 310
@@ -6790,7 +6790,7 @@ species 211  # 211 Karatenmon
 species 212  # 212 Dorugreymon
     unk_00             0x009F
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010C
     hp                 320
     mp                 304
@@ -6982,7 +6982,7 @@ species 217  # 217 Mamemon
 species 218  # 218 Gigadramon
     unk_00             0x00A5
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 301
     mp                 301
@@ -7014,7 +7014,7 @@ species 218  # 218 Gigadramon
 species 219  # 219 RizeGreymon
     unk_00             0x00A6
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 314
     mp                 312
@@ -7078,7 +7078,7 @@ species 220  # 220 MachGaogamon
 species 221  # 221 Tyilinmon
     unk_00             0x00A8
     stage              ultimate
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 277
     mp                 340
@@ -7142,7 +7142,7 @@ species 222  # 222 Lilamon
 species 223  # 223 Shadramon
     unk_00             0x00AA
     stage              ultimate
-    family             bug
+    family             insect
     unk_04             0x0119
     hp                 301
     mp                 354
@@ -7270,7 +7270,7 @@ species 226  # 226 Lucemon FM
 species 227  # 227 MameTyranomon
     unk_00             0x00AE
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 319
     mp                 298
@@ -7334,7 +7334,7 @@ species 228  # 228 Vademon
 species 229  # 229 METyranomon
     unk_00             0x00B0
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 312
     mp                 305
@@ -7430,7 +7430,7 @@ species 231  # 231 Phantomon
 species 232  # 232 AeroVeedramon
     unk_00             0x00B3
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 316
     mp                 299
@@ -7526,7 +7526,7 @@ species 234  # 234 Knightmon
 species 235  # 235 Brachiomon
     unk_00             0x00B6
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 400
     mp                 362
@@ -7590,7 +7590,7 @@ species 236  # 236 Lynxmon
 species 237  # 237 Shawjamon
     unk_00             0x00B8
     stage              ultimate
-    family             aquatic
+    family             water
     unk_04             0x011E
     hp                 296
     mp                 376
@@ -7718,7 +7718,7 @@ species 240  # 240 Crescemon
 species 241  # 241 Magnamon
     unk_00             0x00BC
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 335
     mp                 342
@@ -7878,7 +7878,7 @@ species 245  # 245 Argomon UT
 species 246  # 246 Shakkoumon
     unk_00             0x00C1
     stage              ultimate
-    family             seraph
+    family             angel
     unk_04             0x011D
     hp                 361
     mp                 345
@@ -7910,7 +7910,7 @@ species 246  # 246 Shakkoumon
 species 247  # 247 WaruSeadramon
     unk_00             0x00C2
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 343
     mp                 393
@@ -7974,7 +7974,7 @@ species 248  # 248 SkBaluchimon
 species 249  # 249 Grademon
     unk_00             0x00C4
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 306
     mp                 297
@@ -8006,7 +8006,7 @@ species 249  # 249 Grademon
 species 250  # 250 MTyrannomon
     unk_00             0x00C5
     stage              ultimate
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 350
     mp                 399
@@ -8070,7 +8070,7 @@ species 251  # 251 Wisemon
 species 252  # 252 Mermaidmon
     unk_00             0x00C7
     stage              ultimate
-    family             aquatic
+    family             water
     unk_04             0x0104
     hp                 300
     mp                 313
@@ -8134,7 +8134,7 @@ species 253  # 253 Butenmon
 species 254  # 254 HKabuterimon
     unk_00             0x00C9
     stage              mega
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 391
     mp                 466
@@ -8198,7 +8198,7 @@ species 255  # 255 SaberLeomon
 species 256  # 256 MarinAngemon
     unk_00             0x00CB
     stage              mega
-    family             aquatic
+    family             water
     unk_04             0x011B
     hp                 471
     mp                 555
@@ -8230,7 +8230,7 @@ species 256  # 256 MarinAngemon
 species 257  # 257 GigaSeadramon
     unk_00             0x00CC
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 431
     mp                 448
@@ -8422,7 +8422,7 @@ species 262  # 262 Rosemon
 species 263  # 263 WarGreymon
     unk_00             0x00D2
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 424
     mp                 436
@@ -8550,7 +8550,7 @@ species 266  # 266 VNMyotismon
 species 267  # 267 IPDramonDM
     unk_00             0x00D6
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 440
     mp                 460
@@ -8614,7 +8614,7 @@ species 268  # 268 Ghoulmon
 species 269  # 269 Seraphimon
     unk_00             0x00D8
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x0102
     hp                 465
     mp                 505
@@ -8710,7 +8710,7 @@ species 271  # 271 Devitamamon
 species 272  # 272 Cherubimon(G)
     unk_00             0x00DB
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 475
     mp                 507
@@ -8774,7 +8774,7 @@ species 273  # 273 Cherubimon(E)
 species 274  # 274 Gallantmon
     unk_00             0x00DD
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 423
     mp                 431
@@ -8902,7 +8902,7 @@ species 277  # 277 Diaboromon
 species 278  # 278 Neptunemon
     unk_00             0x00E1
     stage              mega
-    family             aquatic
+    family             water
     unk_04             0x0104
     hp                 474
     mp                 497
@@ -8934,7 +8934,7 @@ species 278  # 278 Neptunemon
 species 279  # 279 Pukumon
     unk_00             0x00E2
     stage              mega
-    family             aquatic
+    family             water
     unk_04             0x011D
     hp                 482
     mp                 485
@@ -8966,7 +8966,7 @@ species 279  # 279 Pukumon
 species 280  # 280 Plesiomon
     unk_00             0x00E3
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 482
     mp                 552
@@ -9062,7 +9062,7 @@ species 282  # 282 PrinceMamemon
 species 283  # 283 Ophanimon
     unk_00             0x00E6
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x0102
     hp                 373
     mp                 482
@@ -9126,7 +9126,7 @@ species 284  # 284 Zanbamon
 species 285  # 285 Jijimon
     unk_00             0x00E8
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x0112
     hp                 532
     mp                 510
@@ -9158,7 +9158,7 @@ species 285  # 285 Jijimon
 species 286  # 286 Babamon
     unk_00             0x00E9
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x0112
     hp                 468
     mp                 520
@@ -9190,7 +9190,7 @@ species 286  # 286 Babamon
 species 287  # 287 Anubismon
     unk_00             0x00EA
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 477
     mp                 561
@@ -9222,7 +9222,7 @@ species 287  # 287 Anubismon
 species 288  # 288 Parasimon
     unk_00             0x00EB
     stage              mega
-    family             bug
+    family             insect
     unk_04             0x011E
     hp                 409
     mp                 455
@@ -9254,7 +9254,7 @@ species 288  # 288 Parasimon
 species 289  # 289 SlashAngemon
     unk_00             0x00EC
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x011D
     hp                 412
     mp                 431
@@ -9318,7 +9318,7 @@ species 290  # 290 Eaglemon
 species 291  # 291 Dorugoramon
     unk_00             0x00EE
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010C
     hp                 427
     mp                 436
@@ -9414,7 +9414,7 @@ species 293  # 293 BanchoLeomon
 species 294  # 294 Darkdramon
     unk_00             0x00F1
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 411
     mp                 443
@@ -9478,7 +9478,7 @@ species 295  # 295 Ebemon
 species 296  # 296 Goldramon
     unk_00             0x00F3
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010E
     hp                 422
     mp                 438
@@ -9510,7 +9510,7 @@ species 296  # 296 Goldramon
 species 297  # 297 MESeadramon
     unk_00             0x00F4
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 382
     mp                 471
@@ -9638,7 +9638,7 @@ species 300  # 300 Vikemon
 species 301  # 301 BWarGreymon
     unk_00             0x00F8
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 477
     mp                 447
@@ -9670,7 +9670,7 @@ species 301  # 301 BWarGreymon
 species 302  # 302 GKuwagamon
     unk_00             0x00F9
     stage              mega
-    family             bug
+    family             insect
     unk_04             0x011E
     hp                 415
     mp                 432
@@ -9734,7 +9734,7 @@ species 303  # 303 Pharaohmon
 species 304  # 304 Alphamon
     unk_00             0x00FB
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 388
     mp                 478
@@ -9766,7 +9766,7 @@ species 304  # 304 Alphamon
 species 305  # 305 Magnadramon
     unk_00             0x00FC
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010E
     hp                 381
     mp                 538
@@ -9830,7 +9830,7 @@ species 306  # 306 Millenniumon
 species 307  # 307 Megidramon
     unk_00             0x00FE
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 423
     mp                 413
@@ -9862,7 +9862,7 @@ species 307  # 307 Megidramon
 species 308  # 308 Kentaurosmon
     unk_00             0x00FF
     stage              mega
-    family             seraph
+    family             angel
     unk_04             0x0111
     hp                 383
     mp                 483
@@ -9894,7 +9894,7 @@ species 308  # 308 Kentaurosmon
 species 309  # 309 SNGreymon
     unk_00             0x0100
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 472
     mp                 445
@@ -9958,7 +9958,7 @@ species 310  # 310 MRGaogamon
 species 311  # 311 JumboGamemon
     unk_00             0x0102
     stage              mega
-    family             aquatic
+    family             water
     unk_04             0x011D
     hp                 416
     mp                 448
@@ -10182,7 +10182,7 @@ species 317  # 317 Lotosmon
 species 318  # 318 DSGreymon
     unk_00             0x0109
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 414
     mp                 434
@@ -10342,7 +10342,7 @@ species 322  # 322 Leopardmon
 species 323  # 323 Spinomon
     unk_00             0x010E
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 477
     mp                 511
@@ -10406,7 +10406,7 @@ species 324  # 324 Merukimon
 species 325  # 325 Gaiomon
     unk_00             0x0110
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 419
     mp                 432
@@ -10566,7 +10566,7 @@ species 329  # 329 AMTheriumon
 species 330  # 330 AGreymon
     unk_00             0x0115
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x0100
     hp                 425
     mp                 434
@@ -10598,7 +10598,7 @@ species 330  # 330 AGreymon
 species 331  # 331 AMermaidmon
     unk_00             0x0116
     stage              mega
-    family             aquatic
+    family             water
     unk_04             0x0104
     hp                 374
     mp                 481
@@ -10726,7 +10726,7 @@ species 334  # 334 ATroiamon
 species 335  # 335 ABeatmon
     unk_00             0x011A
     stage              mega
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 388
     mp                 466
@@ -10790,7 +10790,7 @@ species 336  # 336 AVolcamon
 species 337  # 337 UFVeedramon
     unk_00             0x011C
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 375
     mp                 477
@@ -10886,7 +10886,7 @@ species 339  # 339 Barbamon
 species 340  # 340 TGVespamon
     unk_00             0x011F
     stage              mega
-    family             bug
+    family             insect
     unk_04             0x0107
     hp                 446
     mp                 488
@@ -10918,7 +10918,7 @@ species 340  # 340 TGVespamon
 species 341  # 341 Dynasmon
     unk_00             0x0120
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x0109
     hp                 413
     mp                 437
@@ -10982,7 +10982,7 @@ species 342  # 342 Crusadermon
 species 343  # 343 Examon
     unk_00             0x0122
     stage              mega
-    family             mythical_beast
+    family             mythical
     unk_04             0x010E
     hp                 500
     mp                 500
@@ -11014,7 +11014,7 @@ species 343  # 343 Examon
 species 344  # 344 Omnimon
     unk_00             0x0123
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 525
     mp                 655
@@ -11046,7 +11046,7 @@ species 344  # 344 Omnimon
 species 345  # 345 IPDramon FM
     unk_00             0x0124
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 544
     mp                 691
@@ -11078,7 +11078,7 @@ species 345  # 345 IPDramon FM
 species 346  # 346 IPDramon PM
     unk_00             0x0125
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 673
     mp                 723
@@ -11110,7 +11110,7 @@ species 346  # 346 IPDramon PM
 species 347  # 347 Gallantmon CM
     unk_00             0x0126
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 560
     mp                 612
@@ -11270,7 +11270,7 @@ species 351  # 351 ZdMilleniummon
 species 352  # 352 CGallantmon
     unk_00             0x012B
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 655
     mp                 690
@@ -11302,7 +11302,7 @@ species 352  # 352 CGallantmon
 species 353  # 353 Susanoomon
     unk_00             0x012C
     stage              special
-    family             seraph
+    family             angel
     unk_04             0x0112
     hp                 555
     mp                 625
@@ -11398,7 +11398,7 @@ species 355  # 355 Varodurumon
 species 356  # 356 SGreymon BM
     unk_00             0x012F
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 546
     mp                 636
@@ -11430,7 +11430,7 @@ species 356  # 356 SGreymon BM
 species 357  # 357 SGreymon RM
     unk_00             0x0130
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010B
     hp                 615
     mp                 602
@@ -11590,7 +11590,7 @@ species 361  # 361 Rosemon BM
 species 362  # 362 Chaosmon
     unk_00             0x0135
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010D
     hp                 484
     mp                 644
@@ -11622,7 +11622,7 @@ species 362  # 362 Chaosmon
 species 363  # 363 Azulongmon
     unk_00             0x0136
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010E
     hp                 670
     mp                 694
@@ -11718,7 +11718,7 @@ species 365  # 365 Zhuqiaomon
 species 366  # 366 Ebonwumon
     unk_00             0x0139
     stage              special
-    family             aquatic
+    family             water
     unk_04             0x011B
     hp                 677
     mp                 777
@@ -11750,7 +11750,7 @@ species 366  # 366 Ebonwumon
 species 367  # 367 Aegisdramon
     unk_00             0x013A
     stage              special
-    family             mythical_beast
+    family             mythical
     unk_04             0x010A
     hp                 553
     mp                 629
@@ -11910,7 +11910,7 @@ species 371  # 371 EXEraser β
 species 372  # 372 EXEraser γ
     unk_00             0xFFFF
     stage              mega
-    family             aquatic
+    family             water
     unk_04             0x011E
     hp                 333
     mp                 333
@@ -11974,7 +11974,7 @@ species 373  # 373 EXEraser Ω
 species 374  # 374 GiantNumemon
     unk_00             0xFFFF
     stage              champion
-    family             aquatic
+    family             water
     unk_04             0x011E
     hp                 222
     mp                 222
