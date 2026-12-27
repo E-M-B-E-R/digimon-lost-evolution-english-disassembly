@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Export sprites and plate pictures to PNG, and put edited PNGs into the ROM (formats: docs/graphics.md).
+"""Export sprites, plates, backgrounds and maps to PNG, and put edited PNGs into the ROM (formats: docs/graphics.md).
 
     graphics.py export [extracted] [outdir] [--png kind number ...]   (`make graphics`: everything)
     graphics.py area <kind> <number> <out.png>   the drawable area of a picture, in white
 
-Kinds: sprites, plates.  The build applies graphics/<kind>/NNNN*.png (pixels) and NNNN*.pal (colours).
+Kinds: sprites, plates, backgrounds, maps.  The build applies graphics/<kind>/NNNN*.png (pixels) and NNNN*.pal (colours).
 Only pixels and colours that differ from the original are written.
 """
 import math
@@ -18,8 +18,10 @@ import png  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER = os.path.join(ROOT, "graphics")
-KINDS = {"sprites": 3025, "plates": 749}
+KINDS = {"sprites": 3025, "plates": 749, "backgrounds": 241, "maps": 349}
 BITMAP_TABLE = 0x0211D160       # s16 per sprite: its entry in SPR_NCBR, a second copy of the tiles, or -1
+BACKGROUND_TABLE = 0x02151BF4   # 3 u32 per background: screen, tiles, palette
+MAP_TABLE, MAPS = 0x02121F68, 262   # 8 s16 per map: screen, tiles, palette of the ground, the same of the upper layer, 2 unknown
 TILE_UNIT = 128                 # bytes per step of a piece's tile number
 SIZES = (((8, 8), (16, 16), (32, 32), (64, 64)), ((16, 8), (32, 8), (32, 16), (64, 32)),
          ((8, 16), (8, 32), (16, 32), (32, 64)))
@@ -74,6 +76,29 @@ class Picture:
                      and colour 0 of every group is transparent
     """
 
+    def read_palette(self, pak, i, d, used, bank=0):
+        s = sections(d)
+        o = s[b"TTLP"] + 8
+        size, off = struct.unpack_from("<II", d, o + 8)
+        at, slots = o + off, None
+        if b"PMCP" in s:                # which palette slots the stored groups go to
+            q = s[b"PMCP"] + 8
+            count, start = struct.unpack_from("<H", d, q)[0], struct.unpack_from("<I", d, q + 4)[0]
+            slots = struct.unpack_from("<%dH" % count, d, q + start)
+        if self.bpp == 8:
+            self.group = 256
+            self.where = [at + 512 * bank + 2 * i for i in range(256)]
+        else:
+            self.group = 16
+            place = {slot: at + 32 * k for k, slot in enumerate(slots or range(size // 32))}
+            top = max([*used, *place]) + 1
+            self.where = [place[i >> 4] + 2 * (i & 15) if i >> 4 in place else None for i in range(16 * top)]
+        self.palette = [0 if w is None else struct.unpack_from("<H", d, w)[0] for w in self.where]
+        self.palette_file = pak, i
+
+    def solve(self, palette, img):
+        return solve(self, palette, img)
+
 
 class Plate(Picture):
     kind, cells, columns = "plates", 1, 1
@@ -92,7 +117,7 @@ class Plate(Picture):
         self.palette = list(struct.unpack_from("<%dH" % count, d, at))
         self.where = [at + 2 * i for i in range(count)]
         self.group = count
-        self.files = {"palette": ("P2D_DATA", n)}
+        self.palette_file = "P2D_DATA", n
         self.n = n
 
     def covers(self, x, y):
@@ -119,7 +144,7 @@ class Sprite(Picture):
         self.bpp, o, size = tile_data(tiles)
         self.raw = bytes(tiles[o:o + size])
         self._cells(get("SPR_NCER", n))
-        self._palette(get("SPR_NCLR", n))
+        self.read_palette("SPR_NCLR", n, get("SPR_NCLR", n), {p[7] for c in self.pieces for p in c}, self.bank)
         if self.bpp == 4:
             px = bytearray(2 * size)
             px[::2], px[1::2] = self.raw.translate(LOW), self.raw.translate(HIGH)
@@ -163,26 +188,6 @@ class Sprite(Picture):
                     self.bank, slot = slot, 0
                 cell.append((x, y, w, h, fx, fy, start, slot))
             self.pieces.append(cell)
-
-    def _palette(self, d):
-        s = sections(d)
-        o = s[b"TTLP"] + 8
-        size, off = struct.unpack_from("<II", d, o + 8)
-        at, slots = o + off, None
-        if b"PMCP" in s:                # which palette slots the stored groups go to
-            q = s[b"PMCP"] + 8
-            slots = struct.unpack_from("<%dH" % struct.unpack_from("<H", d, q)[0], d, q + struct.unpack_from("<I", d, q + 4)[0])
-        if self.bpp == 8:
-            self.group = 256
-            self.where = [at + 512 * self.bank + 2 * i for i in range(256)]
-        else:
-            self.group = 16
-            slots = slots or range(size // 32)
-            place = {slot: at + 32 * k for k, slot in enumerate(slots)}
-            top = max([p[7] for c in self.pieces for p in c] + list(place)) + 1
-            self.where = [place[i >> 4] + 2 * (i & 15) if i >> 4 in place else None for i in range(16 * top)]
-        self.palette = [0 if w is None else struct.unpack_from("<H", d, w)[0] for w in self.where]
-        self.files = {"palette": ("SPR_NCLR", self.n)}
 
     def corner(self, cell):
         return cell % self.columns * self.cw + self.origin[0], cell // self.columns * self.ch + self.origin[1]
@@ -260,17 +265,203 @@ class Sprite(Picture):
         return self._draw(bytes(px))
 
 
-CLASSES = {"sprites": Sprite, "plates": Plate}
+class Tables:
+    """Which files make each background and map."""
+
+    def __init__(self, arm9):
+        self.backgrounds = [struct.unpack_from("<3I", arm9, BACKGROUND_TABLE - 0x02000000 + 12 * i)
+                            for i in range(KINDS["backgrounds"])]
+        self.maps, self.used_by = [()] * KINDS["maps"], {}
+        for m in range(MAPS):
+            row = struct.unpack_from("<6h", arm9, MAP_TABLE - 0x02000000 + 16 * m)
+            for layer, files in (("ground", row[:3]), ("upper", row[3:])):
+                if files[0] >= 0:
+                    self.maps[files[0]] = self.maps[files[0]] or files
+                    self.used_by.setdefault(files[0], []).append((m, layer))
+
+    def files(self, kind, n):
+        return getattr(self, kind)[n]
+
+    def sharing(self, kind, part, i):
+        """Pictures whose screen, tiles or palette (part 0, 1, 2) is file i."""
+        return [n for n, f in enumerate(getattr(self, kind)) if f[part] == i]
+
+
+def flips(tile):
+    """{(flip x, flip y): the 64 pixels turned that way}"""
+    rows = [tile[i:i + 8] for i in range(0, 64, 8)]
+    return {(x, y): b"".join(row[::-1] if x else row for row in (rows[::-1] if y else rows))
+            for x in (0, 1) for y in (0, 1)}
+
+
+def split_tiles(data, bpp):
+    if bpp == 4:
+        px = bytearray(2 * len(data))
+        px[::2], px[1::2] = data.translate(LOW), data.translate(HIGH)
+        data = bytes(px)
+    return [data[i:i + 64] for i in range(0, len(data) - 63, 64)]
+
+
+class Screen(Picture):
+    """A background or one layer of a map: a grid of 8x8 blocks, each showing a tile, maybe flipped, in one colour group."""
+    cells = columns = 1
+
+    def __init__(self, kind, get, n, tables):
+        self.kind, self.n, self.tables = kind, n, tables
+        self.paks = ("BG_%s" if kind == "backgrounds" else "MAP_%s")
+        screen, self.tiles_file, pal = tables.files(kind, n)
+        d = get(self.paks % "NSCR", screen)
+        self.w, self.h, self.entries = self.read_entries(d)
+        self.cw, self.ch = self.w, self.h
+        # wide or tall screens are stored in blocks of 256x256, except in the third format
+        block = (self.w, self.h) if struct.unpack_from("<H", d, sections(d)[b"NRCS"] + 14)[0] == 2 else (256, 256)
+        self.spots = [(bx + x, by + y) for by in range(0, self.h, block[1]) for bx in range(0, self.w, block[0])
+                      for y in range(0, min(block[1], self.h - by), 8) for x in range(0, min(block[0], self.w - bx), 8)]
+        t = get(self.paks % "NCGR", self.tiles_file)
+        self.bpp, o, size = tile_data(t)
+        self.tiles = split_tiles(bytes(t[o:o + size]), self.bpp)
+        self.read_palette(self.paks % "NCLR", pal, get(self.paks % "NCLR", pal), {e >> 12 for e in self.entries})
+        self.sheet = bytearray(self.w * self.h)
+        for e, (x, y) in zip(self.entries, self.spots):
+            block = self.shown(e)
+            for r in range(8):
+                p = (y + r) * self.w + x
+                self.sheet[p:p + 8] = block[8 * r:8 * r + 8]
+
+    @staticmethod
+    def read_entries(d):
+        o = sections(d)[b"NRCS"] + 8
+        w, h = struct.unpack_from("<HH", d, o)
+        return w, h, list(struct.unpack_from("<%dH" % (w * h // 64), d, o + 12))
+
+    def shown(self, e):
+        """The 64 palette numbers of a grid entry."""
+        if e & 1023 >= len(self.tiles):
+            return bytes(64)
+        tile = self.tiles[e & 1023]
+        if e & 0xC00:
+            tile = flips(tile)[e >> 10 & 1, e >> 11 & 1]
+        base = e >> 12 << 4 if self.bpp == 4 else 0
+        return bytes(v and v + base for v in tile) if base else tile
+
+    def covers(self, x, y):
+        return [(0, base, 0) for base in range(0, len(self.palette), self.group) if self.where[base] is not None]
+
+    def solve(self, palette, img):
+        """({grid position: (colour group, 64 pixels)}, notes): the edited blocks."""
+        have, want = codes(self, palette), wanted_codes(self, img)
+        numbers = {}        # per group: colour code -> pixel value
+        for base in range(0, len(palette), self.group):
+            if self.where[base] is not None:
+                t = numbers[base >> 4 if self.bpp == 4 else 0] = {CLEAR: 0}
+                for v in range(1, self.group):
+                    t.setdefault(palette[base + v] & 0x7FFF, v)
+        out, bad, mixed = {}, {}, []
+        for k, (x, y) in enumerate(self.spots):
+            at = [i for r in range(8) for i in range((y + r) * self.w + x, (y + r) * self.w + x + 8)]
+            new = [want[i] for i in at]
+            if new == [have[i] for i in at]:
+                continue
+            slot = self.entries[k] >> 12 if self.bpp == 4 else 0
+            need = set(new)
+            fits = [g for g in [slot, *numbers] if g in numbers and need <= numbers[g].keys()]
+            if fits:
+                t = numbers[fits[0]]
+                keep = fits[0] == slot      # pixels that did not change keep their exact number
+                out[k] = fits[0], bytes(self.sheet[i] & (self.group - 1) if keep and have[i] == c else t[c]
+                                        for i, c in zip(at, new))
+                continue
+            unknown = {c for c in need if not any(c in t for t in numbers.values())}
+            for i, c in zip(at, new):
+                if c in unknown:
+                    bad.setdefault(("colour", c), []).append(i)
+            if not unknown:
+                mixed.append(at[0])
+        if bad or mixed:
+            text = [explain(self, palette, kind, c, at) for (kind, c), at in summary(bad)]
+            if mixed:
+                text.append("%d block%s of 8x8 pixels, first at %s, mix colours of different groups of 16: each block can use "
+                            "only one group (a group is 16 lines in a row of the .pal file)" % (
+                                len(mixed), "s" * (len(mixed) != 1), spot(self, mixed[0])))
+            raise GraphicsError("; ".join(text))
+        return out, []
+
+    def store(self, rom_entry, blocks):
+        """Put the blocks into the current screen and tiles, which other edited pictures may have changed already.
+        A tile that something else still shows is never changed: the block gets another tile. Returns notes."""
+        screen = rom_entry(self.paks % "NSCR", self.tables.files(self.kind, self.n)[0])
+        at = sections(screen)[b"NRCS"] + 20
+        data = rom_entry(self.paks % "NCGR", self.tiles_file)
+        _, o, size = tile_data(data)
+        tiles = split_tiles(bytes(data[o:o + size]), self.bpp)
+        fixed, before = {0}, set()      # tiles that must stay as they are; tiles in use before this edit
+        for n in self.tables.sharing(self.kind, 1, self.tiles_file):
+            entries = self.read_entries(rom_entry(self.paks % "NSCR", self.tables.files(self.kind, n)[0]))[2]
+            before.update(e & 1023 for e in entries)
+            fixed.update(e & 1023 for k, e in enumerate(entries) if n != self.n or k not in blocks)
+        new, later, entries = {}, [], self.read_entries(screen)[2]
+        for k, (slot, px) in blocks.items():
+            e = entries[k]
+            t, turn = e & 1023, (e >> 10 & 1, e >> 11 & 1)
+            px = flips(px)[turn]
+            if t < len(tiles) and t not in fixed and new.get(t, px) == px:
+                new[t] = px
+                entries[k] = e if self.bpp == 8 else e & 0xFFF | slot << 12
+            else:
+                later.append((k, slot, flips(px)[turn]))
+        known = {}                      # picture of a tile, in every direction -> (tile, turn)
+        for t in [*sorted(fixed), *new]:
+            if t < len(tiles):
+                for turn, px in flips(new.get(t, tiles[t])).items():
+                    known.setdefault(px, (t, turn))
+        spare = [t for t in range(1, len(tiles)) if t not in fixed and t not in new]
+        spare.sort(key=lambda t: (t not in before, any(tiles[t])))      # freed by the edit, then empty, then leftovers
+        extra, missing = 0, set()
+        for k, slot, px in later:
+            if px not in known:
+                if not spare:
+                    missing.add(min(flips(px).values()))
+                    continue
+                t = spare.pop(0)
+                extra += t not in before
+                new[t] = px
+                for turn, p in flips(px).items():
+                    known.setdefault(p, (t, turn))
+            t, turn = known[px]
+            entries[k] = t | turn[0] << 10 | turn[1] << 11 | (entries[k] & 0xF000 if self.bpp == 8 else slot << 12)
+        if missing:
+            raise GraphicsError("it needs %d more different 8x8 blocks than the %d this picture can hold; repeat or simplify "
+                                "parts of it (docs/graphics.md, Different blocks)" % (len(missing), len(tiles)))
+        for t, px in new.items():
+            q = o + 8 * self.bpp * t
+            data[q:q + 8 * self.bpp] = px if self.bpp == 8 else bytes(a | b << 4 for a, b in zip(px[::2], px[1::2]))
+        struct.pack_into("<%dH" % len(entries), screen, at, *entries)
+        if extra and self.kind == "backgrounds":
+            return ["the edit uses %d tile%s that the original picture leaves unused; check this screen in the game" % (
+                extra, "s" * (extra != 1))]
+        return []
+
+
+def load(kind, get, n, tables):
+    """The original picture n of a kind."""
+    if kind == "sprites":
+        return Sprite(get, n)
+    return Plate(get, n) if kind == "plates" else Screen(kind, get, n, tables)
 
 
 # --- export ------------------------------------------------------------------
 def from_extracted(ex):
-    ext = {"SPR_NCGR": "ncg", "SPR_NCLR": "ncl", "SPR_NCER": "nce", "P2D_DATA": "bin"}
+    ext = {"NCGR": "ncg", "NCLR": "ncl", "NCER": "nce", "NSCR": "nsc", "DATA": "bin"}
 
     def get(pak, i):
-        with open(os.path.join(ex, "pak", pak, "%04d.%s" % (i, ext[pak])), "rb") as fh:
+        with open(os.path.join(ex, "pak", pak, "%04d.%s" % (i, ext[pak[-4:]])), "rb") as fh:
             return fh.read()
     return get
+
+
+def read_arm9(ex):
+    with open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb") as fh:
+        return fh.read()
 
 
 def clear_numbers(pic):
@@ -280,16 +471,33 @@ def clear_numbers(pic):
 def sprite_names(ex):
     """{sprite: "agumon_field"} for the sprites listed in the species table."""
     import species_table as st
-    with open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb") as fh:
-        arm9 = fh.read()
-    out = {}
+    arm9, out = read_arm9(ex), {}
     for r in st.load(ex):
         ids = struct.unpack_from("<6h", arm9, st.TEXT + r["text_rec"] * st.TEXT_SIZE - st.BASE)
-        name = re.sub(r"[^a-z0-9]+", "_", r["name"].lower()).strip("_")
+        name = plain(r["name"])
         for column, what in ((0, "field"), (2, "face"), (3, "battle"), (4, "small"), (5, "plate_outline")):
             if ids[column] >= 0:
                 out.setdefault(ids[column], "%s_%s" % (name, what))
     return out
+
+
+def plain(name):
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
+def map_names(ex, tables):
+    """{screen: "chip_forest_map2061_ground"}: place name and id of the first map that shows it."""
+    import encounters
+    import pak
+    import tables as decoders
+    with open(os.path.join(ex, "data/MSG/MESPAK01.PAK"), "rb") as fh:
+        d = fh.read()
+    places = decoders.decode_msg_page(pak.read_entry(d, pak.entries(d)[3]))
+    records = {}
+    for m in encounters.load(ex)[0]:        # map id, row of the map table, ..., [5] place name (-1 = none)
+        place = encounters.s32(m[5])
+        records.setdefault(m[1], "%smap%d" % (plain(places[place]) + "_" if place >= 0 else "", m[0]))
+    return {screen: "%s_%s" % (records.get(uses[0][0], "unused"), uses[0][1]) for screen, uses in tables.used_by.items()}
 
 
 def write_pal(path, palette):
@@ -300,32 +508,33 @@ def write_pal(path, palette):
 
 def _export_one(job):
     ex, out, kind, n, name = job
-    pic = CLASSES[kind](from_extracted(ex), n)
+    pic = load(kind, from_extracted(ex), n, Tables(read_arm9(ex)))
     stem = "%04d%s" % (n, "_" + name if name else "")
     path = os.path.join(out, kind, stem)
     png.write(path + ".png", pic.w, pic.h, pic.sheet, [rgb(c) for c in pic.palette], clear_numbers(pic))
     write_pal(path + ".pal", pic.palette)
-    return "%s/%s.png\t%d\t%dx%d\t%d\t%d" % (kind, stem, pic.cells, pic.cw, pic.ch, pic.columns, len(pic.palette))
+    line = "%s/%s.png\t%d\t%dx%d\t%d\t%d" % (kind, stem, pic.cells, pic.cw, pic.ch, pic.columns, len(pic.palette))
+    return line + ("\t%d of %d" % (len({e & 1023 for e in pic.entries}), len(pic.tiles)) if isinstance(pic, Screen) else "")
 
 
 def export(ex="extracted", out=None, only=None):
     import multiprocessing
     out = out or os.path.join(ex, "graphics")
-    names, jobs = sprite_names(ex), []
+    names, jobs = {"sprites": sprite_names(ex), "maps": map_names(ex, Tables(read_arm9(ex)))}, []
     for kind, count in KINDS.items():
         os.makedirs(os.path.join(out, kind), exist_ok=True)
-        jobs += [(ex, out, kind, n, names.get(n) if kind == "sprites" else None)
+        jobs += [(ex, out, kind, n, names.get(kind, {}).get(n))
                  for n in (range(count) if only is None else [n for k, n in only if k == kind])]
     with multiprocessing.Pool(max(1, min(8, (os.cpu_count() or 2) - 1))) as pool:
         lines = pool.map(_export_one, jobs, 16)
     if only is None:
         with open(os.path.join(out, "index.txt"), "w", encoding="utf-8") as fh:
-            fh.write("# file\tpictures\tsize of one\tpictures per row\tcolours\n" + "\n".join(lines) + "\n")
+            fh.write("# file\tpictures\tsize of one\tpictures per row\tcolours\t8x8 blocks used\n" + "\n".join(lines) + "\n")
     print("%d pictures -> %s" % (len(lines), out))
 
 
 def area(kind, n, path, ex="extracted"):
-    pic = CLASSES[kind](from_extracted(ex), n)
+    pic = load(kind, from_extracted(ex), n, Tables(read_arm9(ex)))
     png.write(path, pic.w, pic.h, bytes(1 if pic.covers(x, y) else 0 for y in range(pic.h) for x in range(pic.w)),
               [(90, 90, 90), (255, 255, 255)])
 
@@ -474,40 +683,52 @@ def recolored(pic, img):
     return out if out != pic.palette else None
 
 
-def import_picture(pic, png_path=None, pal_path=None):
-    """(new palette or None, writes, notes)."""
-    palette = None
+def palette_edit(pic, png_path=None, pal_path=None):
+    """{colour number: new colour} from an edited .pal, or else from a PNG with the original pixels in other colours."""
+    new = None
     if pal_path:
         try:
             new = read_pal(pal_path, pic)
         except GraphicsError as e:
             raise GraphicsError("%s: %s" % (rel(pal_path), e))
-        new = [old if n == old & 0x7FFF else n for n, old in zip(new, pic.palette)]
-        lost = [i for i, (n, old) in enumerate(zip(new, pic.palette)) if n != old and pic.where[i] is None]
-        if lost:
-            raise GraphicsError("%s: colour %d is not stored in the game, so it cannot be changed" % (rel(pal_path), lost[0]))
-        palette = new if new != pic.palette else None
-    if not png_path:
-        return palette, {}, []
+        for i, c in enumerate(new):
+            if c != pic.palette[i] & 0x7FFF and pic.where[i] is None:
+                raise GraphicsError("%s: colour %d is not stored in the game, so it cannot be changed" % (rel(pal_path), i))
+    edits = {i: c for i, c in enumerate(new or []) if c != pic.palette[i] & 0x7FFF}
+    if png_path and not edits:
+        new = recolored(pic, open_png(pic, png_path))
+        edits = {i: c for i, c in enumerate(new or []) if c != pic.palette[i]}
+    return edits
+
+
+def open_png(pic, path):
     try:
-        img = png.read(png_path)
+        img = png.read(path)
         if (img.w, img.h) != (pic.w, pic.h):
             raise GraphicsError("it is %dx%d, the original is %dx%d" % (img.w, img.h, pic.w, pic.h))
-        if palette is None:
-            new = recolored(pic, img)
-            if new:
-                return new, {}, []
-            return (None,) + solve(pic, pic.palette, img)
-        # with an edited palette the picture may be drawn in the new colours or still in the old ones
-        try:
-            return (palette,) + solve(pic, palette, img)
-        except GraphicsError as first:
-            try:
-                return (palette,) + solve(pic, pic.palette, img)
-            except GraphicsError:
-                raise first
     except (GraphicsError, png.PngError) as e:
-        raise GraphicsError("%s: %s" % (rel(png_path), e))
+        raise GraphicsError("%s: %s" % (rel(path), e))
+    return img
+
+
+def pixel_edit(pic, path, palette):
+    """(edits for pic.store, notes) from a PNG drawn in the colours of `palette` or the original ones."""
+    img = open_png(pic, path)
+    if recolored(pic, img):
+        return {}, []
+    try:
+        try:
+            return pic.solve(palette, img)
+        except GraphicsError:
+            if palette == pic.palette:
+                raise
+            try:
+                return pic.solve(pic.palette, img)
+            except GraphicsError:
+                pass
+            raise
+    except GraphicsError as e:
+        raise GraphicsError("%s: %s" % (rel(path), e))
 
 
 def rel(path):
@@ -540,40 +761,84 @@ def edited_files(folder=FOLDER):
 
 
 class RomEntries:
+    """The entries being edited; `original` reads the unedited ones."""
+
     def __init__(self, rom):
         self.rom = rom
 
     def __call__(self, pak, i):
         return self.rom.pak(pak + ".PAK").entries[i]
 
+    def original(self, pak, i):
+        return self.rom.pak(pak + ".PAK").orig[i]
+
     def bitmap_copy(self, n):
-        return struct.unpack("<h", self.rom.arm9.read(BITMAP_TABLE + 2 * n, 2))[0]
+        return struct.unpack_from("<h", self.rom.arm9.orig, BITMAP_TABLE - 0x02000000 + 2 * n)[0]
+
+
+def merge_palettes(jobs, tables, warnings):
+    """Join the colour edits of all pictures: several backgrounds or maps can share a palette.
+    Returns {palette file: {offset: (colour, path)}}."""
+    out, errors, edited = {}, [], {}
+    for pic, f, edits in jobs:
+        path = rel(f.get(".pal") or f[".png"])
+        for i, c in edits.items():
+            old = out.setdefault(pic.palette_file, {}).setdefault(pic.where[i], (c, path))
+            if old[0] != c:
+                errors.append("%s and %s share a palette but give colour %d different values" % (old[1], path, i))
+                break
+        if edits:
+            edited.setdefault(pic.palette_file, []).append((pic, path))
+    if errors:
+        raise GraphicsError("\n".join(errors))
+    for (_, i), pics in edited.items():
+        pic, path = pics[0]
+        if isinstance(pic, Screen):
+            others = [n for n in tables.sharing(pic.kind, 2, i) if n not in [p.n for p, _ in pics]]
+            if others:
+                warnings.append("%s: %s %s use%s the same palette and change%s colour too" % (
+                    path, pic.kind, ", ".join("%04d" % n for n in others[:8]) + (", ..." if len(others) > 8 else ""),
+                    *("" if len(others) > 1 else "s",) * 2))
+    return out
 
 
 def apply(rom, folder=FOLDER, warnings=None):
     """Put the edited pictures into the ROM. Returns how many differ from the original."""
-    entry, errors, count = RomEntries(rom), [], 0
+    warnings = [] if warnings is None else warnings
     try:
         files = edited_files(folder)
+        if not files:
+            return 0
+        entry, tables = RomEntries(rom), Tables(rom.arm9.orig)
+        jobs, errors, count = [], [], 0
+        for (kind, n), f in sorted(files.items()):
+            pic = load(kind, entry.original, n, tables)
+            try:
+                jobs.append((pic, f, palette_edit(pic, f.get(".png"), f.get(".pal"))))
+            except GraphicsError as e:
+                errors.append(str(e))
+        colors = merge_palettes(jobs, tables, warnings)
     except GraphicsError as e:
         sys.exit(str(e))
-    for (kind, n), f in sorted(files.items()):
-        pic = CLASSES[kind](entry, n)
-        try:
-            palette, writes, notes = import_picture(pic, f.get(".png"), f.get(".pal"))
-        except GraphicsError as e:
-            errors.append(str(e))
-            continue
-        if warnings is not None:
-            warnings += ["%s: %s" % (rel(f[".png"]), t) for t in notes]
-        if writes:
-            pic.store(entry, writes)
-        if palette:
-            d = entry(*pic.files["palette"])
-            for i, c in enumerate(palette):
-                if c != pic.palette[i]:
-                    struct.pack_into("<H", d, pic.where[i], c)
-        count += bool(writes or palette)
+    for name, edits in colors.items():
+        for at, (c, _) in edits.items():
+            struct.pack_into("<H", entry(*name), at, c)
+    for pic, f, own in jobs:
+        path, edits = f.get(".png"), {}
+        if path:
+            new = colors.get(pic.palette_file, {})
+            palette = [new[w][0] if w in new else c for w, c in zip(pic.where, pic.palette)]
+            try:
+                edits, notes = pixel_edit(pic, path, palette)
+                if edits:
+                    try:
+                        notes += pic.store(entry, edits) or []
+                    except GraphicsError as e:
+                        raise GraphicsError("%s: %s" % (rel(path), e))
+                warnings += ["%s: %s" % (rel(path), t) for t in notes]
+            except GraphicsError as e:
+                errors.append(str(e))
+        count += bool(edits or own)
     if errors:
         sys.exit("\n".join(errors) + "\n%d picture(s) cannot be used" % len(errors))
     return count

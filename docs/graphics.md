@@ -1,16 +1,20 @@
 # Graphics
 
 ## Files
-`make graphics` writes every sprite and plate picture to `extracted/graphics/` in a few seconds:
+`make graphics` writes every sprite, plate picture, background and map to `extracted/graphics/` in a few seconds:
 
     sprites/1061_agumon_battle.png   the picture
     sprites/1061_agumon_battle.pal   its colours (JASC-PAL text, one `red green blue` line per palette number)
-    index.txt                        pictures per sprite, size of one picture, pictures per row, number of colours
+    maps/0044_chip_forest_map2061_ground.png
+    index.txt                        pictures per sprite, size of one picture, pictures per row, number of colours,
+                                     8x8 blocks used
 
 Sprites in the species table carry the Digimon's name and `field`, `face`, `battle`, `small` or `plate_outline`.
-The other sprites and all plates have only their number.
+Maps carry the place name and id of the first map that shows them (`data/encounters.txt`) and their layer: `ground`, or
+`upper` for what is drawn over the ground (on the map tested, characters are drawn over both). The rest have only their number.
 
-`make` applies the files in `graphics/sprites/` and `graphics/plates/`. The name must start with the 4-digit number of
+`make` applies the files in `graphics/sprites/`, `graphics/plates/`, `graphics/backgrounds/` and
+`graphics/maps/`. The name must start with the 4-digit number of
 the original; the rest is free. Only pixels and colours that differ from the original are written, so an unedited copy
 changes nothing. Both files are optional.
 
@@ -28,6 +32,19 @@ changes nothing. Both files are optional.
 * **Shared pixels:** pictures of a sprite may use the same stored pixels. The build prints a warning when an edit also
   shows in other pictures, and stops when two such places were drawn differently.
 * **Rotation:** pieces that the animation rotates are shown as stored, not rotated.
+
+Backgrounds and maps are built from 8x8 blocks, which adds these rules:
+
+* **Different blocks:** the number of different blocks is limited; `index.txt` shows how many are used and how many
+  there is room for. Repeated and mirrored blocks count once. The build stops if an edit needs more. The room cannot
+  grow: the game keeps other graphics right behind it (with longer tile files, the buttons of the Items menu
+  disappeared).
+* **Colour groups:** one block can use only one group of 16 colours. A block may change to another group.
+* **Shared files:** some pictures share tiles or a palette. Drawing in one never changes another. Changing a colour
+  does, and the build names the others. It stops when two pictures give a shared colour different values.
+* **Unused blocks:** an edited background may take blocks that the original leaves unused. The build warns, because the
+  game might draw something of its own there.
+* **Maps:** only the picture changes. Walls, exits and events stay where they are.
 
 Pixels hidden behind another piece keep their value. An archive that no longer fits its old place moves to the end of the
 ROM, which then grows by the size of that archive.
@@ -63,8 +80,9 @@ Table at ARM9 `0x02151BF4`, three u32 per background id: entries of `BG_NSCR` (s
 
 ## Maps (262)
 Table at ARM9 `0x02121F68`, 16 bytes per map id, eight s16. The first three are the `MAP_NSCR`, `MAP_NCGR` and `MAP_NCLR`
-entries of one layer, the next three those of a second layer (-1 = none). The last two are not decoded. Read by
-`0x020AA848`.
+entries of the ground, the next three those of the upper layer (-1 = none). The last two are not decoded. Read by
+`0x020AA848`. The map records in `STAGE_DATA` give the row for each map (second number) and its place name (sixth number,
+page 3 of `MESPAK01`).
 
 ## Screens
 A screen entry is `tile (10 bits), flip x, flip y, palette (4 bits)`. Screens wider or taller than 256 pixels are stored
@@ -80,4 +98,4 @@ entries are 256 high) and a palette. They hold DigiPlate artwork and the hexagon
 transparent. Which plate item uses which picture is not known.
 
 ## Not exported
-Backgrounds, maps, fonts (`FONT_NFTR`), battle effects (`BTLEFFPK`, 224 `FRMD` files) and movies.
+Fonts (`FONT_NFTR`), battle effects (`BTLEFFPK`, 224 `FRMD` files) and movies.

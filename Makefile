@@ -90,7 +90,7 @@ export: | $(PAKS) $(FLAT)
 	@$(PY) tools/text_data.py export extracted build/export_text
 	@for e in $(EXPORTS); do $(PY) tools/$${e%%:*}.py export extracted build/export/$${e##*:}.txt || exit 1; done
 
-# Sprites and plate pictures as PNG -> extracted/graphics/ (your edits go in graphics/, which is left untouched)
+# Sprites, plates, backgrounds and maps as PNG -> extracted/graphics/ (your edits go in graphics/, which is left untouched)
 graphics: | $(PAKS) $(FLAT)
 	@$(PY) tools/graphics.py export
 
