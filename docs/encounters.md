@@ -27,14 +27,12 @@ stage table's first two header words **h0** and **h1** (`stage <id> <h0> <h1>` i
   the step value is re-rolled every 100 frames.
 * When the counter reaches 0 the event runs (script op 96 `encounter_start`) and the counter resets.
 * So a battle starts after about `50000 / ((h0 + h1) / 2)` moving frames.  Typical values are h0 70-130 and
-  h1 220-340 (roughly 250-330 frames, i.e. 4-5 seconds of walking at 60 fps).  **Larger h0/h1 = more battles**;
-  scale both by the same factor to change the rate (halve them for twice as many battles, or set them so that
-  `h0 >= h1` or negative to disable the zone).
+  h1 220-340 (roughly 250-330 frames, i.e. 4-5 seconds of walking at 60 fps).  Larger h0/h1 means more
+  battles; `h0 >= h1` or a negative value disables the zone.
+* Frames are counted, not distance (`docs/field_movement.md`).
 * The map records' `group_size` / `group_percent` only set how many enemies join a battle, and the weights in a stage
   table only choose which enemy appears; neither changes how often battles start.
 * The 50000 counter start value is the literal at `0x020AA084` (shared by every map).
-
-Boot-tested: multiplying every stage's h0/h1 by 8 made battles about 8x more frequent while walking.
 
 ## Data layout
 See the header of `tools/encounters.py`.  Summary:
@@ -65,7 +63,7 @@ extract with `.venv/bin/python tools/data_text.py export`.  An unedited file reb
 
 ## Step value and item-menu use (traced)
 * At `0x020AA568` the check computes `counter(obj+0x210) -= step(obj+0x214)`; step is re-rolled every 100 frames
-  (`obj+0x218` countdown).  Scaling or zeroing the step is therefore the simplest way to change the rate globally.
+  (`obj+0x218` countdown).
 * Field item use: `0x020D4130` (menu state machine) calls `0x020D46A0`; effect kind 10 (Gate Disk) is used at
   once through `0x020D4704` (consume + event flag 0x77), other kinds go to the Digimon select state.
 * Event flags are bits tested/set/cleared by `0x020AD0DC` / `0x020AD05C` / `0x020AD09C` (limit 5000; scripts use <= 2996).

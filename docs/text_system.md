@@ -64,5 +64,4 @@ keyed on `task+0x20/0x24`:
 | 0xCA, 0x190, 0x1A4 | "next page" arrow and wait for a button |
 
 The reveal count (`0x020A4DA8`) is `-1` (a limit of `<= 0` means "no limit" in the text renderer `Sub_02088814`)
-when the window flag `0x8` is set, otherwise `1`, so normal dialogue types one character per 4 frames. Forcing
-`-1` makes every page appear at once.
+when the window flag `0x8` is set, otherwise `1`, so normal dialogue types one character per 4 frames.
