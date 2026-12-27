@@ -9,6 +9,12 @@
 #     cycle            moving colours: loop or swing, colour group, first and last colour, frames per step, places per step
 #     unused           values the game does not read
 #
+# picture <number>, walls <number>
+#     copy             new pictures, to be drawn over in graphics/maps/ and graphics/walls/: the one they start from
+#
+# New maps, objects, pictures and walls take the next free numbers.  A new map or `objects` record can start with
+# `copy <number>`.  A new picture has a screen, tiles and a palette of its own: write only its number after ground or upper.
+#
 # Records you delete keep the original values, and so do settings, except that an `objects` record lists all of its
 # objects and cycles: delete a line to remove one.
 

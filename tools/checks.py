@@ -11,12 +11,27 @@ Only the Python standard library: tools/nds.py runs before `make setup`.
 import contextlib
 import hashlib
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_ERRORS = 20
-SPECIES, ITEMS, ENEMIES, FLAGS = 376, 953, 582, 5000     # ids run from 0 to one less
+SPECIES, ITEMS, FLAGS = 376, 953, 5000     # ids run from 0 to one less
 MAX_LEVEL = 99
+
+
+def _with_new(stem, word, count):
+    """How many records there are, with those that data/<stem>.txt adds."""
+    try:
+        with open(os.path.join(ROOT, "data", stem + ".txt"), encoding="utf-8", errors="replace") as f:
+            return max([count] + [int(n) + 1 for n in re.findall(r"^%s[ \t]+(\d{1,5})\b" % word, f.read(), re.M)])
+    except OSError:
+        return count
+
+
+ENEMIES = _with_new("enemies", "enemy", 582)
+MAP_ROWS = _with_new("maps", "map", 262)
+STAGES = _with_new("encounters", "stage", 113)
 
 
 def read_rom(path):

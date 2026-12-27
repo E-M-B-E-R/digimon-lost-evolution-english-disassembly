@@ -48,7 +48,7 @@ POINT_ARGS = {53: 0, 54: 1, 77: 2, 167: 1}      # op -> operand that is the id o
 AREA_ARGS = {52: 0}
 # op -> (operand, what it is, lowest, highest); negative operands are variables or "none"
 VALUE_ARGS = {
-    50: [(1, "map picture row", 0, 261)],
+    50: [(1, "map picture row", 0, checks.MAP_ROWS - 1)],
     101: [(i, "enemy", 0, checks.ENEMIES - 1) for i in range(5)],
     121: [(0, "item", 0, checks.ITEMS - 1)],
     141: [(1, "item", 0, checks.ITEMS - 1)],
@@ -162,6 +162,8 @@ def assemble(text, name="<script>"):
             items.append(("label", line[:-1].strip(), n))
             continue
         head, _, rest = line.partition(" ")
+        if head == ".map":                  # the map id of a new script, see apply()
+            continue
         toks = [t.strip() for t in rest.split(",") if t.strip()]
         if head == ".data":
             items.append(("data", n))
@@ -358,6 +360,8 @@ def verify(ex):
 # Size of the engine's script load buffer (literal 0xFA74 in the loader at 0x0209CBFC); the largest
 # original script (9) is 64114 bytes, so it has almost no room to grow.
 MAX_SCRIPT_SIZE = 0xFA74
+WARPS, WARP_WORDS = 0x0215960C, {0x020B3654: 0, 0x020B3658: 2, 0x020B36B4: 0}   # s16 pairs (map id, script), -1 ends them
+MAP_LINE = re.compile(r"^[ \t]*\.map[ \t]+(\S+)[ \t]*(?:;.*)?$", re.M)
 
 
 def position_problems(raw):
@@ -410,27 +414,62 @@ def warp_problems(pak, get):
     return out
 
 
+def original_maps(rom):
+    """{map id: script} from the table the game uses for warps."""
+    raw, out, o = rom.arm9.data, {}, WARPS - 0x02000000
+    while raw[o:o + 2] != b"\xFF\xFF":
+        m, s = struct.unpack_from("<2h", raw, o)
+        out[m] = s
+        o += 4
+    return out
+
+
 def apply(rom, src=DEFAULT_DIR, warnings=None):
     if not os.path.isdir(src):
         return False
     warnings = [] if warnings is None else warnings
     p = rom.pak(PAK_NAME)
+    new, copied = {}, set()                     # map id -> new script; problems that the original scripts have
     for f in sorted(os.listdir(src)):
         if not f.endswith(".s"):
             continue
+        if not re.match(r"\d{4}\D", f):
+            sys.exit("data/scripts/%s: the name must start with the 4-digit number of the script" % f)
         idx = int(f[:4])
+        text = open(os.path.join(src, f), encoding="utf-8").read()
         try:
-            data = assemble(open(os.path.join(src, f), encoding="utf-8").read(), f)
+            data = assemble(text, f)
+            ids = MAP_LINE.findall(text)
+            if idx < p.count and ids:
+                raise ValueError("%s: .map is for new scripts, from %04d on" % (f, p.count))
+            if idx >= p.count:
+                if idx != len(p.orig):
+                    raise ValueError("%s: the next free number is %04d" % (f, len(p.orig)))
+                if len(ids) != 1:
+                    raise ValueError("%s: a new script needs one line `.map <map id>`" % f)
+                map_id = checks.number(ids[0], "%s: map id" % f, 0, 0x7FFF)
+                if map_id in new or map_id in original_maps(rom):
+                    raise ValueError("%s: map id %d belongs to another script" % (f, map_id))
+                new[map_id] = p.add()
         except ValueError as e:
             sys.exit(str(e))
         if len(data) > MAX_SCRIPT_SIZE:
             sys.exit("%s: %d bytes exceeds the engine's script buffer (%d bytes)" % (f, len(data), MAX_SCRIPT_SIZE))
         p.entries[idx][:] = data
-        if data != p.orig[idx]:
+        if idx >= p.count:
+            copied = copied or {t for i in range(p.count) if p.orig[i][:4] == b"daeh" for t in position_problems(p.orig[i])}
+            warnings += ["data/scripts/%s: %s" % (f, t) for t in sorted(    # not those of the script it may be a copy of
+                (position_problems(data) - copied) | value_problems(data))]
+        elif data != p.orig[idx]:
             warnings += ["data/scripts/%s: %s" % (f, t) for t in sorted(
                 (position_problems(data) | value_problems(data)) - position_problems(p.orig[idx]) - value_problems(p.orig[idx]))]
     if not p.dirty():
         return False
+    if new:
+        old = {**original_maps(rom), **new}
+        at = rom.add_extra(b"".join(struct.pack("<2h", m, s) for m, s in old.items()) + b"\xFF" * 4)
+        for word, plus in WARP_WORDS.items():
+            rom.patch_word(word, at + plus)
     warnings += ["data/scripts/%04d.s: %s" % t for t in sorted(
         warp_problems(p, lambda i: bytes(p.entries[i])) - warp_problems(p, lambda i: p.orig[i]))]
     return True

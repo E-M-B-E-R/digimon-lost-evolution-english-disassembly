@@ -84,7 +84,7 @@ recordings are in the folder that `info.txt` names, and the file there lists who
   build stops if a song does not fit. One second of sound at 16,000 samples per second takes 8,000 bytes.
 * **Sounds:** all loaded sounds share 458,752 bytes. The largest original has 64,644. A map loads the sounds it needs, so the build can only warn about a large one.
 * **ROM:** when the archive grows, the build moves the small files behind it to the end. About 6 MB can be added before the ROM exceeds 64 MB.
-* The number of songs and sounds is fixed.
+* New songs can be added, see [adding_content](adding_content.md). The number of sounds is fixed.
 
 ## Where the game chooses
 | | |

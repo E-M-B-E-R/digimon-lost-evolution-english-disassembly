@@ -92,8 +92,9 @@ encounters of the map id (`docs/encounters.md`). Its second number should be the
         upper    53 52 27
 
 `ground` and `upper` are the numbers of a screen, a tile set and a palette. The screen number is the number of the picture in
-`graphics/maps/`. Ground, upper picture and walls must have the same size, or the game does not load the map; the build checks it.
-Rows cannot be added.
+`graphics/maps/`. Ground, upper picture and walls must have the same size, and ground and
+upper picture the same palette number, or the game freezes when it loads the map (`0x020AA848`); the build checks both.
+New rows, `objects` records and pictures can be added, see [adding_content](adding_content.md).
 
     objects 30
         characters  over

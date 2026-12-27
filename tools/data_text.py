@@ -56,7 +56,12 @@ def export(ex, out):
 
 
 MAP_FIELDS = 16
-MAP_ROWS, STAGES = 262, 113     # rows of data/maps.txt, stages in STAGE_DATA
+MAP_ROWS, STAGES = checks.MAP_ROWS, checks.STAGES
+# The game compares with the number of records in one instruction each; not every number fits into it, so empty
+# records fill the table up.  (address, instruction without the number, records that the number leaves out, original count)
+MAP_COUNT = 0x020B35D0, 0xE26C1000, 1, 265      # rsb r1, ip, #count - 1
+DROP_COUNT = 0x020B384C, 0xE3500000, 0, 247     # cmp r0, #count
+MAX_STAGE = 0x4240                              # the game's buffer for one stage
 
 
 def parse(path):
@@ -110,6 +115,20 @@ def parse(path):
     return maps, drops, stages
 
 
+def fill(rom, records, empty, count):
+    """Join the records, with empty ones up to a number the game can compare with."""
+    addr, code, less, least = count
+    n = max(len(records), least)
+    while (n - less) > 255 and (n - less) % 4:
+        n += 1
+    if n - less >= 1024:
+        raise ValueError("data/encounters.txt: %d records of one kind; the game can have %d" % (len(records), 1020 + less))
+    if n > least:
+        v = n - less
+        rom.patch_word(addr, code | (v if v < 256 else 0xF00 | v >> 2))
+    return b"".join(records) + empty * (n - len(records))
+
+
 def apply(rom, txt=DEFAULT_TXT):
     """Apply the text file to an open rompatch.Rom; returns True if anything changed."""
     import tables
@@ -118,11 +137,18 @@ def apply(rom, txt=DEFAULT_TXT):
     maps, drops, stages = parse(txt)
     p = rom.pak(PAK_NAME)
     if maps:
-        p.entries[0][:] = b"".join(struct.pack("<16I", *m) for m in maps)
+        p.entries[0][:] = fill(rom, [struct.pack("<16I", *m) for m in maps], struct.pack("<16i", 0x7FFFFFFF, *[-1] * 15), MAP_COUNT)
     if drops:
-        p.entries[1][:] = b"".join(struct.pack("<12I", *d) for d in drops)
-    for i, st in stages.items():
+        p.entries[1][:] = fill(rom, [struct.pack("<12I", *d) for d in drops], struct.pack("<12i", *[0, -1] * 6), DROP_COUNT)
+    for i, st in sorted(stages.items()):
+        if i > len(p.orig):
+            sys.exit("%s: stage %d is missing: new stages have no gaps" % (checks.shown(txt), len(p.orig) - 2))
+        if i == len(p.orig):
+            p.add(like=2)
         p.entries[i][:] = tables.encode_stage(st)
+        if len(p.entries[i]) > MAX_STAGE:
+            sys.exit("%s: stage %d has %d enemies, the game has room for %d" % (
+                checks.shown(txt), i - 2, len(st["records"]), (MAX_STAGE - 16) // 28))
     return p.dirty()
 
 

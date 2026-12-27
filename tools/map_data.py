@@ -19,11 +19,14 @@ PATH = os.path.join(ROOT, "data", "maps.txt")
 BASE = 0x02000000
 TABLE, MAPS = 0x02121F64, 262           # objects, walls, then screen, tiles, palette of the ground and of the upper layer
 WARPS = 0x0215960C                      # s16 pairs (map id, script), ended by -1
+WARPS_WORD = 0x020B3654                 # word of the code that holds WARPS
 SPRITE_IDS, SPRITES = 0x0211E904, 3025  # u32 per sprite: the id MAP_INFO uses for it
 MAX_OBJECTS, MAX_CYCLES = 16, 8         # what the game's loops handle
 PAKS = ("MAP_INFO", "MAP_COLL", "MAP_NSCR", "MAP_NCGR", "MAP_NCLR", "MAP_NSCR", "MAP_NCGR", "MAP_NCLR")
 COUNTS = {"MAP_COLL": 212, "MAP_NSCR": 349, "MAP_NCGR": 310, "MAP_NCLR": 193}
 DEPTH = ("front", "normal", "back")
+ROW_WORDS = {0x020AABEC: 0, 0x020AAC78: 2, 0x020AAA2C: 4, 0x020AAA30: 6, 0x020AAA38: 8, 0x020AAA1C: 10, 0x020AAA20: 12,
+             0x020AAA34: 14}                    # words of the code that hold TABLE + n
 UPPER = ("over", "under", "map")
 LAYERS = ("ground", "upper")
 MOVES = ("loop", "swing")
@@ -38,6 +41,12 @@ HEAD = """# Maps: what each map is made of.  Edit, then `make`.  `make maps` dra
 #     cycle            moving colours: loop or swing, colour group, first and last colour, frames per step, places per step
 #     unused           values the game does not read
 #
+# picture <number>, walls <number>
+#     copy             new pictures, to be drawn over in graphics/maps/ and graphics/walls/: the one they start from
+#
+# New maps, objects, pictures and walls take the next free numbers.  A new map or `objects` record can start with
+# `copy <number>`.  A new picture has a screen, tiles and a palette of its own: write only its number after ground or upper.
+#
 # Records you delete keep the original values, and so do settings, except that an `objects` record lists all of its
 # objects and cycles: delete a line to remove one.
 """
@@ -48,11 +57,11 @@ class MapError(ValueError):
 
 
 # --- names -------------------------------------------------------------------
-def script_maps(arm9):
-    """{script: map id} from the table the game uses for warps."""
-    out, o = {}, WARPS - BASE
+def script_maps(raw, o=None):
+    """{script: map id} from the table the game uses for warps, at raw[o]."""
+    out, o = {}, WARPS - BASE if o is None else o
     while True:
-        m, s = struct.unpack_from("<2h", arm9, o)
+        m, s = struct.unpack_from("<2h", raw, o)
         if m == -1:
             return out
         out.setdefault(s, m)
@@ -71,15 +80,15 @@ def records(stage):
 class Places:
     """Place names of map rows and scripts."""
 
-    def __init__(self, arm9, stage, strings):
-        self.records, self.strings = records(stage), strings
-        self.scripts = script_maps(arm9)
+    def __init__(self, scripts, stage, strings):
+        self.records, self.strings, self.scripts = records(stage), strings, scripts
 
     @classmethod
     def from_rom(cls, rom):
         import tables
         page = tables.decode_msg_page(bytes(rom.pak("MSG/MESPAK01.PAK").entries[3]))
-        return cls(rom.arm9.data, bytes(rom.pak("STAGE_DATA.PAK").entries[0]), page)
+        at = struct.unpack("<I", rom.memory(WARPS_WORD, 4))[0]
+        return cls(script_maps(rom.memory(at, 0x8000), 0), bytes(rom.pak("STAGE_DATA.PAK").entries[0]), page)
 
     @classmethod
     def from_extracted(cls, ex):
@@ -91,7 +100,7 @@ class Places:
                 d = fh.read()
             return bytes(pak.read_entry(d, pak.entries(d)[i]))
         with open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb") as fh:
-            return cls(fh.read(), entry("STAGE_DATA.PAK", 0), tables.decode_msg_page(entry("MSG/MESPAK01.PAK", 3)))
+            return cls(script_maps(fh.read()), entry("STAGE_DATA.PAK", 0), tables.decode_msg_page(entry("MSG/MESPAK01.PAK", 3)))
 
     def of_map(self, map_id):
         n = self.records.get(map_id, (0, -1))[1]
@@ -188,6 +197,10 @@ def parse_map_line(key, vals, rec, counts):
         if key == "upper" and [v.lower() for v in vals] == ["none"]:
             rec[5] = rec[6] = rec[7] = -1
             return
+        new = COUNTS["MAP_NSCR"]
+        if len(vals) == 1 and vals[0].isdigit() and new <= int(vals[0]) < counts[2]:
+            rec[at:at + 3] = [COUNTS[p] + int(vals[0]) - new for p in PAKS[2:5]]
+            return
         want(vals, ["screen", "tiles", "palette"], key)
         for i, what in enumerate(("screen", "tiles", "palette")):
             rec[at + i] = number(vals[i], 0, counts[at + i] - 1, what)
@@ -220,52 +233,108 @@ def parse_info_line(key, vals, rec):
 
 
 def parse(path, originals):
-    """({row: [8 numbers]}, {number: info}) of the records in the file; originals = the same for the whole game."""
+    """({row: [8 numbers]}, {number: info}, {"picture": {number: copied one}, "walls": the same}) of the records in the
+    file; originals = the first two for the whole game."""
     rows, infos = originals
-    counts = [len(infos), *(COUNTS[p] for p in PAKS[1:])]
+    first = {"map": len(rows), "objects": len(infos), "picture": COUNTS["MAP_NSCR"], "walls": COUNTS["MAP_COLL"]}
+    top, new = dict(first), {"picture": {}, "walls": {}}
     maps, objects, bad, cur, seen = {}, {}, [], None, set()
     with open(path, encoding="utf-8-sig") as fh:
-        for n, line in enumerate(fh, 1):
-            s = line.split("#")[0].split()
-            if not s:
+        text = fh.read().splitlines()
+    for line in text:                                   # numbers of new records, which can be used before their own line
+        s = line.split("#")[0].split()
+        if s and not line[0].isspace() and s[0].lower() in top and s[1:] and s[1].isdigit():
+            top[s[0].lower()] = max(top[s[0].lower()], int(s[1]) + 1)
+    counts = [top["objects"], top["walls"], *(COUNTS[p] + top["picture"] - first["picture"] for p in PAKS[2:])]
+    lines, unset, copied = {}, {}, {}
+    for n, line in enumerate(text, 1):
+        s = line.split("#")[0].split()
+        if not s:
+            continue
+        key, vals = s[0].lower(), s[1:]
+        try:
+            if not line[0].isspace() and key in first:
+                cur = None
+                want(vals, ["a number"], key)
+                i = number(vals[0], first[key] if key in new else 0, 9999, key)
+                out = maps if key == "map" else objects if key == "objects" else new[key]
+                if i in out:
+                    raise MapError("%s %d is in the file twice" % (key, i))
+                if i > first[key] and i - 1 not in lines.get(key, {}):
+                    raise MapError("%s %d is missing: new records have no gaps and are in order" % (key, i - 1))
+                if i >= first[key]:
+                    lines.setdefault(key, {})[i] = n
+                    unset[key, i] = {"map": {"objects", "walls", *LAYERS}, "objects": {"characters", "unused"}}.get(key, {"copy"})
+                out[i] = None if key in new else list(rows[i]) if key == "map" and i < len(rows) else [-1] * 8 if key == "map" else {}
+                cur, seen = (key, out[i], i), set()
                 continue
-            key, vals = s[0].lower(), s[1:]
-            try:
-                if not line[0].isspace() and key in ("map", "objects"):
-                    cur = None
+            if not line[0].isspace():
+                cur = None
+                raise MapError("expected `map <row>`, `objects <number>`, `picture <number>` or `walls <number>`, not '%s'" % key)
+            if cur is None:
+                continue
+            if key in seen and key not in ("object", "cycle"):
+                raise MapError("'%s' is set twice" % key)
+            seen.add(key)
+            kind, _, i = cur
+            if (kind, i) in unset:
+                if key == "copy":
                     want(vals, ["a number"], key)
-                    limit = len(rows if key == "map" else infos)
-                    i = number(vals[0], 0, limit - 1, key)
-                    out = maps if key == "map" else objects
-                    if i in out:
-                        raise MapError("%s %d is in the file twice" % (key, i))
-                    out[i] = list(rows[i]) if key == "map" else {}
-                    cur, seen = (key, out[i]), set()
+                    src = number(vals[0], 0, i - 1, key)
+                    if kind in new:
+                        new[kind][i] = src
+                    elif len(seen) > 1:
+                        raise MapError("copy must be the first setting")
+                    elif kind == "map":
+                        cur[1][:] = maps.get(src) or rows[src]
+                    else:
+                        cur[1].update({k: v for k, v in {**(infos[src] if src < len(infos) else {}), **objects.get(src, {})}.items()})
+                        copied[i] = dict(cur[1])
+                    unset[kind, i] = set()
                     continue
-                if not line[0].isspace():
-                    cur = None
-                    raise MapError("expected `map <row>` or `objects <number>`, not '%s'" % key)
-                if cur is None:
-                    continue
-                if key in seen and key not in ("object", "cycle"):
-                    raise MapError("'%s' is set twice" % key)
-                seen.add(key)
-                if cur[0] == "map":
-                    parse_map_line(key, vals, cur[1], counts)
-                else:
-                    parse_info_line(key, vals, cur[1])
-            except MapError as e:
-                bad.append("%s:%d: %s" % (os.path.relpath(path, ROOT), n, e))
+                unset[kind, i].discard(key)
+            if kind in new:
+                raise MapError("a new %s takes only `copy <number>`" % kind)
+            if kind == "objects" and key in ("object", "cycle") and i in copied and cur[1].get(key) is copied[i].get(key):
+                cur[1].pop(key, None)       # own lines replace the copied ones
+            if cur[0] == "map":
+                parse_map_line(key, vals, cur[1], counts)
+            else:
+                parse_info_line(key, vals, cur[1])
+        except MapError as e:
+            bad.append("%s:%d: %s" % (os.path.relpath(path, ROOT), n, e))
+    for (kind, i), keys in unset.items():
+        if keys:
+            bad.append("%s:%d: %s %d needs `copy <number>`%s" % (os.path.relpath(path, ROOT), lines[kind][i], kind, i,
+                       "" if kind in new else " or: " + ", ".join(sorted(keys))))
     # a record that is present lists all of its objects and cycles; the rest keeps the original value
     for i, rec in objects.items():
         for key, limit in (("object", MAX_OBJECTS), ("cycle", MAX_CYCLES)):
             if len(rec.setdefault(key, [])) > limit:
                 bad.append("%s: objects %d has %d %s lines; the game handles %d" % (
                     os.path.relpath(path, ROOT), i, len(rec[key]), key, limit))
-        objects[i] = {**infos[i], **rec}
+        objects[i] = {**(infos[i] if i < len(infos) else {}), **rec}
     if bad:
         raise MapError("\n".join(bad[:20] + (["... and %d more" % (len(bad) - 20)] if len(bad) > 20 else [])))
-    return maps, objects
+    new["palette"] = share_palettes(maps, bad)
+    if bad:
+        raise MapError("\n".join(bad))
+    return maps, objects, new
+
+
+def share_palettes(maps, bad):
+    """The game refuses a map whose ground and upper picture have two palettes: give both the one of the new picture
+    (of the ground, if both are new).  Returns {new picture: palette}."""
+    out, first = {}, COUNTS["MAP_NSCR"]
+    for m, r in sorted(maps.items()):
+        if r[2] >= first and r[5] >= 0:
+            r[7] = r[4]
+        elif r[5] >= first:
+            r[4] = r[7]
+        for s, p in ((r[2], r[4]), (r[5], r[7])):
+            if s >= first and out.setdefault(s, p) != p:
+                bad.append("map %d: picture %d has another palette in another map; make a second copy of the picture" % (m, s))
+    return out
 
 
 # --- the original game -----------------------------------------------------------
@@ -306,6 +375,33 @@ def export(ex=None, out=PATH):
     print("wrote %s (%d maps)" % (out, len(rows)))
 
 
+def new_pictures(rom, rows, new, maps):
+    """Add the entries of new pictures and walls: copies, which graphics.py then draws over."""
+    files = {r[at]: r[at:at + 3] for r in rows for at in (5, 2) if r[at] >= 0}
+    colors, palettes = {n: f[2] for n, f in files.items()}, rom.pak("MAP_NCLR.PAK").orig    # palette a picture was drawn with
+    for n, src in sorted(new["picture"].items()):
+        if src not in files:
+            raise MapError("picture %d copies picture %d, which no map shows" % (n, src))
+        files[n] = tuple(rom.pak(p + ".PAK").add(rom.pak(p + ".PAK").orig[i], i) for p, i in zip(PAKS[2:5], files[src]))
+        colors[n] = colors[src]
+        files[n] = (*files[n][:2], new["palette"].get(n, files[n][2]))
+    for m, r in sorted(maps.items()):
+        a, b = (colors.get(r[at]) for at in (2, 5))
+        if max(r[2], r[5]) >= COUNTS["MAP_NSCR"] and None not in (a, b) and palettes[a] != palettes[b]:
+            raise MapError("%s: map %d: pictures %d and %d have different palettes, and a map has only one for both" % (
+                os.path.relpath(PATH, ROOT), m, r[2], r[5]))
+    for n, src in sorted(new["walls"].items()):
+        pak = rom.pak("MAP_COLL.PAK")
+        pak.add(pak.orig[src], src)
+    rom.new_pictures = [files[n] for n in sorted(new["picture"])], len(new["walls"])
+
+
+def table_row(rom, m):
+    """A row of a built ROM."""
+    at = struct.unpack("<I", rom.memory(next(iter(ROW_WORDS)), 4))[0]
+    return struct.unpack("<8h", rom.memory(at + 16 * m, 16))
+
+
 def apply(rom, path=PATH):
     if not os.path.exists(path):
         return False
@@ -313,9 +409,13 @@ def apply(rom, path=PATH):
     pak = rom.pak("MAP_INFO.PAK")
     changed = False
     try:
-        maps, objects = parse(path, (rows, [unpack_info(pak.orig[i], ids) for i in range(len(pak.orig))]))
-        for m, r in maps.items():
-            if tuple(r) == rows[m]:
+        maps, objects, new = parse(path, (rows, [unpack_info(pak.orig[i], ids) for i in range(len(pak.orig))]))
+        if any(new.values()):
+            new_pictures(rom, rows, new, maps)
+            changed = True
+        added = []
+        for m, r in sorted(maps.items()):
+            if m < MAPS and tuple(r) == rows[m]:
                 continue
             size = picture_size(rom.pak("MAP_NSCR.PAK").orig[r[2]])
             upper = size if r[5] < 0 else picture_size(rom.pak("MAP_NSCR.PAK").orig[r[5]])
@@ -323,9 +423,21 @@ def apply(rom, path=PATH):
             if not size == upper == walls:
                 raise MapError("%s: map %d: the ground is %dx%d, the upper picture %dx%d and the walls %dx%d; the game needs "
                                "the same size" % (os.path.relpath(path, ROOT), m, *size, *upper, *walls))
-            rom.arm9.write(TABLE + 16 * m, struct.pack("<8h", *r))
+            if r[2] >= 0 and r[5] >= 0 and r[4] != r[7]:
+                raise MapError("%s: map %d: ground and upper picture must have the same palette, not %d and %d" % (
+                    os.path.relpath(path, ROOT), m, r[4], r[7]))
+            if m < MAPS:
+                rom.arm9.write(TABLE + 16 * m, struct.pack("<8h", *r))
+            else:
+                added.append(struct.pack("<8h", *r))
             changed = True
-        for i, v in objects.items():
+        if added:
+            at = rom.add_extra(bytes(rom.arm9.read(TABLE, 16 * MAPS)) + b"".join(added))
+            for word, plus in ROW_WORDS.items():
+                rom.arm9.set32(word, at + plus)
+        for i, v in sorted(objects.items()):
+            if i == len(pak.orig):
+                pak.add()
             d = pack_info(v, ids)
             if d != pak.orig[i]:
                 pak.entries[i][:] = d

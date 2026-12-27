@@ -28,6 +28,8 @@ FILE = "sound_data.sdat"
 FOLDER = os.path.join(ROOT, "sound")
 NAMES = os.path.join(ROOT, "symbols", "sounds.txt")
 LIST = os.path.join(ROOT, "docs", "sound_list.md")
+MAX_SONGS = 255
+SONG_TABLE_WORDS, SONG_COUNT_WORDS = (0x0208C0B4, 0x0208C514), {0x0208BFEC: 0xE3550000, 0x0208C504: 0xE3530000}   # cmp r5/r3, #count
 FIRST_SONG, SONGS = 272, 61                    # game's song n is entry 272 + n; sound n is entry n (tables 0x02121A60, 0x02121ADC)
 MUSIC_HEAP = 0x28000                           # made at 0x0207AC64; sequence, bank and waves of the playing song
 EFFECT_HEAP = 0x70000                          # all sounds that are loaded, and the index of the archive
@@ -466,9 +468,91 @@ def read_wav(path):
 
 # ---- the archive (SDAT)
 
+def grow(raw, new):
+    """The archive with more songs.  new: [(song to copy, True for a copy of its instruments and recordings too)]"""
+    ar = Archive(raw)
+    info, files = bytearray(ar.raw[ar.info:ar.info + ar.u32(ar.info + 4)]), list(ar.files)
+    rows = {0: [], 2: [], 3: []}                        # records to add, of songs, banks and wave archives
+
+    def copy(file):
+        files.append(files[file])
+        return struct.pack("<H", len(files) - 1)
+    for song, own in new:
+        o, bank = ar.songs[song], ar.bank_of(song)
+        rec = bytearray(ar.raw[o:o + 12])
+        rec[0:2] = copy(ar.song_file(song))
+        if own:
+            rec[4:6] = struct.pack("<H", len(ar.banks) + len(rows[2]))
+            b = bytearray(ar.raw[ar.banks[bank]:ar.banks[bank] + 12])
+            w = bytearray(ar.raw[ar.archives[struct.unpack_from("<h", b, 4)[0]]:][:4])
+            b[0:2], w[0:2] = copy(ar.bank_file(bank)), copy(ar.wave_file(bank))
+            b[4:6] = struct.pack("<H", len(ar.archives) + len(rows[3]))
+            rows[2].append(b)
+            rows[3].append(w)
+        rows[0].append(rec)
+    for k, recs in rows.items():
+        if recs:
+            old = struct.unpack_from("<I", info, 8 + 4 * k)[0]
+            offs = list(struct.unpack_from("<%dI" % struct.unpack_from("<I", info, old)[0], info, old + 4))
+            info += bytes(-len(info) % 4)
+            struct.pack_into("<I", info, 8 + 4 * k, len(info))
+            at = len(info) + 4 + 4 * (len(offs) + len(recs))
+            for r in recs:
+                offs.append(at)
+                at += len(r)
+            info += struct.pack("<I%dI" % len(offs), len(offs), *offs) + b"".join(recs)
+    struct.pack_into("<I", info, 4, len(info))
+    fat = bytearray(ar.raw[ar.fat:ar.fat + 12]) + bytes(16 * len(files))
+    struct.pack_into("<2I", fat, 4, len(fat), len(files))
+    head = bytearray(ar.raw[ar.data:ar.data + 16])
+    struct.pack_into("<I", head, 8, len(files))
+    out = bytearray(ar.raw[:ar.info]) + info + fat
+    data = len(out)
+    struct.pack_into("<6I", out, 24, ar.info, len(info), ar.info + len(info), len(fat), data, 0)
+    out += head
+    for i, f in enumerate(files):
+        out += bytes(-len(out) % 32)
+        struct.pack_into("<2I", out, ar.info + len(info) + 12 + 16 * i, len(out), len(f))
+        out += f
+    out += bytes(-len(out) % 32)
+    struct.pack_into("<I", out, 8, len(out))
+    struct.pack_into("<I", out, 0x2C, len(out) - data)
+    struct.pack_into("<I", out, data + 4, len(out) - data)
+    return bytes(out)
+
+
+NEW_SONG = re.compile(r"(\d{2,3})_(\w+)$")
+
+
+def open_archive(raw, folder=FOLDER):
+    """The archive, with the songs that sound/music/ adds after the last one of the game."""
+    ar, new, names = Archive(raw), [], []
+    for (kind, name), files in sorted(edited(folder).items(), key=lambda x: (len(x[0][1].split("_")[0]), x[0])):
+        m = NEW_SONG.match(name)
+        if kind != "music" or not m or int(m.group(1)) < SONGS:
+            continue
+        path = shown(os.path.join(folder, kind, name))
+        if int(m.group(1)) != SONGS + len(new) or SONGS + len(new) >= MAX_SONGS:
+            raise SoundError("%s: the next free number is %d%s" % (path, SONGS + len(new), "" if SONGS + len(new) < MAX_SONGS else ", but there is no room"))
+        if m.group(2) in ar.names[0] + names:
+            raise SoundError("%s: there is already a song or sound named %s" % (path, m.group(2)))
+        bank = [t.split()[1] for _, t in lines(files["info.txt"]) if INFO.match(t) and t.startswith("bank")] if "info.txt" in files else []
+        if len(bank) != 1 or bank[0] not in ar.names[0]:
+            raise SoundError("%s: a new song needs an info.txt with `bank <song>`, a song of the game whose instruments it starts with" % path)
+        new.append((ar.names[0].index(bank[0]), any(f == "bank.txt" or f.endswith(".wav") for f in files)))
+        names.append(m.group(2))
+    if new:
+        size = ar.fat - ar.info + ar.data - ar.fat
+        ar = Archive(grow(ar.raw, new), names)
+        ar.room = MUSIC_HEAP - 32 - (ar.data - ar.info - size)         # the lists of songs and files take memory too
+    return ar
+
 class Archive:
-    def __init__(self, raw):
-        self.raw = bytes(raw)
+    room = None
+
+    def __init__(self, raw, new=()):
+        self.raw, self.new = bytes(raw), list(new)              # new: names of songs added by grow()
+        self.room = MUSIC_HEAP
         self.symb, _, self.info, _, self.fat, _, self.data, _ = struct.unpack_from("<8I", raw, 16)
         self.u32 = lambda o: struct.unpack_from("<I", self.raw, o)[0]
         self.info_edits = {}                                                    # offset -> bytes
@@ -479,7 +563,8 @@ class Archive:
         self.songs = [self._entry(0, i) for i in range(self.u32(self._list(self.info, 0)))]
         self.banks = [self._entry(2, i) for i in range(self.u32(self._list(self.info, 2)))]
         self.archives = [self._entry(3, i) for i in range(self.u32(self._list(self.info, 3)))]
-        self.names = {k: [self._name(k, i) for i in range(len(x))] for k, x in ((0, self.songs), (2, self.banks))}
+        self.names = {k: [self._name(k, i) for i in range(self.u32(self._list(self.symb, k)))] for k in (0, 2)}
+        self.names[0] += self.new
         self.owner = {}                                                         # bank number -> song whose folder holds it
         for i in range(len(self.songs)):
             self.owner.setdefault(self.bank_of(i), i)
@@ -531,7 +616,7 @@ class Archive:
         for i, n in enumerate(self.names[0]):
             if text in (n, self.folder(i).split("/")[1]):
                 return i
-        v = checks.number(text, "song", 0, SONGS - 1)
+        v = checks.number(text, "song", 0, len(self.songs) - FIRST_SONG - 1)
         return FIRST_SONG + v
 
     def memory(self, song):
@@ -666,7 +751,7 @@ def apply_files(ar, folder=FOLDER, warnings=None):
                         if v != ar.volume_of(song):
                             ar.set_volume(song, v)
                             changed.add(song)
-                    else:
+                    elif song < FIRST_SONG + SONGS:             # a new song has it since open_archive()
                         if m.group(2) not in ar.names[0]:
                             raise ValueError("there is no song or sound named %s" % m.group(2))
                         b = ar._u16(ar.songs[ar.names[0].index(m.group(2))] + 4) if ar.names[0].index(m.group(2)) != song else ar.bank_of(song)
@@ -749,9 +834,9 @@ def memory_errors(ar, changed, warnings):
     for i in range(FIRST_SONG, len(ar.songs)):
         if i in changed or ar.bank_of(i) in touched:
             need = ar.memory(i)
-            if need > MUSIC_HEAP:
+            if need > ar.room:
                 out.append("%s: song, instruments and recordings need %d bytes, the game has room for %d: shorten the recordings or lower "
-                           "their samples per second" % (ar.folder(i), need, MUSIC_HEAP))
+                           "their samples per second" % (ar.folder(i), need, ar.room))
     for i in sorted(changed):
         if i < FIRST_SONG and effect_size(ar, i) > EFFECT_HEAP:
             out.append("%s: %d bytes; all sounds that are loaded share %d" % (ar.folder(i), effect_size(ar, i), EFFECT_HEAP))
@@ -764,14 +849,22 @@ def apply(rom, folder=FOLDER, warnings=None):
     if not edited(folder):
         return 0
     data = rom.file(FILE)
-    ar = Archive(data)
     try:
+        ar = open_archive(data, folder)
         changed = apply_files(ar, folder, warnings)
     except SoundError as e:
         sys.exit(str(e))
     new = ar.build()
-    if new != ar.raw:
+    if new != bytes(data):
         data[:] = new
+    if ar.new:
+        count = SONGS + len(ar.new)
+        at = rom.add_extra(struct.pack("<%dh" % count, *(FIRST_SONG + i for i in range(count))))
+        for addr in SONG_TABLE_WORDS:
+            rom.patch_word(addr, at)
+        for addr, code in SONG_COUNT_WORDS.items():
+            rom.patch_word(addr, code | count)
+        changed |= {FIRST_SONG + i for i in range(SONGS, count)}
     return len(changed)
 
 
@@ -865,7 +958,7 @@ def doc(out=LIST):
 def load(ex=None):
     """The archive with the edits of sound/"""
     with open(os.path.join(ex or os.path.join(ROOT, "extracted"), "data", FILE), "rb") as f:
-        ar = Archive(f.read())
+        ar = open_archive(f.read())
     warnings = []
     changed = apply_files(ar, warnings=warnings)
     for w in warnings:

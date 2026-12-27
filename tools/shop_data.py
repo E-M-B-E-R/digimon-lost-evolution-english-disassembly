@@ -12,8 +12,8 @@ Overlay 0 (base 0x0223BC00) holds
 Line format (everything after '#' is a comment):
   list <n> <item id> ...          items stocked by list n (item ids: data/items.txt)
   shop <id> <l0> <l1> <l2> <l3> <type>
-A list may hold at most as many items as the original (the lists are packed back to back, so
-there is no room to grow); shorter lists are fine.  Which of the four slots a shop screen uses
+A list that holds more items than the original moves to the extra code block (rompatch.py), and so do the two tables
+when there are new shops (from 12 on) or new lists (from 18 on).  Which of the four slots a shop screen uses
 for buying, selling etc. is not decoded yet.
 """
 import os
@@ -30,6 +30,9 @@ DEFAULT_TXT = os.path.join(ROOT, "data", "shops.txt")
 BASE = 0x0223BC00
 SHOPS, N_SHOPS = 0x0226137E, 12
 PTRS, N_LISTS = 0x022613BC, 18
+MAX_ITEMS = 132                 # the longest list the game shows elsewhere: every weapon in the bag
+# words in the shop code that hold SHOPS + n, and the one that holds PTRS
+SHOP_WORDS, PTRS_WORD = {0x0224F8B0: 0, 0x0224F8A8: 1, 0x0224F8B4: 2, 0x0224F8B8: 3, 0x0224F8A0: 4}, 0x0224F8AC
 ITEM_TABLE, ARM9_BASE = 0x021559B0, 0x02000000
 
 
@@ -79,25 +82,56 @@ def apply(rom, txt=DEFAULT_TXT):
     before = bytes(blob.data)
     orig = read_lists(blob.u32, lambda a: struct.unpack("<h", blob.read(a, 2))[0])
     rows = checks.Rows(txt)
+    ptrs, shops, long, last = {i: p for i, (p, _) in enumerate(orig)}, {}, {}, {"shop": N_SHOPS - 1, "list": N_LISTS - 1}
+    lists_of = []
     for n, w in rows:
         with rows.line(n):
             if w[0] == "shop":
                 checks.columns(w[1:], ("shop", "list0", "list1", "list2", "list3", "type"))
-                shop = checks.number(w[1], "shop", 0, N_SHOPS - 1)
+                shop = checks.number(w[1], "shop", 0, 255)
                 rows.once(n, ("shop", shop), "shop %d" % shop)
-                slots = [checks.number(x, "list", 0, N_LISTS - 1, none=-1) for x in w[2:6]]
-                blob.write(SHOPS + 5 * shop, struct.pack("<4bB", *slots, checks.number(w[6], "type", 0, 255)))
+                slots = [checks.number(x, "list", 0, 127, none=-1) for x in w[2:6]]
+                lists_of.append((n, slots))
+                shops[shop] = struct.pack("<4bB", *slots, checks.number(w[6], "type", 0, 255))
             elif w[0] == "list" and len(w) > 1:
-                num = checks.number(w[1], "list", 0, N_LISTS - 1)
+                num = checks.number(w[1], "list", 0, 127)
                 rows.once(n, ("list", num), "list %d" % num)
-                p, old = orig[num]
+                p, old = orig[num] if num < N_LISTS else (0, [])
                 ids = [checks.number(x, "item", 0, checks.ITEMS - 1) for x in w[2:]]
-                if len(ids) > len(old):
-                    raise ValueError("list %d holds at most %d items, found %d" % (num, len(old), len(ids)))
+                if len(ids) > MAX_ITEMS:
+                    raise ValueError("a list holds at most %d items, found %d" % (MAX_ITEMS, len(ids)))
+                if len(ids) > len(old) or num >= N_LISTS:
+                    if not ids:
+                        raise ValueError("list %d is empty" % num)
+                    long[num] = struct.pack("<%dh" % (len(ids) + 1), *ids, -1)
+                    continue
                 blob.write(p, struct.pack("<%dh" % (len(old) + 1), *(ids + [-1] * (len(old) + 1 - len(ids)))))
             else:
                 raise ValueError("a line starts with `shop <id>` or `list <n>`")
+    for word, have, count in (("shop", shops, N_SHOPS), ("list", {**ptrs, **long}, N_LISTS)):
+        new = sorted(i for i in have if i >= count)
+        if new != list(range(count, count + len(new))):
+            rows.bad.append("%s: new %ss are numbered from %d on without gaps, found %s" % (
+                rows.path, word, count, ", ".join(map(str, new))))
+    for n, slots in lists_of:
+        for s in slots:
+            if s >= N_LISTS and s not in long:
+                rows.error(n, "there is no list %d" % s)
     rows.done()
+    ptrs.update((i, rom.add_extra(data)) for i, data in sorted(long.items()))
+    if len(ptrs) > N_LISTS:
+        blob.set32(PTRS_WORD, rom.add_extra(struct.pack("<%dI" % len(ptrs), *(ptrs[i] for i in sorted(ptrs)))))
+    else:
+        for i in long:
+            blob.set32(PTRS + 4 * i, ptrs[i])
+    for i in shops:
+        if i < N_SHOPS:
+            blob.write(SHOPS + 5 * i, shops[i])
+    if max(shops, default=0) >= N_SHOPS:
+        table = blob.read(SHOPS, 5 * N_SHOPS) + b"".join(shops[i] for i in sorted(shops) if i >= N_SHOPS)
+        at = rom.add_extra(table)
+        for word, plus in SHOP_WORDS.items():
+            blob.set32(word, at + plus)
     return bytes(blob.data) != before
 
 

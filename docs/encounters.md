@@ -52,7 +52,7 @@ See the header of `tools/encounters.py`.  Summary:
 
 ## Editing
 `data/encounters.txt` (`tools/data_text.py`) holds every map record, drop row and stage table; its comments show the columns and species. A
-stage table can get longer or shorter.
+stage table can get longer or shorter. New maps, drop rows and stages: [adding_content](adding_content.md).
 
 ## Addresses
 * The check at `0x020AA568` computes `counter(obj+0x210) -= step(obj+0x214)`; `obj+0x218` counts down to the next re-roll.

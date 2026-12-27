@@ -72,8 +72,10 @@ Each record has a pointer to a node list and the main chain of the line:
 The node list is the tree grid shown in the Digivolution Tree screen: 12-byte nodes
 `col, row, kind, flag, species(u16), w6, w8, links`. Row 5 is the baby, 4 rookie, 3 champion, 2 ultimate, 1 mega and
 row 0 the special forms. `kind` 0 is a normal species node, 3 a special node (species ids 531-536, the "Spots Eggs",
-whose extra words are not understood), and 255 ends the list. `links` bits 0-4 connect a node to the node in that column
-of the row above and bit 11 to the node on its right (`0x020CF624`); the remaining bits are not understood.
+whose extra words are not understood), and 255 ends the list. `links` is one bit per line to another node (`0x020CF600`):
+bits 0-4 go to columns 0-4 of the row above, bits 5-9 to columns 0-4 of the row below, bit 10 to the left and bit 11 to the right.
+Both ends of a line have their bit. Bits 12-15 are not understood. The screen has 5 columns
+and 6 rows with one node each. New nodes can be added ([adding_content](adding_content.md)).
 The per-evolution requirements are a separate table (next section).
 
 ### Digivolution requirements (`data/evolution_requirements.txt`, `tools/evolution_req_data.py`)
