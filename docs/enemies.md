@@ -9,10 +9,10 @@ Each record names the species and carries the level, HP, stats, skills and rewar
 ```
 script op 96 -> encounter_build_wild_party        stores enemy ids at battle_struct+0xC+2i
    -> battle entry 0x02254E6C (overlay 2)         reads those ids
-        Sub_0225309C(slot 6+i, enemy id, flag)    builds the enemy unit (0x114 bytes) at 0x022601F4 + slot*0x114
-          Sub_0225311C: species_get_info(record.species), copies stats, skills and rewards
+        battle_setup_enemy(slot 6+i, enemy id, flag)   fills the unit (0x114 bytes) at 0x0225FB7C + slot*0x114
+          species_get_info(record.species), copies stats, skills and rewards
 ```
-The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array, stride 0x114).
+The player's team uses slots 0-5 and enemies use slots 6 and up. The fields of a unit: [battle](battle.md).
 
 ## Record layout (u16 words; species, level, HP, stats, skill word 13, Bits and EXP boot-verified in-game; rest inferred)
 | word | field | meaning |
@@ -23,15 +23,18 @@ The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array
 | 4 | `attack` | attack (verified: 999 hit far harder) |
 | 5 | `defense` | defense (verified: 999 made hits do almost nothing) |
 | 6 | `speed` | speed (verified: 999 acted first every turn) |
+| 7 | `evasion`, `accuracy` | two bytes, added to the hit formulas ([battle](battle.md)); evasion can be negative |
+| 8 | `critical` | low byte: chance of a critical hit in percent. The high byte (`unk_11`) is unknown |
+| 9-12 | `trait_1` to `trait_4` | traits, by name ([digimon_data](digimon_data.md)) |
 | 13-16 | `skill_1` to `skill_4` | skill ids (0xFFFF = none); word 13 verified: id 1 gave the enemy "Frothy Spit" |
 | 17-20 | `skill_1_chance` to `skill_4_chance` | chance of each skill in percent (inferred: the four add up to 100 in all 582 records and are 0 exactly where the skill slot is empty) |
 | 22-23 | `bits` | Bits reward, u32 (`battle_calc_reward` sums unit+0x24) |
 | 24-25 | `exp` | EXP reward, u32 (unit+0x20) |
 
-The other fields (`unk_XX`) are not understood yet. The table at `0x021559B0` is the item table (`docs/items.md`), not skills.
+The other fields (`unk_XX`) are not understood yet.
 
-## How the battle unit is built from a record (`Sub_0225309C`, overlay 2 `0x02253308`)
-Disassembled with capstone (the asm listing has this part as data). For an enemy slot the record is `r6`:
+## How the battle unit is built from a record (`battle_setup_enemy`, `0x0225309C`)
+For an enemy slot the record is `r6`:
 
 | record offset | goes to | note |
 |---|---|---|
@@ -39,10 +42,10 @@ Disassembled with capstone (the asm listing has this part as data). For an enemy
 | +2 low byte >> 1 | unit+0x6F; bit 0 -> unit+0x72 | flags |
 | +3 | unit+0x70 | level |
 | +4 (u32) | unit+0x34, +0x38 | HP |
-| +8, +0xA, +0xC (s16), +0xE (s8) | unit+0x90..0x9C | stats via `0x02023CB0` (attack, defense, speed, ...) |
-| +0xF | unit+0xA0 | via `0x02023CF8` |
-| +0x10, +0x11 | unit+0xAA, +0xAC | |
-| +0x12 + 2i (words 9-12) | unit+0x62 | |
+| +8, +0xA, +0xC (s16), +0xE (s8) | unit+0x90..0x9C | stats via `0x02023CB0` (attack, defense, speed, evasion) |
+| +0xF | unit+0xA0 | accuracy, via `0x02023CF8` |
+| +0x10, +0x11 | unit+0xAA, +0xAC | critical chance, unknown |
+| +0x12 + 2i (words 9-12) | unit+0x62 + 2i | traits |
 | +0x1A + 2i (words 13-16) | unit+0x40 + 2i | skill ids, used directly as skill table indexes |
 | +0x22 + 2i (words 17-20) | unit+0x50 + 2i | chance of each skill (inferred) |
 | +0x2C | unit+0x24 | Bits reward |
@@ -67,7 +70,4 @@ Op 96 only rolls a wild party when the first enemy id is still -1, so a script t
 those enemies. `data/battles.txt` (`tools/battles.py`) lists all 189 op-101 sites (script, offset, enemy ids with
 names) and `make build` applies edits. The enemy ids index `data/enemies.txt`.
 
-## Randomizing
-Setting `species` of a record changes which Digimon an enemy id is (name, sprite, learnable skills). Keep the
-level/stats/rewards in step with the new species. To change one specific boss or tamer fight, edit its line in
-`data/battles.txt` instead (records are shared by every use of an enemy id).
+A record can be used by many battles and encounters. To change one boss or tamer fight only, change its line in `data/battles.txt`.

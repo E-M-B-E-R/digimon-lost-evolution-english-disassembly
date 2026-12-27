@@ -33,12 +33,13 @@ LAYOUT = records.Layout(
     "species", species_table.STATS, species_table.STAT_SIZE, 376,
     [("unk_00", "u16", "hex"), ("stage", "u8", STAGES, (0, 6)), ("family", "u8", FAMILIES, (0, 8)), ("unk_04", "u16", "hex"),
      ("hp", "s16"), ("mp", "s16"), ("attack", "s16"), ("defense", "s16"), ("speed", "s16"),
-     ("unk_10", "u8"), ("unk_11", "s8"), ("growth_flags", "u16", "hex"),
-     ("unk_14", "u16", "hex"), ("unk_16", "u16", "hex"), ("unk_18", "u16", "hex"), ("unk_1A", "u16", "hex"),
-     ("unk_1C", "u16", "hex")]
+     ("evasion", "s8"), ("unk_11", "s8"), ("growth_flags", "u16", "hex"),
+     ("support_trait", "u16", "trait"), ("trait_1", "u16", "trait"), ("trait_2", "u16", "trait"),
+     ("trait_3", "u16", "trait"), ("trait_4", "u16", "trait")]
     + [("skill_%d" % (i + 1), "u16", "skill") for i in range(6)]
     + [("unk_%02X" % o, "u16", "hex") for o in range(0x2A, 0x38, 2)],
-    users)
+    users, old={"unk_10": "evasion", "unk_14": "support_trait", "unk_16": "trait_1", "unk_18": "trait_2",
+                "unk_1A": "trait_3", "unk_1C": "trait_4"})
 TABLE = records.File("species", [LAYOUT],
     ["Species stat records (ARM9 0x021325EC, 0x38 bytes each).  Fields: docs/digimon_data.md.",
      "hp to speed are the base stats.  growth_flags: bits 0-2 are the growth class."])
