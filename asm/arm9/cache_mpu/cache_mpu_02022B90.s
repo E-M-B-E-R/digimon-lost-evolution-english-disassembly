@@ -3574,7 +3574,7 @@ Sub_02025828::
 	.word    0x02160070          ; 02025840
 
 
-Sub_02025844::
+SoundSub_02025844::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x02025844, 0x18 bytes

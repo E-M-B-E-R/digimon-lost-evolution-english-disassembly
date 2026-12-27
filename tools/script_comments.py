@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Keep readable `;= "..."` comments in data/scripts/*.s: dialogue text and item, Digimon, enemy and place names.
+"""Keep data/scripts/*.s readable: command names, and `;= "..."` comments with dialogue, item, Digimon, enemy and place names.
 
   script_comments.py [scripts_dir]     (or `make comments`, after editing text/ or data/)
 
-Only the `;= "..."` part of a line belongs to this tool.  Code and your own `; comments` stay as they are.  The
+Only the name in front of a command number and the `;= "..."` part belong to this tool: `op57` or an older name becomes
+the name of tools/script_ops.py.  Operands and your own `; comments` stay as they are.  The
 assembler ignores every comment, so the ROM never changes.  Text comes from text/ and names from data/, so the
 comments show your version of the game.  Line breaks are shown as spaces, so a whole sentence can be searched.
 """
@@ -18,9 +19,11 @@ import enemy_data  # noqa: E402
 import item_data  # noqa: E402
 import map_data  # noqa: E402
 import records  # noqa: E402
+import script_ops  # noqa: E402
 import text_data  # noqa: E402
 
 AUTO = re.compile(r'\s*;= "[^"]*"(?: \| "[^"]*")*')
+COMMAND = re.compile(r"^(\s+)((?:[A-Za-z]\w*_|op)(\d+))(?![\w:])( *)")
 INSN = re.compile(r"^\s+(?:\w*_|op)(\d+)\s+(.*)$")
 
 
@@ -59,7 +62,7 @@ class Names:
         """Texts for one instruction; None entries are unknown.  `a` holds ints, or None for variables and labels."""
         if op == 93 and len(a) == 3:                    # say: actor, portrait, message
             return [self.message(3, a[2])]
-        if op == 110 and len(a) >= 7:                   # msg_setup: 3 settings, then 4 or 6 messages
+        if op == 110 and len(a) >= 7:                   # choice: 3 settings, then 4 or 6 messages
             return [self.message(3, m) for m in a[3:]]
         if op == 159 and len(a) == 4:                   # say by a Digimon; mode 1 has one version per personality
             return [self.message(5 if a[0] == 1 else 3, a[2])]
@@ -83,8 +86,17 @@ def _int(tok):
         return None
 
 
+def rename(line):
+    """Give the command of a line its current name; the operands stay in their column where they fit."""
+    m = COMMAND.match(line)
+    if not m or int(m.group(3)) not in script_ops.OPS or m.group(2) == script_ops.mnemonic(int(m.group(3))):
+        return line
+    new, rest = script_ops.mnemonic(int(m.group(3))), line[m.end():]
+    return m.group(1) + ("%-22s %s" % (new, rest) if rest else new)
+
+
 def annotate_line(line, names):
-    line = AUTO.sub("", line)
+    line = rename(AUTO.sub("", line))
     code, semi, note = line.partition(";")
     m = INSN.match(code)
     if not m:
@@ -117,7 +129,7 @@ def main(argv):
             with open(path, "w", encoding="utf-8", newline="") as fh:
                 fh.write(new)
             changed += 1
-    print("updated the comments of %d script(s)" % changed)
+    print("updated the names and comments of %d script(s)" % changed)
 
 
 if __name__ == "__main__":

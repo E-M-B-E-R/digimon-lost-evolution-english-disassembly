@@ -4,10 +4,10 @@
 	.text
 
 
-Display_020F9A98::
+LogoScreensStart::
 ; General logic (not yet identified)
 ; arm at 0x020F9A98, 0x38 bytes, class: display
-; calls: TaskCreate, Display_020F9AEC
+; calls: TaskCreate, LogoSub_020F9AEC
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020F9A98 08402de9
@@ -21,7 +21,7 @@ Display_020F9A98::
 	str      r2, [r0, #0x10]          ; 020F9AB0 102080e5
 	ldr      r0, [r0, #0x14]          ; 020F9AB4 140090e5
 	str      r0, [r1]                 ; 020F9AB8 000081e5
-	bl       Display_020F9AEC         ; 020F9ABC 0a0000eb
+	bl       LogoSub_020F9AEC         ; 020F9ABC 0a0000eb
 	pop      {r3, pc}                 ; 020F9AC0 0880bde8
 	; func pointer -> Display_020F9B0C
 	.word    0x020F9B0C          ; 020F9AC4
@@ -30,7 +30,7 @@ Display_020F9A98::
 	.word    0x0223B5B4          ; 020F9ACC
 
 
-Display_020F9AD0::
+LogoScreensAreOver::
 ; Leaf function (calls nothing)
 ; arm at 0x020F9AD0, 0x1C bytes, class: display
 ; called from 0 known site(s)
@@ -44,7 +44,7 @@ Display_020F9AD0::
 	.word    0x0223B5B4          ; 020F9AE8
 
 
-Display_020F9AEC::
+LogoSub_020F9AEC::
 ; General logic (not yet identified)
 ; arm at 0x020F9AEC, 0x20 bytes, class: display
 ; calls: ModeChange

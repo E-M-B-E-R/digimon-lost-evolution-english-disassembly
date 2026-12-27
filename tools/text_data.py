@@ -31,7 +31,7 @@ PACKS = {
     2: (100, False, "Digimon descriptions"),
     3: (200, True, "dialogue (the message ids of `say` in data/scripts)"),
     4: (50, False, "item, skill and Digivolution descriptions"),
-    5: (100, True, "lines spoken by your Digimon: 6 personalities x 151 messages (op159 in data/scripts)"),
+    5: (100, True, "lines spoken by your Digimon: 6 personalities x 151 messages (digimon_say_159 in data/scripts)"),
 }
 PAGE_MAX = 0xFFFF      # page buffer of the loader MsgLoadPack (sizes at ARM9 0x02121F30)
 # The game keeps the number of strings of a pack in its code and shows string 0 of pack 00 ("ERROR") for any id past it.

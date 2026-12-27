@@ -496,7 +496,7 @@ BtleffSlotsTick::
 ; 0x02231300). The frame timer at 0x0208E104 (add r0,r0,#1) advances a frame
 ; when duration < ticks>>1.
 ; arm at 0x0208E000, 0x280 bytes
-; calls: CacheMpu_02079258, Sub_0207FEC4, BtleffSub_0208E3C8, Sub_0208DE84, ObjSetPosition, ObjFlagsSet, Sub_020850D8, Sub_0208EBB8
+; calls: CacheMpu_02079258, BlendSetPercent, BtleffSub_0208E3C8, Sub_0208DE84, ObjSetPosition, ObjFlagsSet, ObjGetFlags, Sub_0208EBB8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0208E000 f04f2de9
@@ -558,7 +558,7 @@ BtleffSlotsTick::
 	add      r3, ip, r3, lsr #28      ; 0208E0D0 233e8ce0
 	asr      r3, r3, #4               ; 0208E0D4 4332a0e1
 	ldm      r2, {r1, r2}             ; 0208E0D8 060092e8
-	bl       Sub_0207FEC4             ; 0208E0DC 78c7ffeb
+	bl       BlendSetPercent          ; 0208E0DC 78c7ffeb
 	add      r0, r7, #0x200           ; 0208E0E0 020c87e2
 	ldrsh    r1, [r0, #0x58]          ; 0208E0E4 f815d0e1
 	add      r1, r1, #1               ; 0208E0E8 011081e2
@@ -601,7 +601,7 @@ BtleffSlotsTick::
 	add      r2, r5, r2, lsl #2       ; 0208E178 022185e0
 	ldr      r2, [r2, #4]             ; 0208E17C 042092e5
 	mov      r3, #0x64                ; 0208E180 6430a0e3
-	bl       Sub_0207FEC4             ; 0208E184 4ec7ffeb
+	bl       BlendSetPercent          ; 0208E184 4ec7ffeb
 .loc_0208E188:
 	add      r0, r4, r8, lsl #1       ; 0208E188 880084e0
 	add      r0, r0, #0x1300          ; 0208E18C 130c80e2
@@ -632,11 +632,11 @@ BtleffSlotsTick::
 	ldr      r2, [sp, #8]             ; 0208E1F0 08209de5
 	mov      r0, sb                   ; 0208E1F4 0900a0e1
 	mov      r3, #0x32                ; 0208E1F8 3230a0e3
-	bl       Sub_0207FEC4             ; 0208E1FC 30c7ffeb
+	bl       BlendSetPercent          ; 0208E1FC 30c7ffeb
 	add      r0, r4, r8, lsl #2       ; 0208E200 080184e0
 	add      r0, r0, #0x1000          ; 0208E204 010a80e2
 	ldr      r0, [r0, #0x3b0]         ; 0208E208 b00390e5
-	bl       Sub_020850D8             ; 0208E20C b1dbffeb
+	bl       ObjGetFlags              ; 0208E20C b1dbffeb
 	tst      r0, #0x40                ; 0208E210 400010e3
 	beq      .loc_0208E250            ; 0208E214 0d00000a
 	mov      r0, r8                   ; 0208E218 0800a0e1
@@ -652,7 +652,7 @@ BtleffSlotsTick::
 	add      r2, r5, r2, lsl #2       ; 0208E240 022185e0
 	ldr      r2, [r2, #4]             ; 0208E244 042092e5
 	mov      r3, #0x64                ; 0208E248 6430a0e3
-	bl       Sub_0207FEC4             ; 0208E24C 1cc7ffeb
+	bl       BlendSetPercent          ; 0208E24C 1cc7ffeb
 .loc_0208E250:
 	add      r0, r8, #1               ; 0208E250 010088e2
 	lsl      r0, r0, #0x10            ; 0208E254 0008a0e1
@@ -3034,7 +3034,7 @@ Sub_0208F7F0::
 Sub_020901C4::
 ; Uses multiply instructions
 ; arm at 0x020901C4, 0x2A8 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_0208F7F0, Thunk_02088E5C, Sub_0209046C, Sub_020CA888
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Sub_0208F7F0, Thunk_02088E5C, Sub_0209046C, Sub_020CA888
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020901C4 f8402de9
@@ -3066,7 +3066,7 @@ Sub_020901C4::
 	mov      r0, r5                   ; 02090228 0500a0e1
 	ldrsh    r1, [r1, #0x12]          ; 0209022C f211d1e1
 	strh     r1, [sp, #0xe]           ; 02090230 be10cde1
-	bl       Thunk_02088128           ; 02090234 bbdfffeb
+	bl       ImageLoad                ; 02090234 bbdfffeb
 	ldr      r0, [r4]                 ; 02090238 000094e5
 	add      r1, sp, #0x10            ; 0209023C 10108de2
 	ldr      ip, [r0, #0x1c]          ; 02090240 1cc090e5
@@ -7832,7 +7832,7 @@ Sub_02094268::
 Sub_020943A8::
 ; Contains a loop
 ; arm at 0x020943A8, 0x1478 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020CA7AC, Sub_020CA7D4, UiObjSetFlag2, Sub_020CA930, Sub_02093A80
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Sub_020CA7AC, Sub_020CA7D4, UiObjSetFlag2, Sub_020CA930, Sub_02093A80
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020943A8 f04f2de9
@@ -7859,7 +7859,7 @@ Sub_020943A8::
 	mov      r0, r4                   ; 020943FC 0400a0e1
 	ldrsh    r1, [r1, #0xbe]          ; 02094400 fe1bd1e1
 	strh     r1, [sp, #0x26]          ; 02094404 b612cde1
-	bl       Thunk_02088128           ; 02094408 46cfffeb
+	bl       ImageLoad                ; 02094408 46cfffeb
 	ldr      r0, [r6, #4]             ; 0209440C 040096e5
 	add      r1, sp, #0x28            ; 02094410 28108de2
 	ldr      r8, [r0, #0x1c]          ; 02094414 1c8090e5

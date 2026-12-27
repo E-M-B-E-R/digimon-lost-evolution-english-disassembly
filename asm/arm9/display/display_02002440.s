@@ -4,7 +4,7 @@
 	.text
 
 
-Sub_02002440::
+SoftSub_02002440::
 ; General logic (not yet identified)
 ; arm at 0x02002440, 0x64 bytes
 ; calls: CacheMpu_020079A4, Memcpy_02007EA8
@@ -39,7 +39,7 @@ Sub_02002440::
 	.word    0x021460E4          ; 020024A0
 
 
-Sub_020024A4::
+SoftSub_020024A4::
 ; General logic (not yet identified)
 ; arm at 0x020024A4, 0x5C bytes
 ; calls: CacheMpu_020079A4, Memcpy_02007EA8

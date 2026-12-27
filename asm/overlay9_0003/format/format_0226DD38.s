@@ -420,7 +420,7 @@ NetStepWlB::
 	ldr      r0, [pc, #0x60]          ; 0226E2AC 60009fe5
 	bl       Sub_02111140             ; 0226E2B0 a28bfaeb
 	mov      r0, fp                   ; 0226E2B4 0b00a0e1
-	bl       Thunk_021111A0           ; 0226E2B8 b88bfaeb
+	bl       SaveSub_021111A0         ; 0226E2B8 b88bfaeb
 	mov      r0, #0x2a                ; 0226E2BC 2a00a0e3
 	bl       MsgGetStringBank7        ; 0226E2C0 6b60faeb
 	str      r0, [sp]                 ; 0226E2C4 00008de5

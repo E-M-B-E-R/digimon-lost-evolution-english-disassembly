@@ -1094,10 +1094,10 @@ Display_020EC6E4::
 	.word    0x0223B540          ; 020EC6FC
 
 
-Sub_020EC700::
+LabStart::
 ; General logic (not yet identified)
 ; arm at 0x020EC700, 0x44 bytes
-; calls: CacheMpu_02079040, Format_020EC808
+; calls: CacheMpu_02079040, LabSub_020EC808
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020EC700 10402de9
@@ -1114,7 +1114,7 @@ Sub_020EC700::
 	bl       CacheMpu_02079040        ; 020EC724 4532feeb
 	ldr      r1, [r0, #0x14]          ; 020EC728 141090e5
 	str      r1, [r4]                 ; 020EC72C 001084e5
-	bl       Format_020EC808          ; 020EC730 340000eb
+	bl       LabSub_020EC808          ; 020EC730 340000eb
 	pop      {r4, pc}                 ; 020EC734 1080bde8
 	.word    0x0223B544          ; 020EC738
 	; func pointer -> Sub_020EC7D4
@@ -1123,7 +1123,7 @@ Sub_020EC700::
 	.word    0x020EC7E4          ; 020EC740
 
 
-Sub_020EC744::
+LabIsClosed::
 ; Leaf function (calls nothing)
 ; arm at 0x020EC744, 0x1C bytes
 ; called from 0 known site(s)
@@ -1212,7 +1212,7 @@ Sub_020EC7E4::
 	.word    0x0223B544          ; 020EC804
 
 
-Format_020EC808::
+LabSub_020EC808::
 ; General logic (not yet identified)
 ; arm at 0x020EC808, 0x4C bytes, class: format
 ; calls: MsgAllocSlot, MsgLoadPack, Sub_020EC760
@@ -2481,7 +2481,7 @@ Sub_020ED670::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020ED670, 0x5E8 bytes
-; calls: TaskGetCurrent, CacheMpu_0208938C, ObjCreate, SoundEffectPlay, Sub_02079BE8, Sub_0208AEC0, Sub_0208AE1C, Sub_0208AF4C ...
+; calls: TaskGetCurrent, CacheMpu_0208938C, ObjCreate, SoundEffectPlay, Sub_02079BE8, PaletteFlashStart, Sub_0208AE1C, PaletteAnimIsRunning ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, lr}     ; 020ED670 f0402de9
@@ -2647,7 +2647,7 @@ Sub_020ED670::
 	lsr      r1, r0, #0x10            ; 020ED888 2018a0e1
 	mov      r0, #0xc4                ; 020ED88C c400a0e3
 	mov      r2, #0x100               ; 020ED890 012ca0e3
-	bl       Sub_0208AEC0             ; 020ED894 8975feeb
+	bl       PaletteFlashStart        ; 020ED894 8975feeb
 	str      r0, [r7, #0x74]          ; 020ED898 740087e5
 	str      r5, [sp]                 ; 020ED89C 00508de5
 	str      r4, [sp, #4]             ; 020ED8A0 04408de5
@@ -2662,7 +2662,7 @@ Sub_020ED670::
 	b        .loc_020EDA04            ; 020ED8C4 4e0000ea
 .loc_020ED8C8:
 	ldr      r0, [r7, #0x78]          ; 020ED8C8 780097e5
-	bl       Sub_0208AF4C             ; 020ED8CC 9e75feeb
+	bl       PaletteAnimIsRunning     ; 020ED8CC 9e75feeb
 	cmp      r0, #0                   ; 020ED8D0 000050e3
 	bne      .loc_020EDC04            ; 020ED8D4 ca00001a
 	ldr      r0, [r7, #0x74]          ; 020ED8D8 740097e5
@@ -2757,11 +2757,11 @@ Sub_020ED670::
 	bl       Sub_0208AF64             ; 020EDA2C 4c75feeb
 .loc_020EDA30:
 	ldr      r0, [r7, #0x74]          ; 020EDA30 740097e5
-	bl       Sub_0208AF4C             ; 020EDA34 4475feeb
+	bl       PaletteAnimIsRunning     ; 020EDA34 4475feeb
 	cmp      r0, #0                   ; 020EDA38 000050e3
 	bne      .loc_020EDC04            ; 020EDA3C 7000001a
 	ldr      r0, [r7, #0x78]          ; 020EDA40 780097e5
-	bl       Sub_0208AF4C             ; 020EDA44 4075feeb
+	bl       PaletteAnimIsRunning     ; 020EDA44 4075feeb
 	cmp      r0, #0                   ; 020EDA48 000050e3
 	bne      .loc_020EDC04            ; 020EDA4C 6c00001a
 	str      r5, [r7, #0x74]          ; 020EDA50 745087e5

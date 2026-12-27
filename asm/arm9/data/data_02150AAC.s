@@ -2541,13 +2541,13 @@
 	.word    0x0209D3C4          ; 02153074
 	; func pointer -> ScriptOp001Jump
 	.word    0x0209D440          ; 02153078
-	; func pointer -> ScriptOp002Branch2
+	; func pointer -> ScriptOp002Jump
 	.word    0x0209D458          ; 0215307C
-	; func pointer -> ScriptOp003Branch3
+	; func pointer -> ScriptOp003Jump
 	.word    0x0209D470          ; 02153080
-	; func pointer -> ScriptOp004Branch4
+	; func pointer -> ScriptOp004JumpIfVar
 	.word    0x0209D488          ; 02153084
-	; func pointer -> ScriptOp005Branch5
+	; func pointer -> ScriptOp005Jump
 	.word    0x0209D4BC          ; 02153088
 	; func pointer -> ScriptOp006Call
 	.word    0x0209D4D4          ; 0215308C
@@ -2555,73 +2555,73 @@
 	.word    0x0209D4F4          ; 02153090
 	; func pointer -> ScriptOp008Spawn
 	.word    0x0209D524          ; 02153094
-	; func pointer -> ScriptOp009
+	; func pointer -> ScriptOp009ScriptLoad
 	.word    0x0209D548          ; 02153098
 	; func pointer -> ScriptOp010Goto
 	.word    0x0209D56C          ; 0215309C
 	; func pointer -> ScriptOp011WaitFrames
 	.word    0x0209D3EC          ; 021530A0
-	; func pointer -> ScriptOp012
+	; func pointer -> ScriptOp012VarRandom
 	.word    0x0209D584          ; 021530A4
-	; func pointer -> ScriptOp013
+	; func pointer -> ScriptOp013IfPad
 	.word    0x0209D5B8          ; 021530A8
-	; func pointer -> ScriptOp014
+	; func pointer -> ScriptOp014WaitButton
 	.word    0x0209D690          ; 021530AC
-	; func pointer -> ScriptOp015
+	; func pointer -> ScriptOp015VarInc
 	.word    0x0209D70C          ; 021530B0
-	; func pointer -> ScriptOp016
+	; func pointer -> ScriptOp016VarDec
 	.word    0x0209D730          ; 021530B4
-	; func pointer -> ScriptOp017
+	; func pointer -> ScriptOp017VarAdd
 	.word    0x0209D754          ; 021530B8
-	; func pointer -> ScriptOp018
+	; func pointer -> ScriptOp018VarSub
 	.word    0x0209D780          ; 021530BC
-	; func pointer -> ScriptOp019
+	; func pointer -> ScriptOp019VarSet
 	.word    0x0209D7AC          ; 021530C0
-	; func pointer -> ScriptOp020
+	; func pointer -> ScriptOp020WaitVar
 	.word    0x0209D7D0          ; 021530C4
-	; func pointer -> ScriptOp021IfVarGoto
+	; func pointer -> ScriptOp021IfVar
 	.word    0x0209D80C          ; 021530C8
 	; func pointer -> ScriptOp022SpawnSlot
 	.word    0x0209D908          ; 021530CC
 	; func pointer -> ScriptOp023SpawnFileSlot
 	.word    0x0209D974          ; 021530D0
-	; func pointer -> ScriptOp024
+	; func pointer -> ScriptOp024SlotPause
 	.word    0x0209D9E8          ; 021530D4
-	; func pointer -> ScriptOp025
+	; func pointer -> ScriptOp025SlotResume
 	.word    0x0209DA08          ; 021530D8
-	; func pointer -> ScriptOp026
+	; func pointer -> ScriptOp026SlotStop
 	.word    0x0209DA28          ; 021530DC
-	; func pointer -> ScriptOp027
+	; func pointer -> ScriptOp027SlotWait
 	.word    0x0209DA94          ; 021530E0
-	; func pointer -> ScriptOp028
+	; func pointer -> ScriptOp028ParentVarSet
 	.word    0x0209DB08          ; 021530E4
-	; func pointer -> ScriptOp029
+	; func pointer -> ScriptOp029ParentVarGet
 	.word    0x0209DB34          ; 021530E8
-	; func pointer -> ScriptOp030
+	; func pointer -> ScriptOp030Nop
 	.word    0x0209DB6C          ; 021530EC
-	; func pointer -> ScriptOp031
+	; func pointer -> ScriptOp031Nop
 	.word    0x0209DB70          ; 021530F0
 	; func pointer -> ScriptOp032ModeChange
 	.word    0x0209DB74          ; 021530F4
-	; func pointer -> ScriptOp033
+	; func pointer -> ScriptOp033IfNotReset
 	.word    0x0209DB90          ; 021530F8
-	; func pointer -> ScriptOp034
+	; func pointer -> ScriptOp034BlendSet
 	.word    0x0209DBB4          ; 021530FC
-	; func pointer -> ScriptOp035
+	; func pointer -> ScriptOp035BlendOff
 	.word    0x0209DBF8          ; 02153100
-	; func pointer -> ScriptOp036
+	; func pointer -> ScriptOp036VarHour
 	.word    0x0209DC08          ; 02153104
-	; func pointer -> ScriptOp037
+	; func pointer -> ScriptOp037Nop
 	.word    0x0209DC3C          ; 02153108
-	; func pointer -> ScriptOp038
+	; func pointer -> ScriptOp038SoftResetOn
 	.word    0x0209DC4C          ; 0215310C
-	; func pointer -> ScriptOp039
+	; func pointer -> ScriptOp039SoftResetOff
 	.word    0x0209DC58          ; 02153110
-	; func pointer -> ScriptOp040
+	; func pointer -> ScriptOp040Nop
 	.word    0x0209DC64          ; 02153114
-	; func pointer -> ScriptOp041
+	; func pointer -> ScriptOp041MusicPlay
 	.word    0x0209DC74          ; 02153118
-	; func pointer -> ScriptOp042
+	; func pointer -> ScriptOp042MusicWait
 	.word    0x0209DCE0          ; 0215311C
 	; func pointer -> ScriptOp043SoundPlay
 	.word    0x0209DD0C          ; 02153120
@@ -2631,55 +2631,55 @@
 	.word    0x0209DD80          ; 02153128
 	; func pointer -> ScriptOp046FlagClear
 	.word    0x0209DD90          ; 0215312C
-	; func pointer -> ScriptOp047FlagGoto
+	; func pointer -> ScriptOp047IfFlag
 	.word    0x0209DDE0          ; 02153130
-	; func pointer -> ScriptOp048FlagsAllGoto
+	; func pointer -> ScriptOp048IfFlagsAll
 	.word    0x0209DE20          ; 02153134
-	; func pointer -> ScriptOp049FlagsAnyGoto
+	; func pointer -> ScriptOp049IfFlagsAny
 	.word    0x0209DE7C          ; 02153138
-	; func pointer -> ScriptOp050
+	; func pointer -> ScriptOp050MapLoad
 	.word    0x0209DEE4          ; 0215313C
-	; func pointer -> ScriptOp051ObjDestroy
+	; func pointer -> ScriptOp051MapUnload
 	.word    0x0209E018          ; 02153140
-	; func pointer -> ScriptOp052
+	; func pointer -> ScriptOp052AreaTrigger
 	.word    0x0209E0C4          ; 02153144
 	; func pointer -> ScriptOp053ActorSpawn
 	.word    0x0209E1E4          ; 02153148
-	; func pointer -> ScriptOp054
+	; func pointer -> ScriptOp054PlayerPlace
 	.word    0x0209E3A8          ; 0215314C
-	; func pointer -> ScriptOp055
+	; func pointer -> ScriptOp055SetHandler
 	.word    0x0209E60C          ; 02153150
 	; func pointer -> ScriptOp056RunHandler
 	.word    0x0209E624          ; 02153154
-	; func pointer -> ScriptOp057
+	; func pointer -> ScriptOp057ControlOn
 	.word    0x0209E5C0          ; 02153158
-	; func pointer -> ScriptOp058
+	; func pointer -> ScriptOp058ControlOff
 	.word    0x0209E5F8          ; 0215315C
 	; func pointer -> ScriptOp059ObjCreate
 	.word    0x0209E660          ; 02153160
-	; func pointer -> ScriptOp060
+	; func pointer -> ScriptOp060ObjSetAnim
 	.word    0x0209E814          ; 02153164
-	; func pointer -> ScriptOp061
+	; func pointer -> ScriptOp061ObjWaitAnim
 	.word    0x0209E84C          ; 02153168
 	; func pointer -> ScriptOp062ObjSetPosition
 	.word    0x0209E884          ; 0215316C
-	; func pointer -> ScriptOp063
+	; func pointer -> ScriptOp063ObjMove
 	.word    0x0209E8B8          ; 02153170
-	; func pointer -> ScriptOp064
+	; func pointer -> ScriptOp064ObjMoveCurve
 	.word    0x0209E930          ; 02153174
-	; func pointer -> ScriptOp065
+	; func pointer -> ScriptOp065ObjWaitMove
 	.word    0x0209E8F8          ; 02153178
 	; func pointer -> ScriptOp066ObjFlagsSet
 	.word    0x0209EAD0          ; 0215317C
 	; func pointer -> ScriptOp067ObjFlagsClear
 	.word    0x0209EAF8          ; 02153180
-	; func pointer -> ScriptOp068Draw
+	; func pointer -> ScriptOp068ImageShow
 	.word    0x0209EB64          ; 02153184
-	; func pointer -> ScriptOp069
+	; func pointer -> ScriptOp069MenuScript
 	.word    0x0209ECE4          ; 02153188
 	; func pointer -> ScriptOp070Warp
 	.word    0x0209ED88          ; 0215318C
-	; func pointer -> ScriptOp071
+	; func pointer -> ScriptOp071CameraFollow
 	.word    0x0209EE90          ; 02153190
 	; func pointer -> ScriptOp072CameraSet
 	.word    0x0209EEAC          ; 02153194
@@ -2687,7 +2687,7 @@
 	.word    0x0209EFBC          ; 02153198
 	; func pointer -> ScriptOp074CameraLookAt
 	.word    0x0209EEE0          ; 0215319C
-	; func pointer -> ScriptOp075
+	; func pointer -> ScriptOp075ActorPlaceAt
 	.word    0x0209EFE8          ; 021531A0
 	; func pointer -> ScriptOp076ActorMoveRel
 	.word    0x0209F10C          ; 021531A4
@@ -2697,243 +2697,243 @@
 	.word    0x0209F224          ; 021531AC
 	; func pointer -> ScriptOp079ActorSetFrame
 	.word    0x0209F278          ; 021531B0
-	; func pointer -> ScriptOp080
+	; func pointer -> ScriptOp080ActorWaitAnim
 	.word    0x0209F2BC          ; 021531B4
-	; func pointer -> ScriptOp081
+	; func pointer -> ScriptOp081ActorEmote
 	.word    0x0209F2F8          ; 021531B8
-	; func pointer -> ScriptOp082
+	; func pointer -> ScriptOp082ActorWaitEmote
 	.word    0x0209F320          ; 021531BC
-	; func pointer -> ScriptOp083
+	; func pointer -> ScriptOp083ActorRemove
 	.word    0x0209E38C          ; 021531C0
-	; func pointer -> ScriptOp084
+	; func pointer -> ScriptOp084PlayerRemove
 	.word    0x0209F408          ; 021531C4
-	; func pointer -> ScriptOp085
+	; func pointer -> ScriptOp085PaletteRotate
 	.word    0x0209F424          ; 021531C8
 	; func pointer -> ScriptOp086ScreenFade
 	.word    0x0209F484          ; 021531CC
 	; func pointer -> ScriptOp087WaitFade
 	.word    0x0209F50C          ; 021531D0
-	; func pointer -> ScriptOp088
+	; func pointer -> ScriptOp088LayersShow
 	.word    0x0209F538          ; 021531D4
-	; func pointer -> ScriptOp089Draw
+	; func pointer -> ScriptOp089ImageShowPart
 	.word    0x0209EBF8          ; 021531D8
 	; func pointer -> ScriptOp090TextboxOpen
 	.word    0x0209F604          ; 021531DC
-	; func pointer -> ScriptOp091
+	; func pointer -> ScriptOp091TextboxClear
 	.word    0x0209F984          ; 021531E0
 	; func pointer -> ScriptOp092TextboxClose
 	.word    0x0209F9A4          ; 021531E4
 	; func pointer -> ScriptOp093Say
 	.word    0x0209FCAC          ; 021531E8
-	; func pointer -> ScriptOp094
+	; func pointer -> ScriptOp094TextboxHide
 	.word    0x020A029C          ; 021531EC
-	; func pointer -> ScriptOp095
+	; func pointer -> ScriptOp095MusicVolume
 	.word    0x020A0330          ; 021531F0
 	; func pointer -> ScriptOp096EncounterStart
 	.word    0x020A0360          ; 021531F4
-	; func pointer -> ScriptOp097
+	; func pointer -> ScriptOp097MusicSave
 	.word    0x020A0D00          ; 021531F8
-	; func pointer -> ScriptOp098
+	; func pointer -> ScriptOp098MusicRestore
 	.word    0x020A0D18          ; 021531FC
 	; func pointer -> ScriptOp099StageTrigger
 	.word    0x020A0D2C          ; 02153200
-	; func pointer -> ScriptOp100
+	; func pointer -> ScriptOp100ObjRemove
 	.word    0x0209E7EC          ; 02153204
-	; func pointer -> ScriptOp101
+	; func pointer -> ScriptOp101BattleEnemies
 	.word    0x020A0BA0          ; 02153208
-	; func pointer -> ScriptOp102
+	; func pointer -> ScriptOp102BattleOption
 	.word    0x020A0C20          ; 0215320C
-	; func pointer -> ScriptOp103
+	; func pointer -> ScriptOp103BattleMusic
 	.word    0x020A0CAC          ; 02153210
-	; func pointer -> ScriptOp104
+	; func pointer -> ScriptOp104BattleBackground
 	.word    0x020A0CC8          ; 02153214
-	; func pointer -> ScriptOp105
+	; func pointer -> ScriptOp105BattleInit
 	.word    0x020A0CE4          ; 02153218
-	; func pointer -> ScriptOp106
+	; func pointer -> ScriptOp106ActorFaceActor
 	.word    0x020A0E2C          ; 0215321C
-	; func pointer -> ScriptOp107
+	; func pointer -> ScriptOp107ImageLoad
 	.word    0x0209ECC4          ; 02153220
-	; func pointer -> ScriptOp108
+	; func pointer -> ScriptOp108ImageFree
 	.word    0x0209ECD4          ; 02153224
-	; func pointer -> ScriptOp109SpawnTask
+	; func pointer -> ScriptOp109FadeOnPlayer
 	.word    0x020A0E74          ; 02153228
-	; func pointer -> ScriptOp110MsgSetup
+	; func pointer -> ScriptOp110Choice
 	.word    0x020A1108          ; 0215322C
-	; func pointer -> ScriptOp111Touch
+	; func pointer -> ScriptOp111IfTouchArea
 	.word    0x020A12CC          ; 02153230
-	; func pointer -> ScriptOp112Touch
+	; func pointer -> ScriptOp112IfTouchBox
 	.word    0x020A13BC          ; 02153234
-	; func pointer -> ScriptOp113
+	; func pointer -> ScriptOp113IfTouchObj
 	.word    0x020A1480          ; 02153238
 	; func pointer -> ScriptOp114ActorSetPose
 	.word    0x020A14E0          ; 0215323C
-	; func pointer -> ScriptOp115
+	; func pointer -> ScriptOp115IfFacing
 	.word    0x020A1514          ; 02153240
-	; func pointer -> ScriptOp116SpawnTask
+	; func pointer -> ScriptOp116AreaMap
 	.word    0x020A17DC          ; 02153244
-	; func pointer -> ScriptOp117
+	; func pointer -> ScriptOp117WorldUnlock
 	.word    0x020A1B20          ; 02153248
-	; func pointer -> ScriptOp118
+	; func pointer -> ScriptOp118AreaUnlock
 	.word    0x020A1B10          ; 0215324C
-	; func pointer -> ScriptOp119SpawnTask
+	; func pointer -> ScriptOp119WorldMenu
 	.word    0x020A15D4          ; 02153250
-	; func pointer -> ScriptOp120SpawnTask
+	; func pointer -> ScriptOp120ShopOpen
 	.word    0x020A1B30          ; 02153254
 	; func pointer -> ScriptOp121GiveItem
 	.word    0x020A1E0C          ; 02153258
-	; func pointer -> ScriptOp122
+	; func pointer -> ScriptOp122GiveBits
 	.word    0x020A1E54          ; 0215325C
-	; func pointer -> ScriptOp123
+	; func pointer -> ScriptOp123GiveTamerPoints
 	.word    0x020A1E74          ; 02153260
-	; func pointer -> ScriptOp124
+	; func pointer -> ScriptOp124TextboxShake
 	.word    0x020A1E94          ; 02153264
 	; func pointer -> ScriptOp125PartyActorsPlace
 	.word    0x020A1F88          ; 02153268
-	; func pointer -> ScriptOp126
+	; func pointer -> ScriptOp126PartyActorsRemove
 	.word    0x020A1F78          ; 0215326C
-	; func pointer -> ScriptOp127ActorMoveToPart
+	; func pointer -> ScriptOp127ActorMoveToActor
 	.word    0x0209F03C          ; 02153270
-	; func pointer -> ScriptOp128ObjCreate
+	; func pointer -> ScriptOp128ObjCreateAtPoint
 	.word    0x0209E71C          ; 02153274
-	; func pointer -> ScriptOp129
+	; func pointer -> ScriptOp129PartyTrailReset
 	.word    0x020A1FD4          ; 02153278
-	; func pointer -> ScriptOp130
+	; func pointer -> ScriptOp130ImageMove
 	.word    0x020A2234          ; 0215327C
-	; func pointer -> ScriptOp131
+	; func pointer -> ScriptOp131ImageSetPosition
 	.word    0x020A2548          ; 02153280
-	; func pointer -> ScriptOp132
+	; func pointer -> ScriptOp132ActorChangeSprite
 	.word    0x020A2588          ; 02153284
-	; func pointer -> ScriptOp133
+	; func pointer -> ScriptOp133VarGetInfo
 	.word    0x020A2680          ; 02153288
-	; func pointer -> ScriptOp134ActorShow
+	; func pointer -> ScriptOp134ActorShadow
 	.word    0x020A2D84          ; 0215328C
-	; func pointer -> ScriptOp135
+	; func pointer -> ScriptOp135ScriptEnter
 	.word    0x0209ED58          ; 02153290
-	; func pointer -> ScriptOp136
+	; func pointer -> ScriptOp136PartyFindFieldSkill
 	.word    0x020A2DB0          ; 02153294
-	; func pointer -> ScriptOp137NameSlot
+	; func pointer -> ScriptOp137IfPlatesBelow
 	.word    0x020A2E30          ; 02153298
-	; func pointer -> ScriptOp138
+	; func pointer -> ScriptOp138PartyHeal
 	.word    0x020A2EBC          ; 0215329C
-	; func pointer -> ScriptOp139
+	; func pointer -> ScriptOp139PlatesHandIn
 	.word    0x020A2EF0          ; 021532A0
-	; func pointer -> ScriptOp140SpawnTask
+	; func pointer -> ScriptOp140QuestCounter
 	.word    0x020A2F14          ; 021532A4
-	; func pointer -> ScriptOp141
+	; func pointer -> ScriptOp141IfItem
 	.word    0x020A31DC          ; 021532A8
-	; func pointer -> ScriptOp142SetScanRate
+	; func pointer -> ScriptOp142ScanRateSet
 	.word    0x020A3214          ; 021532AC
 	; func pointer -> ScriptOp143GiveDigimon
 	.word    0x020A3234          ; 021532B0
-	; func pointer -> ScriptOp144
+	; func pointer -> ScriptOp144DigimonRename
 	.word    0x020A330C          ; 021532B4
-	; func pointer -> ScriptOp145
+	; func pointer -> ScriptOp145PartyAdd
 	.word    0x020A3274          ; 021532B8
-	; func pointer -> ScriptOp146
+	; func pointer -> ScriptOp146MenuOpen
 	.word    0x020A3C04          ; 021532BC
-	; func pointer -> ScriptOp147
+	; func pointer -> ScriptOp147PartyClear
 	.word    0x020A3DE8          ; 021532C0
-	; func pointer -> ScriptOp148
+	; func pointer -> ScriptOp148PartySet
 	.word    0x020A3E08          ; 021532C4
-	; func pointer -> ScriptOp149
+	; func pointer -> ScriptOp149TitleScreen
 	.word    0x020A3E78          ; 021532C8
-	; func pointer -> ScriptOp150
+	; func pointer -> ScriptOp150SoundVolume
 	.word    0x020A0348          ; 021532CC
-	; func pointer -> ScriptOp151
+	; func pointer -> ScriptOp151LabOpen
 	.word    0x020A1FE4          ; 021532D0
-	; func pointer -> ScriptOp152
+	; func pointer -> ScriptOp152FarmOpen
 	.word    0x020A205C          ; 021532D4
-	; func pointer -> ScriptOp153
+	; func pointer -> ScriptOp153FieldScreen
 	.word    0x020A2170          ; 021532D8
-	; func pointer -> ScriptOp154
+	; func pointer -> ScriptOp154FarmCreate
 	.word    0x020A3F3C          ; 021532DC
-	; func pointer -> ScriptOp155
+	; func pointer -> ScriptOp155FarmRename
 	.word    0x020A3F80          ; 021532E0
-	; func pointer -> ScriptOp156
+	; func pointer -> ScriptOp156FarmAddDigimon
 	.word    0x020A410C          ; 021532E4
-	; func pointer -> ScriptOp157
+	; func pointer -> ScriptOp157DigimonSetLevel
 	.word    0x020A4134          ; 021532E8
-	; func pointer -> ScriptOp158
+	; func pointer -> ScriptOp158ResumeDone
 	.word    0x020A4170          ; 021532EC
-	; func pointer -> ScriptOp159
+	; func pointer -> ScriptOp159DigimonSay
 	.word    0x020A4180          ; 021532F0
-	; func pointer -> ScriptOp160
+	; func pointer -> ScriptOp160FieldScreenPanel
 	.word    0x020A4210          ; 021532F4
-	; func pointer -> ScriptOp161
+	; func pointer -> ScriptOp161FieldScreenActors
 	.word    0x020A4248          ; 021532F8
-	; func pointer -> ScriptOp162
+	; func pointer -> ScriptOp162Nop
 	.word    0x020A4270          ; 021532FC
-	; func pointer -> ScriptOp163
+	; func pointer -> ScriptOp163Nop
 	.word    0x020A487C          ; 02153300
-	; func pointer -> ScriptOp164
+	; func pointer -> ScriptOp164Nop
 	.word    0x020A4884          ; 02153304
-	; func pointer -> ScriptOp165
+	; func pointer -> ScriptOp165Nop
 	.word    0x020A488C          ; 02153308
-	; func pointer -> ScriptOp166
+	; func pointer -> ScriptOp166Nop
 	.word    0x020A4890          ; 0215330C
-	; func pointer -> ScriptOp167
+	; func pointer -> ScriptOp167CameraLookAtPoint
 	.word    0x0209EF4C          ; 02153310
-	; func pointer -> ScriptOp168
+	; func pointer -> ScriptOp168Nop
 	.word    0x020A4888          ; 02153314
-	; func pointer -> ScriptOp169
+	; func pointer -> ScriptOp169IfNoDigimonMark
 	.word    0x020A28DC          ; 02153318
-	; func pointer -> ScriptOp170
+	; func pointer -> ScriptOp170DigimonMark
 	.word    0x020A2914          ; 0215331C
-	; func pointer -> ScriptOp171FlagTest
+	; func pointer -> ScriptOp171IfQuest
 	.word    0x020A2934          ; 02153320
-	; func pointer -> ScriptOp172
+	; func pointer -> ScriptOp172QuestSayReward
 	.word    0x020A2A18          ; 02153324
-	; func pointer -> ScriptOp173
+	; func pointer -> ScriptOp173QuestFinish
 	.word    0x020A2C24          ; 02153328
-	; func pointer -> ScriptOp174
+	; func pointer -> ScriptOp174QuestAccept
 	.word    0x020A2BF4          ; 0215332C
-	; func pointer -> ScriptOp175
+	; func pointer -> ScriptOp175Digireport
 	.word    0x020A2C48          ; 02153330
-	; func pointer -> ScriptOp176
+	; func pointer -> ScriptOp176PlaceNameShow
 	.word    0x020A2CE4          ; 02153334
-	; func pointer -> ScriptOp177
+	; func pointer -> ScriptOp177ActorShow
 	.word    0x0209F358          ; 02153338
-	; func pointer -> ScriptOp178
+	; func pointer -> ScriptOp178ActorFlash
 	.word    0x0209F384          ; 0215333C
-	; func pointer -> ScriptOp179
+	; func pointer -> ScriptOp179ActorWaitFlash
 	.word    0x0209F3CC          ; 02153340
-	; func pointer -> ScriptOp180
+	; func pointer -> ScriptOp180Nop
 	.word    0x020A4880          ; 02153344
-	; func pointer -> ScriptOp181
+	; func pointer -> ScriptOp181PasswordScreen
 	.word    0x020A3530          ; 02153348
-	; func pointer -> ScriptOp182
+	; func pointer -> ScriptOp182PlayerGetPosition
 	.word    0x020A427C          ; 0215334C
-	; func pointer -> ScriptOp183
+	; func pointer -> ScriptOp183LogoScreens
 	.word    0x020A3E28          ; 02153350
-	; func pointer -> ScriptOp184
+	; func pointer -> ScriptOp184Nop
 	.word    0x020A4878          ; 02153354
-	; func pointer -> ScriptOp185
+	; func pointer -> ScriptOp185WirelessOpen
 	.word    0x020A20E4          ; 02153358
-	; func pointer -> ScriptOp186ObjCreate
+	; func pointer -> ScriptOp186ItemEffectShow
 	.word    0x020A433C          ; 0215335C
-	; func pointer -> ScriptOp187
+	; func pointer -> ScriptOp187NumberShow
 	.word    0x020A4414          ; 02153360
-	; func pointer -> ScriptOp188
+	; func pointer -> ScriptOp188IfItemKind
 	.word    0x020A4568          ; 02153364
-	; func pointer -> ScriptOp189
+	; func pointer -> ScriptOp189SaveGame
 	.word    0x020A45C4          ; 02153368
-	; func pointer -> ScriptOp190
+	; func pointer -> ScriptOp190Nop
 	.word    0x020A4894          ; 0215336C
-	; func pointer -> ScriptOp191
+	; func pointer -> ScriptOp191SlotGiveObj
 	.word    0x0209EB20          ; 02153370
-	; func pointer -> ScriptOp192FlagTest
+	; func pointer -> ScriptOp192WaitFlag
 	.word    0x0209DDA0          ; 02153374
-	; func pointer -> ScriptOp193
+	; func pointer -> ScriptOp193PaletteAnim
 	.word    0x020A4710          ; 02153378
-	; func pointer -> ScriptOp194
+	; func pointer -> ScriptOp194PaletteAnimStop
 	.word    0x020A47A8          ; 0215337C
-	; func pointer -> ScriptOp195
+	; func pointer -> ScriptOp195PaletteAnimWait
 	.word    0x020A47E4          ; 02153380
-	; func pointer -> ScriptOp196
+	; func pointer -> ScriptOp196LayersOrder
 	.word    0x0209F5C0          ; 02153384
-	; func pointer -> ScriptOp197
+	; func pointer -> ScriptOp197ActorGetPosition
 	.word    0x020A42D8          ; 02153388
-	; func pointer -> ScriptOp198
+	; func pointer -> ScriptOp198WfcCheck
 	.word    0x020A4688          ; 0215338C
 	.word    0x5243532F          ; 02153390
 	.word    0x5F545049          ; 02153394

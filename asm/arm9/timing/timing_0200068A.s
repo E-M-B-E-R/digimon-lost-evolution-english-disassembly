@@ -622,7 +622,7 @@ Sub_02000C5C::
 	tst      r0, #0x200               ; 02000DA0 020c10e3
 	beq      .loc_02000DB0            ; 02000DA4 0100000a
 	mov      r0, r5                   ; 02000DA8 0500a0e1
-	bl       Gx3d_0208C5D0            ; 02000DAC 072e02eb
+	bl       SoftReset                ; 02000DAC 072e02eb
 .loc_02000DB0:
 	ldr      r1, [r6]                 ; 02000DB0 001096e5
 	tst      r1, #0x80                ; 02000DB4 800011e3

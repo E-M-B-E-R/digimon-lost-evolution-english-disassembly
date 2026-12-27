@@ -1,4 +1,4 @@
-# MESPAK05: lines spoken by your Digimon: 6 personalities x 151 messages (op159 in data/scripts)
+# MESPAK05: lines spoken by your Digimon: 6 personalities x 151 messages (digimon_say_159 in data/scripts)
 # <message id> TAB <text>.  Edit, then `make build`.  See tools/text_data.py and docs/text_system.md.
 0	Hmm?\nThis is a Scale, right?\nOkay! I'll give it a try!
 1	That went well!\n\nMy Max HP went up a little.

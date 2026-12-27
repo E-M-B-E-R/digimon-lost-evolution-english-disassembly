@@ -27,7 +27,7 @@ Sub_020ABB94::
 	.word    0x022366E0          ; 020ABBC8
 
 
-ScriptSub_020ABBCC::
+CameraFollowActor::
 ; General logic (not yet identified)
 ; arm at 0x020ABBCC, 0x50 bytes
 ; calls: TaskFindById, Sub_020A5FB4
@@ -173,10 +173,10 @@ ScriptSub_020ABD14::
 	.word    0x022366E0          ; 020ABD54
 
 
-ScriptSub_020ABD58::
+MenuScriptSet::
 ; General logic (not yet identified)
 ; arm at 0x020ABD58, 0x40 bytes
-; calls: TaskFindById, ScriptSub_020AA088
+; calls: TaskFindById, MenuSub_020AA088
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020ABD58 10402de9
@@ -193,7 +193,7 @@ ScriptSub_020ABD58::
 	popeq    {r4, pc}                 ; 020ABD80 1080bd08
 	ldr      r0, [r0, #0x44]          ; 020ABD84 440090e5
 	mov      r1, r4                   ; 020ABD88 0410a0e1
-	bl       ScriptSub_020AA088       ; 020ABD8C bdf8ffeb
+	bl       MenuSub_020AA088         ; 020ABD8C bdf8ffeb
 	pop      {r4, pc}                 ; 020ABD90 1080bde8
 	.word    0x022366E0          ; 020ABD94
 
@@ -1152,7 +1152,7 @@ Thunk_020AC740::
 	.word    0x02123CA0          ; 020AC74C
 
 
-Sub_020AC750::
+WorldSub_020AC750::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x020AC750, 0x14 bytes
@@ -1166,7 +1166,7 @@ Sub_020AC750::
 	.word    0x02124404          ; 020AC760
 
 
-Thunk_020AC764::
+WorldSub_020AC764::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020AC764, 0x10 bytes
 ; called from 1 known site(s)
@@ -1178,7 +1178,7 @@ Thunk_020AC764::
 	.word    0x02124438          ; 020AC770
 
 
-Sub_020AC774::
+WorldSub_020AC774::
 ; Leaf function (calls nothing)
 ; arm at 0x020AC774, 0x14 bytes
 ; called from 1 known site(s)
@@ -1217,7 +1217,7 @@ Sub_020AC79C::
 	.word    0x021243FC          ; 020AC7AC
 
 
-Thunk_020AC7B0::
+WorldSub_020AC7B0::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020AC7B0, 0x10 bytes
 ; called from 1 known site(s)
@@ -1844,9 +1844,9 @@ NewGameInit::
 .loc_020ACE38:
 	mov      r4, #0                   ; 020ACE38 0040a0e3
 	mov      r0, r4                   ; 020ACE3C 0400a0e1
-	bl       Sub_020ADCD0             ; 020ACE40 a20300eb
+	bl       WorldUnlock              ; 020ACE40 a20300eb
 	mov      r0, r4                   ; 020ACE44 0400a0e1
-	bl       Sub_020ADC8C             ; 020ACE48 8f0300eb
+	bl       AreaUnlock               ; 020ACE48 8f0300eb
 	pop      {r4, r5, r6, pc}         ; 020ACE4C 7080bde8
 	.word    0x02159540          ; 020ACE50
 	.word    0x0000407C          ; 020ACE54
@@ -2469,7 +2469,7 @@ InventoryGetCountB::
 	.word    0x020B1738          ; 020AD3DC
 
 
-ScriptSub_020AD3E0::
+InventorySetCount::
 ; General logic (not yet identified)
 ; arm at 0x020AD3E0, 0x48 bytes
 ; calls: ItemGetClass, ItemCountEquipped, BagSetCount
@@ -3037,7 +3037,7 @@ MenuSub_020AD930::
 	.word    0x00000465          ; 020AD9A0
 
 
-ScriptSub_020AD9A4::
+PlatesGetHandedIn::
 ; Leaf function (calls nothing)
 ; arm at 0x020AD9A4, 0x18 bytes
 ; called from 1 known site(s)
@@ -3051,7 +3051,7 @@ ScriptSub_020AD9A4::
 	.word    0x02159540          ; 020AD9B8
 
 
-ScriptSub_020AD9BC::
+PlatesHandIn::
 ; Leaf function (calls nothing)
 ; arm at 0x020AD9BC, 0x50 bytes
 ; called from 1 known site(s)
@@ -3203,7 +3203,7 @@ MenuSub_020ADAE0::
 	.word    0x020AD0DC          ; 020ADAEC
 
 
-Sub_020ADAF0::
+AreaSub_020ADAF0::
 ; General logic (not yet identified)
 ; arm at 0x020ADAF0, 0x60 bytes
 ; calls: EventFlagTest
@@ -3235,7 +3235,7 @@ Sub_020ADAF0::
 	.word    0x00000453          ; 020ADB4C
 
 
-Sub_020ADB50::
+AreaSub_020ADB50::
 ; General logic (not yet identified)
 ; arm at 0x020ADB50, 0x48 bytes
 ; calls: QuestDataOpen, QuestFindActive, QuestDataGet, EventFlagTest, QuestDataClose
@@ -3262,10 +3262,10 @@ Sub_020ADB50::
 	pop      {r3, r4, r5, pc}         ; 020ADB94 3880bde8
 
 
-Sub_020ADB98::
+AreaSub_020ADB98::
 ; Contains a loop
 ; arm at 0x020ADB98, 0x34 bytes
-; calls: Thunk_020ADBEC
+; calls: AreaSub_020ADBEC
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ADB98 70402de9
@@ -3274,7 +3274,7 @@ Sub_020ADB98::
 	mov      r4, #1                   ; 020ADBA4 0140a0e3
 .loc_020ADBA8:
 	mov      r0, r5                   ; 020ADBA8 0500a0e1
-	bl       Thunk_020ADBEC           ; 020ADBAC 0e0000eb
+	bl       AreaSub_020ADBEC         ; 020ADBAC 0e0000eb
 	cmp      r0, #0                   ; 020ADBB0 000050e3
 	orrne    r6, r6, r4, lsl r5       ; 020ADBB4 14658611
 	add      r5, r5, #1               ; 020ADBB8 015085e2
@@ -3284,7 +3284,7 @@ Sub_020ADB98::
 	pop      {r4, r5, r6, pc}         ; 020ADBC8 7080bde8
 
 
-Sub_020ADBCC::
+AreaSub_020ADBCC::
 ; General logic (not yet identified)
 ; arm at 0x020ADBCC, 0x20 bytes
 ; calls: EventFlagSet
@@ -3300,7 +3300,7 @@ Sub_020ADBCC::
 	pop      {r3, pc}                 ; 020ADBE8 0880bde8
 
 
-Thunk_020ADBEC::
+AreaSub_020ADBEC::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020ADBEC, 0x10 bytes
 ; called from 1 known site(s)
@@ -3313,10 +3313,10 @@ Thunk_020ADBEC::
 	.word    0x020AD0DC          ; 020ADBF8
 
 
-Sub_020ADBFC::
+AreaSub_020ADBFC::
 ; Contains a loop
 ; arm at 0x020ADBFC, 0x34 bytes
-; calls: Sub_020ADC78
+; calls: AreaSub_020ADC78
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ADBFC 70402de9
@@ -3325,7 +3325,7 @@ Sub_020ADBFC::
 	mov      r4, #1                   ; 020ADC08 0140a0e3
 .loc_020ADC0C:
 	mov      r0, r5                   ; 020ADC0C 0500a0e1
-	bl       Sub_020ADC78             ; 020ADC10 180000eb
+	bl       AreaSub_020ADC78         ; 020ADC10 180000eb
 	cmp      r0, #0                   ; 020ADC14 000050e3
 	orrne    r6, r6, r4, lsl r5       ; 020ADC18 14658611
 	add      r5, r5, #1               ; 020ADC1C 015085e2
@@ -3335,7 +3335,7 @@ Sub_020ADBFC::
 	pop      {r4, r5, r6, pc}         ; 020ADC2C 7080bde8
 
 
-Sub_020ADC30::
+AreaSub_020ADC30::
 ; General logic (not yet identified)
 ; arm at 0x020ADC30, 0x24 bytes
 ; calls: EventFlagSet
@@ -3352,7 +3352,7 @@ Sub_020ADC30::
 	pop      {r3, pc}                 ; 020ADC50 0880bde8
 
 
-Sub_020ADC54::
+AreaSub_020ADC54::
 ; General logic (not yet identified)
 ; arm at 0x020ADC54, 0x24 bytes
 ; calls: EventFlagClear
@@ -3369,7 +3369,7 @@ Sub_020ADC54::
 	pop      {r3, pc}                 ; 020ADC74 0880bde8
 
 
-Sub_020ADC78::
+AreaSub_020ADC78::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADC78, 0x14 bytes
 ; called from 1 known site(s)
@@ -3383,10 +3383,10 @@ Sub_020ADC78::
 	.word    0x020AD0DC          ; 020ADC88
 
 
-Sub_020ADC8C::
+AreaUnlock::
 ; Contains a loop
 ; arm at 0x020ADC8C, 0x44 bytes
-; calls: Sub_020ADC54, EventFlagTest, Sub_020ADBCC, Sub_020ADC30
+; calls: AreaSub_020ADC54, EventFlagTest, AreaSub_020ADBCC, AreaSub_020ADC30
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020ADC8C 38402de9
@@ -3394,7 +3394,7 @@ Sub_020ADC8C::
 	mov      r4, #0                   ; 020ADC94 0040a0e3
 .loc_020ADC98:
 	mov      r0, r4                   ; 020ADC98 0400a0e1
-	bl       Sub_020ADC54             ; 020ADC9C ecffffeb
+	bl       AreaSub_020ADC54         ; 020ADC9C ecffffeb
 	add      r4, r4, #1               ; 020ADCA0 014084e2
 	cmp      r4, #0x1a                ; 020ADCA4 1a0054e3
 	blt      .loc_020ADC98            ; 020ADCA8 faffffba
@@ -3403,13 +3403,13 @@ Sub_020ADC8C::
 	cmp      r0, #0                   ; 020ADCB4 000050e3
 	popne    {r3, r4, r5, pc}         ; 020ADCB8 3880bd18
 	mov      r0, r5                   ; 020ADCBC 0500a0e1
-	bl       Sub_020ADBCC             ; 020ADCC0 c1ffffeb
+	bl       AreaSub_020ADBCC         ; 020ADCC0 c1ffffeb
 	mov      r0, r5                   ; 020ADCC4 0500a0e1
-	bl       Sub_020ADC30             ; 020ADCC8 d8ffffeb
+	bl       AreaSub_020ADC30         ; 020ADCC8 d8ffffeb
 	pop      {r3, r4, r5, pc}         ; 020ADCCC 3880bde8
 
 
-Sub_020ADCD0::
+WorldUnlock::
 ; General logic (not yet identified)
 ; arm at 0x020ADCD0, 0x48 bytes
 ; calls: EventFlagSet
@@ -3437,7 +3437,7 @@ Sub_020ADCD0::
 	.word    0x0000016A          ; 020ADD14
 
 
-Sub_020ADD18::
+WorldGetUnlocked::
 ; General logic (not yet identified)
 ; arm at 0x020ADD18, 0x48 bytes
 ; calls: EventFlagTest
@@ -3463,7 +3463,7 @@ Sub_020ADD18::
 	.word    0x0000016A          ; 020ADD5C
 
 
-Sub_020ADD60::
+AreaSub_020ADD60::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADD60, 0x18 bytes
 ; called from 1 known site(s)
@@ -3477,7 +3477,7 @@ Sub_020ADD60::
 	.word    0x02159540          ; 020ADD74
 
 
-Sub_020ADD78::
+WorldSub_020ADD78::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADD78, 0x18 bytes
 ; called from 1 known site(s)
@@ -3491,7 +3491,7 @@ Sub_020ADD78::
 	.word    0x02159540          ; 020ADD8C
 
 
-Sub_020ADD90::
+AreaSub_020ADD90::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADD90, 0x18 bytes
 ; called from 1 known site(s)
@@ -4046,10 +4046,10 @@ PartySetUid::
 	.word    0x02159540          ; 020AE298
 
 
-ScriptSub_020AE29C::
+PartyClearSlot::
 ; General logic (not yet identified)
 ; arm at 0x020AE29C, 0x78 bytes
-; calls: ScriptSub_020AFBC8, ScriptSub_020AFAC8, DigimonFindByUid
+; calls: PartySub_020AFBC8, PartySub_020AFAC8, DigimonFindByUid
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020AE29C f0412de9
@@ -4059,7 +4059,7 @@ ScriptSub_020AE29C::
 	ldr      r0, [r4]                 ; 020AE2A8 000094e5
 	mov      r1, r8                   ; 020AE2AC 0810a0e1
 	add      r0, r0, #0x3ac           ; 020AE2B0 eb0f80e2
-	bl       ScriptSub_020AFBC8       ; 020AE2B4 430600eb
+	bl       PartySub_020AFBC8        ; 020AE2B4 430600eb
 	mov      r7, r1                   ; 020AE2B8 0170a0e1
 	mov      r6, r0                   ; 020AE2BC 0060a0e1
 	cmp      r7, #0                   ; 020AE2C0 000057e3
@@ -4070,7 +4070,7 @@ ScriptSub_020AE29C::
 	ldr      r0, [r4]                 ; 020AE2D4 000094e5
 	mov      r1, r8                   ; 020AE2D8 0810a0e1
 	add      r0, r0, #0x3ac           ; 020AE2DC eb0f80e2
-	bl       ScriptSub_020AFAC8       ; 020AE2E0 f80500eb
+	bl       PartySub_020AFAC8        ; 020AE2E0 f80500eb
 	cmp      r0, #0                   ; 020AE2E4 000050e3
 	moveq    r0, r5                   ; 020AE2E8 0500a001
 	popeq    {r4, r5, r6, r7, r8, pc} ; 020AE2EC f081bd08
@@ -4130,7 +4130,7 @@ PartyGetUid::
 	add      r0, r0, #0x3ac           ; 020AE37C eb0f80e2
 	bx       ip                       ; 020AE380 1cff2fe1
 	.word    0x02159540          ; 020AE384
-	; func pointer -> ScriptSub_020AFBC8
+	; func pointer -> PartySub_020AFBC8
 	.word    0x020AFBC8          ; 020AE388
 
 
@@ -4635,7 +4635,7 @@ Sub_020AE7F8::
 	.word    0x020EB38C          ; 020AE818
 
 
-Sub_020AE81C::
+FarmGetCount::
 ; Leaf function (calls nothing)
 ; arm at 0x020AE81C, 0x20 bytes
 ; called from 17 known site(s)
@@ -4653,7 +4653,7 @@ Sub_020AE81C::
 	.word    0x020EA814          ; 020AE838
 
 
-ScriptSub_020AE83C::
+FarmCreate::
 ; Leaf function (calls nothing)
 ; arm at 0x020AE83C, 0x20 bytes
 ; called from 1 known site(s)
@@ -4694,7 +4694,7 @@ Sub_020AE85C::
 	.word    0x02159540          ; 020AE890
 
 
-Sub_020AE894::
+FarmGetName::
 ; Leaf function (calls nothing)
 ; arm at 0x020AE894, 0x24 bytes
 ; called from 5 known site(s)
@@ -4731,10 +4731,10 @@ Sub_020AE8B8::
 	.word    0x020EAAC4          ; 020AE8D8
 
 
-Sub_020AE8DC::
+FarmAddDigimon::
 ; General logic (not yet identified)
 ; arm at 0x020AE8DC, 0x3C bytes
-; calls: Memcpy_020EA928
+; calls: FarmSub_020EA928
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AE8DC 08402de9
@@ -4747,7 +4747,7 @@ Sub_020AE8DC::
 	mov      r3, r2                   ; 020AE8F4 0230a0e1
 	mov      r2, lr                   ; 020AE8F8 0e20a0e1
 	add      r0, ip, #0x1000          ; 020AE8FC 010a8ce2
-	bl       Memcpy_020EA928          ; 020AE900 08f000eb
+	bl       FarmSub_020EA928         ; 020AE900 08f000eb
 	cmp      r0, #0                   ; 020AE904 000050e3
 	movne    r0, #1                   ; 020AE908 0100a013
 	moveq    r0, #0                   ; 020AE90C 0000a003
@@ -6023,10 +6023,10 @@ Sub_020AF39C::
 	.word    0x02159540          ; 020AF3C0
 
 
-Format_020AF3C4::
+PasswordScreenStart::
 ; General logic (not yet identified)
 ; arm at 0x020AF3C4, 0x38 bytes, class: format
-; calls: TaskCreate, Format_020AF4A0
+; calls: TaskCreate, PasswordSub_020AF4A0
 ; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AF3C4 08402de9
@@ -6040,11 +6040,11 @@ Format_020AF3C4::
 	str      r2, [r0, #0x10]          ; 020AF3DC 102080e5
 	ldr      r0, [r0, #0x14]          ; 020AF3E0 140090e5
 	str      r0, [r1]                 ; 020AF3E4 000081e5
-	bl       Format_020AF4A0          ; 020AF3E8 2c0000eb
+	bl       PasswordSub_020AF4A0     ; 020AF3E8 2c0000eb
 	pop      {r3, pc}                 ; 020AF3EC 0880bde8
-	; func pointer -> Sub_020AF504
+	; func pointer -> PasswordScreenUpdate
 	.word    0x020AF504          ; 020AF3F0
-	; func pointer -> Sub_020AF5BC
+	; func pointer -> PasswordScreenEnd
 	.word    0x020AF5BC          ; 020AF3F4
 	.word    0x0223A768          ; 020AF3F8
 
@@ -6097,7 +6097,7 @@ Memcpy_020AF400::
 	.word    0x0223A76C          ; 020AF474
 
 
-Sub_020AF478::
+PasswordScreenIsClosed::
 ; Leaf function (calls nothing)
 ; arm at 0x020AF478, 0x1C bytes
 ; called from 2 known site(s)

@@ -7,7 +7,7 @@
 MenuSub_020C302C::
 ; General logic (not yet identified)
 ; arm at 0x020C302C, 0x53C bytes
-; calls: PadGetPressed, PadGetRepeat, MenuSub_020CA4AC, TouchFindRectSmall, MsgWindowIsClosed, UiObjSetFlag2ByHandle, UiFadeOut, Sub_0208AEC0 ...
+; calls: PadGetPressed, PadGetRepeat, MenuSub_020CA4AC, TouchFindRectSmall, MsgWindowIsClosed, UiObjSetFlag2ByHandle, UiFadeOut, PaletteFlashStart ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020C302C f04f2de9
@@ -98,7 +98,7 @@ MenuSub_020C302C::
 	ldrsh    r1, [r1]                 ; 020C317C f010d1e1
 	add      r1, r1, r4               ; 020C3180 041081e0
 	lsl      r1, r1, #4               ; 020C3184 0112a0e1
-	bl       Sub_0208AEC0             ; 020C3188 4c1fffeb
+	bl       PaletteFlashStart        ; 020C3188 4c1fffeb
 	ldr      r2, [sl, #0x8c]          ; 020C318C 8c209ae5
 	mov      r1, r5                   ; 020C3190 0510a0e1
 	str      r0, [r2, #0x184]         ; 020C3194 840182e5
@@ -264,7 +264,7 @@ MenuSub_020C302C::
 	ldr      r0, [r0, #0x184]         ; 020C33E4 840190e5
 	cmp      r0, #0                   ; 020C33E8 000050e3
 	beq      .loc_020C33FC            ; 020C33EC 0200000a
-	bl       Sub_0208AFC0             ; 020C33F0 f21effeb
+	bl       PaletteAnimStop          ; 020C33F0 f21effeb
 	ldr      r0, [sl, #0x8c]          ; 020C33F4 8c009ae5
 	str      r4, [r0, #0x184]         ; 020C33F8 844180e5
 .loc_020C33FC:
@@ -422,7 +422,7 @@ MenuSub_020C3568::
 MenuSub_020C3614::
 ; General logic (not yet identified)
 ; arm at 0x020C3614, 0xAC bytes
-; calls: Sub_0207FEC4
+; calls: BlendSetPercent
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020C3614 08402de9
@@ -469,7 +469,7 @@ MenuSub_020C3614::
 	ldrsh    r3, [r1, #0x14]          ; 020C36AC f431d1e1
 	mov      r1, #2                   ; 020C36B0 0210a0e3
 	mov      r2, #0x3c                ; 020C36B4 3c20a0e3
-	bl       Sub_0207FEC4             ; 020C36B8 01f2feeb
+	bl       BlendSetPercent          ; 020C36B8 01f2feeb
 	pop      {r3, pc}                 ; 020C36BC 0880bde8
 
 
@@ -553,7 +553,7 @@ MenuSub_020C36C0::
 MenuSub_020C37C4::
 ; General logic (not yet identified)
 ; arm at 0x020C37C4, 0x168 bytes
-; calls: MenuSub_020C392C, ObjFlagsSet, MenuSub_020C2E1C, Sub_020BBA54, Sub_0208AFC0, SoundEffectPlay, MenuSub_020C3B4C, ObjFlagsClear ...
+; calls: MenuSub_020C392C, ObjFlagsSet, MenuSub_020C2E1C, Sub_020BBA54, PaletteAnimStop, SoundEffectPlay, MenuSub_020C3B4C, ObjFlagsClear ...
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 020C37C4 78402de9
@@ -623,7 +623,7 @@ MenuSub_020C37C4::
 	ldr      r0, [r0, #0x184]         ; 020C38C4 840190e5
 	cmp      r0, #0                   ; 020C38C8 000050e3
 	beq      .loc_020C38DC            ; 020C38CC 0200000a
-	bl       Sub_0208AFC0             ; 020C38D0 ba1dffeb
+	bl       PaletteAnimStop          ; 020C38D0 ba1dffeb
 	ldr      r0, [r6, #0x8c]          ; 020C38D4 8c0096e5
 	str      r5, [r0, #0x184]         ; 020C38D8 845180e5
 .loc_020C38DC:
@@ -2419,7 +2419,7 @@ MenuSub_020C5000::
 	ldrsh    r1, [r1]                 ; 020C518C f010d1e1
 	add      r1, r1, r6               ; 020C5190 061081e0
 	lsl      r1, r1, #4               ; 020C5194 0112a0e1
-	bl       Sub_0208AEC0             ; 020C5198 4817ffeb
+	bl       PaletteFlashStart        ; 020C5198 4817ffeb
 	ldr      r2, [sl, #0x8c]          ; 020C519C 8c209ae5
 	mov      r1, r4                   ; 020C51A0 0410a0e1
 	str      r0, [r2, #0x184]         ; 020C51A4 840182e5
@@ -2622,7 +2622,7 @@ MenuSub_020C5000::
 	ldr      r0, [r0, #0x184]         ; 020C5480 840190e5
 	cmp      r0, #0                   ; 020C5484 000050e3
 	beq      .loc_020C5498            ; 020C5488 0200000a
-	bl       Sub_0208AFC0             ; 020C548C cb16ffeb
+	bl       PaletteAnimStop          ; 020C548C cb16ffeb
 	ldr      r0, [sl, #0x8c]          ; 020C5490 8c009ae5
 	str      r5, [r0, #0x184]         ; 020C5494 845180e5
 .loc_020C5498:
@@ -3823,7 +3823,7 @@ MenuSub_020C63F4::
 MenuSub_020C64D8::
 ; General logic (not yet identified)
 ; arm at 0x020C64D8, 0x44 bytes
-; calls: EventFlagTest, Sub_020AE81C
+; calls: EventFlagTest, FarmGetCount
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020C64D8 10402de9
@@ -3835,7 +3835,7 @@ MenuSub_020C64D8::
 	ldreq    r0, [r1, #0x1d4]         ; 020C64F0 d4019105
 	orreq    r0, r0, #1               ; 020C64F4 01008003
 	streq    r0, [r1, #0x1d4]         ; 020C64F8 d4018105
-	bl       Sub_020AE81C             ; 020C64FC c6a0ffeb
+	bl       FarmGetCount             ; 020C64FC c6a0ffeb
 	cmp      r0, #0                   ; 020C6500 000050e3
 	ldreq    r1, [r4, #0x8c]          ; 020C6504 8c109405
 	ldreq    r0, [r1, #0x1d4]         ; 020C6508 d4019105
@@ -5982,7 +5982,7 @@ UiBackgroundLoad::
 UiBackgroundFree::
 ; General logic (not yet identified)
 ; arm at 0x020C7EFC, 0x40 bytes
-; calls: Sub_0208AFC0
+; calls: PaletteAnimStop
 ; called from 51 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020C7EFC 38402de9
@@ -5994,7 +5994,7 @@ UiBackgroundFree::
 	mvn      r1, #0                   ; 020C7F14 0010e0e3
 	cmp      r0, #0                   ; 020C7F18 000050e3
 	beq      .loc_020C7F34            ; 020C7F1C 0400000a
-	bl       Sub_0208AFC0             ; 020C7F20 260cffeb
+	bl       PaletteAnimStop          ; 020C7F20 260cffeb
 	ldr      r0, [r5, #0x8c]          ; 020C7F24 8c0095e5
 	mov      r1, #0                   ; 020C7F28 0010a0e3
 	add      r0, r0, r4, lsl #2       ; 020C7F2C 040180e0

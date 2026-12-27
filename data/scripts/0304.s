@@ -2,38 +2,38 @@
 ; header
     .word 0x68656164, 0x20, 0x20C, 0x28C, 0x2710, 0x3E9, 0x6, 0x7
 L0020:
-    op162                  0x1F8
-    op161                  0
-    op160                  0
-    op167                  1, -1, 0, 0, 0
+    nop_162                0x1F8
+    field_screen_actors_161 0
+    field_screen_panel_160 0
+    camera_look_at_point_167 1, -1, 0, 0, 0
     actor_spawn_53         -1, 0, 9, 0x26B, 0, 2, 2, 2, 1, 0x10, 8
     actor_spawn_53         -1, 0, 8, 0x2E6, 3, 1, 7, 2, 1, -48, 0x18
     actor_move_rel_76      8, 1, 0x30, -24, 0x1000, 1
     wait_actor_idle_78     8, 1
     actor_set_pose_114     8, 3, 3, 1
     wait_frames_11         0x1E
-    op81                   8, 0, 1
-    op82                   8, 1
+    actor_emote_81         8, 0, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7F, 0x4000    ;= "Hmm? What's this?"
-    op91                   0
+    digimon_say_159        1, 8, 0x7F, 0x4000    ;= "Hmm? What's this?"
+    textbox_clear_91       0
     actor_move_rel_76      8, 3, 6, 3, 0x800, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x3C
-    op83                   9, 1
+    actor_remove_83        9, 1
     wait_frames_11         0x3C
-    op81                   8, 5, 1
-    op82                   8, 1
+    actor_emote_81         8, 5, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x80, 0x4000    ;= "Yay! I found 100 Bit! I need to give this to ^P right away! They're gonna be so happy!"
-    op91                   0
+    digimon_say_159        1, 8, 0x80, 0x4000    ;= "Yay! I found 100 Bit! I need to give this to ^P right away! They're gonna be so happy!"
+    textbox_clear_91       0
     wait_frames_11         0x5A
     textbox_close_92
-    op160                  1
-    op161                  1
+    field_screen_panel_160 1
+    field_screen_actors_161 1
     exit_0
 .data
 .points  ; id, x, y

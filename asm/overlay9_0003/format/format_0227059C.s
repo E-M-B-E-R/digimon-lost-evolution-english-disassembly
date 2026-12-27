@@ -395,7 +395,7 @@ NetSub_02270A84::
 	blt      .loc_02270A90            ; 02270AC8 f0ffffba
 	mov      r5, #0                   ; 02270ACC 0050a0e3
 .loc_02270AD0:
-	bl       Sub_020AE81C             ; 02270AD0 51f7f8eb
+	bl       FarmGetCount             ; 02270AD0 51f7f8eb
 	cmp      r5, r0                   ; 02270AD4 000055e1
 	bge      .loc_02270AFC            ; 02270AD8 070000aa
 	mov      r0, r5                   ; 02270ADC 0500a0e1
@@ -583,7 +583,7 @@ Sub_02270CB4::
 	add      r8, r8, #1               ; 02270D14 018088e2
 	cmp      r8, #0x28                ; 02270D18 280058e3
 	blt      .loc_02270CE8            ; 02270D1C f1ffffba
-	bl       Sub_020AE81C             ; 02270D20 bdf6f8eb
+	bl       FarmGetCount             ; 02270D20 bdf6f8eb
 	mov      r7, r0                   ; 02270D24 0070a0e1
 	cmp      r7, #0                   ; 02270D28 000057e3
 	mov      r8, #0                   ; 02270D2C 0080a0e3
@@ -592,7 +592,7 @@ Sub_02270CB4::
 	mov      r5, #0x12                ; 02270D38 1250a0e3
 .loc_02270D3C:
 	mov      r0, r8                   ; 02270D3C 0800a0e1
-	bl       Sub_020AE894             ; 02270D40 d3f6f8eb
+	bl       FarmGetName              ; 02270D40 d3f6f8eb
 	ldr      r1, [r4, #0x28]          ; 02270D44 281094e5
 	mov      r2, r0                   ; 02270D48 0020a0e1
 	add      r0, r1, #0x2d0           ; 02270D4C 2d0e81e2
@@ -662,7 +662,7 @@ Sub_02270DC4::
 	cmp      r6, #0x28                ; 02270E18 280056e3
 	add      r5, r5, #1               ; 02270E1C 015085e2
 	blt      .loc_02270DD4            ; 02270E20 ebffffba
-	bl       Sub_020AE81C             ; 02270E24 7cf6f8eb
+	bl       FarmGetCount             ; 02270E24 7cf6f8eb
 	mov      r4, r0                   ; 02270E28 0040a0e1
 	mov      r6, #0                   ; 02270E2C 0060a0e3
 .loc_02270E30:
@@ -1019,7 +1019,7 @@ Sub_0227101C::
 	addne    sp, sp, #4               ; 02271260 04d08d12
 	strne    r5, [r6, #0x1c]          ; 02271264 1c508615
 	popne    {r3, r4, r5, r6, pc}     ; 02271268 7880bd18
-	bl       Sub_02111320             ; 0227126C 2b80faeb
+	bl       SaveSub_02111320         ; 0227126C 2b80faeb
 	cmp      r0, #0                   ; 02271270 000050e3
 	addne    sp, sp, #4               ; 02271274 04d08d12
 	popne    {r3, r4, r5, r6, pc}     ; 02271278 7880bd18
@@ -1727,7 +1727,7 @@ NetStepHandicap::
 	addne    sp, sp, #0x58            ; 02271C14 58d08d12
 	strne    r8, [r4, #0x1c]          ; 02271C18 1c808415
 	popne    {r4, r5, r6, r7, r8, pc} ; 02271C1C f081bd18
-	bl       Sub_02111320             ; 02271C20 be7dfaeb
+	bl       SaveSub_02111320         ; 02271C20 be7dfaeb
 	cmp      r0, #0                   ; 02271C24 000050e3
 	addne    sp, sp, #0x58            ; 02271C28 58d08d12
 	popne    {r4, r5, r6, r7, r8, pc} ; 02271C2C f081bd18

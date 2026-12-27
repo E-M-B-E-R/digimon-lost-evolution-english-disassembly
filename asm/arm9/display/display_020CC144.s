@@ -115,7 +115,7 @@ Sub_020CC270::
 	.word    0x0223AFF0          ; 020CC284
 
 
-Sub_020CC288::
+QuestSub_020CC288::
 ; Leaf function (calls nothing)
 ; arm at 0x020CC288, 0x40 bytes
 ; called from 1 known site(s)
@@ -168,7 +168,7 @@ Sub_020CC310::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020CC310, 0x4E4 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, MsgCopyStringPack1Page5Slot0, CanvasDrawText, CanvasUpload, Sub_020CA4BC ...
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, MsgCopyStringPack1Page5Slot0, CanvasDrawText, CanvasUpload, Sub_020CA4BC ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020CC310 f84f2de9
@@ -204,7 +204,7 @@ Sub_020CC310::
 .loc_020CC380:
 	mov      sb, #0x3d                ; 020CC380 3d90a0e3
 	mov      r0, sb                   ; 020CC384 0900a0e1
-	bl       Thunk_02088128           ; 020CC388 66effeeb
+	bl       ImageLoad                ; 020CC388 66effeeb
 	mov      r3, #0x1f                ; 020CC38C 1f30a0e3
 	mov      r2, #0x1a                ; 020CC390 1a20a0e3
 	mov      r1, #0xa                 ; 020CC394 0a10a0e3
@@ -505,7 +505,7 @@ Sub_020CC310::
 	.word    0x00007FFF          ; 020CC7F0
 
 
-Sub_020CC7F4::
+QuestSub_020CC7F4::
 ; Contains a loop
 ; arm at 0x020CC7F4, 0x68 bytes
 ; calls: Memset_020CA784
@@ -679,7 +679,7 @@ Sub_020CC99C::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020CC99C, 0x4DC bytes
-; calls: CanvasClear, GfxResourceFree, Thunk_02088128, Sub_020CBF94, Sub_020D6324, Sub_020D6118, Sub_02087A48, Sub_020881FC ...
+; calls: CanvasClear, GfxResourceFree, ImageLoad, Sub_020CBF94, Sub_020D6324, Sub_020D6118, Sub_02087A48, Sub_020881FC ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020CC99C f84f2de9
@@ -721,7 +721,7 @@ Sub_020CC99C::
 	cmp      sb, #8                   ; 020CCA24 080059e3
 	blt      .loc_020CC9D0            ; 020CCA28 e8ffffba
 	mov      r0, #0x3d                ; 020CCA2C 3d00a0e3
-	bl       Thunk_02088128           ; 020CCA30 bcedfeeb
+	bl       ImageLoad                ; 020CCA30 bcedfeeb
 	cmp      r7, #0                   ; 020CCA34 000057e3
 	ble      .loc_020CCAF0            ; 020CCA38 2c0000da
 	add      r6, sp, #0x10            ; 020CCA3C 10608de2
@@ -1021,7 +1021,7 @@ Sub_020CCE78::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020CCE78, 0x9FC bytes
-; calls: Sub_020CBF7C, Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020CC99C, Sub_020CBF94, Sub_020CA7D4, Sub_020CBFC8 ...
+; calls: Sub_020CBF7C, ImageLoad, Sub_02087A48, Sub_020881FC, Sub_020CC99C, Sub_020CBF94, Sub_020CA7D4, Sub_020CBFC8 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020CCE78 f04f2de9
@@ -1062,7 +1062,7 @@ Sub_020CCE78::
 	add      r1, r1, #0x300           ; 020CCEF8 031c81e2
 	strh     r0, [r1, #0x30]          ; 020CCEFC b003c1e1
 	mov      r0, r7                   ; 020CCF00 0700a0e1
-	bl       Thunk_02088128           ; 020CCF04 87ecfeeb
+	bl       ImageLoad                ; 020CCF04 87ecfeeb
 	str      r6, [sp]                 ; 020CCF08 00608de5
 	str      r6, [sp, #4]             ; 020CCF0C 04608de5
 	mov      r0, r6                   ; 020CCF10 0600a0e1
@@ -1075,7 +1075,7 @@ Sub_020CCE78::
 	bl       Sub_020881FC             ; 020CCF2C b2ecfeeb
 	mov      r8, #0x3d                ; 020CCF30 3d80a0e3
 	mov      r0, r8                   ; 020CCF34 0800a0e1
-	bl       Thunk_02088128           ; 020CCF38 7aecfeeb
+	bl       ImageLoad                ; 020CCF38 7aecfeeb
 	mov      r0, #0xa                 ; 020CCF3C 0a00a0e3
 	strh     r0, [sp, #0x12]          ; 020CCF40 b201cde1
 	mov      r7, #0x20                ; 020CCF44 2070a0e3
@@ -1709,7 +1709,7 @@ Sub_020CCE78::
 	.word    0x00000BA6          ; 020CD870
 
 
-Sub_020CD874::
+QuestSub_020CD874::
 ; Leaf function (calls nothing)
 ; arm at 0x020CD874, 0x38 bytes
 ; called from 1 known site(s)
@@ -1916,7 +1916,7 @@ Sub_020CD948::
 	ldr      r0, [r4]                 ; 020CDAF0 000094e5
 	mov      r1, sl                   ; 020CDAF4 0a10a0e1
 	ldrsh    r0, [r0, #0x6a]          ; 020CDAF8 fa06d0e1
-	bl       Sub_020D63D4             ; 020CDAFC 342200eb
+	bl       QuestGetStep             ; 020CDAFC 342200eb
 	mov      r8, r0                   ; 020CDB00 0080a0e1
 	bl       QuestDataOpen            ; 020CDB04 ef2000eb
 	ldr      r0, [r4]                 ; 020CDB08 000094e5
@@ -2102,7 +2102,7 @@ Sub_020CD948::
 Sub_020CDD94::
 ; Contains a loop
 ; arm at 0x020CDD94, 0x184 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020CA7D4, Thunk_02088E5C, Sub_020CD948
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Sub_020CA7D4, Thunk_02088E5C, Sub_020CD948
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020CDD94 f8432de9
@@ -2119,7 +2119,7 @@ Sub_020CDD94::
 .loc_020CDDC0:
 	mov      r5, #0x3e                ; 020CDDC0 3e50a0e3
 	mov      r0, r5                   ; 020CDDC4 0500a0e1
-	bl       Thunk_02088128           ; 020CDDC8 d6e8feeb
+	bl       ImageLoad                ; 020CDDC8 d6e8feeb
 	mov      r8, #0                   ; 020CDDCC 0080a0e3
 	str      r8, [sp]                 ; 020CDDD0 00808de5
 	mov      r4, #1                   ; 020CDDD4 0140a0e3
@@ -2208,10 +2208,10 @@ Sub_020CDD94::
 	.word    0x00000BA4          ; 020CDF14
 
 
-Display_020CDF18::
+QuestSub_020CDF18::
 ; General logic (not yet identified)
 ; arm at 0x020CDF18, 0x40 bytes, class: display
-; calls: TaskCreate, ModeChange, Sub_020CDF68
+; calls: TaskCreate, ModeChange, QuestSub_020CDF68
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020CDF18 08402de9
@@ -2226,7 +2226,7 @@ Display_020CDF18::
 	str      r2, [r0, #0x10]          ; 020CDF34 102080e5
 	mov      r0, #0xf                 ; 020CDF38 0f00a0e3
 	bl       ModeChange               ; 020CDF3C f2d6feeb
-	bl       Sub_020CDF68             ; 020CDF40 080000eb
+	bl       QuestSub_020CDF68        ; 020CDF40 080000eb
 	pop      {r3, pc}                 ; 020CDF44 0880bde8
 	; func pointer -> Sub_020CE08C
 	.word    0x020CE08C          ; 020CDF48
@@ -2236,7 +2236,7 @@ Display_020CDF18::
 	.word    0x020CE024          ; 020CDF54
 
 
-Thunk_020CDF58::
+QuestSub_020CDF58::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020CDF58, 0x10 bytes
 ; called from 1 known site(s)
@@ -2247,10 +2247,10 @@ Thunk_020CDF58::
 	.word    0x0223B2F4          ; 020CDF64
 
 
-Sub_020CDF68::
+QuestSub_020CDF68::
 ; General logic (not yet identified)
 ; arm at 0x020CDF68, 0xBC bytes
-; calls: Sub_0207EC24, HeapAlloc, AllocCountInc, MiCpuFill8, EventFlagSet, ResourceRefAcquire, MusicPlay, Sub_020CBD74 ...
+; calls: Sub_0207EC24, HeapAlloc, AllocCountInc, MiCpuFill8, EventFlagSet, ResourceRefAcquire, MusicPlay, QuestSub_020CBD74 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020CDF68 f8402de9
@@ -2293,7 +2293,7 @@ Sub_020CDF68::
 	bl       ResourceRefAcquire       ; 020CDFF8 4bebfeeb
 	mov      r0, r6                   ; 020CDFFC 0600a0e1
 	bl       MusicPlay                ; 020CE000 f6f7feeb
-	bl       Sub_020CBD74             ; 020CE004 5af7ffeb
+	bl       QuestSub_020CBD74        ; 020CE004 5af7ffeb
 	mov      r0, #1                   ; 020CE008 0100a0e3
 	str      r0, [r4]                 ; 020CE00C 000084e5
 	bl       QuestDataOpen            ; 020CE010 ac1f00eb

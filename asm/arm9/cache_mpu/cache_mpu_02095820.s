@@ -2299,7 +2299,7 @@ Sub_02097838::
 	pop      {r4, r5, r6, r7, r8, pc} ; 0209792C f081bde8
 
 
-Sub_02097930::
+CurveInit::
 ; General logic (not yet identified)
 ; arm at 0x02097930, 0x4 bytes
 ; called from 2 known site(s)
@@ -2310,7 +2310,7 @@ Sub_02097930::
 Sub_02097934::
 ; Uses multiply instructions
 ; arm at 0x02097934, 0xF0 bytes
-; calls: MathSdivSoft, Sub_02097A24
+; calls: MathSdivSoft, CurveStep
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02097934 f84f2de9
@@ -2368,14 +2368,14 @@ Sub_02097934::
 	str      r0, [sb, #0x14]          ; 02097A04 140089e5
 	mov      r0, sb                   ; 02097A08 0900a0e1
 	stm      sb, {r1, sl}             ; 02097A0C 020489e8
-	bl       Sub_02097A24             ; 02097A10 030000eb
+	bl       CurveStep                ; 02097A10 030000eb
 	add      sp, sp, #8               ; 02097A14 08d08de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02097A18 f84fbde8
 	add      sp, sp, #0x10            ; 02097A1C 10d08de2
 	bx       lr                       ; 02097A20 1eff2fe1
 
 
-Sub_02097A24::
+CurveStep::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x02097A24, 0x8C bytes
@@ -2419,7 +2419,7 @@ Sub_02097A24::
 	pop      {r3, r4, r5, pc}         ; 02097AAC 3880bde8
 
 
-ScriptSub_02097AB0::
+PaletteRotate::
 ; Contains a loop
 ; arm at 0x02097AB0, 0xA4 bytes
 ; calls: HeapAlloc, AllocCountInc, Memcpy_02007EA8, AllocCountDec, HeapFree

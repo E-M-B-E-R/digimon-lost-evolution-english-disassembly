@@ -596,14 +596,14 @@ Sub_020E6C50::
 Sub_020E6C74::
 ; General logic (not yet identified)
 ; arm at 0x020E6C74, 0x1A4 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020E2CCC, Sub_020EA104, Sub_020CA7AC, Sub_020CA7D4
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Sub_020E2CCC, Sub_020EA104, Sub_020CA7AC, Sub_020CA7D4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020E6C74 f0432de9
 	sub      sp, sp, #0x6c            ; 020E6C78 6cd04de2
 	mov      r4, #0xcb                ; 020E6C7C cb40a0e3
 	mov      r0, r4                   ; 020E6C80 0400a0e1
-	bl       Thunk_02088128           ; 020E6C84 2785feeb
+	bl       ImageLoad                ; 020E6C84 2785feeb
 	mov      r7, #0                   ; 020E6C88 0070a0e3
 	str      r7, [sp]                 ; 020E6C8C 00708de5
 	str      r7, [sp, #4]             ; 020E6C90 04708de5
@@ -897,7 +897,7 @@ Sub_020E6E18::
 	bl       Sub_020EA250             ; 020E709C 6b0c00eb
 	mov      r7, r0                   ; 020E70A0 0070a0e1
 	mov      r8, #0xff                ; 020E70A4 ff80a0e3
-	bl       Sub_020AE81C             ; 020E70A8 db1dffeb
+	bl       FarmGetCount             ; 020E70A8 db1dffeb
 	cmp      r0, #1                   ; 020E70AC 010050e3
 	ldrlt    r1, [pc, #0xd08]         ; 020E70B0 081d9fb5
 	andlt    r8, r8, r1               ; 020E70B4 018008b0
@@ -1369,7 +1369,7 @@ Sub_020E6E18::
 	bl       Sub_020EA250             ; 020E770C cf0a00eb
 	mov      r5, r0                   ; 020E7710 0050a0e1
 	mov      r7, #0x7f                ; 020E7714 7f70a0e3
-	bl       Sub_020AE81C             ; 020E7718 3f1cffeb
+	bl       FarmGetCount             ; 020E7718 3f1cffeb
 	cmp      r0, #1                   ; 020E771C 010050e3
 	ldrlt    r1, [pc, #0x698]         ; 020E7720 98169fb5
 	andlt    r7, r7, r1               ; 020E7724 017007b0
@@ -2772,7 +2772,7 @@ Sub_020E8AC8::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020E8AC8, 0xE70 bytes
-; calls: GfxDrawClipped, Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020AE81C, Sub_020AEB70, Sub_020CA7D4, SaveDigimonFindSlot ...
+; calls: GfxDrawClipped, ImageLoad, Sub_02087A48, Sub_020881FC, FarmGetCount, Sub_020AEB70, Sub_020CA7D4, SaveDigimonFindSlot ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E8AC8 f84f2de9
@@ -2826,7 +2826,7 @@ Sub_020E8AC8::
 	bl       GfxDrawClipped           ; 020E8B84 5a52feeb
 	mov      r7, #0xcb                ; 020E8B88 cb70a0e3
 	mov      r0, r7                   ; 020E8B8C 0700a0e1
-	bl       Thunk_02088128           ; 020E8B90 647dfeeb
+	bl       ImageLoad                ; 020E8B90 647dfeeb
 	str      r5, [sp]                 ; 020E8B94 00508de5
 	str      r5, [sp, #4]             ; 020E8B98 04508de5
 	mov      r0, r8                   ; 020E8B9C 0800a0e1
@@ -2837,7 +2837,7 @@ Sub_020E8AC8::
 	bl       Sub_02087A48             ; 020E8BB0 a47bfeeb
 	mov      r0, r7                   ; 020E8BB4 0700a0e1
 	bl       Sub_020881FC             ; 020E8BB8 8f7dfeeb
-	bl       Sub_020AE81C             ; 020E8BBC 1617ffeb
+	bl       FarmGetCount             ; 020E8BBC 1617ffeb
 	mov      r8, r0                   ; 020E8BC0 0080a0e1
 	cmp      r8, #0                   ; 020E8BC4 000058e3
 	ble      .loc_020E8BF0            ; 020E8BC8 080000da
@@ -2865,7 +2865,7 @@ Sub_020E8AC8::
 	cmp      r1, #2                   ; 020E8C10 020051e3
 	bne      .loc_020E9140            ; 020E8C14 4901001a
 	mov      r0, #0x6e                ; 020E8C18 6e00a0e3
-	bl       Thunk_02088128           ; 020E8C1C 417dfeeb
+	bl       ImageLoad                ; 020E8C1C 417dfeeb
 	mov      r5, #2                   ; 020E8C20 0250a0e3
 	mov      r0, #0xc                 ; 020E8C24 0c00a0e3
 	strh     r0, [sp, #0x14]          ; 020E8C28 b401cde1
@@ -3743,7 +3743,7 @@ Sub_020E8AC8::
 Sub_020E9938::
 ; General logic (not yet identified)
 ; arm at 0x020E9938, 0x1B8 bytes
-; calls: Strcpy, Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, CanvasClear
+; calls: Strcpy, ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, CanvasClear
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020E9938 f0412de9
@@ -3773,7 +3773,7 @@ Sub_020E9938::
 	strh     r2, [sp, #0x16]          ; 020E9998 b621cde1
 	strh     r6, [sp, #0xc]           ; 020E999C bc60cde1
 	strh     r1, [sp, #0xe]           ; 020E99A0 be10cde1
-	bl       Thunk_02088128           ; 020E99A4 df79feeb
+	bl       ImageLoad                ; 020E99A4 df79feeb
 	mov      r7, #1                   ; 020E99A8 0170a0e3
 	add      r0, sp, #0x10            ; 020E99AC 10008de2
 	str      r7, [sp]                 ; 020E99B0 00708de5
@@ -4626,7 +4626,7 @@ Sub_020EA2C8::
 Sub_020EA380::
 ; Contains a loop
 ; arm at 0x020EA380, 0x3D0 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, Sub_020CA7D4, Sub_020CA930 ...
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, Sub_020CA7D4, Sub_020CA930 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 020EA380 f8412de9
@@ -4663,7 +4663,7 @@ Sub_020EA380::
 	mov      r0, r6                   ; 020EA3F4 0600a0e1
 	ldrsh    r1, [r1, #0x10]          ; 020EA3F8 f011d1e1
 	strh     r1, [sp, #0xe]           ; 020EA3FC be10cde1
-	bl       Thunk_02088128           ; 020EA400 4877feeb
+	bl       ImageLoad                ; 020EA400 4877feeb
 	ldr      r0, [r5]                 ; 020EA404 000095e5
 	add      r1, sp, #0x10            ; 020EA408 10108de2
 	ldr      r8, [r0, #0x1c]          ; 020EA40C 1c8090e5
@@ -5046,7 +5046,7 @@ Sub_020EA8F8::
 	bx       lr                       ; 020EA924 1eff2fe1
 
 
-Memcpy_020EA928::
+FarmSub_020EA928::
 ; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
 ; Leaf function (calls nothing)

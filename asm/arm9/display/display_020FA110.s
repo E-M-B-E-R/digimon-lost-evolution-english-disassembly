@@ -509,7 +509,7 @@ Sub_020FA73C::
 Sub_020FA7A0::
 ; General logic (not yet identified)
 ; arm at 0x020FA7A0, 0x6C bytes
-; calls: Sub_0208C0BC, Sub_0207FE3C, Sub_0207EF80, SoundEffectPlay
+; calls: Sub_0208C0BC, BgShowLayers, Sub_0207EF80, SoundEffectPlay
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020FA7A0 70402de9
@@ -519,12 +519,12 @@ Sub_020FA7A0::
 	ldr      r0, [r4, #0xb0]          ; 020FA7B0 b00094e5
 	mov      r1, r6                   ; 020FA7B4 0610a0e1
 	rsb      r0, r0, #1               ; 020FA7B8 010060e2
-	bl       Sub_0207FE3C             ; 020FA7BC 9e15feeb
+	bl       BgShowLayers             ; 020FA7BC 9e15feeb
 	ldr      r0, [r4, #0xb4]          ; 020FA7C0 b40094e5
 	mov      r5, #1                   ; 020FA7C4 0150a0e3
 	lsl      r1, r5, r0               ; 020FA7C8 1510a0e1
 	ldr      r0, [r4, #0xb0]          ; 020FA7CC b00094e5
-	bl       Sub_0207FE3C             ; 020FA7D0 9915feeb
+	bl       BgShowLayers             ; 020FA7D0 9915feeb
 	mov      r0, r6                   ; 020FA7D4 0600a0e1
 	mov      r1, r6                   ; 020FA7D8 0610a0e1
 	mov      r2, r5                   ; 020FA7DC 0520a0e1
@@ -1251,7 +1251,7 @@ Sub_020FAB54::
 Sub_020FB0FC::
 ; Contains a loop
 ; arm at 0x020FB0FC, 0x230 bytes
-; calls: Sub_02080ED8, Sub_02080EC0, ObjDestroy, Sub_0208AFC0, MsgFreeSlot, CanvasFree, AllocCountDec, HeapFree ...
+; calls: Sub_02080ED8, Sub_02080EC0, ObjDestroy, PaletteAnimStop, MsgFreeSlot, CanvasFree, AllocCountDec, HeapFree ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020FB0FC f8432de9
@@ -1290,7 +1290,7 @@ Sub_020FB0FC::
 	ldr      r0, [r0, #0x40]          ; 020FB174 400090e5
 	cmp      r0, #0                   ; 020FB178 000050e3
 	beq      .loc_020FB18C            ; 020FB17C 0200000a
-	bl       Sub_0208AFC0             ; 020FB180 8e3ffeeb
+	bl       PaletteAnimStop          ; 020FB180 8e3ffeeb
 	add      r0, r6, r4, lsl #2       ; 020FB184 040186e0
 	str      r5, [r0, #0x40]          ; 020FB188 405080e5
 .loc_020FB18C:
@@ -2167,7 +2167,7 @@ Sub_020FBC8C::
 	.word    0x001BEB10          ; 020FBCA4
 
 
-Display_020FBCA8::
+TitleScreenStart::
 ; General logic (not yet identified)
 ; arm at 0x020FBCA8, 0x3C bytes, class: display
 ; calls: TaskCreate, Display_020FBD1C

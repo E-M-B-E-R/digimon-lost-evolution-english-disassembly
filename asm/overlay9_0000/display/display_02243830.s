@@ -624,7 +624,7 @@ Sub_02244004::
 	mov      r4, #0x42                ; 0224400C 4240a0e3
 	mov      r5, r0                   ; 02244010 0050a0e1
 	mov      r0, r4                   ; 02244014 0400a0e1
-	bl       Thunk_02088128           ; 02244018 4210f9eb
+	bl       ImageLoad                ; 02244018 4210f9eb
 	ldr      r0, [pc, #0xc]           ; 0224401C 0c009fe5
 	bl       MsgSetupPack3Slot6       ; 02244020 1a09fbeb
 	sub      r0, r4, #0x43            ; 02244024 430044e2
@@ -641,7 +641,7 @@ Sub_02244034::
 	push     {r3, lr}                 ; 02244034 08402de9
 	bl       TaskGetCurrent           ; 02244038 40d4f8eb
 	mov      r0, #0x42                ; 0224403C 4200a0e3
-	bl       Thunk_02088148           ; 02244040 4010f9eb
+	bl       ImageFree                ; 02244040 4010f9eb
 	ldr      r0, [pc, #8]             ; 02244044 08009fe5
 	mov      r1, #0                   ; 02244048 0010a0e3
 	str      r1, [r0]                 ; 0224404C 001080e5
@@ -757,7 +757,7 @@ Sub_02244058::
 	add      r1, sp, #0x28            ; 022441CC 28108de2
 	bl       Thunk_02088E5C           ; 022441D0 2113f9eb
 	mov      r0, sb                   ; 022441D4 0900a0e1
-	bl       Sub_020AE894             ; 022441D8 ada9f9eb
+	bl       FarmGetName              ; 022441D8 ada9f9eb
 	ldr      r6, [sl, #0x40]          ; 022441DC 40609ae5
 	mov      r1, r5                   ; 022441E0 0510a0e1
 	str      r8, [sp]                 ; 022441E4 00808de5
@@ -1001,7 +1001,7 @@ Sub_022444DC::
 	ldr      r0, [r4, #0x84]          ; 02244550 840094e5
 	cmp      r0, #0                   ; 02244554 000050e3
 	beq      .loc_02244568            ; 02244558 0200000a
-	bl       Sub_0208AFC0             ; 0224455C 971af9eb
+	bl       PaletteAnimStop          ; 0224455C 971af9eb
 	mov      r0, #0                   ; 02244560 0000a0e3
 	str      r0, [r4, #0x84]          ; 02244564 840084e5
 .loc_02244568:
@@ -1055,7 +1055,7 @@ Sub_022445F4::
 	mov      r4, r1                   ; 02244604 0140a0e1
 	cmp      r0, #0                   ; 02244608 000050e3
 	beq      .loc_02244614            ; 0224460C 0000000a
-	bl       Sub_0208AFC0             ; 02244610 6a1af9eb
+	bl       PaletteAnimStop          ; 02244610 6a1af9eb
 .loc_02244614:
 	ldr      r0, [pc, #0x28]          ; 02244614 28009fe5
 	mov      r2, #1                   ; 02244618 0120a0e3
@@ -1091,7 +1091,7 @@ Sub_02244648::
 	ldr      r0, [r5, #0x3c]          ; 0224466C 3c0095e5
 	cmp      r0, #0                   ; 02244670 000050e3
 	beq      .loc_0224467C            ; 02244674 0000000a
-	bl       Sub_0208AFC0             ; 02244678 501af9eb
+	bl       PaletteAnimStop          ; 02244678 501af9eb
 .loc_0224467C:
 	ldr      r0, [r5, #0x40]          ; 0224467C 400095e5
 	bl       GfxResourceFree          ; 02244680 e412f9eb
@@ -4157,7 +4157,7 @@ Memcpy_02246DE8::
 	ldrsh    r2, [r0, #2]             ; 02246E2C f220d0e1
 	ldr      r0, [r3, #4]             ; 02246E30 040093e5
 	mov      r3, sb                   ; 02246E34 0930a0e1
-	bl       ScriptSub_0208511C       ; 02246E38 b7f8f8eb
+	bl       ObjMoveTo                ; 02246E38 b7f8f8eb
 	ldr      r0, [r7, #0x30]          ; 02246E3C 300097e5
 	add      r5, r5, #1               ; 02246E40 015085e2
 	cmp      r5, r0                   ; 02246E44 000055e1
@@ -4194,7 +4194,7 @@ Sub_02246E60::
 	ldr      r0, [r6, #0x38]          ; 02246E94 380096e5
 	mla      r0, r4, r7, r0           ; 02246E98 940720e0
 	ldr      r0, [r0, #4]             ; 02246E9C 040090e5
-	bl       Sub_020850D8             ; 02246EA0 8cf8f8eb
+	bl       ObjGetFlags              ; 02246EA0 8cf8f8eb
 	tst      r0, #0x30                ; 02246EA4 300010e3
 	ldr      r0, [r6, #0x30]          ; 02246EA8 300096e5
 	add      r4, r4, #1               ; 02246EAC 014084e2
@@ -4432,7 +4432,7 @@ Sub_02247170::
 	str      sb, [r4, #4]             ; 02247198 049084e5
 	strh     ip, [sp, #0xc]           ; 0224719C bcc0cde1
 	strh     r5, [sp, #0xe]           ; 022471A0 be50cde1
-	bl       Thunk_02088128           ; 022471A4 df03f9eb
+	bl       ImageLoad                ; 022471A4 df03f9eb
 	cmp      r8, #0                   ; 022471A8 000058e3
 	bne      .loc_022471BC            ; 022471AC 0200001a
 	mov      r0, r7                   ; 022471B0 0700a0e1
@@ -4720,7 +4720,7 @@ Sub_022474D8::
 	bl       Sub_02080ED8             ; 0224754C 61e6f8eb
 .loc_02247550:
 	mov      r0, #0x43                ; 02247550 4300a0e3
-	bl       Thunk_02088148           ; 02247554 fb02f9eb
+	bl       ImageFree                ; 02247554 fb02f9eb
 	ldr      r4, [pc, #0x34]          ; 02247558 34409fe5
 	mov      r1, #0x20                ; 0224755C 2010a0e3
 	ldr      ip, [r4, #4]             ; 02247560 04c094e5
@@ -6345,7 +6345,7 @@ Sub_022486A4::
 	ldr      r0, [r8, #0x88]          ; 02248980 880098e5
 	mov      r2, r6                   ; 02248984 0620a0e1
 	mov      r1, #2                   ; 02248988 0210a0e3
-	bl       ScriptSub_0209D388       ; 0224898C 7d52f9eb
+	bl       ScriptTaskSetVar         ; 0224898C 7d52f9eb
 	ldr      r0, [r8, #0x20]          ; 02248990 200098e5
 	add      sp, sp, #0x2c            ; 02248994 2cd08de2
 	add      r0, r0, #1               ; 02248998 010080e2
@@ -6465,7 +6465,7 @@ Sub_022486A4::
 	str      r0, [r8, #0x88]          ; 02248B24 880088e5
 	ldr      r2, [r8, #0x54]          ; 02248B28 542098e5
 	mov      r1, r7                   ; 02248B2C 0710a0e1
-	bl       ScriptSub_0209D388       ; 02248B30 1452f9eb
+	bl       ScriptTaskSetVar         ; 02248B30 1452f9eb
 	ldr      r0, [r8, #0x54]          ; 02248B34 540098e5
 	lsl      r0, r0, #0x10            ; 02248B38 0008a0e1
 	asr      r0, r0, #0x10            ; 02248B3C 4008a0e1
@@ -6476,11 +6476,11 @@ Sub_022486A4::
 	mov      r2, r0                   ; 02248B50 0020a0e1
 	ldr      r0, [r8, #0x88]          ; 02248B54 880098e5
 	mov      r1, #1                   ; 02248B58 0110a0e3
-	bl       ScriptSub_0209D388       ; 02248B5C 0952f9eb
+	bl       ScriptTaskSetVar         ; 02248B5C 0952f9eb
 	ldr      r0, [r8, #0x88]          ; 02248B60 880098e5
 	mov      r1, #2                   ; 02248B64 0210a0e3
 	mov      r2, #0x1d                ; 02248B68 1d20a0e3
-	bl       ScriptSub_0209D388       ; 02248B6C 0552f9eb
+	bl       ScriptTaskSetVar         ; 02248B6C 0552f9eb
 	ldr      r0, [r8, #0x20]          ; 02248B70 200098e5
 	add      sp, sp, #0x2c            ; 02248B74 2cd08de2
 	add      r0, r0, #1               ; 02248B78 010080e2
@@ -6589,25 +6589,25 @@ Sub_022486A4::
 	mov      r1, r7                   ; 02248D00 0710a0e1
 	mov      r2, r6                   ; 02248D04 0620a0e1
 	str      r0, [r8, #0x88]          ; 02248D08 880088e5
-	bl       ScriptSub_0209D388       ; 02248D0C 9d51f9eb
+	bl       ScriptTaskSetVar         ; 02248D0C 9d51f9eb
 	mov      r0, r6                   ; 02248D10 0600a0e1
 	bl       Thunk_0223ED54           ; 02248D14 0ed8ffeb
 	ldrsh    r2, [r4, #0xc]           ; 02248D18 fc20d4e1
 	ldr      r0, [r8, #0x88]          ; 02248D1C 880098e5
 	mov      r1, #1                   ; 02248D20 0110a0e3
-	bl       ScriptSub_0209D388       ; 02248D24 9751f9eb
+	bl       ScriptTaskSetVar         ; 02248D24 9751f9eb
 	ldr      r0, [r8, #0x88]          ; 02248D28 880098e5
 	mov      r1, #2                   ; 02248D2C 0210a0e3
 	mov      r2, #0x1e                ; 02248D30 1e20a0e3
-	bl       ScriptSub_0209D388       ; 02248D34 9351f9eb
+	bl       ScriptTaskSetVar         ; 02248D34 9351f9eb
 	ldr      r0, [r8, #0x88]          ; 02248D38 880098e5
 	ldr      r2, [sp, #0xc]           ; 02248D3C 0c209de5
 	mov      r1, #3                   ; 02248D40 0310a0e3
-	bl       ScriptSub_0209D388       ; 02248D44 8f51f9eb
+	bl       ScriptTaskSetVar         ; 02248D44 8f51f9eb
 	ldr      r0, [r8, #0x88]          ; 02248D48 880098e5
 	ldr      r2, [sp, #8]             ; 02248D4C 08209de5
 	mov      r1, #4                   ; 02248D50 0410a0e3
-	bl       ScriptSub_0209D388       ; 02248D54 8b51f9eb
+	bl       ScriptTaskSetVar         ; 02248D54 8b51f9eb
 	ldr      r0, [r8, #0x20]          ; 02248D58 200098e5
 	add      sp, sp, #0x2c            ; 02248D5C 2cd08de2
 	add      r0, r0, #1               ; 02248D60 010080e2
@@ -7057,7 +7057,7 @@ Sub_0224905C::
 	str      r0, [r4, #0x88]          ; 02249310 880084e5
 	ldr      r2, [r4, #0x54]          ; 02249314 542094e5
 	mov      r1, #0                   ; 02249318 0010a0e3
-	bl       ScriptSub_0209D388       ; 0224931C 1950f9eb
+	bl       ScriptTaskSetVar         ; 0224931C 1950f9eb
 	ldr      r0, [r4, #0x54]          ; 02249320 540094e5
 	lsl      r0, r0, #0x10            ; 02249324 0008a0e1
 	asr      r0, r0, #0x10            ; 02249328 4008a0e1
@@ -7066,7 +7066,7 @@ Sub_0224905C::
 	mov      r1, #2                   ; 02249334 0210a0e3
 	mov      r2, #0x1c                ; 02249338 1c20a0e3
 .loc_0224933C:
-	bl       ScriptSub_0209D388       ; 0224933C 1150f9eb
+	bl       ScriptTaskSetVar         ; 0224933C 1150f9eb
 	b        .loc_022491A0            ; 02249340 96ffffea
 .loc_02249344:
 	ldr      r0, [r4, #0x88]          ; 02249344 880094e5
@@ -7637,7 +7637,7 @@ Sub_022496A0::
 	str      r0, [r6, #0x8c]          ; 02249A50 8c0086e5
 	ldr      r2, [r6, #0x54]          ; 02249A54 542096e5
 	mov      r1, r5                   ; 02249A58 0510a0e1
-	bl       ScriptSub_0209D388       ; 02249A5C 494ef9eb
+	bl       ScriptTaskSetVar         ; 02249A5C 494ef9eb
 	ldr      r0, [r6, #0x54]          ; 02249A60 540096e5
 	lsl      r0, r0, #0x10            ; 02249A64 0008a0e1
 	asr      r0, r0, #0x10            ; 02249A68 4008a0e1
@@ -7645,16 +7645,16 @@ Sub_022496A0::
 	ldr      r0, [r6, #0x8c]          ; 02249A70 8c0096e5
 	ldr      r2, [r6, #0x90]          ; 02249A74 902096e5
 	mov      r1, #1                   ; 02249A78 0110a0e3
-	bl       ScriptSub_0209D388       ; 02249A7C 414ef9eb
+	bl       ScriptTaskSetVar         ; 02249A7C 414ef9eb
 	ldr      r0, [r6, #0x8c]          ; 02249A80 8c0096e5
 	mov      r2, r5                   ; 02249A84 0520a0e1
 	mov      r1, #2                   ; 02249A88 0210a0e3
-	bl       ScriptSub_0209D388       ; 02249A8C 3d4ef9eb
+	bl       ScriptTaskSetVar         ; 02249A8C 3d4ef9eb
 	ldr      r0, [r6, #0x8c]          ; 02249A90 8c0096e5
 	ldr      r2, [r6, #0x7c]          ; 02249A94 7c2096e5
 	mov      r1, #3                   ; 02249A98 0310a0e3
 .loc_02249A9C:
-	bl       ScriptSub_0209D388       ; 02249A9C 394ef9eb
+	bl       ScriptTaskSetVar         ; 02249A9C 394ef9eb
 	b        .loc_02249844            ; 02249AA0 67ffffea
 .loc_02249AA4:
 	ldr      r0, [r6, #0x8c]          ; 02249AA4 8c0096e5
@@ -8479,7 +8479,7 @@ Sub_0224A2F8::
 	strne    r0, [r4, #0x24]          ; 0224A4F4 24008415
 	popne    {r3, r4, r5, pc}         ; 0224A4F8 3880bd18
 	mov      r0, #0                   ; 0224A4FC 0000a0e3
-	bl       Sub_020AAD7C             ; 0224A500 1d82f9eb
+	bl       FieldMapRemove           ; 0224A500 1d82f9eb
 	add      r0, r5, #3               ; 0224A504 030085e2
 	str      r0, [r4, #0x24]          ; 0224A508 240084e5
 	pop      {r3, r4, r5, pc}         ; 0224A50C 3880bde8
@@ -8497,7 +8497,7 @@ Sub_0224A2F8::
 	cmp      r0, #0                   ; 0224A534 000050e3
 	popeq    {r3, r4, r5, pc}         ; 0224A538 3880bd08
 	mov      r0, #0                   ; 0224A53C 0000a0e3
-	bl       Sub_020AAE68             ; 0224A540 4882f9eb
+	bl       FieldMapIsRemoved        ; 0224A540 4882f9eb
 	cmp      r0, #0                   ; 0224A544 000050e3
 	popeq    {r3, r4, r5, pc}         ; 0224A548 3880bd08
 	mov      r0, r4                   ; 0224A54C 0400a0e1
@@ -8599,10 +8599,10 @@ Sub_0224A630::
 	add      r1, r4, #0xf8            ; 0224A668 f81084e2
 	bl       CacheMpu_020AACFC        ; 0224A66C a281f9eb
 	mov      r0, #0x60                ; 0224A670 6000a0e3
-	bl       Thunk_02088128           ; 0224A674 abf6f8eb
+	bl       ImageLoad                ; 0224A674 abf6f8eb
 	mov      r5, #0x62                ; 0224A678 6250a0e3
 	mov      r0, r5                   ; 0224A67C 0500a0e1
-	bl       Thunk_02088128           ; 0224A680 a8f6f8eb
+	bl       ImageLoad                ; 0224A680 a8f6f8eb
 	str      r6, [sp]                 ; 0224A684 00608de5
 	str      r6, [sp, #4]             ; 0224A688 04608de5
 	mov      r4, #1                   ; 0224A68C 0140a0e3
@@ -8631,9 +8631,9 @@ Sub_0224A630::
 .loc_0224A6E8:
 	mov      r4, #0x12                ; 0224A6E8 1240a0e3
 	mov      r0, r4                   ; 0224A6EC 0400a0e1
-	bl       Thunk_02088128           ; 0224A6F0 8cf6f8eb
+	bl       ImageLoad                ; 0224A6F0 8cf6f8eb
 	mov      r0, #0x60                ; 0224A6F4 6000a0e3
-	bl       Thunk_02088128           ; 0224A6F8 8af6f8eb
+	bl       ImageLoad                ; 0224A6F8 8af6f8eb
 	strh     r6, [r7, #0x8a]          ; 0224A6FC ba68c7e1
 	mov      r1, #3                   ; 0224A700 0310a0e3
 	strh     r6, [r7, #0x8c]          ; 0224A704 bc68c7e1
@@ -8811,11 +8811,11 @@ Sub_0224A8A0::
 	tst      r0, #1                   ; 0224A984 010010e3
 	beq      .loc_0224A9CC            ; 0224A988 0f00000a
 	mov      r0, #0x12                ; 0224A98C 1200a0e3
-	bl       Thunk_02088148           ; 0224A990 ecf5f8eb
+	bl       ImageFree                ; 0224A990 ecf5f8eb
 	mov      r0, #0x60                ; 0224A994 6000a0e3
-	bl       Thunk_02088148           ; 0224A998 eaf5f8eb
+	bl       ImageFree                ; 0224A998 eaf5f8eb
 	mov      r0, fp                   ; 0224A99C 0b00a0e1
-	bl       Sub_0207FF4C             ; 0224A9A0 69d5f8eb
+	bl       BlendOff                 ; 0224A9A0 69d5f8eb
 	str      sb, [sp]                 ; 0224A9A4 00908de5
 	mov      r2, r8                   ; 0224A9A8 0820a0e1
 	mov      r0, fp                   ; 0224A9AC 0b00a0e1
@@ -8828,9 +8828,9 @@ Sub_0224A8A0::
 	b        .loc_0224A9E0            ; 0224A9C8 040000ea
 .loc_0224A9CC:
 	mov      r0, #0x62                ; 0224A9CC 6200a0e3
-	bl       Thunk_02088148           ; 0224A9D0 dcf5f8eb
+	bl       ImageFree                ; 0224A9D0 dcf5f8eb
 	mov      r0, #0x60                ; 0224A9D4 6000a0e3
-	bl       Thunk_02088148           ; 0224A9D8 daf5f8eb
+	bl       ImageFree                ; 0224A9D8 daf5f8eb
 	bl       Display_02083B54         ; 0224A9DC 5ce4f8eb
 .loc_0224A9E0:
 	ldr      r0, [pc, #0x10]          ; 0224A9E0 10009fe5
@@ -9590,7 +9590,7 @@ Sub_0224B310::
 	beq      .loc_0224B390            ; 0224B36C 0700000a
 	mov      r0, r7                   ; 0224B370 0700a0e1
 	add      r1, r5, #8               ; 0224B374 081085e2
-	bl       Sub_020AB2C0             ; 0224B378 d07ff9eb
+	bl       ActorRemove              ; 0224B378 d07ff9eb
 	add      r0, r6, r5, lsl #2       ; 0224B37C 050186e0
 	ldr      r0, [r0, #0xc]           ; 0224B380 0c0090e5
 	bl       ObjDestroy               ; 0224B384 86e6f8eb
@@ -9651,7 +9651,7 @@ Sub_0224B3CC::
 	mov      r0, r6                   ; 0224B438 0600a0e1
 	str      r6, [sp, #0x48]          ; 0224B43C 48608de5
 	str      r4, [sp, #0x34]          ; 0224B440 34408de5
-	bl       Sub_020AB25C             ; 0224B444 847ff9eb
+	bl       ActorCreate              ; 0224B444 847ff9eb
 	ldr      r1, [pc, #0x4c]          ; 0224B448 4c109fe5
 	mov      r0, #0x1f                ; 0224B44C 1f00a0e3
 	str      r1, [sp, #0xc]           ; 0224B450 0c108de5

@@ -714,7 +714,7 @@ Sub_02106E1C::
 	mov      r1, r6                   ; 02107794 0610a0e1
 	mov      r2, r4                   ; 02107798 0420a0e1
 	mov      r3, fp                   ; 0210779C 0b30a0e1
-	bl       Sub_0208AEC0             ; 021077A0 c60dfeeb
+	bl       PaletteFlashStart        ; 021077A0 c60dfeeb
 	str      r0, [r7, #0x8c]          ; 021077A4 8c0087e5
 	str      sb, [sp]                 ; 021077A8 00908de5
 	stmib    sp, {r8, sl}             ; 021077AC 00058de9
@@ -722,7 +722,7 @@ Sub_02106E1C::
 	mov      r2, r4                   ; 021077B4 0420a0e1
 	mov      r3, fp                   ; 021077B8 0b30a0e1
 	mov      r0, #6                   ; 021077BC 0600a0e3
-	bl       Sub_0208AEC0             ; 021077C0 be0dfeeb
+	bl       PaletteFlashStart        ; 021077C0 be0dfeeb
 	str      r0, [r7, #0x90]          ; 021077C4 900087e5
 	mov      r0, #0xed                ; 021077C8 ed00a0e3
 	bl       SoundEffectPlay          ; 021077CC 8012feeb
@@ -730,11 +730,11 @@ Sub_02106E1C::
 	b        .loc_02107894            ; 021077D4 2e0000ea
 .loc_021077D8:
 	ldr      r0, [r7, #0x8c]          ; 021077D8 8c0097e5
-	bl       Sub_0208AF4C             ; 021077DC da0dfeeb
+	bl       PaletteAnimIsRunning     ; 021077DC da0dfeeb
 	cmp      r0, #1                   ; 021077E0 010050e3
 	beq      .loc_02107D2C            ; 021077E4 5001000a
 	ldr      r0, [r7, #0x90]          ; 021077E8 900097e5
-	bl       Sub_0208AF4C             ; 021077EC d60dfeeb
+	bl       PaletteAnimIsRunning     ; 021077EC d60dfeeb
 	cmp      r0, #1                   ; 021077F0 010050e3
 	beq      .loc_02107D2C            ; 021077F4 4c01000a
 	str      r6, [r7, #0x8c]          ; 021077F8 8c6087e5
@@ -840,7 +840,7 @@ Sub_02106E1C::
 	b        .loc_02107D2C            ; 02107974 ec0000ea
 .loc_02107978:
 	ldr      r0, [r7, #0x98]          ; 02107978 980097e5
-	bl       Sub_020850D8             ; 0210797C d5f5fdeb
+	bl       ObjGetFlags              ; 0210797C d5f5fdeb
 	tst      r0, #0x40                ; 02107980 400010e3
 	beq      .loc_02107D2C            ; 02107984 e800000a
 	ldr      r0, [r7, #0x98]          ; 02107988 980097e5
@@ -905,7 +905,7 @@ Sub_02106E1C::
 	ldrsheq  r4, [sl, #4]             ; 02107A64 f440da01
 .loc_02107A68:
 	mov      r0, #0x1f                ; 02107A68 1f00a0e3
-	bl       Sub_0208C438             ; 02107A6C 7112feeb
+	bl       MusicSetVolume           ; 02107A6C 7112feeb
 	cmp      r4, #0                   ; 02107A70 000054e3
 	blt      .loc_02107B54            ; 02107A74 360000ba
 	mov      r0, r4                   ; 02107A78 0400a0e1
@@ -1025,7 +1025,7 @@ Sub_02106E1C::
 	cmp      r0, #0                   ; 02107C30 000050e3
 	bne      .loc_02107D2C            ; 02107C34 3c00001a
 	mov      r0, #0x7f                ; 02107C38 7f00a0e3
-	bl       Sub_0208C438             ; 02107C3C fd11feeb
+	bl       MusicSetVolume           ; 02107C3C fd11feeb
 	ldr      r0, [r7, #0xa8]          ; 02107C40 a80097e5
 	cmp      r0, sl                   ; 02107C44 0a0050e1
 	beq      .loc_02107C54            ; 02107C48 0100000a
@@ -1532,7 +1532,7 @@ Sub_02108100::
 Sub_021082C0::
 ; Contains a loop
 ; arm at 0x021082C0, 0x374 bytes
-; calls: Sub_020DFF58, Sub_020851EC, SoundEffectPlay, ObjSetPosition, Sub_020850D8
+; calls: Sub_020DFF58, Sub_020851EC, SoundEffectPlay, ObjSetPosition, ObjGetFlags
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 021082C0 78402de9
@@ -1750,7 +1750,7 @@ Sub_021082C0::
 	strh     r0, [r5, #0x64]          ; 021085E8 b406c5e1
 .loc_021085EC:
 	ldr      r0, [r5, #0x68]          ; 021085EC 680095e5
-	bl       Sub_020850D8             ; 021085F0 b8f2fdeb
+	bl       ObjGetFlags              ; 021085F0 b8f2fdeb
 	tst      r0, #0x30                ; 021085F4 300010e3
 	ldrhne   r0, [r5, #0x20]          ; 021085F8 b002d511
 	ldrheq   r1, [r5, #0x20]          ; 021085FC b012d501

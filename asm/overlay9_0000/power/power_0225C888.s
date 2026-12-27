@@ -499,7 +499,7 @@ Power_0225C888::
 	str      r3, [sp, #0x78]          ; 0225CED4 78308de5
 	cmp      r0, r5                   ; 0225CED8 050050e1
 	beq      .loc_0225D404            ; 0225CEDC 4801000a
-	bl       ScriptSub_0208511C       ; 0225CEE0 8da0f8eb
+	bl       ObjMoveTo                ; 0225CEE0 8da0f8eb
 	b        .loc_0225CB48            ; 0225CEE4 17ffffea
 .loc_0225CEE8:
 	add      r1, r0, #1               ; 0225CEE8 011080e2
@@ -537,7 +537,7 @@ Power_0225C888::
 	add      r0, r4, r1, lsl #2       ; 0225CF60 010184e0
 	ldr      r0, [r0, #0x20]          ; 0225CF64 200090e5
 	str      r1, [sp, #0x6c]          ; 0225CF68 6c108de5
-	bl       Sub_020850D8             ; 0225CF6C 59a0f8eb
+	bl       ObjGetFlags              ; 0225CF6C 59a0f8eb
 	tst      r0, #0x40                ; 0225CF70 400010e3
 	b        .loc_0225D224            ; 0225CF74 aa0000ea
 .loc_0225CF78:
@@ -608,7 +608,7 @@ Power_0225C888::
 	stm      r5, {r0, r1}             ; 0225D074 030085e8
 	ldr      r0, [sp, #0x80]          ; 0225D078 80009de5
 	ldm      r8, {r1, r2, r3}         ; 0225D07C 0e0098e8
-	bl       Sub_02097930             ; 0225D080 2aeaf8eb
+	bl       CurveInit                ; 0225D080 2aeaf8eb
 	b        .loc_0225CB48            ; 0225D084 affeffea
 .loc_0225D088:
 	mov      r0, #0                   ; 0225D088 0000a0e3
@@ -699,7 +699,7 @@ Power_0225C888::
 	str      r1, [r4, #8]             ; 0225D1A4 081084e5
 	ldr      r0, [r3, r0, lsl #2]     ; 0225D1A8 000193e7
 	str      r0, [sp, #0x6c]          ; 0225D1AC 6c008de5
-	bl       Sub_0208C438             ; 0225D1B0 a0bcf8eb
+	bl       MusicSetVolume           ; 0225D1B0 a0bcf8eb
 	b        .loc_0225D404            ; 0225D1B4 920000ea
 .loc_0225D1B8:
 	add      r2, r0, #1               ; 0225D1B8 012080e2
@@ -823,7 +823,7 @@ Power_0225C888::
 	ldr      r2, [sp, #0x74]          ; 0225D360 74209de5
 	lsr      r3, r3, #0x10            ; 0225D364 2338a0e1
 	str      r5, [sp, #8]             ; 0225D368 08508de5
-	bl       Sub_0208AEC0             ; 0225D36C d3b6f8eb
+	bl       PaletteFlashStart        ; 0225D36C d3b6f8eb
 	ldr      r1, [sp, #0x6c]          ; 0225D370 6c109de5
 	add      r1, r4, r1, lsl #2       ; 0225D374 011184e0
 	str      r0, [r1, #0x60]          ; 0225D378 600081e5
@@ -843,7 +843,7 @@ Power_0225C888::
 	ldr      r0, [sp, #0x6c]          ; 0225D3AC 6c009de5
 	add      r0, r4, r0, lsl #2       ; 0225D3B0 000184e0
 	ldr      r0, [r0, #0x60]          ; 0225D3B4 600090e5
-	bl       Sub_0208AF4C             ; 0225D3B8 e3b6f8eb
+	bl       PaletteAnimIsRunning     ; 0225D3B8 e3b6f8eb
 	cmp      r0, #0                   ; 0225D3BC 000050e3
 	ldreq    r0, [sp, #0x6c]          ; 0225D3C0 6c009d05
 	addeq    r0, r4, r0, lsl #2       ; 0225D3C4 00018400
@@ -1051,7 +1051,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225D680 030085e8
 	mov      r0, #0x20                ; 0225D684 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225D688 0e0097e8
-	bl       Sub_02097930             ; 0225D68C a7e8f8eb
+	bl       CurveInit                ; 0225D68C a7e8f8eb
 	ldr      r0, [r4, #0x74]          ; 0225D690 740094e5
 	add      sp, sp, #0x34            ; 0225D694 34d08de2
 	add      r0, r0, #1               ; 0225D698 010080e2
@@ -1059,7 +1059,7 @@ Sub_0225D43C::
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 0225D6A0 f083bde8
 .loc_0225D6A4:
 	add      r0, r4, #0x84            ; 0225D6A4 840084e2
-	bl       Sub_02097A24             ; 0225D6A8 dde8f8eb
+	bl       CurveStep                ; 0225D6A8 dde8f8eb
 	cmp      r0, #0                   ; 0225D6AC 000050e3
 	bne      .loc_0225D6D0            ; 0225D6B0 0600001a
 	mov      r5, #0xf3                ; 0225D6B4 f350a0e3
@@ -1181,7 +1181,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225D854 030085e8
 	mov      r0, #0x20                ; 0225D858 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225D85C 0e0097e8
-	bl       Sub_02097930             ; 0225D860 32e8f8eb
+	bl       CurveInit                ; 0225D860 32e8f8eb
 	ldr      r0, [r4, #0x1c]          ; 0225D864 1c0094e5
 	ldr      r2, [pc, #0x5b0]         ; 0225D868 b0259fe5
 	mov      r1, #0x40                ; 0225D86C 4010a0e3
@@ -1193,7 +1193,7 @@ Sub_0225D43C::
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 0225D884 f083bde8
 .loc_0225D888:
 	add      r0, r4, #0x84            ; 0225D888 840084e2
-	bl       Sub_02097A24             ; 0225D88C 64e8f8eb
+	bl       CurveStep                ; 0225D88C 64e8f8eb
 	cmp      r0, #0                   ; 0225D890 000050e3
 	ldr      r0, [r4, #0x18]          ; 0225D894 180094e5
 	beq      .loc_0225D8B0            ; 0225D898 0400000a
@@ -1299,7 +1299,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225DA08 030085e8
 	ldr      r0, [r4, #0xb4]          ; 0225DA0C b40094e5
 	ldm      r7, {r1, r2, r3}         ; 0225DA10 0e0097e8
-	bl       Sub_02097930             ; 0225DA14 c5e7f8eb
+	bl       CurveInit                ; 0225DA14 c5e7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DA18 740094e5
 	add      sp, sp, #0x34            ; 0225DA1C 34d08de2
 	add      r0, r0, #1               ; 0225DA20 010080e2
@@ -1320,7 +1320,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225DA54 030085e8
 	ldr      r0, [r4, #0xb4]          ; 0225DA58 b40094e5
 	ldm      r7, {r1, r2, r3}         ; 0225DA5C 0e0097e8
-	bl       Sub_02097930             ; 0225DA60 b2e7f8eb
+	bl       CurveInit                ; 0225DA60 b2e7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DA64 740094e5
 	add      sp, sp, #0x34            ; 0225DA68 34d08de2
 	add      r0, r0, #1               ; 0225DA6C 010080e2
@@ -1341,7 +1341,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225DAA0 030085e8
 	ldr      r0, [r4, #0xb4]          ; 0225DAA4 b40094e5
 	ldm      r7, {r1, r2, r3}         ; 0225DAA8 0e0097e8
-	bl       Sub_02097930             ; 0225DAAC 9fe7f8eb
+	bl       CurveInit                ; 0225DAAC 9fe7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DAB0 740094e5
 	add      sp, sp, #0x34            ; 0225DAB4 34d08de2
 	add      r0, r0, #1               ; 0225DAB8 010080e2
@@ -1363,7 +1363,7 @@ Sub_0225D43C::
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 0225DAF4 f083bde8
 .loc_0225DAF8:
 	add      r0, r4, #0x84            ; 0225DAF8 840084e2
-	bl       Sub_02097A24             ; 0225DAFC c8e7f8eb
+	bl       CurveStep                ; 0225DAFC c8e7f8eb
 	cmp      r0, #0                   ; 0225DB00 000050e3
 	bne      .loc_0225DB24            ; 0225DB04 0600001a
 	ldr      r0, [r4, #0x7c]          ; 0225DB08 7c0094e5
@@ -1466,7 +1466,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225DC5C 030085e8
 	mov      r0, #0x20                ; 0225DC60 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225DC64 0e0097e8
-	bl       Sub_02097930             ; 0225DC68 30e7f8eb
+	bl       CurveInit                ; 0225DC68 30e7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DC6C 740094e5
 	add      sp, sp, #0x34            ; 0225DC70 34d08de2
 	add      r0, r0, #1               ; 0225DC74 010080e2
@@ -1487,7 +1487,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225DCA8 030085e8
 	mov      r0, #0x20                ; 0225DCAC 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225DCB0 0e0097e8
-	bl       Sub_02097930             ; 0225DCB4 1de7f8eb
+	bl       CurveInit                ; 0225DCB4 1de7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DCB8 740094e5
 	add      sp, sp, #0x34            ; 0225DCBC 34d08de2
 	add      r0, r0, #1               ; 0225DCC0 010080e2
@@ -1508,7 +1508,7 @@ Sub_0225D43C::
 	stm      r5, {r0, r1}             ; 0225DCF4 030085e8
 	mov      r0, #0x20                ; 0225DCF8 2000a0e3
 	ldm      r7, {r1, r2, r3}         ; 0225DCFC 0e0097e8
-	bl       Sub_02097930             ; 0225DD00 0ae7f8eb
+	bl       CurveInit                ; 0225DD00 0ae7f8eb
 	ldr      r0, [r4, #0x74]          ; 0225DD04 740094e5
 	add      sp, sp, #0x34            ; 0225DD08 34d08de2
 	add      r0, r0, #1               ; 0225DD0C 010080e2
@@ -1525,7 +1525,7 @@ Sub_0225D43C::
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 0225DD34 f083bde8
 .loc_0225DD38:
 	add      r0, r4, #0x84            ; 0225DD38 840084e2
-	bl       Sub_02097A24             ; 0225DD3C 38e7f8eb
+	bl       CurveStep                ; 0225DD3C 38e7f8eb
 	cmp      r0, #0                   ; 0225DD40 000050e3
 	addeq    r0, r5, #0xc9            ; 0225DD44 c9008502
 	streq    r0, [r4, #0x74]          ; 0225DD48 74008405
@@ -1558,7 +1558,7 @@ Sub_0225D43C::
 	ldr      r0, [r0, #0x20]          ; 0225DDAC 200090e5
 	cmn      r0, #1                   ; 0225DDB0 010070e3
 	beq      .loc_0225DDC8            ; 0225DDB4 0300000a
-	bl       Sub_020850D8             ; 0225DDB8 c69cf8eb
+	bl       ObjGetFlags              ; 0225DDB8 c69cf8eb
 	tst      r0, #0x30                ; 0225DDBC 300010e3
 	addne    sp, sp, #0x34            ; 0225DDC0 34d08d12
 	popne    {r4, r5, r6, r7, r8, sb, pc} ; 0225DDC4 f083bd18
@@ -1570,7 +1570,7 @@ Sub_0225D43C::
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 0225DDD8 f083bde8
 .loc_0225DDDC:
 	add      r0, r4, #0x2c            ; 0225DDDC 2c0084e2
-	bl       Sub_02097A24             ; 0225DDE0 0fe7f8eb
+	bl       CurveStep                ; 0225DDE0 0fe7f8eb
 	cmp      r0, #0                   ; 0225DDE4 000050e3
 	ldreq    r0, [r4, #4]             ; 0225DDE8 04009405
 	ldr      r1, [r4, #0x4c]          ; 0225DDEC 4c1094e5
@@ -1627,7 +1627,7 @@ Sub_0225DE4C::
 	ldr      r0, [r0, #0x60]          ; 0225DE90 600090e5
 	cmp      r0, #0                   ; 0225DE94 000050e3
 	beq      .loc_0225DEA8            ; 0225DE98 0200000a
-	bl       Sub_0208AFC0             ; 0225DE9C 47b4f8eb
+	bl       PaletteAnimStop          ; 0225DE9C 47b4f8eb
 	add      r0, r4, r6, lsl #2       ; 0225DEA0 060184e0
 	str      r5, [r0, #0x60]          ; 0225DEA4 605080e5
 .loc_0225DEA8:
@@ -1887,9 +1887,9 @@ Sub_0225E17C::
 	bl       ResourceRefAcquire       ; 0225E1DC d2aaf8eb
 	mov      sb, #0x65                ; 0225E1E0 6590a0e3
 	mov      r0, sb                   ; 0225E1E4 0900a0e1
-	bl       Thunk_02088128           ; 0225E1E8 cea7f8eb
+	bl       ImageLoad                ; 0225E1E8 cea7f8eb
 	mov      r0, #0x62                ; 0225E1EC 6200a0e3
-	bl       Thunk_02088128           ; 0225E1F0 cca7f8eb
+	bl       ImageLoad                ; 0225E1F0 cca7f8eb
 	mov      r7, #1                   ; 0225E1F4 0170a0e3
 	mov      r8, #0                   ; 0225E1F8 0080a0e3
 	str      r8, [sp]                 ; 0225E1FC 00808de5
@@ -2087,9 +2087,9 @@ Sub_0225E488::
 	str      r2, [sp, #8]             ; 0225E4B4 08208de5
 	bl       GfxDrawClipped           ; 0225E4B8 0d7cf8eb
 	mov      r0, #0x62                ; 0225E4BC 6200a0e3
-	bl       Thunk_02088148           ; 0225E4C0 20a7f8eb
+	bl       ImageFree                ; 0225E4C0 20a7f8eb
 	mov      r0, #0x65                ; 0225E4C4 6500a0e3
-	bl       Thunk_02088148           ; 0225E4C8 1ea7f8eb
+	bl       ImageFree                ; 0225E4C8 1ea7f8eb
 	mov      r0, #4                   ; 0225E4CC 0400a0e3
 	bl       ResourceRefRelease       ; 0225E4D0 33aaf8eb
 	ldr      r0, [r4, #0x78]          ; 0225E4D4 780094e5

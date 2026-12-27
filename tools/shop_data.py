@@ -6,7 +6,7 @@
 
 Overlay 0 (base 0x0223BC00) holds
   * 12 shop records of 5 bytes at 0x0226137E: four s8 stock-list numbers (-1 = none) and a type byte;
-    the shop id is the operand of script op 120 (spawn_task);
+    the shop id is the operand of script command shop_open_120;
   * 18 stock lists, pointed to by the table at 0x022613BC; each is s16 item ids ended by -1.
 
 Line format (everything after '#' is a comment):

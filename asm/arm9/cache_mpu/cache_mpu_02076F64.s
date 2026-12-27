@@ -6540,7 +6540,7 @@ Thunk_0207B954::
 	; func pointer
 	ldr      ip, [pc]                 ; 0207B954 00c09fe5
 	bx       ip                       ; 0207B958 1cff2fe1
-	; func pointer -> Sub_02002440
+	; func pointer -> SoftSub_02002440
 	.word    0x02002440          ; 0207B95C
 
 
@@ -6746,7 +6746,7 @@ Thunk_0207BA54::
 	; func pointer
 	ldr      ip, [pc]                 ; 0207BA54 00c09fe5
 	bx       ip                       ; 0207BA58 1cff2fe1
-	; func pointer -> Sub_020024A4
+	; func pointer -> SoftSub_020024A4
 	.word    0x020024A4          ; 0207BA5C
 
 

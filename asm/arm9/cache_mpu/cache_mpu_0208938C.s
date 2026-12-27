@@ -2065,7 +2065,7 @@ Sub_0208AB4C::
 Sub_0208AB84::
 ; General logic (not yet identified)
 ; arm at 0x0208AB84, 0x3C bytes
-; calls: Sub_0207F66C, Sub_0207F03C
+; calls: PaletteMarkChanged, Sub_0207F03C
 ; called from 6 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0208AB84 08402de9
@@ -2079,7 +2079,7 @@ Sub_0208AB84::
 	ldr      r0, [r2, #0x28]          ; 0208ABA4 280092e5
 	ldr      r2, [r2, #0x44]          ; 0208ABA8 442092e5
 	bne      .loc_0208ABB8            ; 0208ABAC 0100001a
-	bl       Sub_0207F66C             ; 0208ABB0 add2ffeb
+	bl       PaletteMarkChanged       ; 0208ABB0 add2ffeb
 	pop      {r3, pc}                 ; 0208ABB4 0880bde8
 .loc_0208ABB8:
 	bl       Sub_0207F03C             ; 0208ABB8 1fd1ffeb
@@ -2089,7 +2089,7 @@ Sub_0208AB84::
 Sub_0208ABC0::
 ; General logic (not yet identified)
 ; arm at 0x0208ABC0, 0x2C bytes
-; calls: Sub_0207F640, Sub_0207F010
+; calls: PaletteGetPtr, Sub_0207F010
 ; called from 12 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0208ABC0 08402de9
@@ -2099,7 +2099,7 @@ Sub_0208ABC0::
 	ldr      r0, [r1, #0x28]          ; 0208ABD0 280091e5
 	ldr      r1, [r1, #0x40]          ; 0208ABD4 401091e5
 	bne      .loc_0208ABE4            ; 0208ABD8 0100001a
-	bl       Sub_0207F640             ; 0208ABDC 97d2ffeb
+	bl       PaletteGetPtr            ; 0208ABDC 97d2ffeb
 	pop      {r3, pc}                 ; 0208ABE0 0880bde8
 .loc_0208ABE4:
 	bl       Sub_0207F010             ; 0208ABE4 09d1ffeb
@@ -2166,7 +2166,7 @@ Sub_0208AC18::
 Sub_0208AC90::
 ; General logic (not yet identified)
 ; arm at 0x0208AC90, 0x24 bytes
-; calls: Sub_0208ACB4
+; calls: PaletteAnimStart
 ; called from 8 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0208AC90 08402de9
@@ -2175,15 +2175,15 @@ Sub_0208AC90::
 	mov      ip, #0                   ; 0208AC9C 00c0a0e3
 	str      lr, [sp]                 ; 0208ACA0 00e08de5
 	str      ip, [sp, #4]             ; 0208ACA4 04c08de5
-	bl       Sub_0208ACB4             ; 0208ACA8 010000eb
+	bl       PaletteAnimStart         ; 0208ACA8 010000eb
 	add      sp, sp, #8               ; 0208ACAC 08d08de2
 	pop      {r3, pc}                 ; 0208ACB0 0880bde8
 
 
-Sub_0208ACB4::
+PaletteAnimStart::
 ; General logic (not yet identified)
 ; arm at 0x0208ACB4, 0x8C bytes
-; calls: Sub_0208AFE0, Sub_0208AB4C, Sub_0208B0C4, TaskDelete
+; calls: Sub_0208AFE0, Sub_0208AB4C, PaletteSub_0208B0C4, TaskDelete
 ; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 0208ACB4 f8412de9
@@ -2211,7 +2211,7 @@ Sub_0208ACB4::
 	mov      r3, r6                   ; 0208AD0C 0630a0e1
 	mov      r4, r0                   ; 0208AD10 0040a0e1
 	str      r5, [sp, #8]             ; 0208AD14 08508de5
-	bl       Sub_0208B0C4             ; 0208AD18 e90000eb
+	bl       PaletteSub_0208B0C4      ; 0208AD18 e90000eb
 	cmp      r0, #0                   ; 0208AD1C 000050e3
 	addne    sp, sp, #0xc             ; 0208AD20 0cd08d12
 	ldrne    r0, [r4, #0x14]          ; 0208AD24 14009415
@@ -2338,7 +2338,7 @@ Sub_0208AE1C::
 Sub_0208AE98::
 ; General logic (not yet identified)
 ; arm at 0x0208AE98, 0x28 bytes
-; calls: Sub_0208AEC0
+; calls: PaletteFlashStart
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 0208AE98 18402de9
@@ -2348,15 +2348,15 @@ Sub_0208AE98::
 	mov      ip, #0                   ; 0208AEA8 00c0a0e3
 	stm      sp, {r4, lr}             ; 0208AEAC 10408de8
 	str      ip, [sp, #8]             ; 0208AEB0 08c08de5
-	bl       Sub_0208AEC0             ; 0208AEB4 010000eb
+	bl       PaletteFlashStart        ; 0208AEB4 010000eb
 	add      sp, sp, #0xc             ; 0208AEB8 0cd08de2
 	pop      {r3, r4, pc}             ; 0208AEBC 1880bde8
 
 
-Sub_0208AEC0::
+PaletteFlashStart::
 ; General logic (not yet identified)
 ; arm at 0x0208AEC0, 0x8C bytes
-; calls: Sub_0208AFE0, Sub_0208AB4C, Sub_0208B85C, TaskDelete
+; calls: Sub_0208AFE0, Sub_0208AB4C, PaletteSub_0208B85C, TaskDelete
 ; called from 9 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0208AEC0 f0412de9
@@ -2384,7 +2384,7 @@ Sub_0208AEC0::
 	mov      r2, r7                   ; 0208AF18 0720a0e1
 	mov      r4, r0                   ; 0208AF1C 0040a0e1
 	str      r5, [sp, #0xc]           ; 0208AF20 0c508de5
-	bl       Sub_0208B85C             ; 0208AF24 4c0200eb
+	bl       PaletteSub_0208B85C      ; 0208AF24 4c0200eb
 	cmp      r0, #0                   ; 0208AF28 000050e3
 	addne    sp, sp, #0x10            ; 0208AF2C 10d08d12
 	ldrne    r0, [r4, #0x14]          ; 0208AF30 14009415
@@ -2396,7 +2396,7 @@ Sub_0208AEC0::
 	pop      {r4, r5, r6, r7, r8, pc} ; 0208AF48 f081bde8
 
 
-Sub_0208AF4C::
+PaletteAnimIsRunning::
 ; General logic (not yet identified)
 ; arm at 0x0208AF4C, 0x18 bytes
 ; calls: Sub_0208AB20
@@ -2449,7 +2449,7 @@ Sub_0208AF98::
 	pop      {r3, pc}                 ; 0208AFBC 0880bde8
 
 
-Sub_0208AFC0::
+PaletteAnimStop::
 ; General logic (not yet identified)
 ; arm at 0x0208AFC0, 0x20 bytes
 ; calls: Sub_0208AB20, TaskDelete
@@ -2552,7 +2552,7 @@ Sub_0208B09C::
 	.word    0x021527D0          ; 0208B0C0
 
 
-Sub_0208B0C4::
+PaletteSub_0208B0C4::
 ; General logic (not yet identified)
 ; arm at 0x0208B0C4, 0xE4 bytes
 ; calls: HeapAlloc, AllocCountInc, Memset_02007E90, Sub_0208ABC0, Memcpy_02007EA8
@@ -3142,7 +3142,7 @@ Sub_0208B7D4::
 	.word    0x02173614          ; 0208B858
 
 
-Sub_0208B85C::
+PaletteSub_0208B85C::
 ; General logic (not yet identified)
 ; arm at 0x0208B85C, 0x19C bytes
 ; calls: HeapAlloc, AllocCountInc, Memset_02007E90, Sub_0208ABC0, Memcpy_02007EA8, Sub_0208AB84
@@ -3518,7 +3518,7 @@ Sub_0208BCAC::
 Sub_0208BD34::
 ; Contains a loop
 ; arm at 0x0208BD34, 0xFC bytes
-; calls: TaskCreate, Thunk_02025988, CacheMpu_0208C518, Sub_02026D98, Sub_0208C438, Sub_0208C458
+; calls: TaskCreate, Thunk_02025988, CacheMpu_0208C518, Sub_02026D98, MusicSetVolume, SoundSetVolume
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0208BD34 f8402de9
@@ -3583,9 +3583,9 @@ Sub_0208BD34::
 	mov      r5, #0x7f                ; 0208BDFC 7f50a0e3
 	str      r0, [r4, #0x24]          ; 0208BE00 240084e5
 	mov      r0, r5                   ; 0208BE04 0500a0e1
-	bl       Sub_0208C438             ; 0208BE08 8a0100eb
+	bl       MusicSetVolume           ; 0208BE08 8a0100eb
 	mov      r0, r5                   ; 0208BE0C 0500a0e1
-	bl       Sub_0208C458             ; 0208BE10 900100eb
+	bl       SoundSetVolume           ; 0208BE10 900100eb
 	pop      {r3, r4, r5, r6, r7, pc} ; 0208BE14 f880bde8
 	; func pointer -> Thunk_0208C494
 	.word    0x0208C494          ; 0208BE18
@@ -3762,7 +3762,7 @@ Sub_0208BF10::
 MusicPlay::
 ; music_play(id): does nothing when it is already playing.
 ; arm at 0x0208BFE0, 0xDC bytes
-; calls: TaskFindById, Sub_0208C118, Sub_0208C15C, Sub_0208C0BC, Thunk_0207AD58, Sub_02026DE4, CacheMpu_02026F58, Sub_0202782C
+; calls: TaskFindById, MusicGetCurrent, MusicIsPlaying, Sub_0208C0BC, Thunk_0207AD58, Sub_02026DE4, CacheMpu_02026F58, Sub_0202782C
 ; called from 17 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0208BFE0 70402de9
@@ -3779,10 +3779,10 @@ MusicPlay::
 	ldr      r0, [pc, #0xa4]          ; 0208C008 a4009fe5
 	lsl      r1, r5, #1               ; 0208C00C 8510a0e1
 	ldrsh    r6, [r0, r1]             ; 0208C010 f16090e1
-	bl       Sub_0208C118             ; 0208C014 3f0000eb
+	bl       MusicGetCurrent          ; 0208C014 3f0000eb
 	cmp      r5, r0                   ; 0208C018 000055e1
 	popeq    {r4, r5, r6, pc}         ; 0208C01C 7080bd08
-	bl       Sub_0208C15C             ; 0208C020 4d0000eb
+	bl       MusicIsPlaying           ; 0208C020 4d0000eb
 	cmp      r0, #0                   ; 0208C024 000050e3
 	beq      .loc_0208C030            ; 0208C028 0000000a
 	bl       Sub_0208C0BC             ; 0208C02C 220000eb
@@ -3865,10 +3865,10 @@ MusicStop::
 	.word    0x0223114C          ; 0208C114
 
 
-Sub_0208C118::
+MusicGetCurrent::
 ; General logic (not yet identified)
 ; arm at 0x0208C118, 0x44 bytes
-; calls: TaskFindById, Thunk_0207AD58, Sub_02025A6C, Strlen_0208C4D8
+; calls: TaskFindById, Thunk_0207AD58, Sub_02025A6C, MusicSub_0208C4D8
 ; called from 6 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0208C118 10402de9
@@ -3885,20 +3885,20 @@ Sub_0208C118::
 	popeq    {r4, pc}                 ; 0208C144 1080bd08
 	add      r0, r4, #0x28            ; 0208C148 280084e2
 	bl       Sub_02025A6C             ; 0208C14C 4666feeb
-	bl       Strlen_0208C4D8          ; 0208C150 e00000eb
+	bl       MusicSub_0208C4D8        ; 0208C150 e00000eb
 	pop      {r4, pc}                 ; 0208C154 1080bde8
 	.word    0x0223114C          ; 0208C158
 
 
-Sub_0208C15C::
+MusicIsPlaying::
 ; General logic (not yet identified)
 ; arm at 0x0208C15C, 0x1C bytes
-; calls: Thunk_0207AD58, Sub_0208C118
+; calls: Thunk_0207AD58, MusicGetCurrent
 ; called from 4 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0208C15C 08402de9
 	bl       Thunk_0207AD58           ; 0208C160 fcbaffeb
-	bl       Sub_0208C118             ; 0208C164 ebffffeb
+	bl       MusicGetCurrent          ; 0208C164 ebffffeb
 	cmn      r0, #1                   ; 0208C168 010070e3
 	movne    r0, #1                   ; 0208C16C 0100a013
 	moveq    r0, #0                   ; 0208C170 0000a003
@@ -3908,7 +3908,7 @@ Sub_0208C15C::
 Sub_0208C178::
 ; General logic (not yet identified)
 ; arm at 0x0208C178, 0x5C bytes
-; calls: TaskFindById, Thunk_0207AD58, Sub_0208C15C, Sub_0208C0BC, Sub_02026DE4
+; calls: TaskFindById, Thunk_0207AD58, MusicIsPlaying, Sub_0208C0BC, Sub_02026DE4
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0208C178 38402de9
@@ -3918,7 +3918,7 @@ Sub_0208C178::
 	movs     r5, r0                   ; 0208C188 0050b0e1
 	popeq    {r3, r4, r5, pc}         ; 0208C18C 3880bd08
 	bl       Thunk_0207AD58           ; 0208C190 f0baffeb
-	bl       Sub_0208C15C             ; 0208C194 f0ffffeb
+	bl       MusicIsPlaying           ; 0208C194 f0ffffeb
 	cmp      r0, #0                   ; 0208C198 000050e3
 	beq      .loc_0208C1A4            ; 0208C19C 0000000a
 	bl       Sub_0208C0BC             ; 0208C1A0 c5ffffeb
@@ -4143,7 +4143,7 @@ SoundEffectIsPlaying::
 	.word    0x0223114C          ; 0208C434
 
 
-Sub_0208C438::
+MusicSetVolume::
 ; Leaf function (calls nothing)
 ; arm at 0x0208C438, 0x20 bytes
 ; called from 3 known site(s)
@@ -4156,14 +4156,14 @@ Sub_0208C438::
 	movgt    r1, #0x7f                ; 0208C448 7f10a0c3
 	mov      r0, #0                   ; 0208C44C 0000a0e3
 	bx       ip                       ; 0208C450 1cff2fe1
-	; func pointer -> Sub_02025844
+	; func pointer -> SoundSub_02025844
 	.word    0x02025844          ; 0208C454
 
 
-Sub_0208C458::
+SoundSetVolume::
 ; Contains a loop
 ; arm at 0x0208C458, 0x3C bytes
-; calls: Sub_02025844
+; calls: SoundSub_02025844
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0208C458 38402de9
@@ -4177,7 +4177,7 @@ Sub_0208C458::
 	beq      .loc_0208C484            ; 0208C474 0200000a
 	mov      r0, r4                   ; 0208C478 0400a0e1
 	mov      r1, r5                   ; 0208C47C 0510a0e1
-	bl       Sub_02025844             ; 0208C480 ef64feeb
+	bl       SoundSub_02025844        ; 0208C480 ef64feeb
 .loc_0208C484:
 	add      r4, r4, #1               ; 0208C484 014084e2
 	cmp      r4, #0x20                ; 0208C488 200054e3
@@ -4220,7 +4220,7 @@ Strlen_0208C498::
 	.word    0x02121ADC          ; 0208C4D4
 
 
-Strlen_0208C4D8::
+MusicSub_0208C4D8::
 ; Small leaf loop that only reads memory (strlen/compare/scan-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -4314,10 +4314,10 @@ Sub_0208C5B0::
 	.word    0x02088CB8          ; 0208C5CC
 
 
-Gx3d_0208C5D0::
+SoftReset::
 ; Accesses hardware: 3D render regs (DISP3DCNT/capture/master bright)
 ; arm at 0x0208C5D0, 0x68 bytes, class: gx3d
-; calls: Sub_02001A3C, Sub_02002440, Sub_020024A4, Sub_0200741C
+; calls: Sub_02001A3C, SoftSub_02002440, SoftSub_020024A4, SoftSub_0200741C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0208C5D0 f8402de9
@@ -4338,13 +4338,13 @@ Gx3d_0208C5D0::
 	mov      r0, r6                   ; 0208C604 0600a0e1
 	mov      r1, r5                   ; 0208C608 0510a0e1
 	mov      r2, r4                   ; 0208C60C 0420a0e1
-	bl       Sub_02002440             ; 0208C610 8ad7fdeb
+	bl       SoftSub_02002440         ; 0208C610 8ad7fdeb
 	mov      r0, r6                   ; 0208C614 0600a0e1
 	mov      r1, r5                   ; 0208C618 0510a0e1
 	mov      r2, r4                   ; 0208C61C 0420a0e1
-	bl       Sub_020024A4             ; 0208C620 9fd7fdeb
+	bl       SoftSub_020024A4         ; 0208C620 9fd7fdeb
 	mov      r0, r7                   ; 0208C624 0700a0e1
-	bl       Sub_0200741C             ; 0208C628 7bebfdeb
+	bl       SoftSub_0200741C         ; 0208C628 7bebfdeb
 	pop      {r3, r4, r5, r6, r7, pc} ; 0208C62C f880bde8
 	; HW: 3D render regs (DISP3DCNT/capture/master bright)
 	.word    0x0400006C          ; 0208C630
@@ -4362,7 +4362,7 @@ ScriptSub_0208C638::
 	.word    0x02FFFC20          ; 0208C644
 
 
-Sub_0208C648::
+SoftResetAllow::
 ; Leaf function (calls nothing)
 ; arm at 0x0208C648, 0x18 bytes
 ; called from 2 known site(s)
@@ -4375,7 +4375,7 @@ Sub_0208C648::
 	.word    0x02231270          ; 0208C65C
 
 
-Sub_0208C660::
+SoftResetForbid::
 ; Leaf function (calls nothing)
 ; arm at 0x0208C660, 0x18 bytes
 ; called from 2 known site(s)

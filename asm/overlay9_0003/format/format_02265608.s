@@ -892,7 +892,7 @@ Sub_02265F7C::
 	str      r0, [r5, #0x24]          ; 02265FAC 240085e5
 	mov      r4, #0                   ; 02265FB0 0040a0e3
 	str      r4, [r5, #0x1c]          ; 02265FB4 1c4085e5
-	bl       Sub_0208C118             ; 02265FB8 5698f8eb
+	bl       MusicGetCurrent          ; 02265FB8 5698f8eb
 	str      r0, [r5, #0x34]          ; 02265FBC 340085e5
 	bl       Sub_0208C0BC             ; 02265FC0 3d98f8eb
 	sub      r0, r4, #1               ; 02265FC4 010044e2

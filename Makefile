@@ -80,7 +80,7 @@ rom: | $(MANIFEST)
 check: rom
 	@python3 tools/checks.py $(OUT)
 
-# Refresh the ;= "..." comments (dialogue, names) in data/scripts after editing text/ or data/
+# Refresh the ;= "..." comments (dialogue, names) and command names in data/scripts after editing text/ or data/
 comments: | $(FLAT)
 	@$(PY) tools/script_comments.py
 

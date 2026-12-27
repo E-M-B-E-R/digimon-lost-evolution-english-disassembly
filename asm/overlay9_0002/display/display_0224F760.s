@@ -34,7 +34,7 @@ BattleSub_0224F760::
 	orr      r1, r1, #4               ; 0224F7AC 041081e3
 	; HW: Engine B display regs
 	strh     r1, [r2]                 ; 0224F7B0 b010c2e1
-	bl       Thunk_02088128           ; 0224F7B4 5be2f8eb
+	bl       ImageLoad                ; 0224F7B4 5be2f8eb
 	mov      r1, #3                   ; 0224F7B8 0310a0e3
 	add      r2, sp, #0x10            ; 0224F7BC 10208de2
 	stm      sp, {r1, r2}             ; 0224F7C0 06008de8
@@ -6791,7 +6791,7 @@ BattleTaskEnd::
 	mov      r2, #0x3a                ; 022550EC 3a20a0e3
 	mov      r3, #0x64                ; 022550F0 6430a0e3
 	str      r0, [sp]                 ; 022550F4 00008de5
-	bl       Sub_0207FEC4             ; 022550F8 71abf8eb
+	bl       BlendSetPercent          ; 022550F8 71abf8eb
 	mov      r0, r4                   ; 022550FC 0400a0e1
 	bl       BattleSub_02255150       ; 02255100 120000eb
 	bl       Display_02083B54         ; 02255104 92baf8eb

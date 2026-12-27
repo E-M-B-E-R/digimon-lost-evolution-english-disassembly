@@ -4737,7 +4737,7 @@ BattleSub_0223F84C::
 	cmp      r0, #1                   ; 0223F898 010050e3
 	moveq    r5, #0xcd                ; 0223F89C cd50a003
 	mov      r0, r5                   ; 0223F8A0 0500a0e1
-	bl       Thunk_02088128           ; 0223F8A4 1f22f9eb
+	bl       ImageLoad                ; 0223F8A4 1f22f9eb
 	str      r7, [sp]                 ; 0223F8A8 00708de5
 	str      r7, [sp, #4]             ; 0223F8AC 04708de5
 	mov      r0, r8                   ; 0223F8B0 0800a0e1
@@ -4996,7 +4996,7 @@ BattleSub_0223F84C::
 .loc_0223FC3C:
 	mov      r6, #0xed                ; 0223FC3C ed60a0e3
 	mov      r0, r6                   ; 0223FC40 0600a0e1
-	bl       Thunk_02088128           ; 0223FC44 3721f9eb
+	bl       ImageLoad                ; 0223FC44 3721f9eb
 	mov      sb, #0                   ; 0223FC48 0090a0e3
 	str      sl, [sp]                 ; 0223FC4C 00a08de5
 	str      sb, [sp, #4]             ; 0223FC50 04908de5
@@ -6314,7 +6314,7 @@ BattleResultScreen::
 	bl       BattleResultSetup        ; 02240E84 1efdffeb
 	mov      r7, #0xee                ; 02240E88 ee70a0e3
 	mov      r0, r7                   ; 02240E8C 0700a0e1
-	bl       Thunk_02088128           ; 02240E90 a41cf9eb
+	bl       ImageLoad                ; 02240E90 a41cf9eb
 	str      r6, [sp]                 ; 02240E94 00608de5
 	str      r5, [sp, #4]             ; 02240E98 04508de5
 	mov      r0, r6                   ; 02240E9C 0600a0e1
@@ -6327,7 +6327,7 @@ BattleResultScreen::
 	bl       Sub_020881FC             ; 02240EB8 cf1cf9eb
 	mov      r7, #0xef                ; 02240EBC ef70a0e3
 	mov      r0, r7                   ; 02240EC0 0700a0e1
-	bl       Thunk_02088128           ; 02240EC4 971cf9eb
+	bl       ImageLoad                ; 02240EC4 971cf9eb
 	str      r6, [sp]                 ; 02240EC8 00608de5
 	str      r5, [sp, #4]             ; 02240ECC 04508de5
 	mov      r0, r5                   ; 02240ED0 0500a0e1
@@ -7874,7 +7874,7 @@ BattleSub_022423B8::
 	cmp      r1, #0                   ; 022423E0 000051e3
 	popeq    {r4, r5, r6, r7, r8, sb, sl, pc} ; 022423E4 f087bd08
 	mov      r1, #0x10                ; 022423E8 1010a0e3
-	bl       Sub_0207F640             ; 022423EC 93f4f8eb
+	bl       PaletteGetPtr            ; 022423EC 93f4f8eb
 	mov      r6, #0                   ; 022423F0 0060a0e3
 .loc_022423F4:
 	mov      ip, #0x1f                ; 022423F4 1fc0a0e3

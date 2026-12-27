@@ -1816,10 +1816,10 @@ Sub_022572E0::
 	sub      sp, sp, #0xc             ; 022572E4 0cd04de2
 	mov      r7, #0x62                ; 022572E8 6270a0e3
 	mov      r0, r7                   ; 022572EC 0700a0e1
-	bl       Thunk_02088128           ; 022572F0 8cc3f8eb
+	bl       ImageLoad                ; 022572F0 8cc3f8eb
 	mov      r6, #0x63                ; 022572F4 6360a0e3
 	mov      r0, r6                   ; 022572F8 0600a0e1
-	bl       Thunk_02088128           ; 022572FC 89c3f8eb
+	bl       ImageLoad                ; 022572FC 89c3f8eb
 	mov      r5, #0                   ; 02257300 0050a0e3
 	str      r5, [sp]                 ; 02257304 00508de5
 	mov      r4, #1                   ; 02257308 0140a0e3
@@ -1969,11 +1969,11 @@ Sub_0225749C::
 	bl       TaskGetCurrent           ; 022574A0 2687f8eb
 	mov      r4, r0                   ; 022574A4 0040a0e1
 	mov      r0, #0x7f                ; 022574A8 7f00a0e3
-	bl       Sub_0208C438             ; 022574AC e1d3f8eb
+	bl       MusicSetVolume           ; 022574AC e1d3f8eb
 	mov      r0, #0x62                ; 022574B0 6200a0e3
-	bl       Thunk_02088148           ; 022574B4 23c3f8eb
+	bl       ImageFree                ; 022574B4 23c3f8eb
 	mov      r0, #0x63                ; 022574B8 6300a0e3
-	bl       Thunk_02088148           ; 022574BC 21c3f8eb
+	bl       ImageFree                ; 022574BC 21c3f8eb
 	ldr      r0, [r4, #0x30]          ; 022574C0 300094e5
 	bl       Sub_02254E5C             ; 022574C4 64f6ffeb
 	ldr      r0, [r4, #0x2c]          ; 022574C8 2c0094e5
@@ -5413,7 +5413,7 @@ Sub_0225A074::
 	bl       GfxDrawClipped           ; 0225A10C f88cf8eb
 	mov      r7, #0x76                ; 0225A110 7670a0e3
 	mov      r0, r7                   ; 0225A114 0700a0e1
-	bl       Thunk_02088128           ; 0225A118 02b8f8eb
+	bl       ImageLoad                ; 0225A118 02b8f8eb
 	mov      r0, #1                   ; 0225A11C 0100a0e3
 	str      r0, [sp]                 ; 0225A120 00008de5
 	ldrsh    r1, [sl, #0x34]          ; 0225A124 f413dae1
@@ -5631,7 +5631,7 @@ Sub_0225A384::
 	bl       ObjDestroy               ; 0225A424 5eaaf8eb
 	mov      r0, #0x76                ; 0225A428 7600a0e3
 	str      r4, [sb, #0x54]          ; 0225A42C 544089e5
-	bl       Thunk_02088148           ; 0225A430 44b7f8eb
+	bl       ImageFree                ; 0225A430 44b7f8eb
 	mov      r4, #0                   ; 0225A434 0040a0e3
 	ldr      r0, [sb, #0x2c]          ; 0225A438 2c0099e5
 	ldr      r1, [sb, #0x30]          ; 0225A43C 301099e5
@@ -5677,7 +5677,7 @@ Sub_0225A478::
 	strh     sb, [r5]                 ; 0225A4B8 b090c5e1
 	strh     sb, [r5, #2]             ; 0225A4BC b290c5e1
 	add      r6, sp, #0x20            ; 0225A4C0 20608de2
-	bl       Thunk_02088128           ; 0225A4C4 17b7f8eb
+	bl       ImageLoad                ; 0225A4C4 17b7f8eb
 	mov      r0, #1                   ; 0225A4C8 0100a0e3
 	str      r0, [sp]                 ; 0225A4CC 00008de5
 	ldrsh    r1, [sl, #0x34]          ; 0225A4D0 f413dae1

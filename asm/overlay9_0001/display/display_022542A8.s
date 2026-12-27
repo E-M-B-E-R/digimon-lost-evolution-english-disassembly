@@ -2056,7 +2056,7 @@ DwcSub_022558F0::
 .loc_02255954:
 	mov      r0, r7                   ; 02255954 0700a0e1
 	mov      r1, r6                   ; 02255958 0610a0e1
-	bl       Sub_02025844             ; 0225595C b83ff7eb
+	bl       SoundSub_02025844        ; 0225595C b83ff7eb
 	mov      r0, r7                   ; 02255960 0700a0e1
 	mov      r1, r5                   ; 02255964 0510a0e1
 	bl       Sub_0202585C             ; 02255968 bb3ff7eb

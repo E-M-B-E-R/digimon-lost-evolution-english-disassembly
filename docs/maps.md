@@ -72,7 +72,7 @@ An exit is an area, the point next to it where people arrive, and code. From scr
         exit_0
     L01A8:
         call_6                 L0444          ; fade out
-        obj_destroy_51         0
+        map_unload_51          0
         warp_70                0x26, 2, 0
 
 Format: the header word at +8 gives the offset of the points (3 s16 each, ended by -1), the word at +12 that of the areas (9 s16

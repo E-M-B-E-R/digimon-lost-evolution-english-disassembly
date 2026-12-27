@@ -38,7 +38,7 @@
 	ldr r0, Pool_020A040C
 	mov r1, #1
 	str r3, [r2, #0x18]
-	bl ScriptSub_0209CB28
+	bl ScriptWaitFor
 	bl ScriptClearRunFlag
 	pop {r3, r4, r5, pc}
 Pool_020A03FC:

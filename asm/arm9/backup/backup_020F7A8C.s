@@ -102,7 +102,7 @@ Sub_020F7BCC::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020F7BCC, 0xD0C bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, SpeciesGetInfo, Sub_020CA7D4, Sub_020CA930, Sub_0208D780 ...
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, SpeciesGetInfo, Sub_020CA7D4, Sub_020CA930, Sub_0208D780 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020F7BCC f84f2de9
@@ -130,7 +130,7 @@ Sub_020F7BCC::
 	ldr      r1, [r2, #0x1c]          ; 020F7C24 1c1092e5
 	ldrsh    r1, [r1, #0x12]          ; 020F7C28 f211d1e1
 	strh     r1, [sp, #0x12]          ; 020F7C2C b211cde1
-	bl       Thunk_02088128           ; 020F7C30 3c41feeb
+	bl       ImageLoad                ; 020F7C30 3c41feeb
 	ldr      r0, [r4]                 ; 020F7C34 000094e5
 	add      r1, sp, #0x14            ; 020F7C38 14108de2
 	ldr      r7, [r0, #0x1c]          ; 020F7C3C 1c7090e5
