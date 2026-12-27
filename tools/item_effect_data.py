@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Editable item effect records (the seven per-category tables in ARM9).
 
-Item word 6 (data/items.txt) is an index into the table of the item's category; 0x020ACC0C turns it into a
+The `effect` field of an item (data/items.txt) is an index into the table of the item's category; 0x020ACC0C turns it into a
 pointer at boot.  Table layout (verified against the boot code and the record counts):
 
   cat 0 consumables  0x02124478  10 bytes x 24
@@ -25,11 +25,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import item_data  # noqa: E402
+import records  # noqa: E402
 import species_table  # noqa: E402
-import tables  # noqa: E402
 
 DEFAULT_TXT = os.path.join(ROOT, "data", "item_effects.txt")
-ITEMS_TXT = os.path.join(ROOT, "data", "items.txt")
 BASE = species_table.BASE
 # category -> (table address, record size, record count)
 TABLES = {
@@ -44,14 +44,9 @@ TABLES = {
 
 
 def item_names(ex):
-    names = tables._names(ex)
-    by = {}
-    for line in open(ITEMS_TXT):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        by[(int(s[1], 0) & 255, int(s[7], 0))] = (int(s[0]), names[int(s[3])] if int(s[3]) < len(names) else "?")
-    return by
+    names = records.Names.from_extracted(ex)
+    return {(v["category"], v["effect"]): (i, names.message(v["name_msg"]))
+            for i, v in item_data.TABLE.load(names).items()}
 
 
 def export(ex, out):

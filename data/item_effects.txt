@@ -474,7 +474,7 @@
 4 185 0x0001 0xFFFF  # 471 ShineGreymon BM β
 4 186 0x0001 0xFFFF  # 472 MirageGaogamon BM α
 4 187 0x0001 0xFFFF  # 473 MirageGaogamon BM β
-4 188 0x0001 0xFFFF  # 474 Ravemon BM 
+4 188 0x0001 0xFFFF  # 474 Ravemon BM
 4 189 0x0001 0xFFFF  # 475 Beelzemon BM α
 4 190 0x0001 0xFFFF  # 476 Beelzemon BM β
 4 191 0x0001 0xFFFF  # 477 Rosemon BM
@@ -744,7 +744,7 @@
 5 202 0x01E8 0x0000  # 741 DigiEgg of Friendship
 5 203 0x01E9 0x0000  # 742 DigiEgg of Courage 1
 5 204 0x01EA 0x0000  # 743 DigiEgg of Courage 2
-5 205 0x01EB 0x0000  # 744 DigiEgg of Kindness 
+5 205 0x01EB 0x0000  # 744 DigiEgg of Kindness
 5 206 0x01EC 0x0000  # 745 DigiEgg of Sincerity
 5 207 0x01ED 0x0000  # 746 Wind Spirit
 5 208 0x01EE 0x0000  # 747 Light Spirit

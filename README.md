@@ -47,6 +47,7 @@ make init      # once: extract the ROM, rebuild it untouched and check the SHA-1
 make           # build your hack: asm/ + src/ + data/ + text/  ->  build/asm_rom.nds (same as `make build`)
 make comments  # refresh the dialogue/name comments in data/scripts after editing text/ or data/
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
+make convert   # turn old-layout enemies/items/skills/species files into named fields (keeps your edits)
 ```
 Typical hacking loop: edit `text/*.tsv` (dialogue, names), `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or
 `src/*.s` (new code), run `make build`, boot `build/asm_rom.nds` in an emulator.
@@ -95,7 +96,10 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 - `data/battles.txt` (`tools/battles.py export`): the 189 scripted boss/tamer battles (script op 101) and
   which enemy ids stand in each formation slot (`docs/enemies.md`).
 - `data/species.txt` (`tools/species_data.py export`): the 376 species stat records (base stats, stage,
-  growth class, skill) from ARM9 `0x021325EC`; the species each record belongs to is in the comment.
+  family, growth class, skills) from ARM9 `0x021325EC`; the species each record belongs to is in the comment.
+
+The enemy, item, skill and species files use named fields, and species and skills can be written by name
+(`docs/data_tables.md`). If your fork still has them as rows of numbers, run `make convert`.
 
 ### Adding code
 `src/*.s` (`@free` / `@org` blocks, see `docs/hooks.md`) is assembled by `make build`; new
@@ -110,7 +114,7 @@ routines go into the zero-filled ranges of `src/freespace.txt`.
 Next steps for ROM hacking:
 1. Free-space ranges passed a marker test in melonDS; keep re-checking as more code is added.
 2. Extract and verify more functions (`EncounterStructInit` failed; the battle code in overlay 2 is mostly untouched).
-3. Name the remaining battle-setup ops and the other words of the enemy records (levels, skills).
+3. Name the remaining battle-setup ops and the `unk_` fields of the data tables.
 4. Automatic relocation of `bl`/literal pools so more functions can grow safely.
 
 Local labels are `loc_XXXXXXXX`; refining names, functions, splitting the ARM9 by

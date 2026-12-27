@@ -14,22 +14,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import species_table  # noqa: E402
+import enemy_data  # noqa: E402
+import item_data  # noqa: E402
+import records  # noqa: E402
 import text_data  # noqa: E402
 
 AUTO = re.compile(r'\s*;= "[^"]*"(?: \| "[^"]*")*')
 INSN = re.compile(r"^\s+(?:\w*_|op)(\d+)\s+(.*)$")
-
-
-def _records(path, name_word):
-    """{record id: value of one column} of a data table."""
-    out = {}
-    if os.path.exists(path):
-        for line in open(path, encoding="utf-8"):
-            s = line.split("#")[0].split()
-            if len(s) > name_word:
-                out[int(s[0], 0)] = int(s[name_word], 0)
-    return out
 
 
 class Names:
@@ -38,9 +29,10 @@ class Names:
         for pack in (0, 3, 5):
             path = os.path.join(text_data.DEFAULT_DIR, text_data.file_name(pack) + ".tsv")
             self.text[pack] = {k: v[0] for k, v in text_data.parse(path, pack).items()} if os.path.exists(path) else {}
-        self.items = _records(os.path.join(ROOT, "data", "items.txt"), 3)      # word 2: name message
-        self.enemies = _records(os.path.join(ROOT, "data", "enemies.txt"), 1)  # word 0: species id
-        self.digimon = {r["id"]: r["name_msg"] for r in species_table.load(ex or os.path.join(ROOT, "extracted"))}
+        rec = records.Names.from_extracted(ex)
+        self.items = {i: v["name_msg"] for i, v in item_data.TABLE.load(rec).items()}
+        self.enemies = {i: v["species"] for i, v in enemy_data.TABLE.load(rec).items()}
+        self.digimon = rec.msgs["species"]
 
     def message(self, pack, mid):
         return self.text[pack].get(text_data.parse_id(pack, str(mid))) if mid is not None and mid >= 0 else None

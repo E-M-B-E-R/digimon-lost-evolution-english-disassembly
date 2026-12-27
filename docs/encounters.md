@@ -44,7 +44,7 @@ See the header of `tools/encounters.py`.  Summary:
 
 ## What this means for randomizing
 * **Wild Digimon:** change the enemy id (record word 0) of the stage tables.  Enemy ids are **not**
-  species ids: they index the enemy record table (`docs/enemies.md`, `data/enemies.txt`), whose word 0 is the species.
+  species ids: they index the enemy record table (`docs/enemies.md`, `data/enemies.txt`), whose `species` field is the species.
   Ids 428+ are gated by high flags (e.g. 2975): treat them as special/boss enemies and leave them alone.
 * The enemy's species, level, stats and rewards come from its record in `data/enemies.txt`; changing only the
   enemy id in an encounter table picks a different record, changing the record's species changes every use of it.

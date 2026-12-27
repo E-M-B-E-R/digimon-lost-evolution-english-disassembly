@@ -11,7 +11,7 @@ FLAT     := extracted/ghidra/arm9_02000000.bin
 PAKS     := extracted/pak/.done
 
 .DEFAULT_GOAL := build
-.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments
+.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert
 all: build
 
 setup:
@@ -73,6 +73,10 @@ check: rom
 # Refresh the ;= "..." comments (dialogue, names) in data/scripts after editing text/ or data/
 comments: | $(FLAT)
 	@$(PY) tools/script_comments.py
+
+# Convert data/enemies, items, skills and species from the old rows of numbers to named fields (edits are kept)
+convert: | $(FLAT)
+	@$(PY) tools/convert_tables.py
 
 # Re-export every data/*.txt table from the extracted ROM into build/export/ (data/ is left untouched;
 # `diff -r build/export data` shows your edits),

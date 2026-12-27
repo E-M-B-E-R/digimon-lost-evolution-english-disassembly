@@ -30,11 +30,20 @@ Scripts use 0x64 (100%) before granting. Farm Island friends are in script 0006;
 Randomising a starter would mean changing the species operand of op 143 in those scripts (script data, not code).
 
 ## Editing species stats
-`data/species.txt` lists every 0x38-byte stat record as 28 u16 words (base stats in decimal), and `make build`
-writes it back. Words 3-7 are the base stats; word 1's low byte is the evolution stage. Several script ids may
-share one record. Words 15-19 are skill ids (indexes into `data/skills.txt`, 0xFFFF = none): Agumon has Petite
+`data/species.txt` lists every 0x38-byte stat record with named fields (`docs/data_tables.md`), and `make build`
+writes it back. Several script ids may share one record.
+
+| offset | field | meaning |
+|---|---|---|
+| +2 | `stage` | evolution stage, `digiegg` to `mega`, then `special` (Omnimon, Armagemon, ...) |
+| +3 | `family` | nine groups; the names come from the farm goods that favour them ("24 for Seraph Digimon") and fit the species in each group |
+| +6 to +0xE | `hp`, `mp`, `attack`, `defense`, `speed` | base stats, in the order `digimon_init_record` copies them |
+| +0x12 | `growth_flags` | bits 0-2: growth class used to scale the stats; bits 10-15: a mask of six choices, one of which is picked at random for a new Digimon (`0x020B0A08`) |
+| +0x1E to +0x28 | `skill_1` to `skill_6` | skills; `skill_1` goes into the first slot of a new Digimon. `skill_6` is inferred: only 25 records use it, always with a valid skill id |
+
+Agumon has Petite
 Breath, Sharp Claw and Pepper Breath, Numemon Petite Water, Hydro Water, Nume-Sludge. The number of skills a Digimon
-can use is derived from words 16-18 (`0x0225B648`). The other words are not yet understood.
+can use is derived from `skill_2` to `skill_4` (`0x0225B648`). The other fields are not yet understood.
 
 ## Digivolution tree (`data/evolution.txt`, `tools/evolution_data.py`)
 The game stores the evolution lines as a 35-record table at `0x0215AB08` (0x18 bytes each; `0x020CF544` indexes it).

@@ -2,9 +2,13 @@
 
 650 records of 0x1E bytes (15 u16 words) at ARM9 `0x0212D9C0`; the table ends exactly at the species stat table
 (`0x021325EC`). The record pointer table `0x02153850` is filled at boot by `0x020ACA00`
-(`0x0212D9C0 + 30 * id`) and read by `0x020AC828`. Skill ids are the ones in enemy records (`data/enemies.txt`
-words 13-16) and the species stats. `data/skills.txt` (`tools/skill_data.py export`) lists every record with its
-name; `make build` applies edits.
+(`0x0212D9C0 + 30 * id`) and read by `0x020AC828`. Skill ids are the ones in enemy records (`data/enemies.txt`)
+and the species stats. `data/skills.txt` (`tools/skill_data.py export`) lists every record with its
+name and named fields (`docs/data_tables.md`); `make build` applies edits.
+
+Field names in `data/skills.txt`: `unk_00` (word 0), `mp_cost` (1), `element` and `kind` (2), `effect_a_type`,
+`effect_a_subtype`, `effect_a_value` (3-4), `effect_b_*` (5-6), `flags` (7), `unk_10` and `accuracy` (8), `unk_12` to
+`unk_15` (9-10), `use_msg_1`, `use_msg_2` (11-12), `name_msg` (13), `description_msg` (14). Type 255 is written -1.
 
 Byte offsets read by the overlay 2 accessors (`asm/overlay9_0002/unknown/unknown_0223BC00.s`,
 0x0223EB58-0x0223EDB8):

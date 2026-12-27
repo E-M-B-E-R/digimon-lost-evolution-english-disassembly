@@ -2,17 +2,17 @@
 
 953 records of 0x10 bytes at ARM9 `0x021559B0`, read through the getter at `0x020AC8E4`. The index is the item id
 used by drop rows (`docs/encounters.md`), shops and scripts. `data/items.txt` (`tools/item_data.py export`) lists
-every record with its name; `make build` applies edits.
+every record with its name and named fields (`docs/data_tables.md`); `make build` applies edits.
 
-| word | offset | meaning |
+| word | offset | meaning (field in `data/items.txt`) |
 |---|---|---|
-| 0 | +0 | low byte = category 0-6 (picks one of seven effect tables, see below); high byte 0x03 |
-| 1 | +2 | sub-type / rank 0-6 (inferred) |
-| 2 | +4 | name message id (read by `0x0223EDBC`) |
-| 3 | +6 | description message id |
-| 4-5 | +8 | u32 price: the item detail code (`0x020908BC`..) reads `[rec,#8]` as a whole word, uses it as is when buying and halved (`lsr #1`) when selling. Word 5 is non-zero only above 65535 (not yet boot-tested) |
-| 6 | +0xC | index into the category's effect table; `0x020ACC0C` turns it into a pointer at boot (a pointer in RAM, an index in the ROM) |
-| 7 | +0xE | always 0 |
+| 0 | +0 | `category`: low byte = category 0-6 (picks one of seven effect tables, see below); high byte 0x03 (`unk_01`) |
+| 1 | +2 | `unk_02`: sub-type / rank 0-6 (inferred) |
+| 2 | +4 | `name_msg`: name message id (read by `0x0223EDBC`) |
+| 3 | +6 | `description_msg`: description message id |
+| 4-5 | +8 | `price`: u32, the item detail code (`0x020908BC`..) reads `[rec,#8]` as a whole word, uses it as is when buying and halved (`lsr #1`) when selling. Word 5 is non-zero only above 65535 (not yet boot-tested) |
+| 6 | +0xC | `effect`: index into the category's effect table; `0x020ACC0C` turns it into a pointer at boot (a pointer in RAM, an index in the ROM) |
+| 7 | +0xE | `unk_0E`: always 0 |
 
 Boot-tested categories (word 0 low byte): 0 = consumable, 1 = equipment (weapons), 2 = equipment (guards), 3 = farm goods (Scales, sold under Farm Goods), 4 and 5 = Digimon-named items (ids 286-791) that can be bought but appear in no sell tab and no inventory list, 6 = key items (Tanemon's Goods). Buying and selling use word 4 as the price; the sale price is half. Equipping bought Novice Dagger/Guard works.
 
@@ -68,8 +68,20 @@ Boot-tested edits (cat 0): word 2 (kind) 1 = HP and 2 = MP switch what an item r
 
 Weapons and armor (cat 1/2): the words after the first two are stat bonuses. Word 2 is attack on weapons
 (Novice Dagger 20, Master Dagger 250) and word 3 is defense on guards (Novice Guard 20, Master Guard 250); word 1
-is 0x01FF (none) or a skill id (0x0123 on One-Shot Claws). The remaining words hold extra bonuses (words 4, 5, 7,
-9, 10, 12) that are not labelled yet.
+is 0x01FF (none) or a skill id (0x0123 on One-Shot Claws). The other words were matched against the
+item descriptions, which agree on 200 of the 202 records (the exceptions look like mistakes in the game: Gradalpha
+gives 360 attack, not 370, and Ring Shield gives attack, not defense):
+
+| word | bonus | word | bonus |
+|---|---|---|---|
+| 2 | attack | 10 | Bit bonus % |
+| 3 | defense | 11 | EXP bonus % |
+| 4 | speed | 12 | poison resist, 10 = 1% |
+| 5 | accuracy % | 13 | confusion resist, 10 = 1% |
+| 6 | evasion % | 14 | death resist, 10 = 1% |
+| 7 | critical % | 15 | paralysis resist, 10 = 1% |
+| 8 | escape chance % | 16 | sleep resist, 10 = 1% |
+| 9 | damage bonus % | | |
 
 Farm goods (cat 3): words 0-1 are small ids, word 2 looks like a pair of bytes (0x41, 0x64), 4-8 are numeric
 (growth/size/capacity) and 10 is an id (0x1F41...). Not decoded.

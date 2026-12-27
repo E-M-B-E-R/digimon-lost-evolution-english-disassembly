@@ -2,8 +2,8 @@
 
 Wild encounter enemy ids (`data/encounters.txt`) are **not** species ids. They index a table of 582 enemy
 records of 0x38 bytes at ARM9 `0x0213782C` (`enemy_get_record`, `0x020AC8B0`; returns 0 for out-of-range ids).
-Each record names the species (word 0) and carries the level, HP, stats, skills and rewards. Edit them with
-`data/enemies.txt` (`tools/enemy_data.py`).
+Each record names the species and carries the level, HP, stats, skills and rewards. Edit them with
+`data/enemies.txt` (`tools/enemy_data.py`; file format: `docs/data_tables.md`).
 
 ## Code path
 ```
@@ -15,19 +15,20 @@ script op 96 -> encounter_build_wild_party        stores enemy ids at battle_str
 The player's team uses slots 0-5 and enemies use slots 6 and up (same unit array, stride 0x114).
 
 ## Record layout (u16 words; species, level, HP, stats, skill word 13, Bits and EXP boot-verified in-game; rest inferred)
-| word | meaning |
-|---|---|
-| 0 | species id (script ids, `docs/digimon_data.md`) |
-| 1 | low byte: flags (bits 1-7 are copied to unit+0x6F); high byte: level (verified: 0x32 showed Lv 50) |
-| 2-3 | HP (u32, verified: 9999 gave visibly more HP; copied to unit+0x34/+0x38) |
-| 4 | attack (verified: 999 hit far harder) |
-| 5 | defense (verified: 999 made hits do almost nothing) |
-| 6 | speed (verified: 999 acted first every turn) |
-| 13-16 | skill ids (0xFFFF = none); word 13 verified: id 1 gave the enemy "Frothy Spit" |
-| 22 | Bits reward (`battle_calc_reward` sums unit+0x24) |
-| 24 | EXP reward (unit+0x20) |
+| word | field | meaning |
+|---|---|---|
+| 0 | `species` | species id (script ids, `docs/digimon_data.md`) |
+| 1 | `flags`, `level` | low byte: flags (bits 1-7 are copied to unit+0x6F); high byte: level (verified: 0x32 showed Lv 50) |
+| 2-3 | `hp` | HP (u32, verified: 9999 gave visibly more HP; copied to unit+0x34/+0x38) |
+| 4 | `attack` | attack (verified: 999 hit far harder) |
+| 5 | `defense` | defense (verified: 999 made hits do almost nothing) |
+| 6 | `speed` | speed (verified: 999 acted first every turn) |
+| 13-16 | `skill_1` to `skill_4` | skill ids (0xFFFF = none); word 13 verified: id 1 gave the enemy "Frothy Spit" |
+| 17-20 | `skill_1_chance` to `skill_4_chance` | chance of each skill in percent (inferred: the four add up to 100 in all 582 records and are 0 exactly where the skill slot is empty) |
+| 22-23 | `bits` | Bits reward, u32 (`battle_calc_reward` sums unit+0x24) |
+| 24-25 | `exp` | EXP reward, u32 (unit+0x20) |
 
-The other words are not understood yet. The table at `0x021559B0` is the item table (`docs/items.md`), not skills.
+The other fields (`unk_XX`) are not understood yet. The table at `0x021559B0` is the item table (`docs/items.md`), not skills.
 
 ## How the battle unit is built from a record (`Sub_0225309C`, overlay 2 `0x02253308`)
 Disassembled with capstone (the asm listing has this part as data). For an enemy slot the record is `r6`:
@@ -43,7 +44,7 @@ Disassembled with capstone (the asm listing has this part as data). For an enemy
 | +0x10, +0x11 | unit+0xAA, +0xAC | |
 | +0x12 + 2i (words 9-12) | unit+0x62 | |
 | +0x1A + 2i (words 13-16) | unit+0x40 + 2i | skill ids, used directly as skill table indexes |
-| +0x22 + 2i (words 17-20) | unit+0x50 + 2i | per-skill value (0x64 in the Numemon record) |
+| +0x22 + 2i (words 17-20) | unit+0x50 + 2i | chance of each skill (inferred) |
 | +0x2C | unit+0x24 | Bits reward |
 | +0x30 | unit+0x20 | EXP reward |
 
@@ -67,6 +68,6 @@ those enemies. `data/battles.txt` (`tools/battles.py`) lists all 189 op-101 site
 names) and `make build` applies edits. The enemy ids index `data/enemies.txt`.
 
 ## Randomizing
-Setting word 0 of a record changes which Digimon an enemy id is (name, sprite, learnable skills). Keep the
+Setting `species` of a record changes which Digimon an enemy id is (name, sprite, learnable skills). Keep the
 level/stats/rewards in step with the new species. To change one specific boss or tamer fight, edit its line in
 `data/battles.txt` instead (records are shared by every use of an enemy id).

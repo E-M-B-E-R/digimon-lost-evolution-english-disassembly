@@ -28,6 +28,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import item_data  # noqa: E402
+import records  # noqa: E402
 import species_table  # noqa: E402
 import tables  # noqa: E402
 
@@ -61,11 +63,8 @@ PER_PAGE = 50
 
 
 def _item_names():
-    out = {}
-    for line in open(os.path.join(ROOT, "data", "items.txt")):
-        if "#" in line and not line.startswith("#"):
-            out.setdefault(int(line.split()[0]), line.split("#", 1)[1].strip())
-    return out
+    names = records.Names.from_extracted()
+    return {i: names.message(v["name_msg"]) for i, v in item_data.TABLE.load(names).items()}
 
 
 def _condition_text(words, names, items, kind):
