@@ -3518,7 +3518,7 @@ Sub_0208BCAC::
 Sub_0208BD34::
 ; Contains a loop
 ; arm at 0x0208BD34, 0xFC bytes
-; calls: TaskCreate, Thunk_02025988, CacheMpu_0208C518, Sub_02026D98, MusicSetVolume, SoundSetVolume
+; calls: TaskCreate, Thunk_02025988, SoundLoad, Sub_02026D98, MusicSetVolume, SoundSetVolume
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0208BD34 f8402de9
@@ -3565,7 +3565,7 @@ Sub_0208BD34::
 	lsl      r0, r5, #1               ; 0208BDBC 8500a0e1
 	ldrsh    r0, [r7, r0]             ; 0208BDC0 f00097e1
 	mov      r1, r6                   ; 0208BDC4 0610a0e1
-	bl       CacheMpu_0208C518        ; 0208BDC8 d20100eb
+	bl       SoundLoad                ; 0208BDC8 d20100eb
 	cmp      r0, #0                   ; 0208BDCC 000050e3
 	beq      .loc_0208BDE0            ; 0208BDD0 0200000a
 	add      r5, r5, #1               ; 0208BDD4 015085e2
@@ -3627,7 +3627,7 @@ Sub_0208BE48::
 ScriptSub_0208BE60::
 ; General logic (not yet identified)
 ; arm at 0x0208BE60, 0x28 bytes
-; calls: CacheMpu_0208C518
+; calls: SoundLoad
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0208BE60 08402de9
@@ -3637,12 +3637,12 @@ ScriptSub_0208BE60::
 	movne    r0, #1                   ; 0208BE70 0100a013
 	popne    {r3, pc}                 ; 0208BE74 0880bd18
 	mov      r1, #0                   ; 0208BE78 0010a0e3
-	bl       CacheMpu_0208C518        ; 0208BE7C a50100eb
+	bl       SoundLoad                ; 0208BE7C a50100eb
 	pop      {r3, pc}                 ; 0208BE80 0880bde8
 	.word    0x02231160          ; 0208BE84
 
 
-Sub_0208BE88::
+SoundMark::
 ; Leaf function (calls nothing)
 ; arm at 0x0208BE88, 0x2C bytes
 ; called from 3 known site(s)
@@ -3660,10 +3660,10 @@ Sub_0208BE88::
 	.word    0x02231160          ; 0208BEB0
 
 
-Sub_0208BEB4::
+SoundLoadMarked::
 ; Contains a loop
 ; arm at 0x0208BEB4, 0x5C bytes
-; calls: CacheMpu_0208C518
+; calls: SoundLoad
 ; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0208BEB4 70402de9
@@ -3677,7 +3677,7 @@ Sub_0208BEB4::
 	beq      .loc_0208BEF8            ; 0208BED0 0800000a
 	mov      r0, r6                   ; 0208BED4 0600a0e1
 	mov      r1, r4                   ; 0208BED8 0410a0e1
-	bl       CacheMpu_0208C518        ; 0208BEDC 8d0100eb
+	bl       SoundLoad                ; 0208BEDC 8d0100eb
 	cmp      r0, #0                   ; 0208BEE0 000050e3
 	moveq    r0, r4                   ; 0208BEE4 0400a001
 	popeq    {r4, r5, r6, pc}         ; 0208BEE8 7080bd08
@@ -3694,7 +3694,7 @@ Sub_0208BEB4::
 	.word    0x02231160          ; 0208BF0C
 
 
-Sub_0208BF10::
+SoundFreeLoaded::
 ; Contains a loop
 ; arm at 0x0208BF10, 0xD0 bytes
 ; calls: TaskFindById, Thunk_0207AD6C, Sub_02025A6C, Strlen_0208C498, Sub_0208C368, Sub_02026DE4
@@ -3940,7 +3940,7 @@ Sub_0208C178::
 SoundEffectPlay::
 ; sound_effect_play(id): returns the slot used or -1.
 ; arm at 0x0208C1D4, 0xF4 bytes
-; calls: TaskFindById, Thunk_0207AD6C, CacheMpu_0208C518, Sub_0208BF10, Sub_0202782C
+; calls: TaskFindById, Thunk_0207AD6C, SoundLoad, SoundFreeLoaded, Sub_0202782C
 ; called from 92 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0208C1D4 f8402de9
@@ -3986,13 +3986,13 @@ SoundEffectPlay::
 	mov      r7, #0                   ; 0208C260 0070a0e3
 	mov      r0, r6                   ; 0208C264 0600a0e1
 	mov      r1, r7                   ; 0208C268 0710a0e1
-	bl       CacheMpu_0208C518        ; 0208C26C a90000eb
+	bl       SoundLoad                ; 0208C26C a90000eb
 	cmp      r0, #0                   ; 0208C270 000050e3
 	bne      .loc_0208C294            ; 0208C274 0600001a
-	bl       Sub_0208BF10             ; 0208C278 24ffffeb
+	bl       SoundFreeLoaded          ; 0208C278 24ffffeb
 	mov      r0, r6                   ; 0208C27C 0600a0e1
 	mov      r1, r7                   ; 0208C280 0710a0e1
-	bl       CacheMpu_0208C518        ; 0208C284 a30000eb
+	bl       SoundLoad                ; 0208C284 a30000eb
 	cmp      r0, #0                   ; 0208C288 000050e3
 	subeq    r0, r7, #1               ; 0208C28C 01004702
 	popeq    {r3, r4, r5, r6, r7, pc} ; 0208C290 f880bd08
@@ -4016,17 +4016,17 @@ SoundEffectPlay::
 Sub_0208C2C8::
 ; General logic (not yet identified)
 ; arm at 0x0208C2C8, 0x14 bytes
-; calls: Thunk_0207AD6C, Sub_0208C2DC
+; calls: Thunk_0207AD6C, SoundEffectStop
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0208C2C8 08402de9
 	bl       Thunk_0207AD6C           ; 0208C2CC a6baffeb
 	mvn      r0, #0                   ; 0208C2D0 0000e0e3
-	bl       Sub_0208C2DC             ; 0208C2D4 000000eb
+	bl       SoundEffectStop          ; 0208C2D4 000000eb
 	pop      {r3, pc}                 ; 0208C2D8 0880bde8
 
 
-Sub_0208C2DC::
+SoundEffectStop::
 ; Contains a loop
 ; arm at 0x0208C2DC, 0x8C bytes
 ; calls: TaskFindById, Thunk_0207AD6C, Sub_02025A6C, Strlen_0208C498, Thunk_02025928
@@ -4247,7 +4247,7 @@ MusicSub_0208C4D8::
 	.word    0x02121A60          ; 0208C514
 
 
-CacheMpu_0208C518::
+SoundLoad::
 ; General logic (not yet identified)
 ; arm at 0x0208C518, 0x98 bytes, class: cache_mpu
 ; calls: Thunk_0207AD6C, CacheMpu_02026F58

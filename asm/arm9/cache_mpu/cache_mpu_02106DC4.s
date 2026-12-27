@@ -255,7 +255,7 @@ Sub_02106E1C::
 .loc_021070E8:
 	mov      r4, #0xfe                ; 021070E8 fe40a0e3
 	mov      r0, r4                   ; 021070EC 0400a0e1
-	bl       Sub_0208C2DC             ; 021070F0 7914feeb
+	bl       SoundEffectStop          ; 021070F0 7914feeb
 	mov      r0, r4                   ; 021070F4 0400a0e1
 	bl       SoundEffectPlay          ; 021070F8 3514feeb
 .loc_021070FC:
@@ -420,7 +420,7 @@ Sub_02106E1C::
 	streq    r6, [r7, #0x50]          ; 02107354 50608705
 	mov      r0, r4                   ; 02107358 0400a0e1
 	streq    r6, [r7, #0x54]          ; 0210735C 54608705
-	bl       Sub_0208C2DC             ; 02107360 dd13feeb
+	bl       SoundEffectStop          ; 02107360 dd13feeb
 	mov      r0, r4                   ; 02107364 0400a0e1
 	bl       SoundEffectPlay          ; 02107368 9913feeb
 	ldrh     r1, [r7, #0x20]          ; 0210736C b012d7e1
@@ -473,7 +473,7 @@ Sub_02106E1C::
 	beq      .loc_02107434            ; 0210741C 0400000a
 	mov      r4, #0xfe                ; 02107420 fe40a0e3
 	mov      r0, r4                   ; 02107424 0400a0e1
-	bl       Sub_0208C2DC             ; 02107428 ab13feeb
+	bl       SoundEffectStop          ; 02107428 ab13feeb
 	mov      r0, r4                   ; 0210742C 0400a0e1
 	bl       SoundEffectPlay          ; 02107430 6713feeb
 .loc_02107434:
@@ -775,7 +775,7 @@ Sub_02106E1C::
 	strpl    r5, [r7, #0x7c]          ; 02107880 7c508755
 	bpl      .loc_02107D2C            ; 02107884 2801005a
 	mov      r0, #0xee                ; 02107888 ee00a0e3
-	bl       Sub_0208C2DC             ; 0210788C 9212feeb
+	bl       SoundEffectStop          ; 0210788C 9212feeb
 	sub      r0, r8, #0x14            ; 02107890 140048e2
 .loc_02107894:
 	str      r0, [r7, #0x3c]          ; 02107894 3c0087e5

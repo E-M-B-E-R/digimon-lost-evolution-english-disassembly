@@ -5283,7 +5283,7 @@ Sub_020F2228::
 	mov      r1, #0xa                 ; 020F2694 0a10a0e3
 	bl       Sub_020DFF58             ; 020F2698 2eb6ffeb
 	mov      r0, #0                   ; 020F269C 0000a0e3
-	bl       Sub_0208C2DC             ; 020F26A0 0d67feeb
+	bl       SoundEffectStop          ; 020F26A0 0d67feeb
 	mov      r0, #0                   ; 020F26A4 0000a0e3
 	bl       SoundEffectPlay          ; 020F26A8 c966feeb
 	ldr      r0, [r6, #0x1c]          ; 020F26AC 1c0096e5

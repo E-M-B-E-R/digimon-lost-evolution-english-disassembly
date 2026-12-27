@@ -10,26 +10,26 @@ L0020:
     textbox_close_92
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x327, 1    ;= "Special Medicine A"
     say_93                 0, 0, 0x9C1    ;= "Obtained a Key Item! Suspicious Medicine A"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x328, 1    ;= "Special Medicine B"
     say_93                 0, 0, 0x9C2    ;= "Obtained a Key Item! Suspicious Medicine B"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x329, 1    ;= "Special Medicine C"
     say_93                 0, 0, 0x9C3    ;= "Obtained a Key Item! Suspicious Medicine C"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     actor_set_frame_79     v0, -1, -1, 0
@@ -53,13 +53,13 @@ L0224:
     textbox_close_92
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173

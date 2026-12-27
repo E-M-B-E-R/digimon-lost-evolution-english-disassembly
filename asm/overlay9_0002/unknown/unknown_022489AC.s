@@ -5351,7 +5351,7 @@ BattleSub_0224CF68::
 	beq      .loc_0224D624            ; 0224D604 0600000a
 	mov      r5, #8                   ; 0224D608 0850a0e3
 	mov      r0, r5                   ; 0224D60C 0500a0e1
-	bl       Sub_0208C2DC             ; 0224D610 31fbf8eb
+	bl       SoundEffectStop          ; 0224D610 31fbf8eb
 	mov      r0, r5                   ; 0224D614 0500a0e1
 	bl       SoundEffectPlay          ; 0224D618 edfaf8eb
 	add      r0, fp, #1               ; 0224D61C 01008be2
@@ -5434,7 +5434,7 @@ BattleSub_0224CF68::
 .loc_0224D730:
 	mov      r4, #8                   ; 0224D730 0840a0e3
 	mov      r0, r4                   ; 0224D734 0400a0e1
-	bl       Sub_0208C2DC             ; 0224D738 e7faf8eb
+	bl       SoundEffectStop          ; 0224D738 e7faf8eb
 	mov      r0, r4                   ; 0224D73C 0400a0e1
 	b        .loc_0224D7BC            ; 0224D740 1d0000ea
 .loc_0224D744:

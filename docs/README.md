@@ -18,6 +18,7 @@
 | [flags](flags.md) | event flags: what is known, which are free; [list](flag_list.md) |
 | [maps](maps.md) | walls, exits, positions, scenery |
 | [graphics](graphics.md) | sprites, DigiPlates, backgrounds, map pictures |
+| [sound](sound.md) | music, sound effects, instruments; [list](sound_list.md) |
 
 ## Code
 

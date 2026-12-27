@@ -381,7 +381,7 @@ Power_0225C888::
 	str      r1, [r4, #8]             ; 0225CD0C 081084e5
 	ldr      r0, [r3, r0, lsl #2]     ; 0225CD10 000193e7
 	str      r0, [sp, #0x6c]          ; 0225CD14 6c008de5
-	bl       Sub_0208C2DC             ; 0225CD18 6fbdf8eb
+	bl       SoundEffectStop          ; 0225CD18 6fbdf8eb
 	b        .loc_0225D404            ; 0225CD1C b80100ea
 .loc_0225CD20:
 	add      r1, r0, #1               ; 0225CD20 011080e2
@@ -956,7 +956,7 @@ Sub_0225D43C::
 	tst      r0, #0x100               ; 0225D520 010c10e3
 	beq      .loc_0225D530            ; 0225D524 0100000a
 	mov      r0, #0xe7                ; 0225D528 e700a0e3
-	bl       Sub_0208C2DC             ; 0225D52C 6abbf8eb
+	bl       SoundEffectStop          ; 0225D52C 6abbf8eb
 .loc_0225D530:
 	ldr      r0, [r4, #4]             ; 0225D530 040094e5
 	add      sp, sp, #0x34            ; 0225D534 34d08de2
@@ -1990,18 +1990,18 @@ Sub_0225E17C::
 	mov      r0, sl                   ; 0225E378 0a00a0e1
 	bl       Sub_0225BF14             ; 0225E37C e4f6ffeb
 	mov      r0, #0xf3                ; 0225E380 f300a0e3
-	bl       Sub_0208BE88             ; 0225E384 bfb6f8eb
+	bl       SoundMark                ; 0225E384 bfb6f8eb
 	mov      r0, #0xd3                ; 0225E388 d300a0e3
-	bl       Sub_0208BE88             ; 0225E38C bdb6f8eb
+	bl       SoundMark                ; 0225E38C bdb6f8eb
 	mov      r0, #0xd4                ; 0225E390 d400a0e3
-	bl       Sub_0208BE88             ; 0225E394 bbb6f8eb
+	bl       SoundMark                ; 0225E394 bbb6f8eb
 	mov      r0, #0xd5                ; 0225E398 d500a0e3
-	bl       Sub_0208BE88             ; 0225E39C b9b6f8eb
+	bl       SoundMark                ; 0225E39C b9b6f8eb
 	mov      r0, #0xd6                ; 0225E3A0 d600a0e3
-	bl       Sub_0208BE88             ; 0225E3A4 b7b6f8eb
+	bl       SoundMark                ; 0225E3A4 b7b6f8eb
 	mov      r0, #0xd9                ; 0225E3A8 d900a0e3
-	bl       Sub_0208BE88             ; 0225E3AC b5b6f8eb
-	bl       Sub_0208BEB4             ; 0225E3B0 bfb6f8eb
+	bl       SoundMark                ; 0225E3AC b5b6f8eb
+	bl       SoundLoadMarked          ; 0225E3B0 bfb6f8eb
 	add      sp, sp, #0x30            ; 0225E3B4 30d08de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225E3B8 f88fbde8
 	.word    0x02173614          ; 0225E3BC

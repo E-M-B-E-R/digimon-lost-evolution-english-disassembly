@@ -8,7 +8,7 @@ Format_021093BC::
 ; References strings: "TREE VIEW treeId=%d" | "tgtPos=(%d,%d)" | "moveMode=%s"
 ; Uses multiply instructions
 ; arm at 0x021093BC, 0x604 bytes, class: format
-; calls: TaskGetCurrent, ScreenEffectIsIdle, Thunk_0207B3A0, TouchGetX, TouchGetY, Sub_0210B1AC, Sub_0208C2DC, SoundEffectPlay ...
+; calls: TaskGetCurrent, ScreenEffectIsIdle, Thunk_0207B3A0, TouchGetX, TouchGetY, Sub_0210B1AC, SoundEffectStop, SoundEffectPlay ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 021093BC f84f2de9
@@ -69,7 +69,7 @@ Format_021093BC::
 .loc_02109490:
 	mov      r7, #0xfe                ; 02109490 fe70a0e3
 	mov      r0, r7                   ; 02109494 0700a0e1
-	bl       Sub_0208C2DC             ; 02109498 8f0bfeeb
+	bl       SoundEffectStop          ; 02109498 8f0bfeeb
 	mov      r0, r7                   ; 0210949C 0700a0e1
 	bl       SoundEffectPlay          ; 021094A0 4b0bfeeb
 .loc_021094A4:
@@ -224,7 +224,7 @@ Format_021093BC::
 	streq    fp, [r4, #0x44]          ; 021096CC 44b08405
 	mov      r0, r7                   ; 021096D0 0700a0e1
 	streq    fp, [r4, #0x48]          ; 021096D4 48b08405
-	bl       Sub_0208C2DC             ; 021096D8 ff0afeeb
+	bl       SoundEffectStop          ; 021096D8 ff0afeeb
 	mov      r0, r7                   ; 021096DC 0700a0e1
 	bl       SoundEffectPlay          ; 021096E0 bb0afeeb
 	ldr      r0, [r4, #0x20]          ; 021096E4 200094e5
@@ -277,7 +277,7 @@ Format_021093BC::
 	beq      .loc_021097AC            ; 02109794 0400000a
 	mov      r7, #0xfe                ; 02109798 fe70a0e3
 	mov      r0, r7                   ; 0210979C 0700a0e1
-	bl       Sub_0208C2DC             ; 021097A0 cd0afeeb
+	bl       SoundEffectStop          ; 021097A0 cd0afeeb
 	mov      r0, r7                   ; 021097A4 0700a0e1
 	bl       SoundEffectPlay          ; 021097A8 890afeeb
 .loc_021097AC:

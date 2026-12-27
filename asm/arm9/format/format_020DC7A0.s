@@ -1591,7 +1591,7 @@ Sub_020DD7B0::
 	mov      r0, r4                   ; 020DDD5C 0400a0e1
 	mov      r6, sl                   ; 020DDD60 0a60a0e1
 	mov      r7, sl                   ; 020DDD64 0a70a0e1
-	bl       Sub_0208C2DC             ; 020DDD68 5bb9feeb
+	bl       SoundEffectStop          ; 020DDD68 5bb9feeb
 	mov      r0, r4                   ; 020DDD6C 0400a0e1
 .loc_020DDD70:
 	bl       SoundEffectPlay          ; 020DDD70 17b9feeb
@@ -2643,7 +2643,7 @@ Sub_020DD7B0::
 	mov      r0, r4                   ; 020DECE8 0400a0e1
 	mov      r6, fp                   ; 020DECEC 0b60a0e1
 	mov      r7, fp                   ; 020DECF0 0b70a0e1
-	bl       Sub_0208C2DC             ; 020DECF4 78b5feeb
+	bl       SoundEffectStop          ; 020DECF4 78b5feeb
 	mov      r0, r4                   ; 020DECF8 0400a0e1
 .loc_020DECFC:
 	bl       SoundEffectPlay          ; 020DECFC 34b5feeb

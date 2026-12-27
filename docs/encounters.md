@@ -36,7 +36,7 @@ stage table's first two header words **h0** and **h1** (`stage <id> <h0> <h1>` i
 
 ## Data layout
 See the header of `tools/encounters.py`.  Summary:
-* entry 0: 265 map records of 16 u32 (map id, row of `data/maps.txt`, default stage, place name, flags, flag conditions, group size, group percent).
+* entry 0: 265 map records of 16 u32 (map id, row of `data/maps.txt`, default stage, place name, music, flags, flag conditions, group size, group percent).
 * entry 1: 247 drop rows, 6 x (chance in 1/1000, item id).
 * entries 2..: stage encounter tables, 7 u32 per record: enemy id, four event-flag conditions,
   weight, drop row.  Records usually come in pairs of sets: one gated on flag 1210 clear and one on 1210 set

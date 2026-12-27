@@ -36,7 +36,7 @@ PAK archives to `extracted/pak/<name>/NNNN.<ext>` (git-ignored).
 | `MSG/MESPAK00-05.PAK` | 1-45 | Text (see `text_system.md`, source in `text/`) |
 
 Files not using the PAK container: `BPDATA.BIN`, `BTLEFF.BIN` (u32 tables), `dwc/utility.bin`
-(WFC overlay), `sound_data.sdat` (standard SDAT) and `NCG_MOVIE/MV000x.bin` (movies).
+(WFC overlay), `sound_data.sdat` (standard SDAT, see `sound.md`) and `NCG_MOVIE/MV000x.bin` (movies).
 
 ## Entry headers
 - `SCRIPT_DATA_ROM` entry: `"daeh"`, then u32s `header_size, code_end, file_size`, `10000`,

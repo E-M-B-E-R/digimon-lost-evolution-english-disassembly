@@ -8,7 +8,7 @@ Sub_02095820::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x02095820, 0x1EEC bytes
-; calls: BgSetScroll, Sub_020943A8, CacheMpu_02079258, UiObjSetFlag2, Sub_020CA930, Sub_02097838, Sub_0208C2DC, SoundEffectPlay ...
+; calls: BgSetScroll, Sub_020943A8, CacheMpu_02079258, UiObjSetFlag2, Sub_020CA930, Sub_02097838, SoundEffectStop, SoundEffectPlay ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02095820 f84f2de9
@@ -349,7 +349,7 @@ Sub_02095820::
 	beq      .loc_02095EA0            ; 02095D04 6500000a
 .loc_02095D08:
 	mov      r0, fp                   ; 02095D08 0b00a0e1
-	bl       Sub_0208C2DC             ; 02095D0C 72d9ffeb
+	bl       SoundEffectStop          ; 02095D0C 72d9ffeb
 	mov      r0, fp                   ; 02095D10 0b00a0e1
 	bl       SoundEffectPlay          ; 02095D14 2ed9ffeb
 	b        .loc_02095EA0            ; 02095D18 600000ea
@@ -504,7 +504,7 @@ Sub_02095820::
 	strh     r1, [r0, #0xc2]          ; 02095F5C b21cc0e1
 	beq      .loc_02095F74            ; 02095F60 0300000a
 	mov      r0, r5                   ; 02095F64 0500a0e1
-	bl       Sub_0208C2DC             ; 02095F68 dbd8ffeb
+	bl       SoundEffectStop          ; 02095F68 dbd8ffeb
 	mov      r0, r5                   ; 02095F6C 0500a0e1
 	bl       SoundEffectPlay          ; 02095F70 97d8ffeb
 .loc_02095F74:
@@ -592,7 +592,7 @@ Sub_02095820::
 	beq      .loc_02096520            ; 020960A8 1c01000a
 .loc_020960AC:
 	mov      r0, r5                   ; 020960AC 0500a0e1
-	bl       Sub_0208C2DC             ; 020960B0 89d8ffeb
+	bl       SoundEffectStop          ; 020960B0 89d8ffeb
 	mov      r0, r5                   ; 020960B4 0500a0e1
 .loc_020960B8:
 	bl       SoundEffectPlay          ; 020960B8 45d8ffeb
@@ -633,7 +633,7 @@ Sub_02095820::
 	cmp      r0, #0                   ; 0209613C 000050e3
 	beq      .loc_02096154            ; 02096140 0300000a
 	mov      r0, r5                   ; 02096144 0500a0e1
-	bl       Sub_0208C2DC             ; 02096148 63d8ffeb
+	bl       SoundEffectStop          ; 02096148 63d8ffeb
 	mov      r0, r5                   ; 0209614C 0500a0e1
 	bl       SoundEffectPlay          ; 02096150 1fd8ffeb
 .loc_02096154:
@@ -682,7 +682,7 @@ Sub_02095820::
 	mov      r4, #0                   ; 020961F8 0040a0e3
 	beq      .loc_02096520            ; 020961FC c700000a
 	mov      r0, r4                   ; 02096200 0400a0e1
-	bl       Sub_0208C2DC             ; 02096204 34d8ffeb
+	bl       SoundEffectStop          ; 02096204 34d8ffeb
 	mov      r0, r4                   ; 02096208 0400a0e1
 	b        .loc_020960B8            ; 0209620C a9ffffea
 .loc_02096210:
@@ -703,7 +703,7 @@ Sub_02095820::
 	cmp      r0, #0                   ; 02096248 000050e3
 	beq      .loc_02096260            ; 0209624C 0300000a
 	mov      r0, r5                   ; 02096250 0500a0e1
-	bl       Sub_0208C2DC             ; 02096254 20d8ffeb
+	bl       SoundEffectStop          ; 02096254 20d8ffeb
 	mov      r0, r5                   ; 02096258 0500a0e1
 	bl       SoundEffectPlay          ; 0209625C dcd7ffeb
 .loc_02096260:
@@ -769,7 +769,7 @@ Sub_02095820::
 	cmp      r0, #0                   ; 0209633C 000050e3
 	beq      .loc_02096354            ; 02096340 0300000a
 	mov      r0, r5                   ; 02096344 0500a0e1
-	bl       Sub_0208C2DC             ; 02096348 e3d7ffeb
+	bl       SoundEffectStop          ; 02096348 e3d7ffeb
 	mov      r0, r5                   ; 0209634C 0500a0e1
 	bl       SoundEffectPlay          ; 02096350 9fd7ffeb
 .loc_02096354:
@@ -806,7 +806,7 @@ Sub_02095820::
 	strh     r1, [r0, #0xc2]          ; 020963C8 b21cc0e1
 	beq      .loc_020963E0            ; 020963CC 0300000a
 	mov      r0, r5                   ; 020963D0 0500a0e1
-	bl       Sub_0208C2DC             ; 020963D4 c0d7ffeb
+	bl       SoundEffectStop          ; 020963D4 c0d7ffeb
 	mov      r0, r5                   ; 020963D8 0500a0e1
 	bl       SoundEffectPlay          ; 020963DC 7cd7ffeb
 .loc_020963E0:
@@ -846,7 +846,7 @@ Sub_02095820::
 	strh     r1, [r0, #0xc2]          ; 0209645C b21cc0e1
 	beq      .loc_02096474            ; 02096460 0300000a
 	mov      r0, r5                   ; 02096464 0500a0e1
-	bl       Sub_0208C2DC             ; 02096468 9bd7ffeb
+	bl       SoundEffectStop          ; 02096468 9bd7ffeb
 	mov      r0, r5                   ; 0209646C 0500a0e1
 	bl       SoundEffectPlay          ; 02096470 57d7ffeb
 .loc_02096474:

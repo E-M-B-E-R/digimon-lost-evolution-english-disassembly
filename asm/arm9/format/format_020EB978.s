@@ -1140,34 +1140,34 @@ LabIsClosed::
 Sub_020EC760::
 ; General logic (not yet identified)
 ; arm at 0x020EC760, 0x68 bytes
-; calls: Sub_0208BF10, Sub_0208BE88, Sub_0208BEB4
+; calls: SoundFreeLoaded, SoundMark, SoundLoadMarked
 ; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EC760 08402de9
-	bl       Sub_0208BF10             ; 020EC764 e97dfeeb
+	bl       SoundFreeLoaded          ; 020EC764 e97dfeeb
 	mov      r0, #0xfe                ; 020EC768 fe00a0e3
-	bl       Sub_0208BE88             ; 020EC76C c57dfeeb
+	bl       SoundMark                ; 020EC76C c57dfeeb
 	mov      r0, #0xfc                ; 020EC770 fc00a0e3
-	bl       Sub_0208BE88             ; 020EC774 c37dfeeb
+	bl       SoundMark                ; 020EC774 c37dfeeb
 	mov      r0, #0xfd                ; 020EC778 fd00a0e3
-	bl       Sub_0208BE88             ; 020EC77C c17dfeeb
+	bl       SoundMark                ; 020EC77C c17dfeeb
 	mov      r0, #0xeb                ; 020EC780 eb00a0e3
-	bl       Sub_0208BE88             ; 020EC784 bf7dfeeb
+	bl       SoundMark                ; 020EC784 bf7dfeeb
 	mov      r0, #0xec                ; 020EC788 ec00a0e3
-	bl       Sub_0208BE88             ; 020EC78C bd7dfeeb
+	bl       SoundMark                ; 020EC78C bd7dfeeb
 	mov      r0, #0xed                ; 020EC790 ed00a0e3
-	bl       Sub_0208BE88             ; 020EC794 bb7dfeeb
+	bl       SoundMark                ; 020EC794 bb7dfeeb
 	mov      r0, #0xee                ; 020EC798 ee00a0e3
-	bl       Sub_0208BE88             ; 020EC79C b97dfeeb
+	bl       SoundMark                ; 020EC79C b97dfeeb
 	mov      r0, #0xef                ; 020EC7A0 ef00a0e3
-	bl       Sub_0208BE88             ; 020EC7A4 b77dfeeb
+	bl       SoundMark                ; 020EC7A4 b77dfeeb
 	mov      r0, #0xff                ; 020EC7A8 ff00a0e3
-	bl       Sub_0208BE88             ; 020EC7AC b57dfeeb
+	bl       SoundMark                ; 020EC7AC b57dfeeb
 	mov      r0, #0x7f                ; 020EC7B0 7f00a0e3
-	bl       Sub_0208BE88             ; 020EC7B4 b37dfeeb
+	bl       SoundMark                ; 020EC7B4 b37dfeeb
 	mov      r0, #0xf8                ; 020EC7B8 f800a0e3
-	bl       Sub_0208BE88             ; 020EC7BC b17dfeeb
-	bl       Sub_0208BEB4             ; 020EC7C0 bb7dfeeb
+	bl       SoundMark                ; 020EC7BC b17dfeeb
+	bl       SoundLoadMarked          ; 020EC7C0 bb7dfeeb
 	pop      {r3, pc}                 ; 020EC7C4 0880bde8
 
 
@@ -1179,7 +1179,7 @@ Thunk_020EC7C8::
 	; func pointer
 	ldr      ip, [pc]                 ; 020EC7C8 00c09fe5
 	bx       ip                       ; 020EC7CC 1cff2fe1
-	; func pointer -> Sub_0208BF10
+	; func pointer -> SoundFreeLoaded
 	.word    0x0208BF10          ; 020EC7D0
 
 

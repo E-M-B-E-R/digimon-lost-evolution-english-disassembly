@@ -34,6 +34,7 @@ from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
 import graphics  # noqa: E402
+import sound  # noqa: E402
 import item_gifts  # noqa: E402
 import map_data  # noqa: E402
 import script_asm  # noqa: E402
@@ -220,7 +221,12 @@ def main(rom_path, out_path, asm_dir="asm"):
     pictures = graphics.apply(rom, warnings=warnings)
     if pictures:
         changed.append("graphics (%d)" % pictures)
+    songs = sound.apply(rom, warnings=warnings)
+    if songs:
+        changed.append("sound (%d)" % songs)
     rom.finish(out_path)
+    if len(rom.buf) > 0x4000000:
+        warnings.append("the ROM is %.1f MB; above 64 MB some flashcards and emulators may refuse it" % (len(rom.buf) / 0x100000))
     print("built %s (modules changed: %s)" % (out_path, ", ".join(changed) or "none"))
     for w in warnings:
         print("WARNING: " + w, file=sys.stderr)

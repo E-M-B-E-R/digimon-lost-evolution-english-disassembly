@@ -6170,7 +6170,7 @@ BattleSub_02240928::
 	beq      .loc_02240CD4            ; 02240CBC 0400000a
 	mov      r4, #0x15                ; 02240CC0 1540a0e3
 	mov      r0, r4                   ; 02240CC4 0400a0e1
-	bl       Sub_0208C2DC             ; 02240CC8 832df9eb
+	bl       SoundEffectStop          ; 02240CC8 832df9eb
 	mov      r0, r4                   ; 02240CCC 0400a0e1
 	bl       SoundEffectPlay          ; 02240CD0 3f2df9eb
 .loc_02240CD4:

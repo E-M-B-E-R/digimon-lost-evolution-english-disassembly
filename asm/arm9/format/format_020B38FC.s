@@ -1359,7 +1359,7 @@ Sub_020B45E0::
 	cmp      r8, r0                   ; 020B4B10 000058e1
 	beq      .loc_020B4B28            ; 020B4B14 0300000a
 	mov      r0, r5                   ; 020B4B18 0500a0e1
-	bl       Sub_0208C2DC             ; 020B4B1C ee5dffeb
+	bl       SoundEffectStop          ; 020B4B1C ee5dffeb
 	mov      r0, r5                   ; 020B4B20 0500a0e1
 	bl       SoundEffectPlay          ; 020B4B24 aa5dffeb
 .loc_020B4B28:
@@ -1381,7 +1381,7 @@ Sub_020B45E0::
 	ldrsh    r2, [r1, #0xd8]          ; 020B4B60 f82dd1e1
 	add      r2, r2, #1               ; 020B4B64 012082e2
 	strh     r2, [r1, #0xd8]          ; 020B4B68 b82dc1e1
-	bl       Sub_0208C2DC             ; 020B4B6C da5dffeb
+	bl       SoundEffectStop          ; 020B4B6C da5dffeb
 	mov      r0, #0                   ; 020B4B70 0000a0e3
 	bl       SoundEffectPlay          ; 020B4B74 965dffeb
 	b        .loc_020B4BE0            ; 020B4B78 180000ea

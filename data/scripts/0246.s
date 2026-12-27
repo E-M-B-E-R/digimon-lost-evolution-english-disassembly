@@ -4,7 +4,7 @@
 L0020:
     layers_show_88         0, 0
     map_load_50            0, 0xFA, 0, 0
-    music_play_41          0x21
+    music_play_41          0x21    ;= "bm213: deserts"
     menu_script_69         L2D78
     stage_trigger_99       -1, L2F50
     call_6                 L02D0
@@ -94,14 +94,14 @@ L03E0:
     camera_follow_71       8, 0
     wait_frames_11         0xF
     actor_emote_81         0x12, 0, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    0x12, 0
     wait_frames_11         0xF
     actor_set_pose_114     0x12, 3, 5, 0
     wait_frames_11         0xF
     actor_set_pose_114     0x13, 3, 5, 0
     actor_emote_81         8, 0, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     actor_place_77         8, -1, 0x69, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -130,7 +130,7 @@ L03E0:
     wait_frames_11         0xF
     actor_emote_81         0x12, 3, 0
     actor_emote_81         0x13, 3, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    0x12, 0
     actor_wait_emote_82    0x13, 0
     wait_frames_11         0xF
@@ -145,14 +145,14 @@ L03E0:
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_emote_81         8, 0, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     wait_frames_11         0xF
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     battle_init_105
     battle_enemies_101     0x7D, -1, -1, -1, 0x7E    ;= "Jijimon" | "-" | "-" | "-" | "Babamon"
-    battle_music_103       0x27
+    battle_music_103       0x27    ;= "bm304: story battle (inferred)"
     battle_background_104  0x15
     battle_option_102      0x10
     battle_option_102      0x40
@@ -191,10 +191,10 @@ L0958:
     actor_set_pose_114     0x12, 3, -1, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L0DE4
-    sound_play_43          0x65
+    sound_play_43          0x65    ;= "se333"
     actor_place_77         0x12, -1, 0, 0, 0
     wait_actor_idle_78     0x12, 0
-    sound_wait_44          0x65
+    sound_wait_44          0x65    ;= "se333"
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
@@ -211,38 +211,38 @@ L0958:
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     spawn_slot_22          1, L0E1C
-    sound_play_43          0x65
+    sound_play_43          0x65    ;= "se333"
     actor_place_77         0x13, -1, 0, 0, 0
     wait_actor_idle_78     0x13, 0
-    sound_wait_44          0x65
+    sound_wait_44          0x65    ;= "se333"
     wait_frames_11         0xF
     actor_spawn_53         0x6A, 0, 9, 0x26B, 0, 2, 7, 2, 0, 0, 0
-    sound_play_43          0x1D
-    sound_wait_44          0x1D
+    sound_play_43          0x1D    ;= "se106"
+    sound_wait_44          0x1D    ;= "se106"
     wait_frames_11         0xF
     actor_emote_81         8, 0, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         8, -1, 0x6B, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 1, 0
     actor_remove_83        9, 0
-    sound_play_43          0x76
-    sound_wait_44          0x76
+    sound_play_43          0x76    ;= "se350"
+    sound_wait_44          0x76    ;= "se350"
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x37, -1, 0
-    sound_play_43          0x6E
-    sound_wait_44          0x6E
+    sound_play_43          0x6E    ;= "se342: character reacts (inferred)"
+    sound_wait_44          0x6E    ;= "se342: character reacts (inferred)"
     wait_frames_11         0xF
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x344, 1    ;= "Golden Mask"
     say_93                 0, 0, 0xB99    ;= "Obtained a Key Item! Golden Mask"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     actor_set_pose_114     8, 1, 4, 0
@@ -312,11 +312,11 @@ L0E84:
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     wait_frames_11         0xF
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     battle_init_105
     battle_enemies_101     -1, -1, 0x81, 0x82, -1    ;= "-" | "-" | "Eaglemon" | "SuperStarmon" | "-"
-    battle_music_103       0x26
+    battle_music_103       0x26    ;= "bm303"
     battle_background_104  0x15
     battle_option_102      0x10
     battle_option_102      0x40
@@ -412,11 +412,11 @@ L13C4:
     textbox_close_92
     actor_set_pose_114     0x15, 3, -1, 0
     wait_frames_11         0xF
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     battle_init_105
     battle_enemies_101     -1, -1, 0x83, 0x84, -1    ;= "-" | "-" | "Goldramon" | "Eaglemon" | "-"
-    battle_music_103       0x26
+    battle_music_103       0x26    ;= "bm303"
     battle_background_104  0x15
     battle_option_102      0x10
     battle_option_102      0x40
@@ -448,7 +448,7 @@ L167C:
     actor_set_pose_114     8, 1, 7, 0
     wait_frames_11         0xF
     actor_emote_81         0x15, 0, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    0x15, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
@@ -519,7 +519,7 @@ L18FC:
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     actor_emote_81         8, 6, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
@@ -528,11 +528,11 @@ L18FC:
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     wait_frames_11         0xF
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     battle_init_105
     battle_enemies_101     -1, -1, 0x85, 0x86, -1    ;= "-" | "-" | "PrinceMamemon" | "Goldramon" | "-"
-    battle_music_103       0x26
+    battle_music_103       0x26    ;= "bm303"
     battle_background_104  0x15
     battle_option_102      0x10
     battle_option_102      0x40
@@ -564,7 +564,7 @@ L1C4C:
     actor_set_pose_114     8, 1, 1, 0
     wait_frames_11         0xF
     actor_emote_81         0x16, 5, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    0x16, 0
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
@@ -611,7 +611,7 @@ L1E30:
     player_remove_84
     wait_frames_11         0xF
     actor_emote_81         8, 0, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     camera_look_at_74      0x17, 0, 0, 0x2000, 0
@@ -635,11 +635,11 @@ L1E30:
     textbox_close_92
     actor_set_pose_114     0x17, 3, -1, 0
     wait_frames_11         0xF
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     battle_init_105
     battle_enemies_101     -1, -1, 0x87, 0x88, -1    ;= "-" | "-" | "Pharaohmon" | "PrinceMamemon" | "-"
-    battle_music_103       0x27
+    battle_music_103       0x27    ;= "bm304: story battle (inferred)"
     battle_background_104  0x15
     battle_option_102      0x10
     battle_option_102      0x40
@@ -691,7 +691,7 @@ L21BC:
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     actor_emote_81         8, 2, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
@@ -724,10 +724,10 @@ L2578:
     actor_remove_83        0x18, 0
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x342, 1    ;= "Gem Fragment"
     say_93                 0, 0, 0xAD2    ;= "Obtained a Key Item! Jewel Shard"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     music_volume_95        -1
     textbox_close_92
     flag_set_45            0x77A    ;= "quest 41 step 2 done: A Phantom? The Grave-Robbing culprit!"
@@ -765,17 +765,17 @@ L2578:
     actor_set_pose_114     9, 3, 1, 0
     wait_frames_11         0xF
     actor_emote_81         9, 4, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    9, 0
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 3, 0
     wait_frames_11         0xF
     actor_emote_81         8, 4, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_emote_81         9, 0, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    9, 0
     wait_frames_11         0xF
     actor_place_77         9, -1, 0x64, 0x2000, 0
@@ -786,7 +786,7 @@ L2578:
     wait_actor_idle_78     8, 0
     actor_set_pose_114     0, 1, 3, 0
     actor_emote_81         8, 6, 0
-    sound_play_43          0x6A
+    sound_play_43          0x6A    ;= "se338: emote"
     actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     screen_fade_86         1, 3, 0x10
@@ -824,15 +824,15 @@ L2A70:
     exit_0
 L2A74:
     control_off_58
-    sound_play_43          0x20
+    sound_play_43          0x20    ;= "se109: chest opens"
     actor_set_frame_79     0x1B, 5, 1, 0
     wait_frames_11         0x2D
     actor_set_frame_79     0x1B, 4, -1, 0
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     battle_init_105
     battle_enemies_101     0x13F, -1, 0x13E, -1, 0x140    ;= "Kuramon" | "-" | "IPDramon PM" | "-" | "Azulongmon"
-    battle_music_103       0x27
+    battle_music_103       0x27    ;= "bm304: story battle (inferred)"
     battle_background_104  0x15
     battle_option_102      0x10
     battle_option_102      0x40
@@ -854,10 +854,10 @@ L2B70:
     field_screen_153       0, 0
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x31, 1    ;= "Omnimon Blade"
     say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     flag_set_45            0x841
@@ -901,8 +901,8 @@ L2CC8:
     wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
     if_flag_47             L2D68, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
-    sound_play_43          0x1B
-    sound_wait_44          0x1B
+    sound_play_43          0x1B    ;= "se104: DigiReport arrives"
+    sound_wait_44          0x1B    ;= "se104: DigiReport arrives"
     choice_110             0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     field_screen_153       3, 0
     if_var_21              L2D48, 0, 0
@@ -922,7 +922,7 @@ L2D78:
     exit_0
 L2D84:
     wait_frames_11         1
-    sound_play_43          5
+    sound_play_43          5    ;= "se006: menu opens"
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
@@ -970,7 +970,7 @@ L2F50:
     set_handler_55         L2F5C
     exit_0
 L2F5C:
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     field_screen_153       3, 2
     flag_clear_46          0x74    ;= "cleared by every map script, never set"
@@ -986,8 +986,8 @@ L2F5C:
     screen_fade_86         0, 1, 0x10
     fade_on_player_109
     wait_frames_11         0x1E
-    sound_play_43          0x8A
-    sound_wait_44          0x8A
+    sound_play_43          0x8A    ;= "se370"
+    sound_wait_44          0x8A    ;= "se370"
     image_show_68          0, 0, 0x12, 0xF
     image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x16, 0, 1
     wait_frames_11         4
@@ -1131,12 +1131,12 @@ L3828:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1F2, 0x28, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x170, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1191,12 +1191,12 @@ L3AF0:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x140, 0x10, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x92, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1251,12 +1251,12 @@ L3DB8:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1E6, 0x18, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x150, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1311,12 +1311,12 @@ L4080:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1C0, 0x30, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x150, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1477,23 +1477,23 @@ L4750:
     ret_7
 L4754:
     obj_create_59          0, 0x9D5, 0, 0xB2, 0x12A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4794:
     obj_create_59          0, 0x9D5, 0, 0x170, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L47D4:
     obj_create_59          0, 0x9D5, 0, 0x92, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4814:
     obj_create_59          0, 0x9D5, 0, 0x150, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4854:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
@@ -1669,7 +1669,7 @@ L5274:
     actor_set_frame_79     0, 0x2C, -1, 0
     actor_wait_anim_80     0, 0
     actor_shadow_134       0, 0, 0
-    sound_play_43          0x1C
+    sound_play_43          0x1C    ;= "se105: jump (inferred)"
     actor_move_rel_76      0, -1, 8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
@@ -1680,7 +1680,7 @@ L5274:
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
     actor_shadow_134       0, 0, 1
-    sound_play_43          0x72
+    sound_play_43          0x72    ;= "se346: landing after a jump (inferred)"
     actor_set_frame_79     0, 0x2F, 1, 0
     actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, 0x10, 8, 0x1000, 0
@@ -1695,7 +1695,7 @@ L5408:
     actor_set_frame_79     0, 0x2D, -1, 0
     actor_wait_anim_80     0, 0
     actor_shadow_134       0, 0, 0
-    sound_play_43          0x1C
+    sound_play_43          0x1C    ;= "se105: jump (inferred)"
     actor_move_rel_76      0, -1, -8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
@@ -1706,7 +1706,7 @@ L5408:
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
     actor_shadow_134       0, 0, 1
-    sound_play_43          0x72
+    sound_play_43          0x72    ;= "se346: landing after a jump (inferred)"
     actor_set_frame_79     0, 0x30, 1, 0
     actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, -16, 8, 0x1000, 0
@@ -1737,8 +1737,8 @@ L559C:
     ret_7
 L5698:
     obj_create_at_point_128 0, 0x9D5, 0, 0x384, 0xF, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L56D4:
     control_off_58
@@ -1762,8 +1762,8 @@ L56D4:
     ret_7
 L57D0:
     obj_create_at_point_128 0, 0x9D5, 0, 0x385, 0xF, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L580C:
     control_off_58
@@ -1813,8 +1813,8 @@ L580C:
     ret_7
 L5A74:
     obj_create_at_point_128 0, 0x9EA, 0, 0x384, 0xE, 0, 0, 0, 0
-    sound_play_43          0x81
-    sound_wait_44          0x81
+    sound_play_43          0x81    ;= "se361"
+    sound_wait_44          0x81    ;= "se361"
     exit_0
 L5AB0:
     control_off_58
@@ -1864,25 +1864,25 @@ L5AB0:
     ret_7
 L5D18:
     obj_create_at_point_128 0, 0x9EA, 0, 0x385, 0xE, 0, 0, 0, 0
-    sound_play_43          0x81
+    sound_play_43          0x81    ;= "se361"
     wait_frames_11         0x5A
     exit_0
 L5D54:
     obj_create_at_point_128 0, 0x9E8, 0, 0x321, 0xD, 0, 0, 0, 0
-    sound_play_43          0x7A
+    sound_play_43          0x7A    ;= "se354"
     wait_frames_11         0x5A
     exit_0
 L5D90:
     obj_create_at_point_128 0, 0x9E9, 0, 0x321, 0xD, 0, 0, 0, 0
-    sound_play_43          0x7B
+    sound_play_43          0x7B    ;= "se355"
     wait_frames_11         0x5A
     exit_0
 L5DCC:
     player_get_position_182 0, 1
     player_remove_84
     obj_create_59          0, 0x9E1, 0, v0, v1, 0xE, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L5E1C:
     exit_0

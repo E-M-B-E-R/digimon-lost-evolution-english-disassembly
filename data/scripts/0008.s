@@ -4,7 +4,7 @@
 L0020:
     layers_show_88         0, 0
     map_load_50            0, 0xC, 0, 0
-    music_play_41          8
+    music_play_41          8    ;= "bm100: DigiBase rooms"
     menu_script_69         L348C
     call_6                 L05D4
     call_6                 L0080
@@ -136,13 +136,13 @@ L076C:
     flag_set_45            0x600    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -211,13 +211,13 @@ L0A08:
     flag_set_45            0x663    ;= "quest 13 finished: Defeat the one blocking Login Mountain!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -287,13 +287,13 @@ L0CA4:
     flag_set_45            0x66D    ;= "quest 14 finished: Rival or friend?"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -363,13 +363,13 @@ L0F4C:
     flag_set_45            0x679    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -444,13 +444,13 @@ L1214:
     flag_set_45            0x684    ;= "quest 16 finished: Set your sights at the Certificate of Courage!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -519,13 +519,13 @@ L14E4:
     flag_set_45            0x6E7    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -594,13 +594,13 @@ L1780:
     flag_set_45            0x6F1    ;= "quest 27 finished: Secret Training! Take back the scroll!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -669,13 +669,13 @@ L1A1C:
     flag_set_45            0x6FB    ;= "quest 28 finished: The adorable pairs big fight?!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -722,10 +722,10 @@ L1BF0:
     textbox_close_92
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     give_item_121          0x333, 1    ;= "Entrusted Letter A"
     say_93                 0, 0, 0xA30    ;= "Obtained a Key Item! Request Letter A"
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     flag_set_45            0x701    ;= "quest 29 started: What's the important matter? The three's letter."
@@ -754,13 +754,13 @@ L1D10:
     flag_set_45            0x707    ;= "quest 29 finished: What's the important matter? The three's letter."
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -845,13 +845,13 @@ L2054:
     flag_set_45            0xB9F    ;= "quest 48 finished: Password Quest: UlforceVeedramon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -936,13 +936,13 @@ L2388:
     flag_set_45            0xBA6    ;= "quest 49 finished: Password Quest: Craniamon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -1027,13 +1027,13 @@ L26BC:
     flag_set_45            0xBAD    ;= "quest 50 finished: Password Quest: Examon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -1118,13 +1118,13 @@ L29F0:
     flag_set_45            0xBB4    ;= "quest 51 finished: Password Quest: Aegisdramon!"
     music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 9
-    sound_play_43          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
     quest_say_reward_172   0
     quest_say_reward_172   1
     quest_say_reward_172   2
     quest_say_reward_172   3
     quest_say_reward_172   4
-    sound_wait_44          0x7F
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
     music_volume_95        -1
     quest_finish_173
@@ -1381,8 +1381,8 @@ L33DC:
     wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
     if_flag_47             L347C, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
-    sound_play_43          0x1B
-    sound_wait_44          0x1B
+    sound_play_43          0x1B    ;= "se104: DigiReport arrives"
+    sound_wait_44          0x1B    ;= "se104: DigiReport arrives"
     choice_110             0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     field_screen_153       3, 0
     if_var_21              L345C, 0, 0
@@ -1402,7 +1402,7 @@ L348C:
     exit_0
 L3498:
     wait_frames_11         1
-    sound_play_43          5
+    sound_play_43          5    ;= "se006: menu opens"
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
@@ -1450,7 +1450,7 @@ L3664:
     set_handler_55         L3670
     exit_0
 L3670:
-    sound_play_43          0xA
+    sound_play_43          0xA    ;= "se011: battle begins"
     music_save_97
     field_screen_153       3, 2
     flag_clear_46          0x74    ;= "cleared by every map script, never set"
@@ -1466,8 +1466,8 @@ L3670:
     screen_fade_86         0, 1, 0x10
     fade_on_player_109
     wait_frames_11         0x1E
-    sound_play_43          0x8A
-    sound_wait_44          0x8A
+    sound_play_43          0x8A    ;= "se370"
+    sound_wait_44          0x8A    ;= "se370"
     image_show_68          0, 0, 0x12, 0xF
     image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x16, 0, 1
     wait_frames_11         4
@@ -1611,12 +1611,12 @@ L3F3C:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1F2, 0x28, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x170, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1671,12 +1671,12 @@ L4204:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x140, 0x10, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x92, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1731,12 +1731,12 @@ L44CC:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1E6, 0x18, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x150, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1791,12 +1791,12 @@ L4794:
     wait_frames_11         0xA
     player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1C0, 0x30, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
+    sound_play_43          0x6F    ;= "se343"
     obj_move_63            0x150, 0x6A, 0x2000
     obj_set_anim_60        1, 1
     obj_wait_move_65
     obj_set_anim_60        0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -1957,23 +1957,23 @@ L4E64:
     ret_7
 L4E68:
     obj_create_59          0, 0x9D5, 0, 0xB2, 0x12A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4EA8:
     obj_create_59          0, 0x9D5, 0, 0x170, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4EE8:
     obj_create_59          0, 0x9D5, 0, 0x92, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4F28:
     obj_create_59          0, 0x9D5, 0, 0x150, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4F68:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
@@ -2149,7 +2149,7 @@ L5988:
     actor_set_frame_79     0, 0x2C, -1, 0
     actor_wait_anim_80     0, 0
     actor_shadow_134       0, 0, 0
-    sound_play_43          0x1C
+    sound_play_43          0x1C    ;= "se105: jump (inferred)"
     actor_move_rel_76      0, -1, 8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
@@ -2160,7 +2160,7 @@ L5988:
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
     actor_shadow_134       0, 0, 1
-    sound_play_43          0x72
+    sound_play_43          0x72    ;= "se346: landing after a jump (inferred)"
     actor_set_frame_79     0, 0x2F, 1, 0
     actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, 0x10, 8, 0x1000, 0
@@ -2175,7 +2175,7 @@ L5B1C:
     actor_set_frame_79     0, 0x2D, -1, 0
     actor_wait_anim_80     0, 0
     actor_shadow_134       0, 0, 0
-    sound_play_43          0x1C
+    sound_play_43          0x1C    ;= "se105: jump (inferred)"
     actor_move_rel_76      0, -1, -8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
@@ -2186,7 +2186,7 @@ L5B1C:
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
     actor_shadow_134       0, 0, 1
-    sound_play_43          0x72
+    sound_play_43          0x72    ;= "se346: landing after a jump (inferred)"
     actor_set_frame_79     0, 0x30, 1, 0
     actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, -16, 8, 0x1000, 0
@@ -2217,8 +2217,8 @@ L5CB0:
     ret_7
 L5DAC:
     obj_create_at_point_128 0, 0x9D5, 0, 0x384, 0xF, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L5DE8:
     control_off_58
@@ -2242,8 +2242,8 @@ L5DE8:
     ret_7
 L5EE4:
     obj_create_at_point_128 0, 0x9D5, 0, 0x385, 0xF, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L5F20:
     control_off_58
@@ -2293,8 +2293,8 @@ L5F20:
     ret_7
 L6188:
     obj_create_at_point_128 0, 0x9EA, 0, 0x384, 0xE, 0, 0, 0, 0
-    sound_play_43          0x81
-    sound_wait_44          0x81
+    sound_play_43          0x81    ;= "se361"
+    sound_wait_44          0x81    ;= "se361"
     exit_0
 L61C4:
     control_off_58
@@ -2344,25 +2344,25 @@ L61C4:
     ret_7
 L642C:
     obj_create_at_point_128 0, 0x9EA, 0, 0x385, 0xE, 0, 0, 0, 0
-    sound_play_43          0x81
+    sound_play_43          0x81    ;= "se361"
     wait_frames_11         0x5A
     exit_0
 L6468:
     obj_create_at_point_128 0, 0x9E8, 0, 0x321, 0xD, 0, 0, 0, 0
-    sound_play_43          0x7A
+    sound_play_43          0x7A    ;= "se354"
     wait_frames_11         0x5A
     exit_0
 L64A4:
     obj_create_at_point_128 0, 0x9E9, 0, 0x321, 0xD, 0, 0, 0, 0
-    sound_play_43          0x7B
+    sound_play_43          0x7B    ;= "se355"
     wait_frames_11         0x5A
     exit_0
 L64E0:
     player_get_position_182 0, 1
     player_remove_84
     obj_create_59          0, 0x9E1, 0, v0, v1, 0xE, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L6530:
     exit_0

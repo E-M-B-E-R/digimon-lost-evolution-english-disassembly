@@ -1282,7 +1282,7 @@ Sub_0225F77C::
 	cmp      r0, r4                   ; 0225F78C 040050e1
 	popeq    {r3, r4, r5, pc}         ; 0225F790 3880bd08
 	mov      r0, #0xf4                ; 0225F794 f400a0e3
-	bl       Sub_0208C2DC             ; 0225F798 cfb2f8eb
+	bl       SoundEffectStop          ; 0225F798 cfb2f8eb
 	add      r1, r4, #0x3e8           ; 0225F79C fa1f84e2
 	ldr      r0, [r5, #0x84]          ; 0225F7A0 840095e5
 	mov      r2, r1                   ; 0225F7A4 0120a0e1
@@ -1325,11 +1325,11 @@ Sub_0225F7B8::
 	b        .loc_0225F84C            ; 0225F818 0b0000ea
 .loc_0225F81C:
 	mov      r0, #0xf4                ; 0225F81C f400a0e3
-	bl       Sub_0208C2DC             ; 0225F820 adb2f8eb
+	bl       SoundEffectStop          ; 0225F820 adb2f8eb
 	mov      r0, #0xf6                ; 0225F824 f600a0e3
-	bl       Sub_0208C2DC             ; 0225F828 abb2f8eb
+	bl       SoundEffectStop          ; 0225F828 abb2f8eb
 	mov      r0, #0xf8                ; 0225F82C f800a0e3
-	bl       Sub_0208C2DC             ; 0225F830 a9b2f8eb
+	bl       SoundEffectStop          ; 0225F830 a9b2f8eb
 	ldr      r1, [pc, #0x17c]         ; 0225F834 7c119fe5
 	ldr      r0, [r6, #0x84]          ; 0225F838 840096e5
 	mov      r2, r1                   ; 0225F83C 0120a0e1
@@ -1431,11 +1431,11 @@ Sub_0225F7B8::
 	pop      {r4, r5, r6, pc}         ; 0225F984 7080bde8
 .loc_0225F988:
 	mov      r0, #0xf4                ; 0225F988 f400a0e3
-	bl       Sub_0208C2DC             ; 0225F98C 52b2f8eb
+	bl       SoundEffectStop          ; 0225F98C 52b2f8eb
 	mov      r0, #0xf6                ; 0225F990 f600a0e3
-	bl       Sub_0208C2DC             ; 0225F994 50b2f8eb
+	bl       SoundEffectStop          ; 0225F994 50b2f8eb
 	mov      r0, #0xf8                ; 0225F998 f800a0e3
-	bl       Sub_0208C2DC             ; 0225F99C 4eb2f8eb
+	bl       SoundEffectStop          ; 0225F99C 4eb2f8eb
 	ldr      r1, [pc, #0x10]          ; 0225F9A0 10109fe5
 	ldr      r0, [r6, #0x84]          ; 0225F9A4 840096e5
 	mov      r2, r1                   ; 0225F9A8 0120a0e1

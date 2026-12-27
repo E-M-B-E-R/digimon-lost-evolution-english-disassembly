@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Keep data/scripts/*.s readable: command names, and `;= "..."` comments with dialogue, item, Digimon, enemy, place and flag names.
+"""Keep data/scripts/*.s readable: command names, and `;= "..."` comments with dialogue, item, Digimon, enemy, place, flag and
+sound names.
 
   script_comments.py [scripts_dir]     (or `make comments`, after editing text/ or data/)
 
 Only the name in front of a command number and the `;= "..."` part belong to this tool: `op57` or an older name becomes
 the name of tools/script_ops.py.  Operands and your own `; comments` stay as they are.  The
 assembler ignores every comment, so the ROM never changes.  Text comes from text/ and names from data/, so the
-comments show your version of the game.  Flag names come from tools/flags.py.  Line breaks are shown as spaces, so a whole sentence can be searched.
+comments show your version of the game.  Flag names come from tools/flags.py, sound names from tools/sound.py.  Line breaks are shown as spaces, so a whole sentence can be searched.
 """
 import os
 import re
@@ -21,6 +22,7 @@ import item_data  # noqa: E402
 import map_data  # noqa: E402
 import records  # noqa: E402
 import script_ops  # noqa: E402
+import sound  # noqa: E402
 import text_data  # noqa: E402
 
 AUTO = re.compile(r'\s*;= "[^"]*"(?: \| "[^"]*")*')
@@ -40,6 +42,7 @@ class Names:
         self.digimon = rec.msgs["species"]
         self.places = map_data.Places.from_extracted(ex or os.path.join(ROOT, "extracted"))
         self.ex, self.flag_names = ex, None
+        self.sounds = sound.parse_names()
 
     def flags(self, scripts=None):
         """Look through the scripts and data for flags, so that describe() can name them."""
@@ -83,6 +86,8 @@ class Names:
             return [self.place(a[0])]
         if op == 101:
             return [self.enemy(e) for e in a]
+        if op in (41, 43, 44, 103):
+            return sound.describe(op, a, self.sounds)
         if self.flag_names:
             return [self.flag_names.name(f) for f in flags.script_flags(op, a)]
         return []
