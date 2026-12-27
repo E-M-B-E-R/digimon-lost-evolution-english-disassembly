@@ -39,9 +39,9 @@ L017C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1B4, 0x93C
+    say_93                 0x12, 0x1B4, 0x93C    ;= "A popularity card? Guess I'll take one. Whoa, there's a lotta details here about you, ^P. I'll be sure to come to you whenever I need help."
     textbox_close_92
-    give_item_121          0x31B, -1
+    give_item_121          0x31B, -1    ;= "Business Card A"
     flag_set_45            0x612
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -51,7 +51,7 @@ L01F0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1B4, 0x93E
+    say_93                 0x12, 0x1B4, 0x93E    ;= "Maybe I should try making one of these popularity cards, too..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -90,7 +90,7 @@ L02EC:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L036C, 0, 0
     op175                  1

@@ -55,7 +55,7 @@ L0300:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1FB, 0xA91
+    say_93                 0x12, 0x1FB, 0xA91    ;= "What?! Big Bro Buraimon's looking for me?! That guy can be so inattentive! Things just don't get through. ^P, was it? Thanks for coming all this way. Make sure big bro properly gives his thanks to you, too."
     textbox_close_92
     flag_set_45            0x740
     actor_set_pose_114     0x12, 1, 5, 0
@@ -66,7 +66,7 @@ L0368:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1FB, 0xA92
+    say_93                 0x12, 0x1FB, 0xA92    ;= "Did you tell my other family members, too? You're such a good person! I'm counting on you!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -88,8 +88,8 @@ L03FC:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x67, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x67, 1    ;= "Sniper Gun"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -168,7 +168,7 @@ L0660:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L0938, 0x3A1, 1
+    op141                  L0938, 0x3A1, 1    ;= "North City Address"
     flag_set_45            0x9D7
     actor_set_frame_79     0x14, 6, -1, 0
     sound_play_43          0x6C
@@ -190,7 +190,7 @@ L0660:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x761
+    say_93                 0, 0, 0x761    ;= "The Town Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -207,7 +207,7 @@ L0660:
 L0938:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x760
+    say_93                 0, 0, 0x760    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -252,7 +252,7 @@ L0A7C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0AFC, 0, 0
     op175                  1

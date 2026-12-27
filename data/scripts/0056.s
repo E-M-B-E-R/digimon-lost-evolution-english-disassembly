@@ -48,14 +48,14 @@ L0238:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B8, 0x92C
+    say_93                 0x12, 0x1B8, 0x92C    ;= "Wh-who are you...? Have you come to t-tease me...? I-I can be serious too, w-when push comes to shove...!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, -1, -1, 0x2E
+    op101                  -1, -1, -1, -1, 0x2E    ;= "-" | "-" | "-" | "-" | "Ebidramon"
     op103                  0x26
     op104                  6
     op102                  0x10
@@ -77,7 +77,7 @@ L0350:
     wait_fade_87           0
     op153                  0, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B8, 0x92D
+    say_93                 0x12, 0x1B8, 0x92D    ;= "Ow ow ow... I-I was just hiding in the water because I'm a bit of a scaredy-cat. W-what's that...? A mysterious shadow...? I see... So I've been scaring everyone by accident... Did you say your name was ^P...? Could you tell everyone they don't need to be afraid...? I-I'll do my best to leave the water, t-too..."
     textbox_close_92
     flag_set_45            0x5FF
     actor_set_pose_114     0x12, 1, 3, 0
@@ -88,7 +88,7 @@ L03C8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B8, 0x92E
+    say_93                 0x12, 0x1B8, 0x92E    ;= "Help me let everyone know they don't need to be afraid, okay...?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -110,8 +110,8 @@ L045C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          5, 3
-    say_93                 0, 0, 0x7E8
+    give_item_121          5, 3    ;= "Ether"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -149,7 +149,7 @@ L0520:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x745
+    say_93                 0, 0, 0x745    ;= "You used the 'Ice Melt' skill!"
     textbox_close_92
     actor_set_frame_79     0x13, 1, -1, 0
     sound_play_43          0x7E
@@ -171,7 +171,7 @@ L0520:
 L0774:
     if_var_goto_21         L07DC, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0
-    say_93                 0, 0, 0x744
+    say_93                 0, 0, 0x744    ;= "You do not have a Digimon with the skill 'Ice Melt' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -237,7 +237,7 @@ L0954:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L09D4, 0, 0
     op175                  1

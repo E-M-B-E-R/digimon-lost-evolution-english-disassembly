@@ -79,7 +79,7 @@ L0274:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1FD, 0x43E
+    say_93                 9, 0x1FD, 0x43E    ;= "Beep beep boop? Beep boop! Beep boop krsshhh!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 6, 0
@@ -88,7 +88,7 @@ L0274:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1FD, 0x43F
+    say_93                 9, 0x1FD, 0x43F    ;= "You must be a Selector! You've come here to steal our treasure! We won't allow you! We will teach you for trying to steal from us, is what we're saying!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 2, 0
@@ -98,7 +98,7 @@ L0274:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x74, 0x75, -1, 0x76
+    op101                  -1, 0x74, 0x75, -1, 0x76    ;= "-" | "Ebemon" | "Ebemon" | "-" | "Ebemon"
     op103                  0x26
     op104                  0x10
     op102                  0x10
@@ -118,7 +118,7 @@ L05EC:
     flag_set_45            0x508
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1FD, 0x440
+    say_93                 9, 0x1FD, 0x440    ;= "Boop boop... Beep beep boop..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_pose_114     8, 1, 4, 0
@@ -129,8 +129,8 @@ L05EC:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x362, 1
-    say_93                 0, 0, 0x441
+    give_item_121          0x362, 1    ;= "Ebe-Soda"
+    say_93                 0, 0, 0x441    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -138,7 +138,7 @@ L05EC:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1FD, 0x442
+    say_93                 9, 0x1FD, 0x442    ;= "We will give you the Ebe Pop. Take it and leave us alone, is what we're saying. However..."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 6, 0
@@ -147,7 +147,7 @@ L05EC:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1FD, 0x443
+    say_93                 9, 0x1FD, 0x443    ;= "We shouldn't be saying this, but... We will offer you this warning. You will end up regretting this. Are you sure you want to do this?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     spawn_slot_22          0, L094C
@@ -220,7 +220,7 @@ L0A14:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x739
+    say_93                 0, 0, 0x739    ;= "You used the 'Bulldoze' skill!"
     textbox_close_92
     actor_set_frame_79     0x12, 1, -1, 0
     sound_play_43          0x7C
@@ -242,7 +242,7 @@ L0A14:
 L0C68:
     if_var_goto_21         L0CD0, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x738
+    say_93                 0, 0, 0x738    ;= "You do not have a Digimon with the skill 'Bulldoze' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -314,7 +314,7 @@ L0E6C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0EEC, 0, 0
     op175                  1

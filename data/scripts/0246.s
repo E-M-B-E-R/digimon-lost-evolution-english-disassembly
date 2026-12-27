@@ -109,21 +109,21 @@ L03E0:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x212, 0xB8C
+    say_93                 0x12, 0x212, 0xB8C    ;= "What, did you come here for my treasure, too??"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x213, 0xB8D
+    say_93                 0x13, 0x213, 0xB8D    ;= "I see, I knew it! You're here for my treasure! If you can overlook this, I'll share some treasure with you!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x212, 0xB8E
+    say_93                 0x12, 0x212, 0xB8E    ;= "I know! I'll give you some gold! What do you think? We cool?"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     wait_frames_11         0x3C
-    msg_setup_110          1, 0, 1, 0xB90, 0xB91, 0xB90, 0xB8F
+    msg_setup_110          1, 0, 1, 0xB90, 0xB91, 0xB90, 0xB8F    ;= "Don't befriend a criminal!" | "Hmmm... I can't be your friend." | "Don't befriend a criminal!" | "Befriend a criminal?"
     actor_set_frame_79     8, 0x38, -1, 0
     op80                   8, 0
     actor_set_pose_114     8, 1, 1, 0
@@ -136,12 +136,12 @@ L03E0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x213, 0xB92
+    say_93                 0x13, 0x213, 0xB92    ;= "I see! That so? Then I won't show any mercy!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x212, 0xB93
+    say_93                 0x12, 0x212, 0xB93    ;= "Very well then! I'll just have to force your silence!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     op81                   8, 0, 0
@@ -151,7 +151,7 @@ L03E0:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x7D, -1, -1, -1, 0x7E
+    op101                  0x7D, -1, -1, -1, 0x7E    ;= "Jijimon" | "-" | "-" | "-" | "Babamon"
     op103                  0x27
     op104                  0x15
     op102                  0x10
@@ -176,17 +176,17 @@ L0958:
     flag_set_45            0x77C
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x212, 0xB94
+    say_93                 0x12, 0x212, 0xB94    ;= "Grrr... To think Tamers are this strong..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x213, 0xB95
+    say_93                 0x13, 0x213, 0xB95    ;= "If you'd joined me, we could have made tons of bank!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x212, 0xB96
+    say_93                 0x12, 0x212, 0xB96    ;= "Damn it! I'm leaving!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     wait_frames_11         0xF
@@ -198,7 +198,7 @@ L0958:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x213, 0xB97
+    say_93                 0x13, 0x213, 0xB97    ;= "What a shame... You really don't wanna join me?"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -207,7 +207,7 @@ L0958:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x213, 0xB98
+    say_93                 0x13, 0x213, 0xB98    ;= "Hmph!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     spawn_slot_22          1, L0E1C
@@ -240,8 +240,8 @@ L0958:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x344, 1
-    say_93                 0, 0, 0xB99
+    give_item_121          0x344, 1    ;= "Golden Mask"
+    say_93                 0, 0, 0xB99    ;= "Obtained a Key Item! Golden Mask"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -301,21 +301,21 @@ L0E84:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x235, 0xBA7
+    say_93                 0x14, 0x235, 0xBA7    ;= "This is where golden-clad Digimon gather. If you want to join, you must also be golden-clad. And... you must be strong! Are you strong?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_set_frame_79     8, 0x32, -1, 0
     wait_frames_11         0x1E
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x235, 0xBA8
+    say_93                 0x14, 0x235, 0xBA8    ;= "You may not be golden-clad, but I admire your enthusiasm! Let's fight!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x81, 0x82, -1
+    op101                  -1, -1, 0x81, 0x82, -1    ;= "-" | "-" | "Eaglemon" | "SuperStarmon" | "-"
     op103                  0x26
     op104                  0x15
     op102                  0x10
@@ -341,7 +341,7 @@ L1180:
     flag_set_45            0x7A2
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x235, 0xBA9
+    say_93                 0x14, 0x235, 0xBA9    ;= "You have golden talent, that's for sure. But... You've still got a long way ahead of you, haven't you?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -350,7 +350,7 @@ L1180:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x235, 0xBAA
+    say_93                 0x14, 0x235, 0xBAA    ;= "In that case, go forth! I'll go on ahead!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_place_77         0x14, -1, 0x73, 0x2000, 0
@@ -408,14 +408,14 @@ L13C4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x236, 0xBAB
+    say_93                 0x15, 0x236, 0xBAB    ;= "My golden-clad body is number one in this world... maybe. But to be the best in the world also requires top strength! If you want to pass through, you'll need to beat me, first!"
     textbox_close_92
     actor_set_pose_114     0x15, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x83, 0x84, -1
+    op101                  -1, -1, 0x83, 0x84, -1    ;= "-" | "-" | "Goldramon" | "Eaglemon" | "-"
     op103                  0x26
     op104                  0x15
     op102                  0x10
@@ -440,7 +440,7 @@ L167C:
     flag_set_45            0x7A3
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x236, 0xBAC
+    say_93                 0x15, 0x236, 0xBAC    ;= "Hmph! You may not be golden-clad, but you're certainly strong! Do you intend on continuing?"
     textbox_close_92
     actor_set_pose_114     0x15, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -453,7 +453,7 @@ L167C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x236, 0xBAD
+    say_93                 0x15, 0x236, 0xBAD    ;= "Aren't you brave! Then I shall go on ahead."
     textbox_close_92
     actor_set_pose_114     0x15, 3, -1, 0
     actor_place_77         0x15, -1, 0x194, 0x2000, 0
@@ -515,7 +515,7 @@ L18FC:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x16, 4, -1, 0
-    say_93                 0x16, 0x208, 0xBAE
+    say_93                 0x16, 0x208, 0xBAE    ;= "You see my beautiful golden-clad shell? Don't you get it?? Take a look! The shine on this part is completely different to this part!"
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     op81                   8, 6, 0
@@ -524,14 +524,14 @@ L18FC:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x16, 4, -1, 0
-    say_93                 0x16, 0x208, 0xBAF
+    say_93                 0x16, 0x208, 0xBAF    ;= "You... you don't get it?! You're deplorable! I'll have to teach you a lesson!"
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x85, 0x86, -1
+    op101                  -1, -1, 0x85, 0x86, -1    ;= "-" | "-" | "PrinceMamemon" | "Goldramon" | "-"
     op103                  0x26
     op104                  0x15
     op102                  0x10
@@ -556,7 +556,7 @@ L1C4C:
     flag_set_45            0x7A4
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x16, 4, -1, 0
-    say_93                 0x16, 0x208, 0xBB0
+    say_93                 0x16, 0x208, 0xBB0    ;= "You're quite powerful! In that case... Would you like to continue forward and see someone even more golden?"
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -569,7 +569,7 @@ L1C4C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x16, 4, -1, 0
-    say_93                 0x16, 0x208, 0xBB1
+    say_93                 0x16, 0x208, 0xBB1    ;= "That's it! You understand what makes being golden-clad so great! The legendary golden-clad Digimon is just beyond here."
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     actor_place_77         0x16, -1, 0x6A, 0x1000, 0
@@ -618,7 +618,7 @@ L1E30:
     wait_camera_73         0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x17, 4, -1, 0
-    say_93                 0x17, 0x237, 0xBB2
+    say_93                 0x17, 0x237, 0xBB2    ;= "You've done well coming this far! I am the legend itself! Let me guess... You'd like a golden shine greater than any other, correct?"
     textbox_close_92
     actor_set_pose_114     0x17, 3, -1, 0
     actor_place_77         8, -1, 0x69, 0x1000, 0
@@ -631,14 +631,14 @@ L1E30:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x17, 4, -1, 0
-    say_93                 0x17, 0x237, 0xBB3
+    say_93                 0x17, 0x237, 0xBB3    ;= "Very well... Let us begin!"
     textbox_close_92
     actor_set_pose_114     0x17, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x87, 0x88, -1
+    op101                  -1, -1, 0x87, 0x88, -1    ;= "-" | "-" | "Pharaohmon" | "PrinceMamemon" | "-"
     op103                  0x27
     op104                  0x15
     op102                  0x10
@@ -669,7 +669,7 @@ L21BC:
     flag_set_45            0x7A5
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x17, 4, -1, 0
-    say_93                 0x17, 0x237, 0xBB4
+    say_93                 0x17, 0x237, 0xBB4    ;= "Look at that! That strength! That shine! Your body may not be golden... But you sure do shine!"
     textbox_close_92
     actor_set_pose_114     0x17, 3, -1, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -677,17 +677,17 @@ L21BC:
     actor_set_pose_114     8, 3, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x236, 0xBB5
+    say_93                 0x15, 0x236, 0xBB5    ;= "Being golden-clad is great, though a little heavy."
     textbox_close_92
     actor_set_pose_114     0x15, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x235, 0xBB6
+    say_93                 0x14, 0x235, 0xBB6    ;= "Anyway, would you like to try on some gold?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x16, 4, -1, 0
-    say_93                 0x16, 0x208, 0xBB7
+    say_93                 0x16, 0x208, 0xBB7    ;= "Would you like me to lend you my golden crown?"
     textbox_close_92
     actor_set_pose_114     0x16, 3, -1, 0
     op81                   8, 2, 0
@@ -696,7 +696,7 @@ L21BC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x17, 4, -1, 0
-    say_93                 0x17, 0x237, 0xBB8
+    say_93                 0x17, 0x237, 0xBB8    ;= "Everyone here will now accept you as one of our group. Let's polish our skills and shine bright again someday!"
     textbox_close_92
     actor_set_pose_114     0x17, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -725,8 +725,8 @@ L2578:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x342, 1
-    say_93                 0, 0, 0xAD2
+    give_item_121          0x342, 1    ;= "Gem Fragment"
+    say_93                 0, 0, 0xAD2    ;= "Obtained a Key Item! Jewel Shard"
     sound_wait_44          0x7F
     op95                   -1
     textbox_close_92
@@ -809,7 +809,7 @@ L29E0:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x237, 0xAF9
+    say_93                 0x17, 0x237, 0xAF9    ;= "If you want to become sparkling gold, you must keep training! Be sure to tell this to your friends over in the Farm, too!"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 5, 0
     op57
@@ -831,7 +831,7 @@ L2A74:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x13F, -1, 0x13E, -1, 0x140
+    op101                  0x13F, -1, 0x13E, -1, 0x140    ;= "Kuramon" | "-" | "IPDramon PM" | "-" | "Azulongmon"
     op103                  0x27
     op104                  0x15
     op102                  0x10
@@ -855,8 +855,8 @@ L2B70:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x31, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x31, 1    ;= "Omnimon Blade"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -903,7 +903,7 @@ L2CC8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L2D48, 0, 0
     op175                  1

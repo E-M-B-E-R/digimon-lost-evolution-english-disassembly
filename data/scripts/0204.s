@@ -55,7 +55,7 @@ L0158:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x745
+    say_93                 0, 0, 0x745    ;= "You used the 'Ice Melt' skill!"
     textbox_close_92
     actor_set_frame_79     0x12, 1, -1, 0
     sound_play_43          0x7E
@@ -77,7 +77,7 @@ L0158:
 L03AC:
     if_var_goto_21         L0414, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0
-    say_93                 0, 0, 0x744
+    say_93                 0, 0, 0x744    ;= "You do not have a Digimon with the skill 'Ice Melt' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -125,7 +125,7 @@ L04E0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0560, 0, 0
     op175                  1

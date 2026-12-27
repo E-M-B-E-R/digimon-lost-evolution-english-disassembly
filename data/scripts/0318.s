@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9D0, 0
+    op159                  0, v0, 0x9D0, 0    ;= "Uwah! ^P! I'm in big trouble, here! I totally overslept and missed Yatagaramon's training! Yatagaramon's super scary when they get mad! So scary you end up completely speechless! And I hate not being able to speak! Could you go to Login Mountain and see if they're mad at me? Please!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9D1, 0
+    op159                  0, v0, 0x9D1, 0    ;= "I can't speak to Yatagaramon when they get angry! I hate not speaking so much, I could die! Please go to Login Mountan and check if Yatagaramon is angry...!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L0240
@@ -25,9 +25,9 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9D2, 0
+    op159                  0, v0, 0x9D2, 0    ;= "T-that's...! A DigiPower X!? Whoa! I'm touched! Yatagaramon's such a great guy! Our friendship will never die! For all eternity! Thank you, ^P! Here, your reward!"
     textbox_close_92
-    give_item_121          0x32A, -1
+    give_item_121          0x32A, -1    ;= "DigiPower X"
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -42,7 +42,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9D4, 0
+    op159                  0, v0, 0x9D4, 0    ;= "I'll be sure to set an alarm next time! Why don't you join us for training someday, too, ^P!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L0240:

@@ -39,7 +39,7 @@ L0180:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BF, 0x95E
+    say_93                 0x12, 0x1BF, 0x95E    ;= "Wheeee! Spinning around is so much fun! Hmm?? Do you need me for something? Uncle Hawkmon is looking for me...? Jeez! He's always treating me like a child! But I guess I shouldn't have wandered off without a word... I'll have to go apologize later! Thanks for checking on me!"
     textbox_close_92
     flag_set_45            0x63A
     actor_set_pose_114     0x12, 1, 5, 0
@@ -50,7 +50,7 @@ L01E8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BF, 0x95F
+    say_93                 0x12, 0x1BF, 0x95F    ;= "Uncle Hawkmon can be such a worrywart sometimes!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -98,7 +98,7 @@ L0320:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L03A0, 0, 0
     op175                  1

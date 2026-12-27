@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1B, 0x4000
+    op159                  1, 8, 0x1B, 0x4000    ;= "Oh, this looks like a Punching Machine."
     op91                   0
     actor_move_rel_76      8, 1, 8, -4, 0x1000, 1
     wait_actor_idle_78     8, 1
@@ -220,11 +220,11 @@ L0E98:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1C, 0x4000
+    op159                  1, 8, 0x1C, 0x4000    ;= "This was no problem at all for me! My Defense went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x94, 0
+    op159                  1, 0, 0x94, 0    ;= "Defense went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0F5C:
@@ -235,11 +235,11 @@ L0F5C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1C, 0x4000
+    op159                  1, 8, 0x1C, 0x4000    ;= "This was no problem at all for me! My Defense went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x94, 0
+    op159                  1, 0, 0x94, 0    ;= "Defense went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1018:
@@ -250,7 +250,7 @@ L1018:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1D, 0x4000
+    op159                  1, 8, 0x1D, 0x4000    ;= "W-wait, time out! I give up!!"
     op91                   0
 L1094:
     wait_frames_11         0x5A

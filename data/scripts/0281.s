@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x48, 0x4000
+    op159                  1, 8, 0x48, 0x4000    ;= "This is a Mini-Shower, right? Sounds great! I'm gonna go take a shower!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, 1, 0x18, -12, 0x1000, 1
@@ -229,7 +229,7 @@ L0F50:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x49, 0x4000
+    op159                  1, 8, 0x49, 0x4000    ;= "Ahhh, the water was cool and refreshing! I feel amazing! My EXP went up a little."
     op91                   0
     wait_frames_11         0x5A
 L0FDC:
@@ -240,7 +240,7 @@ L0FDC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x49, 0x4000
+    op159                  1, 8, 0x49, 0x4000    ;= "Ahhh, the water was cool and refreshing! I feel amazing! My EXP went up a little."
     op91                   0
     wait_frames_11         0x5A
 L1060:
@@ -253,7 +253,7 @@ L1060:
     spawn_slot_22          0, L1114
     op19                   0, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4A, 0x4000
+    op159                  1, 8, 0x4A, 0x4000    ;= "Yikes! That was way too cold! My body is freezing! This is the worst."
     op91                   0
     wait_frames_11         0x78
     op26                   0

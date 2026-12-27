@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x33, 0x4000
+    op159                  1, 8, 0x33, 0x4000    ;= "Oh, looks like ^P left their Digital Camera here! I think I'll take a picture while I have the chance..."
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0, -24, 0x1000, 1
@@ -233,11 +233,11 @@ L0E98:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x34, 0x4000
+    op159                  1, 8, 0x34, 0x4000    ;= "Perfect! I can't wait for ^P to see my photo! My Friendship level went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1058:
@@ -261,11 +261,11 @@ L1058:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x34, 0x4000
+    op159                  1, 8, 0x34, 0x4000    ;= "Perfect! I can't wait for ^P to see my photo! My Friendship level went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1210:
@@ -283,7 +283,7 @@ L1210:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x35, 0x4000
+    op159                  1, 8, 0x35, 0x4000    ;= "Awww, I was too late... I feel kinda sad..."
     op91                   0
 L132C:
     wait_frames_11         0x5A

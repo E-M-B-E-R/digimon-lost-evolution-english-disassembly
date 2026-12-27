@@ -63,7 +63,7 @@ L0318:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E9, 0xA1E
+    say_93                 0x12, 0x1E9, 0xA1E    ;= "Wait, wait! What's up with that one? Stealing our precious recipe...- ...I mean, our special scroll for training purposes! Piedmon headed further inside! Get the recipe...- I mean scroll, And give it to me when you get it!"
     textbox_close_92
     flag_set_45            0x6EE
     actor_set_pose_114     0x12, 1, 3, 0
@@ -74,7 +74,7 @@ L0380:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E9, 0xA1F
+    say_93                 0x12, 0x1E9, 0xA1F    ;= "Piedmon went deeper into the tunnel. When you get the scroll back, bring it to me, first! Absolutely do not read the scroll!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -84,8 +84,8 @@ L03E0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E9, 0xA20
-    give_item_121          0x332, -1
+    say_93                 0x12, 0x1E9, 0xA20    ;= "Our recipe! ...I mean, scroll. ...I guess we've been found out. Yup, this is a cooking recipe! It was a very important item! Thank you for getting it back! Please go and tell Karatenmon that I got the scroll back!"
+    give_item_121          0x332, -1    ;= "Practice Recipe"
     textbox_close_92
     flag_set_45            0x6F0
     actor_set_pose_114     0x12, 1, 3, 0
@@ -96,7 +96,7 @@ L0454:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E9, 0xA22
+    say_93                 0x12, 0x1E9, 0xA22    ;= "I'm sure Karatenmon'll be relieved! Quickly, go tell Karatenmon that I've got the scroll back!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -119,7 +119,7 @@ L04E8:
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
     op122                  0x7D0
-    say_93                 0, 0, 0x7F1
+    say_93                 0, 0, 0x7F1    ;= "Obtained ^b bits!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -146,7 +146,7 @@ L05D8:
     wait_frames_11         0x3C
     actor_set_frame_79     0x13, 1, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x7F2
+    say_93                 0, 0, 0x7F2    ;= "Closed the valve!"
     textbox_close_92
     flag_set_45            0x45C
     op132                  0, 0, -1, 7, 0, 7, 2
@@ -156,7 +156,7 @@ L068C:
     op58
     actor_set_pose_114     0, 1, 7, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x7F3
+    say_93                 0, 0, 0x7F3    ;= "The valve is already closed!"
     textbox_close_92
     op132                  0, 0, -1, 7, 0, 7, 2
     op57
@@ -194,7 +194,7 @@ L0794:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0814, 0, 0
     op175                  1

@@ -72,7 +72,7 @@ L0264:
     sound_wait_44          0x6E
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
-    say_93                 0, 0x195, 0x337
+    say_93                 0, 0x195, 0x337    ;= "H-hey... wait, ^P?! Where are you right now?! A-A-azu is! Ashuka is! She's-?!"
     textbox_close_92
     op81                   8, 2, 0
     op81                   9, 2, 0
@@ -82,11 +82,11 @@ L0264:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x338
+    say_93                 9, 0x181, 0x338    ;= "Whoa now Terriermon, calm down for a second... Have you figured out where Asuka was taken...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
-    say_93                 0, 0x195, 0x339
+    say_93                 0, 0x195, 0x339    ;= "Huh?! Hiroyuki?! Why are you there with ^P?! ...Forget about that, this is more important! Asuka, she's being targeted... ...By a super scary Digimon!"
     textbox_close_92
     op81                   8, 6, 0
     sound_play_43          0x6A
@@ -94,20 +94,20 @@ L0264:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x33A
+    say_93                 9, 0x181, 0x33A    ;= "Targeted? By who? And why Asuka?? I'd get it if they were after ^P, being the Tamer, but..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
-    say_93                 0, 0x195, 0x33B
+    say_93                 0, 0x195, 0x33B    ;= "I don't understand it, myself! But you see, that Digimon... It's going around beating up red Digimon... And then asking each of them for Asuka's whereabouts!"
     textbox_close_92
     wait_frames_11         0x1E
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x33C
+    say_93                 9, 0x181, 0x33C    ;= "Things keep getting weirder... Just what kind of Digimon is this?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
-    say_93                 0, 0x195, 0x33D
+    say_93                 0, 0x195, 0x33D    ;= "A scary looking one. It's quite fierce towards the other Digimon. I only have a faint memory of what it looks like... It's super strong! And fast! And quite ferocious! ...Hey, ^P! Asuka's in real danger, here! You need to hurry and find her before that Digimon does!"
     textbox_close_92
     op81                   8, 1, 0
     op81                   9, 1, 0
@@ -117,15 +117,15 @@ L0264:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x33E
+    say_93                 9, 0x181, 0x33E    ;= "Alright, got it. Leave it to us, Terriermon! We'll find her and bring her back, don't you worry!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
-    say_93                 0, 0x195, 0x33F
+    say_93                 0, 0x195, 0x33F    ;= "Yeah! I know that ^P is very reliable in that regard! If you find any new information, just contact me, alright? And Hiroyuki, don't go getting in ^P's way, now!"
     textbox_close_92
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x340
+    say_93                 9, 0x181, 0x340    ;= "Huh?! Oh... Yeah... I'll do my best. Uhhh... ummm... huh? Hey now, what's with such a difference in tone between us... It's a little harsh, isn't it? ^P...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -163,9 +163,9 @@ L0884:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x196, 0x9C7
+    say_93                 0x12, 0x196, 0x9C7    ;= "Oh, ^P! What's up? What a strong scent... What's that? Some sort of medicine? You're giving it to me? Wow! Thanks! I bet it's some incredible medicine! I'll try it once I get back!"
     textbox_close_92
-    give_item_121          0x327, -1
+    give_item_121          0x327, -1    ;= "Special Medicine A"
     flag_set_45            0x694
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -175,7 +175,7 @@ L08F8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x196, 0x9C9
+    say_93                 0x12, 0x196, 0x9C9    ;= "I trust you, after all!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -191,8 +191,8 @@ L0968:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x32C, 1
-    say_93                 0, 0, 0x9DF
+    give_item_121          0x32C, 1    ;= "Kyubi Tail B"
+    say_93                 0, 0, 0x9DF    ;= "Obtained a Key Item! Kyuubi Tail B"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -216,8 +216,8 @@ L0A1C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x397, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x397, 1    ;= "Register Jungle Card"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -255,7 +255,7 @@ L0AE0:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x73D
+    say_93                 0, 0, 0x73D    ;= "You used the 'Tree Cut' skill!"
     textbox_close_92
     actor_set_frame_79     0x14, 1, -1, 0
     sound_play_43          0x7D
@@ -277,7 +277,7 @@ L0AE0:
 L0D34:
     if_var_goto_21         L0D9C, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x73C
+    say_93                 0, 0, 0x73C    ;= "You do not have a Digimon with the skill 'Tree Cut' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -342,7 +342,7 @@ L0F0C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0F8C, 0, 0
     op175                  1

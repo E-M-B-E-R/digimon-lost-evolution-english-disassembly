@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2D, 0x4000
+    op159                  1, 8, 0x2D, 0x4000    ;= "Hm? Isn't this a Digimon Keychain? Sure looks fun! I think I'll try it out!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x10, -8, 0x1000, 1
@@ -221,11 +221,11 @@ L0EA0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2E, 0x4000
+    op159                  1, 8, 0x2E, 0x4000    ;= "That was so much fun, I lost track of time! My Friendship went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0F78:
@@ -236,11 +236,11 @@ L0F78:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2E, 0x4000
+    op159                  1, 8, 0x2E, 0x4000    ;= "That was so much fun, I lost track of time! My Friendship went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1034:
@@ -251,7 +251,7 @@ L1034:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2F, 0x4000
+    op159                  1, 8, 0x2F, 0x4000    ;= "It was fun, but also difficult... A little frustrating, actually."
     op91                   0
 L10B0:
     wait_frames_11         0x5A

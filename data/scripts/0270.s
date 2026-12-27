@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x27, 0x4000
+    op159                  1, 8, 0x27, 0x4000    ;= "This here is a Trampoline, isn't it? It looks like fun! I'll give it a try!"
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 0x10, 0x4CD, 1
@@ -258,11 +258,11 @@ L1178:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x28, 0x4000
+    op159                  1, 8, 0x28, 0x4000    ;= "It was a lot of fun bouncing up and down like that! My Speed went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x95, 0
+    op159                  1, 0, 0x95, 0    ;= "Speed went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L123C:
@@ -273,11 +273,11 @@ L123C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x28, 0x4000
+    op159                  1, 8, 0x28, 0x4000    ;= "It was a lot of fun bouncing up and down like that! My Speed went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x95, 0
+    op159                  1, 0, 0x95, 0    ;= "Speed went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L12F8:
@@ -288,7 +288,7 @@ L12F8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x29, 0x4000
+    op159                  1, 8, 0x29, 0x4000    ;= "My head's spinning... I think I'm going to be sick..."
     op91                   0
 L1374:
     wait_frames_11         0x5A

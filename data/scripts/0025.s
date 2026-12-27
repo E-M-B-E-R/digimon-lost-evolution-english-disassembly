@@ -82,7 +82,7 @@ L0334:
     flag_goto_47           L0828, 0x97, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x322
+    say_93                 9, 0x17D, 0x322    ;= "This is where we live. It's called Tamer Town."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -91,7 +91,7 @@ L0334:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x324
+    say_93                 9, 0x17D, 0x324    ;= "It's called 'Tamer Town', but I'm the only Tamer here now. There used to be a bunch of us a long time ago, but not anymore."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 6, 0
@@ -102,7 +102,7 @@ L0334:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x326
+    say_93                 9, 0x17D, 0x326    ;= "This place was wrought with waves of Selectors attacking. They stole everyone's Digivices, and captured Tamers never returned. Over time, one by one, everyone just disappeared..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 1, 0
@@ -113,7 +113,7 @@ L0334:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x328
+    say_93                 9, 0x17D, 0x328    ;= "Oh... I'm sorry. I ended up going off on a a depressing tangent... Hiroyuki's here somewhere, why don't you go find him?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -122,7 +122,7 @@ L0334:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x32A
+    say_93                 9, 0x17D, 0x32A    ;= "This place has lots of stores, too. Be sure to check them out."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -131,14 +131,14 @@ L0334:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x32C
+    say_93                 9, 0x17D, 0x32C    ;= "If you get lost, don't hesitate to ask someone, alright?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     branch5_5              L0B4C
 L0828:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x323
+    say_93                 9, 0x17C, 0x323    ;= "This is Tamer Town, it's where we live."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -147,7 +147,7 @@ L0828:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x325
+    say_93                 9, 0x17C, 0x325    ;= "Though it's called Tamer Town, there aren't any other Tamers left. There used to be a lot of them a long time ago, though."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 6, 0
@@ -158,7 +158,7 @@ L0828:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x327
+    say_93                 9, 0x17C, 0x327    ;= "We suffered waves of constant attacks by the Selectors... They took Digivices, and anyone who left never returned. Eventually, over time, everyone was gone..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 1, 0
@@ -169,7 +169,7 @@ L0828:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x329
+    say_93                 9, 0x17C, 0x329    ;= "Ah, sorry, I didn't mean to bring up something so depressing... Hiroyuki's around here somewhere, how about you go take a look?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -178,7 +178,7 @@ L0828:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x32B
+    say_93                 9, 0x17C, 0x32B    ;= "There are a bunch of different stores here to check out, too."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -187,7 +187,7 @@ L0828:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x32D
+    say_93                 9, 0x17C, 0x32D    ;= "If there's anything you don't know, just ask."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
 L0B4C:
@@ -225,7 +225,7 @@ L0C7C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x17C, 0xC0E
+    say_93                 0x12, 0x17C, 0xC0E    ;= "I was so surprised when I heard you'd found Hiroyuki. While he brought along a Digivice and a DigiShip, He had no clue how to use the Digivice he brought. He also had no Digimon, and didn't know how to pilot the DigiShip. He was completely clueless."
     textbox_close_92
     flag_set_45            0xAC7
     actor_set_pose_114     0x12, 1, 1, 0
@@ -236,7 +236,7 @@ L0CE4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x17C, 0xC0F
+    say_93                 0x12, 0x17C, 0xC0F    ;= "When Hiroyuki stepped off the DigiShip, He must have pressed some button at random. The ship went flying off on its own to who knows where. ...What? The ship returned to the DigiBase? But all the data was wiped...? No addresses or logs, nothing?? ……… Just what on earth did Hiroyuki meddle with...?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 1, 0
     op57
@@ -246,7 +246,7 @@ L0D44:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x17C, 0xC10
+    say_93                 0x12, 0x17C, 0xC10    ;= "Limit Valley...? You can get there via the exit on the DigiPort side. In that direction is a place called Register Jungle. It's a dangerous place, but I'm sure you'll be fine, ^P. But all the same, keep an eye on Hiroyuki, got it?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 1, 0
     op57
@@ -275,7 +275,7 @@ L0E4C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x17D, 0xC11
+    say_93                 0x13, 0x17D, 0xC11    ;= "I was so surprised when I heard you'd found Hiroyuki! While he brought along a Digivice and a DigiShip, He had no clue how to use the Digivice he brought with him... He also had no Digimon, and didn't know how to pilot the DigiShip. He was completely clueless..."
     textbox_close_92
     flag_set_45            0xAC8
     actor_set_pose_114     0x13, 1, 1, 0
@@ -286,7 +286,7 @@ L0EB4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x17D, 0xC12
+    say_93                 0x13, 0x17D, 0xC12    ;= "When Hiroyuki stepped off the DigiShip, He must have pressed some button without thinking... The ship went flying off on its own somewhere... ...What's that? The ship returned to the DigiBase?? But all the data was wiped...? No addresses or logs, nothing?? ……… Just what on earth did Hiroyuki mess with...?"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 1, 0
     op57
@@ -296,7 +296,7 @@ L0F14:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x17D, 0xC13
+    say_93                 0x13, 0x17D, 0xC13    ;= "Limit Valley...? You can get there via the exit on the DigiPort side. In that direction is a place called Register Jungle... It's a dangerous place, but I'm sure you'll be fine, ^P. But all the same, keep an eye on Hiroyuki, okay?"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 1, 0
     op57
@@ -380,7 +380,7 @@ L1224:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC14
+    say_93                 0x14, 0x1E2, 0xC14    ;= "Hey, are you a friend of Hiroyuki's? He sure is an interesting fellow, though a bit loud..."
     textbox_close_92
     flag_set_45            0xAC9
     actor_set_pose_114     0x14, 1, 3, 0
@@ -391,7 +391,7 @@ L128C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC15
+    say_93                 0x14, 0x1E2, 0xC15    ;= "He's in the private room just up ahead. He's got a lotta free time on his hands, so hurry over to him."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -401,7 +401,7 @@ L12EC:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC16
+    say_93                 0x14, 0x1E2, 0xC16    ;= "I'm so relieved you brought Hiroyuki back unharmed! It's probably a good idea for him to give up on becoming a Tamer. He was lucky this time... But he might not be so lucky in the future..."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -411,7 +411,7 @@ L134C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC87
+    say_93                 0x14, 0x1E2, 0xC87    ;= "Huh? Aren't you the Tamer who came to pick up Hiroyuki? How's that kid doing, anyway? He's nothing but trouble, so he's staying back at the DigiBase? Well, I guess that was expected."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -421,7 +421,7 @@ L13AC:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC88
+    say_93                 0x14, 0x1E2, 0xC88    ;= "Graphics Board Continent...? Ummm... I think I've heard that name before... Is that where Ace is? Oh, our rookie, too? I see. Well, you seem to be doing well, so I don't need to worry."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -431,7 +431,7 @@ L140C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC89
+    say_93                 0x14, 0x1E2, 0xC89    ;= "You became a Bronze Tamer...? How'd you do that?? At the DigiColosseum? You mean the Union one? That's still around?! Huh... I don't really get it, but that's incredible! I'll totally give you my respect for gaining a Tamer rank!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -441,7 +441,7 @@ L146C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC8A
+    say_93                 0x14, 0x1E2, 0xC8A    ;= "You're a Silver Tamer now...? That's pretty amazing... The level of the humans here is much lower. Even just having a Digivice is cause for amazement..."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -451,7 +451,7 @@ L14CC:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC8B
+    say_93                 0x14, 0x1E2, 0xC8B    ;= "G...Gold Tamer?! That's incredible... But even if you talk with such magnitude... We who can't become Tamers are just useless in the grand scheme..."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -461,7 +461,7 @@ L152C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xC8C
+    say_93                 0x14, 0x1E2, 0xC8C    ;= "The Selectors attacked the DigiColosseum...? And they kidnapped all the Tamers and Digimon?! No way... Without them, we can't stand up against the Selectors! Even if you're a Gold Tamer, I doubt you can even beat them..."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -471,7 +471,7 @@ L158C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xE83
+    say_93                 0x14, 0x1E2, 0xE83    ;= "You're going to fight the Selectors? All by yourself?? That's impossible! Don't be a fool... But then again, I certainly don't have any way to defeat them..."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -481,7 +481,7 @@ L15EC:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xEF9
+    say_93                 0x14, 0x1E2, 0xEF9    ;= "You saved the Digital World all by yourself? You beat the Selectors, their boss, and even the Bandits... I guess there's no more bad guys left in the world, huh?"
     textbox_close_92
     flag_set_45            0xB1E
     actor_set_pose_114     0x14, 1, 3, 0
@@ -492,7 +492,7 @@ L1654:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xEFA
+    say_93                 0x14, 0x1E2, 0xEFA    ;= "If you're having trouble finding any people to battle with, Why don't you go and challenge that old pervert Entendel?"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -502,7 +502,7 @@ L16B4:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1E2, 0xEFB
+    say_93                 0x14, 0x1E2, 0xEFB    ;= "Legend Tamer? Is that even a Tamer Rank? Heh... I'm sure the older Tamers have heard of it... But this is the first time I've heard about it. Congratulations♪"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -586,7 +586,7 @@ L19C4:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC17
+    say_93                 0x15, 0x18D, 0xC17    ;= "Oh, you're a Tamer? A rare sight, these days... Everyone here in Tamer Town used to be Tamers. That is, until the Selectors came and stole all our Digivices."
     textbox_close_92
     flag_set_45            0xACA
     actor_set_pose_114     0x15, 1, 5, 0
@@ -597,7 +597,7 @@ L1A2C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC18
+    say_93                 0x15, 0x18D, 0xC18    ;= "There used to be a fair number of Tamers here. However there's only a single Rookie Tamer left now. You're curious as to what happened to the other Tamers? I'm pretty sure they left to join the remaining Tamer Union. It seems they left to help fight off the Selectors. Last I heard, they were headed to Palace Laboratory."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -607,7 +607,7 @@ L1A8C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC19
+    say_93                 0x15, 0x18D, 0xC19    ;= "...Hm? If you're going to Limit Valley, it's not that way, you know? There's another exit close to the DigiPort. That exit connects to Register Jungle. And if you continue forward, you'll end up in Limit Valley. However, it'll be impossible to pass unless you're a Tamer."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -617,7 +617,7 @@ L1AEC:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC8D
+    say_93                 0x15, 0x18D, 0xC8D    ;= "If you're looking for that Rookie Tamer, they are not here anymore. Ever since you left, they were just in a constant state of unrest, And so we ended up firing them. What's up with the guards here? We better do something about this. You can't protect the world from its struggles just yet! You're just too young!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -627,7 +627,7 @@ L1B4C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC8E
+    say_93                 0x15, 0x18D, 0xC8E    ;= "You found our rookie, as well as Ace? I don't care for Ace, but our rookie sure got strong, huh? And it's thanks to you. Our rookie was really thrilled to meet someone of your caliber. He's got good sense as a Tamer, But he still has a lot to learn if he's gonna make it."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -637,7 +637,7 @@ L1BAC:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC8F
+    say_93                 0x15, 0x18D, 0xC8F    ;= "Oh? You finally earned a Tamer rank! So you had some battles over in the DigiColosseum, eh? Just as expected! Gaining ranks will be a breeze for you! I'm sure you'll continue rising in rank from here onwards!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -647,7 +647,7 @@ L1C0C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC90
+    say_93                 0x15, 0x18D, 0xC90    ;= "What the? Since when did you reach Silver rank... ...What?! Ace and the rookie were there? At the DigiColosseum?? I can understand Ace being there, but.... I see, nevermind. Those two are off doing good things, and that's what matters."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -657,7 +657,7 @@ L1C6C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC91
+    say_93                 0x15, 0x18D, 0xC91    ;= "So you've reached Gold Rank... That's no easy feat! What?! Your opponent was our rookie?! ...I see, and obviously you're the one who won. But they were strong, huh? I knew they've been improving..."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -667,7 +667,7 @@ L1CCC:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xC92
+    say_93                 0x15, 0x18D, 0xC92    ;= "I know that the Selectors attacked the DigiColosseum... I also heard that the Digimon and Tamers were kidnapped. Were our two there, as well?! I see, our rookie is safe... That's a relief... But I'm concerned about Ace... I can see him getting into a lot of trouble..."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -677,7 +677,7 @@ L1D2C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xE84
+    say_93                 0x15, 0x18D, 0xE84    ;= "You're going to fight the Selectors? That's a big deal! But don't push yourself too hard, okay, ^P? Even the Gold rank Tamers were easily kidnapped, weren't they? Just do your best, and be sure to run when things get too much!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -687,7 +687,7 @@ L1D8C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xEFC
+    say_93                 0x15, 0x18D, 0xEFC    ;= "Oh! If it isn't the savior of the Digital World!"
     textbox_close_92
     flag_set_45            0xB1F
     actor_set_pose_114     0x15, 1, 5, 0
@@ -698,7 +698,7 @@ L1DF4:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xEFD
+    say_93                 0x15, 0x18D, 0xEFD    ;= "You're entering the Legend Tamer battle? Look, I know you're a good Tamer, ^P, but... I can't really say YOU come to mind when I hear Legend Tamer. Very few Tamers in history have ever reached such a rank... It's a rank for Tamers who are basically living legends, you know?"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -708,7 +708,7 @@ L1E54:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x18D, 0xEFE
+    say_93                 0x15, 0x18D, 0xEFE    ;= "Whoa... You're a legit Legend Tamer...?! I really don't know how to even react to that. Whether to laugh or not, to be happy, surprised, or both. It's a weird feeling, having someone I know become a legend... ......... Anyway, congratulations! I really don't have anything else I can say."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -722,9 +722,9 @@ L1EC4:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 0, 0
-    say_93                 0x16, 0x1A9, 0x714
+    say_93                 0x16, 0x1A9, 0x714    ;= "It'll cost 300 bits to recover, is that okay?"
     textbox_close_92
-    msg_setup_110          1, 0, 2, 0x715, 0x716, 0x715, 0x715
+    msg_setup_110          1, 0, 2, 0x715, 0x716, 0x715, 0x715    ;= "Recover" | "Don't recover" | "Recover" | "Recover"
     if_var_goto_21         L2168, 0, 0
     op133                  4, 1, -1
     if_var_goto_21         L2134, 0x4001, 0x12C
@@ -743,19 +743,19 @@ L1EC4:
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1A9, 0x719
+    say_93                 0x14, 0x1A9, 0x719    ;= "Okay! Here goes!"
     textbox_close_92
     spawn_slot_22          0, L21C0
     wait_frames_11         0x5A
     op26                   0
     textbox_open_90        0, 0xC, 1, 0, 0x12
     op138
-    say_93                 0, 0, 0x71A
+    say_93                 0, 0, 0x71A    ;= "Your Digimon's HP and MP were fully restored!"
     textbox_close_92
     op122                  -300
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x1A9, 0x725
+    say_93                 0x16, 0x1A9, 0x725    ;= "Thank you for your patronage! Please come again!"
     textbox_close_92
     wait_frames_11         0xF
     actor_set_pose_114     0, 1, 5, 0
@@ -766,13 +766,13 @@ L1EC4:
     branch5_5              L2168
 L2134:
     textbox_open_90        0, 0, 0
-    say_93                 0x16, 0x1A9, 0x717
-    say_93                 0x16, 0x1A9, 0x718
+    say_93                 0x16, 0x1A9, 0x717    ;= "You don't have enough bits!"
+    say_93                 0x16, 0x1A9, 0x718    ;= "That's too bad. Come back again when you have enough."
     textbox_close_92
 L2168:
     if_var_goto_21         L219C, 0, 1
     textbox_open_90        0, 0, 0
-    say_93                 0x16, 0x1A9, 0x718
+    say_93                 0x16, 0x1A9, 0x718    ;= "That's too bad. Come back again when you have enough."
     textbox_close_92
 L219C:
     actor_set_pose_114     0x16, 1, 5, 0
@@ -794,36 +794,36 @@ L220C:
     flag_goto_47           L2C74, 0xA8D, 1
     flag_goto_47           L2268, 0xA97, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x78E
+    say_93                 0x17, 0x1AC, 0x78E    ;= "Yer really somethin' else! I don't have anythin' left to give you!"
     textbox_close_92
 L2268:
     flag_goto_47           L2C74, 0xA97, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x76D
+    say_93                 0x17, 0x1AC, 0x76D    ;= "You've brought me some Spare Plates?? I've been waiting excitedly! I'll gladly take 'em off yer hands!"
     textbox_close_92
     sound_play_43          7
     sound_wait_44          7
     op139
     name_slot_137          L22E8, 0x3E8, 0, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x76E
+    say_93                 0x17, 0x1AC, 0x76E    ;= "So far, you've given me a total of... ^0 Plates!"
     textbox_close_92
 L22E8:
     name_slot_137          L2328, 5, 0, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x771
+    say_93                 0x17, 0x1AC, 0x771    ;= "Yer goal is 5 Plates, you're still short by ^1, y'know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
     branch5_5              L23BC
 L2328:
     flag_goto_47           L23BC, 0xA8E, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x76F
+    say_93                 0x17, 0x1AC, 0x76F    ;= "You've cleared yer target of givin' me 5 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          4, 1
-    say_93                 0, 0, 0x770
+    give_item_121          4, 1    ;= "Medicine Ω"
+    say_93                 0, 0, 0x770    ;= "Obtained an item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -833,20 +833,20 @@ L23BC:
     flag_goto_47           L2414, 0xA8E, 1
     flag_goto_47           L2414, 0xA8F, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x774
+    say_93                 0x17, 0x1AC, 0x774    ;= "Yer goal is 20 Plates, you're still short by ^1, y'know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L2414:
     branch5_5              L24B0
 L241C:
     flag_goto_47           L24B0, 0xA8F, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x772
+    say_93                 0x17, 0x1AC, 0x772    ;= "You've cleared yer target of givin' me 20 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xDA, 1
-    say_93                 0, 0, 0x773
+    give_item_121          0xDA, 1    ;= "Rice Cake Ring"
+    say_93                 0, 0, 0x773    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -856,20 +856,20 @@ L24B0:
     flag_goto_47           L2508, 0xA8F, 1
     flag_goto_47           L2508, 0xA90, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x777
+    say_93                 0x17, 0x1AC, 0x777    ;= "Yer goal is 40 Plates, you're still short by ^1, y'know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L2508:
     branch5_5              L25A4
 L2510:
     flag_goto_47           L25A4, 0xA90, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x775
+    say_93                 0x17, 0x1AC, 0x775    ;= "You've cleared yer target of givin' me 40 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x1D, 1
-    say_93                 0, 0, 0x776
+    give_item_121          0x1D, 1    ;= "Assassin Knife"
+    say_93                 0, 0, 0x776    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -879,20 +879,20 @@ L25A4:
     flag_goto_47           L25FC, 0xA90, 1
     flag_goto_47           L25FC, 0xA91, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x77A
+    say_93                 0x17, 0x1AC, 0x77A    ;= "Yer goal is 60 Plates, you're still short by ^1, y'know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L25FC:
     branch5_5              L2698
 L2604:
     flag_goto_47           L2698, 0xA91, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x778
+    say_93                 0x17, 0x1AC, 0x778    ;= "You've cleared yer target of givin' me 60 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xDB, 1
-    say_93                 0, 0, 0x779
+    give_item_121          0xDB, 1    ;= "Pure Ring"
+    say_93                 0, 0, 0x779    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -902,20 +902,20 @@ L2698:
     flag_goto_47           L26F0, 0xA91, 1
     flag_goto_47           L26F0, 0xA92, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x77D
+    say_93                 0x17, 0x1AC, 0x77D    ;= "Yer goal is 80 Plates, you're still short by ^1, y'know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L26F0:
     branch5_5              L278C
 L26F8:
     flag_goto_47           L278C, 0xA92, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x77B
+    say_93                 0x17, 0x1AC, 0x77B    ;= "You've cleared yer target of givin' me 80 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xDC, 1
-    say_93                 0, 0, 0x77C
+    give_item_121          0xDC, 1    ;= "Master Ring"
+    say_93                 0, 0, 0x77C    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -925,20 +925,20 @@ L278C:
     flag_goto_47           L27E4, 0xA92, 1
     flag_goto_47           L27E4, 0xA93, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x780
+    say_93                 0x17, 0x1AC, 0x780    ;= "Yer goal is 100 Plates, you're still short by ^1, y'know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L27E4:
     branch5_5              L2880
 L27EC:
     flag_goto_47           L2880, 0xA93, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x77E
+    say_93                 0x17, 0x1AC, 0x77E    ;= "You've cleared yer target of givin' me 100 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xDD, 1
-    say_93                 0, 0, 0x77F
+    give_item_121          0xDD, 1    ;= "Lucky Ring"
+    say_93                 0, 0, 0x77F    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -948,20 +948,20 @@ L2880:
     flag_goto_47           L28D8, 0xA93, 1
     flag_goto_47           L28D8, 0xA94, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x783
+    say_93                 0x17, 0x1AC, 0x783    ;= "Yer goal is 250 Plates, you're still short by ^1, y'know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L28D8:
     branch5_5              L2974
 L28E0:
     flag_goto_47           L2974, 0xA94, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x781
+    say_93                 0x17, 0x1AC, 0x781    ;= "You've cleared yer target of givin' me 250 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x1E, 1
-    say_93                 0, 0, 0x782
+    give_item_121          0x1E, 1    ;= "Ninja Sword"
+    say_93                 0, 0, 0x782    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -971,20 +971,20 @@ L2974:
     flag_goto_47           L29CC, 0xA94, 1
     flag_goto_47           L29CC, 0xA95, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x786
+    say_93                 0x17, 0x1AC, 0x786    ;= "Yer goal is 400 Plates, you're still short by ^1, ya know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L29CC:
     branch5_5              L2A68
 L29D4:
     flag_goto_47           L2A68, 0xA95, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x784
+    say_93                 0x17, 0x1AC, 0x784    ;= "You've cleared yer target of givin' me 400 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x1F, 1
-    say_93                 0, 0, 0x785
+    give_item_121          0x1F, 1    ;= "Millionaire Dagger"
+    say_93                 0, 0, 0x785    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -994,20 +994,20 @@ L2A68:
     flag_goto_47           L2AC0, 0xA95, 1
     flag_goto_47           L2AC0, 0xA96, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x789
+    say_93                 0x17, 0x1AC, 0x789    ;= "Yer goal is 550 Plates, you're still short by ^1, ya know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L2AC0:
     branch5_5              L2B5C
 L2AC8:
     flag_goto_47           L2B5C, 0xA96, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x787
+    say_93                 0x17, 0x1AC, 0x787    ;= "You've cleared yer target of givin' me 550 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xA1, 1
-    say_93                 0, 0, 0x788
+    give_item_121          0xA1, 1    ;= "Tentacle Guard"
+    say_93                 0, 0, 0x788    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -1017,31 +1017,31 @@ L2B5C:
     flag_goto_47           L2BB4, 0xA96, 1
     flag_goto_47           L2BB4, 0xA97, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x78D
+    say_93                 0x17, 0x1AC, 0x78D    ;= "Yer goal is 700 Plates, you're still short by ^1, ya know? I look forward to receivin' more, so work hard out there!"
     textbox_close_92
 L2BB4:
     branch5_5              L2C74
 L2BBC:
     flag_goto_47           L2C74, 0xA97, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x78A
+    say_93                 0x17, 0x1AC, 0x78A    ;= "You've cleared yer target of givin' me 700 Plates! Take this here thing as a reward! Take good care of it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x20, 1
-    say_93                 0, 0, 0x78B
+    give_item_121          0x20, 1    ;= "Octomon Shooter"
+    say_93                 0, 0, 0x78B    ;= "Obtained an Equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x78C
+    say_93                 0x17, 0x1AC, 0x78C    ;= "Whoaaa! I concede! You've collected a whole ton've plates! I've given ya everything I can, I've got no more rewards!"
     textbox_close_92
     flag_set_45            0xA97
 L2C74:
     flag_goto_47           L2CB0, 0xA8D, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x17, 0x1AC, 0x76C
+    say_93                 0x17, 0x1AC, 0x76C    ;= "Yo! Thanks for comin'! The name's Octomon! Got any 'Spare Plates'? I'll take 'em right off yer hands! What's that? Ya don't know what 'Spare Plates' are...? Well, y'know, when you repair plates back at the DigiLab, If ya already got that plate, ya don't need it anymore, right? Since ya can't put it into the Evolution Tree, after all. So it gets put into your Digivice's 'Consumables' section. But isn't it a waste to leave them plates there collectin' dust?! So what I do is I take those unneeded plates off ya hands! Not for free, of course, I'll be sure to offer compensation! Sounds like a good deal, eh? That way we'll both be happy♪ So then let's get started... Have ya got 5 Spare Plates?"
     textbox_close_92
     flag_set_45            0xA8D
 L2CB0:
@@ -1058,114 +1058,114 @@ L2CE4:
     op106                  0x18, 0, 4, 0
     flags_all_goto_48      L2D4C, 4, 0x474, 1, 0x475, 1, 0x476, 1, 0x477, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x793
+    say_93                 0x18, 0x246, 0x793    ;= "I think you've given me all the passwords that you can. You really did your research, ^P. Great job!"
     textbox_close_92
 L2D4C:
     flags_any_goto_49      L321C, 4, 0x474, 0, 0x475, 0, 0x476, 0, 0x477, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x794
+    say_93                 0x18, 0x246, 0x794    ;= "Do you know any secret passwords? If you tell me some, I might give you something good!"
     textbox_close_92
-    msg_setup_110          1, 0, 1, 0x796, 0x797, 0x796, 0x795
+    msg_setup_110          1, 0, 1, 0x796, 0x797, 0x796, 0x795    ;= "Yes" | "No" | "Yes" | "Give a password?"
     if_var_goto_21         L321C, 0, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x798
+    say_93                 0x18, 0x246, 0x798    ;= "Okay, then tell me the password you know."
     textbox_close_92
     op181                  1
     if_var_goto_21         L2E2C, 1, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A1
+    say_93                 0x18, 0x246, 0x7A1    ;= "......Huh? I guess that counts as a password, too, but... That one's best kept as your own little secret, don't you think?"
     textbox_close_92
 L2E2C:
     if_var_goto_21         L2F28, 1, 1
     flag_goto_47           L2E70, 0x474, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A3
+    say_93                 0x18, 0x246, 0x7A3    ;= "While that password's correct, you've already given it to me. Why don't you try getting another password and see if that works?"
     textbox_close_92
 L2E70:
     flag_goto_47           L2F28, 0x474, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x799
+    say_93                 0x18, 0x246, 0x799    ;= "Whaaa-?! You're pretty good...! Where'd you come across this password?? Then in exchange for that password, take this!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3AE, 1
-    say_93                 0, 0, 0x79A
+    give_item_121          0x3AE, 1    ;= "Blue USB"
+    say_93                 0, 0, 0x79A    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     flag_set_45            0x474
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A2
+    say_93                 0x18, 0x246, 0x7A2    ;= "Take that USB and go to the DigiBase, Be sure to check out the Quest PC in the Private Room! You should receive a new, special request♪"
     textbox_close_92
 L2F28:
     if_var_goto_21         L3024, 1, 2
     flag_goto_47           L2F6C, 0x475, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A3
+    say_93                 0x18, 0x246, 0x7A3    ;= "While that password's correct, you've already given it to me. Why don't you try getting another password and see if that works?"
     textbox_close_92
 L2F6C:
     flag_goto_47           L3024, 0x475, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x79B
+    say_93                 0x18, 0x246, 0x79B    ;= "Whaaa-?! How'd you know that?! That password is super rare, you know?! Then in exchange for that password, take this!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3AF, 1
-    say_93                 0, 0, 0x79C
+    give_item_121          0x3AF, 1    ;= "Black USB"
+    say_93                 0, 0, 0x79C    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     flag_set_45            0x475
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A2
+    say_93                 0x18, 0x246, 0x7A2    ;= "Take that USB and go to the DigiBase, Be sure to check out the Quest PC in the Private Room! You should receive a new, special request♪"
     textbox_close_92
 L3024:
     if_var_goto_21         L3120, 1, 3
     flag_goto_47           L3068, 0x476, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A3
+    say_93                 0x18, 0x246, 0x7A3    ;= "While that password's correct, you've already given it to me. Why don't you try getting another password and see if that works?"
     textbox_close_92
 L3068:
     flag_goto_47           L3120, 0x476, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x79D
+    say_93                 0x18, 0x246, 0x79D    ;= "Whaaa-?! How'd you find that out?! That password should have been very difficult to find... Then in exchange for that password, take this!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3B0, 1
-    say_93                 0, 0, 0x79E
+    give_item_121          0x3B0, 1    ;= "Red USB"
+    say_93                 0, 0, 0x79E    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     flag_set_45            0x476
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A2
+    say_93                 0x18, 0x246, 0x7A2    ;= "Take that USB and go to the DigiBase, Be sure to check out the Quest PC in the Private Room! You should receive a new, special request♪"
     textbox_close_92
 L3120:
     if_var_goto_21         L321C, 1, 4
     flag_goto_47           L3164, 0x477, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A3
+    say_93                 0x18, 0x246, 0x7A3    ;= "While that password's correct, you've already given it to me. Why don't you try getting another password and see if that works?"
     textbox_close_92
 L3164:
     flag_goto_47           L321C, 0x477, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x79F
+    say_93                 0x18, 0x246, 0x79F    ;= "Whaaa-!? You really did it♪ You've gotta be pretty skilled to find THAT password! Then in exchange for that password, take this!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3B1, 1
-    say_93                 0, 0, 0x7A0
+    give_item_121          0x3B1, 1    ;= "Yellow USB"
+    say_93                 0, 0, 0x7A0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     flag_set_45            0x477
     textbox_open_90        0, 2, 0
-    say_93                 0x18, 0x246, 0x7A2
+    say_93                 0x18, 0x246, 0x7A2    ;= "Take that USB and go to the DigiBase, Be sure to check out the Quest PC in the Private Room! You should receive a new, special request♪"
     textbox_close_92
 L321C:
     actor_set_pose_114     0x18, 1, 3, 0
@@ -1198,7 +1198,7 @@ L32B0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L3330, 0, 0
     op175                  1

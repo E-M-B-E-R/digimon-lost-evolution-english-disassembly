@@ -90,7 +90,7 @@ L024C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18A, 0x624
+    say_93                 9, 0x18A, 0x624    ;= "Checking Erase list... ........................ Real Platinum Tamer found! Real Platinum Tamer found! Capture the Tamer! Erase the Digimon!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 0, 0
@@ -99,24 +99,24 @@ L024C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18A, 0x625
+    say_93                 9, 0x18A, 0x625    ;= "Erasers! Attack Formation C! Erase!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x18A, 0x626
+    say_93                 0xA, 0x18A, 0x626    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x18A, 0x626
+    say_93                 0xB, 0x18A, 0x626    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x170, -1, 0x16F, 0x171
+    op101                  -1, 0x170, -1, 0x16F, 0x171    ;= "-" | "Shift Eraser" | "-" | "Shift Eraser" | "Shift Eraser"
     op103                  0x26
     op104                  9
     op102                  0x10
@@ -135,17 +135,17 @@ L072C:
     flag_set_45            0x533
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x18A, 0x628
+    say_93                 0xA, 0x18A, 0x628    ;= "Capture failed. Capture failed."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x18A, 0x629
+    say_93                 0xB, 0x18A, 0x629    ;= "First strike failed! First strike failed!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18A, 0x62A
+    say_93                 9, 0x18A, 0x62A    ;= "Retreat to the second defence line. Retreat to the second defence line."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     spawn_slot_22          0, L0A18
@@ -165,14 +165,14 @@ L072C:
     sound_play_43          0x6E
     sound_wait_44          0x6E
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x62B
+    say_93                 0, 0x195, 0x62B    ;= "Be careful, ^P. Something's not right."
     textbox_close_92
     op81                   8, 6, 0
     sound_play_43          0x6A
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x62C
+    say_93                 0, 0x195, 0x62C    ;= "Your current status is being broadcast to the DigiBase now. Everyone's cheering you on while watching the screen, but... I have no clue who's broadcasting it, or why... ...... ...... Don't let down your guard, ok?"
     textbox_close_92
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 4, 0
@@ -246,7 +246,7 @@ L0BA8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0C28, 0, 0
     op175                  1

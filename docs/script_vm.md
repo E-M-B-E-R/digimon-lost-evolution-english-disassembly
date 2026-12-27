@@ -47,7 +47,10 @@ Control flow and flag ops are named (`if_var_goto` 21, `flag_goto` 47, `flags_al
 `spawn_slot` 22, `wait_frames` 11, `screen_fade` 86 / `wait_fade` 87,
 `set_handler` 55). Dialogue: `textbox_open` (90), `say` (93: `actor_id, portrait?, message_id`) and
 `textbox_close` (92) bracket every line of speech, and `msg_setup` (110) is a choice
-box with four message ids. Message ids index `MESPAK03` (pack 3): page = id / 200, string =
+box with four message ids, or six when it has nine operands. Op 159 (`0x020A4180`: mode, pose?, message id, flags) lets a
+Digimon speak: with mode 1 the message is in `MESPAK05`, and the engine adds 151 x the byte at +0x20 of the Digimon's record
+(offset table `0x02153068`), which looks like its personality: the pack holds 6 versions of 151 messages. The comment shows
+the first; the others are at id + 151, + 302, + 453, + 604 and + 755. Other modes seen (0) read `MESPAK03`. Message ids index `MESPAK03` (pack 3): page = id / 200, string =
 id % 200 (page entry = `u32 0, u32 count`, then `u32` offsets from the page start).
 `script_dis.py` prints the resolved text under these ops when `extracted/data/MSG` exists.
 Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at a table position, `actor_move_rel` (76) offsets it, `wait_actor_idle` (78) waits for it; `warp` (70, tentative) loads another scene.
@@ -80,6 +83,10 @@ L0044:
 
 - The number after the last `_` of a mnemonic is the opcode; `opNN` is used for opcodes without a
   name. Operands are numbers, variables (`v0`-`v7`) or labels.
+- `;= "..."` comments show what an operand means: the text of `say`, `msg_setup` and `op159`, and the names in `give_item`,
+  `op141`, `give_digimon`, `scan_rate_set` and `op101`. Search `data/scripts/` for a sentence to find its scene.
+  After editing `text/` or `data/`, run `make comments` to refresh them. It only rewrites the `;= "..."` part, so your own
+  `; comments` are safe, and comments never change the ROM.
 - `.word` / `.byte` lines hold the header, data tables and code not reachable from any entry point.
 - Original code cannot move: the engine starts some blocks by address without any reference in the
   script, so a label named after an original offset (`L0044`) must stay at that offset (the assembler

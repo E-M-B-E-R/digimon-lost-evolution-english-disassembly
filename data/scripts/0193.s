@@ -58,14 +58,14 @@ L01E0:
     actor_set_pose_114     0x12, 3, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x243, 0x752
+    say_93                 0x12, 0x243, 0x752    ;= "You're the Tamer that's entering the Championship, right? If you're in a hurry, I can send you straight to the Colosseum entrance."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
-    msg_setup_110          1, 0, 1, 0x754, 0x755, 0x754, 0x753
+    msg_setup_110          1, 0, 1, 0x754, 0x755, 0x754, 0x753    ;= "Warp" | "I'm fine for now" | "Warp" | "Do you want to warp to the Colosseum entrance?"
     if_var_goto_21         L0458, 0, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x243, 0x757
+    say_93                 0x12, 0x243, 0x757    ;= "Okay, then I'll take you to the entrance. I wish you the best."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_pose_114     0, 1, 4, 0
@@ -82,7 +82,7 @@ L0458:
     if_var_goto_21         L0564, 0, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x243, 0x756
+    say_93                 0x12, 0x243, 0x756    ;= "I see, you'd like to spend some more time training... That's fine. Good luck, and work hard."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     0, 0x2A, -1, 0
@@ -168,7 +168,7 @@ L0744:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L07C4, 0, 0
     op175                  1

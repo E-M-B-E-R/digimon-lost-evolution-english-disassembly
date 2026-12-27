@@ -35,21 +35,21 @@ L00C0:
     op80                   9, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, 7, 0
-    say_93                 9, 0x184, 0x12
+    say_93                 9, 0x184, 0x12    ;= "Heeey!"
     textbox_close_92
     actor_set_pose_114     9, 1, 7, 0
     actor_set_frame_79     0xB, 0x28, -1, 0
     op80                   0xB, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, 5, 0
-    say_93                 0xB, 0x182, 0x13
+    say_93                 0xB, 0x182, 0x13    ;= "Hiroyukiii!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 5, 0
     actor_set_frame_79     0xA, 0x2A, -1, 0
     op80                   0xA, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, 5, 0
-    say_93                 0xA, 0x183, 0x14
+    say_93                 0xA, 0x183, 0x14    ;= "Big bro?! Where are youuu?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 5, 0
     actor_place_77         8, -1, 0x67, 0x1000, 0
@@ -64,7 +64,7 @@ L00C0:
     wait_frames_11         0x1E
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x184, 0x15
+    say_93                 9, 0x184, 0x15    ;= "Doesn't look like Hiroyuki's around here, does it? I guess he really did go over to that hill."
     textbox_close_92
     actor_set_pose_114     9, 1, 5, 0
     op81                   0xA, 1, 0
@@ -79,7 +79,7 @@ L00C0:
     op80                   9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x184, 0x16
+    say_93                 9, 0x184, 0x16    ;= "Hey, Yui, wait for me!"
     textbox_close_92
     actor_set_pose_114     9, 1, 5, 0
     actor_place_77         9, -1, 0x6A, 0x2000, 0
@@ -97,7 +97,7 @@ L00C0:
     wait_frames_11         0x1E
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, 7, 0
-    say_93                 0xB, 0x182, 0x17
+    say_93                 0xB, 0x182, 0x17    ;= "W-wow... I-It's pitch black out there... That Hiroyuki really is just a troublemaker..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, 7, 0
     actor_place_77         0xB, -1, 0x6B, 0x2000, 0
@@ -177,7 +177,7 @@ L0714:
     actor_set_pose_114     0xC, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x184, 0x67D
+    say_93                 0xC, 0x184, 0x67D    ;= "Are you alright, Yui? You're not feeling unwell, are you?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     actor_set_frame_79     0xB, 0x29, -1, 0
@@ -186,7 +186,7 @@ L0714:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x67E
+    say_93                 0xB, 0x183, 0x67E    ;= "I was a little scared while travelling on the Digiship, but... I'm okay now. Thanks, Takuto."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_frame_79     0xC, 0x2C, -1, 0
@@ -208,7 +208,7 @@ L0714:
     actor_set_pose_114     0xB, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x67F
+    say_93                 0xA, 0x182, 0x67F    ;= "Feels like it's been forever since we were last here, doesn't it?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     0xA, 1, 5, 0
@@ -228,7 +228,7 @@ L0714:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x680
+    say_93                 9, 0x181, 0x680    ;= "Hah ha! Doesn't it feel like we went on this huge awesome adventure?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 2, 0
@@ -240,12 +240,12 @@ L0714:
     op82                   0xC, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x681
+    say_93                 0xA, 0x182, 0x681    ;= "No, it doesn't 'feel' like it... We were definitely thrown into a BIG adventure."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x682
+    say_93                 0xB, 0x183, 0x682    ;= "You were the one that dragged everyone into this, brother. You can't just talk so casually about it!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -272,7 +272,7 @@ L0714:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1A4, 0x683
+    say_93                 0xD, 0x1A4, 0x683    ;= "Thanks for everything, everyone♪ Is everyone here? You're not feeling unwell or anything?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -280,30 +280,30 @@ L0714:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x684
+    say_93                 0xA, 0x182, 0x684    ;= "We're all fine! Thanks for bringing us here!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1A4, 0x685
+    say_93                 0xD, 0x1A4, 0x685    ;= "Don't mention it! It's us who should be thanking you. You're the ones who came and saved everyone. We want to thank you all, from the bottom of our hearts."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x686
+    say_93                 9, 0x181, 0x686    ;= "Awww, it was nothing! Seriously, you're embarrassing me... Nyehehehe...♪"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 1, 3, 0
     actor_set_pose_114     8, 1, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x687
+    say_93                 0xA, 0x182, 0x687    ;= "You're not the one they're thanking, idiot! ...Well I guess, in a way, they are. After all, if it weren't for you, none of this would have happened. We would have never crossed over to the Digital World. So I guess you did play... a SMALL role in helping the Digimon."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x688
+    say_93                 9, 0x181, 0x688    ;= "(gulp)... Somehow, you praising me is scarier than you being angry..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xB, 4, 0
@@ -316,7 +316,7 @@ L0714:
     actor_set_pose_114     0xB, 1, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x689
+    say_93                 0xB, 0x183, 0x689    ;= "......................... Hey, Patamon...? Weren't we in the Digital World for a long time...? Then how come the festival from the night we left is still going on...?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_frame_79     8, 0x2E, -1, 0
@@ -335,7 +335,7 @@ L0714:
     actor_set_pose_114     0xC, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x68A
+    say_93                 9, 0x181, 0x68A    ;= "How foolish of you, Yui... They're all waiting for my return, of course! ...Just kidding! Yahoo! I can't wait to eat grilled squid!♪"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xD, 2, 0
@@ -347,7 +347,7 @@ L0714:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1A4, 0x68B
+    say_93                 0xD, 0x1A4, 0x68B    ;= "Oops, I guess I forgot to tell you... Time passes a lot faster in the Digital World than the Real World. That's why all that time you spent working hard in our world... only translates to a short time passing in your world."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 0, 0
@@ -363,27 +363,27 @@ L0714:
     op82                   0xC, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x68C
+    say_93                 0xA, 0x182, 0x68C    ;= "So it's like a digital version of the 'Dragon Palace' fairytale, but in reverse? Time passes in the Digital World but not here?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x68D
+    say_93                 9, 0x181, 0x68D    ;= "Wait, doesn’t the hero in that story get a magic box or something? It keeps him young, but I don't need that. Maybe Asuka can have it!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x68E
+    say_93                 0xB, 0x183, 0x68E    ;= "I think you need it more, big bro. If opening it turns you old like the hero in the story, maybe you'll mature a little!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x184, 0x68F
+    say_93                 0xC, 0x184, 0x68F    ;= "... Honestly, it wouldn't make a difference. Old or young, Hiroyuki will always stay the same."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1A4, 0x690
+    say_93                 0xD, 0x1A4, 0x690    ;= "Well, I had better start heading back to the Digital World, ok? If the people here see a Digimon, it'll cause a commotion. I have to return this Digiship to the Bandits, too..."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -391,27 +391,27 @@ L0714:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x691
+    say_93                 0xA, 0x182, 0x691    ;= "........................... Hey... Patamon? If anything happens again... ........................... No, it's nothing, forget I said anything. The Digital World is at peace, now, anyhow..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x692
+    say_93                 9, 0x181, 0x692    ;= "Could you thank everyone back at the DigiBase for us? Tell them we had a lot of fun in the Digital World, too!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x693
+    say_93                 0xB, 0x183, 0x693    ;= "Me too! Tell them that I hope they're all doing well..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x184, 0x694
+    say_93                 0xC, 0x184, 0x694    ;= "Gatomon, Renamon, Terriermon... It's too bad we didn't get to say a proper goodbye... Could you thank them for us?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1A4, 0x695
+    say_93                 0xD, 0x1A4, 0x695    ;= "Wha...? Oh, um... sure! Well, see ya!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     spawn_slot_22          1, L25F0
@@ -430,14 +430,14 @@ L0714:
     actor_set_pose_114     9, 1, 7, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x1A4, 0x696
+    say_93                 0, 0x1A4, 0x696    ;= "Hey, uh... ^P...? Everyone's saying goodbye as if we'll never meet again, but... If you just send an email to the DigiBase, we can come get you. So be sure to come back to the Digital World and play with us again! We'll be looking forward to seeing you all, ok..?♪"
     textbox_close_92
     wait_frames_11         0xF
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x364, 1
-    say_93                 0, 0, 0x697
+    give_item_121          0x364, 1    ;= "ＤigiBase Address"
+    say_93                 0, 0, 0x697    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   0x3C
@@ -446,22 +446,22 @@ L0714:
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x698
+    say_93                 9, 0x181, 0x698    ;= "Huh...? Wait, seriously?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x699
+    say_93                 0xB, 0x183, 0x699    ;= "That's a relief... I thought we'd be parting ways with the Digimon for good..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x184, 0x69A
+    say_93                 0xC, 0x184, 0x69A    ;= "Me too. But if we're able to go back any time... Then I'd like to go back again soon!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x69B
+    say_93                 0xA, 0x182, 0x69B    ;= "But next time, maybe we should leave Hiroyuki behind..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -474,7 +474,7 @@ L0714:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x69C
+    say_93                 9, 0x181, 0x69C    ;= "Now that that's sorted, I'm starving! It's a festival isn't it? We haven't eaten a thing yet!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 1, 0
@@ -482,7 +482,7 @@ L0714:
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x69D
+    say_93                 9, 0x181, 0x69D    ;= "Time to eat up! Festival food! Festival food!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 3, 0
@@ -516,7 +516,7 @@ L0714:
     actor_set_pose_114     0xB, 1, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x69E
+    say_93                 0xB, 0x183, 0x69E    ;= "Hey, big bro, wait for me! Don't go off on your own again!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_place_77         0xB, -1, 0x81, 0x2000, 0
@@ -526,7 +526,7 @@ L0714:
     op83                   0xB, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x184, 0x69F
+    say_93                 0xC, 0x184, 0x69F    ;= "Ah! Wait for me! Yuiiiiiiiii...!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     actor_place_77         0xC, -1, 0x82, 0x2000, 0
@@ -554,7 +554,7 @@ L0714:
     wait_frames_11         0x2D
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x6A0
+    say_93                 0xA, 0x182, 0x6A0    ;= "Hey, ^P? Let's keep this between us, but..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -563,7 +563,7 @@ L0714:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x6A1
+    say_93                 0xA, 0x182, 0x6A1    ;= "When I heard that a shooting star had landed behind the mountain, I didn't really believe it. But... I couldn't help myself from quietly making a wish. And... I wished for something exciting to happen to us."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     8, 1, 3, 0
@@ -573,7 +573,7 @@ L0714:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x182, 0x6A2
+    say_93                 0xA, 0x182, 0x6A2    ;= "I guess sometimes wishes do come true, don't they...?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         0xA, -1, 0x83, 0x2000, 0
@@ -606,14 +606,14 @@ L0714:
     draw_68                0, 1, 0x12, 0xF
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
-    msg_setup_110          0, 1, 1, 0x6A4, 0x6A5, 0x6A4, 0x6A3
+    msg_setup_110          0, 1, 1, 0x6A4, 0x6A5, 0x6A4, 0x6A3    ;= "Yes" | "No" | "Yes" | "Save clear data?"
     if_var_goto_21         L2478, 1, 0
     flag_set_45            0x99
     flag_set_45            0x9A
     op189                  0
 L2478:
     if_var_goto_21         L24D0, 1, 1
-    msg_setup_110          0, 2, 1, 0x6A7, 0x6A8, 0x6A7, 0x6A6
+    msg_setup_110          0, 2, 1, 0x6A7, 0x6A8, 0x6A7, 0x6A6    ;= "Actually, I'll save." | "No, I don't want to save." | "Actually, I'll save." | "You will return to the title screen. Are you sure about not saving?"
     if_var_goto_21         L24D0, 2, 0
     flag_set_45            0x99
     flag_set_45            0x9A
@@ -692,7 +692,7 @@ L2708:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L2788, 0, 0
     op175                  1

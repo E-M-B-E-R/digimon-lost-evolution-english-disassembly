@@ -47,7 +47,7 @@ L01FC:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x11E, -1, -1
+    op101                  -1, -1, 0x11E, -1, -1    ;= "-" | "-" | "Neptunemon" | "-" | "-"
     op103                  0x27
     op104                  0xC
     op102                  0x10
@@ -71,8 +71,8 @@ L02F8:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x43, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x43, 1    ;= "Gungnir"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -95,8 +95,8 @@ L03BC:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x38B, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x38B, 1    ;= "Proxy West Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -208,7 +208,7 @@ L076C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L07EC, 0, 0
     op175                  1

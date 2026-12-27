@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x51, 0x4000
+    op159                  1, 8, 0x51, 0x4000    ;= "Mmm, something smells delicious... Hm? Seems like it's coming from this flower..."
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x10, -8, 0x1000, 1
@@ -216,7 +216,7 @@ L0E48:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x52, 0x4000
+    op159                  1, 8, 0x52, 0x4000    ;= "It smells so sweet! I feel so refreshed! My EXP went up a little."
     op91                   0
     wait_frames_11         0x5A
 L0ED4:
@@ -227,7 +227,7 @@ L0ED4:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x52, 0x4000
+    op159                  1, 8, 0x52, 0x4000    ;= "It smells so sweet! I feel so refreshed! My EXP went up a little."
     op91                   0
     wait_frames_11         0x5A
 L0F58:
@@ -246,7 +246,7 @@ L0F58:
     spawn_slot_22          0, L1060
     op19                   0, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x53, 0x4000
+    op159                  1, 8, 0x53, 0x4000    ;= "Gyah!? There's a caterpillar!? T-that's so gross!"
     op91                   0
     wait_frames_11         0x78
     op26                   0

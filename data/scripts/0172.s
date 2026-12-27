@@ -84,7 +84,7 @@ L0308:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x46E
+    say_93                 9, 0x18E, 0x46E    ;= "Oh no! No, no, no! T-t-t-they're here! They're here!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 1, 0
@@ -110,7 +110,7 @@ L0308:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x46F
+    say_93                 9, 0x18E, 0x46F    ;= "If an outsider has made it this far, then that must mean... Lumor lost, right...? Though knowing him, he probably didn't put up a real fight."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -118,14 +118,14 @@ L0308:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x470
+    say_93                 9, 0x18E, 0x470    ;= "I'm warning you now, I'm on a different level to him. Whether I'm afraid, whether I believe I can actually win... That doesn't matter, what does is that I'll put up my best defence. After all, it's my duty to protect this place!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  0x149, -1, 0x147, -1, 0x148
+    op101                  0x149, -1, 0x147, -1, 0x148    ;= "MetalMamemon" | "-" | "Mamemon" | "-" | "MarinAngemon"
     op103                  0x26
     op104                  0x1A
     op102                  0x10
@@ -149,7 +149,7 @@ L077C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x471
+    say_93                 9, 0x18E, 0x471    ;= "Well, I lost. Then I guess I have no choice. I won't stop you from passing through here, but... Just know that its locked from the inside, you can't get in. The Local Champion simply won't come out of his room."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 6, 0
@@ -163,7 +163,7 @@ L077C:
     wait_camera_73         0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x472
+    say_93                 9, 0x18E, 0x472    ;= "He used to be an incredible Tamer not long ago. However, one day he just decided he'd stop fighting the Selectors. And suddenly locked himself away in that room. I have no clue what caused it, but maybe you can try figure it out?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -172,7 +172,7 @@ L077C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x473
+    say_93                 9, 0x18E, 0x473    ;= "Though even if you call out to him, he won't even reply. His name is... What was it again..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     flag_goto_47           L0E1C, 0x97, 1
@@ -182,7 +182,7 @@ L077C:
     op71                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x475
+    say_93                 0xA, 0x17D, 0x475    ;= "His name is Flaar."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
@@ -206,7 +206,7 @@ L077C:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x477
+    say_93                 0xA, 0x17D, 0x477    ;= "Though his friends just call him Ace."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 0, 0
@@ -215,22 +215,22 @@ L077C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x478
+    say_93                 9, 0x18E, 0x478    ;= "And who are you...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x47A
+    say_93                 0xA, 0x17D, 0x47A    ;= "My name is Kizuna, and I'm from a place called Tamer Town. It's located on Motherboard Continent. Nice to meet you."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x47B
+    say_93                 9, 0x18E, 0x47B    ;= "Are you a friend of the Local Champion here?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x47D
+    say_93                 0xA, 0x17D, 0x47D    ;= "Sort of, at least we've finally managed to find him. Unfortunately I've had no luck trying to get him to come out. Ace is a bit of a eccentric and stubborn guy, So I'm sure there's only one person that can solve this."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 6, 0
@@ -239,7 +239,7 @@ L077C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x47F
+    say_93                 0xA, 0x17D, 0x47F    ;= "And that's his partner, BanchoLeomon. It's the only one Ace trusts with all of his heart."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_frame_79     8, 0x29, -1, 0
@@ -250,7 +250,7 @@ L077C:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x481
+    say_93                 0xA, 0x17D, 0x481    ;= "Hey, ^P, may I ask a favor of you? Could you go find BanchoLeomon for us? Apparently it's training somewhere near Access Port North. I really dislike the cold, I can't handle it, so if you could..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L12C0
@@ -261,7 +261,7 @@ L0E1C:
     op71                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x474
+    say_93                 0xA, 0x17C, 0x474    ;= "His name is Flaar."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
@@ -285,7 +285,7 @@ L0E1C:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x476
+    say_93                 0xA, 0x17C, 0x476    ;= "Though his friends just call him Ace."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 0, 0
@@ -294,22 +294,22 @@ L0E1C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x478
+    say_93                 9, 0x18E, 0x478    ;= "And who are you...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x479
+    say_93                 0xA, 0x17C, 0x479    ;= "I'm Shuu, I'm from Tamer Town, It's a place on Motherboard Continent. Nice to meet you."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x47B
+    say_93                 9, 0x18E, 0x47B    ;= "Are you a friend of the Local Champion here?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x47C
+    say_93                 0xA, 0x17C, 0x47C    ;= "Kinda, though I'm glad I've finally been able to find the guy. Though I've had no luck trying to coax him out of his room. Ace is a bit of a eccentric and stubborn guy, So I can only think of one person who can persuade him to come out."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 6, 0
@@ -318,7 +318,7 @@ L0E1C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x47E
+    say_93                 0xA, 0x17C, 0x47E    ;= "And that's gotta be his partner, BanchoLeomon. It's the only one Ace trusts with all of his being."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_frame_79     8, 0x29, -1, 0
@@ -329,7 +329,7 @@ L0E1C:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x480
+    say_93                 0xA, 0x17C, 0x480    ;= "Hey, ^P, mind if I ask you a favor? Could you go find BanchoLeomon for us? I heard it's training somewhere near Access Port North. I'm not good with the cold, so I really can't help here..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L12C0:
@@ -340,7 +340,7 @@ L12C0:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x482
+    say_93                 9, 0x18E, 0x482    ;= "Please consider this a request from me. While I don't understand what's happened with Ace... We simply can't leave him like this..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -397,7 +397,7 @@ L1420:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18E, 0x483
+    say_93                 9, 0x18E, 0x483    ;= "Oh, ^P! Did you find BanchoLeomon?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
@@ -407,14 +407,14 @@ L1420:
     flag_goto_47           L170C, 0x97, 1
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x485
+    say_93                 0xA, 0x17D, 0x485    ;= "What's that? You haven't found them yet...? Well, I heard they're training out in Access Point North. It's at the northern tip of the freezing Access Glacier. I believe the fastest route would be... If you go from the City Gate closest to where we are now."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L1758
 L170C:
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x484
+    say_93                 0xA, 0x17C, 0x484    ;= "What's that? You haven't found them yet...? No way! I heard they're training out in Access Point North. It's at the northern tip of the freezing Access Glacier. I'm sure the fastest route would be... Leaving from the City Gate closest to where we are now."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L1758:
@@ -510,7 +510,7 @@ L1AE8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDD9
+    say_93                 0x12, 0x18E, 0xDD9    ;= "Welcome back. BanchoLeomon busted open the door just before. But it didn't seem like a heartfelt reunion. I heard some awful bickering going on in there..."
     textbox_close_92
     flag_set_45            0xAF5
     actor_set_pose_114     0x12, 1, 5, 0
@@ -521,7 +521,7 @@ L1B50:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDDA
+    say_93                 0x12, 0x18E, 0xDDA    ;= "Take care of yourself if you want to stop the conflict, okay?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -531,7 +531,7 @@ L1BB0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDDB
+    say_93                 0x12, 0x18E, 0xDDB    ;= "I heard some terrible sounds coming from inside... I wonder if everyone's okay in there...?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -541,7 +541,7 @@ L1C10:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDDC
+    say_93                 0x12, 0x18E, 0xDDC    ;= "It's too quiet all of a sudden... So I did some snooping around. ^P, you're really incredible, you know? Being able to get those two back together again, and all.♪"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -551,7 +551,7 @@ L1C70:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDDD
+    say_93                 0x12, 0x18E, 0xDDD    ;= "You made it to Bronze Tamer? Already? That fast?? I'm pretty sure you were just a novice not long ago..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -561,7 +561,7 @@ L1CD0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDDE
+    say_93                 0x12, 0x18E, 0xDDE    ;= "You're already a Silver Tamer now? I knew you could, ^P! That's no easy feat!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -571,7 +571,7 @@ L1D30:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDDF
+    say_93                 0x12, 0x18E, 0xDDF    ;= "I can't belive you're already a Gold Tamer! As expected, ^P♪ ...Or maybe you exceed that!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -581,7 +581,7 @@ L1D90:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xDE0
+    say_93                 0x12, 0x18E, 0xDE0    ;= "You're gonna fight the Selectors? I'm sure you can handle it. But I don't get it... Why just you, ^P? The Colosseum was attacked?! Everyone was kidnapped?! ......... That's terrible, but all I can do is wish you luck..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -591,7 +591,7 @@ L1DF0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xEBB
+    say_93                 0x12, 0x18E, 0xEBB    ;= "While I knew that you'd eventually fight against the Selectors, I didn't expect it so soon. Are you sure you're ready? As for anyone in this city who's said anything rude to you, I'll apologize on their behalf... I'm sorry. Everyone's just grumpy, they watch you continue to move on, While they can't do anything but compare themselves to you."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -601,7 +601,7 @@ L1E50:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xF93
+    say_93                 0x12, 0x18E, 0xF93    ;= "If it isn't ^P. There's rumors abound about you right now. A hero who saved the world all on their own, they say! When I heard that, I can't say I was surprised. Thank you for everything."
     textbox_close_92
     flag_set_45            0xB4D
     actor_set_pose_114     0x12, 1, 5, 0
@@ -612,7 +612,7 @@ L1EB8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xF94
+    say_93                 0x12, 0x18E, 0xF94    ;= "I hear you're aiming for Legend Tamer rank, now...? When I think about what it means to be a legend in this world... Aren't you already basically a Legendary Tamer?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -622,7 +622,7 @@ L1F18:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x18E, 0xF95
+    say_93                 0x12, 0x18E, 0xF95    ;= "I see you've finally become a true, genuine Legend Tamer! But to tell you the truth... You became a legend to this town a long time ago already♪"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -654,7 +654,7 @@ L1FE8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L2068, 0, 0
     op175                  1

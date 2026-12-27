@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3F, 0x4000
+    op159                  1, 8, 0x3F, 0x4000    ;= "Whoa, that's one huge ball! Wonder if I can balance on top of it?"
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 0x10, 0x800, 1
@@ -245,7 +245,7 @@ L0EC0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x40, 0x4000
+    op159                  1, 8, 0x40, 0x4000    ;= "Hooray! That went better than expected! My EXP went up a little."
     op91                   0
 L1138:
     flag_goto_47           L13A8, 0x7B, 1
@@ -278,7 +278,7 @@ L1138:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x40, 0x4000
+    op159                  1, 8, 0x40, 0x4000    ;= "Hooray! That went better than expected! My EXP went up a little."
     op91                   0
 L13A8:
     flag_goto_47           L160C, 0x7C, 1
@@ -313,7 +313,7 @@ L13A8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x41, 0x4000
+    op159                  1, 8, 0x41, 0x4000    ;= "I keep falling off! I've had enough!"
     op91                   0
 L160C:
     wait_frames_11         0x5A

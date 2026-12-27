@@ -48,17 +48,17 @@ L0074:
     op80                   0xB, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, 7, 0
-    say_93                 0xB, 0x183, 6
+    say_93                 0xB, 0x183, 6    ;= "Big bro, where are you going?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 3, 0
-    say_93                 9, 0x181, 7
+    say_93                 9, 0x181, 7    ;= "Yui, just stay here with Asuka. I don't want you to get lost."
     textbox_close_92
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, 7, 0
-    say_93                 0xC, 0x182, 8
+    say_93                 0xC, 0x182, 8    ;= "Hey now... Aren't you the one that's always getting lost? I honestly feel sorry for Yui, having such a dumb brother."
     textbox_close_92
     actor_set_pose_114     0xC, 1, 7, 0
     actor_set_pose_114     9, 1, 7, 0
@@ -68,7 +68,7 @@ L0074:
     op83                   9, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, 7, 0
-    say_93                 0xB, 0x183, 9
+    say_93                 0xB, 0x183, 9    ;= "Big bro! You shouldn't go by yourself!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 7, 0
     op75                   8, 7, 0x100, 0xB0, 0, 0
@@ -82,31 +82,31 @@ L0074:
     wait_frames_11         0x1E
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x184, 0xA
+    say_93                 0xA, 0x184, 0xA    ;= "Where'd Hiroyuki go...?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     actor_set_pose_114     0xC, 1, 3, 0
     actor_set_pose_114     0xB, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xC, 4, 3, 0
-    say_93                 0xC, 0x182, 0xB
+    say_93                 0xC, 0x182, 0xB    ;= "He went off somewhere... What's he so worked up about, anyway?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x184, 0xC
+    say_93                 0xA, 0x184, 0xC    ;= "Apparently something fell just beyond that hill, according to him."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xC, 4, 3, 0
-    say_93                 0xC, 0x182, 0xD
+    say_93                 0xC, 0x182, 0xD    ;= "Something fell...? I do remember him tripping and falling at that hill before, but..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x183, 0xE
+    say_93                 0xB, 0x183, 0xE    ;= "That always happens to my big brother when he gets excited."
     actor_set_pose_114     0xC, 1, 7, 0
-    say_93                 0xB, 0x183, 0xF
+    say_93                 0xB, 0x183, 0xF    ;= "Falling off a cliff... Getting stuck in a ditch... Knocking over Jizo statues... Getting stuck in trees... Something bad's really going to happen to him one day!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 3, 0
     op81                   8, 2, 0
@@ -118,10 +118,10 @@ L0074:
     op82                   0xC, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xC, 4, 7, 0
-    say_93                 0xC, 0x182, 0x10
+    say_93                 0xC, 0x182, 0x10    ;= "He really has been nothing but trouble, hasn't he?"
     actor_set_pose_114     0xC, 1, 5, 0
     actor_set_pose_114     0xC, 4, 5, 0
-    say_93                 0xC, 0x182, 0x11
+    say_93                 0xC, 0x182, 0x11    ;= "Okay, fine... There are a million things I'd rather do right now... (Sigh) I guess we should check on him."
     textbox_close_92
     actor_set_pose_114     0xC, 1, 5, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -261,7 +261,7 @@ L0D98:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0E18, 0, 0
     op175                  1

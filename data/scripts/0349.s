@@ -58,17 +58,17 @@ L01A8:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8C3
+    say_93                 9, 0x185, 0x8C3    ;= "What?? I don't get it at all! What does all this have to do with gettin' the connector?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8C4
+    say_93                 0xA, 0x186, 0x8C4    ;= "That's not the issue here... That boy was trying to escape, but my stomach got messed up, And then I started getting a headache, and..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8C5
+    say_93                 9, 0x185, 0x8C5    ;= "Shut it! I have no clue what you're goin' on about! I'm the one who'll be gettin' a headache listenin' to all that!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 3, 0
@@ -80,7 +80,7 @@ L01A8:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x8C6
+    say_93                 0xB, 0x187, 0x8C6    ;= "Aw man... Can't the DigiShip hurry it up...? I don't like getting all dirty."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     wait_frames_11         0xF
@@ -91,7 +91,7 @@ L01A8:
     actor_set_pose_114     0xB, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x8C7
+    say_93                 0xB, 0x187, 0x8C7    ;= "Oh my... more importantly, it looks like that Tamer has come back."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x2000, 0
@@ -109,12 +109,12 @@ L01A8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8C8
+    say_93                 0xA, 0x186, 0x8C8    ;= "What?! This guy! He chased us all the way here?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8C9
+    say_93                 9, 0x185, 0x8C9    ;= "Ugh... Of all people... It had to be you again...?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     0, 0x28, -1, 0
@@ -122,17 +122,17 @@ L01A8:
     actor_set_pose_114     0, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8CA
+    say_93                 9, 0x185, 0x8CA    ;= "You want the Black Box back? Enough of your whinin'! If we were plannin' on giving it back that easily, We wouldn't have bothered takin' it in the first place!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8CB
+    say_93                 0xA, 0x186, 0x8CB    ;= "Right now, we really, truly need that Black Box! With that Box, as well as the energy connector... We can get all the Lost Digimon to the Real World...!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8CC
+    say_93                 9, 0x185, 0x8CC    ;= "Be quiet, Dos. That has nothin' to do with him. And I couldn't care less what he plans to do, either. All that matters is he's in the way, and he needs to get lost."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     0, 0x38, -1, 0
@@ -141,7 +141,7 @@ L01A8:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8CD
+    say_93                 9, 0x185, 0x8CD    ;= "And if you've got a problem with that, then go ahead and stop me. That's the way of the Digital World!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     0, 0x28, -1, 0
@@ -150,20 +150,20 @@ L01A8:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8CE
+    say_93                 9, 0x185, 0x8CE    ;= "What? You actually want to fight? Aren't you a unique one."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8CF
+    say_93                 0xA, 0x186, 0x8CF    ;= "Well that's fine and all, but what if you really do lose to him? Don't tell me you'll actually return the Black Box to them... ...Will you?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     camera_look_at_74      0xB, 0, 0, 0x2000, 0
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x8D0
+    say_93                 0xB, 0x187, 0x8D0    ;= "Gimme a break here... If we return this box, all our work until now will be for naught! All we need to do is defeat this kid and make a run for it, right??"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x2000, 0
@@ -171,7 +171,7 @@ L01A8:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8D1
+    say_93                 9, 0x185, 0x8D1    ;= "...Yeah, you're right. We've only made it this far because we've been like this. But it's such a pain to have to sneak and run away all the time! Just think about it for a minute. Can you just run away from a fight you, yourself, started?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 2, 0
@@ -183,7 +183,7 @@ L01A8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8D2
+    say_93                 9, 0x185, 0x8D2    ;= "If he somehow manages to win against me, he can have the Box. And no one has any right to complain about that, Because I will not lose!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     0, 0x28, -1, 0
@@ -195,7 +195,7 @@ L01A8:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x242, 0x241, -1, -1, 0x243
+    op101                  0x242, 0x241, -1, -1, 0x243    ;= "Dynasmon" | "Barbamon" | "-" | "-" | "Crusadermon"
     op103                  0x27
     op104                  7
     op102                  0x10
@@ -216,23 +216,23 @@ L01A8:
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8D3
+    say_93                 0xA, 0x186, 0x8D3    ;= "......... Well I guess it would be pretty cool to actually see you win for once."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8D4
+    say_93                 9, 0x185, 0x8D4    ;= "You're a man, too, aren't you?! A man can only look ahead, there's no option to run away!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8D5
+    say_93                 0xA, 0x186, 0x8D5    ;= "Say all you want, but it'll all be pointless if you lose!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8D6
+    say_93                 9, 0x185, 0x8D6    ;= "Shut up! Look who's talkin'! Didn't you also lose to this same kid earlier?! Don't go lookin' down on me so smug with that huge nose of yours!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 3, 0
@@ -245,7 +245,7 @@ L01A8:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x8D7
+    say_93                 0xB, 0x187, 0x8D7    ;= "These two really are completely beyond help. Why must all men be such idiots..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     op81                   0xB, 4, 0
@@ -259,7 +259,7 @@ L01A8:
     actor_set_pose_114     0, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x8D8
+    say_93                 0xB, 0x187, 0x8D8    ;= "Alright! The DigiShip's here, Playtime's over! If you don't hurry, I'll leave the both of you behind!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_pose_114     0xB, 1, 5, 0
@@ -274,7 +274,7 @@ L01A8:
     actor_set_pose_114     0xA, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8D9
+    say_93                 0xA, 0x186, 0x8D9    ;= "H-hey Tres, wait a minute...!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         0xA, -1, 0x68, 0x2000, 0
@@ -295,7 +295,7 @@ L01A8:
     actor_set_pose_114     0, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8DA
+    say_93                 9, 0x185, 0x8DA    ;= "...Hmph. This was our last chance to escape this place... But I guess that's how things are, I'll have to think of another way."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x6B, 0x1000, 0
@@ -310,8 +310,8 @@ L01A8:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x361, 1
-    say_93                 0, 0, 0x8DB
+    give_item_121          0x361, 1    ;= "Black Box"
+    say_93                 0, 0, 0x8DB    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -321,7 +321,7 @@ L01A8:
     actor_set_pose_114     0, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8DC
+    say_93                 9, 0x185, 0x8DC    ;= "I'll let you go this time, but next time you won't be so lucky! Don't forget that!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     0, 0x28, -1, 0
@@ -360,7 +360,7 @@ L01A8:
     sound_play_43          0x6E
     sound_wait_44          0x6E
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x195, 0x8DD
+    say_93                 0, 0x195, 0x8DD    ;= "Oh, Shuu! Did you find the Bandits?? I was worried because we couldn't get in contact with you... ...What? You found the Black Box?? You got it back? From the Bandits?? H-how on earth did you... You defeated them?! B-both of them?!? Whaaat??? That's unbelieveable! You're incredible, Shuu! Thanks to you, we can finally return to the DigiBase! We'll be waiting for you at the DigiPort♪"
     textbox_close_92
     actor_set_pose_114     0, 1, 4, 0
     wait_frames_11         0xF
@@ -374,7 +374,7 @@ L01A8:
     op83                   0, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0xA, 1, 0, 0x12
-    say_93                 0, 0, 0x8DE
+    say_93                 0, 0, 0x8DE    ;= "The trial version ends here. Thanks for playing!"
     textbox_close_92
 L1528:
     flag_goto_47           L1E74, 0x65, 1
@@ -385,23 +385,23 @@ L1528:
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8DF
+    say_93                 0xA, 0x186, 0x8DF    ;= "......... Well, a win is a win, I guess. But we did act pretty desperate and immature..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8E0
+    say_93                 9, 0x185, 0x8E0    ;= "You've gotta be kiddin' me?! Can't you see how strong this kid is?! We'll never stand a chance if we're so concerned about how we look! On top of that, when we lose, all you do is complain! Isn't that right, you pathetic loser?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8E1
+    say_93                 0xA, 0x186, 0x8E1    ;= "Jeez... And what's with that smug look... It makes me feel uneasy..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8E2
+    say_93                 9, 0x185, 0x8E2    ;= "Shut it! No matter how cool you try to look, It doesn't mean anything if you can't win! Besides, not only are you uncool, but you're always a loser, too! You're the worst of the worst! Just quit the Bandits, already!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 3, 0
@@ -414,7 +414,7 @@ L1528:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x8E3
+    say_93                 0xB, 0x187, 0x8E3    ;= "The both of you look uncool regardless if you're winning or not. Plus... I'm the one who wants to quit..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     op81                   0xB, 4, 0
@@ -428,7 +428,7 @@ L1528:
     actor_set_pose_114     0, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x8E4
+    say_93                 0xB, 0x187, 0x8E4    ;= "Alright! The DigiShip's here, Playtime's over! If you don't hurry, I'll leave the both of you behind!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_pose_114     0xB, 1, 5, 0
@@ -443,7 +443,7 @@ L1528:
     actor_set_pose_114     0xA, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x8E5
+    say_93                 0xA, 0x186, 0x8E5    ;= "H-hey Tres, wait a minute...!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         0xA, -1, 0x68, 0x2000, 0
@@ -464,7 +464,7 @@ L1528:
     actor_set_pose_114     0, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8E6
+    say_93                 9, 0x185, 0x8E6    ;= "...Hmph. This was our last chance to escape this place... But I guess thats how things are, I'll have to think of another way."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x6B, 0x1000, 0
@@ -478,8 +478,8 @@ L1528:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x361, 1
-    say_93                 0, 0, 0x8E7
+    give_item_121          0x361, 1    ;= "Black Box"
+    say_93                 0, 0, 0x8E7    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -488,7 +488,7 @@ L1528:
     actor_set_pose_114     0, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x8E8
+    say_93                 9, 0x185, 0x8E8    ;= "This is the only time we'll hand over somethin' so easily like this. The Digital World ain't such a forgivin' place, you got that? You better remember it!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     0, 0x28, -1, 0
@@ -527,7 +527,7 @@ L1528:
     sound_play_43          0x6E
     sound_wait_44          0x6E
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x195, 0x8E9
+    say_93                 0, 0x195, 0x8E9    ;= "Oh, Shuu! Did you find the Bandits?? I was worried because we couldn't get in contact with you... ...What? You found the Black Box?? You got it back? From the Bandits?? H-how on earth did you... You defeated them?! B-both of them?!? Whaaat??? That's unbelieveable! You're incredible, Shuu! Thanks to you, we can finally return to the DigiBase! We'll be waiting for you at the DigiPort♪"
     textbox_close_92
     actor_set_pose_114     0, 1, 4, 0
     wait_frames_11         0xF
@@ -541,7 +541,7 @@ L1528:
     op83                   0, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0xA, 1, 0, 0x12
-    say_93                 0, 0, 0x8EA
+    say_93                 0, 0, 0x8EA    ;= "The trial version ends here. Thanks for playing!"
     textbox_close_92
 L1E74:
     screen_fade_86         1, 0, 0x10
@@ -638,7 +638,7 @@ L2164:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L21E4, 0, 0
     op175                  1

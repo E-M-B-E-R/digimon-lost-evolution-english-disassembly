@@ -66,7 +66,7 @@ L01F4:
     actor_set_pose_114     0, 1, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E6, 0xB48
+    say_93                 0x12, 0x1E6, 0xB48    ;= "^P！！！"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0, -1, 0x66, 0x2000, 0
@@ -88,7 +88,7 @@ L01F4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E6, 0xB49
+    say_93                 0x12, 0x1E6, 0xB49    ;= "^P! I've been looking all over for you! So how'd it go?? Is he head over heels for me?? He wants to date right away?? Oh my! What am I to do! Of course he said that, right??"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     op81                   8, 1, 0
@@ -101,7 +101,7 @@ L01F4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E6, 0xB4A
+    say_93                 0x12, 0x1E6, 0xB4A    ;= "...What? You're saying I made a fool of myself? Jeez! Now you've just wasted my time! I'll just go hear it straight from the wonderful man, himself!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     op81                   0x12, 3, 0
@@ -110,7 +110,7 @@ L01F4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E6, 0xB4B
+    say_93                 0x12, 0x1E6, 0xB4B    ;= "Out of my way!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         8, -1, 0x64, 0x1000, 0
@@ -146,8 +146,8 @@ L077C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x33C, 1
-    say_93                 0, 0, 0xA73
+    give_item_121          0x33C, 1    ;= "Onyx Ring"
+    say_93                 0, 0, 0xA73    ;= "Obtained a Key Item! Onyx Ring"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -171,8 +171,8 @@ L0830:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x38D, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x38D, 1    ;= "Wizard Temple Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -212,7 +212,7 @@ L0970:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L09F0, 0, 0
     op175                  1

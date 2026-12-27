@@ -73,7 +73,7 @@ L0400:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x211, 0xAED
+    say_93                 0x12, 0x211, 0xAED    ;= "Hot spring...? Well, the water is always steaming hot... It's out back... Maybe try telling her that...?"
     textbox_close_92
     flag_set_45            0x798
     actor_set_pose_114     0x12, 1, 3, 0
@@ -84,7 +84,7 @@ L0468:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x211, 0xAEE
+    say_93                 0x12, 0x211, 0xAEE    ;= "Hurry and go!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -94,13 +94,13 @@ L04C8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x211, 0xAEF
+    say_93                 0x12, 0x211, 0xAEF    ;= "You're back again? If you want more water, you can have more. The Bath Salts are just on the other side of this door, hurry now!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x346, 1
-    say_93                 0, 0, 0xAF0
+    give_item_121          0x346, 1    ;= "Hot Spring Water"
+    say_93                 0, 0, 0xAF0    ;= "Obtained a Key Item! Hot Spring Water"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -113,7 +113,7 @@ L0588:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x211, 0xAF1
+    say_93                 0x12, 0x211, 0xAF1    ;= "The Bath Salts are beyond this door... Can you leave, now?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -135,8 +135,8 @@ L061C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x38E, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x38E, 1    ;= "Chrome Mine Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -299,7 +299,7 @@ L0B58:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L0E38, 0x38E, 1
+    op141                  L0E38, 0x38E, 1    ;= "Chrome Mine Key"
     flag_set_45            0x9D2
     op118                  0x18
     actor_set_frame_79     0x14, 6, -1, 0
@@ -322,7 +322,7 @@ L0B58:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -339,7 +339,7 @@ L0B58:
 L0E38:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -377,7 +377,7 @@ L0F50:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0FD0, 0, 0
     op175                  1

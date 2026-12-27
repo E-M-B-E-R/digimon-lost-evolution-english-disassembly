@@ -193,7 +193,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x63, 0x4000
+    op159                  1, 8, 0x63, 0x4000    ;= "Hey, that there is a Highjump Pole, isn't it? I wonder if I can jump that high? I'll give it a try!"
     op91                   0
     actor_move_rel_76      8, 1, -16, 8, 0x1800, 1
     wait_actor_idle_78     8, 1
@@ -237,7 +237,7 @@ L0E70:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x64, 0x4000
+    op159                  1, 8, 0x64, 0x4000    ;= "Hooray! I did it! I knew I could do it! My EXP went up."
     op91                   0
 L1080:
     flag_goto_47           L1288, 0x7B, 1
@@ -268,7 +268,7 @@ L1080:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x64, 0x4000
+    op159                  1, 8, 0x64, 0x4000    ;= "Hooray! I did it! I knew I could do it! My EXP went up."
     op91                   0
 L1288:
     flag_goto_47           L14CC, 0x7C, 1
@@ -301,7 +301,7 @@ L1288:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x65, 0x4000
+    op159                  1, 8, 0x65, 0x4000    ;= "I couldn't jump high enough. Oh well..."
     op91                   0
 L14CC:
     wait_frames_11         0x5A

@@ -103,12 +103,12 @@ L0338:
     op71                   0xA, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x195, 0xC6
+    say_93                 0xA, 0x195, 0xC6    ;= "Hey Lopmon, is the server still inaccessible? I have a few things I really need to look into..."
     textbox_close_92
     actor_set_pose_114     0xA, 3, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 3, 0
-    say_93                 9, 0x1A2, 0xC7
+    say_93                 9, 0x1A2, 0xC7    ;= "Recently the server has been in pretty bad condition. Gatomon's been investigating it, but we don't know the cause, yet."
     textbox_close_92
     actor_set_pose_114     9, 3, 3, 0
     op81                   0xA, 0, 0
@@ -125,7 +125,7 @@ L0338:
     actor_set_pose_114     0xA, 3, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x195, 0xC8
+    say_93                 0xA, 0x195, 0xC8    ;= "Good morning, ^P. Did you sleep well?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, 1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -133,7 +133,7 @@ L0338:
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x195, 0xC9
+    say_93                 0xA, 0x195, 0xC9    ;= "Asuka and Hiroyuki are already awake. They're waiting at the entrance, could you go meet them there? I've done some investigating, and I have some things to report."
     textbox_close_92
     actor_set_pose_114     0xA, 3, 1, 0
     op138
@@ -185,7 +185,7 @@ L08FC:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A2, 0x6AC
+    say_93                 9, 0x1A2, 0x6AC    ;= "Oh! ^P! Welcome back!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x6E, 0x2000, 0
@@ -196,7 +196,7 @@ L08FC:
     op71                   8, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A2, 0x6AD
+    say_93                 9, 0x1A2, 0x6AD    ;= "I always knew you'd be able to handle it, but... To think you accomplished it so spectacularly...! I was really moved just watching you!♪"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -206,7 +206,7 @@ L08FC:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A2, 0x6AE
+    say_93                 9, 0x1A2, 0x6AE    ;= "Oh, that reminds me! After everyone heard that you defeated the Selectors... We received a whole ton of requests on the Quest PC! There's no rush, of course, but... When you get a moment, would you mind taking a look at them?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -295,7 +295,7 @@ L1068:
     op26                   0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x1A2, 0x709
+    say_93                 9, 0x1A2, 0x709    ;= "Oh my, even you fall down sometimes, huh, ^P? Good luck, and try not to be too reckless out there♪"
     textbox_close_92
     actor_set_pose_114     9, 3, 1, 0
     op138
@@ -334,7 +334,7 @@ L1258:
     camera_look_at_74      0, 0, 0, 0x1800, 0
     wait_camera_73         0
     op71                   0, 0
-    msg_setup_110          1, 1, 1, 0x70B, 0x70C, 0x70B, 0x70A
+    msg_setup_110          1, 1, 1, 0x70B, 0x70C, 0x70B, 0x70A    ;= "I'd like to rest" | "I won't rest" | "I'd like to rest" | "Do you want to take a rest?"
     if_var_goto_21         L1518, 1, 0
     op132                  0, 0, 0x17E, 1, 0, 7, 2
     actor_place_77         0, -1, 0x6C, 0x1000, 0
@@ -367,7 +367,7 @@ L1258:
     wait_frames_11         0xF
     textbox_open_90        0, 0xC, 1, 0, 0x12
     op138
-    say_93                 0, 0, 0x70D
+    say_93                 0, 0, 0x70D    ;= "Your Digimon's HP and MP were fully restored!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x64, 0x1000, 0
@@ -416,7 +416,7 @@ L1588:
     op71                   8, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A2, 0x7D9
+    say_93                 9, 0x1A2, 0x7D9    ;= "Oh, ^P！ Welcome back♪"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x83, 0x2000, 0
@@ -499,7 +499,7 @@ L1C20:
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    msg_setup_110          1, 0, 1, 0x790, 0x791, 0x790, 0x78F
+    msg_setup_110          1, 0, 1, 0x790, 0x791, 0x790, 0x78F    ;= "Yes" | "No" | "Yes" | "Switch on the Quest PC?"
     if_var_goto_21         L1DA0, 0, 0
     op132                  0, 0, 0x17B, 7, 0, 7, 2
     actor_set_frame_79     0, 0x2B, -1, 0
@@ -542,7 +542,7 @@ L1E8C:
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x792
+    say_93                 0, 0, 0x792    ;= "Looks like there are no requests you can accept right now."
     textbox_close_92
     op132                  0, 0, 0x17B, 7, 0, 7, 2
     actor_set_frame_79     0, 0x39, -1, 0
@@ -591,7 +591,7 @@ L2164:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A2, 0xBC5
+    say_93                 0x12, 0x1A2, 0xBC5    ;= "I'm Lopmon. Nice to meet you, ^P!"
     textbox_close_92
     flag_set_45            0xAA5
     actor_set_pose_114     0x12, 1, 3, 0
@@ -602,7 +602,7 @@ L21CC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A2, 0xBC6
+    say_93                 0x12, 0x1A2, 0xBC6    ;= "Oh right! I'll teach you something useful, ^P. If you press the A button while standing next to the bed... You can have your Digimon's HP and MP restored! And if you press the A button in front of the PC beside me... You'll be able to see your Quest List! Though you might not have any Quests just yet..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -612,7 +612,7 @@ L222C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A2, 0xED8
+    say_93                 0x12, 0x1A2, 0xED8    ;= "Hey, I'm not exactly sure how to word this, but... I feel like the moment you saved the Digital World... Wasn't when the Selectors begun their attack. I wonder if, ever since you guys came to this world... Some big changes happened."
     textbox_close_92
     flag_set_45            0xB1B
     actor_set_pose_114     0x12, 1, 3, 0
@@ -623,7 +623,7 @@ L2294:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A2, 0xED9
+    say_93                 0x12, 0x1A2, 0xED9    ;= "You protected everyone from the Selectors' attack. But if you put it that simply, Doesn't that imply only the people in the Colosseum were saved...? But what I think is that, not only did you save the Digital World, But I believe you also saved the Selectors."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -633,7 +633,7 @@ L22F4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A2, 0xEDA
+    say_93                 0x12, 0x1A2, 0xEDA    ;= "I already know that you're a Legend Tamer, But way before you officially received that rank at the Colossem, You were already our legend, ^P."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -655,7 +655,7 @@ L23B0:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x15, 0x1A4, 0xBC7
+    say_93                 0x15, 0x1A4, 0xBC7    ;= "Hi there, I'm Patamon. I'm an expert in maintaining the DigiShip and DigiPort."
     textbox_close_92
     flag_set_45            0xAA6
     actor_set_pose_114     0x15, 1, 5, 0
@@ -666,7 +666,7 @@ L2418:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x15, 0x1A4, 0xBC8
+    say_93                 0x15, 0x1A4, 0xBC8    ;= "Ah, sorry...! You can't enter here yet. The DigiPort will be usable, soon... But the DigiShip is nowhere to be seen..."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -695,7 +695,7 @@ L2520:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x183, 0xEDB
+    say_93                 0x13, 0x183, 0xEDB    ;= "^P♪ Everyone's praising you as a god- like Tamer for saving the world! Should I start referring to you as our savior? ...That face you're making leads me to believe I shouldn't do that."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 1, 0
     op57
@@ -705,7 +705,7 @@ L2580:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x183, 0xEDC
+    say_93                 0x13, 0x183, 0xEDC    ;= "Hey, ^P, I heard this from Gatomon... They said you received a message from the new Tamer Union. They want you to participate at the Colosseum again, it seems. Saying the battle will allow you to become a Legend Tamer, but... ...Doesn't that sound kinda weird? After all... Aren't you already a legendary Tamer, ^P?"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 1, 0
     op57
@@ -715,7 +715,7 @@ L25E0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x183, 0xEDD
+    say_93                 0x13, 0x183, 0xEDD    ;= "Congratulations on becoming a Legend Tamer, ^P♪ Now no one can deny you're a legendary Tamer! Though of course, everyone at the Base already thought as much♪"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 1, 0
     op57
@@ -744,7 +744,7 @@ L26E8:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x184, 0xEDE
+    say_93                 0x14, 0x184, 0xEDE    ;= "All the Digimon have taken to calling you their savior, ^P. But I think that's a good thing, don't you? Though when it comes to Hiroyuki... He's been referring to you as a 'Sailor' the whole time, huh?"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 5, 0
     op57
@@ -754,7 +754,7 @@ L2748:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x184, 0xEDF
+    say_93                 0x14, 0x184, 0xEDF    ;= "You were asked to participate in the Legend Tamer battle? If you don't know about it, go ask Terriermon for the details."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 5, 0
     op57
@@ -764,7 +764,7 @@ L27A8:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x184, 0xEE0
+    say_93                 0x14, 0x184, 0xEE0    ;= "So you're a Legend Tamer... You're amazing, ^P! I guess there's no other rank higher than Legend, huh? Like... God Tamer, or Heaven Tamer...? ... I feel like no Tamer could achieve such a rank."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 5, 0
     op57
@@ -796,7 +796,7 @@ L2878:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L28F8, 0, 0
     op175                  1

@@ -81,22 +81,22 @@ L01FC:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x373
+    say_93                 9, 0x181, 0x373    ;= "Takuto?! You're safe! Hey... Where's Yui? Isn't she with you?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x184, 0x374
+    say_93                 0xA, 0x184, 0x374    ;= "She's with me, of course... I've hidden her in a safe place."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x375
+    say_93                 9, 0x181, 0x375    ;= "Is that so... Thank you for taking care of her, Takuto! I bet it's been pretty dangerous and scary for you, huh?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x184, 0x376
+    say_93                 0xA, 0x184, 0x376    ;= "Indeed, I've met with many dangerous things. But I managed to defeat every last one of them. Me..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_spawn_53         0x6C, 0, 0xB, 0x1D5, 5, 0, 7, 2, 0, 0, 0
@@ -108,7 +108,7 @@ L01FC:
     actor_set_pose_114     0xB, 3, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x184, 0x377
+    say_93                 0xA, 0x184, 0x377    ;= "And this WarGrowlmon, here!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 0, 0
@@ -123,17 +123,17 @@ L01FC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D5, 0x378
+    say_93                 0xB, 0x1D5, 0x378    ;= "Did you call for me... My Tamer?"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x184, 0x379
+    say_93                 0xA, 0x184, 0x379    ;= "Do whatever you need to do in order to stop these two. We absolutely cannot allow them to continue any further."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D5, 0x37A
+    say_93                 0xB, 0x1D5, 0x37A    ;= "Understood, my Tamer. I will stop them, here and now."
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     actor_set_pose_114     0xB, 3, 5, 0
@@ -145,14 +145,14 @@ L01FC:
     actor_set_pose_114     0xB, 3, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x37B
+    say_93                 9, 0x181, 0x37B    ;= "W...What are you talking about?! You're just messing around, right?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  0x24, -1, 0x23, -1, 0x25
+    op101                  0x24, -1, 0x23, -1, 0x25    ;= "DinoBeemon" | "-" | "WarGrowlmon" | "-" | "MTyrannomon"
     op103                  0x26
     op104                  0x16
     op102                  0x10
@@ -182,17 +182,17 @@ L0934:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x184, 0x37C
+    say_93                 0xA, 0x184, 0x37C    ;= "...As I expected. ^P really is the most troublesome. Able to defeat anyone, serious, obedient, and also quite smart. As a Tamer, you are indeed the perfect specimen."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x37D
+    say_93                 9, 0x181, 0x37D    ;= "Hey, stop messing around, Takuto! Just what are you doing!? Attacking us, kidnapping Asuka... Was that all your doing too?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x184, 0x37E
+    say_93                 0xA, 0x184, 0x37E    ;= "Indeed. But what matters right now... Is that a strong Tamer like you is nothing but a danger to Yui. If you aren't going to be our ally, then you should leave us alone."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 6, 0
@@ -203,12 +203,12 @@ L0934:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x37F
+    say_93                 9, 0x181, 0x37F    ;= "Why would being a strong Tamer put Yui in danger...? We've come all this way in order to find and help you..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x184, 0x380
+    say_93                 0xA, 0x184, 0x380    ;= "Even if I explained it, you still wouldn't understand. More importantly, I don't need your help. Rather, your getting in the way is quite troublesome. If you continue further, I'll be forced to see you as an enemy. And who knows what may happen after that."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 0, 0
@@ -225,7 +225,7 @@ L0934:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x381
+    say_93                 9, 0x181, 0x381    ;= "Hey, wait, Takuto!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -271,14 +271,14 @@ L0E40:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xA06
+    say_93                 0x12, 0x1DE, 0xA06    ;= "Ughhh... I got careless and my weight increased about four times. But so long as I have this Diet Fruit I can do it...! What is it? What do you want? This Diet Fruit...? I can share it with you, but... ...Oh, I know! Keep me company for a bit! I wanna get some exercise! If you win, I'll give you this fruit! Here I come!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  0x46, -1, 0x45, -1, 0x47
+    op101                  0x46, -1, 0x45, -1, 0x47    ;= "Lalamon" | "-" | "Lillymon" | "-" | "Lalamon"
     op103                  0x26
     op104                  0x16
     op102                  0x10
@@ -301,18 +301,18 @@ L0F58:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xA07
+    say_93                 0x12, 0x1DE, 0xA07    ;= "Phew... That was some good exercise! Thanks for keeping me company! Here's the fruit, as promised."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x331, 1
-    say_93                 0, 0, 0xA08
+    give_item_121          0x331, 1    ;= "Diet Fruit"
+    say_93                 0, 0, 0xA08    ;= "Obtained a Key Item! Diet Fruit"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xA09
+    say_93                 0x12, 0x1DE, 0xA09    ;= "A proper diet consists of good meals and exercise! But before that... is not quadrupling in weight..."
     textbox_close_92
     flag_set_45            0x6D0
     actor_set_pose_114     0x12, 1, 3, 0
@@ -323,7 +323,7 @@ L1060:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xA0A
+    say_93                 0x12, 0x1DE, 0xA0A    ;= "I wonder, will I lose a bit of weight if I use this? ... I'm hungry..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -387,7 +387,7 @@ L1234:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L12B4, 0, 0
     op175                  1

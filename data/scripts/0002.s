@@ -29,7 +29,7 @@ L0124:
     set_handler_55         0
     ret_7
 L0194:
-    msg_setup_110          0, 0, 1, 0x56, 0x57, 0x56, 0x55
+    msg_setup_110          0, 0, 1, 0x56, 0x57, 0x56, 0x55    ;= "Of course!" | "I won't fight..." | "Of course!" | "Will you become Agumon's Tamer, and fight by its side?"
     flag_set_45            0x99
     flag_set_45            0x9A
     op189                  0
@@ -43,7 +43,7 @@ L01DC:
     set_handler_55         0
     ret_7
 L0200:
-    give_item_121          0x12, 0xA
+    give_item_121          0x12, 0xA    ;= "Gate Disk"
     op178                  0, 8, 0x4210, 4, 0xA
     op179                  0, 8
     draw_68                0, 0, -1, 0
@@ -82,61 +82,61 @@ L033C:
     ret_7
 L0360:
     op154                  0
-    scan_rate_set_142      0x81, 0x64
-    give_digimon_143       0x81, 1
+    scan_rate_set_142      0x81, 0x64    ;= "Leomon"
+    give_digimon_143       0x81, 1    ;= "Leomon"
     op156
-    scan_rate_set_142      0x82, 0x64
-    give_digimon_143       0x82, 1
+    scan_rate_set_142      0x82, 0x64    ;= "Kuwagamon"
+    give_digimon_143       0x82, 1    ;= "Kuwagamon"
     op156
-    scan_rate_set_142      0x84, 0x64
-    give_digimon_143       0x84, 1
+    scan_rate_set_142      0x84, 0x64    ;= "Wizardmon"
+    give_digimon_143       0x84, 1    ;= "Wizardmon"
     op156
-    scan_rate_set_142      0x83, 0x64
-    give_digimon_143       0x83, 1
+    scan_rate_set_142      0x83, 0x64    ;= "Gatomon"
+    give_digimon_143       0x83, 1    ;= "Gatomon"
     op156
-    scan_rate_set_142      0x85, 0x64
-    give_digimon_143       0x85, 1
+    scan_rate_set_142      0x85, 0x64    ;= "Togemon"
+    give_digimon_143       0x85, 1    ;= "Togemon"
     op156
-    scan_rate_set_142      0x86, 0x64
-    give_digimon_143       0x86, 1
+    scan_rate_set_142      0x86, 0x64    ;= "Guardromon"
+    give_digimon_143       0x86, 1    ;= "Guardromon"
     op156
     op154                  1
-    scan_rate_set_142      0x87, 0x64
-    give_digimon_143       0x87, 1
+    scan_rate_set_142      0x87, 0x64    ;= "ExVeemon"
+    give_digimon_143       0x87, 1    ;= "ExVeemon"
     op156
-    scan_rate_set_142      0x88, 0x64
-    give_digimon_143       0x88, 1
+    scan_rate_set_142      0x88, 0x64    ;= "Stingmon"
+    give_digimon_143       0x88, 1    ;= "Stingmon"
     op156
-    scan_rate_set_142      0x89, 0x64
-    give_digimon_143       0x89, 1
+    scan_rate_set_142      0x89, 0x64    ;= "Birdramon"
+    give_digimon_143       0x89, 1    ;= "Birdramon"
     op156
-    scan_rate_set_142      0x8A, 0x64
-    give_digimon_143       0x8A, 1
+    scan_rate_set_142      0x8A, 0x64    ;= "Ankylomon"
+    give_digimon_143       0x8A, 1    ;= "Ankylomon"
     op156
-    scan_rate_set_142      0x8B, 0x64
-    give_digimon_143       0x8B, 1
+    scan_rate_set_142      0x8B, 0x64    ;= "Gargomon"
+    give_digimon_143       0x8B, 1    ;= "Gargomon"
     op156
-    scan_rate_set_142      0x8C, 0x64
-    give_digimon_143       0x8C, 1
+    scan_rate_set_142      0x8C, 0x64    ;= "Growlmon"
+    give_digimon_143       0x8C, 1    ;= "Growlmon"
     op156
     op154                  2
-    scan_rate_set_142      0xB0, 0x64
-    give_digimon_143       0xB0, 1
+    scan_rate_set_142      0xB0, 0x64    ;= "Volcamon"
+    give_digimon_143       0xB0, 1    ;= "Volcamon"
     op156
-    scan_rate_set_142      0xB1, 0x64
-    give_digimon_143       0xB1, 1
+    scan_rate_set_142      0xB1, 0x64    ;= "MetalGreymon"
+    give_digimon_143       0xB1, 1    ;= "MetalGreymon"
     op156
-    scan_rate_set_142      0xB2, 0x64
-    give_digimon_143       0xB2, 1
+    scan_rate_set_142      0xB2, 0x64    ;= "Monzaemon"
+    give_digimon_143       0xB2, 1    ;= "Monzaemon"
     op156
-    scan_rate_set_142      0xB3, 0x64
-    give_digimon_143       0xB3, 1
+    scan_rate_set_142      0xB3, 0x64    ;= "SkullGreymon"
+    give_digimon_143       0xB3, 1    ;= "SkullGreymon"
     op156
-    scan_rate_set_142      0xB4, 0x64
-    give_digimon_143       0xB4, 1
+    scan_rate_set_142      0xB4, 0x64    ;= "MetalMamemon"
+    give_digimon_143       0xB4, 1    ;= "MetalMamemon"
     op156
-    scan_rate_set_142      0xB5, 0x64
-    give_digimon_143       0xB5, 1
+    scan_rate_set_142      0xB5, 0x64    ;= "Andromon"
+    give_digimon_143       0xB5, 1    ;= "Andromon"
     op156
     op153                  3, 0
     op153                  0, 0
@@ -174,35 +174,35 @@ L0610:
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x183, 1
+    say_93                 0, 0x183, 1    ;= "See, I told you I wasn't lying, Takuto!"
     textbox_close_92
     textbox_open_90        0, 1, 0
-    say_93                 0, 0x183, 1
+    say_93                 0, 0x183, 1    ;= "See, I told you I wasn't lying, Takuto!"
     textbox_close_92
     op57
     set_handler_55         0
     ret_7
 L06CC:
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x183, 1
+    say_93                 0, 0x183, 1    ;= "See, I told you I wasn't lying, Takuto!"
     textbox_close_92
     op57
     set_handler_55         0
     ret_7
 L0700:
-    scan_rate_set_142      0x81, 0x64
-    give_digimon_143       0x81, 1
+    scan_rate_set_142      0x81, 0x64    ;= "Leomon"
+    give_digimon_143       0x81, 1    ;= "Leomon"
     op144                  0
     op145
     op57
     set_handler_55         0
     ret_7
 L0734:
-    give_item_121          0x37D, 1
-    op141                  L0750, 0x14, 0x3C
+    give_item_121          0x37D, 1    ;= "Loop Swamp Key"
+    op141                  L0750, 0x14, 0x3C    ;= "Leftover Plate"
 L0750:
-    give_item_121          0x14, 0x3C
-    op141                  L076C, 0x14, 0x3C
+    give_item_121          0x14, 0x3C    ;= "Leftover Plate"
+    op141                  L076C, 0x14, 0x3C    ;= "Leftover Plate"
 L076C:
     op57
     set_handler_55         0
@@ -215,11 +215,11 @@ L077C:
     ret_7
 L079C:
     op138
-    give_item_121          0x14, 0x3C
+    give_item_121          0x14, 0x3C    ;= "Leftover Plate"
     op139
     name_slot_137          L07E8, 0x46, 1, 2
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x183, 1
+    say_93                 0, 0x183, 1    ;= "See, I told you I wasn't lying, Takuto!"
     textbox_close_92
 L07E8:
     op57
@@ -316,7 +316,7 @@ L0B50:
     exit_0
 L0B54:
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x183, 1
+    say_93                 0, 0x183, 1    ;= "See, I told you I wasn't lying, Takuto!"
     textbox_close_92
     op57
     set_handler_55         0
@@ -324,11 +324,11 @@ L0B54:
 L0B88:
     textbox_open_90        0, 1, 0
     op124                  3, 0x20000000
-    say_93                 0, 0x182, 0x3C
+    say_93                 0, 0x182, 0x3C    ;= "Then we should probably run, shouldn't we...?"
     op124                  3, 0x40000000
-    say_93                 0, 0x182, 0x3C
+    say_93                 0, 0x182, 0x3C    ;= "Then we should probably run, shouldn't we...?"
     op124                  2, 0x60000000
-    say_93                 0, 0x182, 0x3C
+    say_93                 0, 0x182, 0x3C    ;= "Then we should probably run, shouldn't we...?"
     textbox_close_92
     op57
     set_handler_55         0
@@ -337,10 +337,10 @@ L0C00:
     set_handler_55         L0C0C
     exit_0
 L0C0C:
-    msg_setup_110          0, 0, 0x200, 0x2BA, 0x20E, 0x12, 0x13, 0x18, 0x1B1
-    msg_setup_110          0, 0, 0x100, 6, 0xA, 0x1B1, 0x13, 0x18, 0x2B
-    msg_setup_110          0, 0, 0x80, 6, 0xA, 0x12, 0x13, 0x18, 0x2B
-    msg_setup_110          0, 0, 0x40, 6, 0xA, 0x12, 0x13, 0x18, 0x2B
+    msg_setup_110          0, 0, 0x200, 0x2BA, 0x20E, 0x12, 0x13, 0x18, 0x1B1    ;= "Got it." | "Erase!" | "Heeey!" | "Hiroyukiii!" | "Whoa?!" | "Of course I'll help!"
+    msg_setup_110          0, 0, 0x100, 6, 0xA, 0x1B1, 0x13, 0x18, 0x2B    ;= "Big bro, where are you going?" | "Where'd Hiroyuki go...?!" | "Of course I'll help!" | "Hiroyukiii!" | "Whoa?!" | "...You're kidding me?!"
+    msg_setup_110          0, 0, 0x80, 6, 0xA, 0x12, 0x13, 0x18, 0x2B    ;= "Big bro, where are you going?" | "Where'd Hiroyuki go...?!" | "Heeey!" | "Hiroyukiii!" | "Whoa?!" | "...You're kidding me?!"
+    msg_setup_110          0, 0, 0x40, 6, 0xA, 0x12, 0x13, 0x18, 0x2B    ;= "Big bro, where are you going?" | "Where'd Hiroyuki go...?!" | "Heeey!" | "Hiroyukiii!" | "Whoa?!" | "...You're kidding me?!"
     op57
     set_handler_55         0
     ret_7
@@ -348,7 +348,7 @@ L0CBC:
     set_handler_55         L0CC8
     exit_0
 L0CC8:
-    msg_setup_110          3, 0, 8, 0x56, 0x57, 5, 7
+    msg_setup_110          3, 0, 8, 0x56, 0x57, 5, 7    ;= "Of course!" | "I won't fight..." | "...Wait, he's gone?! H-hey, wait a minute! Hiroyuki!" | "Yui, just stay here with Asuka. I don't want you to get lost."
     op57
     set_handler_55         0
     ret_7
@@ -449,7 +449,7 @@ L1588:
 L1594:
     op97
     op105
-    op101                  -1, 0x54, -1, -1, 0x38
+    op101                  -1, 0x54, -1, -1, 0x38    ;= "-" | "Beelzemon" | "-" | "-" | "Aquilamon"
     op103                  0x27
     op104                  0
     op102                  0x10
@@ -466,7 +466,7 @@ L1608:
     exit_0
 L1614:
     textbox_open_90        0, 0xC, 1, 0, 9
-    say_93                 0, 0, 0x3C
+    say_93                 0, 0, 0x3C    ;= "Then we should probably run, shouldn't we...?"
     textbox_close_92
     op57
     set_handler_55         0
@@ -571,7 +571,7 @@ L19F4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1A74, 0, 0
     op175                  1

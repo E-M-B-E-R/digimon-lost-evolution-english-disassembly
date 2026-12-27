@@ -193,7 +193,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x39, 0x4000
+    op159                  1, 8, 0x39, 0x4000    ;= "It's a Fiery Road, huh? Sure looks hot... I wonder if I can cross it?"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 8, -4, 0x1000, 1
@@ -223,7 +223,7 @@ L0E64:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3A, 0x4000
+    op159                  1, 8, 0x3A, 0x4000    ;= "Yeah! I did it! My EXP went up a little."
     op91                   0
     wait_frames_11         0x3C
 L0F64:
@@ -241,7 +241,7 @@ L0F64:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3A, 0x4000
+    op159                  1, 8, 0x3A, 0x4000    ;= "Yeah! I did it! My EXP went up a little."
     op91                   0
     wait_frames_11         0x3C
 L105C:
@@ -256,7 +256,7 @@ L105C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3B, 0x4000
+    op159                  1, 8, 0x3B, 0x4000    ;= "Uwah! Too hot! I've had enough of this!"
     op91                   0
     wait_frames_11         0x3C
 L1130:

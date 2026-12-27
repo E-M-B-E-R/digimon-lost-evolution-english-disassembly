@@ -82,7 +82,7 @@ L03A8:
     actor_set_pose_114     0x15, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x24F, 0x7DC
+    say_93                 0x15, 0x24F, 0x7DC    ;= "Stop right there! The path beyond here is connected to Graphics Board West. That's where West City is... And you don't have the skill to pass! If you want to proceed to Graphics Board West... Return to South City and defeat the Local Champion first!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, -1, 0
     op81                   0, 2, 0
@@ -134,7 +134,7 @@ L0634:
     actor_set_pose_114     0x15, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x24F, 0x7DD
+    say_93                 0x15, 0x24F, 0x7DD    ;= "South City is just beyond here, but this is the back gate. Did you think you could just sneak into the city from the back? Get the key for the city and enter properly from the front!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, -1, 0
     op81                   0, 2, 0
@@ -202,7 +202,7 @@ L0A24:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xD15
+    say_93                 0x16, 0x24F, 0xD15    ;= "If you're going to Graphics Board West, head up this ladder. If you climb the ladder on the right, you'll reach a DigiPort, too. And if you climb the ladder on the left, It'll take you to Graphics Board West. West City is beyond the freezing Access Glacier. And if you want to go to any other places... I don't know anything more!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -212,7 +212,7 @@ L0A84:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xD16
+    say_93                 0x16, 0x24F, 0xD16    ;= "You became a Bronze Tamer? Seriously... You're skillful enough to rank up at the DigiColosseum...? I guess I shouldn't judge a Tamer by their appearance..."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -222,7 +222,7 @@ L0AE4:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xD17
+    say_93                 0x16, 0x24F, 0xD17    ;= "So you're already a Silver Tamer... It suits you surprisingly well."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -232,7 +232,7 @@ L0B44:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xD18
+    say_93                 0x16, 0x24F, 0xD18    ;= "You're a Gold Tamer, now? That's great and all, but, Just how many Tamers even are there at the DigiColosseum? Not even 10...? That's kinda odd. I could have sworn there were at least 100 Tamers..."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -242,7 +242,7 @@ L0BA4:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xD19
+    say_93                 0x16, 0x24F, 0xD19    ;= "The DigiColosseum was attacked by the Selectors...? Then the members of the New Tamer Union were... All kidnapped...? I knew something terrible like this would happen some day! In fact, it took too long to happen!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -252,7 +252,7 @@ L0C04:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xE9C
+    say_93                 0x16, 0x24F, 0xE9C    ;= "Hey, where are you planning to go? Well, it's up to you where you go, but... If you want to fight the Selectors, you're in the wrong place. ...Not that I'm telling you to go and fight them or anything. While neither I nor anyone else can really do anything... I'm not saying you can handle it either."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -262,7 +262,7 @@ L0C64:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xF3B
+    say_93                 0x16, 0x24F, 0xF3B    ;= "Thank you, ^P What for...? For just about everything, silly! For saving my precious friends and my home. I thought I should thank you properly for everything you've done"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -272,7 +272,7 @@ L0CC4:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x16, 0x24F, 0xF3C
+    say_93                 0x16, 0x24F, 0xF3C    ;= "Seems you've become a Legend Tamer. There's been quite a few Tamers that have become legends. But it's certainly not something any regular Tamer can hope to achieve. But when it comes to the things you've managed to do... I think you're more than suited to that title, ^P."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -294,8 +294,8 @@ L0D58:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x387, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x387, 1    ;= "Thriller West Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -446,7 +446,7 @@ L122C:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L150C, 0x387, 1
+    op141                  L150C, 0x387, 1    ;= "Thriller West Key"
     flag_set_45            0x9C9
     op118                  0xF
     actor_set_frame_79     0x13, 6, -1, 0
@@ -469,7 +469,7 @@ L122C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -486,7 +486,7 @@ L122C:
 L150C:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -549,7 +549,7 @@ L1644:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74B
+    say_93                 0, 0, 0x74B    ;= "You used the 'Dig' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L496C
@@ -563,7 +563,7 @@ L1644:
 L1854:
     if_var_goto_21         L18BC, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74A
+    say_93                 0, 0, 0x74A    ;= "You do not have a Digimon with the skill 'Dig' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -584,7 +584,7 @@ L18E0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1960, 0, 0
     op175                  1

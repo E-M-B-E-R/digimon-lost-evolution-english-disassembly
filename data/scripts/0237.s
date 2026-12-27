@@ -50,7 +50,7 @@ L02D4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x239, 0xAC9
+    say_93                 0x12, 0x239, 0xAC9    ;= ".......Heh..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
@@ -58,7 +58,7 @@ L02D4:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x79, -1, -1, -1
+    op101                  -1, 0x79, -1, -1, -1    ;= "-" | "Cherubimon(G)" | "-" | "-" | "-"
     op103                  0x26
     op104                  5
     op102                  0x10
@@ -88,7 +88,7 @@ L03FC:
     flag_set_45            0x770
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x239, 0xB80
+    say_93                 0x12, 0x239, 0xB80    ;= "Hehehe..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     wait_frames_11         0xF
@@ -114,7 +114,7 @@ L03FC:
     actor_set_pose_114     8, 1, 5, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
-    say_93                 0x12, 0x239, 0xB81
+    say_93                 0x12, 0x239, 0xB81    ;= "Try and... catch... me..."
     textbox_close_92
     op81                   8, 1, 0
     sound_play_43          0x6A
@@ -154,8 +154,8 @@ L0774:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x78, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x78, 1    ;= "Queen Whip"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -234,7 +234,7 @@ L09D8:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L0CB0, 0x39D, 1
+    op141                  L0CB0, 0x39D, 1    ;= "Chrome Mine Address"
     flag_set_45            0x9DF
     actor_set_frame_79     0x14, 6, -1, 0
     sound_play_43          0x6C
@@ -256,7 +256,7 @@ L09D8:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x769
+    say_93                 0, 0, 0x769    ;= "The Switch Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -273,7 +273,7 @@ L09D8:
 L0CB0:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x768
+    say_93                 0, 0, 0x768    ;= "You do not have the card to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -318,7 +318,7 @@ L0DF4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0E74, 0, 0
     op175                  1

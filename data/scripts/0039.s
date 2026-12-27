@@ -55,14 +55,14 @@ L02C4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1CA, 0x98C
+    say_93                 0x13, 0x1CA, 0x98C    ;= "I see... You're looking to challenge me, huh? In that case, let's see what you've got!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x38, -1, -1
+    op101                  -1, -1, 0x38, -1, -1    ;= "-" | "-" | "Aquilamon" | "-" | "-"
     op103                  0x26
     op104                  1
     op102                  0x10
@@ -84,18 +84,18 @@ L03DC:
     wait_fade_87           0
     op153                  0, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1CA, 0x98D
+    say_93                 0x13, 0x1CA, 0x98D    ;= "Birdramon sure picked the right person for the job. Which means they've probably gotten quite strong, themself. Here, take this."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x321, 1
-    say_93                 0, 0, 0x98E
+    give_item_121          0x321, 1    ;= "Victory Medal"
+    say_93                 0, 0, 0x98E    ;= "Obtained a Key Item! Friendship Medal"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1CA, 0x98F
+    say_93                 0x13, 0x1CA, 0x98F    ;= "Pass this onto Birdramon. It's a symbol of our promise. Our promise to have a match again next time we meet."
     textbox_close_92
     flag_set_45            0x66C
     actor_set_pose_114     0x13, 1, 5, 0
@@ -106,7 +106,7 @@ L04D0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1CA, 0x990
+    say_93                 0x13, 0x1CA, 0x990    ;= "You're strong... And I'm not just saying that."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -127,14 +127,14 @@ L057C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BD, 0x94D
+    say_93                 0x12, 0x1BD, 0x94D    ;= "DigiFlower...? Did you say DigiFlower...? Damn it! I've had enough of this! Everyone keeps calling me a DigiFlower just because of my face! Just because my face is flower- shaped doesn't mean I'm a flower! Apologize! NOW!!!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, -1, 0x31, -1
+    op101                  -1, -1, -1, 0x31, -1    ;= "-" | "-" | "-" | "Sunflowmon" | "-"
     op103                  0x26
     op104                  1
     op102                  0x10
@@ -157,7 +157,7 @@ L0694:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BD, 0x94E
+    say_93                 0x12, 0x1BD, 0x94E    ;= "I give! I give! I've lost! You sure are strong... Why are you looking for a flower, anyway? Gabumon was looking for it...? Come to think of it, I did see a Gabumon looking at me before... Gah! So they also mistook me for a DigiFlower?! So that's what happened! Damn it! Go tell Gabumon that they've got it all wrong, okay?!"
     textbox_close_92
     flag_set_45            0x626
     actor_set_pose_114     0x12, 1, 5, 0
@@ -168,7 +168,7 @@ L0720:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BD, 0x94F
+    say_93                 0x12, 0x1BD, 0x94F    ;= "To think Gabumon mistook me for a DigiFlower... Their eyes must be broken or something!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -190,14 +190,14 @@ L07DC:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DA, 0x9D5
+    say_93                 0x13, 0x1DA, 0x9D5    ;= "……… …… … ……… …… … ………！"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x40, -1, -1
+    op101                  -1, -1, 0x40, -1, -1    ;= "-" | "-" | "Yatagaramon" | "-" | "-"
     op103                  0x26
     op104                  1
     op102                  0x10
@@ -220,7 +220,7 @@ L08F4:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DA, 0x9D6
+    say_93                 0x13, 0x1DA, 0x9D6    ;= "The DigiPower X... Is in a treasure box somewhere on this mountain... ...Bring it to me."
     textbox_close_92
     flag_set_45            0x69E
     actor_set_pose_114     0x13, 1, 5, 0
@@ -231,7 +231,7 @@ L0980:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DA, 0x9D7
+    say_93                 0x13, 0x1DA, 0x9D7    ;= "………"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -253,8 +253,8 @@ L0A14:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          1, 3
-    say_93                 0, 0, 0x7E8
+    give_item_121          1, 3    ;= "Bandage α"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -277,8 +277,8 @@ L0AEC:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x12, 1
-    say_93                 0, 0, 0x7E7
+    give_item_121          0x12, 1    ;= "Gate Disk"
+    say_93                 0, 0, 0x7E7    ;= "Obtained a consumable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -342,7 +342,7 @@ L0CFC:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0D7C, 0, 0
     op175                  1

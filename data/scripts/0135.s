@@ -55,28 +55,28 @@ L00E8:
     sound_wait_44          0x6E
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x620
+    say_93                 0, 0x195, 0x620    ;= "^P?! Asuka's finally back! She says she's feeling a little dazed right now, but... Oh...! Um, Hiroyuki just said something unnecessary and got punched..."
     textbox_close_92
     op81                   8, 2, 0
     sound_play_43          0x6A
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x621
+    say_93                 0, 0x195, 0x621    ;= "W-well, at least she doesn't seem to have any injuries. Looks like she's back to normal, which is a relief to everyone! However, despite being in that state for so long... She claims to know nothing about Kernel at all... Isn't that a little weird...? Not only that, there's something off about that Kernel guy. We tried to do some research on him, but... Apparently he's been dead in the Real World for a very long time."
     textbox_close_92
     op81                   8, 6, 0
     sound_play_43          0x6A
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x622
+    say_93                 0, 0x195, 0x622    ;= "It appears the real Kernel, along with many of his friends... Was one of the legendary people who created the Digital World. It's most likely that the Kernel you met was simply an avatar. In other words, a copy of himself, left behind as digital data... It's possible that he made this copy while still alive, and ordered it to protect the Digital World after he died."
     textbox_close_92
     op81                   8, 1, 0
     sound_play_43          0x6A
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x623
+    say_93                 0, 0x195, 0x623    ;= "You're heading to South City now, right, ^P? We'll take care of Asuka and Hiroyuki here at the DigiBase, So you just focus on finding Yui and Takuto, alright? Oh, and you remember Andromon from Tamer Town? They sent a message to Gatomon earlier... It sounds like they've gotten in some new stock at their shop, Including some really incredible Repair Console tools. Why don't you check it out next time you're in Tamer town? Anyway, good luck!♪"
     textbox_close_92
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0x1E
@@ -116,7 +116,7 @@ L04AC:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L052C, 0, 0
     op175                  1

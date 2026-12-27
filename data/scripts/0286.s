@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x54, 0x4000
+    op159                  1, 8, 0x54, 0x4000    ;= "Oh, a Treehouse! That looks like fun! I think I'll try staying in it for a little while."
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x12, -6, 0x1000, 1
@@ -235,7 +235,7 @@ L0F98:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x55, 0x4000
+    op159                  1, 8, 0x55, 0x4000    ;= "I could stay here and relax all day! This is awesome! My EXP went up a lot!"
     op91                   0
 L101C:
     flag_goto_47           L1098, 0x7B, 1
@@ -245,7 +245,7 @@ L101C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x55, 0x4000
+    op159                  1, 8, 0x55, 0x4000    ;= "I could stay here and relax all day! This is awesome! My EXP went up a lot!"
     op91                   0
 L1098:
     flag_goto_47           L1114, 0x7C, 1
@@ -255,7 +255,7 @@ L1098:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x56, 0x4000
+    op159                  1, 8, 0x56, 0x4000    ;= "This was a bad idea. There's not even any food in here!"
     op91                   0
 L1114:
     wait_frames_11         0x5A

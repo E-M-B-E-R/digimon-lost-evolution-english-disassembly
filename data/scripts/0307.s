@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x92F, 0
+    op159                  0, v0, 0x92F, 0    ;= "Hello, ^P, I've got a favor to ask of you. Recently, Dracmon's been playing a lot of pranks. It's been causing a lot of trouble around Packet Coast. Could you go teach them a lesson for me...?"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x930, 0
+    op159                  0, v0, 0x930, 0    ;= "Dracmon especially likes to annoy me all the time. I really want to be friends with them, so I wonder why... Dracmon's pranks are causing problems for everyone. So please go to Packet Coast and teach them a lesson."
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L0234
@@ -25,7 +25,7 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x931, 0
+    op159                  0, v0, 0x931, 0    ;= "Welcome back, ^P! How'd it go? I see, seems Dracmon isn't such a bad guy, But they just need some time to cool down, right? Thank you for your help, ^P. Here's your reward."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -41,7 +41,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x932, 0
+    op159                  0, v0, 0x932, 0    ;= "You're really reliable, ^P. I'll be sure to let everyone know!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L0234:

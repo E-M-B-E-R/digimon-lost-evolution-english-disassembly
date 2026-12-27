@@ -53,7 +53,7 @@ L0118:
     actor_set_pose_114     8, 3, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A4, 0x6A9
+    say_93                 9, 0x1A4, 0x6A9    ;= "Yaaay, ^P! Welcome back!♪"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x68, 0x2000, 0
@@ -66,7 +66,7 @@ L0118:
     op71                   8, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A4, 0x6AA
+    say_93                 9, 0x1A4, 0x6AA    ;= "Everyone's been eagerly awaiting your return, ^P! You're the great savior of the Digital World, after all!♪ We've missed you!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -76,7 +76,7 @@ L0118:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A4, 0x6AB
+    say_93                 9, 0x1A4, 0x6AB    ;= "Asuka and the others are going to hold a celebration for you, and... ...Uh-oh, I wasn't suppose to tell you about that...! A-anyway, everyone's waiting to see you at the entrance!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -116,7 +116,7 @@ L05C4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xEE4
+    say_93                 0x12, 0x1A4, 0xEE4    ;= "Oh, it's our savior! ...Hehehe! While everyone's decided to start calling you that... Somehow, it just feels kinda odd♪"
     textbox_close_92
     flag_set_45            0xB1D
     actor_set_pose_114     0x12, 1, 7, 0
@@ -127,7 +127,7 @@ L062C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xEE5
+    say_93                 0x12, 0x1A4, 0xEE5    ;= "The DigiShip is in perfect shape! You can leave any time!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -137,7 +137,7 @@ L068C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xEE6
+    say_93                 0x12, 0x1A4, 0xEE6    ;= "Legend Tamer ^P! The DigiShip is in perfect shape! You can leave any time!♪"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -165,7 +165,7 @@ L073C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L07BC, 0, 0
     op175                  1

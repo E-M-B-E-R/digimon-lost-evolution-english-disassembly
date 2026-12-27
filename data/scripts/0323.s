@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA01, 0
+    op159                  0, v0, 0xA01, 0    ;= "Hey, ^P. Do you think I've gotten fat? It's true though! I'm about three times my old weight! In any case, this is bad... so... I've decided to go on a diet! And you, ^P, are gonna help me out with it! You see, there's a Diet Fruit at Palace Laboratory. Go fetch that for me! I'm relying on you!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA02, 0
+    op159                  0, v0, 0xA02, 0    ;= "While I continue training, go get me that Diet Fruit in Palace Laboratory!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L0240
@@ -25,9 +25,9 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA03, 0
+    op159                  0, v0, 0xA03, 0    ;= "Oh! W-welcome back, ^P! W-what, it's not like I was sneaking snacks or anything...! Alllright! I better get back to training, breaks over! Not because I ate any snacks, though, got it?! A-anyway... Thanks! Here's your reward!"
     textbox_close_92
-    give_item_121          0x331, -1
+    give_item_121          0x331, -1    ;= "Diet Fruit"
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -42,7 +42,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA05, 0
+    op159                  0, v0, 0xA05, 0    ;= "Okay! I'm gonna train! ...I'll do it right now...!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L0240:

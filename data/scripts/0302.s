@@ -20,7 +20,7 @@ L0020:
     actor_set_pose_114     8, 3, 5, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7B, 0x4000
+    op159                  1, 8, 0x7B, 0x4000    ;= "Hm? What's this? There's a nice scent coming from somewhere nearby..."
     op91                   0
     wait_frames_11         0x78
     op81                   8, 5, 1
@@ -28,11 +28,11 @@ L0020:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7C, 0x4000
+    op159                  1, 8, 0x7C, 0x4000    ;= "I got it! It's ^P's scent! The next time ^P comes by, I'd love to play with them! My Friendship level went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
     wait_frames_11         0x5A

@@ -57,7 +57,7 @@ L0278:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x198, 0x996
+    say_93                 0x12, 0x198, 0x996    ;= "A Golden Apple? Are you sure that's edible?? It's probably covered in sand right now, no one would eat that. But I can clean it up with this Golden Brush I have here. Come back once you've found a Golden Apple."
     textbox_close_92
     flag_set_45            0x676
     actor_set_pose_114     0x12, 1, 3, 0
@@ -68,7 +68,7 @@ L02E0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x198, 0x997
+    say_93                 0x12, 0x198, 0x997    ;= "I'll polish up that Golden Apple once you've found it, So come back here after you have."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -78,7 +78,7 @@ L0340:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x198, 0x998
+    say_93                 0x12, 0x198, 0x998    ;= "Oh, you've found a Golden Apple. Then let us begin. ............ Aaand done. Thank you for bringing it to me. Oh, that's right... I won't stop you from eating it, but I suggest you prepare some stomach medicine before you do."
     textbox_close_92
     flag_set_45            0x678
     actor_set_pose_114     0x12, 1, 3, 0
@@ -89,7 +89,7 @@ L03A8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x198, 0x999
+    say_93                 0x12, 0x198, 0x999    ;= "It is indeed a beautiful fruit, but..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -110,14 +110,14 @@ L0454:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DC, 0x9EC
+    say_93                 0x12, 0x1DC, 0x9EC    ;= "Caterpillar Track? You think I have it? How dare you?! Are you insulting me?! If thats your goal here... Then we have no choice but to fight!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x42, -1, -1
+    op101                  -1, -1, 0x42, -1, -1    ;= "-" | "-" | "Tyilinmon" | "-" | "-"
     op103                  0x26
     op104                  0x15
     op102                  0x10
@@ -140,7 +140,7 @@ L056C:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DC, 0x9ED
+    say_93                 0x12, 0x1DC, 0x9ED    ;= "You didn't intend to accuse me as the culprit...? Oh yeah, you did mention hearing about it from Matadormon... You gotta be more careful, that one's lying. I'm sure they know something, go and see what they have to say."
     textbox_close_92
     flag_set_45            0x6B3
     actor_set_pose_114     0x12, 1, 3, 0
@@ -151,7 +151,7 @@ L05F8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DC, 0x9EE
+    say_93                 0x12, 0x1DC, 0x9EE    ;= "Matadormon is clearly lying. Go see what they have to say."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -173,8 +173,8 @@ L068C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xE, 3
-    say_93                 0, 0, 0x7E8
+    give_item_121          0xE, 3    ;= "Antidote"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -221,7 +221,7 @@ L07F8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0878, 0, 0
     op175                  1

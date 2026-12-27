@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x5A, 0x4000
+    op159                  1, 8, 0x5A, 0x4000    ;= "This is a Solar Panel, isn't it? I wonder what kinds of things I can build with this?"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x10, -8, 0x1000, 1
@@ -224,7 +224,7 @@ L0EB8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x5B, 0x4000
+    op159                  1, 8, 0x5B, 0x4000    ;= "Whoa! The electricty is flowing through my body! My EXP went up."
     op91                   0
     wait_frames_11         0x5A
 L0F44:
@@ -235,7 +235,7 @@ L0F44:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x5B, 0x4000
+    op159                  1, 8, 0x5B, 0x4000    ;= "Whoa! The electricty is flowing through my body! My EXP went up."
     op91                   0
     wait_frames_11         0x5A
 L0FC8:
@@ -254,7 +254,7 @@ L0FC8:
     op19                   0, 1
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x5C, 0x4000
+    op159                  1, 8, 0x5C, 0x4000    ;= "Ouch! It shocked me! I hate electricity!"
     op91                   0
     wait_frames_11         0x78
     op26                   0

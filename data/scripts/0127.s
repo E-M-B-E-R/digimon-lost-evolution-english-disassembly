@@ -72,7 +72,7 @@ L02CC:
     actor_set_pose_114     0x15, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x24F, 0x7DA
+    say_93                 0x15, 0x24F, 0x7DA    ;= "Stop right there! The path beyond here is connected to Graphics Board South. That's where South City is... And you don't have the skill to pass! If you want to proceed to Graphics Board South... Return to East City and defeat the Local Champion first!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, -1, 0
     op81                   0, 2, 0
@@ -128,7 +128,7 @@ L05A0:
     actor_set_pose_114     0x15, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x24F, 0x7DB
+    say_93                 0x15, 0x24F, 0x7DB    ;= "Hey, stop right there! This is the back gate of East City! Don't think you can just sneak into the city from the back! Get the key for the city and enter properly from the front!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, -1, 0
     op81                   0, 2, 0
@@ -198,7 +198,7 @@ L09D8:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xCA8
+    say_93                 0x15, 0x24F, 0xCA8    ;= "You beat the Local Champion? Then your next stop is Graphics Board South, right? The road ahead splits into two different paths. If you head to the left, you'll come across a DigiPort. If you go right, you can head to Graphics Board South. Do you best out there."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -208,7 +208,7 @@ L0A38:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xCA9
+    say_93                 0x15, 0x24F, 0xCA9    ;= "I didn't think you'd return. Since the roads around here are such a pain to navigate. Most Tamers don't want to come back here. But whatever, take your time."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -218,7 +218,7 @@ L0A98:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xCAA
+    say_93                 0x15, 0x24F, 0xCAA    ;= "What? You're a Silver Tamer? Then that means... You entered at the Colosseum and ranked up, huh? That means you've defeated all the Local Champions, right? That's a pretty big accomplishment."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -228,7 +228,7 @@ L0AF8:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xCAB
+    say_93                 0x15, 0x24F, 0xCAB    ;= "Being a Gold Tamer means that... You won in the Semi-Finals at the World Championships, right...? What's up with that... what is someone like that doing there..."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -238,7 +238,7 @@ L0B58:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xCAC
+    say_93                 0x15, 0x24F, 0xCAC    ;= "Ah, I heard about the DigiColosseum earlier. I'm not supposed to say this, but... Whether it's the old Tamer Union or the new one, In the end, it'll still crumble. That's just fate."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -248,7 +248,7 @@ L0BB8:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xE8D
+    say_93                 0x15, 0x24F, 0xE8D    ;= "Yeah, I've heard the rumors about you. The only one who can fight against the Selectors... It's just you, it seems. I probably shouldn't say this, but... It's fine if you just... run away, you know?"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -258,7 +258,7 @@ L0C18:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xF0F
+    say_93                 0x15, 0x24F, 0xF0F    ;= "So you really did defeat the Selectors all on your own. In that case, comparing you to the Tamers of the Union... Doesn't that mean you're the superior one...? That's incredible, but... What does that say about the Union...?"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -268,7 +268,7 @@ L0C78:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x24F, 0xF10
+    say_93                 0x15, 0x24F, 0xF10    ;= "A Legend Tamer, huh? I guess taking into account everything you've done so far, Reaching such a level was an obvious outcome. Congratulations, ^P."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -291,7 +291,7 @@ L0D0C:
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
     op122                  0x3E8
-    say_93                 0, 0, 0x7F1
+    say_93                 0, 0, 0x7F1    ;= "Obtained ^b bits!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -346,7 +346,7 @@ L0E9C:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L117C, 0x385, 1
+    op141                  L117C, 0x385, 1    ;= "Access South Key"
     flag_set_45            0x9C7
     op118                  0xD
     actor_set_frame_79     0x13, 2, -1, 0
@@ -369,7 +369,7 @@ L0E9C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -386,7 +386,7 @@ L0E9C:
 L117C:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -445,7 +445,7 @@ L1318:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1398, 0, 0
     op175                  1

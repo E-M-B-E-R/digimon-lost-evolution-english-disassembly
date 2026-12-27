@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x85, 0x4000
+    op159                  1, 8, 0x85, 0x4000    ;= "Oh! There are Strawberries here. I think I'll try one..."
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 0, 0x800, 1
@@ -231,7 +231,7 @@ L0F48:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x86, 0x4000
+    op159                  1, 8, 0x86, 0x4000    ;= "That was delicious! My EXP went up!"
     op91                   0
 L0FCC:
     flag_goto_47           L1048, 0x7B, 1
@@ -241,7 +241,7 @@ L0FCC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x86, 0x4000
+    op159                  1, 8, 0x86, 0x4000    ;= "That was delicious! My EXP went up!"
     op91                   0
 L1048:
     flag_goto_47           L10C4, 0x7C, 1
@@ -251,7 +251,7 @@ L1048:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x87, 0x4000
+    op159                  1, 8, 0x87, 0x4000    ;= "That didn't taste very good... What a disappointment."
     op91                   0
 L10C4:
     wait_frames_11         0x5A

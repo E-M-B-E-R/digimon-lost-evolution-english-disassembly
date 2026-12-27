@@ -87,22 +87,22 @@ L0300:
     actor_set_pose_114     0xA, 3, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B0, 0x1FB
+    say_93                 0xA, 0x1B0, 0x1FB    ;= "Wh-wh-what do you guys want?! What even are you?! Haven't you heard of me? I'm the great Vegiemon, you thugs!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x1FC
+    say_93                 0xB, 0x189, 0x1FC    ;= "Checking erase list. Confirming Lost Digimon type. Erase Vegiemon."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_frame_79     0xC, 0x2D, -1, 0
     wait_frames_11         0x1E
     textbox_open_90        0, 2, 0
-    say_93                 0xC, 0x189, 0x1FD
+    say_93                 0xC, 0x189, 0x1FD    ;= "Erase!"
     textbox_close_92
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B0, 0x1FE
+    say_93                 0xA, 0x1B0, 0x1FE    ;= "H-huh!? Wh-what...?!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     0xC, 0x2F, -1, 0
@@ -127,22 +127,22 @@ L0300:
     wait_actor_idle_78     0xD, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x1FF
+    say_93                 0xB, 0x189, 0x1FF    ;= "Checking erase list. Checking erase list."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x200
+    say_93                 0xC, 0x189, 0x200    ;= "No sign of Lost Digimon. No sign of Lost Digimon."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xC, 0x189, 0x201
+    say_93                 0xC, 0x189, 0x201    ;= "Confirming movement orders: Destination, DigiBase. Confirming movement orders: Destination, DigiBase."
     textbox_close_92
     actor_set_pose_114     0xD, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x202
+    say_93                 0xB, 0x189, 0x202    ;= "Emergency! Digivice detected! Emergency! Digivice detected!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_place_77         8, -1, 0x65, 0x2000, 0
@@ -153,7 +153,7 @@ L0300:
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x203
+    say_93                 9, 0x182, 0x203    ;= "How dare you continue to erase more Digimon! We won't let you guys anywhere near the DigiBase. Not a chance!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xB, 1, 3, 0
@@ -161,17 +161,17 @@ L0300:
     actor_set_pose_114     0xD, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x204
+    say_93                 0xB, 0x189, 0x204    ;= "Checking erase list. Possible P-Rank Tamer. No action authorized. Standby for orders."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x205
+    say_93                 0xC, 0x189, 0x205    ;= "Evidence they have been sent here by the Numbers detected. Evidence they have been sent here by the Numbers detected."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xC, 0x189, 0x206
+    say_93                 0xC, 0x189, 0x206    ;= "Investigation on relationship to the Numbers is required. Investigation on relationship to the Numbers is required."
     textbox_close_92
     actor_set_pose_114     0xD, 1, -1, 0
     op81                   8, 2, 0
@@ -181,33 +181,33 @@ L0300:
     op82                   9, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x207
+    say_93                 9, 0x182, 0x207    ;= "Hey... wait... You've got it all wrong! Numbers...? Do you mean those Bandits? We weren't with them, we were brought here against our will!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x208
+    say_93                 0xB, 0x189, 0x208    ;= "Confirming order to erase Numbers. Confirming order to erase Numbers."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x209
+    say_93                 9, 0x182, 0x209    ;= "Wait, what...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x20A
+    say_93                 0xC, 0x189, 0x20A    ;= "Capture possible P-Rank Tamer. Erase all others. Capture possible P-Rank Tamer. Erase all others."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x20B
+    say_93                 9, 0x182, 0x20B    ;= "H-hey, are you implying the rest of us have no potential!? How rude!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x20C
+    say_93                 9, 0x182, 0x20C    ;= "^P, We're counting on you. Take these guys out!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -218,23 +218,23 @@ L0300:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x20D
+    say_93                 0xB, 0x189, 0x20D    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x20E
+    say_93                 0xC, 0x189, 0x20E    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x189, 0x20F
+    say_93                 0xD, 0x189, 0x20F    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     0xD, 1, 3, 0
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x10, 0xF, -1, 0x11
+    op101                  -1, 0x10, 0xF, -1, 0x11    ;= "-" | "Bakemon" | "Kimeramon" | "-" | "Airdramon"
     op103                  0x27
     op104                  0x12
     op102                  0x10
@@ -257,17 +257,17 @@ L0E78:
     wait_frames_11         0x1E
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x210
+    say_93                 0xB, 0x189, 0x210    ;= "Capture unsuccessful. Erasers, withdraw. Capture unsuccessful. Erasers, withdraw."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x211
+    say_93                 9, 0x182, 0x211    ;= "Oh, are you finally giving up? Not as dumb as you look, eh?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x212
+    say_93                 0xB, 0x189, 0x212    ;= "P-Rank potential is 64%. Report back to Selectors. P-Rank potential is 64%. Report back to Selectors."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     wait_frames_11         0xF
@@ -289,7 +289,7 @@ L0E78:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x213
+    say_93                 9, 0x182, 0x213    ;= "...Those guys sure are stubborn! Okay, now we need to hurry up and find that Black Box!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -359,7 +359,7 @@ L13E8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1CA, 0xC2D
+    say_93                 0x12, 0x1CA, 0xC2D    ;= "Sorry, ^P... I couldn't wait so I came here ahead of you... I thought I'd do some training before the big match... If you ever want to meet me, I tend to hang out here in general..."
     textbox_close_92
     flag_set_45            0xB80
     actor_set_pose_114     0x12, 1, 5, 0
@@ -370,7 +370,7 @@ L1450:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1CA, 0xC2E
+    say_93                 0x12, 0x1CA, 0xC2E    ;= "The world is getting more and more lively..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -380,7 +380,7 @@ L14B0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1CA, 0xCA3
+    say_93                 0x12, 0x1CA, 0xCA3    ;= "You should be able to exchange spare DigiPlates for it..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -390,7 +390,7 @@ L1510:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1CA, 0xE8A
+    say_93                 0x12, 0x1CA, 0xE8A    ;= "Tired... ...I'm saying I'm sleepy..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -400,7 +400,7 @@ L1570:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1CA, 0xF0A
+    say_93                 0x12, 0x1CA, 0xF0A    ;= "^P, thanks for everything, here's some info in exchange... I heard you can find Zhuqiaomon's Plate on an expedition...! You'll need a level 70 Mega stage Digimon to find it though..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -431,7 +431,7 @@ L1674:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1E6, 0xCA4
+    say_93                 0x13, 0x1E6, 0xCA4    ;= "Well if it isn't ^P! What a coincidence! Really! Truly this is an incredible coincidence! You're so strong, I can't help but look up to you! From now on, I'll be copying your training habits!"
     textbox_close_92
     flag_set_45            0xB86
     actor_set_pose_114     0x13, 1, 3, 0
@@ -442,7 +442,7 @@ L16DC:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1E6, 0xCA5
+    say_93                 0x13, 0x1E6, 0xCA5    ;= "You're talking with me agan? You really are the best!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -452,7 +452,7 @@ L173C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1E6, 0xE8B
+    say_93                 0x13, 0x1E6, 0xE8B    ;= "Hey! What brand are those clothes you're wearing? I want a matching set just like that!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -462,7 +462,7 @@ L179C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1E6, 0xF0B
+    say_93                 0x13, 0x1E6, 0xF0B    ;= "Hey, ^P, hear this! I've finally left! I've graduated from your teaching, thank you for everything!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -493,7 +493,7 @@ L18A0:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1ED, 0xCA6
+    say_93                 0x14, 0x1ED, 0xCA6    ;= "Hello, ^P. Thank you for earlier. I'm still waiting here for a reply to my letter. This time I'll just wait patiently for it. Thanks again."
     textbox_close_92
     flag_set_45            0xB87
     actor_set_pose_114     0x14, 1, 3, 0
@@ -504,7 +504,7 @@ L1908:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1ED, 0xCA7
+    say_93                 0x14, 0x1ED, 0xCA7    ;= "I know it hasn't been long, but I have something good to tell you! You can find Apocalymon's Plate during Expeditions! But you'll need a level 70+ Ultimate Digimon to get it!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -514,7 +514,7 @@ L1968:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1ED, 0xE8C
+    say_93                 0x14, 0x1ED, 0xE8C    ;= "The letter hasn't arrived yet. I already forgot what was in it."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -524,7 +524,7 @@ L19C8:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1ED, 0xF0C
+    say_93                 0x14, 0x1ED, 0xF0C    ;= "I got a reply to my letter! I need to write a reply right away!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -545,7 +545,7 @@ L1A74:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x208, 0xF0D
+    say_93                 0x15, 0x208, 0xF0D    ;= "I've discovered a way to cultivate the aptitude of gold! Your qualities will shine with a brilliant golden glow! Allow me to continue polishing your golden qualities!"
     textbox_close_92
     flag_set_45            0xB8F
     actor_set_pose_114     0x15, 1, 5, 0
@@ -556,7 +556,7 @@ L1ADC:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x208, 0xF0E
+    say_93                 0x15, 0x208, 0xF0E    ;= "I know! If you want to gather together all the Golden Digimon, Then head over to Class Desert! They'll be waiting for you!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -609,7 +609,7 @@ L1C54:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1CD4, 0, 0
     op175                  1

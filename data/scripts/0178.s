@@ -57,7 +57,7 @@ L0328:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BF, 0xA8D
+    say_93                 0x12, 0x1BF, 0xA8D    ;= "Oh! Long time no see! Thanks for your help back at Loop Swamp! Uncle Hawkmon is doing well, too! Hm? Big Bro Buraimon is looking for me? Got it! I'll go back together with everyone after you've found them!"
     textbox_close_92
     flag_set_45            0x73E
     actor_set_pose_114     0x12, 1, 5, 0
@@ -68,7 +68,7 @@ L0390:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BF, 0xA8E
+    say_93                 0x12, 0x1BF, 0xA8E    ;= "I'm not some lost child! I'm an adult now, remember? You're such a worrywart!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -90,13 +90,13 @@ L044C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x20C, 0xADD
+    say_93                 0x13, 0x20C, 0xADD    ;= "If you've come to see the shooting stars, Then I can give you something just as sparkling and awe-inspiring! If you want it, you'll have to go ask SlashAngemon what it is, first. He's somewhere on Proxy Island."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x345, 1
-    say_93                 0, 0, 0xADE
+    give_item_121          0x345, 1    ;= "??? Shard"
+    say_93                 0, 0, 0xADE    ;= "Obtained a Key Item! ??? Fragments"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -109,7 +109,7 @@ L050C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x20C, 0xADF
+    say_93                 0x13, 0x20C, 0xADF    ;= "Did a new Tamer come from the Real World, I wonder...?"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -131,8 +131,8 @@ L05A0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x38A, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x38A, 1    ;= "Proxy East Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -187,7 +187,7 @@ L0734:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L0A14, 0x38A, 1
+    op141                  L0A14, 0x38A, 1    ;= "Proxy East Key"
     flag_set_45            0x9CC
     op118                  0x13
     actor_set_frame_79     0x15, 2, -1, 0
@@ -210,7 +210,7 @@ L0734:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -227,7 +227,7 @@ L0734:
 L0A14:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -272,7 +272,7 @@ L0B58:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0BD8, 0, 0
     op175                  1

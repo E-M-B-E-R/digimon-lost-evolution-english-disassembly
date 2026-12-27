@@ -48,9 +48,9 @@ L0238:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x215, 0xAE2
+    say_93                 0x12, 0x215, 0xAE2    ;= "Uwaaaaah! Where is ittttttt?! Come on! Where is it?! Yesterday while I was out practicing my kicks... I ended up getting hit by a falling star, bam! It broke my precious helmet... I've been looking for all the pieces, But I haven't managed to find all of them, yet... They look like... JUST LIKE WHAT YOU'VE GOT! What? You'll give them back to me? Whoa! Thank you so much! I owe you big time!"
     textbox_close_92
-    give_item_121          0x345, -1
+    give_item_121          0x345, -1    ;= "??? Shard"
     flag_set_45            0x790
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -60,7 +60,7 @@ L02AC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x215, 0xAE4
+    say_93                 0x12, 0x215, 0xAE4    ;= "Boy am I glad I wrote my name on my helmet! You look frustrated! But I'm totally satisfied!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -83,7 +83,7 @@ L0340:
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
     op122                  0xBB8
-    say_93                 0, 0, 0x7F1
+    say_93                 0, 0, 0x7F1    ;= "Obtained ^b bits!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -213,7 +213,7 @@ L06E0:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74F
+    say_93                 0, 0, 0x74F    ;= "You used the 'Dive' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L3A44
@@ -227,7 +227,7 @@ L06E0:
 L08F0:
     if_var_goto_21         L0958, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74E
+    say_93                 0, 0, 0x74E    ;= "You do not have a Digimon with the skill 'Dive' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -248,7 +248,7 @@ L097C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L09FC, 0, 0
     op175                  1

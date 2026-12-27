@@ -55,14 +55,14 @@ L02FC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    give_item_121          0x319, -1
-    say_93                 0x12, 0x1B5, 0x917
+    give_item_121          0x319, -1    ;= "Agumon's Lunchbox"
+    say_93                 0x12, 0x1B5, 0x917    ;= "Hm? Do you need me for something? Hm?! Is that the lunch box that Agumon prepared for me?! I see! So you've come to deliver it to me... Thank you for taking the trouble to come all this way! I know! I'll give him these cookies I baked in return! You said your name was ^P, right? Could you please pass these cookies on to Agumon for me? I'd better take a break. Take care on your trip back!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x31A, 1
-    say_93                 0, 0, 0x919
+    give_item_121          0x31A, 1    ;= "Handmade Cookies"
+    say_93                 0, 0, 0x919    ;= "Obtained key item! Handmade Cookies"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -75,7 +75,7 @@ L03C8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B5, 0x91A
+    say_93                 0x12, 0x1B5, 0x91A    ;= "Munch munch..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 1, 0
     op57
@@ -97,7 +97,7 @@ L0484:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1C0, 0x964
+    say_93                 0x12, 0x1C0, 0x964    ;= "Ouch... I got totally destroyed... The two of us were walking along, then suddenly WHAM! I realized I was hit by Hookmon... They took my big bro away... Please, save my big bro..."
     textbox_close_92
     flag_set_45            0x644
     actor_set_pose_114     0x12, 1, 1, 0
@@ -108,7 +108,7 @@ L04EC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1C0, 0x965
+    say_93                 0x12, 0x1C0, 0x965    ;= "Ow... Please, save my big bro..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 1, 0
     op57
@@ -186,7 +186,7 @@ L070C:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L09EC, 0x37E, 1
+    op141                  L09EC, 0x37E, 1    ;= "Magnet Mine Key"
     flag_set_45            0x9C0
     op118                  5
     actor_set_frame_79     0x14, 2, -1, 0
@@ -209,7 +209,7 @@ L070C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -226,7 +226,7 @@ L070C:
 L09EC:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -264,7 +264,7 @@ L0B04:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0B84, 0, 0
     op175                  1

@@ -46,14 +46,14 @@ L020C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F1, 0xA6D
+    say_93                 0x12, 0x1F1, 0xA6D    ;= "Wow! I picked up something good! What? Something wrong?? ...It's too late to say 'give it back', you know... Alright then... If you beat me, I'll give them to you! Here I come!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x51, -1, -1
+    op101                  -1, -1, 0x51, -1, -1    ;= "-" | "-" | "Ghoulmon" | "-" | "-"
     op103                  0x26
     op104                  0xF
     op102                  0x10
@@ -76,18 +76,18 @@ L0324:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F1, 0xA6E
+    say_93                 0x12, 0x1F1, 0xA6E    ;= "Hmmm... You're strong! I surrender! I surrender! Here, I'll give you the ring."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x33D, 1
-    say_93                 0, 0, 0xA6F
+    give_item_121          0x33D, 1    ;= "Diamond Ring"
+    say_93                 0, 0, 0xA6F    ;= "Obtained a Key Item! Diamond Ring"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F1, 0xA70
+    say_93                 0x12, 0x1F1, 0xA70    ;= "I'm not happy about this, but I did make a promise."
     textbox_close_92
     flag_set_45            0x722
     actor_set_pose_114     0x12, 1, 1, 0
@@ -98,7 +98,7 @@ L042C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F1, 0xA71
+    say_93                 0x12, 0x1F1, 0xA71    ;= "If you want to throw anything else away, just call for me!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 1, 0
     op57
@@ -121,7 +121,7 @@ L04C0:
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
     op122                  0x7D0
-    say_93                 0, 0, 0x7F1
+    say_93                 0, 0, 0x7F1    ;= "Obtained ^b bits!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -144,8 +144,8 @@ L0594:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x55, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x55, 1    ;= "Dependable Axe"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -185,7 +185,7 @@ L06D4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0754, 0, 0
     op175                  1

@@ -82,7 +82,7 @@ L0330:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x32E
+    say_93                 9, 0x181, 0x32E    ;= "I wonder what everyones doing right now? I bet Asuka's mad..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -92,7 +92,7 @@ L0330:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x32F
+    say_93                 9, 0x181, 0x32F    ;= "...Well, I'll worry about that later... The current problem is how I'm going to beat this boredom. Should I try fishing...? Nah, that's kinda difficult, I can't be bothered."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -102,7 +102,7 @@ L0330:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x330
+    say_93                 9, 0x181, 0x330    ;= "...Oh, I just thought of a good idea! I'll register a Digimon and let it fish for me instead. Now, I just need a Digivice..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -128,7 +128,7 @@ L0330:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x331
+    say_93                 9, 0x181, 0x331    ;= "Oh, ^P! You came for me?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x6C, 0x2000, 0
@@ -138,7 +138,7 @@ L0330:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x332
+    say_93                 9, 0x181, 0x332    ;= "I got really reaaaaally lost, you know! As soon as I got here, a red Digimon suddenly chased after me! I ran away, but ended up getting lost and finding this place. ...Hey wait, where's Asuka? Isn't she with you? ...Huh!? She was kidnapped?! By who?! WarGrowlmon and Kuwagamon...? Could they be... the red Digimon from before...!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -147,7 +147,7 @@ L0330:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x333
+    say_93                 9, 0x181, 0x333    ;= "......Hey, ^P. I came here because I heard a rumor. There was a small tamer seen arguing with the Selectors. At a place known as Limit Valley, here in South Bridge, I just had to see... if it was Yui... That's what caused me to act, but I just ended up in this sorry state... So I'm relying on you, ^P! Could you take me to that Limit Valley place?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -160,7 +160,7 @@ L0330:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x334
+    say_93                 9, 0x181, 0x334    ;= "Oh, that reminds me, ^P. Whenever you want to go back, here's the DigiPort address. Be sure to put it in your Digivice, you got that?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -173,8 +173,8 @@ L0330:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3A7, 1
-    say_93                 0, 0, 0x335
+    give_item_121          0x3A7, 1    ;= "Tamer Town Address"
+    say_93                 0, 0, 0x335    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -184,7 +184,7 @@ L0330:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x336
+    say_93                 9, 0x181, 0x336    ;= "Alright now! Let's head to Limit Valley, ^P!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -218,7 +218,7 @@ L0C30:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1A8, 0xC20
+    say_93                 0x14, 0x1A8, 0xC20    ;= "Has your DigiFarm gotten bigger? If you want to raise good Digimon, first you'll need a good DigiFarm!"
     textbox_close_92
     flag_set_45            0xACB
     actor_set_pose_114     0x14, 1, 5, 0
@@ -229,7 +229,7 @@ L0C98:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1A8, 0xC21
+    say_93                 0x14, 0x1A8, 0xC21    ;= "This is the Farm Shop! Do you see anything you need?"
     textbox_close_92
     op153                  3, 0
     spawn_task_120         2
@@ -253,7 +253,7 @@ L0D5C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x1A7, 0xC22
+    say_93                 0x15, 0x1A7, 0xC22    ;= "Anytime you need anything, I'll be here for you! I am the Item Shop Digimon and an ally of justice! The name's Pandamon!"
     textbox_close_92
     flag_set_45            0xACC
     actor_set_pose_114     0x15, 1, 5, 0
@@ -264,7 +264,7 @@ L0DC4:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x1A7, 0xC23
+    say_93                 0x15, 0x1A7, 0xC23    ;= "Welcome to the Item Shop! Do you need anything?"
     textbox_close_92
     flag_clear_46          0x74
     op153                  3, 0
@@ -294,7 +294,7 @@ L0EBC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x18, 0x1AB, 0xC26
+    say_93                 0x18, 0x1AB, 0xC26    ;= "Don't tell me you've already forgotten about repairing? Repairing is how you will fix this world! The world needs you, and you need tools!"
     textbox_close_92
     flag_set_45            0xACE
     actor_set_pose_114     0x18, 1, 1, 0
@@ -305,7 +305,7 @@ L0F24:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x18, 0x1AB, 0xC27
+    say_93                 0x18, 0x1AB, 0xC27    ;= "This is the Repair Tool Shop! Do you see anything you need?"
     textbox_close_92
     op153                  3, 0
     spawn_task_120         3
@@ -319,7 +319,7 @@ L0FAC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x18, 0x1AB, 0xC28
+    say_93                 0x18, 0x1AB, 0xC28    ;= "This is the Repair Tool Shop! Do you see anything you need? How about this new product? A Tera Hammer! It can shatter Crystal Bugs into a million pieces!"
     textbox_close_92
     op153                  3, 0
     spawn_task_120         0xB
@@ -353,27 +353,27 @@ L1058:
     wait_camera_73         0
     op71                   0x16, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7BA
+    say_93                 0x16, 0x1C5, 0x7BA    ;= "I can tell you about what you can do through wireless communication!"
     textbox_close_92
     op19                   0, 2
     op19                   1, 2
     op19                   2, 2
 L119C:
-    msg_setup_110          v0, 0, 4, 0x7BB, 0x7BC, 0x7BD, 0x7BB
+    msg_setup_110          v0, 0, 4, 0x7BB, 0x7BC, 0x7BD, 0x7BB    ;= "I want to know about link battles, Digimon trading, and training." | "I want to know about matching Digimon." | "I have no questions" | "I want to know about link battles, Digimon trading, and training."
     if_var_goto_21         L137C, 0, 0
 L11CC:
-    msg_setup_110          v1, 1, 4, 0x7BE, 0x7BF, 0x7C0, 0x7BE
+    msg_setup_110          v1, 1, 4, 0x7BE, 0x7BF, 0x7C0, 0x7BE    ;= "I want to know about link battles and Digimon trading." | "I want to know about training." | "Back" | "I want to know about link battles and Digimon trading."
     if_var_goto_21         L12A4, 1, 0
 L11FC:
-    msg_setup_110          v2, 2, 4, 0x7C4, 0x7C5, 0x7C6, 0x7C4
+    msg_setup_110          v2, 2, 4, 0x7C4, 0x7C5, 0x7C6, 0x7C4    ;= "I want to know about link battles." | "I want to know about Digimon trading." | "Back" | "I want to know about link battles."
     if_var_goto_21         L1250, 2, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D0
+    say_93                 0x16, 0x1C5, 0x7D0    ;= "Using DS wireless and Wi-Fi communication, You can battle your friends! There are four rules in place during link battles: No.1, you cannot scan the opponent Digimon! No.2, the maximum number of Digimon in a match is 3 vs 3! No.3, you cannot use any consumables during battle! And lastly, No.4, the person who emerges victorious... Will earn more Tamer Points than the one who lost the battle!"
     textbox_close_92
 L1250:
     if_var_goto_21         L1284, 2, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D1
+    say_93                 0x16, 0x1C5, 0x7D1    ;= "Along with that, using DS Wireless communication, You can also exchange Digimon with another person. But there'll be times when you can't exchange, so be careful! You can't trade a Digimon when it's still just an egg, Nor when it's in your party, or when it's out on a job, And also not when its training. It's also not possible when they become part of a request."
     textbox_close_92
 L1284:
     if_var_goto_21         L129C, 2, 2
@@ -383,15 +383,15 @@ L129C:
 L12A4:
     if_var_goto_21         L135C, 1, 1
 L12B4:
-    msg_setup_110          v2, 2, 4, 0x7C7, 0x7C8, 0x7C9, 0x7C7
+    msg_setup_110          v2, 2, 4, 0x7C7, 0x7C8, 0x7C9, 0x7C7    ;= "I want to know about sending out and receiving Digimon from training." | "I want to know if there's anything special about training." | "Back" | "I want to know about sending out and receiving Digimon from training."
     if_var_goto_21         L1308, 2, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D2
+    say_93                 0x16, 0x1C5, 0x7D2    ;= "After you trade a Digimon via DS Wireless communication... You can have your Digimon train at your friend's DigiFarm♪ But you can only leave one Digimon at a time! When a Digimon is out training at a friend's DigiFarm... It will display a special mark on the Digimon List showing it's training♪ After it's done training, just select the 'Return from Training' option, And your Digimon will return safe and sound. You can see the results of it's training on a report, too!"
     textbox_close_92
 L1308:
     if_var_goto_21         L133C, 2, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D3
+    say_93                 0x16, 0x1C5, 0x7D3    ;= "During training, there are some special controls you can use. If you're unable to contact your partner, Or if your training data is somehow lost... You can call your Digimon back to your own farm By going to the Digimon List and selecting that option. It works the same for your partner's Digimon. They're able to call back their Digimon from your farm, By accessing their own Digimon List and selecting the option. But if you cancel the training before it's done, You won't receive a training report from your friend."
     textbox_close_92
 L133C:
     if_var_goto_21         L1354, 2, 2
@@ -406,18 +406,18 @@ L1374:
 L137C:
     if_var_goto_21         L153C, 0, 1
 L138C:
-    msg_setup_110          v1, 1, 4, 0x7C1, 0x7C2, 0x7C3, 0x7C1
+    msg_setup_110          v1, 1, 4, 0x7C1, 0x7C2, 0x7C3, 0x7C1    ;= "I want to know about matching." | "I want to know about Digiegg family trees." | "Back" | "I want to know about matching."
     if_var_goto_21         L1464, 1, 0
 L13BC:
-    msg_setup_110          v2, 2, 4, 0x7CA, 0x7CB, 0x7CC, 0x7CA
+    msg_setup_110          v2, 2, 4, 0x7CA, 0x7CB, 0x7CC, 0x7CA    ;= "I want to know about matching." | "I want to know how matching works." | "Back" | "I want to know about matching."
     if_var_goto_21         L1410, 2, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D4
+    say_93                 0x16, 0x1C5, 0x7D4    ;= "Matching is a process that involves bringing two Digimon together... And creating a Digimon's Egg, or in other words, a Digiegg! You can't get a Digiegg if you don't perform Matching! And when it comes to a Digimon born from a Digiegg, It'll inherit the abilities of the Digimon paired together!"
     textbox_close_92
 L1410:
     if_var_goto_21         L1444, 2, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D5
+    say_93                 0x16, 0x1C5, 0x7D5    ;= "In order to perform Matching... You do it via DS Wireless or Wi-Fi communication. You can choose to match Digimon with either a friend, Or anyone else through Wi-Fi. When you've connected, your partner's farm will be displayed... So pick whichever Digimon you like from their farm! After that,select your own Digimon to start Matching! Then a Digiegg will be made! However... You can't perform Matching if there are no Digimon in the farm."
     textbox_close_92
 L1444:
     if_var_goto_21         L145C, 2, 2
@@ -427,15 +427,15 @@ L145C:
 L1464:
     if_var_goto_21         L151C, 1, 1
 L1474:
-    msg_setup_110          v2, 2, 4, 0x7CD, 0x7CE, 0x7CF, 0x7CD
+    msg_setup_110          v2, 2, 4, 0x7CD, 0x7CE, 0x7CF, 0x7CD    ;= "I want to know about family trees." | "I want to know about Digieggs." | "Back" | "I want to know about family trees."
     if_var_goto_21         L14C8, 2, 0
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D6
+    say_93                 0x16, 0x1C5, 0x7D6    ;= "A Digimon born from a Digiegg has a family tree, Which records up to two generations. In other words, put in human terms... Their grandfather and grandmother will be recorded there!"
     textbox_close_92
 L14C8:
     if_var_goto_21         L14FC, 2, 1
     textbox_open_90        0, 2, 0
-    say_93                 0x16, 0x1C5, 0x7D7
+    say_93                 0x16, 0x1C5, 0x7D7    ;= "Digieggs hatch at the island farm of the DigiFarm. Digimon born from Digieggs are stronger than usual. The condition of hatching is different for each egg... So try checking out the Digiegg at the farm! You can also buy Digiegg colors at the shop♪"
     textbox_close_92
 L14FC:
     if_var_goto_21         L1514, 2, 2
@@ -483,7 +483,7 @@ L1618:
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    msg_setup_110          1, 0, 1, 0x7B8, 0x7B9, 0x7B8, 0x7B7
+    msg_setup_110          1, 0, 1, 0x7B8, 0x7B9, 0x7B8, 0x7B7    ;= "Yes" | "No" | "Yes" | "Turn on DS Wireless and Wi-Fi communications?"
     if_var_goto_21         L1744, 0, 0
     wait_frames_11         0xF
     op132                  0, 0, -1, 7, 0, 7, 2
@@ -521,7 +521,7 @@ L1804:
     wait_fade_87           1
     op106                  0x1B, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x1B, 0x250, 0x87E
+    say_93                 0x1B, 0x250, 0x87E    ;= "Do you want to know about the Tools Andromon sells?"
     textbox_close_92
     op19                   0, 2
     op19                   1, 2
@@ -531,19 +531,19 @@ L18C0:
     flag_goto_47           L18DC, 0x49D, 1
     op19                   2, 2
 L18DC:
-    msg_setup_110          v0, 0, 4, 0x87F, 0x885, 0x88B, 0x87F
+    msg_setup_110          v0, 0, 4, 0x87F, 0x885, 0x88B, 0x87F    ;= "I want to know about the Tools I've recently received." | "I want to know about higher-level versions of my current Tools." | "I have no questions" | "I want to know about the Tools I've recently received."
     if_var_goto_21         L1A6C, 0, 0
 L190C:
     flag_goto_47           L193C, 0x49D, 0
-    msg_setup_110          v2, 2, 2, 0x880, 0x882, 0x880, 0x880
+    msg_setup_110          v2, 2, 2, 0x880, 0x882, 0x880, 0x880    ;= "Tell me about the Giga Pick" | "Back" | "Tell me about the Giga Pick" | "Tell me about the Giga Pick"
 L193C:
     flag_goto_47           L196C, 0x49D, 1
-    msg_setup_110          v2, 2, 4, 0x880, 0x881, 0x882, 0x880
+    msg_setup_110          v2, 2, 4, 0x880, 0x881, 0x882, 0x880    ;= "Tell me about the Giga Pick" | "Tell me about the Tera Hammer" | "Back" | "Tell me about the Giga Pick"
 L196C:
     if_var_goto_21         L19C8, 2, 0
     draw_68                1, 0, 0x80, 8
     textbox_open_90        0, 7, 0
-    say_93                 0x1B, 0x250, 0x883
+    say_93                 0x1B, 0x250, 0x883    ;= "The Giga Pick uses vibration to destroy the spot you touch, As well as damage the surrounding area. You can use it by holding your touch on a spot for a long time, But its range is quite large, so be careful when using it, okay?"
     textbox_close_92
     draw_68                1, 0, -1, 0
 L19C8:
@@ -554,7 +554,7 @@ L19F0:
     flag_goto_47           L1A4C, 0x49D, 1
     draw_68                1, 0, 0x79, 8
     textbox_open_90        0, 7, 0
-    say_93                 0x1B, 0x250, 0x884
+    say_93                 0x1B, 0x250, 0x884    ;= "The Tera Hammer is a tool that causes heavy damage, Not only to wherever you touch, but also a wide surrounding area. It's especially useful when you have large areas to destroy. It destroys Bugs with a bang in a single hit. But if you use it too much, you'll smash the Plate to pieces..."
     textbox_close_92
     draw_68                1, 0, -1, 0
 L1A4C:
@@ -565,18 +565,18 @@ L1A64:
 L1A6C:
     if_var_goto_21         L1B74, 0, 1
 L1A7C:
-    msg_setup_110          v1, 1, 4, 0x886, 0x887, 0x888, 0x886
+    msg_setup_110          v1, 1, 4, 0x886, 0x887, 0x888, 0x886    ;= "Tell me about Polymer Putty" | "Tell me about the Double Cleaner" | "Back" | "Tell me about Polymer Putty"
     if_var_goto_21         L1AF8, 1, 0
     draw_68                1, 0, 0x7E, 8
     textbox_open_90        0, 7, 0
-    say_93                 0x1B, 0x250, 0x889
+    say_93                 0x1B, 0x250, 0x889    ;= "Polymer Putty is a higher quality version of Putty. It can easily fix a DigiPlate that's covered in damage! This Putty is much easier to remove than the regular Putty, So there's no need to worry about accidently scraping the Plate!"
     textbox_close_92
     draw_68                1, 0, -1, 0
 L1AF8:
     if_var_goto_21         L1B54, 1, 1
     draw_68                1, 0, 0x7D, 8
     textbox_open_90        0, 7, 0
-    say_93                 0x1B, 0x250, 0x88A
+    say_93                 0x1B, 0x250, 0x88A    ;= "The Double Cleaner is a much more powerful Cleaner! Its ability to clean up dirt is much, much stronger! Unlike the regular Cleaner, It can remove even the most stubborn dirty spots with ease!♪"
     textbox_close_92
     draw_68                1, 0, -1, 0
 L1B54:
@@ -631,7 +631,7 @@ L1C8C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1D0C, 0, 0
     op175                  1

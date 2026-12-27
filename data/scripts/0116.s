@@ -41,14 +41,14 @@ L01A8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CC, 0x9A5
+    say_93                 0x12, 0x1CC, 0x9A5    ;= "You're a participant in this tournament, eh? Interesting... I'll give you this piece... If you can beat me!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x39, -1, -1, 0x3A
+    op101                  -1, 0x39, -1, -1, 0x3A    ;= "-" | "Cyberdramon" | "-" | "-" | "Strikedramon"
     op103                  0x26
     op104                  0xD
     op102                  0x10
@@ -70,18 +70,18 @@ L02C0:
     wait_fade_87           0
     op153                  0, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CC, 0x9A6
+    say_93                 0x12, 0x1CC, 0x9A6    ;= "You're strong... Worthy of holding the Proof of Courage. Here's my piece, as promised."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x323, 1
-    say_93                 0, 0, 0x9A7
+    give_item_121          0x323, 1    ;= "Courage Piece B"
+    say_93                 0, 0, 0x9A7    ;= "Obtained a Key Item! Courage Piece B"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CC, 0x9A8
+    say_93                 0x12, 0x1CC, 0x9A8    ;= "Once you've collected all four pieces they'll form the Proof of Courage. Good luck."
     textbox_close_92
     flag_set_45            0x681
     actor_set_pose_114     0x12, 1, 5, 0
@@ -92,7 +92,7 @@ L03B4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CC, 0x9A9
+    say_93                 0x12, 0x1CC, 0x9A9    ;= "Once you've collected all four pieces they'll form the Proof of Courage. Good luck."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -114,14 +114,14 @@ L0470:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x187, 0xB11
+    say_93                 0x13, 0x187, 0xB11    ;= "What's this? You've become a Legendary Tamer?? Heheh... Well, that's fine. You'll be a good match for me!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x8B, -1, 0x8C, -1
+    op101                  -1, 0x8B, -1, 0x8C, -1    ;= "-" | "EXEraser γ" | "-" | "Chaosmon" | "-"
     op103                  0x27
     op104                  0xD
     op102                  0x10
@@ -144,7 +144,7 @@ L0588:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x187, 0xB12
+    say_93                 0x13, 0x187, 0xB12    ;= "I guess I wasn't ready for this... Well, I guess it's fine. I accept my loss, ...And your strength."
     textbox_close_92
     flag_set_45            0x7B7
     actor_set_pose_114     0x13, 1, 5, 0
@@ -155,7 +155,7 @@ L0614:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x187, 0xB13
+    say_93                 0x13, 0x187, 0xB13    ;= "Well, I guess it's fine. I accept my loss, ...And your strength."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -187,7 +187,7 @@ L06E4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0764, 0, 0
     op175                  1

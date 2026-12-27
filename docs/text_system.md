@@ -17,9 +17,10 @@ Edit `text/MESPAK0N.tsv` and run `make`. Each line is `<message id> TAB <text>`:
 | 02 | decimal, 100 per page | Digimon descriptions |
 | 03 | hex, 200 per page | `say` and `msg_setup` in `data/scripts` (`say_93 9, 0x19A, 0xF2` shows message `0xF2`) |
 | 04 | decimal, 50 per page | description ids; Digivolution conditions (id = species id) |
-| 05 | hex, 100 per page | more script and battle messages |
+| 05 | hex, 100 per page | lines spoken by your Digimon: 6 personalities x 151 messages (`op159` in `data/scripts`) |
 
 - `\n` is a line break. A space at the end of a string is written `\u0020`, because many editors strip it.
+- To find where a line is used, search `data/scripts/` for it. `make comments` refreshes that text after your edits.
 - Do not delete or renumber lines; leave the text empty instead.
 - New messages take the next free ids at the end of a file (pack 03: `0x12D1` to `0x1387`), or of a page in pack 01.
 - `data/evolution_requirements.txt` regenerates the description of each species you edit there. A description also

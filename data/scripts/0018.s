@@ -49,7 +49,7 @@ L006C:
     op80                   8, 0
     wait_frames_11         0x3C
     textbox_open_90        0, 2, 0
-    say_93                 8, 0x181, 0x18
+    say_93                 8, 0x181, 0x18    ;= "Whoa?!"
     textbox_close_92
     op81                   8, 0, 0
     sound_play_43          0x6A
@@ -127,7 +127,7 @@ L0518:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0598, 0, 0
     op175                  1

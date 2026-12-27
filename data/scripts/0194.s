@@ -72,7 +72,7 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB6B
+    say_93                 0x12, 0x1BB, 0xB6B    ;= "GranDracmon's late... I'm getting sick of waiting."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         8, -1, 0x66, 0x1000, 0
@@ -87,7 +87,7 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB6C
+    say_93                 0x12, 0x1BB, 0xB6C    ;= "What? What?? You again?! I haven't even done anything yet! Or did you come to steal the Plate I got?!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x2C, -1, 0
@@ -96,7 +96,7 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB6D
+    say_93                 0x12, 0x1BB, 0xB6D    ;= "You came because you were worried about me...?"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x29, -1, 0
@@ -109,7 +109,7 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB6E
+    say_93                 0x12, 0x1BB, 0xB6E    ;= "What? What?? You're one weird guy... You don't need to fuss over me! I can already Digivolve, after all! Once I obtained GranDracmon's Plate... I'll be able to become a powerful Digimon!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     wait_frames_11         0xF
@@ -136,17 +136,17 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x210, 0xB6F
+    say_93                 9, 0x210, 0xB6F    ;= "So you're Dracmon, huh?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB70
+    say_93                 0x12, 0x1BB, 0xB70    ;= "Yeah! Give me the Plate you promised! I've been following your every order so you'd give it to me!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x210, 0xB71
+    say_93                 9, 0x210, 0xB71    ;= "Hm? Order? What are you talking about?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   0x12, 3, 0
@@ -155,12 +155,12 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB72
+    say_93                 0x12, 0x1BB, 0xB72    ;= "This isn't what we promised!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x210, 0xB73
+    say_93                 9, 0x210, 0xB73    ;= "Uhyahaha! I didn't make any promises! Still, you're tiny! Absolutely pitiful! I have an idea. If you can beat me, then I'll give you a Plate! Well, not like that'll ever happen! Uhyahaha!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   0x12, 1, 0
@@ -169,7 +169,7 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB74
+    say_93                 0x12, 0x1BB, 0xB74    ;= "Even though I did the best I could... Urgh...!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     wait_frames_11         0xF
@@ -183,7 +183,7 @@ L01A0:
     actor_set_pose_114     9, 3, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x210, 0xB75
+    say_93                 9, 0x210, 0xB75    ;= "Ah, you gonna cry? Its your fault for being fooled! It was a good time waster, though!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     camera_look_at_74      8, 0, 0, 0x2000, 0
@@ -196,14 +196,14 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x210, 0xB76
+    say_93                 9, 0x210, 0xB76    ;= "Uhyahaha! You're gonna fight me, instead? Fine by me! If you can somehow win, I'll give you a Plate!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x78, -1, -1
+    op101                  -1, -1, 0x78, -1, -1    ;= "-" | "-" | "GranDracmon" | "-" | "-"
     op103                  0x27
     op104                  0x11
     op102                  0x10
@@ -228,7 +228,7 @@ L0BC4:
     flag_set_45            0x767
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x210, 0xB77
+    say_93                 9, 0x210, 0xB77    ;= "Damn it! That was a stupid promise...! Fine, have a Bug Plate."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
@@ -240,7 +240,7 @@ L0BC4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0xB78
+    say_93                 0, 0, 0xB78    ;= "Obtained a Bug Plate! GranDracmon"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -254,7 +254,7 @@ L0BC4:
     actor_set_pose_114     9, 3, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x210, 0xB79
+    say_93                 9, 0x210, 0xB79    ;= "I don't have any Bug Plates, jeez! I haven't done anything bad!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
@@ -268,7 +268,7 @@ L0BC4:
     wait_camera_73         0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0x12, 0x1BB, 0xB7A
+    say_93                 0x12, 0x1BB, 0xB7A    ;= "What? What??"
     textbox_close_92
     actor_set_pose_114     8, 1, 7, 0
     op81                   8, 4, 0
@@ -294,7 +294,7 @@ L0BC4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB7B
+    say_93                 0x12, 0x1BB, 0xB7B    ;= "You defeated GranDracmon??"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -317,7 +317,7 @@ L0BC4:
     wait_frames_11         0x1E
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB7D
+    say_93                 0x12, 0x1BB, 0xB7D    ;= "...I never even asked you to do this for me... But... you're giving this Plate to me...?"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -326,7 +326,7 @@ L0BC4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB7E
+    say_93                 0x12, 0x1BB, 0xB7E    ;= "Yeah! I did it! With this in the Evolution Tree, I'll finally achieve my Mega Form!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0x12, -1, 0x64, 0x2000, 0
@@ -339,7 +339,7 @@ L0BC4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB7F
+    say_93                 0x12, 0x1BB, 0xB7F    ;= "I won't go thanking you, you know! But... you're not such a bad guy. ...Just joking!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0x12, -1, 0x6A, 0x2000, 0
@@ -429,7 +429,7 @@ L156C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L15EC, 0, 0
     op175                  1

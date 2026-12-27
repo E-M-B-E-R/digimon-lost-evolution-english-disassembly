@@ -38,7 +38,7 @@ L0130:
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
     op122                  0x1770
-    say_93                 0, 0, 0x7F1
+    say_93                 0, 0, 0x7F1    ;= "Obtained ^b bits!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -72,7 +72,7 @@ L0248:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L02C8, 0, 0
     op175                  1

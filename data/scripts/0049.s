@@ -53,7 +53,7 @@ L025C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x19A, 0x922
+    say_93                 0x12, 0x19A, 0x922    ;= "You want to know how to use 'Skill's? Oh, that's easy. All you have to do is place a Digimon with the required Skill in your party Then you can clear objects in your way without issue. I recall you saying something about needing to cut down a tree, right? In that case, You'll need to bring a Digimon with the skill 'Tree Cut'. Let's see... Hyokomon and Falcomon can use that skill!"
     textbox_close_92
     flag_set_45            0x5F4
     actor_set_pose_114     0x12, 1, 3, 0
@@ -64,7 +64,7 @@ L02C4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x19A, 0x923
+    say_93                 0x12, 0x19A, 0x923    ;= "Let's see... Hyokomon and Falcomon can use the 'Tree Cut' skill!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -74,7 +74,7 @@ L0324:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x19A, 0x924
+    say_93                 0x12, 0x19A, 0x924    ;= "You did it! You successfully used a 'Skill'! Skills are very important, so be sure to remember them!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -95,14 +95,14 @@ L03D0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0x946
+    say_93                 0x13, 0x197, 0x946    ;= "Jeez, just how long are they gonna make me wait?! This is the worst! What? Patamon's gonna be late? Because they're... eating lunch?! Grrrr! Now I'm angry! You'd better look out!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x30, -1, -1
+    op101                  -1, -1, 0x30, -1, -1    ;= "-" | "-" | "Biyomon" | "-" | "-"
     op103                  0x26
     op104                  0
     op102                  0x10
@@ -125,7 +125,7 @@ L04E8:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0x947
+    say_93                 0x13, 0x197, 0x947    ;= "I'm so sorry! I let my anger take over! Even though Patamon's the cause of my anger... Ah, but I feel much better after letting it all out. Could you go let Patamon know I'll wait for them!"
     textbox_close_92
     flag_set_45            0x61C
     actor_set_pose_114     0x13, 1, 5, 0
@@ -136,7 +136,7 @@ L0574:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0x948
+    say_93                 0x13, 0x197, 0x948    ;= "But only this once! Tell them it won't happen again!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -173,7 +173,7 @@ L05F4:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x73D
+    say_93                 0, 0, 0x73D    ;= "You used the 'Tree Cut' skill!"
     textbox_close_92
     actor_set_frame_79     0x14, 1, -1, 0
     sound_play_43          0x7D
@@ -195,7 +195,7 @@ L05F4:
 L0848:
     if_var_goto_21         L08B0, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x73C
+    say_93                 0, 0, 0x73C    ;= "You do not have a Digimon with the skill 'Tree Cut' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -236,7 +236,7 @@ L0950:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L09D0, 0, 0
     op175                  1

@@ -89,29 +89,29 @@ L0264:
     op71                   0xB, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 1, 0
-    say_93                 0xB, 0x185, 0x11C
+    say_93                 0xB, 0x185, 0x11C    ;= "Hey, Dos, what are we gonna do? Is it gonna be usable?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xC, 4, 3, 0
-    say_93                 0xC, 0x186, 0x11D
+    say_93                 0xC, 0x186, 0x11D    ;= "Whether its usable or not isn't the issue here. It's more about exactly how much time it's going to take to repair it. It'll be bad if we take too long. Word'll get out that we travelled to the Real World."
     textbox_close_92
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 7, 0
-    say_93                 0xD, 0x187, 0x11E
+    say_93                 0xD, 0x187, 0x11E    ;= "At this point, does it really matter if we're found out? More importantly, I'm beat, and it looks like someone's coming..."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 7, 0
     camera_set_72          0x160, 0x1E, 0x2000, 0
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x11F
+    say_93                 0xA, 0x182, 0x11F    ;= "Hm? No way... those guys, could they be..?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x181, 0x120
+    say_93                 9, 0x181, 0x120    ;= "Oh, how lucky! Talk about two birds with one stone! To think we'd find both the ship AND the aliens in the same place!"
     textbox_close_92
     actor_set_pose_114     9, 1, 1, 0
     op81                   0xB, 0, 0
@@ -126,22 +126,22 @@ L0264:
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, 5, 0
-    say_93                 0xC, 0x186, 0x121
+    say_93                 0xC, 0x186, 0x121    ;= "You guys again...?!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x181, 0x122
+    say_93                 9, 0x181, 0x122    ;= "Save your breath and give it up, you evildoers! Now confess! Where did you take those two?!"
     textbox_close_92
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, 5, 0
-    say_93                 0xC, 0x186, 0x123
+    say_93                 0xC, 0x186, 0x123    ;= "What's with that self-important attitude of yours? It's because of you guys that we ended up in this situation! If you're gonna continue bothering us, you're in for a world of hurt!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x124
+    say_93                 0xA, 0x182, 0x124    ;= "... Huh? Have you forgotten that we already beat you guys once before?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     op81                   0xB, 3, 0
@@ -149,31 +149,31 @@ L0264:
     op82                   0xB, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 5, 0
-    say_93                 0xB, 0x185, 0x125
+    say_93                 0xB, 0x185, 0x125    ;= "That's just because we let our guard down before! This time we won't be holding back. You're in for it this time!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 5, 0
     actor_set_pose_114     0xD, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 7, 0
-    say_93                 0xD, 0x187, 0x126
+    say_93                 0xD, 0x187, 0x126    ;= "Wait, Uno... Just calm down for a moment. These guys aren't our priority. We need to focus on the DigiShip and..."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 7, 0
     actor_set_pose_114     0xB, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x185, 0x127
+    say_93                 0xB, 0x185, 0x127    ;= "Shut it, Tres! This isn't about reasoning, it's about strength and a fiery spirit! To deliberately rush into battle, that's what it is to be a Bandit!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 3, 0
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, 3, 0
-    say_93                 0xC, 0x186, 0x128
+    say_93                 0xC, 0x186, 0x128    ;= "Now, now... I haven't heard anything like that before. I'm kind of busy at the moment, you'll be fine alone, right?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, 3, 0
     actor_set_pose_114     0xB, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 7, 0
-    say_93                 0xB, 0x185, 0x129
+    say_93                 0xB, 0x185, 0x129    ;= "Hmph, fine then! Dos! Tres! If you're gonna be like that, then I'll just have to make it an order!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, 7, 0
     op81                   0xC, 2, 0
@@ -187,13 +187,13 @@ L0264:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, 5, 0
-    say_93                 0xC, 0x186, 0x12A
+    say_93                 0xC, 0x186, 0x12A    ;= "You could have just asked us for our assistance, you know."
     textbox_close_92
     actor_set_pose_114     0xC, 1, 5, 0
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x12B
+    say_93                 0xA, 0x182, 0x12B    ;= "Hey, ^P... Doesn't that old guy... kind of resemble Hiroyuki in a way?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -204,7 +204,7 @@ L0264:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 9, 8, 0xA, -1
+    op101                  -1, 9, 8, 0xA, -1    ;= "-" | "BomberNanimon" | "Numemon" | "Devidramon" | "-"
     op103                  0x27
     op104                  0x12
     op102                  0x10
@@ -227,7 +227,7 @@ L0C50:
     wait_frames_11         0x1E
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x12C
+    say_93                 0xA, 0x182, 0x12C    ;= "Looks like we won the fight once again! Now tell us where you're hiding Takuto and Yui!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     op81                   0xB, 6, 0
@@ -239,7 +239,7 @@ L0C50:
     op82                   0xD, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x12D
+    say_93                 0xA, 0x182, 0x12D    ;= "...Huh? What's with that lack of reaction? Come now... don't you remember? Those two kids who were on that weird ship of yours..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     op81                   0xC, 0, 0
@@ -247,24 +247,24 @@ L0C50:
     op82                   0xC, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, 5, 0
-    say_93                 0xC, 0x186, 0x12E
+    say_93                 0xC, 0x186, 0x12E    ;= "... So you stowed away on our ship after all. Then it must have been you kids who hit the emergency eject button!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, 5, 0
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x12F
+    say_93                 0xA, 0x182, 0x12F    ;= "Well now... that was all Hiroyuki's fault, let's be honest here."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x181, 0x130
+    say_93                 9, 0x181, 0x130    ;= "Ah... Uhhh... Sorry about that. Let's continue that conversation some other time, alright...? More importantly, where are the two kids we're looking for?"
     textbox_close_92
     actor_set_pose_114     9, 1, 1, 0
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x131
+    say_93                 0xD, 0x187, 0x131    ;= "...What makes you think we know where they are? It's all your fault we're in this situation in the first place."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     op81                   8, 0, 0
@@ -276,62 +276,62 @@ L0C50:
     op82                   0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x132
+    say_93                 0xD, 0x187, 0x132    ;= "...But if those two are still on the DigiShip right now... Then they should be headed for South Bridge. They'll probably end up being caught by the Selectors, I bet."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x181, 0x135
+    say_93                 9, 0x181, 0x135    ;= "Selectors...?"
     textbox_close_92
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x136
+    say_93                 0xD, 0x187, 0x136    ;= "They're beings that are creating a new Digital World. They're in charge of specially selecting Digimon and Tamers. ... And they delete all that they deem unnecessary for this world."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x181, 0x137
+    say_93                 9, 0x181, 0x137    ;= "Then if we want to save Yui and Takuto... We'll just have to defeat these Selector guys!"
     textbox_close_92
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x138
+    say_93                 0xD, 0x187, 0x138    ;= "The Digital World is already ruled over by the Selectors. South Bridge has been completely taken over by them. I highly doubt you guys could escape, let alone defeat them. Soon, the Defrag will begin, and then everything will be over."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x139
+    say_93                 0xA, 0x182, 0x139    ;= "Defrag? What's that mean?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x13A
+    say_93                 0xD, 0x187, 0x13A    ;= "Its when all the unneeded stuff in the Digital World is thrown out. It means the Digital World will return to its original state. The old Digital World will be split up and destroyed, And a new Digital World will be built from it. That's a Defrag."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x181, 0x13B
+    say_93                 9, 0x181, 0x13B    ;= "Are you serious...?"
     textbox_close_92
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x13C
+    say_93                 0xD, 0x187, 0x13C    ;= "...who knows? At the very least, it's what the Selectors are intending to do."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x13D
+    say_93                 0xA, 0x182, 0x13D    ;= "You seem to know an awful lot about the situation..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x13E
+    say_93                 0xD, 0x187, 0x13E    ;= "Well of course. We're one of the strategic teams working with the Selectors..."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x13F
+    say_93                 0xA, 0x182, 0x13F    ;= "What?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     op81                   8, 0, 0
@@ -396,7 +396,7 @@ L0C50:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 5, 0
-    say_93                 0xB, 0x185, 0x140
+    say_93                 0xB, 0x185, 0x140    ;= "...It's begun."
     textbox_close_92
     actor_set_pose_114     0xB, 1, 5, 0
     actor_set_frame_79     0xC, 0x28, -1, 0
@@ -410,29 +410,29 @@ L0C50:
     actor_set_pose_114     0xD, 1, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, 3, 0
-    say_93                 0xC, 0x186, 0x141
+    say_93                 0xC, 0x186, 0x141    ;= "The newbie Selectors have arrived nearby, it appears. They must be over there if the Defrag has already begun."
     textbox_close_92
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 7, 0
-    say_93                 0xD, 0x187, 0x142
+    say_93                 0xD, 0x187, 0x142    ;= "Looks like we won't need to worry about repairing this DigiShip. Let's just hitch a ride on their theirs!"
     textbox_close_92
     actor_set_pose_114     0xD, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x143
+    say_93                 0xA, 0x182, 0x143    ;= "Hey, wait! Where exactly in South Bridge could those two be?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     actor_set_pose_114     0xC, 1, 5, 0
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 5, 0
-    say_93                 0xD, 0x187, 0x144
+    say_93                 0xD, 0x187, 0x144    ;= "We don't know, and even if we did, there's nothing that can be done. All we know is it's a place people don't tend to return from."
     textbox_close_92
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 1, 0
-    say_93                 9, 0x181, 0x145
+    say_93                 9, 0x181, 0x145    ;= "What...?!"
     textbox_close_92
     actor_set_pose_114     9, 1, 1, 0
     op81                   0xB, 1, 0
@@ -441,19 +441,19 @@ L0C50:
     actor_set_pose_114     0xD, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 7, 0
-    say_93                 0xD, 0x187, 0x146
+    say_93                 0xD, 0x187, 0x146    ;= "What are you doing, Uno? Aren't you coming?"
     textbox_close_92
     actor_set_pose_114     0xD, 1, 7, 0
     actor_set_pose_114     0xB, 1, 3, 0
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x185, 0x147
+    say_93                 0xB, 0x185, 0x147    ;= "What were you thinking, Tres? You've said too much. These guys know too much about us, now. We can't just let them go free."
     textbox_close_92
     actor_set_pose_114     0xB, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, 7, 0
-    say_93                 0xD, 0x187, 0x148
+    say_93                 0xD, 0x187, 0x148    ;= "Leave it be, Uno. They can't do anything, anyway. There's no way these guys could ever defeat the Selectors... It's not like you can defeat these kids either, now can you?"
     textbox_close_92
     actor_set_pose_114     0xD, 1, 7, 0
     op81                   0xB, 3, 0
@@ -461,7 +461,7 @@ L0C50:
     op82                   0xB, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, 3, 0
-    say_93                 0xC, 0x186, 0x149
+    say_93                 0xC, 0x186, 0x149    ;= "L... Let's just go see how the situation is over there! Hurry up, you two!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, 3, 0
     actor_set_pose_114     0xB, 1, 3, 0
@@ -496,12 +496,12 @@ L0C50:
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, 3, 0
-    say_93                 9, 0x181, 0x150
+    say_93                 9, 0x181, 0x150    ;= "A place no one returns from... What do they mean by that? And what they said about ridding the Digital World of unneeded stuff. What exactly are they planning?"
     textbox_close_92
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x151
+    say_93                 0xA, 0x182, 0x151    ;= "I don't know, but... I'm getting an awful feeling about it. They gave us so much information so suddenly like that. The reason behind the Defrag... Beings called Selectors..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     op81                   8, 1, 0
@@ -514,7 +514,7 @@ L0C50:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x152
+    say_93                 0xA, 0x182, 0x152    ;= "Anyway, we've found the DigiShip, we'd better contact the DigiBase."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     actor_set_frame_79     8, 0x29, -1, 0
@@ -528,7 +528,7 @@ L0C50:
     sound_wait_44          0x6E
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x195, 0x153
+    say_93                 0, 0x195, 0x153    ;= "...Oh, ^P, I'm glad... it connected! Right now a virus has... entered the DigiBase... The situation's gone downhill..."
     textbox_close_92
     op81                   8, 0, 0
     op81                   9, 0, 0
@@ -542,7 +542,7 @@ L0C50:
     wait_actor_idle_78     9, 0
     wait_actor_idle_78     0xA, 0
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x195, 0x154
+    say_93                 0, 0x195, 0x154    ;= "... ^P please... return here as quickly as you can... ... ...I've got... ... ... a.. ... bad... ... ... feeli... ... ... ... ... ..."
     textbox_close_92
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
@@ -574,18 +574,18 @@ L1FC0:
     wait_fade_87           3
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x175
+    say_93                 0xA, 0x181, 0x175    ;= "Connection was lost so suddenly. I wonder what happened? C-could it be... Everyone's already been..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x176
+    say_93                 9, 0x182, 0x176    ;= "Don't say that! There's no way something like that can happen!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x177
+    say_93                 9, 0x182, 0x177    ;= "A... anyway... We'd better hurry and return to the DigiBase. Enter the location of the DigiShip into your Digivice!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 4, 0
@@ -596,8 +596,8 @@ L1FC0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x360, 1
-    say_93                 0, 0, 0x178
+    give_item_121          0x360, 1    ;= "Crash Site Address"
+    say_93                 0, 0, 0x178    ;= "Obtained Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -605,7 +605,7 @@ L1FC0:
     actor_set_pose_114     8, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x179
+    say_93                 9, 0x182, 0x179    ;= "I'm starting to get a bad feeling... Let's hurry back right away!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x64, 0x1000, 0
@@ -656,12 +656,12 @@ L23A4:
     actor_set_pose_114     8, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x707
+    say_93                 9, 0x182, 0x707    ;= "Hang in there, ^P. Are you okay?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x708
+    say_93                 0xA, 0x181, 0x708    ;= "We have nothing to worry about, ^P. We know you can do it!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         9, -1, 0x64, 0x1000, 0
@@ -732,8 +732,8 @@ L29DC:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xD, 3
-    say_93                 0, 0, 0x7E8
+    give_item_121          0xD, 3    ;= "Paralysis Heal"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -767,7 +767,7 @@ L2AF8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L2B78, 0, 0
     op175                  1

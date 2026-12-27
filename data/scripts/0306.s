@@ -20,7 +20,7 @@ L0020:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7F, 0x4000
+    op159                  1, 8, 0x7F, 0x4000    ;= "Hmm? What's this?"
     op91                   0
     actor_move_rel_76      8, 3, 6, 3, 0x800, 1
     wait_actor_idle_78     8, 1
@@ -34,7 +34,7 @@ L0020:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x84, 0x4000
+    op159                  1, 8, 0x84, 0x4000    ;= "Yay! I found 1000 Bit! 1000!! I need to give this to ^P right away! They're gonna be so happy!"
     op91                   0
     wait_frames_11         0x5A
     textbox_close_92

@@ -91,7 +91,7 @@ L02AC:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x239, 0xB84
+    say_93                 0x12, 0x239, 0xB84    ;= "Hehe... hehehe...!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     wait_frames_11         0xF
@@ -112,14 +112,14 @@ L02AC:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x238, 0xB85
+    say_93                 9, 0x238, 0xB85    ;= "Let's play!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x7B, -1, 0x7C, -1
+    op101                  -1, 0x7B, -1, 0x7C, -1    ;= "-" | "Cherubimon(G)" | "-" | "Cherubimon(E)" | "-"
     op103                  0x27
     op104                  5
     op102                  0x10
@@ -151,12 +151,12 @@ L075C:
     flag_set_45            0x772
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x239, 0xB86
+    say_93                 0x12, 0x239, 0xB86    ;= "Ouch..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x238, 0xB87
+    say_93                 9, 0x238, 0xB87    ;= "I lost..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_pose_114     0x12, 3, 3, 0
@@ -174,12 +174,12 @@ L075C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x239, 0xB88
+    say_93                 0x12, 0x239, 0xB88    ;= "How boring..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x238, 0xB89
+    say_93                 9, 0x238, 0xB89    ;= "Hmmm... So boring..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         0x12, -1, 0x68, 0x1000, 0
@@ -191,12 +191,12 @@ L075C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x239, 0xB8A
+    say_93                 0x12, 0x239, 0xB8A    ;= "I'm going home... Say 'Hi' to Lilithmon for me."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x238, 0xB8B
+    say_93                 9, 0x238, 0xB8B    ;= "Hehehe... Say 'Hi' to Lilithmon for me..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
@@ -244,8 +244,8 @@ L0CF4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x347, 1
-    say_93                 0, 0, 0xAF2
+    give_item_121          0x347, 1    ;= "Bath Salt"
+    say_93                 0, 0, 0xAF2    ;= "Obtained a Key Item! Bath Salts"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -266,8 +266,8 @@ L0DA4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x11, 1
-    say_93                 0, 0, 0xAF3
+    give_item_121          0x11, 1    ;= "Revive"
+    say_93                 0, 0, 0xAF3    ;= "Obtained a consumable item! Revive"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -288,8 +288,8 @@ L0E54:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x11, 1
-    say_93                 0, 0, 0xAF4
+    give_item_121          0x11, 1    ;= "Revive"
+    say_93                 0, 0, 0xAF4    ;= "Obtained a consumable item! Revive"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -313,7 +313,7 @@ L0F08:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x135, -1, 0x133, -1, 0x134
+    op101                  0x135, -1, 0x133, -1, 0x134    ;= "Karatenmon" | "-" | "Alphamon" | "-" | "Anubismon"
     op103                  0x27
     op104                  5
     op102                  0x10
@@ -337,8 +337,8 @@ L1004:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x113, 1
-    say_93                 0, 0, 0x7ED
+    give_item_121          0x113, 1    ;= "Weapons Sanctuary"
+    say_93                 0, 0, 0x7ED    ;= "Obtained Farm Goods! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -361,7 +361,7 @@ L10C8:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x137, 0x136, 0x138, -1
+    op101                  -1, 0x137, 0x136, 0x138, -1    ;= "-" | "Ebonwumon" | "Seraphimon" | "Baihumon" | "-"
     op103                  0x27
     op104                  5
     op102                  0x10
@@ -385,8 +385,8 @@ L11C4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x88, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x88, 1    ;= "Muspelheimr"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -412,7 +412,7 @@ L1298:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1318, 0, 0
     op175                  1

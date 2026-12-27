@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xABE, 0
+    op159                  0, v0, 0xABE, 0    ;= "^P... We've got trouble... It seems Dracmon's been stealing Items and Bits... It looks like he's being instructed by someone behind the scenes... Could you go check on him over at Graphics Board Central?"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xABF, 0
+    op159                  0, v0, 0xABF, 0    ;= "This isn't good... I'm worried about Dracmon... Someone saw him over on Graphics Board Central, Please go and see what's going on, ^P."
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L028C
@@ -25,13 +25,13 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAC0, 0
+    op159                  0, v0, 0xAC0, 0    ;= "Welcome back, ^P! Dracmon was here earlier, and he dropped off a Blug Plate! He wants the Plate inserted into the Tree once it's repaired. He could have asked you himself, be he's just not that direct, is he? Here's a reward from the both of us. Thank you very much, ^P."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
-    give_item_121          0x2AE, 1
-    say_93                 0, 0, 0xAC1
+    give_item_121          0x2AE, 1    ;= "GranDracmon"
+    say_93                 0, 0, 0xAC1    ;= "Obtained a Bug Plate! GranDracmon"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -49,7 +49,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAC2, 0
+    op159                  0, v0, 0xAC2, 0    ;= "It seems Dracmon is happy that you care about him, ^P. Please continue to support him."
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L028C:

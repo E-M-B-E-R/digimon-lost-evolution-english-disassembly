@@ -40,7 +40,7 @@ L0074:
     op82                   9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 3, 0
-    say_93                 9, 0x181, 0
+    say_93                 9, 0x181, 0    ;= "Oh, ^P! Perfect timing! Did you see that? You totally saw it, right? Right?? Something happened... A 'ka-boom!' from beyond that hill!"
     textbox_close_92
     actor_set_pose_114     9, 1, 3, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -48,18 +48,18 @@ L0074:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x181, 1
+    say_93                 9, 0x181, 1    ;= "See, I told you I wasn't lying, Takuto!"
     textbox_close_92
     actor_set_pose_114     9, 1, 5, 0
     actor_set_pose_114     0xA, 1, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 3, 0
-    say_93                 0xA, 0x184, 2
+    say_93                 0xA, 0x184, 2    ;= "Well, knowing you Hiroyuki, of course I wouldn't believe it! But since ^P saw it too... I guess it must be true... But... Couldn't it just have been fragments from the fireworks?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x181, 3
+    say_93                 9, 0x181, 3    ;= "Like I said, it's not! Come on, you gotta believe me, Takuto! Fireworks normally start with a boom! And end with a bang! What I saw was rounder, longer, and ended with a whoosh!"
     textbox_close_92
     actor_set_pose_114     9, 1, 7, 0
     wait_frames_11         0xF
@@ -68,9 +68,9 @@ L0074:
     op83                   9, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 3, 0
-    say_93                 0xA, 0x184, 4
+    say_93                 0xA, 0x184, 4    ;= "I didn't understand a single word of what you just said... You and your wild imagination, Hiroyuki..."
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x184, 5
+    say_93                 0xA, 0x184, 5    ;= "...Wait, he's gone?! H-hey, wait a minute! Hiroyuki!"
     textbox_close_92
     actor_place_77         0xA, -1, 0x69, 0x2000, 0
     wait_actor_idle_78     0xA, 0
@@ -199,7 +199,7 @@ L09E8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0A68, 0, 0
     op175                  1

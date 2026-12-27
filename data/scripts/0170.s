@@ -75,14 +75,14 @@ L026C:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x230, 0x491
+    say_93                 9, 0x230, 0x491    ;= "Stop right there! The Champion has not given me permission to let you pass. Anyone who tries to force their way through will be eliminated. Unfortunately for you, you've really ticked me off... So I won't be holding back!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  0x14B, -1, 0x14D, 0x14C, -1
+    op101                  0x14B, -1, 0x14D, 0x14C, -1    ;= "Argomon UT" | "-" | "Dragomon" | "Wendigomon" | "-"
     op103                  0x26
     op104                  0x1A
     op102                  0x10
@@ -106,7 +106,7 @@ L0500:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x230, 0x492
+    say_93                 9, 0x230, 0x492    ;= "It seems BanchoLeomon came here to try and open his partner's eyes. And Ace has given BanchoLeomon permission to pass through. If BanchoLeomon's able to help Ace, we have no reason to stay. Because my partner and I have been here protecting Ace, Waiting for the right person to arrive and awaken him."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -174,14 +174,14 @@ L06EC:
     flag_goto_47           L0920, 0x97, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17D, 0x494
+    say_93                 0xB, 0x17D, 0x494    ;= "Ace, I came all the way here from Tamer Town worried about you... But why on earth would you turn into a shut-in like this? I thought you were fighting to help save this world?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     branch5_5              L096C
 L0920:
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17C, 0x493
+    say_93                 0xB, 0x17C, 0x493    ;= "Ace, I came all the way here from Tamer Town worried about you... But why on earth would you turn into a shut-in like this? I thought you were fighting to help save this world?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L096C:
@@ -191,12 +191,12 @@ L096C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x495
+    say_93                 0xA, 0x216, 0x495    ;= "It's been a very long time since we parted ways... But you must have fought your way here, right? I can't figure out whether you're motivated or a coward..."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x496
+    say_93                 9, 0x18C, 0x496    ;= "I did have determination. Determination that I could stop the fighing if I became Local Champion."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 6, 0
@@ -208,20 +208,20 @@ L096C:
     flag_goto_47           L0ADC, 0x97, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17D, 0x498
+    say_93                 0xB, 0x17D, 0x498    ;= "But why do you feel the need to stop the fighting? By doing that, you're just surpressing everyones potential. The Tamers here... they're all Tamers who have fought through East and South Cities, and who will only continue to grow."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     branch5_5              L0B28
 L0ADC:
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17C, 0x497
+    say_93                 0xB, 0x17C, 0x497    ;= "Why do you need to stop the fighting? By doing that, you're just squashing everyones potential. The Tamers here... they're all Tamers who have fought through East and South Cities, and who will only continue to grow."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L0B28:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x499
+    say_93                 9, 0x18C, 0x499    ;= "Not a single Tamer comes out of a fight with the Selectors unscathed. If no one is able to defeat the Local Champion, defeat me... Then no one can continue to the next city. That means no more fighting among ourselves, nor against the Selectors... ...in other words, nobody has to get hurt anymore."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 3, 0
@@ -230,23 +230,23 @@ L0B28:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x49A
+    say_93                 0xA, 0x216, 0x49A    ;= "That's just your own cowardice talking! Don't you dare go thinking everyone agrees with what you're doing!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x49B
+    say_93                 9, 0x18C, 0x49B    ;= "As if I care! Just leave me alone! I'm sick of it! Sick of losing people I care about!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 3, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x49C
+    say_93                 0xA, 0x216, 0x49C    ;= "Words aren't gonna cut it here! ^P, summon your Digimon! We're gonna teach this guy a lesson and open his eyes to reality! And if he refuses to wake up... Then we'll just have to put him into an eternal sleep!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x49D
+    say_93                 9, 0x18C, 0x49D    ;= "It's too bad about that, BanchoLeomon. I no longer have a Digivice, nor any Digimon partners."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 3, 1, 0
@@ -262,7 +262,7 @@ L0B28:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x49E
+    say_93                 0xA, 0x216, 0x49E    ;= "Yeah, that is too bad, Ace, since it seems you're getting forgetful. I've got your Digivice right here... And your own Digimon is right in front of your eyes! Are you blind?!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   9, 0, 0
@@ -272,7 +272,7 @@ L0B28:
     actor_set_pose_114     0xA, 3, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x49F
+    say_93                 0xA, 0x216, 0x49F    ;= "Now come, ^P! Fight me... ...no, fight US!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 0, 0
@@ -282,7 +282,7 @@ L0B28:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x14F, 0x14E, -1, 0x150
+    op101                  -1, 0x14F, 0x14E, -1, 0x150    ;= "-" | "Valkyrimon" | "BanchoLeomon" | "-" | "Justimon"
     op103                  0x27
     op104                  0x1A
     op102                  0x10
@@ -308,22 +308,22 @@ L0F28:
     actor_set_pose_114     0xA, 3, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x4A0
+    say_93                 9, 0x18C, 0x4A0    ;= "What on earth are you doing, BanchoLeomon?! A battle like this is pointless! Don't you see?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x4A1
+    say_93                 0xA, 0x216, 0x4A1    ;= "So you finally get it. You're right, there IS no meaning. We don't NEED a reason. We Digimon fight because we want to. We can't live without it. Don't you feel the same way...?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x4A2
+    say_93                 9, 0x18C, 0x4A2    ;= "It doesn't MATTER how I feel about it! If you continue like this, you'll have to fight the Selectors, you know?! There's no way you can beat them with such pathetic tactics! If you're too weak, they'll crush you in an instant!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x4A3
+    say_93                 0xA, 0x216, 0x4A3    ;= "If you don't want to lose anyone, you need to get stronger, right?! Whether its you or me or anyone else... Don't go taking the easy way out and blaming the weak! This isn't about anyone else here, only you! You need to decide NOW, Ace! Will you join me against the Selectors again, or get left behind with that dumb look on your face?! If you choose the latter, I've got a replacement lined up right here!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     9, 1, 5, 0
@@ -336,14 +336,14 @@ L0F28:
     flag_goto_47           L11B8, 0x97, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17D, 0x4A5
+    say_93                 0xB, 0x17D, 0x4A5    ;= "Ahaha, so that's how it is... Then you can count on me♪ What will you do, Ace? I can take your place if you're scared?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     branch5_5              L1204
 L11B8:
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17C, 0x4A4
+    say_93                 0xB, 0x17C, 0x4A4    ;= "Ahaha, guess it can't be helped... If it comes to that, I'll do it. What will you do, Ace? If you're scared, I can take your place."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L1204:
@@ -353,13 +353,13 @@ L1204:
     wait_frames_11         0x3C
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x4A6
+    say_93                 9, 0x18C, 0x4A6    ;= "...Okay, okay. I'll do it. I'll go wherever, do whatever. Whether it's against the Selectors or anyone else, as long as BanchoLeomon is with me..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 3, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x4A7
+    say_93                 0xA, 0x216, 0x4A7    ;= "That's right, there's nothing to worry about. But don't forget... It's not me being by your side, it's us working TOGETHER!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     9, 1, 3, 0
@@ -369,14 +369,14 @@ L1204:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x4A8
+    say_93                 9, 0x18C, 0x4A8    ;= "Yeah... I remember now... We were always like that, right? Always a team... together."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 5, 0
     actor_set_pose_114     0xA, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x4A9
+    say_93                 0xA, 0x216, 0x4A9    ;= "Farewell, ^P. You're heading out too, right? If all goes well, the next place we'll meet is the Colosseum."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -385,20 +385,20 @@ L1204:
     flag_goto_47           L1474, 0x97, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17D, 0x4AB
+    say_93                 0xB, 0x17D, 0x4AB    ;= "Good luck, Ace! I'll wait for you at the Colosseum, too! But... I'll probably be waiting in the audience, this time."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     branch5_5              L14C0
 L1474:
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17C, 0x4AA
+    say_93                 0xB, 0x17C, 0x4AA    ;= "Good luck, Ace. I'll be waiting for you at the Colosseum too. Though... probably as part of the audience this time."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L14C0:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x4AC
+    say_93                 9, 0x18C, 0x4AC    ;= "I'll work hard and become as strong as I can. ^P, you really helped me out today. I owe you one. Here, take the key to the next city."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 4, 0
@@ -409,8 +409,8 @@ L14C0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3A1, 1
-    say_93                 0, 0, 0x4AD
+    give_item_121          0x3A1, 1    ;= "North City Address"
+    say_93                 0, 0, 0x4AD    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -419,12 +419,12 @@ L14C0:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x18C, 0x4AE
+    say_93                 9, 0x18C, 0x4AE    ;= "Later, ^P! See you at the Colosseum."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x216, 0x4AF
+    say_93                 0xA, 0x216, 0x4AF    ;= "Don't you dare go losing to any small fry along the way, you hear?!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_place_77         0xA, -1, 0x69, 0x1000, 0
@@ -450,14 +450,14 @@ L14C0:
     flag_goto_47           L1840, 0x97, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17D, 0x4B1
+    say_93                 0xB, 0x17D, 0x4B1    ;= "See you later, ^P. Thank you for your help."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     branch5_5              L188C
 L1840:
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x17C, 0x4B0
+    say_93                 0xB, 0x17C, 0x4B0    ;= "See ya, ^P. Thanks for everything."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L188C:
@@ -506,7 +506,7 @@ L1A58:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1AD8, 0, 0
     op175                  1

@@ -2,6 +2,8 @@ ROM     ?= Digimon Story - Lost Evolution Patched.nds
 PY      ?= .venv/bin/python
 OUT     := build/rebuilt.nds
 
+# The sources are UTF-8 on every system
+export PYTHONUTF8 := 1
 
 # Made from the ROM once, on first use
 MANIFEST := extracted/manifest.json
@@ -9,7 +11,7 @@ FLAT     := extracted/ghidra/arm9_02000000.bin
 PAKS     := extracted/pak/.done
 
 .DEFAULT_GOAL := build
-.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export
+.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments
 all: build
 
 setup:
@@ -67,6 +69,10 @@ rom: | $(MANIFEST)
 
 check: rom
 	@echo "$$(cat rom.sha1)  $(OUT)" | sha1sum -c -
+
+# Refresh the ;= "..." comments (dialogue, names) in data/scripts after editing text/ or data/
+comments: | $(FLAT)
+	@$(PY) tools/script_comments.py
 
 # Re-export every data/*.txt table from the extracted ROM into build/export/ (data/ is left untouched;
 # `diff -r build/export data` shows your edits),

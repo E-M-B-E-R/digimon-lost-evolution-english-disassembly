@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x60, 0x4000
+    op159                  1, 8, 0x60, 0x4000    ;= "This is a Small Birdhouse, right? Looks interesting. I think I'll take a closer look!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x20, 0, 0x1333, 1
@@ -235,7 +235,7 @@ L0F80:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x61, 0x4000
+    op159                  1, 8, 0x61, 0x4000    ;= "For a while there, I felt like I'd become a bird myself! My EXP went up a little."
     op91                   0
 L1078:
     flag_goto_47           L1168, 0x7B, 1
@@ -250,7 +250,7 @@ L1078:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x61, 0x4000
+    op159                  1, 8, 0x61, 0x4000    ;= "For a while there, I felt like I'd become a bird myself! My EXP went up a little."
     op91                   0
 L1168:
     flag_goto_47           L1250, 0x7C, 1
@@ -264,7 +264,7 @@ L1168:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x62, 0x4000
+    op159                  1, 8, 0x62, 0x4000    ;= "Hrmmm... It wasn't that interesting. I'm disappointed."
     op91                   0
 L1250:
     wait_frames_11         0x5A

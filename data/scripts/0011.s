@@ -130,7 +130,7 @@ L0754:
     wait_camera_73         0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A6, 0x197
+    say_93                 9, 0x1A6, 0x197    ;= "T-t-this is terrible! How could something like this happen?!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x64, 0x2000, 0
@@ -138,7 +138,7 @@ L0754:
     actor_set_pose_114     9, 3, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A6, 0x198
+    say_93                 9, 0x1A6, 0x198    ;= "Ahh... The DigiPlates have all disappeared..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x66, 0x2000, 0
@@ -146,7 +146,7 @@ L0754:
     actor_set_pose_114     9, 3, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A6, 0x199
+    say_93                 9, 0x1A6, 0x199    ;= "On top of that, the Evolution Tree has completely stopped working!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x65, 0x2000, 0
@@ -154,7 +154,7 @@ L0754:
     actor_set_pose_114     9, 3, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1A6, 0x19A
+    say_93                 9, 0x1A6, 0x19A    ;= "Even if I try to activate it through the console, nothing happens! I'll have to try and repair it through the DigiLab!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x67, 0x2000, 0
@@ -205,18 +205,18 @@ L0C54:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1B4, 0x905
+    say_93                 0x18, 0x1B4, 0x905    ;= "Are you ^P? Well, you see, I lost some very valuable goods... Have you heard about 'Farm Goods'? They're important item used to train Digimon in the Farm. But I must have dropped them somewhere in Chip Forest. I'll make it worth your while if you can go find them for me. So could you go take a look? That's right! I'd better give you the address of the Chip Forest's DigiPort!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3A2, 1
-    say_93                 0, 0, 0x906
+    give_item_121          0x3A2, 1    ;= "Chip Forest Address"
+    say_93                 0, 0, 0x906    ;= "Obtained a Key Item! Chip Forest Address"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1B4, 0x907
+    say_93                 0x18, 0x1B4, 0x907    ;= "With that, you can now fly there using the DigiShip."
     textbox_close_92
     flag_set_45            0x5DF
     op118                  2
@@ -228,7 +228,7 @@ L0D40:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1B4, 0x908
+    say_93                 0x18, 0x1B4, 0x908    ;= "I lost the 'Farm Goods' somewhere in Chip Forest."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -238,7 +238,7 @@ L0DA0:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1B4, 0x909
+    say_93                 0x18, 0x1B4, 0x909    ;= "Are you ^P? Well, you see, I lost some very valuable goods... Have you heard about 'Farm Goods'? They're important items used to train Digimon in the Farm. But I must have dropped them somewhere in Chip Forest. I'll make it worth your while if you can go find them for me. So could you go take a look?"
     textbox_close_92
     flag_set_45            0x5DF
     actor_set_pose_114     0x18, 1, 5, 0
@@ -249,9 +249,9 @@ L0E08:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1B4, 0x90A
+    say_93                 0x18, 0x1B4, 0x90A    ;= "Thank you! With these, I can train and become stronger! Here, take these 'Farm Goods' as a reward! ...Don't tell me you don't know how to set them up?? You gotta at least know that much if you wanna be a Tamer! Then I'd better teach you! First, while in the DigiFarm, select 'Manage Goods', From there, just choose which goods you'd like to set! By undergoing 'training' while using those goods... Your Digimon will gradually become much stronger! Got that? Then good luck!"
     textbox_close_92
-    give_item_121          0x318, -1
+    give_item_121          0x318, -1    ;= "Tanemon's Goods"
     flag_set_45            0x5E1
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -273,7 +273,7 @@ L0EE4:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1B4, 0x90C
+    say_93                 0x18, 0x1B4, 0x90C    ;= "Uhmm... Okay, to set your Farm Goods... First, while in the DigiFarm, select 'Manage Goods', From there, just choose which goods you'd like to set! By undergoing 'training' while using those goods... Your Digimon will gradually become much stronger! Got that? Then good luck!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -304,18 +304,18 @@ L0FE8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x196, 0x90E
+    say_93                 0x18, 0x196, 0x90E    ;= "Yo, ^P! I've got a favor to ask of you! I'd like to deliver this lunchbox to my friend, Wormmon. They're always working so hard! So I made this lunchbox myself to help cheer them on! But in order to reach Magnet Mine, where Wormmon is, You gotta travel underground... And you see, I don't have the 'Dig' skill to do that... That's why I'm here asking you! Could you please go to Magnet Mine in my place? First, go to Login Mountain and ask Armadillomon for digging tips!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x319, 1
-    say_93                 0, 0, 0x90F
+    give_item_121          0x319, 1    ;= "Agumon's Lunchbox"
+    say_93                 0, 0, 0x90F    ;= "Obtained a key item! Agumon's Lunchbox"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x196, 0x910
+    say_93                 0x18, 0x196, 0x910    ;= "Armadillomon knows more about how to use the 'Dig' skill, So try asking them over at Login Mountain!"
     textbox_close_92
     flag_set_45            0x5E9
     actor_set_pose_114     0x18, 1, 5, 0
@@ -326,7 +326,7 @@ L10CC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x196, 0x911
+    say_93                 0x18, 0x196, 0x911    ;= "Armadillomon knows more about how to use the 'Dig' skill, So try asking them over at Login Mountain!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -336,9 +336,9 @@ L112C:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x196, 0x912
+    say_93                 0x18, 0x196, 0x912    ;= "^P! Welcome back! ...Are those...? Wormmon's cookies? I'm super hungry right now, too! Looks like Wormmon's doing just fine, too... You even brought their present back! Great work, Tamer! Here's your reward! Thanks!"
     textbox_close_92
-    give_item_121          0x31A, -1
+    give_item_121          0x31A, -1    ;= "Handmade Cookies"
     flag_set_45            0x5EC
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -360,7 +360,7 @@ L1208:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x196, 0x914
+    say_93                 0x18, 0x196, 0x914    ;= "I'll ask for your help if I run into any trouble again. Thanks again, ^P!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -398,13 +398,13 @@ L1358:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1A3, 0x91B
+    say_93                 0x18, 0x1A3, 0x91B    ;= "Hmmm... So you're ^P? Hey... Are you really as strong as they say you are...? Everyone's been making a big fuss because a Tamer showed up. But I'd like to see the true extent of your abilities. If you can use a 'Skill' to cut down a tree That's blocking the way to Label Forest, then find a 'Leafy Branch' Then I'll acknowledge you as a true Tamer! Palmon's more familiar with how to use 'Skill's, So I suggest you ask Palmon in Label Forest about it, first. Oh, that's right, You'll need the address to Label Forest to get there, won't you? Then here, take it."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3A3, 1
-    say_93                 0, 0, 0x91C
+    give_item_121          0x3A3, 1    ;= "Label Forest Address"
+    say_93                 0, 0, 0x91C    ;= "Obtained a Key item! Label Forest Address"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -418,7 +418,7 @@ L1420:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1A3, 0x91D
+    say_93                 0x18, 0x1A3, 0x91D    ;= "Got it? Use a 'Skill' to cut down a tree in Label Forest. Palmon's more familiar with how to use 'Skill's, So I suggest you ask Palmon in Label Forest about it, first."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -428,7 +428,7 @@ L1480:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1A3, 0x91E
+    say_93                 0x18, 0x1A3, 0x91E    ;= "Hmmm... So you're ^P? Hey... Are you really as strong as they say you are...? Everyone's been making a big fuss because a Tamer showed up. But I'd like to see the true extent of your abilities. If you can use a 'Skill' to cut down a tree That's blocking the way to Label Forest, then find a 'Leafy Branch' Then I'll acknowledge you as a true Tamer! Palmon's more familiar with how to use 'Skill's, So I suggest you ask Palmon in Label Forest about it, first."
     textbox_close_92
     flag_set_45            0x5F3
     actor_set_pose_114     0x18, 1, 5, 0
@@ -439,9 +439,9 @@ L14E8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1A3, 0x91F
+    say_93                 0x18, 0x1A3, 0x91F    ;= "Wow, you really are something else. Keep this up and grow to become a powerful Tamer! Skills are just the starting point, so work hard and don't give up! Here's your reward. Go ahead and take it."
     textbox_close_92
-    give_item_121          0x34E, -1
+    give_item_121          0x34E, -1    ;= "Leafy Branch"
     flag_set_45            0x5F6
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -463,7 +463,7 @@ L15C4:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1A3, 0x921
+    say_93                 0x18, 0x1A3, 0x921    ;= "To tell the truth, I've always wanted to try using a Skill, myself. You've gotta teach me someday!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -494,7 +494,7 @@ L16C8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D6, 0x926
+    say_93                 0x18, 0x1D6, 0x926    ;= "Seems there's been a mysterious shadow in Loop Swamp lately... I went to investigate, but turns out it was an Ebidramon. I heard rumors you were an outstanding Tamer, ^P. So could you help make Ebidramon get out of the swamp? You can only get to Loop Swamp by going underwater, So you'll need a Digimon with the 'Dive' skill. You should go see Kamemon at Packet Coast first, And hear about using the 'Dive' skill."
     textbox_close_92
     flag_set_45            0x5FD
     actor_set_pose_114     0x18, 1, 5, 0
@@ -505,7 +505,7 @@ L1730:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D6, 0x927
+    say_93                 0x18, 0x1D6, 0x927    ;= "Please go to Loop Swamp using the 'Dive' skill. You should go see Kamemon at Packet Coast first, And hear about using the 'Dive' skill."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -515,7 +515,7 @@ L1790:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D6, 0x928
+    say_93                 0x18, 0x1D6, 0x928    ;= "I see, so you helped Ebidramon understand the situation? Now everyone should feel safe again. Thank you, ^P. Great job! Here's your reward."
     textbox_close_92
     flag_set_45            0x600
     op95                   0x20
@@ -538,7 +538,7 @@ L1860:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D6, 0x929
+    say_93                 0x18, 0x1D6, 0x929    ;= "I hope you can help us out next time we need it, too."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -569,7 +569,7 @@ L1964:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C7, 0x980
+    say_93                 0x18, 0x1C7, 0x980    ;= "Are you ^P? You're a Tamer, correct? Please help us! Please protect our home! There's an Ookuwamon rampaging about in Login Mountain. If this keeps going... Our home will be destroyed! So please, hurry and stop Ookuwamon!"
     textbox_close_92
     flag_set_45            0x661
     actor_set_pose_114     0x18, 1, 5, 0
@@ -580,7 +580,7 @@ L19CC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C7, 0x981
+    say_93                 0x18, 0x1C7, 0x981    ;= "There's an Ookuwamon rampaging about in Login Mountain. If this keeps going... Our home will be destroyed! We only just built it, too..."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -590,7 +590,7 @@ L1A2C:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C7, 0x982
+    say_93                 0x18, 0x1C7, 0x982    ;= "^P! You stopped Ookuwamon for us. That one has a tendancy to go on sudden rampages... And our home wasn't damaged at all! Thank you so much! Here, please take this as a reward!"
     textbox_close_92
     flag_set_45            0x663
     op95                   0x20
@@ -613,7 +613,7 @@ L1AFC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C7, 0x983
+    say_93                 0x18, 0x1C7, 0x983    ;= "Why don't you come visit our new home someday?"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -644,7 +644,7 @@ L1C00:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C9, 0x987
+    say_93                 0x18, 0x1C9, 0x987    ;= "My name is Birdramon, and I have a rival. It's Aquilamon from Login Mountain. I'm in the middle of training, but still have a long way to go... I want to find out just how strong Aquilamon has become right now. In other words, I'd like you to challenge them to a fight for me."
     textbox_close_92
     flag_set_45            0x66B
     actor_set_pose_114     0x18, 1, 5, 0
@@ -655,7 +655,7 @@ L1C68:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C9, 0x988
+    say_93                 0x18, 0x1C9, 0x988    ;= "Login Mountain is a great place to train. I bet Aquilamon's gotten pretty strong by now... In other words, I'd like you to challenge them to a fight for me."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -665,9 +665,9 @@ L1CC8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C9, 0x989
+    say_93                 0x18, 0x1C9, 0x989    ;= "I see... Aquilamon's gotten stronger... I will accept this proof of our promise. In other words, I won't lose... Here's your reward. I'm grateful for your assistance."
     textbox_close_92
-    give_item_121          0x321, -1
+    give_item_121          0x321, -1    ;= "Victory Medal"
     flag_set_45            0x66D
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -689,7 +689,7 @@ L1DA4:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1C9, 0x98B
+    say_93                 0x18, 0x1C9, 0x98B    ;= "I suggest you train yourself up, too. Until we meet again."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -720,7 +720,7 @@ L1EA8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1CB, 0x991
+    say_93                 0x18, 0x1CB, 0x991    ;= "Hey, ^P! Hear me out! I'm starving! I heard that eating a single Golden Apple, From Pixel Desert will totally fill you up! I really, REALLY wanna eat one! Go get one for me! You can ask Tentomon for the details!"
     textbox_close_92
     flag_set_45            0x675
     actor_set_pose_114     0x18, 1, 5, 0
@@ -731,7 +731,7 @@ L1F10:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1CB, 0x992
+    say_93                 0x18, 0x1CB, 0x992    ;= "I'm absolutely famished! Hurry and get that Golden Apple! Tentomon's in Pixel Desert! Go find and ask them about it!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -741,9 +741,9 @@ L1F70:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1CB, 0x993
+    say_93                 0x18, 0x1CB, 0x993    ;= "Whoa! It's a Golden Apple! Thank you, ^P! This apple sure weighs a ton! I can't wait to dig in! Oh, but before that, Here's your reward!"
     textbox_close_92
-    give_item_121          0x322, -1
+    give_item_121          0x322, -1    ;= "Golden Apple"
     flag_set_45            0x679
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -765,7 +765,7 @@ L204C:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1CB, 0x995
+    say_93                 0x18, 0x1CB, 0x995    ;= "Hmm?! What the-?! This thing's too hard! I can't eat it?! No, I can do it! I just need more willpower!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -798,7 +798,7 @@ L2170:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D7, 0x99B
+    say_93                 0x18, 0x1D7, 0x99B    ;= "I have a request for you, ^P... I want... to be brave... Apparently you can obtain the Proof of Courage by winning a tournament being held in Shadow Hell. You can get the Proof of Courage by gathering the four fragments. So... could you please help me collect the Courage Pieces?! I'll go on ahead and wait for you at Shadow Hell."
     textbox_close_92
     flag_set_45            0x67F
     actor_set_pose_114     0x18, 1, 5, 0
@@ -809,7 +809,7 @@ L21D8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D7, 0x99C
+    say_93                 0x18, 0x1D7, 0x99C    ;= "Please head to Shadow Hell. We'll meet up over there."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -819,12 +819,12 @@ L2238:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D7, 0x99D
-    say_93                 0x18, 0x1D7, 0x9A1
+    say_93                 0x18, 0x1D7, 0x99D    ;= "Welcome back! Look! Look! I managed to get a piece, too! Now we'll just put it together with the pieces you collected, and..."
+    say_93                 0x18, 0x1D7, 0x9A1    ;= "There! It's done! The Proof of Courage! Now everything should go well so long as I have this...! Hm? What will go well...? T-that's a secret... But if things do go well, it's all thanks to you, ^P. Thank you! Here's your reward!"
     textbox_close_92
-    give_item_121          0x323, -1
-    give_item_121          0x324, -1
-    give_item_121          0x325, -1
+    give_item_121          0x323, -1    ;= "Courage Piece B"
+    give_item_121          0x324, -1    ;= "Courage Piece C"
+    give_item_121          0x325, -1    ;= "Courage Piece D"
     flag_set_45            0x684
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -846,7 +846,7 @@ L233C:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1D7, 0x9A2
+    say_93                 0x18, 0x1D7, 0x9A2    ;= "You're really strong, ^P! It'd be good if you could take part in another tournament someday."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -877,7 +877,7 @@ L2440:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E6, 0xA13
+    say_93                 0x18, 0x1E6, 0xA13    ;= "Hey, ^P! Listen to this! I met someone! He's attractive and wonderful! I've fallen head over heels! I'm sure he's interested in me, too! After all, our eyes met! He lives at Wizard Temple! Isn't that wonderful? Please go and tell him about my feelings for him! I'll follow after you, later!"
     textbox_close_92
     flag_set_45            0x6E3
     actor_set_pose_114     0x18, 1, 5, 0
@@ -888,7 +888,7 @@ L24A8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E6, 0xA14
+    say_93                 0x18, 0x1E6, 0xA14    ;= "Go and meet him at Wizard Temple! Please! For the sake of my happiness!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -898,7 +898,7 @@ L2508:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E6, 0xA15
+    say_93                 0x18, 0x1E6, 0xA15    ;= "Aha, I'm really sorry. I'll be more careful next time. But I'm glad you were there for me ^P! This is a token of my gratitude."
     textbox_close_92
     flag_set_45            0x6E7
     op95                   0x20
@@ -921,7 +921,7 @@ L25D8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E6, 0xA16
+    say_93                 0x18, 0x1E6, 0xA16    ;= "Maybe now I... ^P... I... No, nevermind, it's nothing. I'll come visit you again someday!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -952,7 +952,7 @@ L26DC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E8, 0xA1A
+    say_93                 0x18, 0x1E8, 0xA1A    ;= "^P! I'm in trouble, zansu! I wrote down a secret onto a scroll, zansu... I planned to use that to train with Shurimon in order to make delici...- I mean, in order to become stronger, zansu. But Piedmon stole the scroll, zansu! Shurimon is in Angler Tunnel, so please go listen to them. Then take back that scroll for us, zansu!"
     textbox_close_92
     flag_set_45            0x6ED
     actor_set_pose_114     0x18, 1, 5, 0
@@ -963,7 +963,7 @@ L2744:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E8, 0xA1B
+    say_93                 0x18, 0x1E8, 0xA1B    ;= "Listen to what Shurimon has to say about Piedmon at Angler Tunnel. I'm counting on you, zansu!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -973,7 +973,7 @@ L27A4:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E8, 0xA1C
+    say_93                 0x18, 0x1E8, 0xA1C    ;= "You got the scroll back, zansu?! Really, zansu?! I'm so glad! With this, we can continue our cooking training, zansu! Thank you so very much, ^P, zansu! Here is your reward, as promised, zansu."
     textbox_close_92
     flag_set_45            0x6F1
     op95                   0x20
@@ -996,7 +996,7 @@ L2874:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1E8, 0xA1D
+    say_93                 0x18, 0x1E8, 0xA1D    ;= "Come try our food when we're cooking next time, zansu. Together with Shurimon, we'll keep getting better, zansu!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1027,7 +1027,7 @@ L2978:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1AB, 0xA27
+    say_93                 0x18, 0x1AB, 0xA27    ;= "^P... Something terrible has happened...! Yesterday, Gigimon and Puttmon got into an argument... They disagreed on who was stronger... So they decided to go to Angler Tunnel to compete! Please stop their quarrel and convince them to come back! I'm counting on you!"
     textbox_close_92
     flag_set_45            0x6F7
     actor_set_pose_114     0x18, 1, 5, 0
@@ -1038,7 +1038,7 @@ L29E0:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1AB, 0xA28
+    say_93                 0x18, 0x1AB, 0xA28    ;= "There are some nasty Digimon at Angler Tunnel... Please hurry and bring them back... I'm counting on you."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1048,7 +1048,7 @@ L2A40:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1AB, 0xA29
+    say_93                 0x18, 0x1AB, 0xA29    ;= "Is that so... They've grown up so much... I guess I can't treat them like children forever, huh? Thanks, ^P. I'll continue to watch over them. Here is your reward for taking on this request."
     textbox_close_92
     flag_set_45            0x6FB
     op95                   0x20
@@ -1071,7 +1071,7 @@ L2B10:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1AB, 0xA2A
+    say_93                 0x18, 0x1AB, 0xA2A    ;= "Still... To grow that strong simply through rivalry... Rivals truly are very important, aren't they?"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1102,13 +1102,13 @@ L2C14:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1ED, 0xA2F
+    say_93                 0x18, 0x1ED, 0xA2F    ;= "Good day, ^P. I recently received a letter from Monzaemon. However, I got careless and lost the letter while I was playing... I'm in trouble... I don't remember the contents... I wrote a letter requesting a new letter, So could you please deliver this to Monzaemon at Task Canyon?"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x333, 1
-    say_93                 0, 0, 0xA30
+    give_item_121          0x333, 1    ;= "Entrusted Letter A"
+    say_93                 0, 0, 0xA30    ;= "Obtained a Key Item! Request Letter A"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -1121,7 +1121,7 @@ L2CD4:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1ED, 0xA31
+    say_93                 0x18, 0x1ED, 0xA31    ;= "Monzaemon is pretty careless, too. If only I could remember the contents of the letter... Please pass this letter onto Monzaemon at Task Canyon."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1131,9 +1131,9 @@ L2D34:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1ED, 0xA32
-    give_item_121          0x338, -1
-    say_93                 0x18, 0x1ED, 0xA34
+    say_93                 0x18, 0x1ED, 0xA32    ;= "Welcome back, ^P. Oh! A reply from Monzaemon?? Thank you! I'll read it right away!"
+    give_item_121          0x338, -1    ;= "Reply Letter"
+    say_93                 0x18, 0x1ED, 0xA34    ;= "Hm, hmmm... I see... I see... Oh, right, I haven't given you my thanks yet, ^P. Please, take this."
     textbox_close_92
     flag_set_45            0x707
     op95                   0x20
@@ -1156,7 +1156,7 @@ L2E20:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x1ED, 0xA35
+    say_93                 0x18, 0x1ED, 0xA35    ;= "It'd be more reliable if we talked directly rather than using letters..."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1192,7 +1192,7 @@ L2F50:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24B, 0xB18
+    say_93                 0x18, 0x24B, 0xB18    ;= "So you're ^P? You entered a password, right? Due to that, I've been revived. I thank you for that. But I'm still not strong enough... I need to finish my training, Then I can be fully restored, and ready for this world! Go outside the DigiBase and accept training from the Tamers!"
     textbox_close_92
     flag_set_45            0xB9C
     actor_set_pose_114     0x18, 1, 5, 0
@@ -1203,7 +1203,7 @@ L2FB8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24B, 0xB19
+    say_93                 0x18, 0x24B, 0xB19    ;= "Go outside the DigiBase and accept training from the Tamers!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1213,7 +1213,7 @@ L3018:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24B, 0xB1A
+    say_93                 0x18, 0x24B, 0xB1A    ;= "In order to be fully restored, I need a Blue Patch! I'm counting on you, ^P!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1223,9 +1223,9 @@ L3078:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24B, 0xB1B
+    say_93                 0x18, 0x24B, 0xB1B    ;= "You cleared the training, ^P! With this Blue Patch, I can be fully restored! Go to where the Patch was found and gather some scan data. When we meet again, we're gonna have some fun!"
     textbox_close_92
-    give_item_121          0x34F, -1
+    give_item_121          0x34F, -1    ;= "Blue Patch"
     flag_set_45            0xB9F
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -1247,7 +1247,7 @@ L3154:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24B, 0xB1C
+    say_93                 0x18, 0x24B, 0xB1C    ;= "The Blue Patch was found at Patch Prairie. Go and repair the Bug Plate that you received, Gather up some scan data in battle, and then convert it! See you later!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1283,7 +1283,7 @@ L3284:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24C, 0xB24
+    say_93                 0x18, 0x24C, 0xB24    ;= "^P! I am grateful for you restoring me! However... This isn't enough. In order to fully restore me to my former glory, There's one more task I need you to do for me! Please go and battle the Tamer outside the DigiBase!"
     textbox_close_92
     flag_set_45            0xBA3
     actor_set_pose_114     0x18, 1, 5, 0
@@ -1294,7 +1294,7 @@ L32EC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24C, 0xB25
+    say_93                 0x18, 0x24C, 0xB25    ;= "Please go outside the DigiBase and battle the Tamer waiting!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1304,7 +1304,7 @@ L334C:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24C, 0xB26
+    say_93                 0x18, 0x24C, 0xB26    ;= "In order to be fully restored, I need a Black Patch! Please go find one for me!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1314,9 +1314,9 @@ L33AC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24C, 0xB27
+    say_93                 0x18, 0x24C, 0xB27    ;= "Well done, ^P! You sure are a great Tamer! With this Black Patch, I can finally be restored to my former glory! Now go to where the Patch was located and gather scan data! Then once you gather enough, we can become partners! Until we meet again, my friend!"
     textbox_close_92
-    give_item_121          0x350, -1
+    give_item_121          0x350, -1    ;= "Black Patch"
     flag_set_45            0xBA6
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -1338,7 +1338,7 @@ L3488:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24C, 0xB28
+    say_93                 0x18, 0x24C, 0xB28    ;= "From where you found the Patch at Login Mountain, there's a tunnel! Just go through that tunnel and you'll be able to gather scan data! Once you have enough, and you tidy up my Bug Plate, You can then convert it and we'll become partners! See you again, friend!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1374,7 +1374,7 @@ L35B8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24D, 0xB30
+    say_93                 0x18, 0x24D, 0xB30    ;= "While I am indeed thankful to you for restoring me... I'm still not back to my full potential yet... Please do this task for me, then I will finally be restored! First, go battle the Tamer outside the DigiBase!"
     textbox_close_92
     flag_set_45            0xBAA
     actor_set_pose_114     0x18, 1, 5, 0
@@ -1385,7 +1385,7 @@ L3620:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24D, 0xB31
+    say_93                 0x18, 0x24D, 0xB31    ;= "Go outside the DigiBase and you'll find the one you must challenge."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1395,7 +1395,7 @@ L3680:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24D, 0xB32
+    say_93                 0x18, 0x24D, 0xB32    ;= "I need the Red Patch in order to finally be fully restored. Please hurry and get one!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1405,9 +1405,9 @@ L36E0:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24D, 0xB33
+    say_93                 0x18, 0x24D, 0xB33    ;= "I knew you could do it, ^P. You are indeed worthy of becoming my Tamer. With that Red Patch, I can finally be fully restored. Return to the location you found the Patch and gather scan data! Once you do that, I can finally fight by your side!"
     textbox_close_92
-    give_item_121          0x351, -1
+    give_item_121          0x351, -1    ;= "Red Patch"
     flag_set_45            0xBAD
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -1429,7 +1429,7 @@ L37BC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24D, 0xB34
+    say_93                 0x18, 0x24D, 0xB34    ;= "You need to go to where you found the Red Patch at Login Mountain. Gather scan data, repair my Bug Plate and then convert... Got that? Don't go forgetting."
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1465,7 +1465,7 @@ L38EC:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24E, 0xB3C
+    say_93                 0x18, 0x24E, 0xB3C    ;= "Thank you so much for restoring me, ^P! But you see... There's one issue! I'm not quite back to my full strength yet... So if you could accept this grueling task I have to offer you... Please go outside the DigiBase and challenge the Tamer there!"
     textbox_close_92
     flag_set_45            0xBB1
     actor_set_pose_114     0x18, 1, 5, 0
@@ -1476,7 +1476,7 @@ L3954:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24E, 0xB3D
+    say_93                 0x18, 0x24E, 0xB3D    ;= "Go challenge the Tamer waiting outside the DigiBase!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1486,7 +1486,7 @@ L39B4:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24E, 0xB3E
+    say_93                 0x18, 0x24E, 0xB3E    ;= "I require the Yellow Patch! So hurry and bring it back!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1496,9 +1496,9 @@ L3A14:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24E, 0xB3F
+    say_93                 0x18, 0x24E, 0xB3F    ;= "Amazing, ^P! You've even better than I expected! With this Yellow Patch, we can finally become partners! You now need to gather scan data from where you found the Patch! Though, that's only if you can defeat us...! I'm so excited! Hurry over there and face us!"
     textbox_close_92
-    give_item_121          0x352, -1
+    give_item_121          0x352, -1    ;= "Yellow Patch"
     flag_set_45            0xBB4
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -1520,7 +1520,7 @@ L3AF0:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x24E, 0xB40
+    say_93                 0x18, 0x24E, 0xB40    ;= "Did you forget, already? The place where you found the Patch was underwater. You just dive into the fountain over at Packet Coast! Then repair our Bug Plate, gather scan data, and convert! Don't forget this time, okay!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -1584,7 +1584,7 @@ L3D2C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE1
+    say_93                 0x13, 0x197, 0xBE1    ;= "I'm Biyomon, I came here together with Pandamon. You're a Tamer, right, ^P? You know all the Digimon are already talking about you? They seem to think you're quite the Tamer, ^P.♪"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -1594,7 +1594,7 @@ L3D8C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE2
+    say_93                 0x13, 0x197, 0xBE2    ;= "It's been a very long time since the Tamers disappeared... The Digimon are very troubled over this... You're a Tamer, right? Maybe you can help us... We aren't that strong, and maybe you don't trust us... But we should be fine with you... Right?"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -1604,7 +1604,7 @@ L3DEC:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE3
+    say_93                 0x13, 0x197, 0xBE3    ;= "Did you check the Quest PC in the Private Room? It's just beside Lopmon. When you accept a quest, the requester will come to the Base. You should try to hear out everyone's requests. That's what everyone's hoping for... okay?"
     textbox_close_92
     flag_set_45            0xABF
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1615,7 +1615,7 @@ L3E54:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE4
+    say_93                 0x13, 0x197, 0xBE4    ;= "When you talk with a Digimon who's made a request... A Quest Marker will appear indicating the area you need to go. Getting off at a nearby Port to the area is a good shortcut, but... If the DigiPort isn't open, then you won't be able to travel there. So sometimes you'll just have to walk."
     textbox_close_92
     flag_clear_46          0xABF
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1626,7 +1626,7 @@ L3EBC:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE5
+    say_93                 0x13, 0x197, 0xBE5    ;= "Do you know about the fountain and hole at North Bridge? The hole connects to an underground path called North Cave And the fountain connects to an underwater path called North Marine. North Cave leads to Magnet Mine. And North Marine leads to Loop Swamp.♪"
     textbox_close_92
     flag_set_45            0xAC0
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1637,7 +1637,7 @@ L3F24:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE6
+    say_93                 0x13, 0x197, 0xBE6    ;= "Incidentally, about the hole you need to enter to get to North Cave... It's located deep inside Login Mountain. And as for the fountain you need to enter North Marine... It's on the beach at Packet Coast. Why don't you go check them out?"
     textbox_close_92
     flag_clear_46          0xAC0
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1648,7 +1648,7 @@ L3F8C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE7
+    say_93                 0x13, 0x197, 0xBE7    ;= "Oh, you can travel to South Bridge now? In that case, I'll give you an important piece of advice. Near the DigiPort at Register Jungle... There's a large hole that leads down to South Cave."
     textbox_close_92
     flag_set_45            0xACF
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1659,7 +1659,7 @@ L3FF4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE8
+    say_93                 0x13, 0x197, 0xBE8    ;= "If you head into South Cave... You can reach Pixel Desert, as well as Shadow Hell. Once in the passage, go right to enter Shadow Hell, And if you head straight, you should arrive at Pixel Desert.♪"
     textbox_close_92
     flag_clear_46          0xACF
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1670,7 +1670,7 @@ L405C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBE9
+    say_93                 0x13, 0x197, 0xBE9    ;= "You can reach Graphics Board now? Then get this... Near the Switch Gate in Task Canyon... There's a large hole that leads to Graphics Board Cave. You can reach Wizard Temple by going through that cave. There are some other large holes, but... I'm sorry, I can't remember any details about them..."
     textbox_close_92
     flag_set_45            0xAFA
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1681,7 +1681,7 @@ L40C4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x197, 0xBEA
+    say_93                 0x13, 0x197, 0xBEA    ;= "On the other side of Access Glacier, at Access Port North, There's a fountain that leads to a path called Graphics Board Marina That path will then take you to Angler Tunnel. I know there are a lot of fountains in that area... But if you spot one, why not just try jumping in?"
     textbox_close_92
     flag_clear_46          0xAFA
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1696,33 +1696,33 @@ L413C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x82C
+    say_93                 0x12, 0x1A6, 0x82C    ;= "In order to Digivolve Digimon, first you must know the Digimon, Calu! I'll teach you all about Digimon's parameters, Calu!"
     textbox_close_92
     op19                   0, 3
     op19                   1, 2
     op19                   2, 3
     op19                   3, 2
 L41A8:
-    msg_setup_110          v0, 0, 8, 0x82D, 0x82E, 0x852, 0x82F
+    msg_setup_110          v0, 0, 8, 0x82D, 0x82E, 0x852, 0x82F    ;= "Tell me about basic parameters" | "Tell me about special parameters" | "Tell me about Status Conditions" | "I have no questions"
     if_var_goto_21         L43F0, 0, 0
 L41D8:
-    msg_setup_110          v1, 1, 4, 0x830, 0x831, 0x832, 0x830
+    msg_setup_110          v1, 1, 4, 0x830, 0x831, 0x832, 0x830    ;= "Tell me about HP, MP, Level, Attack & Defense" | "Tell me about Speed, Generaton, Species & Family" | "Back" | "Tell me about HP, MP, Level, Attack & Defense"
     if_var_goto_21         L42E4, 1, 0
 L4208:
-    msg_setup_110          v2, 2, 8, 0x836, 0x837, 0x838, 0x839
+    msg_setup_110          v2, 2, 8, 0x836, 0x837, 0x838, 0x839    ;= "Tell me about HP & MP" | "Tell me about Level & Max Level" | "Tell me about Attack & Defence" | "Back"
     if_var_goto_21         L425C, 2, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x846
+    say_93                 0x12, 0x1A6, 0x846    ;= "HP refers to a Digimon's stamina in battle, While MP is the energy required to use attacks during battle, Calu. Without MP, your Digimon won't be able to use techniques. Once your Digimon's HP reaches zero, it'll faint, And consequently be taken out of battle. To prevent that, always keep an eye on your Digimon's HP & MP. Monitoring your Digimon is a major responsibility, Calu! You can raise your Digimon's HP & MP through battle training, As well as by using the farm, so work hard, Calu!"
     textbox_close_92
 L425C:
     if_var_goto_21         L4290, 2, 1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x847
+    say_93                 0x12, 0x1A6, 0x847    ;= "A Digimon's level can increase from level 1 until Max Level, Calu! Their Max Level can be increased through Digivolution & Degeneration. To raise a Digimon's level, you need to work hard, Gathering EXP from battle, and through Farm Island expeditions! Once the EXP exceeds a fixed number, The Digimon will level up, Calu!♪ When a Digimon's level increases... It's HP, MP, Strength and Speed will also increase, Calu♪"
     textbox_close_92
 L4290:
     if_var_goto_21         L42C4, 2, 2
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x848
+    say_93                 0x12, 0x1A6, 0x848    ;= "A Digimon's Strength comes into play when it uses an attack, As it will determine the amount of damage the opponent will take, Calu. Therefore, the higher a Digimon's Strength... The more damage the opponent will take, Calu! As for a Digimon's Defence... It will determine the amount of damage your Digimon will take. So the higher your Digimon's Defence is, The less damage it will receive from an opponent, Calu! On top of training to increase these parameters, You can also equip Weapons and Armor, Calu!♪"
     textbox_close_92
 L42C4:
     if_var_goto_21         L42DC, 2, 3
@@ -1732,20 +1732,20 @@ L42DC:
 L42E4:
     if_var_goto_21         L43D0, 1, 1
 L42F4:
-    msg_setup_110          v2, 2, 8, 0x83A, 0x83B, 0x83C, 0x83D
+    msg_setup_110          v2, 2, 8, 0x83A, 0x83B, 0x83C, 0x83D    ;= "Tell me about Speed" | "Tell me about Generation" | "Tell me about Species & Family" | "Back"
     if_var_goto_21         L4348, 2, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x849
+    say_93                 0x12, 0x1A6, 0x849    ;= "Your Digimon's Speed determines the order of attack during battle! This particular parameter is actually very important, Calu! If you can get in some major damage first during battle, Then you can finish the battle off without any damage taken, Calu! It may seem simple, but be sure to value that parameter, Calu."
     textbox_close_92
 L4348:
     if_var_goto_21         L437C, 2, 1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x84A
+    say_93                 0x12, 0x1A6, 0x84A    ;= "When a Tamer is skilled at raising Digimon... They can become stronger by going through stages, From Fresh, In-Training, Rookie, to Champion, Ultimate and Mega!♪ For In-Training and Rookie, up to three techniques can be learned... While Champion, Ultimate and Mega can learn up to four, Calu!♪ There's no one way for a Digimon to reach Mega stage, So there are infinite possibilities, Calu!"
     textbox_close_92
 L437C:
     if_var_goto_21         L43B0, 2, 2
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x84B
+    say_93                 0x12, 0x1A6, 0x84B    ;= "Digimon branch out to 9 Species and 33 Families, And each Digimon belongs to one of these categories. Each Species and Family have strengths and weaknesses That exist according to their attributes, Calu! That's why, if you know your opponent's Species and Family, You can finish them off much easier in battle, Calu! However... You won't be told the opponents' Species and Family... That is, until you attack, Calu♪"
     textbox_close_92
 L43B0:
     if_var_goto_21         L43C8, 2, 3
@@ -1760,23 +1760,23 @@ L43E8:
 L43F0:
     if_var_goto_21         L4618, 0, 1
 L4400:
-    msg_setup_110          v1, 1, 4, 0x833, 0x834, 0x835, 0x833
+    msg_setup_110          v1, 1, 4, 0x833, 0x834, 0x835, 0x833    ;= "Tell me about Ability, Friendship & Traits" | "Tell me about Elemental types & Skills" | "Back" | "Tell me about Ability, Friendship & Traits"
     if_var_goto_21         L450C, 1, 0
 L4430:
-    msg_setup_110          v2, 2, 8, 0x83E, 0x83F, 0x840, 0x841
+    msg_setup_110          v2, 2, 8, 0x83E, 0x83F, 0x840, 0x841    ;= "Tell me about Ability" | "Tell me about Friendship" | "Tell me about Traits" | "Back"
     if_var_goto_21         L4484, 2, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x84C
+    say_93                 0x12, 0x1A6, 0x84C    ;= "When it comes to a Digimon's Ability... It's a parameter that increases by repeated Digivolution, Calu. The more Ability a Digimon has, the more damage can be delivered. And the less damage your Digimon will take from the opponent, Calu."
     textbox_close_92
 L4484:
     if_var_goto_21         L44B8, 2, 1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x84D
+    say_93                 0x12, 0x1A6, 0x84D    ;= "As for your Digimon's Friendship... It represents the bond between the Digimon and Tamer, Calu♪ The closer to 100%, the more attached a Digimon is. However, when a Digimon's Friendship is low... It won't listen to you during battle, so be careful, Calu. If you want to increase a Digimon's Friendship, You can do things like keep it in your party, Let it take part in battle, and let it socialize in the DigiFarm♪"
     textbox_close_92
 L44B8:
     if_var_goto_21         L44EC, 2, 2
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x84E
+    say_93                 0x12, 0x1A6, 0x84E    ;= "Traits are specific abilities possessed by Digimon, Calu. Every Digimon has between one and four Traits, Calu. Each Trait has a particular effect on a Digimon, From increasing their Strength or Defence, To raising Critical or Evasion rates, there's a variety!♪"
     textbox_close_92
 L44EC:
     if_var_goto_21         L4504, 2, 3
@@ -1786,20 +1786,20 @@ L4504:
 L450C:
     if_var_goto_21         L45F8, 1, 1
 L451C:
-    msg_setup_110          v2, 2, 8, 0x842, 0x843, 0x844, 0x845
+    msg_setup_110          v2, 2, 8, 0x842, 0x843, 0x844, 0x845    ;= "Tell me about Elemental Types" | "Tell me about Types" | "Tell me about Skills" | "Back"
     if_var_goto_21         L4570, 2, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x84F
+    say_93                 0x12, 0x1A6, 0x84F    ;= "Each attack has an Element, and there are 6 possible Elements, Fire, Water, Electric, Light, Dark and Fighting, Calu. When it comes to Elements, if a Digimon is attacked by a technique with an Element it has a weakness to, It will end up taking a lot of damage, Calu. On the other hand, if a Digimon is attacked by a technique it has a resistance to, it won't take much damage."
     textbox_close_92
 L4570:
     if_var_goto_21         L45A4, 2, 1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x850
+    say_93                 0x12, 0x1A6, 0x850    ;= "A Digimon's Type is able to help you understand Which parameters are increased easiest when it levels up. Balance Type causes an average increase in stats, Calu. Attack Type causes a Digimon's Attack to increase easier. Defence Type causes a Digimon's Defence to increase easier. Speed Type causes a Digimon's Speed to increase easier. HP Type causes a Digimon's HP to increase easier. And MP Type causes a Digimon's MP to increase easier, Calu."
     textbox_close_92
 L45A4:
     if_var_goto_21         L45D8, 2, 2
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x851
+    say_93                 0x12, 0x1A6, 0x851    ;= "A Digimon's Skill refers to the unique ability a Digimon possesses. There are Skills such as destroying huge rocks in the field, Being able to dig holes, or being able to dive into springs, Calu. Bulldoze destroys large rocks, Tree Cut cuts down large trees, While Melt can help to melt large blocks of ice, Calu! Dig means your Digimon can dig a hole into the earth, And Dive allows you and your Digmon to dive into springs, Calu!"
     textbox_close_92
 L45D8:
     if_var_goto_21         L45F0, 2, 3
@@ -1814,23 +1814,23 @@ L4610:
 L4618:
     if_var_goto_21         L480C, 0, 2
 L4628:
-    msg_setup_110          v1, 1, 4, 0x853, 0x854, 0x855, 0x853
+    msg_setup_110          v1, 1, 4, 0x853, 0x854, 0x855, 0x853    ;= "Tell me about Status Changes" | "Tell me about Stat Changes" | "Back" | "Tell me about Status Changes"
     if_var_goto_21         L4734, 1, 0
 L4658:
-    msg_setup_110          v2, 2, 8, 0x856, 0x857, 0x858, 0x859
+    msg_setup_110          v2, 2, 8, 0x856, 0x857, 0x858, 0x859    ;= "Tell me about Poison & Death" | "Tell me about Paralysis, Confusion & Sleep" | "Tell me about how to cure Statuses" | "Back"
     if_var_goto_21         L46AC, 2, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x85D
+    say_93                 0x12, 0x1A6, 0x85D    ;= "When a Digimon is Poisoned, with each turn that passes, 10% of its Max HP will be drained, Calu! Plus, due to the side effects of the terrible Virus, The Digimon can't move either. It's terrible, Calu! As for Death, once a Digimon is affected, it'll be knocked out! No matter how much HP it has left, it'll be taken down in a single hit! That's why you've gotta be careful... When battling a Digimon with a Death effect technique, Calu!"
     textbox_close_92
 L46AC:
     if_var_goto_21         L46E0, 2, 1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x85E
+    say_93                 0x12, 0x1A6, 0x85E    ;= "When a Digimon gets Paralyzed, they won't be able to move, Calu! This results in a Digimon taking one turn to rest, Calu! As for when a Digimon is afflicted with Confusion... When its their turn, they'll randomly attack on their own, Calu! Moreover, they'll use their weakest techniques, Calu. It's such a waste of effort, Calu. If a Digimon is afflicted with Sleep, they'll fall into a slumber! They won't be able to do anything at all, Calu. But as expected, when they're attacked, they'll wake up."
     textbox_close_92
 L46E0:
     if_var_goto_21         L4714, 2, 2
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x85F
+    say_93                 0x12, 0x1A6, 0x85F    ;= "When it comes to Status Effects, you can prevent those... By equipping a Digimon with items that resist that effect, Or bring a Digimon with Traits that prevent those effects, Calu! And that's why what makes a skilled Tamer... Is having the knowledge of these Abilities, Equipment and Traits. Status Effects do recover after some time, But in the meantime, you'll be in a bit of a pinch, Calu! So when you want to heal quickly, You can use Confusion Heal or Paralysis Heal items, Or use Status Effect recovery Techniques, Calu! Also, this is a little secret, but if Digimon have high Friendship... They'll have less chance of getting a Status Effect, Calu! It's the power of friendship, Calu!"
     textbox_close_92
 L4714:
     if_var_goto_21         L472C, 2, 3
@@ -1840,15 +1840,15 @@ L472C:
 L4734:
     if_var_goto_21         L47EC, 1, 1
 L4744:
-    msg_setup_110          v3, 3, 4, 0x85A, 0x85B, 0x85C, 0x85A
+    msg_setup_110          v3, 3, 4, 0x85A, 0x85B, 0x85C, 0x85A    ;= "Tell me about Stat-lowering effects" | "Tell me about Stat-raising effects" | "Back" | "Tell me about Stat-lowering effects"
     if_var_goto_21         L4798, 3, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x860
+    say_93                 0x12, 0x1A6, 0x860    ;= "One of the hidden abilities within each of your Digimon's Techniques, Is the ability to reduce parameters, Calu! If you're lucky, when you attack an opponent... It's effect will activate, and the enemy's Parameters will decrease! There are three different Parameters that can be affected. They are Attack, Defence, and Speed, Calu! One of these Parameters will decrease for a short time, And if you continuously inflict that effect, The effect will continue to stack each time, but... Once it's worn off, the enemy's Parameters will return to normal. Make use of this and swing the battle in your favor, Calu♪"
     textbox_close_92
 L4798:
     if_var_goto_21         L47CC, 3, 1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A6, 0x861
+    say_93                 0x12, 0x1A6, 0x861    ;= "Some of the skills you can use on your allies have a parameter boosting effect, Calu! There are three different Parameters that can be affected: Attack, Defense and Speed, Calu! One of these Parameters will increase for a short time. The effect will continue to stack each time, but... Once it's worn off, your Parameters will return to normal. Make use of this and swing the battle in your favor, Calu♪"
     textbox_close_92
 L47CC:
     if_var_goto_21         L47E4, 3, 2
@@ -1896,7 +1896,7 @@ L48C0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L4940, 0, 0
     op175                  1

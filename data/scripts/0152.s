@@ -82,7 +82,7 @@ L0304:
     wait_actor_idle_78     8, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x444
+    say_93                 9, 0x240, 0x444    ;= "Oh! I see you brought back the Ebe Pop, nume! Did those Ebemon get angry at you, nume?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -91,19 +91,19 @@ L0304:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x445
+    say_93                 9, 0x240, 0x445    ;= "Well, I guess that's obvious, considering you took their treasure. More importantly, hand that over to us, nume."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
 L05BC:
-    msg_setup_110          1, 0, 1, 0x447, 0x448, 0x447, 0x446
+    msg_setup_110          1, 0, 1, 0x447, 0x448, 0x447, 0x446    ;= "As promised, hand it over." | "It'll go to waste, don't hand it over." | "As promised, hand it over." | "Hand over the Ebe Pop?"
     if_var_goto_21         L05F4, 0, 0
     branch2_2              L0658
 L05F4:
     if_var_goto_21         L0650, 0, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x449
+    say_93                 9, 0x240, 0x449    ;= "What? You won't hand it over? That's unfair, you promised, nume! So you were trying to fool us?! Just hand it over, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
 L0650:
@@ -111,7 +111,7 @@ L0650:
 L0658:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x44A
+    say_93                 9, 0x240, 0x44A    ;= "This is the real deal, nume... Now, we can use this..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_pose_114     0xA, 3, 1, 0
@@ -119,12 +119,12 @@ L0658:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x241, 0x44B
+    say_93                 0xA, 0x241, 0x44B    ;= "Numemon A Excellent Combine, nume!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x242, 0x44C
+    say_93                 0xB, 0x242, 0x44C    ;= "Numemon B Brilliant Combine, nume!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     actor_place_77         0xA, -1, 0x67, 0x1000, 0
@@ -156,7 +156,7 @@ L0658:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1FE, 0x44D
+    say_93                 0xC, 0x1FE, 0x44D    ;= "Numememememe...♪ Now you're nothing but small fry compared to us, nume!"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     op81                   8, 3, 0
@@ -165,14 +165,14 @@ L0658:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1FE, 0x44E
+    say_93                 0xC, 0x1FE, 0x44E    ;= "We apologize for fooling you, but a win is a win, nume! There's no point in playing fair if you're just gonna lose, nume!"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x77, -1, -1, -1
+    op101                  -1, 0x77, -1, -1, -1    ;= "-" | "GiantNumemon" | "-" | "-" | "-"
     op103                  0x26
     op104                  0x19
     op102                  0x10
@@ -226,12 +226,12 @@ L0A8C:
     actor_set_pose_114     0xB, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x242, 0x44F
+    say_93                 0xB, 0x242, 0x44F    ;= "How strange, nume... Despite becoming giant, we still weren't strong enough, nume..."
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x241, 0x450
+    say_93                 0xA, 0x241, 0x450    ;= "In fact, despite becoming bigger, it appears we only got weaker..."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   9, 2, 0
@@ -247,12 +247,12 @@ L0A8C:
     actor_set_pose_114     0xB, 3, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x451
+    say_93                 9, 0x240, 0x451    ;= "I guess at this stage, we have no choice but to accept defeat, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x241, 0x452
+    say_93                 0xA, 0x241, 0x452    ;= "To protect our Champion's image, let me just say this, nume! Everything we've done until now has been of our own will! Our Champion has not ordered us to do any of this, nume!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 6, 0
@@ -261,7 +261,7 @@ L0A8C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x242, 0x453
+    say_93                 0xB, 0x242, 0x453    ;= "We just wanted to show them that we're unbeatable, nume. But I want to say that it's fine, now, you can pass through. That's all, nume..."
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     wait_frames_11         0xF
@@ -316,7 +316,7 @@ L1030:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x454
+    say_93                 9, 0x187, 0x454    ;= "Hmph. So you've finally arrived."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 4, 0
@@ -329,7 +329,7 @@ L1030:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x455
+    say_93                 9, 0x187, 0x455    ;= "What's with that surprised look? Considering the Numemon... Wasn't it obvious that the Local Champion would be us Bandits?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -338,7 +338,7 @@ L1030:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x456
+    say_93                 9, 0x187, 0x456    ;= "Their battle style is always so unsightly and clumsy. It's just impossible to rely on those guys."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
@@ -347,7 +347,7 @@ L1030:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x457
+    say_93                 9, 0x187, 0x457    ;= "You're saying they tried their best...? That's why I said it's so difficult to watch. Why bother trying to praise your oppenents? That truly is disgraceful."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 1, 0
@@ -356,7 +356,7 @@ L1030:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x458
+    say_93                 9, 0x187, 0x458    ;= "You think we Bandits are on the same level as those Digimon? Then it's about time I open your eyes... And show you just how different we are!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         0xA, -1, 0x6E, 0x1000, 0
@@ -368,7 +368,7 @@ L1030:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x142, -1, 0x143, -1
+    op101                  -1, 0x142, -1, 0x143, -1    ;= "-" | "EXEraser α" | "-" | "Lilithmon" | "-"
     op103                  0x27
     op104                  0x19
     op102                  0x10
@@ -393,7 +393,7 @@ L1510:
     actor_set_pose_114     0xA, 3, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x459
+    say_93                 9, 0x187, 0x459    ;= "Ahhh, I lost... I guess those Numemon really did get stronger, Since they were able to rile up a Tamer like you, after all. So tell me, were they strong?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -402,7 +402,7 @@ L1510:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x45A
+    say_93                 9, 0x187, 0x45A    ;= "Is that so? I'm glad... Then I guess it'll be alright if we leave them be."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 1, 0
@@ -411,7 +411,7 @@ L1510:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x45B
+    say_93                 9, 0x187, 0x45B    ;= "Sorry, but can you tell the Numemon something for us? We'll be leaving for a bit, so tell them to protect this city well."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -420,7 +420,7 @@ L1510:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x187, 0x45C
+    say_93                 9, 0x187, 0x45C    ;= "Oh, I also need to give you this. It's the key to the next city."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 4, 0
@@ -431,8 +431,8 @@ L1510:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3A0, 1
-    say_93                 0, 0, 0x45D
+    give_item_121          0x3A0, 1    ;= "West City Address"
+    say_93                 0, 0, 0x45D    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -536,7 +536,7 @@ L1C10:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xD70
+    say_93                 0x12, 0x240, 0xD70    ;= "The one you want to meet is the Local Champion, right? What I'm saying is, we'll let you go... so go, nume!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -546,7 +546,7 @@ L1C70:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xD71
+    say_93                 0x12, 0x240, 0xD71    ;= "They told us to protect this place, nume? I see... So the Champion probably had no intention of returning... ...I understand. We'll take care of it, nume."
     textbox_close_92
     flag_set_45            0xAF2
     actor_set_pose_114     0x12, 1, 3, 0
@@ -557,7 +557,7 @@ L1CD8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xD72
+    say_93                 0x12, 0x240, 0xD72    ;= "Until Tres... I mean, the Champion returns... No matter what happens, we'll protect this place until the end!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -567,7 +567,7 @@ L1D38:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xD73
+    say_93                 0x12, 0x240, 0xD73    ;= "Congratulations on ranking up to Bronze Tamer♪ Wait... who wants to celebrate for you, numeee?! What are you doing, coming here to boast, nume?! I'm gonna kick your butt for sure!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -577,7 +577,7 @@ L1D98:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xD74
+    say_93                 0x12, 0x240, 0xD74    ;= "Congratulations on ranking up to Silver Tamer♪ Wait... who wants to celebrate for you, numeee?! I'll turn all your party members into Numemon, nume!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -587,7 +587,7 @@ L1DF8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xD75
+    say_93                 0x12, 0x240, 0xD75    ;= "Congratulations on ranking up to Gold Tamer♪ Wait... who wants to celebrate for you, numeee?! What's with that smug look?! I'll wipe that smirk off your face!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -597,7 +597,7 @@ L1E58:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xD76
+    say_93                 0x12, 0x240, 0xD76    ;= "Congratulations on ranking up to Platinum Tamer♪ This time I'll celebrate with you sincerely, nume. So you'll go and save the Numemon! You must, as the Tamer greater than anyone else, nume!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -607,7 +607,7 @@ L1EB8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xEAA
+    say_93                 0x12, 0x240, 0xEAA    ;= "Congratulations on facing off against the Selectors!♪ I'll put half my trust in you, nume! And the other half goes towards the Bandits, nume! It's still too early to lose hope, nume!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -617,7 +617,7 @@ L1F18:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xF61
+    say_93                 0x12, 0x240, 0xF61    ;= "I always wished someone would take down the Selectors, But I never thought someone would actually do it, nume!"
     textbox_close_92
     flag_set_45            0xB3D
     actor_set_pose_114     0x12, 1, 3, 0
@@ -628,7 +628,7 @@ L1F80:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xF62
+    say_93                 0x12, 0x240, 0xF62    ;= "You've become quite the incredible Tamer, haven't you, nume? You've certainly overtaken all expectations the Numemon had."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -638,7 +638,7 @@ L1FE0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x240, 0xF63
+    say_93                 0x12, 0x240, 0xF63    ;= "Congratulations on becoming a Legend Tamer♪ Celebrating this is the very least I can do, nume! After all, you saved all those who had been kidnapped! And you didn't even break a sweat!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -713,7 +713,7 @@ L22A8:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xD77
+    say_93                 0x13, 0x241, 0xD77    ;= "Hurry before I change my mind! Get going, nume!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -723,7 +723,7 @@ L2308:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xD78
+    say_93                 0x13, 0x241, 0xD78    ;= "No matter what people say when they come here... The only one who we'll always follow and obey... Is the Local Champion, nume."
     textbox_close_92
     flag_set_45            0xAF3
     actor_set_pose_114     0x13, 1, 3, 0
@@ -734,7 +734,7 @@ L2370:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xD79
+    say_93                 0x13, 0x241, 0xD79    ;= "......... So we are to defend this place, nume? Alright, we'll do whatever the Local Champion asks us to, nume."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -744,7 +744,7 @@ L23D0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xD7A
+    say_93                 0x13, 0x241, 0xD7A    ;= "A Bronze Tamer isn't rare at all. Even over on Motherboard Continent there was at least 100! ......... ......... Then one day, they all just disappeared, nume."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -754,7 +754,7 @@ L2430:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xD7B
+    say_93                 0x13, 0x241, 0xD7B    ;= "A Silver Tamer isn't rare at all. There were about 100 of them in the Digital World! ......... ......... But where on earth did they go, nume...?"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -764,7 +764,7 @@ L2490:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xD7C
+    say_93                 0x13, 0x241, 0xD7C    ;= "A Gold Tamer isn't rare at all. There were at least 3 of them that we know about, nume! ......... ......... But I don't feel like talking about that right now..."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -774,7 +774,7 @@ L24F0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xD7D
+    say_93                 0x13, 0x241, 0xD7D    ;= "A Platinum Tamer isn't rare at all. When the world is on the verge of destruction... It's said that a Tamer would appear and save us all... ......... ......... You've become that Tamer spoken of in legends, nume! So you gotta save us! Go and show the world what you're made of!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -784,7 +784,7 @@ L2550:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xEAB
+    say_93                 0x13, 0x241, 0xEAB    ;= "People who fight the Selectors aren't rare at all, nume. There was about 30 of them in the Digital World! ......... ......... But then, you're the only one who's left..."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -794,7 +794,7 @@ L25B0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xF64
+    say_93                 0x13, 0x241, 0xF64    ;= "You're the first person to ever defeat a Selector, nume. I've never seen anyone as strong as you, Nor as hardworking or as kind as you, nume! The only ones who could possibly outdo you... Would be the Bandits, nume!"
     textbox_close_92
     flag_set_45            0xB3E
     actor_set_pose_114     0x13, 1, 3, 0
@@ -805,7 +805,7 @@ L2618:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xF65
+    say_93                 0x13, 0x241, 0xF65    ;= "You're incredible, you know that? I've never heard of anyone like you, nume. My heart always races whenever I hear about your efforts. Since I've secretly respected you, nume."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -815,7 +815,7 @@ L2678:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x241, 0xF66
+    say_93                 0x13, 0x241, 0xF66    ;= "Aside from you, I've never heard of anyone else getting Legend Rank. I'd never even heard of it until I heard about you, nume."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -890,7 +890,7 @@ L2940:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xD7E
+    say_93                 0x14, 0x242, 0xD7E    ;= "Fine, since we lost we'll allow you to pass, nume. Now hurry and go!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -900,7 +900,7 @@ L29A0:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xD7F
+    say_93                 0x14, 0x242, 0xD7F    ;= "What? The Local Champion disappeared? I see, so she's really gone, nume..."
     textbox_close_92
     flag_set_45            0xAF4
     actor_set_pose_114     0x14, 1, 3, 0
@@ -911,7 +911,7 @@ L2A08:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xD80
+    say_93                 0x14, 0x242, 0xD80    ;= "Until the day we are able to meet that person again... We'll get stronger and stronger, nume!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -921,7 +921,7 @@ L2A68:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xD81
+    say_93                 0x14, 0x242, 0xD81    ;= "So you're a Bronze Tamer, now? Then that means... You won at least once at the DigiColosseum, right, nume? I guess no matter how hard we work, the gap is just too wide..."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -931,7 +931,7 @@ L2AC8:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xD82
+    say_93                 0x14, 0x242, 0xD82    ;= "So you're a Silver Tamer, now? Guess that's how things are. We, who lost our Tamers, can't possibly hope to keep up, nume."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -941,7 +941,7 @@ L2B28:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xD83
+    say_93                 0x14, 0x242, 0xD83    ;= "So you're a Gold Tamer, now? I guess all I can do is laugh. I mean, you're not longer at a level we can compete with, nume. For some reason, I feel both relieved and disappointed, nume."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -951,7 +951,7 @@ L2B88:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xD84
+    say_93                 0x14, 0x242, 0xD84    ;= "So you're a Platinum Tamer, now? I see, then... You also defeated the Bandits in their released Digicore form? ........ Then, in place of the Bandits... You've gotta go save the world! You're the strongest Tamer in the Digital World, right, nume? So you have to go and defeat the Selectors, no matter what!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -961,7 +961,7 @@ L2BE8:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xEAC
+    say_93                 0x14, 0x242, 0xEAC    ;= "You're finally going to go fight the Selectors? Numemememe...♪ I've been waiting to hear that♪ I really believe in you! I know you can do it, nume!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -971,7 +971,7 @@ L2C48:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xF67
+    say_93                 0x14, 0x242, 0xF67    ;= "You really did save the Digital World, nume... Thank you so much! I'm glad I chose to believe in you! You're the best Tamer in the entire world, nume♪ ........ Well, aside from the Bandits, of course!"
     textbox_close_92
     flag_set_45            0xB3F
     actor_set_pose_114     0x14, 1, 3, 0
@@ -982,7 +982,7 @@ L2CB0:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xF68
+    say_93                 0x14, 0x242, 0xF68    ;= "You did a great job out there, but I can't help but ask... What are you doing wandering about around here, nume? Do you have too much free time?"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -992,7 +992,7 @@ L2D10:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x242, 0xF69
+    say_93                 0x14, 0x242, 0xF69    ;= "Legend Tamer...? I've heard of it, but... Is it some legendary rank or something like that, nume? And here I thought you'd retired from being a Tamer, nume."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -1017,7 +1017,7 @@ L2DB4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L2E34, 0, 0
     op175                  1

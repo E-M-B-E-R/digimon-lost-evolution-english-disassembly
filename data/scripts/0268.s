@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x21, 0x4000
+    op159                  1, 8, 0x21, 0x4000    ;= "This is an Iron Ball, isn't it? I get it! I just gotta stop it with my body, right?"
     op91                   0
     wait_frames_11         0x3C
     op83                   9, 1
@@ -240,11 +240,11 @@ L0E48:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x22, 0x4000
+    op159                  1, 8, 0x22, 0x4000    ;= "Well, that was a piece of cake! My Defense went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x94, 0
+    op159                  1, 0, 0x94, 0    ;= "Defense went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1108:
@@ -257,11 +257,11 @@ L1108:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x22, 0x4000
+    op159                  1, 8, 0x22, 0x4000    ;= "Well, that was a piece of cake! My Defense went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x94, 0
+    op159                  1, 0, 0x94, 0    ;= "Defense went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1200:
@@ -274,7 +274,7 @@ L1200:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x23, 0x4000
+    op159                  1, 8, 0x23, 0x4000    ;= "No... it's no good... This is impossible!"
     op91                   0
 L12A4:
     wait_frames_11         0x5A

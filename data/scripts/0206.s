@@ -95,7 +95,7 @@ L0358:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB4C
+    say_93                 0x13, 0x1E6, 0xB4C    ;= "What do you mean?! There must be some mistake! Maybe I may have done something a little unappealing, but... Surely you must like me! After all, I'm such a stunning woman!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     op81                   0x12, 2, 0
@@ -104,7 +104,7 @@ L0358:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E7, 0xB4D
+    say_93                 0x12, 0x1E7, 0xB4D    ;= "But you see... When you say that... Ummm..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0x12, -1, 0x66, 0x1000, 0
@@ -116,7 +116,7 @@ L0358:
     actor_set_pose_114     0x13, 3, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB4E
+    say_93                 0x13, 0x1E6, 0xB4E    ;= "If you have something to say, then hurry up and say it!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     op81                   0x13, 3, 0
@@ -130,7 +130,7 @@ L0358:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB4F
+    say_93                 0x13, 0x1E6, 0xB4F    ;= "And what're YOU looking at?! You're getting on my nerves! I'm gonna give each and every one of you the beating you deserve!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     op81                   8, 0, 0
@@ -140,7 +140,7 @@ L0358:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x4A, -1, -1
+    op101                  -1, -1, 0x4A, -1, -1    ;= "-" | "-" | "LadyDevimon" | "-" | "-"
     op103                  0x27
     op104                  0xF
     op102                  0x10
@@ -165,7 +165,7 @@ L0908:
     flag_set_45            0x6E6
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB50
+    say_93                 0x13, 0x1E6, 0xB50    ;= "What was I doing, again... Was I angry for some reason...?"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_place_77         0x12, -1, 0x68, 0x1000, 0
@@ -173,7 +173,7 @@ L0908:
     actor_set_pose_114     0x12, 3, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E7, 0xB51
+    say_93                 0x12, 0x1E7, 0xB51    ;= "U-ummm...?"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     op81                   0x13, 4, 0
@@ -183,7 +183,7 @@ L0908:
     actor_set_pose_114     0x13, 3, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E7, 0xB52
+    say_93                 0x12, 0x1E7, 0xB52    ;= "I-I'm awfully sorry, but you and I... We can't be together... You're just... Too scary..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     op81                   0x13, 1, 0
@@ -193,7 +193,7 @@ L0908:
     actor_set_pose_114     0x13, 3, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB53
+    say_93                 0x13, 0x1E6, 0xB53    ;= "Looks like I've finally awoken. How strange... I was looking at such a wonderful man, earlier. As I thought, my partner must be someone strong! Alright, ^P, I'll be going back now."
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     op81                   0x13, 5, 0
@@ -274,36 +274,36 @@ L0CD0:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB54
+    say_93                 0x14, 0x1F1, 0xB54    ;= "If you want to pass, you'll need to answer my quiz! Here comes the question! How many eyes do I have?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     wait_frames_11         0x3C
-    msg_setup_110          3, 0, 8, 0xB55, 0xB56, 0xB57, 0xB58
+    msg_setup_110          3, 0, 8, 0xB55, 0xB56, 0xB57, 0xB58    ;= "1!" | "2...?" | "3!" | "You've got 10, right?"
     if_var_goto_21         L0FD0, 0, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB59
+    say_93                 0x14, 0x1F1, 0xB59    ;= "Wrong! Too bad! The answer isn't one! Try again next time!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L0FD0:
     if_var_goto_21         L102C, 0, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB5A
+    say_93                 0x14, 0x1F1, 0xB5A    ;= "Wrong! What made you think that?? Two isn't correct! Try again next time!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L102C:
     if_var_goto_21         L1088, 0, 2
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB5B
+    say_93                 0x14, 0x1F1, 0xB5B    ;= "Correct! Is what I'd like to say... But you're wrong! I have another eye deep within my soul, you know! Too bad for you!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L1088:
     if_var_goto_21         L10E4, 0, 3
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB5C
+    say_93                 0x14, 0x1F1, 0xB5C    ;= "Whaaat?! I can't imagine having so many eyes! That's certainly something I need to consider more! In any case, I'm not letting you pass!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L10E4:
@@ -352,7 +352,7 @@ L12B8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E7, 0xA17
+    say_93                 0x12, 0x1E7, 0xA17    ;= "What? A lady wants to go on a date with me? ...Is it LadyDevimon...? Hm... Well you see, lately strange things have been happening... My stuff has gone missing... I've received blank letters... So, because of that, I'd like to hold off on any dating. Please tell her that my reply is 'No'."
     textbox_close_92
     flag_set_45            0x6E4
     actor_set_pose_114     0x12, 1, 5, 0
@@ -363,7 +363,7 @@ L1320:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E7, 0xA18
+    say_93                 0x12, 0x1E7, 0xA18    ;= "Is it you...? I've felt your gaze for quite a while. Such an intense gaze... Ugh... It gives me the chills..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -373,7 +373,7 @@ L1380:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E7, 0xA19
+    say_93                 0x12, 0x1E7, 0xA19    ;= "T-that was a scary event... My sympathies to you, too... LadyDevimon went on ahead back to the DigiBase..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -403,7 +403,7 @@ L1400:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L16E0, 0x38D, 1
+    op141                  L16E0, 0x38D, 1    ;= "Wizard Temple Key"
     flag_set_45            0x9CF
     op118                  0x15
     actor_set_frame_79     0x16, 6, -1, 0
@@ -426,7 +426,7 @@ L1400:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -443,7 +443,7 @@ L1400:
 L16E0:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -481,7 +481,7 @@ L17F8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1878, 0, 0
     op175                  1

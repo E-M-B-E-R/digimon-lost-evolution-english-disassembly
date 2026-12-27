@@ -63,7 +63,7 @@ L032C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xAB5
+    say_93                 0x12, 0x1DE, 0xAB5    ;= "Are you looking for Beauty Soap? What a coincidence, me too! It's fine and all, coming here after hearing such a rumor, but... When it comes to creating Beauty Soap, you need some Red Bubbles. Would you like to search for it, together? If we can manage to find it, I'll share some soap with you!"
     textbox_close_92
     flag_set_45            0x75C
     actor_set_pose_114     0x12, 1, 3, 0
@@ -74,7 +74,7 @@ L0394:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xAB6
+    say_93                 0x12, 0x1DE, 0xAB6    ;= "When it comes to creating Beauty Soap, you need some Red Bubbles! I'll do the making, so you go search for some Red Bubbles! I'm sure you can find some somewhere on this mountain!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -84,19 +84,19 @@ L03F4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xAB7
+    say_93                 0x12, 0x1DE, 0xAB7    ;= "Kya! This is it! This is it! You found it! Alright! Let's make some soap! Give me a minute... ............. Pweh! It's done! With this, you'll have lovely beautiful skin! Here you go, this is your portion."
     textbox_close_92
-    give_item_121          0x340, -1
+    give_item_121          0x340, -1    ;= "Red Soap"
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x341, 1
-    say_93                 0, 0, 0xABA
+    give_item_121          0x341, 1    ;= "Beauty Soap"
+    say_93                 0, 0, 0xABA    ;= "Obtained a Key Item! Beauty Soap"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xABB
+    say_93                 0x12, 0x1DE, 0xABB    ;= "What? Did you suspect I'd keep it all to myself? Of course not! In the end, I'm the most beautiful! So don't mind me!"
     textbox_close_92
     flag_set_45            0x75E
     actor_set_pose_114     0x12, 1, 3, 0
@@ -107,7 +107,7 @@ L04E4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DE, 0xABC
+    say_93                 0x12, 0x1DE, 0xABC    ;= "I'll be getting magazine offer after magazine offer, now! Ehehe!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -130,7 +130,7 @@ L0578:
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
     op122                  0x1F40
-    say_93                 0, 0, 0x7F1
+    say_93                 0, 0, 0x7F1    ;= "Obtained ^b bits!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -290,7 +290,7 @@ L0AC4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0B44, 0, 0
     op175                  1

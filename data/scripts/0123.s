@@ -53,15 +53,15 @@ L0228:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A7, 0xA45
-    give_item_121          0x334, -1
-    say_93                 0x12, 0x1A7, 0xA47
+    say_93                 0x12, 0x1A7, 0xA45    ;= "A letter from Monzaemon?? I wonder what's the problem...?"
+    give_item_121          0x334, -1    ;= "Entrusted Letter B"
+    say_93                 0x12, 0x1A7, 0xA47    ;= "Oh no! Damn it! I absent-mindedly tore it up! This is no good... I can't read it like this... Hey you... Sorry about this, but... Could you ask Monzaemon to send me another letter? I'll write a letter of apology, too. Okay, here, take this."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x335, 1
-    say_93                 0, 0, 0xA48
+    give_item_121          0x335, 1    ;= "Entrusted Letter C"
+    say_93                 0, 0, 0xA48    ;= "Obtained a Key Item! Request Letter C"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -74,7 +74,7 @@ L0304:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A7, 0xA49
+    say_93                 0x12, 0x1A7, 0xA49    ;= "Give that letter to Monzaemon. I'm counting on you!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -84,30 +84,30 @@ L0364:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A7, 0xA4A
-    give_item_121          0x336, -1
-    say_93                 0x12, 0x1A7, 0xA4C
+    say_93                 0x12, 0x1A7, 0xA4A    ;= "A reply from Monzaemon, huh? Give it to me!"
+    give_item_121          0x336, -1    ;= "Entrusted Letter D"
+    say_93                 0x12, 0x1A7, 0xA4C    ;= "Oh no! Damn it! The letter got dirty! I was doing calligraphy until now... So I smudged the writing... Hmmm... This isn't good... I can't read it like this... What should I do? Can you send one more letter?"
     textbox_close_92
 L03BC:
-    msg_setup_110          1, 0, 2, 0xA4D, 0xA4E, 0xA4D, 0xA4D
+    msg_setup_110          1, 0, 2, 0xA4D, 0xA4E, 0xA4D, 0xA4D    ;= "...Just one more." | "What?? I'm tired..." | "...Just one more." | "...Just one more."
     if_var_goto_21         L03F4, 0, 0
     branch2_2              L0430
 L03F4:
     if_var_goto_21         L0428, 0, 1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A7, 0xA4F
+    say_93                 0x12, 0x1A7, 0xA4F    ;= "Don't be like that! Just one more time, please!"
     textbox_close_92
 L0428:
     jump_1                 L03BC
 L0430:
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A7, 0xA50
+    say_93                 0x12, 0x1A7, 0xA50    ;= "Thank you! I'm counting on you!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x337, 1
-    say_93                 0, 0, 0xA51
+    give_item_121          0x337, 1    ;= "Entrusted Letter E"
+    say_93                 0, 0, 0xA51    ;= "Obtained a Key Item! Request Letter E"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -120,7 +120,7 @@ L04D8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A7, 0xA52
+    say_93                 0x12, 0x1A7, 0xA52    ;= "You're a great person, you know? Say hi to Monzaemon for me!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -235,7 +235,7 @@ L07E0:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74B
+    say_93                 0, 0, 0x74B    ;= "You used the 'Dig' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L3B08
@@ -249,7 +249,7 @@ L07E0:
 L09F0:
     if_var_goto_21         L0A58, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74A
+    say_93                 0, 0, 0x74A    ;= "You do not have a Digimon with the skill 'Dig' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -270,7 +270,7 @@ L0A7C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0AFC, 0, 0
     op175                  1

@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x18, 0x4000
+    op159                  1, 8, 0x18, 0x4000    ;= "Oh, there's even a Giant Rock here, huh? I just need to push it around for a bit, right?"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, 1, -8, 4, 0x800, 1
@@ -223,11 +223,11 @@ L0EAC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x19, 0x4000
+    op159                  1, 8, 0x19, 0x4000    ;= "Heh, a workout like this is nothing for me! My Attack went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x93, 0
+    op159                  1, 0, 0x93, 0    ;= "Attack went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0F8C:
@@ -240,11 +240,11 @@ L0F8C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x19, 0x4000
+    op159                  1, 8, 0x19, 0x4000    ;= "Heh, a workout like this is nothing for me! My Attack went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x93, 0
+    op159                  1, 0, 0x93, 0    ;= "Attack went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1064:
@@ -255,7 +255,7 @@ L1064:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1A, 0x4000
+    op159                  1, 8, 0x1A, 0x4000    ;= "It's not moving at all, huh? I bet it was impossible from the beginning."
     op91                   0
 L10E0:
     wait_frames_11         0x5A

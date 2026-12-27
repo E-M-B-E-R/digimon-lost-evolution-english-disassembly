@@ -50,7 +50,7 @@ L0220:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1C2, 0x96E
+    say_93                 0x13, 0x1C2, 0x96E    ;= "What do you want from me? I see... Well if its a request from Kokuwamon, I simply can't refuse! But there's one problem... My old Sap Branch is out of sap. I know! You can help find me another source! There should be another Sap Branch around here somewhere! I'm counting on you!"
     textbox_close_92
     flag_set_45            0x64E
     actor_set_pose_114     0x13, 1, 3, 0
@@ -61,7 +61,7 @@ L0288:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1C2, 0x96F
+    say_93                 0x13, 0x1C2, 0x96F    ;= "There should be another Sap Branch in Chip Forest somewhere! I'm counting on you!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -71,19 +71,19 @@ L02E8:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1C2, 0x970
+    say_93                 0x13, 0x1C2, 0x970    ;= "Oh, great! You found a Sap Branch! With this, I can finally make my electrifying Shocking Sap! ............ Here you go! Please pass this to Kokuwamon for me!"
     textbox_close_92
-    give_item_121          0x31E, -1
+    give_item_121          0x31E, -1    ;= "Sap Branch"
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x31F, 1
-    say_93                 0, 0, 0x972
+    give_item_121          0x31F, 1    ;= "Striking Sap"
+    say_93                 0, 0, 0x972    ;= "Obtained a Key Item! Shocking Sap"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1C2, 0x973
+    say_93                 0x13, 0x1C2, 0x973    ;= "Let me know if you ever wanna try this electrifying sensation!"
     textbox_close_92
     flag_set_45            0x650
     actor_set_pose_114     0x13, 1, 3, 0
@@ -94,7 +94,7 @@ L03D8:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1C2, 0x974
+    say_93                 0x13, 0x1C2, 0x974    ;= "Hey! Quit your dilly-dallying and get back there, quickly!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -126,7 +126,7 @@ L04A8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0528, 0, 0
     op175                  1

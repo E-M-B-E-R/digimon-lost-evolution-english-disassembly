@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x30, 0x4000
+    op159                  1, 8, 0x30, 0x4000    ;= "Hm? This is a Mobile Phone, right? I think I'll send some mail to ^P."
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x10, -8, 0x1000, 1
@@ -223,11 +223,11 @@ L0EC8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x31, 0x4000
+    op159                  1, 8, 0x31, 0x4000    ;= "Yay! I got a reply from ^P! My Friendship went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0FC8:
@@ -240,11 +240,11 @@ L0FC8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x31, 0x4000
+    op159                  1, 8, 0x31, 0x4000    ;= "Yay! I got a reply from ^P! My Friendship went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L10C0:
@@ -255,7 +255,7 @@ L10C0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x32, 0x4000
+    op159                  1, 8, 0x32, 0x4000    ;= "Hrmmm... ^P never sent a reply... I'm hurt..."
     op91                   0
 L113C:
     wait_frames_11         0x5A

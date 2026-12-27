@@ -57,29 +57,29 @@ L01C8:
     wait_fade_87           3
     wait_frames_11         0x78
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x182, 0x71
+    say_93                 0, 0x182, 0x71    ;= "...Huh? Where... am I...?"
     textbox_close_92
     wait_frames_11         0x3C
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x182, 0x72
+    say_93                 0, 0x182, 0x72    ;= "Uhmm... If I remember correctly... Yui and the others were taken onto that strange ship... And then... ... What happened after that...?"
     textbox_close_92
     wait_frames_11         0x3C
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x182, 0x73
+    say_93                 0, 0x182, 0x73    ;= "This place is giving me the creeps... It's pitch black, humid, and it stinks, too... EEK-!?! S-s-s-something slimy just touched me! What is this... small, cold jiggly stuff... ...There's more than one...?! H-hey... Yui?! Takuto?! Hiroyuki...?! Is anyone there?! ^P!?"
     textbox_close_92
     wait_frames_11         0xF
     sound_play_43          0x6C
     sound_wait_44          0x6C
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x182, 0x74
+    say_93                 0, 0x182, 0x74    ;= "What was that noise just now...?"
     textbox_close_92
     wait_frames_11         0xF
     sound_play_43          0x6D
     sound_wait_44          0x6D
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x182, 0x75
+    say_93                 0, 0x182, 0x75    ;= "Wha-... Just what is going on?! Hey, come on! Anyone, say something!"
     textbox_close_92
     wait_frames_11         0xF
     sound_play_43          0x59
@@ -87,12 +87,12 @@ L01C8:
     sound_play_43          0x2769
     wait_frames_11         0xF
     textbox_open_90        0, 0xA, 1, 0, 0x12
-    say_93                 0, 0, 0x76
+    say_93                 0, 0, 0x76    ;= "EMERGENCY! EMERGENCY! BRACE FOR IMPACT! CARGO EJECTION COUNTDOWN IS ABOUT TO COMMENCE! EMERGENCY, EMERGENCY BRACE FOR IMPACT!"
     textbox_close_92
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     op124                  4, 0x20000000
-    say_93                 0, 0x182, 0x77
+    say_93                 0, 0x182, 0x77    ;= "WHAAAAT...?!"
     textbox_close_92
     wait_frames_11         0xF
     sound_play_43          0x67
@@ -110,16 +110,16 @@ L01C8:
     wait_fade_87           0
     wait_frames_11         0x3C
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x196, 0x78
+    say_93                 0, 0x196, 0x78    ;= "...^P? Hey, ^P...?"
     textbox_close_92
     textbox_open_90        0, 9, 0
-    say_93                 0, 0x181, 0x79
+    say_93                 0, 0x181, 0x79    ;= "... It's no use. I don't hear any trace of a heartbeat."
     textbox_close_92
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x182, 0x7A
+    say_93                 0, 0x182, 0x7A    ;= "That's not where the heart is! Don't go saying something like that!"
     textbox_close_92
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x196, 0x7B
+    say_93                 0, 0x196, 0x7B    ;= "...Oh, you're awake?!"
     textbox_close_92
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x33, -1, 0
@@ -138,18 +138,18 @@ L01C8:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x7C
+    say_93                 0xB, 0x196, 0x7C    ;= "...^P, are you alright? This is the world us Digimon live in. It's called the Digital World. This island is called North Bridge, on Motherboard Continent. Let's see... Do you remember being on the Bandits' DigiShip?"
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x7D
+    say_93                 0xA, 0x182, 0x7D    ;= "I heard something about an 'Emergency', but... Was the ship under attack by someone...?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x7E
+    say_93                 0xB, 0x196, 0x7E    ;= "Hmm... I don't think it was attacked... I think that someone may have pressed the emergency exit button."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   9, 2, 0
@@ -164,12 +164,12 @@ L01C8:
     actor_set_pose_114     0xB, 3, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x7F
+    say_93                 0xA, 0x182, 0x7F    ;= "Someone...?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x181, 0x80
+    say_93                 9, 0x181, 0x80    ;= "Geh! Well... I mean... The button was... it was... ...Just so tempting... it was asking to be pressed...! R-really... it was impossible to just ignore it...! Seeing a button, anyone would be tempted to press it, right? Wouldn't you? You would! You totally would!... ...Right?"
     textbox_close_92
     actor_set_pose_114     9, 1, 5, 0
     op81                   8, 2, 0
@@ -181,17 +181,17 @@ L01C8:
     op82                   0xB, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x81
+    say_93                 0xA, 0x182, 0x81    ;= "Of course you'd be the guilty one! What's going on in that brain of yours?! Going and doing something crazy like that, think before you act!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x181, 0x82
+    say_93                 9, 0x181, 0x82    ;= "Well... it's just... I guess I was just following my heart...?"
     textbox_close_92
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x83
+    say_93                 0xA, 0x182, 0x83    ;= ".................. ...I see, so that's how it is."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     op81                   9, 0, 0
@@ -199,12 +199,12 @@ L01C8:
     op82                   9, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x84
+    say_93                 0xA, 0x182, 0x84    ;= "Then I'll just follow mine too. I'll just act... true to my own feelings..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x181, 0x85
+    say_93                 9, 0x181, 0x85    ;= "H-hey... Wait a minute, Asuka! Why the sudden change in tone? I'm sorry, I understand now, so please cut it out! When you say you'll follow your heart... Y-you're totally thinking about punching me, aren't you?!"
     textbox_close_92
     actor_set_pose_114     9, 1, 5, 0
     op81                   8, 2, 0
@@ -213,9 +213,9 @@ L01C8:
     actor_set_pose_114     0xB, 3, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x86
+    say_93                 0xB, 0x196, 0x86    ;= "Hey, guys..?"
     actor_set_pose_114     8, 1, 7, 0
-    say_93                 0xB, 0x196, 0x87
+    say_93                 0xB, 0x196, 0x87    ;= "There's something I still need to tell you."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   0xA, 0, 0
@@ -225,12 +225,12 @@ L01C8:
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x88
+    say_93                 0xA, 0x182, 0x88    ;= "What is it?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, 7, 0
-    say_93                 9, 0x181, 0x89
+    say_93                 9, 0x181, 0x89    ;= "...I see! I get it! Agumon is also the type who sees a button and needs to press it!"
     textbox_close_92
     actor_set_pose_114     9, 1, 7, 0
     actor_set_pose_114     0xA, 1, 1, 0
@@ -240,19 +240,19 @@ L01C8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x182, 0x8A
+    say_93                 0xA, 0x182, 0x8A    ;= "Be. Quiet."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, 5, 0
-    say_93                 9, 0x181, 0x8B
+    say_93                 9, 0x181, 0x8B    ;= "...Yes ma'am, sorry ma'am."
     textbox_close_92
     actor_set_pose_114     9, 1, 5, 0
     actor_set_pose_114     0xA, 1, 7, 0
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x8C
+    say_93                 0xB, 0x196, 0x8C    ;= "First, as you know, we don't have our own DigiShip."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   8, 6, 0
@@ -264,27 +264,27 @@ L01C8:
     op82                   0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x8D
+    say_93                 0xB, 0x196, 0x8D    ;= "Which means it'll be a while before you're able to return to your world."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x8E
+    say_93                 0xA, 0x182, 0x8E    ;= "Huh? Then how did you come to our world, Agumon?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x8F
+    say_93                 0xB, 0x196, 0x8F    ;= "I hitched a ride on the Bandits' DigiShip... But don't worry, we'll be ok! If we just go to where my friends are, Then we can find a DigiShip of our own!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x90
+    say_93                 0xA, 0x182, 0x90    ;= "I see... Then let's hurry and go meet with your friends!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x91
+    say_93                 0xB, 0x196, 0x91    ;= "Yeah, but before that, just listen to me for a second, okay?"
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   8, 4, 0
@@ -296,7 +296,7 @@ L01C8:
     op82                   0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x92
+    say_93                 0xB, 0x196, 0x92    ;= "There is a place ahead of here known as the DigiBase, That is where my friends live, and that's where we need to go. But before that, there are many wild Digimon in this area... If you get too close to them, they won't hesitate to attack you."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   8, 0, 0
@@ -308,12 +308,12 @@ L01C8:
     op82                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x93
+    say_93                 0xA, 0x182, 0x93    ;= "R-really?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x94
+    say_93                 0xB, 0x196, 0x94    ;= "But it'll be okay! I'll do my best to protect you guys. On top of that, ^P is a great Tamer!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -324,7 +324,7 @@ L01C8:
     op82                   0xB, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x95
+    say_93                 0xB, 0x196, 0x95    ;= "That reminds me... ^P, I forgot to give this to you earlier. It's a symbol of you becoming a Tamer. It's called a 'Digivice'."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     actor_set_pose_114     8, 1, 4, 0
@@ -337,8 +337,8 @@ L01C8:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x35F, 1
-    say_93                 0, 0, 0x96
+    give_item_121          0x35F, 1    ;= "Digivice"
+    say_93                 0, 0, 0x96    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -348,7 +348,7 @@ L01C8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x97
+    say_93                 0xB, 0x196, 0x97    ;= "When you want to use it, just press either the Start or X Button. Once the Digivice starts up, you'll see the Menu screen."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   0xB, 1, 0
@@ -357,7 +357,7 @@ L01C8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x98
+    say_93                 0xB, 0x196, 0x98    ;= "There's one more thing I'd like to ask of you, ^P."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   8, 6, 0
@@ -366,7 +366,7 @@ L01C8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x99
+    say_93                 0xB, 0x196, 0x99    ;= "When a Tamer acknowledges a Digimon as their Partner, The Tamer can then give that Digimon a nickname. So... I'd like it if you could give me a nickname, too!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     actor_set_frame_79     8, 0x2B, 1, 0
@@ -375,7 +375,7 @@ L01C8:
     op144                  0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x9A
+    say_93                 0xB, 0x196, 0x9A    ;= "My name is... ^0!? .................. I like it! Thank you, ^P!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     actor_set_frame_79     8, 0x2B, 1, 0
@@ -386,7 +386,7 @@ L01C8:
     op82                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x9C
+    say_93                 0xA, 0x182, 0x9C    ;= "Wait a minute... I feel like we've forgotten something important..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     op81                   9, 6, 0
@@ -394,17 +394,17 @@ L01C8:
     op82                   9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x9D
+    say_93                 0xB, 0x196, 0x9D    ;= "Oh... about that... I didn't mention it earlier, but... Those little ones you were with earlier..."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0x9E
+    say_93                 0xA, 0x182, 0x9E    ;= "That's it! Where are Yui and Takuto...?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0x9F
+    say_93                 0xB, 0x196, 0x9F    ;= "We must have gotten separated during the ejection."
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     op81                   8, 0, 0
@@ -416,12 +416,12 @@ L01C8:
     op82                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, 7, 0
-    say_93                 0xA, 0x182, 0xA0
+    say_93                 0xA, 0x182, 0xA0    ;= "WHAAAT?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, 3, 0
-    say_93                 0xB, 0x196, 0xA1
+    say_93                 0xB, 0x196, 0xA1    ;= "I-I-It'll be alright! We can ask around at the DigiBase! My friends can help come up with a way to find them! But this place is dangerous, we need to hurry to the DigiBase right away. ...Okay?"
     textbox_close_92
     actor_set_pose_114     0xB, 3, 3, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -475,8 +475,8 @@ L1900:
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
     textbox_open_90        0, 0, 0
-    say_93                 9, 0x196, 0x703
-    say_93                 9, 0x196, 0x704
+    say_93                 9, 0x196, 0x703    ;= "^P...？ ^P......！？"
+    say_93                 9, 0x196, 0x704    ;= "Thank goodness... You're finally awake."
     textbox_close_92
     wait_frames_11         0xF
     op41                   0x14
@@ -492,7 +492,7 @@ L1900:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, 3, 0
-    say_93                 9, 0x196, 0x705
+    say_93                 9, 0x196, 0x705    ;= "Don't worry about it, everyone faints at least once or twice. What's important isn't winning or losing... But never giving up, no matter what!"
     textbox_close_92
     actor_set_frame_79     9, 0x14, -1, 0
     actor_set_pose_114     9, 3, 3, 0
@@ -586,7 +586,7 @@ L201C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1B8, 0xC07
+    say_93                 0x13, 0x1B8, 0xC07    ;= "H-hi there, ^P... I-I finally mustered up the courage to come out of the water... I-I will work hard to be just like you, ^P... That's why... I want to thank you!"
     textbox_close_92
     flag_set_45            0xB79
     actor_set_pose_114     0x13, 1, 5, 0
@@ -597,7 +597,7 @@ L2084:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1B8, 0xC08
+    say_93                 0x13, 0x1B8, 0xC08    ;= "My next goal... Is to clear a quest, I guess..."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -607,7 +607,7 @@ L20E4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1B8, 0xC7F
+    say_93                 0x13, 0x1B8, 0xC7F    ;= "My next goal... Maybe to get even stronger...?"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -617,7 +617,7 @@ L2144:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1B8, 0xE7D
+    say_93                 0x13, 0x1B8, 0xE7D    ;= "My next goal is... To open up all the DigiPorts..."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -627,7 +627,7 @@ L21A4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x1B8, 0xEF7
+    say_93                 0x13, 0x1B8, 0xEF7    ;= "Oh, ^P, Have you been collecting Bug Plates? I heard you can find Susanoomon's Warp Plate on an expedition...! You'll need a level 70 Rookie stage Digimon to find it though..."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -663,7 +663,7 @@ L22D4:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1DD, 0xC09
+    say_93                 0x14, 0x1DD, 0xC09    ;= "Hey! You! I'm the incredible Kenkimon! Did you enjoy the taste of that Lava Juice!? I think I'm gonna wander around the cape, now! Hahaaah! See you around!"
     textbox_close_92
     flag_set_45            0xB7D
     actor_set_pose_114     0x14, 1, 3, 0
@@ -674,7 +674,7 @@ L233C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1DD, 0xC0A
+    say_93                 0x14, 0x1DD, 0xC0A    ;= "Hahaaah! Are you making use of DigiPorts?"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -684,7 +684,7 @@ L239C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1DD, 0xC80
+    say_93                 0x14, 0x1DD, 0xC80    ;= "The middle of Graphics Board! Isn't it cool?"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -694,7 +694,7 @@ L23FC:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1DD, 0xE7E
+    say_93                 0x14, 0x1DD, 0xE7E    ;= "You've been fufilling Quests, right? Hahah!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -704,7 +704,7 @@ L245C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1DD, 0xEF8
+    say_93                 0x14, 0x1DD, 0xEF8    ;= "Haha! ^P! Here's some good information for you! I heard you can find Chaosmon's Plate on an expedition...! You'll need a level 70 Champion stage Digimon to find it though..."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -739,13 +739,13 @@ L25BC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A9, 0xAFF
+    say_93                 0x12, 0x1A9, 0xAFF    ;= "Welcome to the Digital World Stamp Rally! Now let's work towards making a completed map frame! Once you gather all the Map Pieces in this world and combine them... You'll recieve a complete map, just for you! There are 4 Map Pieces hidden in chests in the following places... Palette Amazon Palace Laboratory Angler Tunnel Proxy Island Get them all, and I'll give you a special prize!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x348, 1
-    say_93                 0, 0, 0xB00
+    give_item_121          0x348, 1    ;= "Map Frame"
+    say_93                 0, 0, 0xB00    ;= "Obtained a Key Item! Map Frame"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -758,7 +758,7 @@ L267C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A9, 0xB01
+    say_93                 0x12, 0x1A9, 0xB01    ;= "There are 4 Map Pieces hidden in chests in the following places... Palette Amazon Palace Laboratory Angler Tunnel Proxy Island Get them all, and I'll give you a special prize!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -768,18 +768,18 @@ L26DC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A9, 0xB02
+    say_93                 0x12, 0x1A9, 0xB02    ;= "Welcome to the Digital World Stamp Rally! Congratulations! You have found all the Map Pieces! As promised, here is your reward!"
     textbox_close_92
-    give_item_121          0x348, -1
-    give_item_121          0x349, -1
-    give_item_121          0x34A, -1
-    give_item_121          0x34B, -1
-    give_item_121          0x34C, -1
+    give_item_121          0x348, -1    ;= "Map Frame"
+    give_item_121          0x349, -1    ;= "Map Piece A"
+    give_item_121          0x34A, -1    ;= "Map Piece B"
+    give_item_121          0x34B, -1    ;= "Map Piece C"
+    give_item_121          0x34C, -1    ;= "Map Piece D"
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x34D, 1
-    say_93                 0, 0, 0xB08
+    give_item_121          0x34D, 1    ;= "D World Map"
+    say_93                 0, 0, 0xB08    ;= "Obtained a Key Item! Digital World Map"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -792,7 +792,7 @@ L27D8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1A9, 0xB09
+    say_93                 0x12, 0x1A9, 0xB09    ;= "What a magnificent map! Be sure to take good care of it!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -817,7 +817,7 @@ L287C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L28FC, 0, 0
     op175                  1

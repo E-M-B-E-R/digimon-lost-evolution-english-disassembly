@@ -113,7 +113,7 @@ L0624:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x192, 0x4B2
+    say_93                 9, 0x192, 0x4B2    ;= "You're the first challenger we've had in a long time. You're the Tamer that came from West City, right? You must be a fool... or a coward. Maybe a blockhead? Well, which is it? Or perhaps it's all three?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
@@ -122,7 +122,7 @@ L0624:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x192, 0x4B3
+    say_93                 9, 0x192, 0x4B3    ;= "I suggest you brace yourself. Because you see... North City is on a completely different level to any other city! Not a single Tamer here is a push-over! You'll be lucky to get past me, the First Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x1E
@@ -132,7 +132,7 @@ L0624:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x192, 0x4B4
+    say_93                 9, 0x192, 0x4B4    ;= "Behold, for I'm the first Tamer to ever make it to the Graphics Board Continent! Yes, I'm the one who made it to Graphics Board North! Don't look so surprised!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x1E
@@ -146,14 +146,14 @@ L0624:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x192, 0x4B5
+    say_93                 9, 0x192, 0x4B5    ;= "Now that you understand, It's time I teach you a lesson! I'll be the first to beat you, and the first to end your journey!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x152, 0x151, 0x153, -1
+    op101                  -1, 0x152, 0x151, 0x153, -1    ;= "-" | "Darkdramon" | "Spinomon" | "Lotosmon" | "-"
     op103                  0x26
     op104                  0x1B
     op102                  0x10
@@ -177,7 +177,7 @@ L0AC0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x192, 0x4B6
+    say_93                 9, 0x192, 0x4B6    ;= "W-what's up with you?! Hey! Aren't I supposed to be the first?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -186,7 +186,7 @@ L0AC0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x192, 0x4B7
+    say_93                 9, 0x192, 0x4B7    ;= "The first to be beaten, and the first to lose, more like! Hmph! How annoying! I don't need any pity from someone like you!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -195,7 +195,7 @@ L0AC0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x192, 0x4B8
+    say_93                 9, 0x192, 0x4B8    ;= "It's not like I gave it my all just then, 'cause if I did... Just know that there's no way I'd lose to a Tamer like you! This isn't over, got it!? Don't forget that! And to be clear, I'm not running away, I'm temporarily retreating! Hmph!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -270,7 +270,7 @@ L0DA4:
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4B9
+    say_93                 9, 0x231, 0x4B9    ;= "What's that? You're a Tamer, right?? Then you must know the name of the Digimon by my side! If you tell me, I'll allow you to pass!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -280,7 +280,7 @@ L0DA4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4BA
+    say_93                 9, 0x231, 0x4BA    ;= "What are you spacing it out for? Why won't you answer me?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -290,14 +290,14 @@ L0DA4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4BB
+    say_93                 9, 0x231, 0x4BB    ;= "If you're a Tamer, then you must know this guy's name! I'm so close to remembering it, so why aren't you helping me?! I'll get you to give me the answer, no matter what!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  0x155, 0x154, -1, 0x156, -1
+    op101                  0x155, 0x154, -1, 0x156, -1    ;= "Butenmon" | "WaruSeadramon" | "-" | "HiAndromon" | "-"
     op103                  0x26
     op104                  0x1B
     op102                  0x10
@@ -317,7 +317,7 @@ L1204:
     flag_set_45            0x51B
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4BC
+    say_93                 9, 0x231, 0x4BC    ;= "Ah, I lost... Well, whatever, that's the least of my concerns right now. Now, you have to answer me! What is this Digimon's name?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -326,7 +326,7 @@ L1204:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4BD
+    say_93                 9, 0x231, 0x4BD    ;= "What's up with you... You're no help at all... Fine, I'll give you some hints! Here's hint number one! 'They're great at dancing and greedy when it comes to money.' Hint number two! 'They've been caught selling viruses on the black market!'"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -335,7 +335,7 @@ L1204:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4BE
+    say_93                 9, 0x231, 0x4BE    ;= "Ah... but... they're not a bad guy, so don't get the wrong idea, ok?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x1E
@@ -344,19 +344,19 @@ L1204:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4BF
+    say_93                 9, 0x231, 0x4BF    ;= "Enough already, just answer me! What on earth is my partner?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
 L1418:
-    msg_setup_110          1, 0, 1, 0x4C1, 0x4C2, 0x4C1, 0x4C0
+    msg_setup_110          1, 0, 1, 0x4C1, 0x4C2, 0x4C1, 0x4C0    ;= "WaruSeadramon!" | "An evil Digimon!" | "WaruSeadramon!" | "What is this Guard Tamer's Partner Digimon?"
     if_var_goto_21         L1450, 0, 0
     branch2_2              L14B4
 L1450:
     if_var_goto_21         L14AC, 0, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4C3
+    say_93                 9, 0x231, 0x4C3    ;= "Weren't you listening back there? I told you they're not a bad guy... They may be naiive, but they're not evil! Alright, I'm gonna ask you again."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
 L14AC:
@@ -365,7 +365,7 @@ L14B4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4C4
+    say_93                 9, 0x231, 0x4C4    ;= ".......................... Uhmmm... Uh....? Waru... Sea... Dramon...? WaruSea... WaruSea...? I've heard that somewhere before..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 1, 0
@@ -378,7 +378,7 @@ L14B4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4C5
+    say_93                 9, 0x231, 0x4C5    ;= "So I've definitely met this Digimon somewhere before, then. That's what I thought back then, too..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 6, 0
@@ -389,7 +389,7 @@ L14B4:
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x231, 0x4C6
+    say_93                 9, 0x231, 0x4C6    ;= "We first met back on South Bridge, but... Both this Digimon and I had lost our memories at the time. But somehow, it didn't feel like the first time we'd met................ ............................... Anyway, thanks for your help. I need to think a bit more."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 1, 0
@@ -459,7 +459,7 @@ L17A4:
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4C7
+    say_93                 9, 0x184, 0x4C7    ;= "If it isn't ^P... Have you come looking for us? Don't worry, Yui is here too. From the moment we were abandoned in this cruel world... I vowed I'd protect her, no matter what happened. This is a place where only the strongest of Tamers can reach... Therefore, it's currently the safest place in the Digital World."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x6F, 0x1000, 0
@@ -470,14 +470,14 @@ L17A4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4C8
+    say_93                 9, 0x184, 0x4C8    ;= "I will not allow anyone near her. I'll show you... that until now, and forevermore... It will be ME who'll protect her! WarGrowlmon...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 1, 0
     actor_set_pose_114     0xA, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1D5, 0x4C9
+    say_93                 0xA, 0x1D5, 0x4C9    ;= "Ready to fight at your command, my Tamer."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 1, 0
@@ -488,7 +488,7 @@ L17A4:
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4CA
+    say_93                 9, 0x184, 0x4CA    ;= "You're saying you've come to rescue us NOW..? So what were you doing when Yui was here, shivering in fear and crying out for help?! Where were you THEN?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 1, 0
@@ -497,7 +497,7 @@ L17A4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4CB
+    say_93                 9, 0x184, 0x4CB    ;= "I knew you'd come here. I had my Digimon report on you. That's why I sent Digimon to test you all. But you rejected us, ^P. And Asuka simply ran away. That's when I realized... even YOU are my enemies!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 0, 0
@@ -506,14 +506,14 @@ L17A4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4CC
+    say_93                 9, 0x184, 0x4CC    ;= "I see it now! You're all enemies! Anyone who comes near Yui is an enemy! And I will not allow anyone to lay a single finger on her!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  0x159, -1, 0x157, -1, 0x158
+    op101                  0x159, -1, 0x157, -1, 0x158    ;= "TGVespamon" | "-" | "WarGrowlmon" | "-" | "Gaiomon"
     op103                  0x27
     op104                  0x1B
     op102                  0x10
@@ -537,7 +537,7 @@ L1D08:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4CD
+    say_93                 9, 0x184, 0x4CD    ;= "I see... I knew it, I really am useless after all... I don't have the strength to be able to protect Yui... No matter how hard I try, nothing ever changes... I just don't know what to do anymore... ^P, please... Help Yui..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 4, 0
@@ -556,7 +556,7 @@ L1D08:
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4CE
+    say_93                 9, 0x184, 0x4CE    ;= "She's been like this since just after we arrived this world. No matter what I do, she just won't wake up..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 3, 0
@@ -564,12 +564,12 @@ L1D08:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4CF
+    say_93                 9, 0x184, 0x4CF    ;= "You said you've come to rescue us, didn't you?! ...then please! Help Yui now!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_spawn_53         0x73, 0, 0xC, 0x231, 7, 0, 7, 2, 0, 0, 0
     textbox_open_90        0, 9, 0
-    say_93                 0xC, 0x231, 0x4D0
+    say_93                 0xC, 0x231, 0x4D0    ;= "Hold on a minute, there! We heard everything!"
     textbox_close_92
     op81                   8, 0, 0
     op81                   9, 0, 0
@@ -598,37 +598,37 @@ L1D08:
     op71                   8, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4D1
+    say_93                 0xD, 0x23A, 0x4D1    ;= "Calm yourself, kid, everything will be alright. She's in a DigiComa. It sometimes happens to those whose hearts are too pure for this world. If we can find some 'Ginseng', we can cure her DigiComa instantly!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4D2
+    say_93                 9, 0x184, 0x4D2    ;= "'Ginseng'?! T-then I'll go look right away!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4D3
+    say_93                 0xD, 0x23A, 0x4D3    ;= "Again, settle down! You're gonna look for it... where exactly?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4D4
+    say_93                 9, 0x184, 0x4D4    ;= "B...But...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x4D5
+    say_93                 0xC, 0x231, 0x4D5    ;= "Trust in WaruSeadramon here's memories! Though of course, the one who helped restore those memories... Was none other than ^P♪"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4D6
+    say_93                 9, 0x184, 0x4D6    ;= "D-do you really know where we can find it?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4D7
+    say_93                 0xD, 0x23A, 0x4D7    ;= "You betcha! I remember eeeeeeverything now! It's on a small island nearby Proxy Port West. A Digimon called AncientWisemon lives there. You can ask them for the medicine. Having said that... AncientWisemon is kinda scary... A bit weird and intimidating. If anyone is gonna go, it should be ^P."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 1, 0
@@ -637,7 +637,7 @@ L1D08:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4D8
+    say_93                 0xD, 0x23A, 0x4D8    ;= "What's with the long face? Is it about that virus story from earlier? It was just a misunderstanding! That was just... uh... Hey! I worked with the Union as a Super Hacker of Justice to help save the world from destruction, you know!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 2, 0
@@ -646,12 +646,12 @@ L1D08:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x4D9
+    say_93                 0xC, 0x231, 0x4D9    ;= "And back then I was one of the Union Tamers who were saved. If it weren't for this guy, I wouldn't be here right now..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4DA
+    say_93                 0xD, 0x23A, 0x4DA    ;= "Exactly, that's how it is. And I thought I was the one being fooled!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     wait_frames_11         0xF
@@ -705,7 +705,7 @@ L25E0:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4DB
+    say_93                 9, 0x184, 0x4DB    ;= "Oh, ^P! Have you found the 'Ginseng' yet?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x1E
@@ -715,19 +715,19 @@ L25E0:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4DC
+    say_93                 9, 0x184, 0x4DC    ;= "What?! Not yet?? Why not?? But Yui's been stuck like this for ages!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xC, 1, 7, 0
     actor_set_pose_114     0xD, 3, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x4DD
+    say_93                 0xC, 0x231, 0x4DD    ;= "Hey now, settle down. Don't get yourself so worked up!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4DE
+    say_93                 0xD, 0x23A, 0x4DE    ;= "That's right, kid. Just believe in ^P."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_set_pose_114     0xC, 1, 3, 0
@@ -735,17 +735,17 @@ L25E0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4DF
+    say_93                 0xD, 0x23A, 0x4DF    ;= "I'll tell you the location again, so listen up, alright? Your destination is a small island near Proxy Port West. There you can ask AncientWisemon for the medicine. They're pretty intimidating, so don't push your luck!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x4E0
+    say_93                 0xC, 0x231, 0x4E0    ;= "If you just exit this building, and then go straight... You'll find the City Gates. Just exit there and you'll be close! Good luck!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4E1
+    say_93                 9, 0x184, 0x4E1    ;= ".......................... Please, ^P! We absolutely must get that 'Ginseng' no matter what! We believe in you!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -807,7 +807,7 @@ L2B1C:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4EB
+    say_93                 9, 0x184, 0x4EB    ;= "Oh, ^P! Have you got the 'Ginseng'?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x2000, 0
@@ -818,7 +818,7 @@ L2B1C:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4EC
+    say_93                 9, 0x184, 0x4EC    ;= "I see! I knew you would, ^P!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x79, 0x1000, 0
@@ -836,7 +836,7 @@ L2B1C:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4ED
+    say_93                 0xD, 0x23A, 0x4ED    ;= "You should use the 'Ginseng' on the girl right away."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_place_77         8, -1, 0x7C, 0x1000, 0
@@ -852,12 +852,12 @@ L2B1C:
     wait_frames_11         0xB4
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4EE
+    say_93                 9, 0x184, 0x4EE    ;= "W-why?! Nothing happened?! She's not waking up!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x4EF
+    say_93                 0xC, 0x231, 0x4EF    ;= "Don't panic, kid. Just give it time to work."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     wait_frames_11         0xF
@@ -871,7 +871,7 @@ L2B1C:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4F0
+    say_93                 9, 0x184, 0x4F0    ;= "Y...Yui...? Wake up, Yui! Please...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -903,7 +903,7 @@ L2B1C:
     op41                   0x2F
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4F1
+    say_93                 9, 0x184, 0x4F1    ;= "Alright! Yui's awake!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -924,23 +924,23 @@ L2B1C:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4F2
+    say_93                 9, 0x184, 0x4F2    ;= "Are you OK, Yui? Do you remember where we are? Can you say my name?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x4F3
+    say_93                 0xB, 0x183, 0x4F3    ;= "Taku...to..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4F4
+    say_93                 9, 0x184, 0x4F4    ;= "T-that's it! What about your own name...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op95                   0x3C
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x4F5
+    say_93                 0xB, 0x183, 0x4F5    ;= "Takuto..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     op81                   8, 4, 0
@@ -951,29 +951,29 @@ L2B1C:
     wait_frames_11         0x3C
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4F6
+    say_93                 0xD, 0x23A, 0x4F6    ;= "It didn't... work...?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x4F7
+    say_93                 0xB, 0x183, 0x4F7    ;= "Ta...Takuto... Takuto, Takuto! Takuto! ...................... I'm sorry... I caused you so much trouble..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     op95                   -1
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x4F8
+    say_93                 0xC, 0x231, 0x4F8    ;= "You scared me...! Looks like the medicine did work..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4F9
+    say_93                 9, 0x184, 0x4F9    ;= "W-what are you saying... That's embarassing... I really didn't... do much at all... Hahahaha...♪"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x1E
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x4FA
+    say_93                 0xB, 0x183, 0x4FA    ;= "I could hear you the entire time, you know? You kept telling me, 'It'll be alright, it'll be alright,' and stayed with me. Thank you for everything, Takuto."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     op81                   9, 1, 0
@@ -982,7 +982,7 @@ L2B1C:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4FB
+    say_93                 9, 0x184, 0x4FB    ;= "...Ah!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 5, 0
@@ -1001,7 +1001,7 @@ L2B1C:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x4FC
+    say_93                 9, 0x184, 0x4FC    ;= "A...! As I said...! (sniff!) It- it- it was... no... no big... deal! (sniff) Buahahahah...♪"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -1016,17 +1016,17 @@ L2B1C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x4FD
+    say_93                 0xD, 0x23A, 0x4FD    ;= "Take it easy, kid. You look like you're on the verge of tears, there."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1D5, 0x4FE
+    say_93                 0xA, 0x1D5, 0x4FE    ;= "My Tamer as not been able to 'Take it easy' in a very long time. Rather, he has been fighting tooth and nail this entire time. With Yui not waking up, and the Selectors attacking... Without a soul in this world he could trust... When we first met, he belived everyone was an enemy. He's probably still struggling with that way of thinking, now..."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x4FF
+    say_93                 0xC, 0x231, 0x4FF    ;= "Hmmm... Kid may be small, but he's still a man, I guess..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -1043,19 +1043,19 @@ L2B1C:
     actor_set_pose_114     0xD, 3, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x500
+    say_93                 0xB, 0x183, 0x500    ;= "Hey, Takuto... Let's go back, alright? To where everyone else is..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     wait_frames_11         0xF
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x184, 0x501
+    say_93                 9, 0x184, 0x501    ;= "............................ ...Yeah..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x183, 0x502
+    say_93                 0xB, 0x183, 0x502    ;= "^P... Could you please take us to where everyone else is waiting?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1067,12 +1067,12 @@ L2B1C:
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x231, 0x503
+    say_93                 0xC, 0x231, 0x503    ;= "I'm glad. That's a weight off my shoulders."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x23A, 0x504
+    say_93                 0xD, 0x23A, 0x504    ;= "Good for you, kid. And for you too, ^P... We're gonna stick around here a while longer, so... If you run into any trouble, don't hesitate to call us, alright?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_set_frame_79     8, 0x29, -1, 0
@@ -1112,7 +1112,7 @@ L3DDC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x231, 0xE20
+    say_93                 0x12, 0x231, 0xE20    ;= "Ah, ummm... Please don't mind us."
     textbox_close_92
     flag_set_45            0xAF6
     actor_set_pose_114     0x12, 1, 1, 0
@@ -1123,7 +1123,7 @@ L3E44:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x231, 0xE21
+    say_93                 0x12, 0x231, 0xE21    ;= "My partner is starting to remember something."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 1, 0
     op57
@@ -1145,7 +1145,7 @@ L3F00:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x23A, 0xE22
+    say_93                 0x13, 0x23A, 0xE22    ;= "WaruSea... Waru... Sea...? ......... I think I'm remembering something."
     textbox_close_92
     flag_set_45            0xAF7
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1156,7 +1156,7 @@ L3F68:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x23A, 0xE23
+    say_93                 0x13, 0x23A, 0xE23    ;= "I am... WaruSea♪ I'm not bad, I'm just WaruSea♪ I'm actually nice, WaruSea♪ ......... ...OH?! I finally remembered something?!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -1217,7 +1217,7 @@ L4198:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xE24
+    say_93                 0x16, 0x23A, 0xE24    ;= "Oh, if it isn't ^P. How're the kids doing? I'm glad everyone's safe!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1227,7 +1227,7 @@ L41F8:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xE25
+    say_93                 0x16, 0x23A, 0xE25    ;= "Oh, so you're a Bronze Tamer, now! Though I think it took you too long to reach this rank!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1237,7 +1237,7 @@ L4258:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xE26
+    say_93                 0x16, 0x23A, 0xE26    ;= "What, you became a Silver Tamer?! Welll, it IS you after all, ^P."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1247,7 +1247,7 @@ L42B8:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xE27
+    say_93                 0x16, 0x23A, 0xE27    ;= "Whoa! You became a Gold Tamer?! Wow! That's awesome! You did it! Amazing job!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1257,7 +1257,7 @@ L4318:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xE28
+    say_93                 0x16, 0x23A, 0xE28    ;= "I see... That's why things seemed noisy here... Those Selectors finally made their attack for real... Still, ^P! So long as your here, I know the Digital World is in safe hands!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1267,7 +1267,7 @@ L4378:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xEC7
+    say_93                 0x16, 0x23A, 0xEC7    ;= "You're... really doing some amazing work, you know? I've said this before, to just leave the Selectors be. After all, you don't lose or gain anything from it, right? But I guess that's how it is for the world's best Tamer. You truly are super cool!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1277,7 +1277,7 @@ L43D8:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xFB5
+    say_93                 0x16, 0x23A, 0xFB5    ;= "You did it, [Player Name}! I knew you could! The rumor mentioned you not only defeated the Selectors, But you also eliminated the Bandits as well. ...Huh? Is that not right?"
     textbox_close_92
     flag_set_45            0xB58
     actor_set_pose_114     0x16, 1, 3, 0
@@ -1288,7 +1288,7 @@ L4440:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xFB6
+    say_93                 0x16, 0x23A, 0xFB6    ;= "Sounds like the Bandits tried to defeat the Selectors as well... ...I can't help but feel troubled hearing something like that... Does that mean those guys weren't bad all along...?"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1298,7 +1298,7 @@ L44A0:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x23A, 0xFB7
+    say_93                 0x16, 0x23A, 0xFB7    ;= "Whoa! Legend Tamer! Now you've gone and done it! I knew all along you were one incredible Tamer, damn it! As expected of the Tamer I found to have potential!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 3, 0
     op57
@@ -1359,7 +1359,7 @@ L46D0:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xE29
+    say_93                 0x17, 0x231, 0xE29    ;= "I remember now... It was that Local Champion kid... There were rumors about him amongst the Digimon here. They used to say 'He'll become a really powerful Tamer!' Well, in any case, that kid must have been pretty cool, huh?"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1369,7 +1369,7 @@ L4730:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xE2A
+    say_93                 0x17, 0x231, 0xE2A    ;= "Oh my, you've become a Bronze Tamer? I wonder if you'll pass me, some day?"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1379,7 +1379,7 @@ L4790:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xE2B
+    say_93                 0x17, 0x231, 0xE2B    ;= "Oh my, Silver Tamer? Did you just overtake me? Awww, I wanted to be the cool senior just a bit longer...♪"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1389,7 +1389,7 @@ L47F0:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xE2C
+    say_93                 0x17, 0x231, 0xE2C    ;= "Oh my, Gold Tamer? You're way past me, now, huh? But because it's you, ^P, I'll let it go♪"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1399,7 +1399,7 @@ L4850:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xE2D
+    say_93                 0x17, 0x231, 0xE2D    ;= "Becoming a Platinum Tamer is amazing, but... Facing off against the Selectors all by yourself is even more so... Just which Super Hero are you, anyway?! You're just waaay too cool! I'm shaking here!"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1409,7 +1409,7 @@ L48B0:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xEC8
+    say_93                 0x17, 0x231, 0xEC8    ;= "You really are going to fight the Selectors all by yourself, huh? You're amazing... In that case, I'll throw out the confetti! And WaruSea will handle the smoke and lighting! That'll make you even cooler, don't you think?"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1419,7 +1419,7 @@ L4910:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xFB8
+    say_93                 0x17, 0x231, 0xFB8    ;= "Oh my, if it isn't our savior! Welcome! Come in!♪ What's up with that amused face...? Isn't that what everyone in the area's calling you? Then it must be true, huh? Right, savior?♪"
     textbox_close_92
     flag_set_45            0xB59
     actor_set_pose_114     0x17, 1, 3, 0
@@ -1430,7 +1430,7 @@ L4978:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xFB9
+    say_93                 0x17, 0x231, 0xFB9    ;= "But to think you handled it all on your own... What's that? You weren't all alone...? The Bandits helped you...? You mean THOSE shady guys...? Huh... I guess you shouldn't judge people by their looks..."
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1440,7 +1440,7 @@ L49D8:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x17, 0x231, 0xFBA
+    say_93                 0x17, 0x231, 0xFBA    ;= "Oh my, this time you're going for Legend Tamer?! I had heard about Tamers becoming legendary before, but... I didn't realize it was an actual Tamer Rank... But well... It suits you well, ^P! After all, you're already a legend♪"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 3, 0
     op57
@@ -1465,7 +1465,7 @@ L4A7C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L4AFC, 0, 0
     op175                  1

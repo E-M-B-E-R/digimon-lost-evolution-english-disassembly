@@ -35,8 +35,8 @@ L015C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x34F, 1
-    say_93                 0, 0, 0xB23
+    give_item_121          0x34F, 1    ;= "Blue Patch"
+    say_93                 0, 0, 0xB23    ;= "Obtained a Key Item! Blue Patch"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -60,8 +60,8 @@ L0210:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xD, 3
-    say_93                 0, 0, 0x7E8
+    give_item_121          0xD, 3    ;= "Paralysis Heal"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -95,7 +95,7 @@ L032C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L03AC, 0, 0
     op175                  1

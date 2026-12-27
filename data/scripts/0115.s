@@ -46,14 +46,14 @@ L020C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F7, 0xAA7
+    say_93                 0x12, 0x1F7, 0xAA7    ;= "I am here. Let us fight!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  0x57, -1, -1, -1, 0x58
+    op101                  0x57, -1, -1, -1, 0x58    ;= "Antylamon" | "-" | "-" | "-" | "Lopmon"
     op103                  0x26
     op104                  0xD
     op102                  0x10
@@ -76,7 +76,7 @@ L0324:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F7, 0xAA8
+    say_93                 0x12, 0x1F7, 0xAA8    ;= "I lost. You are strong."
     textbox_close_92
     flag_set_45            0x753
     actor_set_pose_114     0x12, 1, 5, 0
@@ -87,7 +87,7 @@ L03B0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F7, 0xAA9
+    say_93                 0x12, 0x1F7, 0xAA9    ;= "You have defeated all. Go fight AncientSphinxmon."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -109,14 +109,14 @@ L046C:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x186, 0xB0E
+    say_93                 0x13, 0x186, 0xB0E    ;= "As I thought... The rumors are true. I never thought you would become a Legendary Tamer. I'll make you prove to me that it wasn't just a fluke!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x8A, 0x89, -1, -1
+    op101                  -1, 0x8A, 0x89, -1, -1    ;= "-" | "AVolcamon" | "EXEraser β" | "-" | "-"
     op103                  0x27
     op104                  0xD
     op102                  0x10
@@ -139,7 +139,7 @@ L0584:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x186, 0xB0F
+    say_93                 0x13, 0x186, 0xB0F    ;= "Hmph... I see. You're the real deal, ^P. It's a mystery to me, but I realize I cannot compare to you... But... I'm relieved. You sure have gotten stronger! Congratulations!"
     textbox_close_92
     flag_set_45            0x7B6
     actor_set_pose_114     0x13, 1, 5, 0
@@ -150,7 +150,7 @@ L0610:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x186, 0xB10
+    say_93                 0x13, 0x186, 0xB10    ;= "You sure have gotten stronger! Congratulations!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -172,8 +172,8 @@ L06A4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x36, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x36, 1    ;= "Finned Spear"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -213,7 +213,7 @@ L07E4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0864, 0, 0
     op175                  1

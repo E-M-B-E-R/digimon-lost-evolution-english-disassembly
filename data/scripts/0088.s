@@ -42,14 +42,14 @@ L01C0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DF, 0xA0F
+    say_93                 0x12, 0x1DF, 0xA0F    ;= "I am Deputymon! I'm in the midst of training! Are you the training partner that Ninjamon told me about? Got it! It may be a casual match, but let's do this!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x48, -1, -1
+    op101                  -1, -1, 0x48, -1, -1    ;= "-" | "-" | "Deputymon" | "-" | "-"
     op103                  0x26
     op104                  4
     op102                  0x10
@@ -72,14 +72,14 @@ L02D8:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DF, 0xA10
+    say_93                 0x12, 0x1DF, 0xA10    ;= "Phew! I'm finally all warmed up! Okay, let's go one more round, please!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x49, -1, -1
+    op101                  -1, -1, 0x49, -1, -1    ;= "-" | "-" | "Deputymon" | "-" | "-"
     op103                  0x26
     op104                  4
     op102                  0x10
@@ -102,7 +102,7 @@ L0414:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DF, 0xA11
+    say_93                 0x12, 0x1DF, 0xA11    ;= "Thank you very much! You really are great! Actually... I'd really like to go one more round against you... No, no, I better stop now! When I get stronger, I'll ask for your help again! Send my regards to Ninjamon, too!"
     textbox_close_92
     flag_set_45            0x6DA
     actor_set_pose_114     0x12, 1, 3, 0
@@ -113,7 +113,7 @@ L04A0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DF, 0xA12
+    say_93                 0x12, 0x1DF, 0xA12    ;= "I want to push my limits!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -135,8 +135,8 @@ L0534:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          5, 5
-    say_93                 0, 0, 0x7E8
+    give_item_121          5, 5    ;= "Ether"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -193,7 +193,7 @@ L0718:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0798, 0, 0
     op175                  1

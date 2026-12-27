@@ -63,18 +63,18 @@ L01A0:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x186, 0x8B9
+    say_93                 9, 0x186, 0x8B9    ;= "It would be such a simple matter to take that kid down, It's just such a pity my stomach suddenly started acting up...! Looks like I've also escaped having my head shaven, too...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x187, 0x8BA
+    say_93                 0xA, 0x187, 0x8BA    ;= "Fine, fine, I get it. You would have won if you did fight them, I know."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     0xA, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x187, 0x8BB
+    say_93                 0xA, 0x187, 0x8BB    ;= "...So why don't you go ahead and fight them?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   9, 0, 0
@@ -84,19 +84,19 @@ L01A0:
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x186, 0x8BC
+    say_93                 9, 0x186, 0x8BC    ;= "Y-y-y-you followed me all this way...?! You stalker! Police! Come quick!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 1, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x187, 0x8BD
+    say_93                 0xA, 0x187, 0x8BD    ;= "...What's with that dumb act? Just give it up already."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x186, 0x8BE
+    say_93                 9, 0x186, 0x8BE    ;= "I-I-I-I have no problem fighting them, but... Ladies first... isn't that right...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 2, 0
@@ -105,7 +105,7 @@ L01A0:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x187, 0x8BF
+    say_93                 0xA, 0x187, 0x8BF    ;= "Argh, alright, enough already with your complaining. I'll just have to beat some sense into you myself!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     9, 1, 7, 0
@@ -119,14 +119,14 @@ L01A0:
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x186, 0x8C0
+    say_93                 9, 0x186, 0x8C0    ;= "Fine then, I'll do it! I've made up my mind! Well, not really... But I'll do it, anyway! I'll show you how a real man does things!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x23E, 0x23F, 0x240, -1
+    op101                  -1, 0x23E, 0x23F, 0x240, -1    ;= "-" | "Neptunemon" | "Anubismon" | "JumboGamemon" | "-"
     op103                  0x27
     op104                  7
     op102                  0x10
@@ -150,7 +150,7 @@ L0788:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x186, 0x8C1
+    say_93                 9, 0x186, 0x8C1    ;= "If spirit alone was all that was needed to win, Life would be a lot easier, don't you think? Now then, have you learned your lesson, boys and girls? In a situation like this, the best option is to... RETREAT!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x6B, 0x2000, 0
@@ -169,7 +169,7 @@ L0788:
     actor_set_pose_114     0, 1, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x187, 0x8C2
+    say_93                 0xA, 0x187, 0x8C2    ;= "I'm sure they've learned a pretty valuable lesson, That being not to judge a Tamer's ability by looks alone. And that good-for-nothing losers will always remain that way... But remember this... No matter how powerful you are, Working alone will only get you so far, you got that?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         0xA, -1, 0x6C, 0x2000, 0
@@ -231,7 +231,7 @@ L0B40:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0BC0, 0, 0
     op175                  1

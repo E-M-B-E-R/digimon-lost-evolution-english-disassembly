@@ -121,17 +121,17 @@ L0548:
     wait_fade_87           3
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1AD, 0x158
+    say_93                 0xD, 0x1AD, 0x158    ;= "Hey boss, that was one heck of a shockwave, wasn't it?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1AE, 0x159
+    say_93                 0xE, 0x1AE, 0x159    ;= "Yeah, it was. Earthquakes like that don't often occur in the Digital World, do they?"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xF, 4, -1, 0
-    say_93                 0xF, 0x1AF, 0x15A
+    say_93                 0xF, 0x1AF, 0x15A    ;= "That's right, it certainly gave me quite the shock."
     textbox_close_92
     actor_set_pose_114     0xF, 3, -1, 0
     actor_set_pose_114     0xE, 3, 5, 0
@@ -139,17 +139,17 @@ L0548:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xF, 4, -1, 0
-    say_93                 0xF, 0x1AF, 0x15B
+    say_93                 0xF, 0x1AF, 0x15B    ;= "This weird thing suddenly sprouted out from the ground... Just what on earth is it?"
     textbox_close_92
     actor_set_pose_114     0xF, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1AD, 0x15C
+    say_93                 0xD, 0x1AD, 0x15C    ;= "What was it, again... I've seen it somewhere before..."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1AE, 0x15D
+    say_93                 0xE, 0x1AE, 0x15D    ;= "It doesn't matter, it has nothing to do with us. They may as well just be pebbles on the sidewalk."
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     camera_look_at_74      0xE, 0, 0, 0x2000, 0
@@ -157,12 +157,12 @@ L0548:
     actor_set_pose_114     0xE, 3, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1AD, 0x15E
+    say_93                 0xD, 0x1AD, 0x15E    ;= "Wow, boss! You're not bothered in the slightest, are you?! How cool!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xF, 4, -1, 0
-    say_93                 0xF, 0x1AF, 0x15F
+    say_93                 0xF, 0x1AF, 0x15F    ;= "You really are one to be admired!"
     textbox_close_92
     actor_set_pose_114     0xF, 3, -1, 0
     op41                   -1
@@ -324,27 +324,27 @@ L0548:
     wait_frames_11         0x3C
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x160
+    say_93                 0xC, 0x189, 0x160    ;= "Operation Defrag Phase 2 Commencing mission. Eraser Team A Erase the Lost Digimon. Eraser Team B Destroy the Evolution Tree. ...Erase!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     8, 4, -1, 0
-    say_93                 8, 0x189, 0x161
+    say_93                 8, 0x189, 0x161    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     8, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x189, 0x161
+    say_93                 9, 0x189, 0x161    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x189, 0x161
+    say_93                 0xA, 0x189, 0x161    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x161
+    say_93                 0xB, 0x189, 0x161    ;= "Erase!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_place_77         0xD, -1, 0x79, 0x2000, 0
@@ -363,32 +363,32 @@ L0548:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1AD, 0x162
+    say_93                 0xD, 0x1AD, 0x162    ;= "H-hey, what's up with you guys? What do you think you're doing?!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xF, 4, -1, 0
-    say_93                 0xF, 0x1AF, 0x163
+    say_93                 0xF, 0x1AF, 0x163    ;= "This here is the DigiBase, where Evolution is supervised. We won't have anyone loitering around here without permission!"
     textbox_close_92
     actor_set_pose_114     0xF, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1AE, 0x164
+    say_93                 0xE, 0x1AE, 0x164    ;= "Now, now, calm down for a second Geremon, Mushroomon. Don't you think we should give these guys a chance to run, first? Ya catch my drift? If you hurry and disappear, you'll be saved from a world of hurt."
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x165
+    say_93                 0xC, 0x189, 0x165    ;= "Selectors select, Erasers erase. We're built for, and solely exist for that purpose alone."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x166
+    say_93                 0xB, 0x189, 0x166    ;= "We do not require your mercy or forgiveness. We have no need to escape. We have no need to disappear."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x189, 0x167
+    say_93                 0xA, 0x189, 0x167    ;= "Checking erase list. Confirming Lost Digimon type. Erase Sukamon. Erase Geremon. Erase Mushroomon."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   0xD, 6, 0
@@ -400,13 +400,13 @@ L0548:
     op82                   0xF, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1AE, 0x168
+    say_93                 0xE, 0x1AE, 0x168    ;= "Erased...? What are ya going on about?"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     actor_set_frame_79     8, 0x2D, -1, 0
     wait_frames_11         0x1E
     textbox_open_90        0, 9, 0
-    say_93                 8, 0x189, 0x169
+    say_93                 8, 0x189, 0x169    ;= "Erase!"
     textbox_close_92
     actor_set_frame_79     8, 0x2F, -1, 0
     sound_play_43          0x74
@@ -423,7 +423,7 @@ L0548:
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     8, 4, -1, 0
-    say_93                 8, 0x189, 0x16A
+    say_93                 8, 0x189, 0x16A    ;= "Erasure complete."
     textbox_close_92
     actor_set_pose_114     8, 1, -1, 0
     actor_set_pose_114     8, 1, 1, 0
@@ -432,7 +432,7 @@ L0548:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x16B
+    say_93                 0xC, 0x189, 0x16B    ;= "Eraser Team A, Shift into three-manned formation. Locate the listed Lost Digimon and erase them."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     wait_frames_11         0xF
@@ -851,7 +851,7 @@ L28B4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x17A
+    say_93                 9, 0x182, 0x17A    ;= "I don't see any strange guys around here or anything, but..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     9, 1, 5, 0
@@ -865,21 +865,21 @@ L28B4:
     camera_set_72          0x70, 0x118, 0x2000, 0
     wait_camera_73         0
     textbox_open_90        0, 0, 0
-    say_93                 9, 0x182, 0x17B
+    say_93                 9, 0x182, 0x17B    ;= "I also don't see any Digimon, either..."
     textbox_close_92
     textbox_open_90        0, 9, 0
-    say_93                 0xA, 0x181, 0x17C
+    say_93                 0xA, 0x181, 0x17C    ;= "Could they have been startled by that earthquake and ran away?"
     textbox_close_92
     camera_set_72          0x60, 0x40, 0x2000, 0
     wait_camera_73         0
     textbox_open_90        0, 9, 0
-    say_93                 9, 0x182, 0x17D
+    say_93                 9, 0x182, 0x17D    ;= "As for the DigiBase... It's a little shaken up, but it seems to still be in one piece."
     textbox_close_92
     textbox_open_90        0, 0, 0
-    say_93                 0xA, 0x181, 0x17E
+    say_93                 0xA, 0x181, 0x17E    ;= "Those Bandits really made me worried for a moment, there!"
     textbox_close_92
     textbox_open_90        0, 9, 0
-    say_93                 9, 0x182, 0x17F
+    say_93                 9, 0x182, 0x17F    ;= "Wait a minute! Something's coming from inside the DigiBase..."
     textbox_close_92
     actor_set_pose_114     9, 1, 7, 0
     op41                   -1
@@ -905,7 +905,7 @@ L28B4:
     actor_set_pose_114     0xC, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x180
+    say_93                 0xB, 0x189, 0x180    ;= "Eraser Team B Mission complete. Evolution Tree destroyed, program amended."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_place_77         8, -1, 0x86, 0x2000, 0
@@ -918,34 +918,34 @@ L28B4:
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x181
+    say_93                 9, 0x182, 0x181    ;= "Wait right there! You guys are... Could you be the Selectors aiming to destroy this world?! What are you doing here?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x182
+    say_93                 0xA, 0x181, 0x182    ;= "If you laid even a finger on those Digimon, I won't forgive you!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     0xB, 1, 3, 0
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x183
+    say_93                 0xB, 0x189, 0x183    ;= "Selectors are beings who select what is necessary. We, the Erasers, are beings who erase the unnecessary."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x184
+    say_93                 0xC, 0x189, 0x184    ;= "Checking erase list. Checking erase list."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x185
+    say_93                 9, 0x182, 0x185    ;= "Could it be... the Digimon in the DigiBase..? No way... Did you erase them?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x186
+    say_93                 0xA, 0x181, 0x186    ;= "Looks like they're looking to erase us next...!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   0xB, 0, 0
@@ -955,12 +955,12 @@ L28B4:
     op82                   0xC, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x187
+    say_93                 0xB, 0x189, 0x187    ;= "Digivice detected! Undercover Tamer discovered! Digivice detected! Undercover Tamer discovered!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x188
+    say_93                 0xC, 0x189, 0x188    ;= "Confirm Tamer's ability. Initiate battle! Confirm Tamer's ability. Initiate battle!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     actor_set_frame_79     0xB, 0x2C, -1, 0
@@ -968,12 +968,12 @@ L28B4:
     actor_set_pose_114     0xA, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x189
+    say_93                 9, 0x182, 0x189    ;= "Undercover... Tamer? What are you talking about? We're not exactly hiding from you guys..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x18A
+    say_93                 0xA, 0x181, 0x18A    ;= "Looks like these guys are lookin' for a fight! Good luck, ^P! Kick their butts!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     9, 1, 7, 0
@@ -985,7 +985,7 @@ L28B4:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0xB, -1, 0xC, -1
+    op101                  -1, 0xB, -1, 0xC, -1    ;= "-" | "Leomon" | "-" | "Ogremon" | "-"
     op103                  0x27
     op104                  0x13
     op102                  0x10
@@ -1011,22 +1011,22 @@ L33E4:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x18B
+    say_93                 0xA, 0x181, 0x18B    ;= "I'm sure that was enough to get a taste of ^P's strength."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x18C
+    say_93                 9, 0x182, 0x18C    ;= "They're not some Tamer who's going to listen to orders. So I suggest you back off and never show yourselves again."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x18D
+    say_93                 0xB, 0x189, 0x18D    ;= "Confirm Tamer's ability. Ability is of Rank G+. Confirm Tamer's ability. Ability is of Rank G+."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x18E
+    say_93                 0xC, 0x189, 0x18E    ;= "P-Rank check begin. Removing limiter! P-Rank check begin. Removing limiter!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     spawn_slot_22          0, L3C44
@@ -1051,7 +1051,7 @@ L33E4:
     op82                   0xA, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x18F
+    say_93                 0xA, 0x181, 0x18F    ;= "W...what's with these guys?! They got even weirder-looking?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op26                   0
@@ -1062,7 +1062,7 @@ L33E4:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0xD, -1, 0xE, -1
+    op101                  -1, 0xD, -1, 0xE, -1    ;= "-" | "Shift Eraser" | "-" | "Shift Eraser" | "-"
     op103                  0x27
     op104                  0x13
     op102                  0x10
@@ -1084,22 +1084,22 @@ L3804:
     flag_set_45            0x4B5
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x190
+    say_93                 9, 0x182, 0x190    ;= "You guys can't win against us, don't you get that already? So just hurry up and leave here. Tell your boss this: If you do anything to these Digimon, we won't show mercy next time!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x191
+    say_93                 0xA, 0x181, 0x191    ;= "If you continue like this, you'll be the ones who end up being erased."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x18A, 0x192
+    say_93                 0xD, 0x18A, 0x192    ;= "P-Rank potential is 58%. Report to the Selectors. P-Rank potential is 58%. Report to the Selectors."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x18A, 0x193
+    say_93                 0xE, 0x18A, 0x193    ;= "Erasers, retreat. Erasers, retreat."
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     spawn_slot_22          2, L3CB4
@@ -1119,18 +1119,18 @@ L3804:
     op82                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x194
+    say_93                 9, 0x182, 0x194    ;= "Looks like... they hadn't really accepted their defeat, had they?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x195
+    say_93                 9, 0x182, 0x195    ;= "They're probably going to return at some point..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x181, 0x196
+    say_93                 0xA, 0x181, 0x196    ;= "We'll worry about that when we need to, let's hurry inside!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_frame_79     8, 0x29, -1, 0
@@ -1213,7 +1213,7 @@ L3E48:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB1D
+    say_93                 0x1A, 0x17C, 0xB1D    ;= "Hey, ^P. I heard you had completed all your training up until now. Before we battle, I have one thing I'd like to warn you about... I am no longer the Shuu you once knew! There is something I've come to realize about battle... Everything relies on raw speed!"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1221,18 +1221,18 @@ L3E48:
     op97
     op105
     flag_goto_47           L3ED8, 0x4EA, 0
-    op101                  0x180, -1, -1, 0x184, -1
+    op101                  0x180, -1, -1, 0x184, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L3ED8:
     flag_goto_47           L3F10, 0x4EA, 1
     flag_goto_47           L3F10, 0x517, 0
-    op101                  0x181, -1, -1, 0x185, -1
+    op101                  0x181, -1, -1, 0x185, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L3F10:
     flag_goto_47           L3F48, 0x517, 1
     flag_goto_47           L3F48, 0x52A, 0
-    op101                  0x182, -1, -1, 0x186, -1
+    op101                  0x182, -1, -1, 0x186, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L3F48:
     flag_goto_47           L3F70, 0x52A, 1
-    op101                  0x183, -1, -1, 0x187, -1
+    op101                  0x183, -1, -1, 0x187, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L3F70:
     op103                  0x26
     op104                  0x13
@@ -1256,7 +1256,7 @@ L4008:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB1E
+    say_93                 0x1A, 0x17C, 0xB1E    ;= "That was amazing! Well done, ^P! Hm? How to restore UFVeedramon? You should look for the Blue Patch in Patch Prarie. Once you've found it, hand it over to UFVeedramon."
     textbox_close_92
     flag_set_45            0xB9D
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1267,7 +1267,7 @@ L4094:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB1F
+    say_93                 0x1A, 0x17C, 0xB1F    ;= "I can't believe it... I thought with raw speed, I could win everything... I just feel devastated to lose like this..."
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1277,7 +1277,7 @@ L40F4:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB29
+    say_93                 0x1A, 0x17C, 0xB29    ;= "Hey, ^P. If you were born anew, would you still choose me? I got some iron-clad defensive skills, after all! Such strong defense is extremely useful during battle, you know! But I'm sure you've heard all about the importance of defense, right?"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1285,18 +1285,18 @@ L40F4:
     op97
     op105
     flag_goto_47           L4184, 0x4EA, 0
-    op101                  -1, 0x18C, 0x188, 0x190, -1
+    op101                  -1, 0x18C, 0x188, 0x190, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L4184:
     flag_goto_47           L41BC, 0x4EA, 1
     flag_goto_47           L41BC, 0x517, 0
-    op101                  -1, 0x18D, 0x189, 0x191, -1
+    op101                  -1, 0x18D, 0x189, 0x191, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L41BC:
     flag_goto_47           L41F4, 0x517, 1
     flag_goto_47           L41F4, 0x52A, 0
-    op101                  -1, 0x18E, 0x18A, 0x192, -1
+    op101                  -1, 0x18E, 0x18A, 0x192, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L41F4:
     flag_goto_47           L421C, 0x52A, 1
-    op101                  -1, 0x18F, 0x18B, 0x193, -1
+    op101                  -1, 0x18F, 0x18B, 0x193, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L421C:
     op103                  0x26
     op104                  0x13
@@ -1320,7 +1320,7 @@ L42B4:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB2A
+    say_93                 0x1A, 0x17C, 0xB2A    ;= "Not bad... You really destroyed me. Hm? You want to know how to restore Craniamon? In that case, I suggest you go and find a Black Patch! In order to find one, you first gotta go to Login Mountain, Then you'll find a deep tunnel, in there should be the Patch! Once you find it, hand it over to Craniamon!"
     textbox_close_92
     flag_set_45            0xBA4
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1331,7 +1331,7 @@ L4340:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB2B
+    say_93                 0x1A, 0x17C, 0xB2B    ;= "No matter how tough the defense... If they can't fight back, they may as well just be some boulder, eh?"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1341,7 +1341,7 @@ L43A0:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB35
+    say_93                 0x1A, 0x17C, 0xB35    ;= "Hey, ^P! Perfect timing! I've been hoping to show you this new technique I got! And now I'll get to beat you with it! No-one can escape it, this super wide-range attack... I dub it... Wide Attack!"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1349,18 +1349,18 @@ L43A0:
     op97
     op105
     flag_goto_47           L4430, 0x4EA, 0
-    op101                  0x198, -1, 0x194, -1, 0x19C
+    op101                  0x198, -1, 0x194, -1, 0x19C    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L4430:
     flag_goto_47           L4468, 0x4EA, 1
     flag_goto_47           L4468, 0x517, 0
-    op101                  0x199, -1, 0x195, -1, 0x19D
+    op101                  0x199, -1, 0x195, -1, 0x19D    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L4468:
     flag_goto_47           L44A0, 0x517, 1
     flag_goto_47           L44A0, 0x52A, 0
-    op101                  0x19A, -1, 0x196, -1, 0x19E
+    op101                  0x19A, -1, 0x196, -1, 0x19E    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L44A0:
     flag_goto_47           L44C8, 0x52A, 1
-    op101                  0x19B, -1, 0x197, -1, 0x19F
+    op101                  0x19B, -1, 0x197, -1, 0x19F    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L44C8:
     op103                  0x26
     op104                  0x13
@@ -1384,7 +1384,7 @@ L4560:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB36
+    say_93                 0x1A, 0x17C, 0xB36    ;= "Why'd I lose...? I bet it's due to the name I gave it. What's that? You want to know how to restore Examon...? Well first I think you should go find the Red Patch at Login Mountain. Then return here and hand it over to Examon. Now where was Login Mountain, again...? Ah... I forgot!"
     textbox_close_92
     flag_set_45            0xBAB
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1395,7 +1395,7 @@ L45EC:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB37
+    say_93                 0x1A, 0x17C, 0xB37    ;= "Even if you have an attack with such a vast range... It's just some flashy technique if it doesn't have power behind it."
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1405,7 +1405,7 @@ L464C:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB41
+    say_93                 0x1A, 0x17C, 0xB41    ;= "Well if it isn't ^P. You've come all this way... ...Only to face defeat against me. I'm different now, I no longer have any doubts. The best defense is a good offense! I believe in those words, and now I'll prove them to you!"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1413,18 +1413,18 @@ L464C:
     op97
     op105
     flag_goto_47           L46DC, 0x4EA, 0
-    op101                  -1, 0x1A4, 0x1A0, -1, 0x1A8
+    op101                  -1, 0x1A4, 0x1A0, -1, 0x1A8    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L46DC:
     flag_goto_47           L4714, 0x4EA, 1
     flag_goto_47           L4714, 0x517, 0
-    op101                  -1, 0x1A5, 0x1A1, -1, 0x1A9
+    op101                  -1, 0x1A5, 0x1A1, -1, 0x1A9    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L4714:
     flag_goto_47           L474C, 0x517, 1
     flag_goto_47           L474C, 0x52A, 0
-    op101                  -1, 0x1A6, 0x1A2, -1, 0x1AA
+    op101                  -1, 0x1A6, 0x1A2, -1, 0x1AA    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L474C:
     flag_goto_47           L4774, 0x52A, 1
-    op101                  -1, 0x1A7, 0x1A3, -1, 0x1AB
+    op101                  -1, 0x1A7, 0x1A3, -1, 0x1AB    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L4774:
     op103                  0x26
     op104                  0x13
@@ -1448,7 +1448,7 @@ L480C:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB42
+    say_93                 0x1A, 0x17C, 0xB42    ;= "……… ...How to restore Aegisdramon? In that case you'll need a Yellow Patch. First dive into the fountain over at Packet Coast. Then find the Patch and bring it back to Aegisdramon. That's all."
     textbox_close_92
     flag_set_45            0xBB2
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1459,7 +1459,7 @@ L4898:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17C, 0xB43
+    say_93                 0x1A, 0x17C, 0xB43    ;= "Even if I focus solely on pure, raw power... Without a good defense, it's useless. I'm still a little stunned..."
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1507,7 +1507,7 @@ L4A1C:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB20
+    say_93                 0x1A, 0x17D, 0xB20    ;= "Oh, ^P! So you've completed all your training up until now, huh? Before we battle, I have one thing I better warn you about... I am no longer the Kizuna you once knew! There is something I've come to realize when it comes to battle... Everything hinges on raw speed!"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1515,18 +1515,18 @@ L4A1C:
     op97
     op105
     flag_goto_47           L4AAC, 0x4EA, 0
-    op101                  0x180, -1, -1, 0x184, -1
+    op101                  0x180, -1, -1, 0x184, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L4AAC:
     flag_goto_47           L4AE4, 0x4EA, 1
     flag_goto_47           L4AE4, 0x517, 0
-    op101                  0x181, -1, -1, 0x185, -1
+    op101                  0x181, -1, -1, 0x185, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L4AE4:
     flag_goto_47           L4B1C, 0x517, 1
     flag_goto_47           L4B1C, 0x52A, 0
-    op101                  0x182, -1, -1, 0x186, -1
+    op101                  0x182, -1, -1, 0x186, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L4B1C:
     flag_goto_47           L4B44, 0x52A, 1
-    op101                  0x183, -1, -1, 0x187, -1
+    op101                  0x183, -1, -1, 0x187, -1    ;= "Reppamon" | "-" | "-" | "Garudamon" | "-"
 L4B44:
     op103                  0x26
     op104                  0x13
@@ -1550,7 +1550,7 @@ L4BDC:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB21
+    say_93                 0x1A, 0x17D, 0xB21    ;= "That was amazing! You did well, ^P! Huh? You want to know how to restore UFVeedramon? You should look for the Blue Patch in Patch Prarie! Once you've found it, go hand it over to UFVeedramon."
     textbox_close_92
     flag_set_45            0xB9D
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1561,7 +1561,7 @@ L4C68:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB22
+    say_93                 0x1A, 0x17D, 0xB22    ;= "I don't believe it... I thought with raw speed, I would win everything... I just feel terrible, losing like this..."
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1571,7 +1571,7 @@ L4CC8:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB2C
+    say_93                 0x1A, 0x17D, 0xB2C    ;= "Hey, ^P. If you were reborn, would you still choose me? I got some iron-clad defensive skills, you know! Such strong defense is extremely useful during battle, you see! But I'm sure you've heard all about the importance of defense, right?"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1579,18 +1579,18 @@ L4CC8:
     op97
     op105
     flag_goto_47           L4D58, 0x4EA, 0
-    op101                  -1, 0x18C, 0x188, 0x190, -1
+    op101                  -1, 0x18C, 0x188, 0x190, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L4D58:
     flag_goto_47           L4D90, 0x4EA, 1
     flag_goto_47           L4D90, 0x517, 0
-    op101                  -1, 0x18D, 0x189, 0x191, -1
+    op101                  -1, 0x18D, 0x189, 0x191, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L4D90:
     flag_goto_47           L4DC8, 0x517, 1
     flag_goto_47           L4DC8, 0x52A, 0
-    op101                  -1, 0x18E, 0x18A, 0x192, -1
+    op101                  -1, 0x18E, 0x18A, 0x192, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L4DC8:
     flag_goto_47           L4DF0, 0x52A, 1
-    op101                  -1, 0x18F, 0x18B, 0x193, -1
+    op101                  -1, 0x18F, 0x18B, 0x193, -1    ;= "-" | "Knightmon" | "Digitamamon" | "Knightmon" | "-"
 L4DF0:
     op103                  0x26
     op104                  0x13
@@ -1614,7 +1614,7 @@ L4E88:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB2D
+    say_93                 0x1A, 0x17D, 0xB2D    ;= "You're pretty good... Alright, you got me. Hm? You want to know how to restore Craniamon? In that case, you should go and find a Black Patch! In order to find one, you first need to go to Login Mountain, Then you'll find a deep tunnel, in there should be the Patch! Once you find it, go give it to Craniamon!"
     textbox_close_92
     flag_set_45            0xBA4
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1625,7 +1625,7 @@ L4F14:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB2E
+    say_93                 0x1A, 0x17D, 0xB2E    ;= "No matter how tough the defense... If they can't fight back, they're as useful as a stone in a field."
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1635,7 +1635,7 @@ L4F74:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB38
+    say_93                 0x1A, 0x17D, 0xB38    ;= "Hey, ^P! Great timing! I've been hoping to show you this new technique! And now I'll get to beat you with it! This is great! No-one can escape it, this super wide-range attack... I call it... Wide Attack!"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1643,18 +1643,18 @@ L4F74:
     op97
     op105
     flag_goto_47           L5004, 0x4EA, 0
-    op101                  0x198, -1, 0x194, -1, 0x19C
+    op101                  0x198, -1, 0x194, -1, 0x19C    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L5004:
     flag_goto_47           L503C, 0x4EA, 1
     flag_goto_47           L503C, 0x517, 0
-    op101                  0x199, -1, 0x195, -1, 0x19D
+    op101                  0x199, -1, 0x195, -1, 0x19D    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L503C:
     flag_goto_47           L5074, 0x517, 1
     flag_goto_47           L5074, 0x52A, 0
-    op101                  0x19A, -1, 0x196, -1, 0x19E
+    op101                  0x19A, -1, 0x196, -1, 0x19E    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L5074:
     flag_goto_47           L509C, 0x52A, 1
-    op101                  0x19B, -1, 0x197, -1, 0x19F
+    op101                  0x19B, -1, 0x197, -1, 0x19F    ;= "Megidramon" | "-" | "IPDramonDM" | "-" | "Plesiomon"
 L509C:
     op103                  0x26
     op104                  0x13
@@ -1678,7 +1678,7 @@ L5134:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB39
+    say_93                 0x1A, 0x17D, 0xB39    ;= "I lost...? It must be the lame name I gave it. What's that? You want to know how to restore Examon...? Well first I think you should go find the Red Patch at Login Mountain. Then return here and hand it over to Examon. Where was Login Mountain, again...? Oops... I forgot!"
     textbox_close_92
     flag_set_45            0xBAB
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1689,7 +1689,7 @@ L51C0:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB3A
+    say_93                 0x1A, 0x17D, 0xB3A    ;= "Even if you have an attack with such a vast range... It's just some flashy technique if it doesn't have power behind it."
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1699,7 +1699,7 @@ L5220:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB44
+    say_93                 0x1A, 0x17D, 0xB44    ;= "Well if it isn't ^P. You've come all this way... ...Only to face defeat against me. I'm different now, you know? I no longer have any doubts. The best defense is a good offense! I believe in those words, and I'll prove it!"
     textbox_close_92
     actor_set_pose_114     0x1A, 1, -1, 0
     wait_frames_11         0x1E
@@ -1707,18 +1707,18 @@ L5220:
     op97
     op105
     flag_goto_47           L52B0, 0x4EA, 0
-    op101                  -1, 0x1A4, 0x1A0, -1, 0x1A8
+    op101                  -1, 0x1A4, 0x1A0, -1, 0x1A8    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L52B0:
     flag_goto_47           L52E8, 0x4EA, 1
     flag_goto_47           L52E8, 0x517, 0
-    op101                  -1, 0x1A5, 0x1A1, -1, 0x1A9
+    op101                  -1, 0x1A5, 0x1A1, -1, 0x1A9    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L52E8:
     flag_goto_47           L5320, 0x517, 1
     flag_goto_47           L5320, 0x52A, 0
-    op101                  -1, 0x1A6, 0x1A2, -1, 0x1AA
+    op101                  -1, 0x1A6, 0x1A2, -1, 0x1AA    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L5320:
     flag_goto_47           L5348, 0x52A, 1
-    op101                  -1, 0x1A7, 0x1A3, -1, 0x1AB
+    op101                  -1, 0x1A7, 0x1A3, -1, 0x1AB    ;= "-" | "Zanbamon" | "GigaSeadramon" | "-" | "ArgomonM"
 L5348:
     op103                  0x26
     op104                  0x13
@@ -1742,7 +1742,7 @@ L53E0:
     op153                  0, 0
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB45
+    say_93                 0x1A, 0x17D, 0xB45    ;= "……… ...How to restore Aegisdramon? You'll need a Yellow Patch. First dive into the fountain over at Packet Coast. Then find the Patch and bring it back to Aegisdramon. That's all..."
     textbox_close_92
     flag_set_45            0xBB2
     actor_set_pose_114     0x1A, 1, 7, 0
@@ -1753,7 +1753,7 @@ L546C:
     op58
     op106                  0x1A, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x1A, 0x17D, 0xB46
+    say_93                 0x1A, 0x17D, 0xB46    ;= "Even if I focus solely on pure, raw power... Without a good defense, it's all pointless... I'm still a little speechless..."
     textbox_close_92
     actor_set_pose_114     0x1A, 1, 7, 0
     op57
@@ -1789,7 +1789,7 @@ L559C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B4, 0xBF1
+    say_93                 0x12, 0x1B4, 0xBF1    ;= "Oh, ^P! We meet again! Have you been using the Farm Goods I gave you? I'm always here, so just ask if you need anything!"
     textbox_close_92
     flag_set_45            0xB7A
     actor_set_pose_114     0x12, 1, 3, 0
@@ -1800,7 +1800,7 @@ L5604:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B4, 0xBF2
+    say_93                 0x12, 0x1B4, 0xBF2    ;= "I'm getting new Farm Goods all the time!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -1810,7 +1810,7 @@ L5664:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B4, 0xC0B
+    say_93                 0x12, 0x1B4, 0xC0B    ;= "Everyone's asking you for help? I'd like to do that, too..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -1820,7 +1820,7 @@ L56C4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B4, 0xC81
+    say_93                 0x12, 0x1B4, 0xC81    ;= "Are you collecting DigiPlates for the Evolution Tree? Apparently you can find Baihumon's Plate on an Expedition. But it seems only a level 70+ Mega Digimon can find it♪"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -1830,7 +1830,7 @@ L5724:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B4, 0xE7F
+    say_93                 0x12, 0x1B4, 0xE7F    ;= "If you want to meet strong Digimon you'll need to have Special Skills."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -1861,7 +1861,7 @@ L5828:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1CB, 0xC0C
+    say_93                 0x13, 0x1CB, 0xC0C    ;= "Whoa, ^P! This Golden Apple is so delicious it feels like my teeth'll break! I'd better head to a dentist! See you around!"
     textbox_close_92
     flag_set_45            0xB7E
     actor_set_pose_114     0x13, 1, 5, 0
@@ -1872,7 +1872,7 @@ L5890:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1CB, 0xC0D
+    say_93                 0x13, 0x1CB, 0xC0D    ;= "Did you check out the shop? They sell lots of cool stuff!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -1882,7 +1882,7 @@ L58F0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1CB, 0xC82
+    say_93                 0x13, 0x1CB, 0xC82    ;= "Wrooooah! I'm gonna gain levels, too!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -1892,7 +1892,7 @@ L5950:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1CB, 0xE80
+    say_93                 0x13, 0x1CB, 0xE80    ;= "Don't expect any fun facts from me!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -1918,7 +1918,7 @@ L5A28:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1D8, 0xC83
+    say_93                 0x14, 0x1D8, 0xC83    ;= "Thank you for your help, ^P. Our family is carefree like always, but I'm feeling tired. I think I'm gonna take a rest here for a little while."
     textbox_close_92
     flag_set_45            0xB83
     actor_set_pose_114     0x14, 1, 7, 0
@@ -1929,7 +1929,7 @@ L5A90:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1D8, 0xC84
+    say_93                 0x14, 0x1D8, 0xC84    ;= "You came from a different world? Hmm, I'd like to visit that other world someday."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 7, 0
     op57
@@ -1939,7 +1939,7 @@ L5AF0:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1D8, 0xE81
+    say_93                 0x14, 0x1D8, 0xE81    ;= "Please take good care of my family."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 7, 0
     op57
@@ -1965,7 +1965,7 @@ L5BC8:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x1F5, 0xC85
+    say_93                 0x15, 0x1F5, 0xC85    ;= "^P... I came here to soothe my soul... Please talk with me regularly, okay...?"
     textbox_close_92
     flag_set_45            0xB84
     actor_set_pose_114     0x15, 1, 3, 0
@@ -1976,7 +1976,7 @@ L5C30:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x1F5, 0xC86
+    say_93                 0x15, 0x1F5, 0xC86    ;= "Hey... you're taking requests from everyone, right? I've listed my conditions, so could you please fulfill my request?"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 3, 0
     op57
@@ -1986,7 +1986,7 @@ L5C90:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x1F5, 0xE82
+    say_93                 0x15, 0x1F5, 0xE82    ;= "I heard that there are two deserts here in the Digital World."
     textbox_close_92
     actor_set_pose_114     0x15, 1, 3, 0
     op57
@@ -2032,7 +2032,7 @@ L5DB8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L5E38, 0, 0
     op175                  1

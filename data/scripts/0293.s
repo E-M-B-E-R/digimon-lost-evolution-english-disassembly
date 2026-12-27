@@ -195,7 +195,7 @@ L0C98:
     wait_actor_idle_78     8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x69, 0x4000
+    op159                  1, 8, 0x69, 0x4000    ;= "This... a Phonograph, isn't it?! This is super old, huh? I wonder if it still works?"
     op91                   0
     wait_frames_11         0x3C
     flag_goto_47           L0DFC, 0x7A, 1
@@ -218,7 +218,7 @@ L0E34:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6A, 0x4000
+    op159                  1, 8, 0x6A, 0x4000    ;= "Wow! What a beautiful melody! I really like this thing. My EXP went up a little."
     op91                   0
 L0EFC:
     flag_goto_47           L0FBC, 0x7B, 1
@@ -231,7 +231,7 @@ L0EFC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6A, 0x4000
+    op159                  1, 8, 0x6A, 0x4000    ;= "Wow! What a beautiful melody! I really like this thing. My EXP went up a little."
     op91                   0
 L0FBC:
     flag_goto_47           L1038, 0x7C, 1
@@ -241,7 +241,7 @@ L0FBC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6B, 0x4000
+    op159                  1, 8, 0x6B, 0x4000    ;= "Oh, it's broken. No surprise there. That's too bad, though."
     op91                   0
 L1038:
     wait_frames_11         0x5A

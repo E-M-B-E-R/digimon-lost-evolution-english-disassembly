@@ -193,7 +193,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 3, 0x4000
+    op159                  1, 8, 3, 0x4000    ;= "This here is a Belt Machine, right? With this I can get some exercise even while sleeping!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x15, -13, 0x1000, 1
@@ -305,11 +305,11 @@ L1548:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 4, 0x4000
+    op159                  1, 8, 4, 0x4000    ;= "Phew, that was a good workout! My Max HP went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x91, 0
+    op159                  1, 0, 0x91, 0    ;= "Max HP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
     wait_frames_11         0x5A
@@ -321,11 +321,11 @@ L1614:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 4, 0x4000
+    op159                  1, 8, 4, 0x4000    ;= "Phew, that was a good workout! My Max HP went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x91, 0
+    op159                  1, 0, 0x91, 0    ;= "Max HP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
     wait_frames_11         0x5A
@@ -339,7 +339,7 @@ L16D8:
     spawn_slot_22          0, L178C
     op19                   0, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 5, 0x4000
+    op159                  1, 8, 5, 0x4000    ;= "I... I can't stop shaking! What do I do now...?!"
     op91                   0
     wait_frames_11         0x78
     op26                   0

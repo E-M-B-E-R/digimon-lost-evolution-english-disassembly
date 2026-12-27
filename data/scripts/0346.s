@@ -72,7 +72,7 @@ L0264:
     op71                   8, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1C0, 0x88C
+    say_93                 9, 0x1C0, 0x88C    ;= "I think Terriermon sent the SOS from around this area. I heard he was kidnapped by the Bandits in their own DigiShip... But will Shuu really be okay on his own...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -119,7 +119,7 @@ L0264:
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x195, 0x88D
+    say_93                 0xA, 0x195, 0x88D    ;= "Somebodyyy! Please help meee! I've been captureddd!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_place_77         8, -1, 0x65, 0x2000, 0
@@ -149,13 +149,13 @@ L0264:
     textbox_open_90        0, 7, 0
     op124                  4, 0x20000000
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x195, 0x88E
+    say_93                 0xA, 0x195, 0x88E    ;= "Shuu!!!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x195, 0x88F
+    say_93                 0xA, 0x195, 0x88F    ;= "You really did come for me! Thanks! I knew you would!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -168,28 +168,28 @@ L0264:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x195, 0x890
+    say_93                 0xA, 0x195, 0x890    ;= "This gate can't be opened from the inside. There should be a box with an item inside somewhere nearby."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     camera_look_at_74      0xD, 0, 0, 0x2800, 0
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x195, 0x891
+    say_93                 0xA, 0x195, 0x891    ;= "From there, find the Palette Key for the DigiPort!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     camera_look_at_74      0xC, 0, 0, 0x3800, 0
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x195, 0x892
+    say_93                 0xA, 0x195, 0x892    ;= "If you insert the key you've got there and press the gate switch, The port gate should open!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     camera_look_at_74      0xA, 0, 0, 0x2000, 0
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x195, 0x893
+    say_93                 0xA, 0x195, 0x893    ;= "Then I'll let Patamon back at the DigiPort know!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -239,7 +239,7 @@ L0CF4:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x186, 0x8B3
+    say_93                 9, 0x186, 0x8B3    ;= "Looks like a strange uninvited guest has shown up... I've got a bad feeling about this... I'd better contact Tres."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x28, -1, 0
@@ -248,19 +248,19 @@ L0CF4:
     sound_wait_44          0x6E
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
-    say_93                 9, 0x186, 0x8B4
+    say_93                 9, 0x186, 0x8B4    ;= "Hey, Tres! Respond quickly. This isn't good. That twerp Tamer is loitering around the DigiPort... I can't get to the energy connector with him hanging around. Could you go distract him for me?"
     textbox_close_92
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x187, 0x8B5
+    say_93                 0, 0x187, 0x8B5    ;= "Why do I have to go...? Why can't you deal with both problems at the same time?? Which reminds me, I hope you didn't forget, Dos... If you lose to that kid this time, you're getting a nice, shaved head!"
     textbox_close_92
     textbox_open_90        0, 9, 0
-    say_93                 9, 0x186, 0x8B6
+    say_93                 9, 0x186, 0x8B6    ;= "......... Ouch! Ow, ow, ow, ow... My stomach suddenly started hurting really bad!"
     textbox_close_92
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x187, 0x8B7
+    say_93                 0, 0x187, 0x8B7    ;= "What kind of excuse is that?! Stop running and start fighting!"
     textbox_close_92
     textbox_open_90        0, 9, 0
-    say_93                 9, 0x186, 0x8B8
+    say_93                 9, 0x186, 0x8B8    ;= "My head is hurting a lot, too,,, I'd better retreat for now!"
     textbox_close_92
     wait_frames_11         0xF
     actor_set_pose_114     9, 1, 4, 0
@@ -312,14 +312,14 @@ L1110:
     flag_goto_47           L12C4, 0x586, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8EB
+    say_93                 9, 0x195, 0x8EB    ;= "Hey, Shuu, isn't the Palette Key around here somewhere? Hurry and open the Port Gate!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
 L12C4:
     flag_goto_47           L1320, 0x586, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8EC
+    say_93                 9, 0x195, 0x8EC    ;= "Shuu, you're going the wrong way! Hurry and come this way!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
 L1320:
@@ -385,7 +385,7 @@ L1428:
     sound_play_43          0x6E
     sound_wait_44          0x6E
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x8ED
+    say_93                 0, 0x195, 0x8ED    ;= "Are you okay, Shuu? Don't worry, Momentai! Everyone fails once in a while, okay? It's not important whether you win or lose, What's important is that you never give up!"
     textbox_close_92
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
@@ -452,8 +452,8 @@ L1A00:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x37F, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x37F, 1    ;= "Palette Amazon Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -484,7 +484,7 @@ L1AC4:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L1D78, 0x37F, 1
+    op141                  L1D78, 0x37F, 1    ;= "Palette Amazon Key"
     flag_set_45            0x586
     actor_set_frame_79     0x13, 6, -1, 0
     sound_play_43          0x6C
@@ -506,7 +506,7 @@ L1AC4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -521,7 +521,7 @@ L1AC4:
 L1D78:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_set_pose_114     0, 1, 3, 0
@@ -557,7 +557,7 @@ L1E6C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1EEC, 0, 0
     op175                  1

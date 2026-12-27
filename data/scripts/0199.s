@@ -119,7 +119,7 @@ L06B8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x191, 0xE41
+    say_93                 0x12, 0x191, 0xE41    ;= "What's with that puzzled look? Are you saying you don't understand why I'm here? ...Fine, I'll tell you. It'd not like you'll remember anything about me, anyway."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -129,7 +129,7 @@ L0718:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x191, 0xE42
+    say_93                 0x12, 0x191, 0xE42    ;= "It's always difficult to accept defeat, isn't it! But this isn't the end! I'm going to reinvent myself! Just call me the 62 year old rookie, Crea!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -139,7 +139,7 @@ L0778:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x191, 0xE43
+    say_93                 0x12, 0x191, 0xE43    ;= "So you're a Silver Tamer now? That's pretty rough on me. Why? Because it's ridiculous that I lost to such a Novice Tamer! Come now! Aim for something higher! Try for Gold or Platinum!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -149,7 +149,7 @@ L07D8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x191, 0xE44
+    say_93                 0x12, 0x191, 0xE44    ;= "So you're a Gold Tamer, now? That's more like it! Rather than losing to some pathetic unknown Tamer... I'd rather lose to some incredible Tamer of great skill. That's what I believe anyway. Can you understand that? It's fine if you can't."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -159,7 +159,7 @@ L0838:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x191, 0xFC4
+    say_93                 0x12, 0x191, 0xFC4    ;= "I've just been meandering about not knowing what's going on. My head's pounding, my memories are gone... All I know is that you saved us."
     textbox_close_92
     flag_set_45            0xB5D
     actor_set_pose_114     0x12, 1, 3, 0
@@ -170,7 +170,7 @@ L08A0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x191, 0xFC5
+    say_93                 0x12, 0x191, 0xFC5    ;= "Saying this as a rookie Tamer to a veteran Tamer, I must thank you for saving us, ^P. ...What's with that spaced out look? You may be a veteran, but you've still got further you can go! You can aim to become a Legend Tamer now! I'm looking forward to it♪"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -180,7 +180,7 @@ L0900:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x191, 0xFC6
+    say_93                 0x12, 0x191, 0xFC6    ;= "You did it, ^P, You're finally a Legend Tamer. With that, you've now become a goal for everyone else. Be a good Tamer, just like me."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -232,7 +232,7 @@ L0AE8:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x18B, 0xE45
+    say_93                 0x13, 0x18B, 0xE45    ;= "Hm...? Are you ^P...? I heard rumors that you were an incredible Tamer. But even an incredible Tamer can't win every battle. I suggest you keep that in mind."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -242,7 +242,7 @@ L0B48:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x18B, 0xE46
+    say_93                 0x13, 0x18B, 0xE46    ;= "I knew you could do it ^P. But I think Bronze Rank is just the starting line for you."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -252,7 +252,7 @@ L0BA8:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x18B, 0xE47
+    say_93                 0x13, 0x18B, 0xE47    ;= "So you're a Silver Tamer now? Congratulations, ^P. Now we're rivals! The real battle starts now!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -262,7 +262,7 @@ L0C08:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x18B, 0xE48
+    say_93                 0x13, 0x18B, 0xE48    ;= "You really are an amazing Tamer, just like I thought. I used to belive winning and losing had nothing to do with talent... But I was wrong. To be able to seize victory at every step, That's the very essence needed to become an amazing Tamer."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -272,7 +272,7 @@ L0C68:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x18B, 0xFC7
+    say_93                 0x13, 0x18B, 0xFC7    ;= "Oh, ^P... Thank you for saving us. But it seems I'm the only one who remembers that... After all, I was the last one that was erased. If you hadn't come to save us, I'd be an Eraser right now... It's all thanks to you that I'm standing here right now. To think I once considered you a rival... Seems I was too conceited."
     textbox_close_92
     flag_set_45            0xB5E
     actor_set_pose_114     0x13, 1, 3, 0
@@ -283,7 +283,7 @@ L0CD0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x18B, 0xFC8
+    say_93                 0x13, 0x18B, 0xFC8    ;= "It's a little strange, I still have pieces of my memory... The time when I was being controlled by the Selectors, When I was swallowed up by some sort of machine... ...I suddenly felt overwhelmingly at peace... The fact I still remember that... It's really scary..."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -293,7 +293,7 @@ L0D30:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x18B, 0xFC9
+    say_93                 0x13, 0x18B, 0xFC9    ;= "Congratulations on ranking up to Legend Tamer Rank♪ It was a natural progression for someone like you. Everyone here knew you could do it!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -345,7 +345,7 @@ L0F18:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x190, 0xE49
+    say_93                 0x14, 0x190, 0xE49    ;= "Ahhh... ugh... I'm just not at the top of my game. I just need to bring out that voice from deep inside, If not, I'll never win!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -355,7 +355,7 @@ L0F78:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x190, 0xE4A
+    say_93                 0x14, 0x190, 0xE4A    ;= "......... ......... Good luck! Good luck to me!♪"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -365,7 +365,7 @@ L0FD8:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x190, 0xE4B
+    say_93                 0x14, 0x190, 0xE4B    ;= "Uwaaaah! I'm exhausted! I just can't regain my energy, even after all this time. ...I say that like I've accepted it, but... But I just can't stand what I've become!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -375,7 +375,7 @@ L1038:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x190, 0xE4C
+    say_93                 0x14, 0x190, 0xE4C    ;= "This is just between us, but once things calm down... And this championship is over... I want to return to the Real World and stay on my father's farm. And marry my childhood friend, who's waiting there for me."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -385,7 +385,7 @@ L1098:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x190, 0xFCA
+    say_93                 0x14, 0x190, 0xFCA    ;= "I made a light-hearted comment about how When the Championships were over, I was considering Getting married and taking over the DigiFarm... ...I almost became a real deal dead fragment! That was a close one!"
     textbox_close_92
     flag_set_45            0xB5F
     actor_set_pose_114     0x14, 1, 3, 0
@@ -396,7 +396,7 @@ L1100:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x190, 0xFCB
+    say_93                 0x14, 0x190, 0xFCB    ;= "When I was kidnapped by the Selectors, I had a weird dream... I suddenly grew a bunch of legs, and my tongue shot way out! It was pretty gross. It really freaked me out. ...It sure was a weird dream, huh?"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -406,7 +406,7 @@ L1160:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x190, 0xFCC
+    say_93                 0x14, 0x190, 0xFCC    ;= "You became a Legend Tamer...? Unbelieveable... ...But I guess not really. It is YOU after all, ^P. ......... ......... I'm at a bit of a loss for words right now."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -458,7 +458,7 @@ L1348:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x216, 0xE4D
+    say_93                 0x16, 0x216, 0xE4D    ;= "I still haven't trained enough! Uwhoooooooooooa! Sorry, I lost control just then. Please don't ask why."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -468,7 +468,7 @@ L13A8:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x216, 0xE4E
+    say_93                 0x16, 0x216, 0xE4E    ;= "I still haven't trained enough! Uwhoooooooooooa! Sorry, I lost control just then. Please don't ask why."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -478,7 +478,7 @@ L1408:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x216, 0xE4F
+    say_93                 0x16, 0x216, 0xE4F    ;= "I still haven't trained enough! Uwhoooooooooooa! Sorry, I lost control just then. Please don't ask why."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -488,7 +488,7 @@ L1468:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x216, 0xE50
+    say_93                 0x16, 0x216, 0xE50    ;= "I still haven't trained enough! Uwhoooooooooooa! Sorry, I lost control just then. Please don't ask why."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -498,7 +498,7 @@ L14C8:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x216, 0xFCD
+    say_93                 0x16, 0x216, 0xFCD    ;= "I don't think I trained hard enough. No matter how much I cry about it, nothing will change. So I need to get over it. No matter how many times it takes, I'll keep getting back up... Until the day I can finally be your equal in battle."
     textbox_close_92
     flag_set_45            0xB61
     actor_set_pose_114     0x16, 1, 5, 0
@@ -509,7 +509,7 @@ L1530:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x216, 0xFCE
+    say_93                 0x16, 0x216, 0xFCE    ;= "Oh, I forgot to say this before... Thank you, ^P. If you weren't here... Those at the Colosseum would have never been rescued... ......... You really are a great Tamer. You're aiming for Legend rank, right? Good luck, World Champ!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -519,7 +519,7 @@ L1590:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x216, 0xFCF
+    say_93                 0x16, 0x216, 0xFCF    ;= "Congratulations, ^P. There isn't a Tamer in the world who can stand against you now. Which also means if we keep chasing your shadow, We'll reach the top someday, too! It's always motivating to have a goal♪ So please battle with us again when you have the time!"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -571,7 +571,7 @@ L1778:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x18C, 0xE51
+    say_93                 0x17, 0x18C, 0xE51    ;= "...Hey, ^P. Thanks for coming. And... sorry. Please don't ask me why I'm apologizing..."
     textbox_close_92
     actor_set_pose_114     0x17, 1, 5, 0
     op57
@@ -581,7 +581,7 @@ L17D8:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x18C, 0xE52
+    say_93                 0x17, 0x18C, 0xE52    ;= "That was a really great battle, ^P. And... sorry. Please don't ask me why I'm apologizing..."
     textbox_close_92
     actor_set_pose_114     0x17, 1, 5, 0
     op57
@@ -591,7 +591,7 @@ L1838:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x18C, 0xE53
+    say_93                 0x17, 0x18C, 0xE53    ;= "That was a really great battle, ^P. And... sorry. Please don't ask me why I'm apologizing..."
     textbox_close_92
     actor_set_pose_114     0x17, 1, 5, 0
     op57
@@ -601,7 +601,7 @@ L1898:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x18C, 0xE54
+    say_93                 0x17, 0x18C, 0xE54    ;= "That was a really great battle, ^P. And... sorry. Please don't ask me why I'm apologizing..."
     textbox_close_92
     actor_set_pose_114     0x17, 1, 5, 0
     op57
@@ -611,7 +611,7 @@ L18F8:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x18C, 0xFD0
+    say_93                 0x17, 0x18C, 0xFD0    ;= "Great job out there, ^P. I thought it was all over when I got kidnapped by the Selectors... I was just a pathetic, useless Tamer who lost their memory... Once we regained conciousness, we all returned here... And heard about what happened from the Colosseum staff. That you had defeated the Selectors, ^P. ...Thank you, ^P. From the bottom of my heart."
     textbox_close_92
     flag_set_45            0xB62
     actor_set_pose_114     0x17, 1, 5, 0
@@ -622,7 +622,7 @@ L1960:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x18C, 0xFD1
+    say_93                 0x17, 0x18C, 0xFD1    ;= "........ By the way, ^P, It seems the odds of winning right now are 2 to 1... ...Hm? What am I talking about...? I'm talking about your odds of ranking up to Legend Rank. ...What? You haven't even registered yet?? Everyone's betting on you, so do your best out there♪"
     textbox_close_92
     actor_set_pose_114     0x17, 1, 5, 0
     op57
@@ -632,7 +632,7 @@ L19C0:
     op58
     op106                  0x17, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x17, 0x18C, 0xFD2
+    say_93                 0x17, 0x18C, 0xFD2    ;= "Oh, you did it, ^P! Legend Tamer rank! Now there's no doubt you're the greatest Tamer in the world. ......... ......... ...Oh, no it's nothing... Don't worry about it. I just felt a little discouraged, looking at myself in comparison..."
     textbox_close_92
     actor_set_pose_114     0x17, 1, 5, 0
     op57
@@ -684,7 +684,7 @@ L1BA8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x194, 0xE55
+    say_93                 0x18, 0x194, 0xE55    ;= "Don't tell me you're planning to enter the Championship, too? Sorry, but the champion's already been decided... ...It'll be yours truly! ......... What's with that weird face? Jeez, just remember what I said!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -694,7 +694,7 @@ L1C08:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x194, 0xE56
+    say_93                 0x18, 0x194, 0xE56    ;= "Oh, you became a Bronze Tamer? Why are you so happy with such a low rank? Such a low rank really doesn't have any meaning in the first place. ...Hm? My rank...? ......... B... B... Bro... Broooooooooon...! Aw, jeez! It doesn't matter!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -704,7 +704,7 @@ L1C68:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x194, 0xE57
+    say_93                 0x18, 0x194, 0xE57    ;= "Oh, you became a Silver Tamer? Heh heh, if you intend to brag, then you're too late! I just won a match myself, just before, and... Became a Silver Taaamerrr! ......... Why are you looking at me like I'm crazy? How rude!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -714,7 +714,7 @@ L1CC8:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x194, 0xE58
+    say_93                 0x18, 0x194, 0xE58    ;= "...Enough. I'll stop being a Tamer. Beelzemon was the only one who stood out and it was stupid. Now I will... Yes... I'll become Beelzemon! I'll wear a jacket, wield guns, and ride a bike! ......... Why are you looking at me with such a shocked look? Jeez, just leave me alone!"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -724,7 +724,7 @@ L1D28:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x194, 0xFD3
+    say_93                 0x18, 0x194, 0xFD3    ;= "Oh, it's the savior of the Digital World... You defeated the Selectors all by yourself, and saved everyone, huh? ...Meanwhile, what am I doing? I can't do a single thing. I just got kidnapped and rescued. And to top things off, I lost the battle... 'You fought well' ...? What? Is that a message? From who?? 'Who knows'... Jeez..."
     textbox_close_92
     flag_set_45            0xB63
     actor_set_pose_114     0x18, 1, 5, 0
@@ -735,7 +735,7 @@ L1D90:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x194, 0xFD4
+    say_93                 0x18, 0x194, 0xFD4    ;= "...Sniff... sniff... I-I'm not crying, okay? O-of course I'm not crying! ...Sniff... It's been so long since someone acknowledged me... My nose is just hurting a little, okay?"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -745,7 +745,7 @@ L1DF0:
     op58
     op106                  0x18, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x18, 0x194, 0xFD5
+    say_93                 0x18, 0x194, 0xFD5    ;= "......... Ah, sorry, I zoned out there. Though it's pretty obvious to see I was in thought, if you looked. The battle to become a Legend Tamer is incredibly tough, How did you manage to rank up so easily...? Hmph... How boring... But whatever... Congrats. It pains me to say this, but you really are the best Tamer♪"
     textbox_close_92
     actor_set_pose_114     0x18, 1, 5, 0
     op57
@@ -777,7 +777,7 @@ L1EC0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1F40, 0, 0
     op175                  1

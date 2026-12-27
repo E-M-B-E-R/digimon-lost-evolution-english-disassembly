@@ -86,7 +86,7 @@ L0310:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x199, 0xBB9
+    say_93                 0x14, 0x199, 0xBB9    ;= "So you've come! I'm your final opponent, nume!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     op81                   8, 2, 0
@@ -95,7 +95,7 @@ L0310:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x199, 0xBBA
+    say_93                 0x14, 0x199, 0xBBA    ;= "What's with that face!? You're so rude, nume! I've changed, nume! Can't you see that?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     op81                   8, 6, 0
@@ -108,7 +108,7 @@ L0310:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x199, 0xBBB
+    say_93                 0x14, 0x199, 0xBBB    ;= "Looks like you can't... Then let me show you, nume!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_set_frame_79     8, 0x32, -1, 0
@@ -116,7 +116,7 @@ L0310:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x90, 0x8F, -1, -1, -1
+    op101                  0x90, 0x8F, -1, -1, -1    ;= "Numemon" | "GiantNumemon" | "-" | "-" | "-"
     op103                  0x27
     op104                  0xD
     op102                  0x10
@@ -146,7 +146,7 @@ L0720:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x199, 0xBBC
+    say_93                 0x14, 0x199, 0xBBC    ;= "How's that!? It's what you get for underestimating me, nume! This isn't the end, nume! I'll be even stronger next time!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     op81                   8, 0, 0
@@ -156,7 +156,7 @@ L0720:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x91, -1, -1, 0x92
+    op101                  -1, 0x91, -1, -1, 0x92    ;= "-" | "EXEraser Ω" | "-" | "-" | "Numemon"
     op103                  0x27
     op104                  0xD
     op102                  0x10
@@ -186,7 +186,7 @@ L08F4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x199, 0xBBD
+    say_93                 0x14, 0x199, 0xBBD    ;= "There's nothing left that I can do, nume. You've worked hard since coming to this world, nume. You've done well, nume!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_set_frame_79     8, 0, -1, 0
@@ -195,7 +195,7 @@ L08F4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x199, 0xBBE
+    say_93                 0x14, 0x199, 0xBBE    ;= "Don't forget about this world, okay, nume?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -226,14 +226,14 @@ L0B1C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CE, 0x9AF
+    say_93                 0x12, 0x1CE, 0x9AF    ;= "I'm super strong, ya know! Let's bet a piece on our match!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  0x3E, -1, 0x3D, -1, -1
+    op101                  0x3E, -1, 0x3D, -1, -1    ;= "Tankmon" | "-" | "Volcamon" | "-" | "-"
     op103                  0x26
     op104                  0xD
     op102                  0x10
@@ -255,18 +255,18 @@ L0C34:
     wait_fade_87           0
     op153                  0, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CE, 0x9B0
+    say_93                 0x12, 0x1CE, 0x9B0    ;= "Awesome fight! I expected no less from you! Here ya go, a Courage Piece!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x325, 1
-    say_93                 0, 0, 0x9B1
+    give_item_121          0x325, 1    ;= "Courage Piece D"
+    say_93                 0, 0, 0x9B1    ;= "Obtained a Key Item! Courage Piece D"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CE, 0x9B2
+    say_93                 0x12, 0x1CE, 0x9B2    ;= "You'll need four Courage Pieces to make the Proof of Courage, got it!?"
     textbox_close_92
     flag_set_45            0x683
     actor_set_pose_114     0x12, 1, 3, 0
@@ -277,7 +277,7 @@ L0D28:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CE, 0x9B3
+    say_93                 0x12, 0x1CE, 0x9B3    ;= "You'll need four Courage Pieces to make the Proof of Courage, got it!?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -298,14 +298,14 @@ L0DD4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DD, 0x9FC
+    say_93                 0x13, 0x1DD, 0x9FC    ;= "Hey, you! This Lava Juice is mine! If you want it, you can have it... Once you defeat me! Hah haaah!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x43, -1, 0x44, -1
+    op101                  -1, 0x43, -1, 0x44, -1    ;= "-" | "Kenkimon" | "-" | "BomberNanimon" | "-"
     op103                  0x26
     op104                  0xD
     op102                  0x10
@@ -328,18 +328,18 @@ L0EEC:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DD, 0x9FD
+    say_93                 0x13, 0x1DD, 0x9FD    ;= "Whoa! Damn! I lost! Fine! I'll keep my promise! Take it!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x330, 1
-    say_93                 0, 0, 0x9FE
+    give_item_121          0x330, 1    ;= "Lava Juice"
+    say_93                 0, 0, 0x9FE    ;= "Obtained a Key Item! Lava Juice"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DD, 0x9FF
+    say_93                 0x13, 0x1DD, 0x9FF    ;= "Nice fight! Let's have another bout someday!"
     textbox_close_92
     flag_set_45            0x6C6
     actor_set_pose_114     0x13, 1, 5, 0
@@ -350,7 +350,7 @@ L0FF4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DD, 0xA00
+    say_93                 0x13, 0x1DD, 0xA00    ;= "I'll just continue my wandering! Hah haaah!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -372,14 +372,14 @@ L10B0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1F8, 0xAAA
+    say_93                 0x13, 0x1F8, 0xAAA    ;= "What is your dream?! Training?! Is it training?! Then allow me to fulfill your dream!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x5A, 0x59, -1, -1
+    op101                  -1, 0x5A, 0x59, -1, -1    ;= "-" | "Coronamon" | "SuperStarmon" | "-" | "-"
     op103                  0x26
     op104                  0xD
     op102                  0x10
@@ -402,7 +402,7 @@ L11C8:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1F8, 0xAAB
+    say_93                 0x13, 0x1F8, 0xAAB    ;= "Has your dream been fulfilled!? Then let's meet again someday!"
     textbox_close_92
     flag_set_45            0x754
     actor_set_pose_114     0x13, 1, 5, 0
@@ -413,7 +413,7 @@ L1254:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1F8, 0xAAC
+    say_93                 0x13, 0x1F8, 0xAAC    ;= "I'll always support you!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -429,7 +429,7 @@ L12D4:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x199, 0xB17
+    say_93                 0x14, 0x199, 0xB17    ;= "Rosemon BM is waiting for you in the Farm, nume. She's scary, so don't mind me, just hurry and go see her, nume."
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -452,7 +452,7 @@ L1368:
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
     op122                  0x5DC
-    say_93                 0, 0, 0x7F1
+    say_93                 0, 0, 0x7F1    ;= "Obtained ^b bits!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -475,8 +475,8 @@ L143C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xF5, 1
-    say_93                 0, 0, 0x7ED
+    give_item_121          0xF5, 1    ;= "Flaming Wheel"
+    say_93                 0, 0, 0x7ED    ;= "Obtained Farm Goods! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -509,7 +509,7 @@ L1550:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L15D0, 0, 0
     op175                  1

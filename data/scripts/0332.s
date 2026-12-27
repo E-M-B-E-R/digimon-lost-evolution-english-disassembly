@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA9E, 0
+    op159                  0, v0, 0xA9E, 0    ;= "Wow, ^P! I'm so awesome! I thought of an incredible training menu! With this, I'll get strong for sure! You should try it out, too! First, go meet AncientSphinxmon over in Shadow Hell!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA9F, 0
+    op159                  0, v0, 0xA9F, 0    ;= "You're definitely fit for this training, too! Go meet AncientSphinxmon over in Shadow Hell!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L0234
@@ -25,7 +25,7 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAA0, 0
+    op159                  0, v0, 0xAA0, 0    ;= "You have returned! Amazing! I'll give you a prize!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -41,7 +41,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAA1, 0
+    op159                  0, v0, 0xAA1, 0    ;= "I'll keep up this training until even my brain turns to muscle!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L0234:

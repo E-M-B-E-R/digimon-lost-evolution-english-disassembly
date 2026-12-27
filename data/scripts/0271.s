@@ -193,7 +193,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2A, 0x4000
+    op159                  1, 8, 0x2A, 0x4000    ;= "Hm? This a Hamster Wheel, isn't it? You just jump right in, right?"
     op91                   0
     wait_frames_11         0x3C
     actor_show_134         1, 8, 0
@@ -235,11 +235,11 @@ L0FE8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2B, 0x4000
+    op159                  1, 8, 0x2B, 0x4000    ;= "I haven't had a workout this good in ages! My Speed went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x95, 0
+    op159                  1, 0, 0x95, 0    ;= "Speed went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L10AC:
@@ -250,11 +250,11 @@ L10AC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2B, 0x4000
+    op159                  1, 8, 0x2B, 0x4000    ;= "I haven't had a workout this good in ages! My Speed went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x95, 0
+    op159                  1, 0, 0x95, 0    ;= "Speed went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1168:
@@ -265,7 +265,7 @@ L1168:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x2C, 0x4000
+    op159                  1, 8, 0x2C, 0x4000    ;= "Haaah, haaah... it's no good... I'm gonna collapse..."
     op91                   0
 L11E4:
     wait_frames_11         0x5A

@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1E, 0x4000
+    op159                  1, 8, 0x1E, 0x4000    ;= "Oh, this is a Cannon used for training, right? In that case, I may as well get some training in!"
     op91                   0
     wait_frames_11         0x3C
     actor_set_frame_79     9, 1, -1, 1
@@ -243,11 +243,11 @@ L1034:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1F, 0x4000
+    op159                  1, 8, 0x1F, 0x4000    ;= "Phew, I managed to make it to the end of the training. My Defense went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x94, 0
+    op159                  1, 0, 0x94, 0    ;= "Defense went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L10F8:
@@ -258,11 +258,11 @@ L10F8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x1F, 0x4000
+    op159                  1, 8, 0x1F, 0x4000    ;= "Phew, I managed to make it to the end of the training. My Defense went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x94, 0
+    op159                  1, 0, 0x94, 0    ;= "Defense went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L11B4:
@@ -273,7 +273,7 @@ L11B4:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x20, 0x4000
+    op159                  1, 8, 0x20, 0x4000    ;= "Ow, owww!! I hate this training!"
     op91                   0
 L1230:
     wait_frames_11         0x5A

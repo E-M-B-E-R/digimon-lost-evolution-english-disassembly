@@ -80,7 +80,7 @@ L020C:
     flag_goto_47           L0638, 0x97, 1
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x30B
+    say_93                 9, 0x17D, 0x30B    ;= "Hold it! One more step and I won't hesitate to attack! I don't know what the Selectors have sent you here for, but... I won't let you hurt my friends!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -88,14 +88,14 @@ L020C:
     op82                   8, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x30D
+    say_93                 9, 0x17D, 0x30D    ;= "I suggest you leave quietly and forget what you saw here. Or else I'll be forced to make you forget! Make your choice!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    msg_setup_110          1, 0, 1, 0x310, 0x311, 0x310, 0x30F
+    msg_setup_110          1, 0, 1, 0x310, 0x311, 0x310, 0x30F    ;= "I'll forget everything!" | "Have you seen my friends?" | "I'll forget everything!" | "How will you answer?"
     if_var_goto_21         L0580, 0, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x312
+    say_93                 9, 0x17D, 0x312    ;= "You can't expect me to believe that, can you?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -105,13 +105,13 @@ L0580:
     if_var_goto_21         L05DC, 0, 1
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x314
+    say_93                 9, 0x17D, 0x314    ;= "If you're not going to listen to what I'm saying... Then I won't bother listening to your story, either."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
 L05DC:
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x316
+    say_93                 9, 0x17D, 0x316    ;= "I'm sorry, but I simply can't let you go free, now."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -119,7 +119,7 @@ L05DC:
 L0638:
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x30C
+    say_93                 9, 0x17C, 0x30C    ;= "Stop right there! Make one move and I won't hesitate to attack! I don't know what the Selectors have sent you here for, but... I will not allow you to come anywhere near my friends!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -127,14 +127,14 @@ L0638:
     op82                   8, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x30E
+    say_93                 9, 0x17C, 0x30E    ;= "Will you calmly back off and forget you ever saw this place? Or will I be forced to beat the memories out of you? Make your choice!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    msg_setup_110          1, 0, 1, 0x310, 0x311, 0x310, 0x30F
+    msg_setup_110          1, 0, 1, 0x310, 0x311, 0x310, 0x30F    ;= "I'll forget everything!" | "Have you seen my friends?" | "I'll forget everything!" | "How will you answer?"
     if_var_goto_21         L0794, 0, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x313
+    say_93                 9, 0x17C, 0x313    ;= "There's no way I can believe that! Do you think I'm stupid?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -144,13 +144,13 @@ L0794:
     if_var_goto_21         L07F0, 0, 1
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x315
+    say_93                 9, 0x17C, 0x315    ;= "So you're the type who doesn't listen to what others have to say? Then I won't listen to what you've got to say, either!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
 L07F0:
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x317
+    say_93                 9, 0x17C, 0x317    ;= "It's too bad, but I cannot allow you to leave, now."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -158,7 +158,7 @@ L0844:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x1C, -1, 0x1B, 0x1D, -1
+    op101                  0x1C, -1, 0x1B, 0x1D, -1    ;= "Gawappamon" | "-" | "Lilamon" | "Lynxmon" | "-"
     op103                  0x26
     op104                  7
     op102                  0x10
@@ -182,7 +182,7 @@ L08D4:
     flag_goto_47           L0BA0, 0x97, 1
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x318
+    say_93                 9, 0x17D, 0x318    ;= "I can't believe it... How could I lose so easily... Why would such a powerful Tamer be with the Selectors...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -191,7 +191,7 @@ L08D4:
     op82                   9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x31A
+    say_93                 9, 0x17D, 0x31A    ;= "Could it be... you're not actually working with them...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -200,7 +200,7 @@ L08D4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x31C
+    say_93                 9, 0x17D, 0x31C    ;= "You came here from North Bridge DigiBase in search of your friend? Could you be referring to... ...Hiroyuki?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -209,7 +209,7 @@ L08D4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x31E
+    say_93                 9, 0x17D, 0x31E    ;= "You're asking how I know about him? That's because we've been taking care of him for a while now."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 0, 0
@@ -219,14 +219,14 @@ L08D4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17D, 0x320
+    say_93                 9, 0x17D, 0x320    ;= "So you're ^P? I've heard of you from Hiroyuki. My name's Kizuna. Nice to meet you. I'll take you to Hiroyuki so you can see each other again."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     branch5_5              L0DF4
 L0BA0:
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x319
+    say_93                 9, 0x17C, 0x319    ;= "Impossible...! There's no way I could lose so easily...! Why is such a powerful Tamer working with the Selectors...?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -235,7 +235,7 @@ L0BA0:
     op82                   9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x31B
+    say_93                 9, 0x17C, 0x31B    ;= "Wait, no way... you're not working with them?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -244,7 +244,7 @@ L0BA0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x31D
+    say_93                 9, 0x17C, 0x31D    ;= "You came here from North Bridge DigiBase to look for your friend? You don't mean... ...Hiroyuki?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -253,7 +253,7 @@ L0BA0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x31F
+    say_93                 9, 0x17C, 0x31F    ;= "How do I know the guy...? He's been hanging out with us for a while now, y'know."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 0, 0
@@ -263,7 +263,7 @@ L0BA0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x17C, 0x321
+    say_93                 9, 0x17C, 0x321    ;= "So you're the one Hiroyuki's been talking about, ^P? The name's Shuu, nice to meet you. I'll take you to Hiroyuki so you guys can catch up!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
 L0DF4:
@@ -300,8 +300,8 @@ L0F10:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0xA, 1
-    say_93                 0, 0, 0x7E7
+    give_item_121          0xA, 1    ;= "Full Restore"
+    say_93                 0, 0, 0x7E7    ;= "Obtained a consumable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -341,7 +341,7 @@ L1050:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L10D0, 0, 0
     op175                  1

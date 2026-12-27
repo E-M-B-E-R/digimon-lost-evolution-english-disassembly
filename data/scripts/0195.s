@@ -42,14 +42,14 @@ L01B8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1F5, 0xA9A
+    say_93                 0x12, 0x1F5, 0xA9A    ;= "A reply from Mermaimon?! I've been waiting! Quick, hurry and tell me! It's a yes, isn't it?! I bet it is! ...It's a no...? A no?! That's impossible! What's the reason?! I'll force it out of you!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x55, -1, -1, -1
+    op101                  -1, 0x55, -1, -1, -1    ;= "-" | "Mummymon" | "-" | "-" | "-"
     op103                  0x26
     op104                  0x11
     op102                  0x10
@@ -72,13 +72,13 @@ L02D0:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1F5, 0xA9B
+    say_93                 0x12, 0x1F5, 0xA9B    ;= "It's a no?! So it really is a no...?! I need to do something about this! ...But what...? ...I know! Here, give this to Mermaimon!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x33F, 1
-    say_93                 0, 0, 0xA9C
+    give_item_121          0x33F, 1    ;= "Petition"
+    say_93                 0, 0, 0xA9C    ;= "Obtained a Key Item! Petition"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -91,7 +91,7 @@ L03B4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1F5, 0xA9D
+    say_93                 0x12, 0x1F5, 0xA9D    ;= "I believe that this will sway Mermaimon, but... I'll leave the details to you, ^P!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -167,7 +167,7 @@ L05F0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0670, 0, 0
     op175                  1

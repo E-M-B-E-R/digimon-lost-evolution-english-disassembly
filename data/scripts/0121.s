@@ -69,15 +69,15 @@ L02F8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EE, 0xA36
-    give_item_121          0x333, -1
-    say_93                 0x12, 0x1EE, 0xA38
+    say_93                 0x12, 0x1EE, 0xA36    ;= "What is it? A letter from ExTyrannomon? Let me see..."
+    give_item_121          0x333, -1    ;= "Entrusted Letter A"
+    say_93                 0x12, 0x1EE, 0xA38    ;= "...Oh no! I opened the letter so eagerly, I accidently tore it up! This isn't good... I can't read the contents like this... ...Oh, I know! I'll have Pandamon in Task Canyon fix the letter! I'll just write a request letter to Pandamon... Here! Take this!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x334, 1
-    say_93                 0, 0, 0xA39
+    give_item_121          0x334, 1    ;= "Entrusted Letter B"
+    say_93                 0, 0, 0xA39    ;= "Obtained a Key Item! Request Letter B"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -90,7 +90,7 @@ L03D4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EE, 0xA3A
+    say_93                 0x12, 0x1EE, 0xA3A    ;= "I'm sure Pandamon can fix this letter!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -100,15 +100,15 @@ L0434:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EE, 0xA3B
-    give_item_121          0x335, -1
-    say_93                 0x12, 0x1EE, 0xA3D
+    say_93                 0x12, 0x1EE, 0xA3B    ;= "Oh-ho? A reply from Pandamon has arrived! Let's see, let's see..."
+    give_item_121          0x335, -1    ;= "Entrusted Letter C"
+    say_93                 0x12, 0x1EE, 0xA3D    ;= "W-what the?! My hand slipped and the letter fell into a puddle! Hmmm... I can't read the letter like this... What a mess... Hey, sorry about this, but... Could you get a new letter with the same contents from Pandamon? I'll write another request letter. Here, take this."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x336, 1
-    say_93                 0, 0, 0xA3E
+    give_item_121          0x336, 1    ;= "Entrusted Letter D"
+    say_93                 0, 0, 0xA3E    ;= "Obtained a Key Item! Request Letter D"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -121,7 +121,7 @@ L0510:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EE, 0xA3F
+    say_93                 0x12, 0x1EE, 0xA3F    ;= "I can't remember the contents... What did it say, again...?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -131,19 +131,19 @@ L0570:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EE, 0xA40
-    give_item_121          0x337, -1
+    say_93                 0x12, 0x1EE, 0xA40    ;= "Oh! ^P! Is that Pandamon's reply letter?! But it's no longer necessary! I remembered the contents of the letter I gave to ExTyrannomon! Give me a minute, I'll write a reply right away! Also, you no longer need that request letter, so I'll keep it. Here, this is my reply for ExTyrannomon."
+    give_item_121          0x337, -1    ;= "Entrusted Letter E"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x338, 1
-    say_93                 0, 0, 0xA42
+    give_item_121          0x338, 1    ;= "Reply Letter"
+    say_93                 0, 0, 0xA42    ;= "Obtained a Key Item! Reply Letter"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EE, 0xA43
+    say_93                 0x12, 0x1EE, 0xA43    ;= "Go deliver that letter to ExTyrannomon. I'm counting on you."
     textbox_close_92
     flag_set_45            0x706
     actor_set_pose_114     0x12, 1, 5, 0
@@ -154,7 +154,7 @@ L0660:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EE, 0xA44
+    say_93                 0x12, 0x1EE, 0xA44    ;= "I'm not senile yet! I still remember! Go deliver that letter to ExTyrannomon."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -176,8 +176,8 @@ L06F4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x399, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x399, 1    ;= "Task Canyon Card"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -296,7 +296,7 @@ L0AD0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0B50, 0, 0
     op175                  1

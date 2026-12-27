@@ -25,35 +25,35 @@ L01F4:
 L0200:
     op88                   3, 0x1F
     op153                  0, 0
-    scan_rate_set_142      0x4D, 0x64
-    give_digimon_143       0x4D, 0x3C
+    scan_rate_set_142      0x4D, 0x64    ;= "Agumon"
+    give_digimon_143       0x4D, 0x3C    ;= "Agumon"
     op145
     op157                  0x64
     if_var_goto_21         L0DA8, 1, 6
-    scan_rate_set_142      0x4E, 0x64
-    give_digimon_143       0x4E, 0x3C
+    scan_rate_set_142      0x4E, 0x64    ;= "Veemon"
+    give_digimon_143       0x4E, 0x3C    ;= "Veemon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x4F, 0x64
-    give_digimon_143       0x4F, 0x3C
+    scan_rate_set_142      0x4F, 0x64    ;= "Guilmon"
+    give_digimon_143       0x4F, 0x3C    ;= "Guilmon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 0x3C
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 0x3C    ;= "Dorumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x51, 0x64
-    give_digimon_143       0x51, 0x3C
+    scan_rate_set_142      0x51, 0x64    ;= "Betamon"
+    give_digimon_143       0x51, 0x3C    ;= "Betamon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     op154                  6
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0x93E
     obj_destroy_51         0
@@ -85,10 +85,10 @@ L0200:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -182,185 +182,185 @@ L0200:
     warp_70                0xAC, 0, 0
     flag_set_45            0x4B9
     flag_set_45            0x4FA
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x159, 0x64
-    give_digimon_143       0x159, 0x3C
+    scan_rate_set_142      0x159, 0x64    ;= "IPDramon FM"
+    give_digimon_143       0x159, 0x3C    ;= "IPDramon FM"
     op145
     op157                  0x64
-    scan_rate_set_142      0x16B, 0x64
-    give_digimon_143       0x16B, 0x3C
+    scan_rate_set_142      0x16B, 0x64    ;= "Azulongmon"
+    give_digimon_143       0x16B, 0x3C    ;= "Azulongmon"
     op145
     op157                  0x64
     op154                  6
     if_var_goto_21         L07EC, 1, 1
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L07EC:
     if_var_goto_21         L0844, 1, 2
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L0844:
     if_var_goto_21         L08C0, 1, 3
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L08C0:
     if_var_goto_21         L0960, 1, 4
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L0960:
     if_var_goto_21         L0A24, 1, 5
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L0A24:
     if_var_goto_21         L0B0C, 1, 6
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L0B0C:
     if_var_goto_21         L0C18, 1, 7
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L0C18:
     if_var_goto_21         L0D48, 1, 8
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
     flag_set_45            0xC8
-    scan_rate_set_142      0x158, 0x64
-    give_digimon_143       0x158, 0x3C
+    scan_rate_set_142      0x158, 0x64    ;= "Omnimon"
+    give_digimon_143       0x158, 0x3C    ;= "Omnimon"
     op156
 L0D48:
-    give_item_121          0xE6, 1
-    give_item_121          0xF4, 1
-    give_item_121          0xF5, 1
-    give_item_121          0xF9, 1
-    give_item_121          0x105, 1
-    give_item_121          0xFD, 1
+    give_item_121          0xE6, 1    ;= "Tarot Cards"
+    give_item_121          0xF4, 1    ;= "Fiery Road"
+    give_item_121          0xF5, 1    ;= "Flaming Wheel"
+    give_item_121          0xF9, 1    ;= "Circus Tent"
+    give_item_121          0x105, 1    ;= "Large Waterfall"
+    give_item_121          0xFD, 1    ;= "Mysterious Jar"
     obj_destroy_51         0
     warp_70                9, 0, 0
 L0DA8:
@@ -384,8 +384,8 @@ L0E28:
     warp_70                0x15, 0, 0
 L0E58:
     if_var_goto_21         L0EBC, 0, 3
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     flag_set_45            0x48F
@@ -395,8 +395,8 @@ L0E58:
     warp_70                0x14, 0, 0
 L0EBC:
     if_var_goto_21         L0F28, 0, 4
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     flag_set_45            0x48F
@@ -407,8 +407,8 @@ L0EBC:
     warp_70                7, 0, 0
 L0F28:
     if_var_goto_21         L0F9C, 0, 5
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     flag_set_45            0x48F
@@ -420,8 +420,8 @@ L0F28:
     warp_70                6, 0, 0
 L0F9C:
     if_var_goto_21         L1018, 0, 6
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     flag_set_45            0x48F
@@ -434,8 +434,8 @@ L0F9C:
     warp_70                6, 0, 0
 L1018:
     if_var_goto_21         L10A4, 0, 7
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     op154                  0
@@ -450,21 +450,21 @@ L1018:
     warp_70                0x1D, 0, 0
 L10A4:
     if_var_goto_21         L26A4, 1, 1
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     op154                  0
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x44F
@@ -554,7 +554,7 @@ L13CC:
     warp_70                9, 0, 0
 L143C:
     if_var_goto_21         L14F0, 0, 9
-    give_item_121          0x21E, 1
+    give_item_121          0x21E, 1    ;= "Greymon"
     flag_set_45            0x4B0
     flag_set_45            0x4B1
     flag_set_45            0x4B2
@@ -565,10 +565,10 @@ L143C:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     obj_destroy_51         0
     warp_70                9, 0x91, 0
 L14F0:
@@ -583,10 +583,10 @@ L14F0:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     obj_destroy_51         0
     warp_70                0x1F, 0, 0
@@ -602,10 +602,10 @@ L15A0:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -623,10 +623,10 @@ L1660:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -646,10 +646,10 @@ L1730:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -670,10 +670,10 @@ L1808:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -681,7 +681,7 @@ L1808:
     flag_set_45            0x4BE
     flag_set_45            0x4BF
     flag_set_45            0x4C0
-    give_item_121          0x122, 0x64
+    give_item_121          0x122, 0x64    ;= "Devimon"
     flag_set_45            0x4CC
     op117                  1
     op118                  1
@@ -699,10 +699,10 @@ L190C:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -710,7 +710,7 @@ L190C:
     flag_set_45            0x4BE
     flag_set_45            0x4BF
     flag_set_45            0x4C0
-    give_item_121          0x122, 0x64
+    give_item_121          0x122, 0x64    ;= "Devimon"
     flag_set_45            0x4CC
     flag_set_45            0x4C1
     op117                  1
@@ -729,10 +729,10 @@ L1A18:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -740,7 +740,7 @@ L1A18:
     flag_set_45            0x4BE
     flag_set_45            0x4BF
     flag_set_45            0x4C0
-    give_item_121          0x122, 0x64
+    give_item_121          0x122, 0x64    ;= "Devimon"
     flag_set_45            0x4CC
     flag_set_45            0x4C1
     op117                  1
@@ -759,10 +759,10 @@ L1B24:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -770,7 +770,7 @@ L1B24:
     flag_set_45            0x4BE
     flag_set_45            0x4BF
     flag_set_45            0x4C0
-    give_item_121          0x122, 0x64
+    give_item_121          0x122, 0x64    ;= "Devimon"
     flag_set_45            0x4CC
     flag_set_45            0x4CC
     flag_set_45            0x4C1
@@ -790,10 +790,10 @@ L1C38:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -801,7 +801,7 @@ L1C38:
     flag_set_45            0x4BE
     flag_set_45            0x4BF
     flag_set_45            0x4C0
-    give_item_121          0x122, 0x64
+    give_item_121          0x122, 0x64    ;= "Devimon"
     flag_set_45            0x4CC
     flag_set_45            0x4C1
     flag_set_45            0x4C2
@@ -821,10 +821,10 @@ L1D4C:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -853,10 +853,10 @@ L1E64:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -886,10 +886,10 @@ L1F84:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -921,10 +921,10 @@ L20B4:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -957,10 +957,10 @@ L21EC:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -993,10 +993,10 @@ L2324:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -1032,10 +1032,10 @@ L245C:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -1069,10 +1069,10 @@ L25B4:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -1086,21 +1086,21 @@ L25B4:
     warp_70                0xD, 0, 0
 L26A4:
     if_var_goto_21         L3164, 1, 2
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     op154                  0
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x450
@@ -1130,10 +1130,10 @@ L26A4:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -1409,21 +1409,21 @@ L304C:
     warp_70                0xA, 1, 0
 L3164:
     if_var_goto_21         L65D4, 1, 3
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     op154                  0
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x451
@@ -1453,10 +1453,10 @@ L3164:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -3043,21 +3043,21 @@ L63A4:
     warp_70                0xA, 1, 0
 L65D4:
     if_var_goto_21         L6D14, 1, 4
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     op154                  0
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x452
@@ -3087,10 +3087,10 @@ L65D4:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -3264,21 +3264,21 @@ L6C90:
     warp_70                0x11, 0, 0
 L6D14:
     if_var_goto_21         L7624, 1, 5
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
     op154                  0
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x453
@@ -3308,10 +3308,10 @@ L6D14:
     flag_set_45            0x4B7
     flag_set_45            0x4B8
     flag_set_45            0x4B9
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     flag_set_45            0x4BA
     flag_set_45            0x4BB
     flag_set_45            0x4BC
@@ -3547,8 +3547,8 @@ L7634:
 L7640:
     op88                   3, 0x1F
     op153                  0, 0
-    scan_rate_set_142      0x4D, 0x64
-    give_digimon_143       0x4D, 0x3C
+    scan_rate_set_142      0x4D, 0x64    ;= "Agumon"
+    give_digimon_143       0x4D, 0x3C    ;= "Agumon"
     op145
     op157                  0x64
     flag_set_45            0x44E
@@ -3572,24 +3572,24 @@ L76F8:
     op88                   3, 0x1F
     op153                  0, 0
     op154                  0
-    scan_rate_set_142      0x4D, 0x64
-    give_digimon_143       0x4D, 0x3C
+    scan_rate_set_142      0x4D, 0x64    ;= "Agumon"
+    give_digimon_143       0x4D, 0x3C    ;= "Agumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x44F
@@ -3610,7 +3610,7 @@ L76F8:
     flag_set_45            0x4CB
     flag_set_45            0x495
     flag_set_45            0x496
-    give_item_121          0x35F, 1
+    give_item_121          0x35F, 1    ;= "Digivice"
     obj_destroy_51         0
     warp_70                0x17, 0, 0
     op57
@@ -3623,24 +3623,24 @@ L789C:
     op88                   3, 0x1F
     op153                  0, 0
     op154                  0
-    scan_rate_set_142      0x4D, 0x64
-    give_digimon_143       0x4D, 0x3C
+    scan_rate_set_142      0x4D, 0x64    ;= "Agumon"
+    give_digimon_143       0x4D, 0x3C    ;= "Agumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x450
@@ -3692,30 +3692,30 @@ L789C:
     flag_set_45            0x5E1
     flag_set_45            0x5EC
     flag_set_45            0x5F6
-    give_item_121          0xE2, 1
-    give_item_121          0, 2
-    give_item_121          1, 2
-    give_item_121          5, 3
+    give_item_121          0xE2, 1    ;= "Scales"
+    give_item_121          0, 2    ;= "Bandage"
+    give_item_121          1, 2    ;= "Bandage α"
+    give_item_121          5, 3    ;= "Ether"
     op122                  0x1A2C
     op123                  0x1194
-    give_item_121          0x35F, 1
-    give_item_121          0x360, 1
-    give_item_121          0x37C, 1
+    give_item_121          0x35F, 1    ;= "Digivice"
+    give_item_121          0x360, 1    ;= "Crash Site Address"
+    give_item_121          0x37C, 1    ;= "Login Mountain Key"
     flag_set_45            0x7D6
     flag_set_45            0x9BC
-    give_item_121          0x361, 1
-    give_item_121          0x3A2, 1
-    give_item_121          0x3A3, 1
-    give_item_121          0x396, 1
+    give_item_121          0x361, 1    ;= "Black Box"
+    give_item_121          0x3A2, 1    ;= "Chip Forest Address"
+    give_item_121          0x3A3, 1    ;= "Label Forest Address"
+    give_item_121          0x396, 1    ;= "Login Mountain Card"
     flag_set_45            0x9D8
-    give_item_121          0x225, 1
-    give_item_121          0x22A, 1
-    give_item_121          0x121, 0x64
-    give_item_121          0x122, 0x14
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x225, 1    ;= "Leomon"
+    give_item_121          0x22A, 1    ;= "ExVeemon"
+    give_item_121          0x121, 0x64    ;= "Greymon"
+    give_item_121          0x122, 0x14    ;= "Devimon"
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     op117                  1
     op118                  1
     op118                  2
@@ -3733,24 +3733,24 @@ L7C60:
     op88                   3, 0x1F
     op153                  0, 0
     op154                  0
-    scan_rate_set_142      0x4D, 0x64
-    give_digimon_143       0x4D, 0x3C
+    scan_rate_set_142      0x4D, 0x64    ;= "Agumon"
+    give_digimon_143       0x4D, 0x3C    ;= "Agumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x451
@@ -3833,54 +3833,54 @@ L7C60:
     flag_set_45            0x66D
     flag_set_45            0x679
     flag_set_45            0x684
-    give_item_121          0xE2, 1
-    give_item_121          0, 2
-    give_item_121          1, 2
-    give_item_121          5, 3
-    give_item_121          0, 2
-    give_item_121          2, 2
-    give_item_121          6, 2
-    give_item_121          0xA, 2
-    give_item_121          0x15, 1
-    give_item_121          0x18, 1
-    give_item_121          0x19, 1
-    give_item_121          0x9D, 1
-    give_item_121          0x226, 1
+    give_item_121          0xE2, 1    ;= "Scales"
+    give_item_121          0, 2    ;= "Bandage"
+    give_item_121          1, 2    ;= "Bandage α"
+    give_item_121          5, 3    ;= "Ether"
+    give_item_121          0, 2    ;= "Bandage"
+    give_item_121          2, 2    ;= "Medicine"
+    give_item_121          6, 2    ;= "Ether α"
+    give_item_121          0xA, 2    ;= "Full Restore"
+    give_item_121          0x15, 1    ;= "EXP500"
+    give_item_121          0x18, 1    ;= "Novice Dagger"
+    give_item_121          0x19, 1    ;= "Veteran Dagger"
+    give_item_121          0x9D, 1    ;= "Veteran Guard"
+    give_item_121          0x226, 1    ;= "Gatomon"
     op122                  0x81B0
     op123                  0x3200
-    give_item_121          0x35F, 1
-    give_item_121          0x360, 1
-    give_item_121          0x37C, 1
+    give_item_121          0x35F, 1    ;= "Digivice"
+    give_item_121          0x360, 1    ;= "Crash Site Address"
+    give_item_121          0x37C, 1    ;= "Login Mountain Key"
     flag_set_45            0x7D6
     flag_set_45            0x9BC
-    give_item_121          0x37F, 1
+    give_item_121          0x37F, 1    ;= "Palette Amazon Key"
     flag_set_45            0x7E8
     flag_set_45            0x9C1
-    give_item_121          0x361, 1
-    give_item_121          0x3A2, 1
-    give_item_121          0x3A3, 1
-    give_item_121          0x396, 1
+    give_item_121          0x361, 1    ;= "Black Box"
+    give_item_121          0x3A2, 1    ;= "Chip Forest Address"
+    give_item_121          0x3A3, 1    ;= "Label Forest Address"
+    give_item_121          0x396, 1    ;= "Login Mountain Card"
     flag_set_45            0x9D8
-    give_item_121          0x225, 1
-    give_item_121          0x22A, 1
-    give_item_121          0x397, 1
+    give_item_121          0x225, 1    ;= "Leomon"
+    give_item_121          0x22A, 1    ;= "ExVeemon"
+    give_item_121          0x397, 1    ;= "Register Jungle Card"
     flag_set_45            0x7EF
     flag_set_45            0x9D9
-    give_item_121          0x380, 1
+    give_item_121          0x380, 1    ;= "Tamer Town Key"
     flag_set_45            0x9BB
-    give_item_121          0x3A4, 1
-    give_item_121          0x398, 1
+    give_item_121          0x3A4, 1    ;= "Task Canyon North Address"
+    give_item_121          0x398, 1    ;= "Limit Valley Card"
     flag_set_45            0x7F2
     flag_set_45            0x9DA
-    give_item_121          0x382, 1
+    give_item_121          0x382, 1    ;= "Limit Valley Key"
     flag_set_45            0x7F4
     flag_set_45            0x9C3
-    give_item_121          0x121, 0x64
-    give_item_121          0x122, 0x14
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x121, 0x64    ;= "Greymon"
+    give_item_121          0x122, 0x14    ;= "Devimon"
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     op117                  1
     op117                  2
     op118                  1
@@ -3903,24 +3903,24 @@ L8240:
     op88                   3, 0x1F
     op153                  0, 0
     op154                  0
-    scan_rate_set_142      0x4D, 0x64
-    give_digimon_143       0x4D, 0x3C
+    scan_rate_set_142      0x4D, 0x64    ;= "Agumon"
+    give_digimon_143       0x4D, 0x3C    ;= "Agumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x452
@@ -4069,71 +4069,71 @@ L8240:
     flag_set_45            0x6F1
     flag_set_45            0x6FB
     flag_set_45            0x707
-    give_item_121          0xE2, 1
-    give_item_121          0, 2
-    give_item_121          1, 2
-    give_item_121          5, 3
-    give_item_121          0, 2
-    give_item_121          2, 2
-    give_item_121          6, 2
-    give_item_121          0xA, 2
-    give_item_121          0x15, 1
-    give_item_121          0x18, 1
-    give_item_121          0x19, 1
-    give_item_121          0x9D, 1
-    give_item_121          0x226, 1
-    give_item_121          3, 3
-    give_item_121          8, 3
-    give_item_121          0xA, 2
-    give_item_121          0x11, 2
-    give_item_121          0xE6, 1
-    give_item_121          0x107, 1
-    give_item_121          0x269, 1
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0xE2, 1    ;= "Scales"
+    give_item_121          0, 2    ;= "Bandage"
+    give_item_121          1, 2    ;= "Bandage α"
+    give_item_121          5, 3    ;= "Ether"
+    give_item_121          0, 2    ;= "Bandage"
+    give_item_121          2, 2    ;= "Medicine"
+    give_item_121          6, 2    ;= "Ether α"
+    give_item_121          0xA, 2    ;= "Full Restore"
+    give_item_121          0x15, 1    ;= "EXP500"
+    give_item_121          0x18, 1    ;= "Novice Dagger"
+    give_item_121          0x19, 1    ;= "Veteran Dagger"
+    give_item_121          0x9D, 1    ;= "Veteran Guard"
+    give_item_121          0x226, 1    ;= "Gatomon"
+    give_item_121          3, 3    ;= "Medicine α"
+    give_item_121          8, 3    ;= "MP-Boost α"
+    give_item_121          0xA, 2    ;= "Full Restore"
+    give_item_121          0x11, 2    ;= "Revive"
+    give_item_121          0xE6, 1    ;= "Tarot Cards"
+    give_item_121          0x107, 1    ;= "Highjump"
+    give_item_121          0x269, 1    ;= "ExTyranomon"
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     op122                  0x16C10
     op123                  0x52D0
-    give_item_121          0x35F, 1
-    give_item_121          0x360, 1
-    give_item_121          0x37C, 1
+    give_item_121          0x35F, 1    ;= "Digivice"
+    give_item_121          0x360, 1    ;= "Crash Site Address"
+    give_item_121          0x37C, 1    ;= "Login Mountain Key"
     flag_set_45            0x7D6
     flag_set_45            0x9BC
-    give_item_121          0x37F, 1
+    give_item_121          0x37F, 1    ;= "Palette Amazon Key"
     flag_set_45            0x7E8
     flag_set_45            0x9C1
-    give_item_121          0x361, 1
-    give_item_121          0x3A2, 1
-    give_item_121          0x3A3, 1
-    give_item_121          0x396, 1
+    give_item_121          0x361, 1    ;= "Black Box"
+    give_item_121          0x3A2, 1    ;= "Chip Forest Address"
+    give_item_121          0x3A3, 1    ;= "Label Forest Address"
+    give_item_121          0x396, 1    ;= "Login Mountain Card"
     flag_set_45            0x9D8
-    give_item_121          0x225, 1
-    give_item_121          0x22A, 1
-    give_item_121          0x397, 1
+    give_item_121          0x225, 1    ;= "Leomon"
+    give_item_121          0x22A, 1    ;= "ExVeemon"
+    give_item_121          0x397, 1    ;= "Register Jungle Card"
     flag_set_45            0x7EF
     flag_set_45            0x9D9
-    give_item_121          0x380, 1
+    give_item_121          0x380, 1    ;= "Tamer Town Key"
     flag_set_45            0x9BB
-    give_item_121          0x3A4, 1
-    give_item_121          0x398, 1
+    give_item_121          0x3A4, 1    ;= "Task Canyon North Address"
+    give_item_121          0x398, 1    ;= "Limit Valley Card"
     flag_set_45            0x7F2
     flag_set_45            0x9DA
-    give_item_121          0x382, 1
+    give_item_121          0x382, 1    ;= "Limit Valley Key"
     flag_set_45            0x7F4
     flag_set_45            0x9C3
-    give_item_121          0x39A, 1
+    give_item_121          0x39A, 1    ;= "Thriller Ruins Card"
     flag_set_45            0x80C
     flag_set_45            0x9DC
-    give_item_121          0x362, 1
-    give_item_121          0x363, 1
-    give_item_121          0x39E, 1
-    give_item_121          0x3A0, 1
-    give_item_121          0x3A1, 1
-    give_item_121          0x3A5, 1
-    give_item_121          0x3A6, 1
-    give_item_121          0x121, 0x64
-    give_item_121          0x122, 0x14
+    give_item_121          0x362, 1    ;= "Ebe-Soda"
+    give_item_121          0x363, 1    ;= "Ginseng"
+    give_item_121          0x39E, 1    ;= "East City Address"
+    give_item_121          0x3A0, 1    ;= "West City Address"
+    give_item_121          0x3A1, 1    ;= "North City Address"
+    give_item_121          0x3A5, 1    ;= "Graphics Board Central Address"
+    give_item_121          0x3A6, 1    ;= "Risk Factory Address"
+    give_item_121          0x121, 0x64    ;= "Greymon"
+    give_item_121          0x122, 0x14    ;= "Devimon"
     op117                  1
     op117                  2
     op118                  1
@@ -4157,24 +4157,24 @@ L8AF8:
 L8B04:
     op88                   3, 0x1F
     op154                  0
-    scan_rate_set_142      0x4D, 0x64
-    give_digimon_143       0x4D, 0x3C
+    scan_rate_set_142      0x4D, 0x64    ;= "Agumon"
+    give_digimon_143       0x4D, 0x3C    ;= "Agumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x52, 0x64
-    give_digimon_143       0x52, 0x3C
+    scan_rate_set_142      0x52, 0x64    ;= "Gabumon"
+    give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     op145
     op157                  0x64
-    scan_rate_set_142      0x5A, 0x64
-    give_digimon_143       0x5A, 1
+    scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
+    give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x50, 0x64
-    give_digimon_143       0x50, 1
+    scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
+    give_digimon_143       0x50, 1    ;= "Dorumon"
     op156
     op157                  0x64
-    scan_rate_set_142      0x65, 0x64
-    give_digimon_143       0x65, 1
+    scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
+    give_digimon_143       0x65, 1    ;= "Falcomon"
     op156
     op157                  0x64
     flag_set_45            0x453
@@ -4334,75 +4334,75 @@ L8B04:
     flag_set_45            0x6F1
     flag_set_45            0x6FB
     flag_set_45            0x707
-    give_item_121          0xE2, 1
-    give_item_121          0, 2
-    give_item_121          1, 2
-    give_item_121          5, 3
-    give_item_121          0, 2
-    give_item_121          2, 2
-    give_item_121          6, 2
-    give_item_121          0xA, 2
-    give_item_121          0x15, 1
-    give_item_121          0x18, 1
-    give_item_121          0x19, 1
-    give_item_121          0x9D, 1
-    give_item_121          0x226, 1
-    give_item_121          3, 3
-    give_item_121          8, 3
-    give_item_121          0xA, 2
-    give_item_121          0x11, 2
-    give_item_121          0xE6, 1
-    give_item_121          0x107, 1
-    give_item_121          0x269, 1
+    give_item_121          0xE2, 1    ;= "Scales"
+    give_item_121          0, 2    ;= "Bandage"
+    give_item_121          1, 2    ;= "Bandage α"
+    give_item_121          5, 3    ;= "Ether"
+    give_item_121          0, 2    ;= "Bandage"
+    give_item_121          2, 2    ;= "Medicine"
+    give_item_121          6, 2    ;= "Ether α"
+    give_item_121          0xA, 2    ;= "Full Restore"
+    give_item_121          0x15, 1    ;= "EXP500"
+    give_item_121          0x18, 1    ;= "Novice Dagger"
+    give_item_121          0x19, 1    ;= "Veteran Dagger"
+    give_item_121          0x9D, 1    ;= "Veteran Guard"
+    give_item_121          0x226, 1    ;= "Gatomon"
+    give_item_121          3, 3    ;= "Medicine α"
+    give_item_121          8, 3    ;= "MP-Boost α"
+    give_item_121          0xA, 2    ;= "Full Restore"
+    give_item_121          0x11, 2    ;= "Revive"
+    give_item_121          0xE6, 1    ;= "Tarot Cards"
+    give_item_121          0x107, 1    ;= "Highjump"
+    give_item_121          0x269, 1    ;= "ExTyranomon"
     op122                  0x16C10
     op123                  0x52D0
-    give_item_121          0x35F, 1
-    give_item_121          0x360, 1
-    give_item_121          0x37C, 1
+    give_item_121          0x35F, 1    ;= "Digivice"
+    give_item_121          0x360, 1    ;= "Crash Site Address"
+    give_item_121          0x37C, 1    ;= "Login Mountain Key"
     flag_set_45            0x7D6
     flag_set_45            0x9BC
-    give_item_121          0x37F, 1
+    give_item_121          0x37F, 1    ;= "Palette Amazon Key"
     flag_set_45            0x7E8
     flag_set_45            0x9C1
-    give_item_121          0x361, 1
-    give_item_121          0x3A2, 1
-    give_item_121          0x3A3, 1
-    give_item_121          0x396, 1
+    give_item_121          0x361, 1    ;= "Black Box"
+    give_item_121          0x3A2, 1    ;= "Chip Forest Address"
+    give_item_121          0x3A3, 1    ;= "Label Forest Address"
+    give_item_121          0x396, 1    ;= "Login Mountain Card"
     flag_set_45            0x9D8
-    give_item_121          0x225, 1
-    give_item_121          0x22A, 1
-    give_item_121          0x397, 1
+    give_item_121          0x225, 1    ;= "Leomon"
+    give_item_121          0x22A, 1    ;= "ExVeemon"
+    give_item_121          0x397, 1    ;= "Register Jungle Card"
     flag_set_45            0x7EF
     flag_set_45            0x9D9
-    give_item_121          0x380, 1
+    give_item_121          0x380, 1    ;= "Tamer Town Key"
     flag_set_45            0x9BB
-    give_item_121          0x3A4, 1
-    give_item_121          0x398, 1
+    give_item_121          0x3A4, 1    ;= "Task Canyon North Address"
+    give_item_121          0x398, 1    ;= "Limit Valley Card"
     flag_set_45            0x7F2
     flag_set_45            0x9DA
-    give_item_121          0x382, 1
+    give_item_121          0x382, 1    ;= "Limit Valley Key"
     flag_set_45            0x7F4
     flag_set_45            0x9C3
-    give_item_121          0x39A, 1
+    give_item_121          0x39A, 1    ;= "Thriller Ruins Card"
     flag_set_45            0x80C
     flag_set_45            0x9DC
-    give_item_121          0x362, 1
-    give_item_121          0x363, 1
-    give_item_121          0x39E, 1
-    give_item_121          0x3A0, 1
-    give_item_121          0x3A1, 1
-    give_item_121          0x3A5, 1
-    give_item_121          0x3A6, 1
-    give_item_121          0x39C, 1
+    give_item_121          0x362, 1    ;= "Ebe-Soda"
+    give_item_121          0x363, 1    ;= "Ginseng"
+    give_item_121          0x39E, 1    ;= "East City Address"
+    give_item_121          0x3A0, 1    ;= "West City Address"
+    give_item_121          0x3A1, 1    ;= "North City Address"
+    give_item_121          0x3A5, 1    ;= "Graphics Board Central Address"
+    give_item_121          0x3A6, 1    ;= "Risk Factory Address"
+    give_item_121          0x39C, 1    ;= "Risk Factory Card"
     flag_set_45            0x831
     flag_set_45            0x9DE
-    give_item_121          0x364, 1
-    give_item_121          0x121, 0x64
-    give_item_121          0x122, 0x14
-    give_item_121          0x374, 1
-    give_item_121          0x377, 1
-    give_item_121          0x379, 1
-    give_item_121          0x37A, 1
+    give_item_121          0x364, 1    ;= "ＤigiBase Address"
+    give_item_121          0x121, 0x64    ;= "Greymon"
+    give_item_121          0x122, 0x14    ;= "Devimon"
+    give_item_121          0x374, 1    ;= "Mega Laser"
+    give_item_121          0x377, 1    ;= "Putty"
+    give_item_121          0x379, 1    ;= "File"
+    give_item_121          0x37A, 1    ;= "Cleaner"
     op117                  1
     op117                  2
     op118                  1
@@ -4441,7 +4441,7 @@ L947C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L94FC, 0, 0
     op175                  1

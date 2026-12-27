@@ -40,7 +40,7 @@ L0190:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x24A, 0xAE0
+    say_93                 0x12, 0x24A, 0xAE0    ;= "Something sparkling...? Justimon went looking and found some of these fragments...? Let me take a look... Somethings written on them... It says... 'Justimon'..."
     textbox_close_92
     flag_set_45            0x78F
     actor_set_pose_114     0x12, 1, 5, 0
@@ -51,7 +51,7 @@ L01F8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x24A, 0xAE1
+    say_93                 0x12, 0x24A, 0xAE1    ;= "Are these fragments from a DigiShip...?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -97,7 +97,7 @@ L0320:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L03A0, 0, 0
     op175                  1

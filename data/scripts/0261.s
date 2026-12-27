@@ -193,7 +193,7 @@ L0C98:
     wait_actor_idle_78     8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0xC, 0x4000
+    op159                  1, 8, 0xC, 0x4000    ;= "Hm? What's this here, I wonder? Oh, I know what these are! They're Tarot cards, right?"
     op91                   0
     actor_set_pose_114     8, 2, 1, 1
     wait_frames_11         0x3C
@@ -217,11 +217,11 @@ L0E20:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0xD, 0x4000
+    op159                  1, 8, 0xD, 0x4000    ;= "Whoa! I can feel the magical energy flowing inside me! My Max MP went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x92, 0
+    op159                  1, 0, 0x92, 0    ;= "Max MP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0F10:
@@ -235,11 +235,11 @@ L0F10:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0xD, 0x4000
+    op159                  1, 8, 0xD, 0x4000    ;= "Whoa! I can feel the magical energy flowing inside me! My Max MP went up."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x92, 0
+    op159                  1, 0, 0x92, 0    ;= "Max MP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0FF8:
@@ -251,7 +251,7 @@ L0FF8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0xE, 0x4000
+    op159                  1, 8, 0xE, 0x4000    ;= "Hrmmm... Nothing's happening... How boring..."
     op91                   0
 L107C:
     wait_frames_11         0x5A

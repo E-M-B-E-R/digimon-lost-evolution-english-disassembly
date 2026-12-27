@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x42, 0x4000
+    op159                  1, 8, 0x42, 0x4000    ;= "What's this? A Tightrope? I've always wanted to try walking across one of these!"
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 0xA, 0x800, 1
@@ -252,7 +252,7 @@ L1050:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x43, 0x4000
+    op159                  1, 8, 0x43, 0x4000    ;= "Whoa! I did it! That was easy! My EXP went up."
     op91                   0
 L1184:
     flag_goto_47           L12B0, 0x7B, 1
@@ -271,7 +271,7 @@ L1184:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x43, 0x4000
+    op159                  1, 8, 0x43, 0x4000    ;= "Whoa! I did it! That was easy! My EXP went up."
     op91                   0
 L12B0:
     flag_goto_47           L14CC, 0x7C, 1
@@ -302,7 +302,7 @@ L12B0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x44, 0x4000
+    op159                  1, 8, 0x44, 0x4000    ;= "T-t-that was scary! I'm not trying that again!"
     op91                   0
 L14CC:
     wait_frames_11         0x5A

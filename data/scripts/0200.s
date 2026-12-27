@@ -57,7 +57,7 @@ L0188:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x575
+    say_93                 9, 0x232, 0x575    ;= "Here it is! Round 1 of the World Championships! The winning Tamer will rank up and become a Bronze Rank Tamer! Tamers, please step onto the Battle Stage!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x65, 0x1000, 0
@@ -68,7 +68,7 @@ L0188:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x576
+    say_93                 9, 0x232, 0x576    ;= "First we have the Fiery Rookie, the up-and-coming ^P! And their opponent will be the veteran Tamer, Crear! He's making a special appearance as the only Senior Class Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0x44
@@ -77,14 +77,14 @@ L0188:
     flag_goto_47           L0404, 0x47B, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x191, 0x577
+    say_93                 0xA, 0x191, 0x577    ;= "You better not have forgotten about me, brat! I may have allowed you the grace of winning back in East City... However, I, the King Tamer, will not be holding back this time. Entering this Championship was a cakewalk! If you dare to underestimate me, you're in for a world of hurt!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L0404:
     flag_goto_47           L0460, 0x47B, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x191, 0x578
+    say_93                 0xA, 0x191, 0x578    ;= "Hmph, my my... You just don't know when to give up. You remind me of myself when I was younger. Remember this: that stubborn drive to not give in... ...will be your ultimate power, the key to your survival as a Tamer!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L0460:
@@ -94,7 +94,7 @@ L0460:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x579
+    say_93                 9, 0x232, 0x579    ;= "I expect both of you to give it your all in a fair and exciting battle!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -106,7 +106,7 @@ L0460:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x57A
+    say_93                 9, 0x232, 0x57A    ;= "Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -122,7 +122,7 @@ L0460:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x15D, 0x15C, -1, 0x15E
+    op101                  -1, 0x15D, 0x15C, -1, 0x15E    ;= "-" | "Dorugoramon" | "Barbamon" | "-" | "ATroiamon"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -145,7 +145,7 @@ L0460:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x57B
+    say_93                 9, 0x232, 0x57B    ;= "Blasting through Round 1, the winner is ^P! This victory is grants them a Rank Up... to Bronze Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1800, 0
@@ -169,7 +169,7 @@ L0460:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x191, 0x57C
+    say_93                 0xA, 0x191, 0x57C    ;= "Hmph... Very well. You gave it your all and came out victorious. I guess this time I'll admit defeat to you, ^P. Besides, I'm getting a little to old to be fighting Selectors, now... ...so the rest is up to you now, got it?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -180,7 +180,7 @@ L0460:
     wait_actor_idle_78     0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x57D
+    say_93                 9, 0x232, 0x57D    ;= "^P will now be moving on to Round 2! Tamer, while registering for the next round at the front desk, make sure to collect your Rank Up Reward from the counter!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -213,7 +213,7 @@ L0A90:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x57E
+    say_93                 9, 0x232, 0x57E    ;= "The winner is Crear! Showing that age is no issue in being a Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -221,14 +221,14 @@ L0A90:
     flag_goto_47           L0BFC, 0x47B, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x191, 0x57F
+    say_93                 0xA, 0x191, 0x57F    ;= "Heh, a King wouldn't be defeated by such a young upstart! Though you did manage to trip me up once before... However, I'll give you one piece of advice, ^P... It's not a loss until you admit to yourself that it's a loss!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L0BFC:
     flag_goto_47           L0C58, 0x47B, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x191, 0x580
+    say_93                 0xA, 0x191, 0x580    ;= "Once you admit your defeat, you become a loser. However, the way I think about it, ^P, Is that it's not a loss, but a victory you have yet to attain!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L0C58:
@@ -238,7 +238,7 @@ L0C58:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x581
+    say_93                 9, 0x232, 0x581    ;= "It's hard to say whether that was good advice or something else, But Crear's unremitting attitude comes as no surprise! ^P can definitely learn from that unrelenting spirit!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -285,7 +285,7 @@ L0E3C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x582
+    say_93                 9, 0x232, 0x582    ;= "Thank you all for waiting! It's now time to begin Round 2 of the World Championship. This time, it's Silver Tamer Rank that's up for grabs! Tamers, please step up to the Battle Stage!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x65, 0x1000, 0
@@ -296,7 +296,7 @@ L0E3C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x583
+    say_93                 9, 0x232, 0x583    ;= "Showing overwhelming strength, we have Super Rookie ^P! And their opponent is... The Digital World's number one High-Tension Tamer, Facile...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0x44
@@ -305,14 +305,14 @@ L0E3C:
     flag_goto_47           L10B8, 0x47C, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x190, 0x584
+    say_93                 0xA, 0x190, 0x584    ;= "With me as your opponent, your journey ends here! I'll make things easy and pin you to the ground in one hit! You better brace yourself! Yeaaaaah!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L10B8:
     flag_goto_47           L1114, 0x47C, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x190, 0x585
+    say_93                 0xA, 0x190, 0x585    ;= "No matter how many times you try, you're no match for me! I'm gonna give you a life lesson, about how there are some things you'll never overcome... like me! Yeaaaaah!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L1114:
@@ -322,7 +322,7 @@ L1114:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x586
+    say_93                 9, 0x232, 0x586    ;= "Looks like Facile is already raring to go! Can ^P show us their true power in this match, too?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -334,7 +334,7 @@ L1114:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x587
+    say_93                 9, 0x232, 0x587    ;= "Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -350,7 +350,7 @@ L1114:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x15F, -1, 0x161, -1, 0x160
+    op101                  0x15F, -1, 0x161, -1, 0x160    ;= "AIrismon" | "-" | "ABeatmon" | "-" | "AMermaidmon"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -373,7 +373,7 @@ L1114:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x588
+    say_93                 9, 0x232, 0x588    ;= "Blazing through Round 2, the winner is... ^P! This means they've now Ranked Up yet again, this time to Silver Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1800, 0
@@ -397,7 +397,7 @@ L1114:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x190, 0x589
+    say_93                 0xA, 0x190, 0x589    ;= "Grrr...! Unbelievable! Fine, I admit you're strong, but you lack character! You'll never become a charismatic Tamer like that, you know?! Keep that in mind!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -408,7 +408,7 @@ L1114:
     wait_actor_idle_78     0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x58A
+    say_93                 9, 0x232, 0x58A    ;= "Unfortunately Facile's High-Tension Style couldn't quite make the cut! Was all that tough talk and parting threats for naught?! Alright now, ^P! While registering for the next round at the front desk, make sure to collect your Rank Up Reward from the counter!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -441,7 +441,7 @@ L1744:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x58B
+    say_93                 9, 0x232, 0x58B    ;= "And the winner is... Facile! Unbelieveable! She's managed to surpass this rookie with energy and vigour alone!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -449,14 +449,14 @@ L1744:
     flag_goto_47           L18B0, 0x47C, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x190, 0x58C
+    say_93                 0xA, 0x190, 0x58C    ;= "Hey now, why do you have to be so rude about it?! Hey, ^P! Has this given you a taste of my true power?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L18B0:
     flag_goto_47           L190C, 0x47C, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x190, 0x58D
+    say_93                 0xA, 0x190, 0x58D    ;= "Energy and high tension can become your strength in battle! Now that you've lost to them, I hope this taught you something!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L190C:
@@ -466,7 +466,7 @@ L190C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x58E
+    say_93                 9, 0x232, 0x58E    ;= "^P put in an amazing effort in today's match! Good effort! You can register and re-enter as many times as you need, So try again once you've gotten stronger!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -513,7 +513,7 @@ L1AF0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x58F
+    say_93                 9, 0x232, 0x58F    ;= "To decide the strongest Tamer, this is the World Championship! With the Gold Tamer Rank Up riding on the outcome, We're starting the first of today's two Semifinal matches! Tamers, please step up to the Battle Stage!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x65, 0x1000, 0
@@ -524,7 +524,7 @@ L1AF0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x590
+    say_93                 9, 0x232, 0x590    ;= "Today, Super Rookie ^P will be going up against... The Tamer partnered with a Legendary Digimon! Skill! Strength! Brains! Style! The pinnacle of perfection, the definition of High Quality, It's the Super Dark Hero! Beelzemon Blast Mode!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0x44
@@ -533,14 +533,14 @@ L1AF0:
     flag_goto_47           L1D6C, 0x47D, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x194, 0x591
+    say_93                 0xA, 0x194, 0x591    ;= "...hey! I have a name, you know! You didn't introduce anyone except my Digimon! What about me?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L1D6C:
     flag_goto_47           L1DC8, 0x47D, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x194, 0x592
+    say_93                 0xA, 0x194, 0x592    ;= "Aw c'mon, just 'the Tamer'?! I have a name too, you know! You're supposed to introduce the Tamer properly, THEN the Digimon!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L1DC8:
@@ -550,7 +550,7 @@ L1DC8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x593
+    say_93                 9, 0x232, 0x593    ;= "Sounds like the Colosseum is getting all fired up for this match! This will be a battle that you absolutely cannot miss!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -562,7 +562,7 @@ L1DC8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x594
+    say_93                 9, 0x232, 0x594    ;= "Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -578,7 +578,7 @@ L1DC8:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x162, -1, -1, 0x164, 0x163
+    op101                  0x162, -1, -1, 0x164, 0x163    ;= "Beelzemon BM" | "-" | "-" | "ZdMilleniummon" | "SGreymon RM"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -599,7 +599,7 @@ L1DC8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x595
+    say_93                 9, 0x232, 0x595    ;= "They've done it! ^P, the rising star, takes the win! They've won against Beelzemon, and in Blast Mode, at that! Truly a spectacular performance!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -607,14 +607,14 @@ L1DC8:
     flag_goto_47           L2160, 0x47E, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x194, 0x596
+    say_93                 0xA, 0x194, 0x596    ;= "...seriously, what the heck? You're trying a little too hard to ignore my existence... Is this meant to be some kind of joke?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L2160:
     flag_goto_47           L21BC, 0x47E, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x194, 0x597
+    say_93                 0xA, 0x194, 0x597    ;= "If you lose to me again, you'll never be able to rank up! Go back, re-enter, then fight me again! Sounds tedious, right...? Well then, you'd better snap to it!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L21BC:
@@ -630,7 +630,7 @@ L21BC:
     sound_wait_44          0x65
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x598
+    say_93                 9, 0x232, 0x598    ;= "The SemiFinals will be settled with this next match! Just one more win to get that coveted Gold Tamer Rank! Does ^P have the strength to stand up to the Selectors?! And just who will their next opponent be?! This legendary Tamer takes strength to the next level! The unbridled Number One, the super spectacular Digimon... Omnimon...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          8, 0, 0x3000, 0
@@ -650,14 +650,14 @@ L21BC:
     flag_goto_47           L23E0, 0x47E, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x18B, 0x599
+    say_93                 0xB, 0x18B, 0x599    ;= "Yo, ^P. I look forward to an interesting match."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L23E0:
     flag_goto_47           L243C, 0x47E, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x18B, 0x59A
+    say_93                 0xB, 0x18B, 0x59A    ;= "Let's have another good match, ^P."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L243C:
@@ -667,7 +667,7 @@ L243C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x59B
+    say_93                 9, 0x232, 0x59B    ;= "Both Tamers have agreed to a fair and exciting battle! Quietly yet unfailingly, these two burn bright!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -679,7 +679,7 @@ L243C:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x59C
+    say_93                 9, 0x232, 0x59C    ;= "Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -695,7 +695,7 @@ L243C:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x167, -1, 0x165, -1, 0x244
+    op101                  0x167, -1, 0x165, -1, 0x244    ;= "Susanoomon" | "-" | "Omnimon" | "-" | "IPDramon FM"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -718,7 +718,7 @@ L243C:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5A1
+    say_93                 9, 0x232, 0x5A1    ;= "Busting through the SemiFinals, the winner is ^P! Incredible! You've managed to make it this far! You've now earned yourself the rank of Gold Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1800, 0
@@ -741,7 +741,7 @@ L243C:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x18B, 0x5A2
+    say_93                 0xB, 0x18B, 0x5A2    ;= "It was a fantastic battle, thank you, ^P. What the Digital World needs right now... Isn't some old legend dug out from the Archives. What it needs is a Tamer like you, who'll shape the future! Well, I guess your next goal will be the title of Digital World Champion. And with it, the Platinum Rank. ...And I know you can do it."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -752,7 +752,7 @@ L243C:
     wait_actor_idle_78     0xB, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5A3
+    say_93                 9, 0x232, 0x5A3    ;= "We're getting close to the summit of the Digital World! Will ^P be able to reach it?! Please collect your reward for ranking up at the Entrance, And be sure to enter the Final Match!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -782,7 +782,7 @@ L2A64:
     wait_fade_87           3
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5A4
+    say_93                 9, 0x232, 0x5A4    ;= "Oh my, and the winner is... Jegal! This is an unexpected loss for ^P!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -790,14 +790,14 @@ L2A64:
     flag_goto_47           L2B98, 0x47E, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x18B, 0x5A5
+    say_93                 0xB, 0x18B, 0x5A5    ;= "'Unexpected'... That goes for me, too. Not just my win, but moreso your loss... Having said that, you're not the type to just roll over, right? No matter how many attempts it takes you, I'll be right here waiting."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L2B98:
     flag_goto_47           L2BF4, 0x47E, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x18B, 0x5A6
+    say_93                 0xB, 0x18B, 0x5A6    ;= "Did I expect too much from you? I'm not really sure... But this wasn't really your true strength just now, was it? I'll be waiting for you here, when you're ready to try again."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L2BF4:
@@ -807,7 +807,7 @@ L2BF4:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5A7
+    say_93                 9, 0x232, 0x5A7    ;= "So close! ^P was so close to earning Gold Tamer Rank, but it slipped through their fingers. Even still, it's just like Jegal said: We'll all be eagerly awaiting your rematch, ^P!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -850,7 +850,7 @@ L2DE0:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x59D
+    say_93                 9, 0x232, 0x59D    ;= "And the winner is... Beelz- I mean, Arville! ^P has lost!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -858,14 +858,14 @@ L2DE0:
     flag_goto_47           L2F4C, 0x47D, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x194, 0x59E
+    say_93                 0xA, 0x194, 0x59E    ;= "Hey, you definitely just said 'Beelz-' then, didn't you...?! You were clearly about to proclaim Beelzemon as the winner! Is this how you treat your Tamers?! Jeez!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L2F4C:
     flag_goto_47           L2FA8, 0x47D, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x194, 0x59F
+    say_93                 0xA, 0x194, 0x59F    ;= "There you go with 'Beelz-' again! You're doing it on purpose! How on earth could you mix up 'Arville' and 'Beelzemon'?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L2FA8:
@@ -875,7 +875,7 @@ L2FA8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5A0
+    say_93                 9, 0x232, 0x5A0    ;= "U-Umm... I apologize for that... A-anyway... It's too bad for ^P, taking the loss! We look forward to seeing you take on the challenge again sometime!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -936,7 +936,7 @@ L3308:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5A8
+    say_93                 9, 0x232, 0x5A8    ;= "We've arrived at the Finals Match of the World Championship! The rise in rank to Platinum Tamer is riding on the results of... These upcoming intense back-to-back battles! Tamers, please step up to the stage!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x65, 0x1000, 0
@@ -947,7 +947,7 @@ L3308:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5A9
+    say_93                 9, 0x232, 0x5A9    ;= "Rising through the ranks, we have the fearsome rookie ^P! Will they end up in the spotlight as Champion of the Digital World?! And can they become the only Platinum Tamer in existence?! Their opponent is the skillful Super Rookie who managed to take down the once-undefeatable combo of BanchoLeomon and Ace!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0x44
@@ -957,14 +957,14 @@ L3308:
     flag_goto_47           L34DC, 0x97, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x5AB
+    say_93                 0xA, 0x17D, 0x5AB    ;= "Aha... This is definitely not how I'd pictured things happening... It's a bit hard to believe, isn't it? And to be facing you, ^P, in a place like this... It feels a little weird saying this, but... don't underestimate me! Let your guard down for even a second and I'll make you regret it!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L3528
 L34DC:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x5AA
+    say_93                 0xA, 0x17C, 0x5AA    ;= "Ah... I have to admit, this isn't what I was expecting. I'm struggling to believe it myself. On top of that, to be facing you, ^P, in a place like this... Well, it feels weird saying this, but... don't underestimate me. Drop your guard, even for a moment... and you'll regret it, ok?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L3528:
@@ -972,14 +972,14 @@ L3528:
     flag_goto_47           L359C, 0x97, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x5AD
+    say_93                 0xA, 0x17D, 0x5AD    ;= "Don't disappoint me, 'kay?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L35E8
 L359C:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x5AC
+    say_93                 0xA, 0x17C, 0x5AC    ;= "Don't let me down, alright?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L35E8:
@@ -989,7 +989,7 @@ L35E8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5AE
+    say_93                 9, 0x232, 0x5AE    ;= "Folks, they're speaking calmly, but their eyes tell a different story! Their fighting spirits are so strong, sparks fly between them! They're ready to go head-to-head, so let the battle begin!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -1001,7 +1001,7 @@ L35E8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x594
+    say_93                 9, 0x232, 0x594    ;= "Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -1017,7 +1017,7 @@ L35E8:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x16A, 0x169, -1, 0x168
+    op101                  -1, 0x16A, 0x169, -1, 0x168    ;= "-" | "Varodurumon" | "AMTheriumon" | "-" | "Rosemon BM"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -1038,7 +1038,7 @@ L35E8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5B0
+    say_93                 9, 0x232, 0x5B0    ;= "And the winner is ^P! What a spectacular performance! What's this? Their opponent also seems happy with this outcome...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -1047,14 +1047,14 @@ L35E8:
     flag_goto_47           L3998, 0x97, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x5B2
+    say_93                 0xA, 0x17D, 0x5B2    ;= "Of course! That battle was so much fun! For the first time in my life, I felt the desire to just keep fighting! I think I finally understand how Ace... How BanchoLeomon felt. Thank you, ^P, I'm so happy to have met you."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L39E4
 L3998:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x5B1
+    say_93                 0xA, 0x17C, 0x5B1    ;= "You bet! That battle was a ton of fun! For the first time in my life, I felt the desire to keep on fighting! I think I finally understand how Ace... How BanchoLeomon felt. Thank you, ^P, I'm glad to have met you."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L39E4:
@@ -1062,14 +1062,14 @@ L39E4:
     flag_goto_47           L3A58, 0x97, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x5B4
+    say_93                 0xA, 0x17D, 0x5B4    ;= "While I'd love to battle with you even just once more... You beat me, so you need to continue forward! Starting over from scratch wouldn't suit you, anyway!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L3AA4
 L3A58:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x5B3
+    say_93                 0xA, 0x17C, 0x5B3    ;= "While I'd love to battle with you even one more time... You beat me, so you should press onwards! Starting all over again wouldn't suit you, after all, now would it?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L3AA4:
@@ -1084,7 +1084,7 @@ L3AA4:
     sound_wait_44          0x65
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5B5
+    say_93                 9, 0x232, 0x5B5    ;= "The road to World Champion, and the Platinum Tamer Rank, is down to just one more match! Super Rookie ^P! Your final match is against a literal 'living legend'! A mysterious group of Tamers, undefeated until their retirement, hailing from the the time of the original Tamer Union! Gold Tamers with nigh-invincible Mega-level Digimon at their side! Defeating them ensures your acceptance as Platinum rank! Now! Here! They! Are!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          8, 0, 0x3000, 0
@@ -1104,14 +1104,14 @@ L3AA4:
     flag_goto_47           L3CB0, 0x480, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x185, 0x5B6
+    say_93                 0xB, 0x185, 0x5B6    ;= "...We've kept you fools waiting, haven't we? It's us, the Bandits!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L3CB0:
     flag_goto_47           L3D0C, 0x480, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x185, 0x5B7
+    say_93                 0xB, 0x185, 0x5B7    ;= "Enough already! We've beaten you once already! Haven't you had enough, yet?! We won't allow you to win!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L3D0C:
@@ -1136,14 +1136,14 @@ L3D0C:
     flag_goto_47           L3EB0, 0x480, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x186, 0x5B8
+    say_93                 0xC, 0x186, 0x5B8    ;= "Judging from the atmosphere... I get the feeling no one was really expecting us, huh...?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
 L3EB0:
     flag_goto_47           L3F0C, 0x480, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x186, 0x5B9
+    say_93                 0xC, 0x186, 0x5B9    ;= "Well, as Tamers, we have lost pretty frequently, haven't we?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
 L3F0C:
@@ -1151,35 +1151,35 @@ L3F0C:
     flag_goto_47           L3F70, 0x480, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x187, 0x5BA
+    say_93                 0xD, 0x187, 0x5BA    ;= "Whoa... everyone's gone silent... This is so awkward...!"
     textbox_close_92
     actor_set_pose_114     0xD, 1, -1, 0
 L3F70:
     flag_goto_47           L3FCC, 0x480, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x187, 0x5BB
+    say_93                 0xD, 0x187, 0x5BB    ;= "It can't be helped, especially as we're not technically Tamers now."
     textbox_close_92
     actor_set_pose_114     0xD, 1, -1, 0
 L3FCC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5BC
+    say_93                 9, 0x232, 0x5BC    ;= "Both parties are expected to engage in a fair fight... okay...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xB, 1, 1, 0
     flag_goto_47           L4090, 0x480, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x185, 0x5BD
+    say_93                 0xB, 0x185, 0x5BD    ;= "Enough of your blabbering! When it comes to battle, It's either you win and survive, or you end up kicking the bucket! Though in reality, it's not the Tamers who suffer... Only their Digimon...!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L4090:
     flag_goto_47           L40EC, 0x480, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x185, 0x5BE
+    say_93                 0xB, 0x185, 0x5BE    ;= "Just look at how far fighting 'fair' gets you! No matter how hard you try, nothing will change! Just give up already!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L40EC:
@@ -1210,21 +1210,21 @@ L40EC:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5BF
+    say_93                 9, 0x232, 0x5BF    ;= "Oh my, it appears... The Bandits have shapeshifted into their Monster Mode...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     flag_goto_47           L4350, 0x480, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D1, 0x5C0
+    say_93                 0xB, 0x1D1, 0x5C0    ;= "Of the first wave of Tamers who vanished from this world, We Numbers are the only survivors left... By the time we finally awoke, everyone we knew was gone. Except for the Numbers left in this monstrous form... the 'fair' ones... not one of them survived!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L4350:
     flag_goto_47           L43AC, 0x480, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D1, 0x5C1
+    say_93                 0xB, 0x1D1, 0x5C1    ;= "As Tamers, we were nothing but failures, anyway. We get by better by doing the fighting ourselves! We no longer have partners, so we'll show you our true power!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L43AC:
@@ -1249,14 +1249,14 @@ L43AC:
     flag_goto_47           L44E8, 0x480, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1D4, 0x5C2
+    say_93                 0xE, 0x1D4, 0x5C2    ;= "We'll tell you this one more time, ^P, If you don't want to lose anyone, hurry and return to the Real World!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
 L44E8:
     flag_goto_47           L4544, 0x480, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1D4, 0x5C3
+    say_93                 0xE, 0x1D4, 0x5C3    ;= "^P, if you continue to disappoint us, We'll strike you down, right here and now!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
 L4544:
@@ -1273,7 +1273,7 @@ L4544:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x16B, -1, -1, -1
+    op101                  -1, 0x16B, -1, -1, -1    ;= "-" | "EXEraser Ω" | "-" | "-" | "-"
     op103                  0x27
     op104                  0xE
     op102                  0x10
@@ -1296,7 +1296,7 @@ L4544:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5CB
+    say_93                 9, 0x232, 0x5CB    ;= "And the winner is... ^P! They've done it! They've managed to achieve the title of World Champion, And received the Platinum Tamer rank!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1800, 0
@@ -1319,7 +1319,7 @@ L4544:
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1D4, 0x5CC
+    say_93                 0xE, 0x1D4, 0x5CC    ;= "Hmph, its as I thought... You possess great power. A Tamer that can stand toe to toe against the Selectors... I guess that leaves just you alone able to do the job. The question is whether you understand that yourself or not..."
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1334,7 +1334,7 @@ L4544:
     op71                   0xE, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1D4, 0x5CD
+    say_93                 0xE, 0x1D4, 0x5CD    ;= "We have some business to settle with the boss of the Selectors. For that, we required some fresh bait. No one knows who the leader of the Selectors truly is... We've been searching this entire time, but we've met with nothing. That's why we need you to be our bait. We're counting on you, ^P. Give it your all!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     wait_frames_11         0xF
@@ -1351,7 +1351,7 @@ L4544:
     wait_camera_73         0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5CE
+    say_93                 9, 0x232, 0x5CE    ;= "What a pair of fantastic rivals, they put on a brilliant show! Everyone! Please give them all a huge round of applause! ....................... I've just been informed that the leader of the Tamer Union, Kernel, himself, has an important announcement to make. Please listen politely, everyone!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1370,7 +1370,7 @@ L4A94:
     wait_actor_idle_78     9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5CF
+    say_93                 9, 0x232, 0x5CF    ;= "And the winner is... The Bandits..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -1378,14 +1378,14 @@ L4A94:
     flag_goto_47           L4BD8, 0x480, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1D4, 0x5D0
+    say_93                 0xE, 0x1D4, 0x5D0    ;= "While talking about fairness makes you look good, There's no meaning to it when you lose! When a Tamer loses, it means their Digimon also loses. And the ones in actual pain are the Digimon themselves! If you don't understand that, then you should quit being a Tamer!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
 L4BD8:
     flag_goto_47           L4C34, 0x480, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x1D4, 0x5D1
+    say_93                 0xE, 0x1D4, 0x5D1    ;= "So that's all you've got, huh... Then we have no use for you. Go join all those other worthless small fry over there."
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
 L4C34:
@@ -1395,7 +1395,7 @@ L4C34:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5D2
+    say_93                 9, 0x232, 0x5D2    ;= "Well then, ^P, We'll wait for you to try again. Since, well... it doesn't seem right to leave things as they are..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1438,14 +1438,14 @@ L4E14:
     flag_goto_47           L4F20, 0x97, 1
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5C5
+    say_93                 9, 0x232, 0x5C5    ;= "And the winner is... Kizuna! ^P has been defeated!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     branch5_5              L4F6C
 L4F20:
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5C4
+    say_93                 9, 0x232, 0x5C4    ;= "And the winner is... Shuu! ^P has been defeated!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
 L4F6C:
@@ -1455,14 +1455,14 @@ L4F6C:
     flag_goto_47           L4FFC, 0x97, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x5C7
+    say_93                 0xA, 0x17D, 0x5C7    ;= "................... I'm disappointed, ^P. To think the battle I dreamed of having turned out like this..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L5048
 L4FFC:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x5C6
+    say_93                 0xA, 0x17C, 0x5C6    ;= "................... I'm disappointed, ^P. To think the battle I dreamed of having turned out like this..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L5048:
@@ -1470,14 +1470,14 @@ L5048:
     flag_goto_47           L50BC, 0x97, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17D, 0x5C9
+    say_93                 0xA, 0x17D, 0x5C9    ;= "You can't let things end like this, can you...? But if this really is all you can do... Then don't worry about coming back."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     branch5_5              L5108
 L50BC:
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x17C, 0x5C8
+    say_93                 0xA, 0x17C, 0x5C8    ;= "You can't let things end like this, can you...? But if this really is all you can muster... Then don't bother coming back."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L5108:
@@ -1487,7 +1487,7 @@ L5108:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5CA
+    say_93                 9, 0x232, 0x5CA    ;= "Isn't that quite the harsh comment?! Though truthfully, these harsh but passionate words... Might help ^P outgrow their naivety and try again! How will ^P respond to this?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1541,7 +1541,7 @@ L5348:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5D3
+    say_93                 9, 0x232, 0x5D3    ;= "Today we're stepping into never before seen territory! It's the rank up match for the Legend Tamer rank! The pinnacle of Tamer achievement, a legendary rank only reachable by a select few, even among Platinum Tamers! Can both participants please step onto the stage!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x65, 0x1000, 0
@@ -1552,7 +1552,7 @@ L5348:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5D4
+    say_93                 9, 0x232, 0x5D4    ;= "While ^P has been winning battles left and right, Their next opponent won't go down so easily! Back when there were still many Tamers in the Digital World... She acted as leader of a large group within the Tamer Union! It's Chief Julia...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0x44
@@ -1561,14 +1561,14 @@ L5348:
     flag_goto_47           L55C4, 0x481, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x247, 0x5D5
+    say_93                 0xA, 0x247, 0x5D5    ;= "The feeling of being called a living legend... Want to know what that feels like? I'll gladly show you."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L55C4:
     flag_goto_47           L5620, 0x481, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x247, 0x5D6
+    say_93                 0xA, 0x247, 0x5D6    ;= "I see you've returned to show me your power once again... However, if you can't win against me, who's simply archived data... Then I don't believe there's a future for you in this world."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L5620:
@@ -1578,7 +1578,7 @@ L5620:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5D7
+    say_93                 9, 0x232, 0x5D7    ;= "Not that I have to tell either of you to fight fairly, but... May the two of you engage in a fair and exciting match!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -1590,7 +1590,7 @@ L5620:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x594
+    say_93                 9, 0x232, 0x594    ;= "Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -1606,7 +1606,7 @@ L5620:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x177, -1, 0x179, 0x178
+    op101                  -1, 0x177, -1, 0x179, 0x178    ;= "-" | "CGallantmon" | "-" | "MGaogamon BM" | "Demon"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -1627,7 +1627,7 @@ L5620:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5D9
+    say_93                 9, 0x232, 0x5D9    ;= "And the winner is... ^P! They've taken the first step towards the title of Legend Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -1635,14 +1635,14 @@ L5620:
     flag_goto_47           L59B8, 0x482, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x247, 0x5DA
+    say_93                 0xA, 0x247, 0x5DA    ;= "Work hard and earn the title of Legend Tamer, got it? I never wanted to be called a legend by anyone... Because I was still so young... Having lost my true self, I feel that even more so, now."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L59B8:
     flag_goto_47           L5A14, 0x482, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x247, 0x5DB
+    say_93                 0xA, 0x247, 0x5DB    ;= "With this, you've managed to overcome one of the legends! While its obvious you possess great power... What you'll be tested on next is... Your feelings."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L5A14:
@@ -1657,7 +1657,7 @@ L5A14:
     sound_wait_44          0x65
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5DC
+    say_93                 9, 0x232, 0x5DC    ;= "^P is just a few steps away from the title of Legend! As for their next opponent, He's another legendary leader. Having led the old Tamer Union together with Chief Julia... It's Chief Glare...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          8, 0, 0x3000, 0
@@ -1677,14 +1677,14 @@ L5A14:
     flag_goto_47           L5C20, 0x482, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x248, 0x5DD
+    say_93                 0xB, 0x248, 0x5DD    ;= "I never expected to set foot in this Colosseum again. I don't know whether to laugh or cry... it's a strange feeling. Right now, all I am is plain old archived data, But I'll be sure to give you a good fight, at the very least."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L5C20:
     flag_goto_47           L5C7C, 0x482, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x248, 0x5DE
+    say_93                 0xB, 0x248, 0x5DE    ;= "Come now, ^P! Show me one more time... Whether you can overcome another old legend... Show me whether you have that potential!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L5C7C:
@@ -1694,7 +1694,7 @@ L5C7C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5DF
+    say_93                 9, 0x232, 0x5DF    ;= "Not that I have to say this, but may you two engage in a fair fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -1706,7 +1706,7 @@ L5C7C:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x594
+    say_93                 9, 0x232, 0x594    ;= "Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -1722,7 +1722,7 @@ L5C7C:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x17B, 0x17A, 0x17C, -1
+    op101                  -1, 0x17B, 0x17A, 0x17C, -1    ;= "-" | "Gallantmon CM" | "Ophanimon" | "SGreymon BM" | "-"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -1742,7 +1742,7 @@ L5C7C:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5E5
+    say_93                 9, 0x232, 0x5E5    ;= "And the winner is ^P! They've done it! They're just a single step away from the title of Legend Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -1750,14 +1750,14 @@ L5C7C:
     flag_goto_47           L6000, 0x483, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x248, 0x5E6
+    say_93                 0xB, 0x248, 0x5E6    ;= "It's so strange, ^P... For some reason, I feel such frustration about losing to you. But I'm just some archived data that's been stored in the library... Does a heart still exist somewhere within me...?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L6000:
     flag_goto_47           L605C, 0x483, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x248, 0x5E7
+    say_93                 0xB, 0x248, 0x5E7    ;= "You've managed to successfully overcome us. You're so close... don't let your focus slip at the finish line. Your final opponent is the real deal."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L605C:
@@ -1772,7 +1772,7 @@ L605C:
     sound_wait_44          0x65
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5E8
+    say_93                 9, 0x232, 0x5E8    ;= "The final challenger has arrived! A figure that I'm sure none of us can ever forget... It's Kernel...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          8, 0, 0x3000, 0
@@ -1790,14 +1790,14 @@ L605C:
     flag_goto_47           L624C, 0x483, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x188, 0x5E9
+    say_93                 0xC, 0x188, 0x5E9    ;= "Hey, ^P... I really owe you. I am here now, not as the boss of the Selectors... But as a regular Tamer who wishes to challenge you."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
 L624C:
     flag_goto_47           L62A8, 0x483, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x188, 0x5EA
+    say_93                 0xC, 0x188, 0x5EA    ;= "No matter when, no matter how often, I'll accept your challenge. Now, shall we get started?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
 L62A8:
@@ -1807,7 +1807,7 @@ L62A8:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5EB
+    say_93                 9, 0x232, 0x5EB    ;= "A data copy of one of the original engineers of the Digital World, Left behind on Archive Island so long ago... Kernel... He may have lost the power to change this world, but... As ^P's final opponent... There can be no opponent more challenging than him!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -1819,7 +1819,7 @@ L62A8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5EC
+    say_93                 9, 0x232, 0x5EC    ;= "Will this be ^P's final battle?! Ready... ...Fight!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     9, 0x2C, -1, 0
@@ -1835,7 +1835,7 @@ L62A8:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x17F, -1, 0x17D, -1, 0x17E
+    op101                  0x17F, -1, 0x17D, -1, 0x17E    ;= "Apocalymon" | "-" | "Minomon" | "-" | "Examon"
     op103                  0x29
     op104                  0xE
     op102                  0x10
@@ -1857,7 +1857,7 @@ L62A8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5F1
+    say_93                 9, 0x232, 0x5F1    ;= "And the winner is... ^P! They've finally done it! They've defeated everyone who's stood in their way! They've finally attained the legendary rank of Legend Tamer!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1800, 0
@@ -1880,7 +1880,7 @@ L62A8:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x188, 0x5F2
+    say_93                 0xC, 0x188, 0x5F2    ;= "I had no doubt that you were an extraordinary Tamer, but.... Now you're one of the greatest Tamers to exist in this World. Congratulations, ^P, and thank you."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1894,7 +1894,7 @@ L62A8:
     sound_wait_44          0x65
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5F3
+    say_93                 9, 0x232, 0x5F3    ;= "Now then, ^P... Or should I say, Legend Tamer ^P, well done! Be sure to collect your prize from the desk at the entrance."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1927,7 +1927,7 @@ L68D8:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5F4
+    say_93                 9, 0x232, 0x5F4    ;= "And the winner is Kernel! Too bad, ^P. Turns out this battle was not the final step for you!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -1935,14 +1935,14 @@ L68D8:
     flag_goto_47           L6A44, 0x483, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x188, 0x5F5
+    say_93                 0xC, 0x188, 0x5F5    ;= "Thank you, ^P. Right now, I'm... so incredibly happy. With this, I get to battle with you once again."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
 L6A44:
     flag_goto_47           L6AA0, 0x483, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x188, 0x5F6
+    say_93                 0xC, 0x188, 0x5F6    ;= "It's a weird feeling, beating you once again... While it's a little disappointing, I also feel slightly relieved, as well. Please try again, and be sure to defeat me next time."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
 L6AA0:
@@ -1952,7 +1952,7 @@ L6AA0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5F7
+    say_93                 9, 0x232, 0x5F7    ;= "As Kernel has just said... We're all eagerly awaiting your rematch with him!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -1994,7 +1994,7 @@ L6C80:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5ED
+    say_93                 9, 0x232, 0x5ED    ;= "And the winner is... Chief Glare! ^P has taken the loss! It was a close match, but ^P couldn't quite cut it!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -2002,14 +2002,14 @@ L6C80:
     flag_goto_47           L6DEC, 0x482, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x248, 0x5EE
+    say_93                 0xB, 0x248, 0x5EE    ;= "You would have won without a doubt with a little more effort. But... I'll let you in on a little secret. It's much more fun to have something to chase after. Once you're the one being chased, you can never stop or slow down. You'll understand some day..."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L6DEC:
     flag_goto_47           L6E48, 0x482, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x248, 0x5EF
+    say_93                 0xB, 0x248, 0x5EF    ;= "You're beginning to get a feel for your own power, aren't you? Keep your composure when you fight and victory will be yours. If you can't win however... Maybe that means you're not ready to take on the responsibility of becoming a Legendary Tamer."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
 L6E48:
@@ -2019,7 +2019,7 @@ L6E48:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5F0
+    say_93                 9, 0x232, 0x5F0    ;= "It's too bad, ^P... Please do take up the challenge again!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -2061,7 +2061,7 @@ L7028:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5E1
+    say_93                 9, 0x232, 0x5E1    ;= "And the winner is... Chief Julia! An expected outcome, of course! She's truly shown the clear difference between them!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xE8, 0x64, 0x1800, 0
@@ -2069,14 +2069,14 @@ L7028:
     flag_goto_47           L7194, 0x481, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x247, 0x5E2
+    say_93                 0xA, 0x247, 0x5E2    ;= "........................ I do not believe that you have lost to me. No, you have lost to the power and weight of the legend itself. No matter your skill, it can only take you so far."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L7194:
     flag_goto_47           L71F0, 0x481, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x247, 0x5E3
+    say_93                 0xA, 0x247, 0x5E3    ;= "Defeating us is akin to overcoming a legend... Surely you didn't believe it would be so simple? But don't worry... I know you can become a legend someday."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
 L71F0:
@@ -2086,7 +2086,7 @@ L71F0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x5E4
+    say_93                 9, 0x232, 0x5E4    ;= "Some words of encouragement to ^P from Chief Julia! Her expectations of this young Tamer are quite clear! Don't stop here, please do take on the challenge again!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -2140,7 +2140,7 @@ L743C:
     wait_fade_87           3
     textbox_open_90        0, 2, 0
     actor_set_frame_79     9, 0x28, -1, 0
-    say_93                 9, 0x188, 0x5F8
+    say_93                 9, 0x188, 0x5F8    ;= "First, I'd like to praise every participant for their effort! We now have a Champion to carry the responsibilities of a new era! As well as the only Platinum Tamer in existence! I, Kernel, would like to announce this here and now! From now on, we, the new Tamer Union... Will lead the Tamer teams we have been training until now, And we shall be launching a counterattack on the Selectors!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0x44
@@ -2148,7 +2148,7 @@ L743C:
     sound_play_43          0x2754
     textbox_open_90        0, 2, 0
     actor_set_frame_79     9, 0x28, -1, 0
-    say_93                 9, 0x188, 0x5F9
+    say_93                 9, 0x188, 0x5F9    ;= "I sincerely apologize for keeping you all waiting! The future of the Digital World will now... ...Huh...?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op41                   -1
@@ -2165,7 +2165,7 @@ L743C:
     actor_set_pose_114     0xA, 1, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x189, 0x5FA
+    say_93                 0xA, 0x189, 0x5FA    ;= "Checking Erase list... ...................... Kernel, leader of the rebel group: sighted."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     camera_look_at_74      9, 0, 0, 0x1800, 0
@@ -2219,12 +2219,12 @@ L743C:
     actor_set_pose_114     0xF, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x5FB
+    say_93                 0xC, 0x189, 0x5FB    ;= "Checking Erase list. Checking Erase list. Restrain all Tamers belonging to the rebel group."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xF, 4, -1, 0
-    say_93                 0xF, 0x189, 0x5FC
+    say_93                 0xF, 0x189, 0x5FC    ;= "Checking Erase list. Checking Erase list. Capture all Digimon belonging to the rebel group."
     textbox_close_92
     actor_set_pose_114     0xF, 1, -1, 0
     actor_set_pose_114     8, 1, 7, 0
@@ -2234,12 +2234,12 @@ L743C:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x5FD
+    say_93                 9, 0x188, 0x5FD    ;= "Stay back! Don't you dare hurt my comrades!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x5FE
+    say_93                 0xB, 0x189, 0x5FE    ;= "Checking Erase list. Checking Erase list. Apprehend the leader of the rebel group."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_frame_79     0xA, 0x2C, -1, 0
@@ -2270,7 +2270,7 @@ L743C:
     actor_set_pose_114     0xC, 1, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x5FF
+    say_93                 0xC, 0x189, 0x5FF    ;= "48% of the rebel group's Digimon have been captured. 32% of the rebel group's Tamers have been restrained."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     actor_place_77         0xF, -1, 0x65, 0x1000, 0
@@ -2278,7 +2278,7 @@ L743C:
     actor_set_pose_114     0xF, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xF, 4, -1, 0
-    say_93                 0xF, 0x189, 0x600
+    say_93                 0xF, 0x189, 0x600    ;= "Checking Erase list. A P-rank candidate Tamer...? No... this one's different... Actual Platinum Tamer sighted!"
     textbox_close_92
     actor_set_pose_114     0xF, 1, -1, 0
     op81                   8, 0, 0
@@ -2310,7 +2310,7 @@ L743C:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x16D, 0x16C, 0x16E, -1
+    op101                  -1, 0x16D, 0x16C, 0x16E, -1    ;= "-" | "Shift Eraser" | "Shift Eraser" | "Shift Eraser" | "-"
     op103                  0x26
     op104                  0xE
     op102                  0x10
@@ -2334,17 +2334,17 @@ L743C:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x189, 0x601
+    say_93                 0xA, 0x189, 0x601    ;= "Reporting to all Selectors, there is interference from a Platinum Tamer. ......................."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x602
+    say_93                 0xB, 0x189, 0x602    ;= "Message received from Selectors, processing order to retreat... Retreat. Retreat."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x18A, 0x603
+    say_93                 0xE, 0x18A, 0x603    ;= "86% of the rebel group's Digimon have been captured. 92% of the rebel group's Tamers have been restrained. Retreat. Retreat."
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     op81                   8, 0, 0
@@ -2397,7 +2397,7 @@ L743C:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x604
+    say_93                 9, 0x232, 0x604    ;= "T-this is a disaster! Every single person in the Colosseum... They've been kidnapped and taken to the Erasers' DigiShip!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -2406,7 +2406,7 @@ L743C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x605
+    say_93                 9, 0x232, 0x605    ;= "Please, ^P! As a Platinum Tamer, you're the only one we can count on! Please find out where the Erasers are headed and save everyone! No, please save the entire Digital World!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -2415,7 +2415,7 @@ L743C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x232, 0x606
+    say_93                 9, 0x232, 0x606    ;= "I wish you luck! Stay safe!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         8, -1, 0x64, 0x2000, 0
@@ -2532,7 +2532,7 @@ L8AF4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L8B74, 0, 0
     op175                  1

@@ -31,7 +31,7 @@ PACKS = {
     2: (100, False, "Digimon descriptions"),
     3: (200, True, "dialogue (the message ids of `say` in data/scripts)"),
     4: (50, False, "item, skill and Digivolution descriptions"),
-    5: (100, True, "more script and battle messages"),
+    5: (100, True, "lines spoken by your Digimon: 6 personalities x 151 messages (op159 in data/scripts)"),
 }
 PAGE_MAX = 0xFFFF      # page buffer of the loader MsgLoadPack (sizes at ARM9 0x02121F30)
 DIALOGUE_MAX = 0x7FF   # buffer MsgBoxTask expands a message into (0x020A4D18)

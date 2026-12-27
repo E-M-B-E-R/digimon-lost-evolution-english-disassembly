@@ -78,8 +78,8 @@ L023C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x23B, 0x4E2
-    say_93                 9, 0x23B, 0x4E3
+    say_93                 9, 0x23B, 0x4E2    ;= "Hm?! What business do you have with me?!"
+    say_93                 9, 0x23B, 0x4E3    ;= "You want medicine for DigiComa? Not again... If you want it so badly, you can just take it by force, right? Just like you did before!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 6, 0
@@ -88,7 +88,7 @@ L023C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x23B, 0x4E4
+    say_93                 9, 0x23B, 0x4E4    ;= "It's no use playing dumb! If you won't make the first move... Then I will!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 0, 0
@@ -98,7 +98,7 @@ L023C:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x15A, -1, -1, 0x15B, -1
+    op101                  0x15A, -1, -1, 0x15B, -1    ;= "AWisemon" | "-" | "-" | "Armagemon" | "-"
     op103                  0x26
     op104                  0xC
     op102                  0x10
@@ -118,7 +118,7 @@ L05AC:
     flag_set_45            0x51F
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x23B, 0x4E5
+    say_93                 9, 0x23B, 0x4E5    ;= "...What? You want the medicine to CURE DigiComa? Not the medicine to cause it...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -131,7 +131,7 @@ L05AC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x23B, 0x4E6
+    say_93                 9, 0x23B, 0x4E6    ;= "I see... my apologies... I thought you were Selectors here again... They use the medicine in order to render a person unconscious..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
@@ -140,7 +140,7 @@ L05AC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x23B, 0x4E7
+    say_93                 9, 0x23B, 0x4E7    ;= "This island was recently attacked by the Selectors. I lost a large amount of very important medicine to them. Unfortunately, I ended up mistaking you for an enemy, too... Upon closer inspection, it's clear you're not part of the Selectors."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -149,7 +149,7 @@ L05AC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x23B, 0x4E8
+    say_93                 9, 0x23B, 0x4E8    ;= ".............................. Very well. This is the last 'Ginseng' I have. You may take it."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_pose_114     8, 1, 4, 0
@@ -160,8 +160,8 @@ L05AC:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x363, 1
-    say_93                 0, 0, 0x4E9
+    give_item_121          0x363, 1    ;= "Ginseng"
+    say_93                 0, 0, 0x4E9    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -170,7 +170,7 @@ L05AC:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x23B, 0x4EA
+    say_93                 9, 0x23B, 0x4EA    ;= "It's not good for someone to be in a DigiComa for a long time. I suggest you hurry. I pray everything works out."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_pose_114     9, 1, 3, 0
@@ -202,7 +202,7 @@ L09E8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x23B, 0xDE3
+    say_93                 0x12, 0x23B, 0xDE3    ;= "Could you please restrain yourself and not enter this island? We're about to hold a secret ritual soon. There's no way we can allow others to see it. To be frank... If anyone sees it, we cannot allow them to leave alive."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -212,7 +212,7 @@ L0A48:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x23B, 0xEBC
+    say_93                 0x12, 0x23B, 0xEBC    ;= "Ah, ^P. I've heard all about you. You're the talk of the town here in the Digital World. You're going off to erase all those Selectors, aren't you? You're the only one who can stop them. You won't gain anything whether you win or lose, Yet despite that, you're still willing to fight for us. For that, I pray for your safety, To some god I've never once believed in."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -222,7 +222,7 @@ L0AA8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x23B, 0xF96
+    say_93                 0x12, 0x23B, 0xF96    ;= "Oh, ^P! Great job out there! Defeating the Selectors, causing the Erasers to disappear, Not to mention both Tamers and Digimon are beginning to return to where they belong! I really must thank you for everything, ^P. I'm so glad you came to the Digital World."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -244,7 +244,7 @@ L0B64:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1D8, 0xA8F
+    say_93                 0x13, 0x1D8, 0xA8F    ;= "Buraimon's looking for me? Was I supposed to do something...? Oh, now I remember! I was supposed to be meeting you! Well, now I've already met you, so the mission's complete, huh?"
     textbox_close_92
     flag_set_45            0x73F
     actor_set_pose_114     0x13, 1, 1, 0
@@ -255,7 +255,7 @@ L0BCC:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1D8, 0xA90
+    say_93                 0x13, 0x1D8, 0xA90    ;= "I'll meet with everyone else later, please let them know that."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 1, 0
     op57
@@ -277,7 +277,7 @@ L0C60:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x12C, -1, 0x12B, -1, 0x12D
+    op101                  0x12C, -1, 0x12B, -1, 0x12D    ;= "Minervamon" | "-" | "SaberLeomon" | "-" | "Leopardmon"
     op103                  0x27
     op104                  0xC
     op102                  0x10
@@ -301,8 +301,8 @@ L0D5C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x34C, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x34C, 1    ;= "Map Piece D"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -330,7 +330,7 @@ L0E40:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0EC0, 0, 0
     op175                  1

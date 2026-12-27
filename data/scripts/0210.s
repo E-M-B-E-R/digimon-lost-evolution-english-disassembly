@@ -91,7 +91,7 @@ L0328:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1EB, 0xB5D
+    say_93                 0x13, 0x1EB, 0xB5D    ;= "So... Are you gonna apologize to me?"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     op81                   0x14, 6, 0
@@ -100,7 +100,7 @@ L0328:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1EC, 0xB5E
+    say_93                 0x14, 0x1EC, 0xB5E    ;= "Whaaat? Gigimon's the one who's gonna apologize, right? He'll admit that I'm the stronger one!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     op81                   0x13, 3, 0
@@ -109,7 +109,7 @@ L0328:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1EB, 0xB5F
+    say_93                 0x13, 0x1EB, 0xB5F    ;= "I'm the stronger one! Puttmon's totally pathetic! Let's settle this with a fight!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     op81                   0x14, 3, 0
@@ -118,7 +118,7 @@ L0328:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1EC, 0xB60
+    say_93                 0x14, 0x1EC, 0xB60    ;= "As you wish! I won't go easy on you, even if you cry, got it!?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     op81                   0x13, 3, 0
@@ -139,7 +139,7 @@ L0328:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x4C, -1, 0x4D, -1
+    op101                  -1, 0x4C, -1, 0x4D, -1    ;= "-" | "Gigimon" | "-" | "Puttimon" | "-"
     op103                  0x27
     op104                  2
     op102                  0x10
@@ -177,12 +177,12 @@ L087C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1EC, 0xB61
+    say_93                 0x14, 0x1EC, 0xB61    ;= "When did you get here?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1EB, 0xB62
+    say_93                 0x13, 0x1EB, 0xB62    ;= "Did you come here to stop us...?"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -191,7 +191,7 @@ L087C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1EB, 0xB63
+    say_93                 0x13, 0x1EB, 0xB63    ;= "I'm sorry... did I hurt you? Now that we've fought, I finally understand. Puttmon is the stronger one! Sorry about what I said before."
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_set_pose_114     0x13, 3, 3, 0
@@ -199,7 +199,7 @@ L087C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1EC, 0xB64
+    say_93                 0x14, 0x1EC, 0xB64    ;= "You're also strong, Gigimon! I'm the one who should apologize. Let's make up, okay?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     op81                   0x13, 5, 0
@@ -219,13 +219,13 @@ L087C:
     actor_set_pose_114     0x13, 3, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1EB, 0xB65
+    say_93                 0x13, 0x1EB, 0xB65    ;= "Oh no! Andromon must be worried sick! We'd better go back right away!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_set_pose_114     0x14, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1EC, 0xB66
+    say_93                 0x14, 0x1EC, 0xB66    ;= "Thank you, ^P! Andromon is waiting for us, so we're gonna go back to the Base."
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     wait_frames_11         0xF
@@ -265,7 +265,7 @@ L0DB8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F4, 0xA83
+    say_93                 0x12, 0x1F4, 0xA83    ;= "You want to borrow my shotgun...? I can lend you my spare gun once you find it. However... I need to test whether you're fit to entrust the gun to."
     textbox_close_92
     flag_set_45            0x734
     actor_set_pose_114     0x12, 1, 5, 0
@@ -276,7 +276,7 @@ L0E20:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F4, 0xA84
+    say_93                 0x12, 0x1F4, 0xA84    ;= "First, find and bring my spare gun to me. It's somewhere inside Angler Tunnel, I'm sure."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -286,14 +286,14 @@ L0E80:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F4, 0xA85
+    say_93                 0x12, 0x1F4, 0xA85    ;= "That's right, this is my spare shotgun... My shotgun is my life... Whether or not you're fit enough for me to entrust it to you... That's the question. I will test you on that!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x54, -1, -1
+    op101                  -1, -1, 0x54, -1, -1    ;= "-" | "-" | "Beelzemon" | "-" | "-"
     op103                  0x27
     op104                  2
     op102                  0x10
@@ -316,7 +316,7 @@ L0F98:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F4, 0xA86
+    say_93                 0x12, 0x1F4, 0xA86    ;= "Very well. I shall lend this to you. Treasure it, and get going!"
     textbox_close_92
     flag_set_45            0x736
     actor_set_pose_114     0x12, 1, 5, 0
@@ -327,7 +327,7 @@ L1024:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F4, 0xA87
+    say_93                 0x12, 0x1F4, 0xA87    ;= "A shotgun is one's life blood... Do not forget that."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -349,8 +349,8 @@ L10B8:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x39B, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x39B, 1    ;= "Angler Tunnel Card"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -425,7 +425,7 @@ L134C:
     wait_frames_11         0x3C
     actor_set_frame_79     0x15, 1, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x7F2
+    say_93                 0, 0, 0x7F2    ;= "Closed the valve!"
     textbox_close_92
     flag_set_45            0x45B
     op132                  0, 0, -1, 7, 0, 7, 2
@@ -435,7 +435,7 @@ L1400:
     op58
     actor_set_pose_114     0, 1, 7, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x7F3
+    say_93                 0, 0, 0x7F3    ;= "The valve is already closed!"
     textbox_close_92
     op132                  0, 0, -1, 7, 0, 7, 2
     op57
@@ -473,7 +473,7 @@ L1508:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1588, 0, 0
     op175                  1

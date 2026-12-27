@@ -140,7 +140,7 @@ L03EC:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74F
+    say_93                 0, 0, 0x74F    ;= "You used the 'Dive' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L3750
@@ -154,7 +154,7 @@ L03EC:
 L05FC:
     if_var_goto_21         L0664, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74E
+    say_93                 0, 0, 0x74E    ;= "You do not have a Digimon with the skill 'Dive' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -175,7 +175,7 @@ L0688:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0708, 0, 0
     op175                  1

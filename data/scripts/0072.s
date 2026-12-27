@@ -84,7 +84,7 @@ L0354:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2E4
+    say_93                 9, 0x182, 0x2E4    ;= "Is this South Bridge? It's a more tranquil of a place than I expected."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -95,31 +95,31 @@ L0354:
     sound_wait_44          0x6E
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x195, 0x2E5
+    say_93                 0, 0x195, 0x2E5    ;= "^P, Asuka, have you managed to reach South Bridge?"
     textbox_close_92
     camera_set_72          0x32, 0x96, 0x2000, 0
     wait_camera_73         0
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x2E6
+    say_93                 0, 0x195, 0x2E6    ;= "If there's a DigiPort there, don't forget to open it, alright? If you do that, the address will be recorded."
     textbox_close_92
     camera_look_at_74      8, 0, 0, 0x2000, 0
     wait_camera_73         0
     op71                   8, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2E7
+    say_93                 9, 0x182, 0x2E7    ;= "With the address, we won't have to travel underground anymore?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x195, 0x2E8
+    say_93                 0, 0x195, 0x2E8    ;= "Yup. From then onwards, you can simply use the DigiShip. There should be a key in a box somewhere nearby. Try to find it."
     textbox_close_92
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2E9
+    say_93                 9, 0x182, 0x2E9    ;= "Got it! We'll go find the key. Then we can open up the DigiPort's gate!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x195, 0x2EA
+    say_93                 0, 0x195, 0x2EA    ;= "Just be careful not to get separated over there. The fact that the addresses were deleted from the ship's system... Someone did that on purpose, that much we know for sure."
     textbox_close_92
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0x1E
@@ -129,7 +129,7 @@ L0354:
     op82                   9, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2EB
+    say_93                 9, 0x182, 0x2EB    ;= "Do you think that goes for Hiroyuki's disappearance too? That that same someone took him and sent the ship back?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2C, -1, 0
@@ -170,7 +170,7 @@ L0354:
     op71                   8, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B9, 0x2EC
+    say_93                 0xA, 0x1B9, 0x2EC    ;= "You two are ^P and Asuka, right?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 0, 0
@@ -180,17 +180,17 @@ L0354:
     op82                   9, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2ED
+    say_93                 9, 0x182, 0x2ED    ;= "...Who are you guys? How do you know our names?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1B9, 0x2EE
+    say_93                 0xB, 0x1B9, 0x2EE    ;= "Your ally asked us to come and get you. They said you'd understand if we told you that, and come with us. So hurry up and come with us."
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2EF
+    say_93                 9, 0x182, 0x2EF    ;= "Our ally? Well, we ARE missing three of our friends, but... Who told you this? Who asked you to come here?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -203,7 +203,7 @@ L0354:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B9, 0x2F0
+    say_93                 0xA, 0x1B9, 0x2F0    ;= "Your ally told us. They told us to bring you with us. They said you'd absolutely understand if we said that!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 6, 0
@@ -214,12 +214,12 @@ L0354:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2F1
+    say_93                 9, 0x182, 0x2F1    ;= "It doesn't look like they understand what we're saying...? Even though we asked who these so-called 'allies' are..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1B9, 0x2F2
+    say_93                 0xB, 0x1B9, 0x2F2    ;= "Your ally told us to bring you back with us. They told us to do everything in our power to bring you back. So you must... Come with us!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     op81                   8, 0, 0
@@ -230,7 +230,7 @@ L0354:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x16, -1, 0x17, -1
+    op101                  -1, 0x16, -1, 0x17, -1    ;= "-" | "Kuwagamon" | "-" | "Kuwagamon" | "-"
     op103                  0x26
     op104                  7
     op102                  0x10
@@ -249,7 +249,7 @@ L0E64:
     flag_set_45            0x4D4
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B9, 0x2F3
+    say_93                 0xA, 0x1B9, 0x2F3    ;= "To attack an ally's friends... We can never be allies with someone like that! Traitors! We'll get you for this!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     0xA, 3, 3, 0
@@ -276,7 +276,7 @@ L0E64:
     wait_actor_idle_78     0xB, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2F4
+    say_93                 9, 0x182, 0x2F4    ;= "Hey! Wait! Who put you up to this!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x6E, 0x2000, 0
@@ -297,7 +297,7 @@ L0E64:
     actor_set_pose_114     0xA, 3, 5, 0
     textbox_open_90        0, 9, 0
     op124                  4, 0x20000000
-    say_93                 9, 0x182, 0x2F5
+    say_93                 9, 0x182, 0x2F5    ;= "Kyaaah! Wait, what are you doing?! Stop! Let go of me! Let go, you idiots!"
     textbox_close_92
     op81                   8, 0, 0
     sound_play_43          0x6A
@@ -319,7 +319,7 @@ L0E64:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B9, 0x2F6
+    say_93                 0xA, 0x1B9, 0x2F6    ;= "You aren't our ally! There's only one we can call that! Returning with just one is sufficient... We have no use for you."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_place_77         0xA, -1, 0x72, 0x2000, 0
@@ -382,37 +382,37 @@ L14D0:
     wait_camera_73         0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2F7
+    say_93                 9, 0x182, 0x2F7    ;= "Enough already, guys! Stop this! Stop being so jittery and explain things more clearly!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B9, 0x2F8
+    say_93                 0xA, 0x1B9, 0x2F8    ;= "We told you, the one calling for you is not an enemy! They're your ally! Why don't you get that!?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1B9, 0x2F9
+    say_93                 0xB, 0x1B9, 0x2F9    ;= "We don't have any interest, let alone a grudge against you! Plus, it's not like we wanted to touch your flabby body, get it?"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2FA
+    say_93                 9, 0x182, 0x2FA    ;= "F...flabby!? That's it! Who isn't squishy in comparison to tough-shelled bugs like you?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1B9, 0x2FB
+    say_93                 0xB, 0x1B9, 0x2FB    ;= "Enough of this, we'll just carry you there, ourselves. Hurry up and catch that child!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B9, 0x2FC
+    say_93                 0xA, 0x1B9, 0x2FC    ;= "Ouch! Why are you resisting!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2FD
+    say_93                 9, 0x182, 0x2FD    ;= "Isn't it obvious I'd resist?! If you come any closer, I'll rip those beetle horns of yours right off!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, 5, 0x7F, 0x1000, 0
@@ -428,7 +428,7 @@ L14D0:
     actor_spawn_53         0x81, 0, 0xC, 0x1D5, 7, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xC, 3, 7, 0
     textbox_open_90        0, 9, 0
-    say_93                 9, 0x1D5, 0x2FE
+    say_93                 9, 0x1D5, 0x2FE    ;= "Stop this, Kuwagamon!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0xC, -1, 0x7A, 0x1000, 0
@@ -440,12 +440,12 @@ L14D0:
     actor_set_pose_114     0xB, 3, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1D5, 0x2FF
+    say_93                 0xC, 0x1D5, 0x2FF    ;= "Our Tamer would not appreciate such violent behaviour. You were told to find and bring back these guys... weren't you?"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1B9, 0x300
+    say_93                 0xA, 0x1B9, 0x300    ;= "That's what we tried to tell them but they refused to listen! It's not like we hurt them, did we?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_place_77         8, -1, 0x79, 0x2000, 0
@@ -468,14 +468,14 @@ L14D0:
     wait_actor_idle_78     9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x301
+    say_93                 9, 0x182, 0x301    ;= "^P! Help me!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     actor_set_pose_114     0xC, 3, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1D5, 0x302
+    say_93                 0xC, 0x1D5, 0x302    ;= "So you're ^P?"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -484,7 +484,7 @@ L14D0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1D5, 0x303
+    say_93                 0xC, 0x1D5, 0x303    ;= "We've come here on a mission from our Tamer. In order for us to decide if you can return with us, I'll ask you to confirm right here and now,"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     op81                   8, 1, 0
@@ -493,16 +493,16 @@ L14D0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1D5, 0x304
+    say_93                 0xC, 0x1D5, 0x304    ;= "Are you friend, or foe? Answer me, ^P!"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     wait_frames_11         0x3C
 L1D64:
-    msg_setup_110          1, 0, 1, 0x306, 0x307, 0x306, 0x305
+    msg_setup_110          1, 0, 1, 0x306, 0x307, 0x306, 0x305    ;= "Of course I am!" | "That's absurd..." | "Of course I am!" | "Are you WarGrowlmon's friend?"
     if_var_goto_21         L1DE0, 0, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1D5, 0x308
+    say_93                 0xC, 0x1D5, 0x308    ;= "Hmph... I simply cannot believe that. I'll ask you once more, are you friend? Or are you foe?"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
 L1DE0:
@@ -513,13 +513,13 @@ L1DF8:
 L1E00:
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1D5, 0x309
+    say_93                 0xC, 0x1D5, 0x309    ;= "I see. I'll be sure to tell that to our Tamer... That their only surviving ally is Asuka!"
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     sound_play_43          0xA
     op97
     op105
-    op101                  0x19, -1, 0x18, -1, 0x1A
+    op101                  0x19, -1, 0x18, -1, 0x1A    ;= "Kuwagamon" | "-" | "WarGrowlmon" | "-" | "Kuwagamon"
     op103                  0x26
     op104                  7
     op102                  0x10
@@ -539,7 +539,7 @@ L1EDC:
     flag_set_45            0x4D6
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x1D5, 0x30A
+    say_93                 0xC, 0x1D5, 0x30A    ;= "It's clear that you are our enemy. I'll bring Asuka back to our Tamer. Don't bother following."
     textbox_close_92
     actor_set_pose_114     0xC, 3, -1, 0
     spawn_slot_22          0, L2170
@@ -613,8 +613,8 @@ L2284:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x37F, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x37F, 1    ;= "Palette Amazon Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -645,7 +645,7 @@ L2348:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L2628, 0x37F, 1
+    op141                  L2628, 0x37F, 1    ;= "Palette Amazon Key"
     flag_set_45            0x9C1
     op118                  6
     actor_set_frame_79     0x13, 6, -1, 0
@@ -668,7 +668,7 @@ L2348:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -685,7 +685,7 @@ L2348:
 L2628:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -755,7 +755,7 @@ L278C:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74B
+    say_93                 0, 0, 0x74B    ;= "You used the 'Dig' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L5AB4
@@ -769,7 +769,7 @@ L278C:
 L299C:
     if_var_goto_21         L2A04, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74A
+    say_93                 0, 0, 0x74A    ;= "You do not have a Digimon with the skill 'Dig' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -790,7 +790,7 @@ L2A28:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L2AA8, 0, 0
     op175                  1

@@ -72,7 +72,7 @@ L0264:
     actor_set_pose_114     0x15, 1, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x24F, 0x7DE
+    say_93                 0x15, 0x24F, 0x7DE    ;= "Stop right there! The path beyond here is connected to Graphics Board North, That's where North City is... And you don't have the skill to pass! If you want to proceed to Graphics Board North... Return to West City and defeat the Local Champion first!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, -1, 0
     op81                   0, 2, 0
@@ -130,7 +130,7 @@ L051C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x15, 4, -1, 0
-    say_93                 0x15, 0x24F, 0x7DF
+    say_93                 0x15, 0x24F, 0x7DF    ;= "I...I was just spacing out a bit because it's so cold! T-t-t-the back gate of West City is just past here! Go get the key for the city and enter from the front gate, instead. ......Achoo!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, -1, 0
     op81                   0, 2, 0
@@ -164,14 +164,14 @@ L0804:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0xA57
+    say_93                 0x12, 0x1BB, 0xA57    ;= "You sure are persistent! Chasing me all across the world! Are you making fun of me because I can't Digivolve?! I'm strong as I am, you know! Guess I'll show you with my claws!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x4E, -1, -1, -1
+    op101                  -1, 0x4E, -1, -1, -1    ;= "-" | "Dracumon" | "-" | "-" | "-"
     op103                  0x27
     op104                  0xA
     op102                  0x10
@@ -194,7 +194,7 @@ L091C:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0xA58
+    say_93                 0x12, 0x1BB, 0xA58    ;= "Ugh... Grrr! If only I could Digivolve... Then I'd make everyone become my follower... I wouldn't be alone... No matter what I have to do, I WILL Digivolve...! Go away, or I'll bite you...!"
     textbox_close_92
     flag_set_45            0x70D
     actor_set_pose_114     0x12, 1, 3, 0
@@ -205,7 +205,7 @@ L09A8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0xA59
+    say_93                 0x12, 0x1BB, 0xA59    ;= "I'll beat you when I become the world's strongest Digimon...! Go away, or I'll bite you...!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -259,7 +259,7 @@ L0B8C:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xD85
+    say_93                 0x16, 0x24F, 0xD85    ;= "You're going to Graphics Board North...? B...but... that place is... ......... Fine, you can go wherever you want. If you find a warm place, that's Graphics Board North. Asking me about other places is pointless. It's so... so cold... I can't even think anymore..."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -269,7 +269,7 @@ L0BEC:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xD86
+    say_93                 0x16, 0x24F, 0xD86    ;= "I think we'd become happy if the Selectors were gone... Then the Union will stop having that tournament. And I won't have to check everyone who comes here... I can go back to someplace warm, and live dripping with sweat. I'll spend the year wearing short sleeves and shorts!♪"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -279,7 +279,7 @@ L0C4C:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xD87
+    say_93                 0x16, 0x24F, 0xD87    ;= "Silver Tamer? Doesn't matter one bit to me. Some day you guys'll defeat the Selectors. So long as they exist, I can't move from this spot... It's been so cold I can't help but feel sleepy... But then my snot freezes and I can't breathe, so I wake up."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -289,7 +289,7 @@ L0CAC:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xD88
+    say_93                 0x16, 0x24F, 0xD88    ;= "You're a Gold Tamer? Not much longer now, then. I'm sure you can challenge the Selectors now that you're Gold... What I'm saying is... go get them! And hurry, please release me from this place..."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -299,7 +299,7 @@ L0D0C:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xD89
+    say_93                 0x16, 0x24F, 0xD89    ;= "You're the World Champion?! Then everyone's gonna go fight the Selectors now, right?! ...No? I'm begging you, please, I'm so cold... I'm at my limit..."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -309,7 +309,7 @@ L0D6C:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xEAD
+    say_93                 0x16, 0x24F, 0xEAD    ;= "Hey, Platinum Tamer... No, more like 'Final' Tamer. While those unfit have fled, or lost the fight, nume... The last one the Digital World can now call on... ...It's probably you, nume."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -319,7 +319,7 @@ L0DCC:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xF6A
+    say_93                 0x16, 0x24F, 0xF6A    ;= "Yo, ^P! Or should I call you 'savior'? Defeating the Selectors, saving the Digital World. You've done some incredible things! Will I, too, finally be released from this desolate prison...?"
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -329,7 +329,7 @@ L0E2C:
     op58
     op106                  0x16, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x16, 0x24F, 0xF6B
+    say_93                 0x16, 0x24F, 0xF6B    ;= "Legend Tamer? Congrats, ^P. ......... ......... I received a message from the Union earlier... People are starting to return, so I need to remain here for now. ......... ........."
     textbox_close_92
     actor_set_pose_114     0x16, 1, 5, 0
     op57
@@ -351,8 +351,8 @@ L0EC0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          3, 3
-    say_93                 0, 0, 0x7E8
+    give_item_121          3, 3    ;= "Medicine α"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -413,7 +413,7 @@ L1084:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1104, 0, 0
     op175                  1

@@ -50,7 +50,7 @@ L01F0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DB, 0x9E5
+    say_93                 0x12, 0x1DB, 0x9E5    ;= "Tankmon's Caterpillar Track? Beats me, I have no clue. I stole it, you say? Oh-ho, you've misunderstood. ...Now that you mention it. I remember seeing Tyilinmon holding something like that. Why don't you try asking them?"
     textbox_close_92
     flag_set_45            0x6B2
     actor_set_pose_114     0x12, 1, 3, 0
@@ -61,7 +61,7 @@ L0258:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DB, 0x9E6
+    say_93                 0x12, 0x1DB, 0x9E6    ;= "I saw Tyilinmon heading further into the desert."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -71,14 +71,14 @@ L02B8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DB, 0x9E7
+    say_93                 0x12, 0x1DB, 0x9E7    ;= "Oh-ho, did Tyilinmon lose to you? How boring... Tyilinmon is so useless... Do you get it, now? I was the one who took the Caterpillar Track. Because I just love basking in others' misfortune! And that's why I want to see you getting into more trouble!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x41, -1, -1, -1
+    op101                  -1, 0x41, -1, -1, -1    ;= "-" | "Matadormon" | "-" | "-" | "-"
     op103                  0x27
     op104                  0x15
     op102                  0x10
@@ -101,18 +101,18 @@ L03D0:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DB, 0x9E8
+    say_93                 0x12, 0x1DB, 0x9E8    ;= "For me to lose... To someone like this... Your uncaring face just doesn't suit my taste... Hmph. Fine then, take your dirty Caterpillar Track!"
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x32D, 1
-    say_93                 0, 0, 0x9E9
+    give_item_121          0x32D, 1    ;= "Caterpiller Track"
+    say_93                 0, 0, 0x9E9    ;= "Obtained a Key Item! Caterpillar Track"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DB, 0x9EA
+    say_93                 0x12, 0x1DB, 0x9EA    ;= "Hmph. Hurry and take it away."
     textbox_close_92
     flag_set_45            0x6B4
     actor_set_pose_114     0x12, 1, 3, 0
@@ -123,7 +123,7 @@ L04D8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1DB, 0x9EB
+    say_93                 0x12, 0x1DB, 0x9EB    ;= "That carefree expression...! Grrr! So annoying!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -145,8 +145,8 @@ L056C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x383, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x383, 1    ;= "Pixel Desert Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -179,7 +179,7 @@ L0680:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0700, 0, 0
     op175                  1

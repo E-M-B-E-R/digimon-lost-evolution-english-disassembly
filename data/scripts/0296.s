@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x72, 0x4000
+    op159                  1, 8, 0x72, 0x4000    ;= "I wonder if there's something inside here?"
     op91                   0
     wait_frames_11         0x1E
     actor_move_rel_76      8, 1, 0x10, -8, 0x1000, 1
@@ -218,7 +218,7 @@ L0E34:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x73, 0x4000
+    op159                  1, 8, 0x73, 0x4000    ;= "Wow, this is Dark Medicine! My EXP went up a little."
     op91                   0
 L0EE4:
     flag_goto_47           L0F8C, 0x7B, 1
@@ -231,7 +231,7 @@ L0EE4:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x73, 0x4000
+    op159                  1, 8, 0x73, 0x4000    ;= "Wow, this is Dark Medicine! My EXP went up a little."
     op91                   0
 L0F8C:
     flag_goto_47           L1038, 0x7C, 1
@@ -244,7 +244,7 @@ L0F8C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x74, 0x4000
+    op159                  1, 8, 0x74, 0x4000    ;= "This feels kinda eerie... I should stop."
     op91                   0
 L1038:
     wait_frames_11         0x5A

@@ -193,7 +193,7 @@ L0CE8:
 L0D04:
     op27                   0
     textbox_open_90        1, 0xC, 0x17, 0, 9
-    op159                  1, 0, 0x91, 0
+    op159                  1, 0, 0x91, 0    ;= "Max HP went up! ^6 → ^7"
     textbox_close_92
     op160                  1
     op161                  1

@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9F7, 0
+    op159                  0, v0, 0x9F7, 0    ;= "^P! You're late! I've been waiting forever! Well you see, I've been catching colds a lot lately, So I want to drink more hot drinks! You know? Like the bubbling Lava Juice at Shadow Hell! Of course, you'll get it for me, right? Please??"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9F8, 0
+    op159                  0, v0, 0x9F8, 0    ;= "I'm telling you, it's the Lava Juice from Shadow Hell! Quit asking me so much, okay!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L0240
@@ -25,9 +25,9 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9F9, 0
+    op159                  0, v0, 0x9F9, 0    ;= "This is the Lava Juice! Once glance tells me it looks pretty hot! Once I drink this, my cold will completely disappear! Thank you, ^P! I see you in a different light, now! Here, I'll even give you a reward!"
     textbox_close_92
-    give_item_121          0x330, -1
+    give_item_121          0x330, -1    ;= "Lava Juice"
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
     sound_play_43          0x7F
@@ -42,7 +42,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0x9FB, 0
+    op159                  0, v0, 0x9FB, 0    ;= "!!! This is hot!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L0240:

@@ -67,13 +67,13 @@ L0210:
     wait_camera_73         0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x486
+    say_93                 9, 0x216, 0x486    ;= "More!!! I need to train MORE!!!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 9, 0
     op124                  4, 0x20000000
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x487
+    say_93                 9, 0x216, 0x487    ;= "GRRRRAAAOOOOH!!!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     camera_look_at_74      8, 0, 0, 0x2000, 0
@@ -95,7 +95,7 @@ L0210:
     actor_set_pose_114     9, 3, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x488
+    say_93                 9, 0x216, 0x488    ;= "What did you say...?! You want me to help you?! Absolutely not! I refuse to be bound to anyone else! The only person I would ever be bound to is................."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 6, 0
@@ -104,7 +104,7 @@ L0210:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x489
+    say_93                 9, 0x216, 0x489    ;= "Wait... why do I suddenly have a bad feeling about this..? I feel someone, somewhere, needs my help right now... Could it be... you've come to ask in place of... Ace...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -118,19 +118,19 @@ L0210:
     textbox_open_90        0, 9, 0
     op124                  4, 0x20000000
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x48A
+    say_93                 9, 0x216, 0x48A    ;= "YOU'VE GOTTA BE KIDDING ME!!!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x48B
+    say_93                 9, 0x216, 0x48B    ;= "As if anyone would ever listen to anything that coward says! If you're siding with that guy, then you're my enemy just like him!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x14A, -1, -1
+    op101                  -1, -1, 0x14A, -1, -1    ;= "-" | "-" | "BanchoLeomon" | "-" | "-"
     op103                  0x26
     op104                  0xA
     op102                  0x10
@@ -154,7 +154,7 @@ L076C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x48C
+    say_93                 9, 0x216, 0x48C    ;= "So... about Ace... Where the hell has the fool gone? He just up and left mid-fight against the Selectors... Where exactly did he run off and hide himself?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
@@ -163,7 +163,7 @@ L076C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x48D
+    say_93                 9, 0x216, 0x48D    ;= "He's shut himself away in the city to put an end to the fighting? What's that supposed to mean..?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
@@ -176,7 +176,7 @@ L076C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x48E
+    say_93                 9, 0x216, 0x48E    ;= "You don't get it either? Then I guess we'll just have to ask the guy directly. Ace is still in West City even now, right?!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -185,13 +185,13 @@ L076C:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x48F
+    say_93                 9, 0x216, 0x48F    ;= "Grrrrr, fine, I get it! I'm heading over there myself!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 9, 0
     op124                  4, 0x20000000
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x216, 0x490
+    say_93                 9, 0x216, 0x490    ;= "GRRRRAAAOOOOH!!!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
@@ -262,7 +262,7 @@ L0B84:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB67
+    say_93                 0x12, 0x1BB, 0xB67    ;= "One... Two... It's still not enough! I can't Digivolve with this Plate!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     op81                   0x12, 4, 0
@@ -276,7 +276,7 @@ L0B84:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB68
+    say_93                 0x12, 0x1BB, 0xB68    ;= "What? What do you want? ...You again?!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     op81                   8, 3, 0
@@ -285,7 +285,7 @@ L0B84:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB69
+    say_93                 0x12, 0x1BB, 0xB69    ;= "Don't Digivolve using stolen Plates, you say...? What, you've come to preach at me again?? I'm gonna Digivolve no matter what method I have to use!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0x12, -1, 0x66, 0x2000, 0
@@ -299,7 +299,7 @@ L0B84:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1BB, 0xB6A
+    say_93                 0x12, 0x1BB, 0xB6A    ;= "You think I'm gonna let you stop me!? You must be stuuupid!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0x12, -1, 0x68, 0x2000, 0
@@ -387,7 +387,7 @@ L11DC:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74F
+    say_93                 0, 0, 0x74F    ;= "You used the 'Dive' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L4540
@@ -401,7 +401,7 @@ L11DC:
 L13EC:
     if_var_goto_21         L1454, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74E
+    say_93                 0, 0, 0x74E    ;= "You do not have a Digimon with the skill 'Dive' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -422,7 +422,7 @@ L1478:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L14F8, 0, 0
     op175                  1

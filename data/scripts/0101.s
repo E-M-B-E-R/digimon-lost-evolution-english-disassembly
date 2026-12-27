@@ -97,12 +97,12 @@ L0288:
     wait_frames_11         0x2D
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x393
+    say_93                 0xA, 0x188, 0x393    ;= "Hey guys! Welcome to the Union Room!♪ Though the Tamer Union is gone, please make yourselves at home!♪ My name is Kernel! People usually call me 'Kernel The...'"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x394
+    say_93                 9, 0x181, 0x394    ;= "We don't have time for that, and we don't plan on sticking around. We're busy looking for a friend. Did you happen to see a tough- looking girl pass by here?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 1, 0
@@ -111,7 +111,7 @@ L0288:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x395
+    say_93                 0xA, 0x188, 0x395    ;= "Ah-ha! I see, I see!♪ Did it happen to be Asuka? I know her very well!♪ So that means you guys must be... ^P and Hiroyuki, am I correct?♪ Nice to meet you two at last!♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 1, 0
@@ -122,7 +122,7 @@ L0288:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x396
+    say_93                 9, 0x181, 0x396    ;= "What's with this guy! What's going on this time... Why can't we ever find someone who's normal around here?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -131,17 +131,17 @@ L0288:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x397
+    say_93                 0xA, 0x188, 0x397    ;= "Ah-ha! Now, now, calm down for a moment, my friends!♪ Asuka has returned to the Home Area! You two are also quite welcome there, you know?!♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x398
+    say_93                 9, 0x181, 0x398    ;= "Home Area...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x399
+    say_93                 0xA, 0x188, 0x399    ;= "Indeed! In order for us to create a new Tamer Union, We're all gathering together here in the Home Area!♪ Many Tamers throughout the world are participating, you know!♪ However, in order to join, each Tamer must first prove their worth. And ^P, it appears you'll get your chance right now!♪ And that's because-!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op41                   -1
@@ -192,7 +192,7 @@ L0288:
     op82                   9, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x39A
+    say_93                 0xA, 0x188, 0x39A    ;= "We've been discovered by the Selectors... And I just so happened to have forgotten my Digivice!♪ My apologies, ^P, but could you take care of this?♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         0xA, -1, 0x70, 0x1000, 0
@@ -292,7 +292,7 @@ L0288:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x29, 0x28, 0x2A, -1
+    op101                  -1, 0x29, 0x28, 0x2A, -1    ;= "-" | "MagnaAngemon" | "SlashAngemon" | "Angewomon" | "-"
     op103                  0x27
     op104                  0x16
     op102                  0x10
@@ -315,17 +315,17 @@ L1024:
     flag_set_45            0x4E7
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x189, 0x39B
+    say_93                 0xD, 0x189, 0x39B    ;= "Digivice detected! Undercover Tamer discovered! Digivice detected! Undercover Tamer discovered!"
     textbox_close_92
     actor_set_pose_114     0xD, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x189, 0x39C
+    say_93                 0xB, 0x189, 0x39C    ;= "Confirm Tamer's ability. P-Rank potential is 71%. Confirm Tamer's ability. P-Rank potential is 71%."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x39D
+    say_93                 0xC, 0x189, 0x39D    ;= "Remove limiter! Remove limiter!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     wait_frames_11         0xF
@@ -349,14 +349,14 @@ L1024:
     op27                   2
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x39E
+    say_93                 0xA, 0x188, 0x39E    ;= "Those guys are difficult when they transform into Monster Mode!♪ Good luck, ^P, I'm counting on you!♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
     sound_play_43          0xA
     op97
     op105
-    op101                  0x2B, 0x2C, -1, -1, 0x2D
+    op101                  0x2B, 0x2C, -1, -1, 0x2D    ;= "Shift Eraser" | "Shift Eraser" | "-" | "-" | "Shift Eraser"
     op103                  0x27
     op104                  0x16
     op102                  0x10
@@ -395,7 +395,7 @@ L13A4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x39F
+    say_93                 0xA, 0x188, 0x39F    ;= "Amazing, ^P! Absolutely magnificent!♪ You simply must join our cause!♪ That's right! I need to give you our DigiPort Address!♪ Our wonderful Home Area, you see... It's on Graphics Board Continent!♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
@@ -408,13 +408,13 @@ L13A4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x3A4, 1
-    say_93                 0, 0, 0x3A0
+    give_item_121          0x3A4, 1    ;= "Task Canyon North Address"
+    say_93                 0, 0, 0x3A0    ;= "Obtained a Key Item! Task North Address"
     textbox_close_92
     wait_frames_11         0xF
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    give_item_121          0x39E, 1
-    say_93                 0, 0, 0x3A1
+    give_item_121          0x39E, 1    ;= "East City Address"
+    say_93                 0, 0, 0x3A1    ;= "Obtained a Key Item! East City Key"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -424,12 +424,12 @@ L13A4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x3A2
+    say_93                 0xA, 0x188, 0x3A2    ;= "Graphics Board Continent has four areas and four cities.♪ In those four cities are four champions protecting their title. If you defeat all four, the colosseum will allow you entry... Into a competition to decide the top Tamer in the Digital World... That is what is known as the World Championship!♪ What I just gave you is the address to Graphics Board Continent... As well the key to the first city, East City! Beat the champion there, and you can move onto the next city!♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x3A3
+    say_93                 9, 0x181, 0x3A3    ;= "Defeat? Colosseum? Championship...?? What's with that carefree attitude you've got?? If you're gathering Tamers, then shouldn't you stop the Selectors!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -438,7 +438,7 @@ L13A4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x3A4
+    say_93                 0xA, 0x188, 0x3A4    ;= "My, my, you just don't understand, my dear Hiroyuki!♪ In order to stand even a chance against the Selectors, We need Tamers of Silver or preferrably higher rank!♪ There's no point in gathering weak Tamers, you know!♪ And that's where the DigiColosseum comes into play! We were able to restore it using old leftover data!♪ Now, thanks to that, the Tamer ranking system has been revived! Using that, we can measure a Tamer's strength and potential! It's all for the sake of the new Tamer Union's victory♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 1, 0
@@ -449,7 +449,7 @@ L13A4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x188, 0x3A5
+    say_93                 0xA, 0x188, 0x3A5    ;= "Now then, I shall be awaiting you at Graphics Board Continent! Farewell, my friends!♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
@@ -464,7 +464,7 @@ L13A4:
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x3A6
+    say_93                 9, 0x181, 0x3A6    ;= "What on earth was that about...? Both he, and what he spoke about worry me a bit... I guess we should check out this new address back at the DigiBase!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -786,7 +786,7 @@ L23D0:
     wait_camera_73         0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x214, 0xB9A
+    say_93                 0x12, 0x214, 0xB9A    ;= "^P! Ready to go?"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -795,7 +795,7 @@ L23D0:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x214, 0xB9B
+    say_93                 0x12, 0x214, 0xB9B    ;= "Oh! You're raring to go, huh? Then, first up is these two!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0x12, -1, 0x65, 0x1000, 0
@@ -815,12 +815,12 @@ L23D0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x217, 0xB9C
+    say_93                 0x13, 0x217, 0xB9C    ;= "Fight hard 'till the bitter end!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x218, 0xB9D
+    say_93                 0x14, 0x218, 0xB9D    ;= "Since this is special training, I won't be holding back!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -829,7 +829,7 @@ L23D0:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x214, 0xB9E
+    say_93                 0x12, 0x214, 0xB9E    ;= "Then let's get started! Ready... Go!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x32, -1, 0
@@ -837,7 +837,7 @@ L23D0:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x7F, -1, 0x80, -1
+    op101                  -1, 0x7F, -1, 0x80, -1    ;= "-" | "Apollomon" | "-" | "Dianamon" | "-"
     op103                  0x27
     op104                  0x16
     op102                  0x10
@@ -863,17 +863,17 @@ L29B4:
     flag_set_45            0x784
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x214, 0xB9F
+    say_93                 0x12, 0x214, 0xB9F    ;= "Finish! Great job!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x218, 0xBA0
+    say_93                 0x14, 0x218, 0xBA0    ;= "Way to go, ^P. There aren't any Tamers quite like you!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x217, 0xBA1
+    say_93                 0x13, 0x217, 0xBA1    ;= "You've gotten strong! Let's do this again, sometime!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -884,21 +884,21 @@ L29B4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x217, 0xBA2
+    say_93                 0x13, 0x217, 0xBA2    ;= "Anyways, we should be heading back, now."
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_set_pose_114     0x14, 3, 1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x218, 0xBA3
+    say_93                 0x14, 0x218, 0xBA3    ;= "When we get back, we're gonna have to train a lot harder. We won't lose to you again, ^P!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     actor_set_pose_114     0x14, 3, 3, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x218, 0xBA4
+    say_93                 0x14, 0x218, 0xBA4    ;= "It was fun! But we won't lose next time!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     wait_frames_11         0xF
@@ -912,7 +912,7 @@ L29B4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x217, 0xBA5
+    say_93                 0x13, 0x217, 0xBA5    ;= "See you around!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     wait_frames_11         0xF
@@ -932,7 +932,7 @@ L29B4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x214, 0xBA6
+    say_93                 0x12, 0x214, 0xBA6    ;= "You really are an incredible Tamer, ^P. Continue growing stronger, got it!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0, -1, 0
@@ -967,7 +967,7 @@ L2F5C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x214, 0xAD8
+    say_93                 0x12, 0x214, 0xAD8    ;= "I must also undergo special training so I won't lose to you! Don't forget to go back to the Farm and give that report, okay?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -993,7 +993,7 @@ L3008:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L3088, 0, 0
     op175                  1

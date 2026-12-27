@@ -84,27 +84,27 @@ L02D0:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x189, 0x35A
+    say_93                 0xC, 0x189, 0x35A    ;= "Priority orders received. Order is to capture the Numbers. Under the following reasons: Stealing a DigiShip. Destroying the escape pod. Aiding in Lost Digimon's escape. Leaking confidential information. Altering Defrag Data. And 13 further incidents. Order is to capture the Numbers."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x35B
+    say_93                 0xA, 0x185, 0x35B    ;= "Don't act so full of yourselves, haven't you figured it out yet? Once you've lost your usefulness to them, You'll be hunted down and erased, too, you know? I'm sure you can recall what happened to Numbers 4 through 7?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x189, 0x35C
+    say_93                 0xD, 0x189, 0x35C    ;= "Number 04, whereabouts unknown. Number 05, whereabouts unknown. Number 06, whereabouts unknown. Number 07, whereabouts unknown."
     textbox_close_92
     actor_set_pose_114     0xD, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x189, 0x35D
+    say_93                 0xE, 0x189, 0x35D    ;= "Numbers are Numbers, Erasers are Erasers. Our job is to simply erase what is selected for us by the Selectors."
     textbox_close_92
     actor_set_pose_114     0xE, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x35E
+    say_93                 0xA, 0x185, 0x35E    ;= "So that's how it is, huh? It appears that the whereabouts of your brain is also unkown."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
@@ -146,7 +146,7 @@ L02D0:
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x35F
+    say_93                 9, 0x181, 0x35F    ;= "We found you, Bandits! Where are Yui and Takuto!? We know you're working together with the Selectors! So just confess and nothing bad will happen to you!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         0xB, -1, 0x67, 0x1000, 0
@@ -158,14 +158,14 @@ L02D0:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x360
+    say_93                 0xA, 0x185, 0x360    ;= "How annoying. I'm getting really fed up with all this. Every last one of you..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x20, -1, -1, 0x21
+    op101                  -1, 0x20, -1, -1, 0x21    ;= "-" | "EXEraser γ" | "-" | "-" | "Botamon"
     op103                  0x27
     op104                  4
     op102                  0x10
@@ -184,7 +184,7 @@ L0A28:
     flag_set_45            0x4DF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x361
+    say_93                 9, 0x181, 0x361    ;= "We don't have time to mess around! Answer me, Bandits! There was a small Tamer here fighting the Selectors, right!? Some of our friends were sure they saw it! So where did that small Tamer go!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 1, 0
@@ -193,7 +193,7 @@ L0A28:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x362
+    say_93                 0xA, 0x185, 0x362    ;= "We know someone very well, with a small body, Lacking in guts, lacking in ability... So tell me... Which 'small Tamer' are you looking for, exactly?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   9, 4, 0
@@ -202,27 +202,27 @@ L0A28:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x363
+    say_93                 9, 0x181, 0x363    ;= "Wait... No... You don't mean..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x364
+    say_93                 0xA, 0x185, 0x364    ;= "That's right, the ones fighting the Selectors were us. And the small Tamer they saw was most probably Tres. Now enough of your games. Just go back to your own world already. I'll even be kind enough to give you the address, so just get going."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x365
+    say_93                 9, 0x181, 0x365    ;= "We can't just go and leave our friends stuck here!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x366
+    say_93                 0xA, 0x185, 0x366    ;= "Your friends won't be coming back. They probably aren't even the friends you know, anymore. You need to leave soon, or you'll be met with the same fate. Just stop trying so hard and go home."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x367
+    say_93                 9, 0x181, 0x367    ;= "What...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     spawn_slot_22          3, L100C
@@ -236,7 +236,7 @@ L0A28:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x368
+    say_93                 9, 0x181, 0x368    ;= "H-hey... wait!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 1, 0
@@ -246,7 +246,7 @@ L0A28:
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x369
+    say_93                 9, 0x181, 0x369    ;= "I don't really get what he was going on about, but... Considering how insistent he was, there's gotta be something ahead. Let's go check it out, ^P!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -302,8 +302,8 @@ L108C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x32E, 1
-    say_93                 0, 0, 0x9F5
+    give_item_121          0x32E, 1    ;= "Crest Feather"
+    say_93                 0, 0, 0x9F5    ;= "Obtained a Key Item! Crest Feather"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -385,7 +385,7 @@ L131C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L139C, 0, 0
     op175                  1

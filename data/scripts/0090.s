@@ -91,14 +91,14 @@ L02F4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1D5, 0x36A
+    say_93                 0xA, 0x1D5, 0x36A    ;= "I'm warning you now, turn back and go home. I cannot allow anyone to proceed any further."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     8, 1, 5, 0
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x36B
+    say_93                 9, 0x181, 0x36B    ;= "What's with everyone? 'Go home,' 'go back,' 'go away.' ...Hey, wait a minute... Hey, ^P, that guy looks familiar... The Digimon who attacked me in Palette Amazon... Could it be this guy...? And the one who kidnapped Asuka..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -109,29 +109,29 @@ L02F4:
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x36C
+    say_93                 9, 0x181, 0x36C    ;= "You're the WarGrowlmon from before!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1D5, 0x36D
+    say_93                 0xA, 0x1D5, 0x36D    ;= "I must protect this place, under orders from my Tamer. Leave, now. This is the last time I will warn you."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x36E
+    say_93                 9, 0x181, 0x36E    ;= "Leave, you say, but where do you expect us to go? Without our friends, we don't have anywhere to go back to. Plus, who exactly is this Tamer you keep talking about?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1D5, 0x36F
+    say_93                 0xA, 0x1D5, 0x36F    ;= "I have no reason to answer to the enemy!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x22, -1, -1
+    op101                  -1, -1, 0x22, -1, -1    ;= "-" | "-" | "WarGrowlmon" | "-" | "-"
     op103                  0x26
     op104                  4
     op102                  0x10
@@ -175,14 +175,14 @@ L084C:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x370
+    say_93                 9, 0x181, 0x370    ;= "Hey, wait, are you running away?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 3, 5, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1D5, 0x371
+    say_93                 0xA, 0x1D5, 0x371    ;= "My Tamer is calling for me... I don't need to delay you any longer. I'm sure we will fight again someday. When that time comes, I won't go so easy on you..."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     0xA, 3, 1, 0
@@ -200,7 +200,7 @@ L084C:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x372
+    say_93                 9, 0x181, 0x372    ;= "He doesn't need to delay us anymore? Does he mean him fighting us was simply a delay tactic? What on earth is going on? I just don't have a clue anymore..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -238,8 +238,8 @@ L0CF0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x382, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x382, 1    ;= "Limit Valley Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -294,7 +294,7 @@ L0E84:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L1164, 0x382, 1
+    op141                  L1164, 0x382, 1    ;= "Limit Valley Key"
     flag_set_45            0x9C3
     op118                  9
     actor_set_frame_79     0x13, 2, -1, 0
@@ -317,7 +317,7 @@ L0E84:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -334,7 +334,7 @@ L0E84:
 L1164:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -386,7 +386,7 @@ L12D4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1354, 0, 0
     op175                  1

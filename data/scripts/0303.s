@@ -22,7 +22,7 @@ L0020:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7D, 0x4000
+    op159                  1, 8, 0x7D, 0x4000    ;= "Heheheh, I feel so great today! It's like I could just relax here forever. And we owe all this to ^P! I really want to thank ^P next time I see them!"
     op91                   0
     wait_frames_11         0x78
     op81                   8, 5, 1
@@ -30,11 +30,11 @@ L0020:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7E, 0x4000
+    op159                  1, 8, 0x7E, 0x4000    ;= "'Dear ^P. Thank you for everything. Everyone here is so thankful for everything you've done.' I really hope my words will reach ^P someday! My Friendship level went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0
+    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
     wait_frames_11         0x5A

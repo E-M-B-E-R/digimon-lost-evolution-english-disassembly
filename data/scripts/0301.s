@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x8B, 0x4000
+    op159                  1, 8, 0x8B, 0x4000    ;= "Oh, this is a Tree Stump, right?"
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 8, 0x800, 1
@@ -274,7 +274,7 @@ L1218:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x8C, 0x4000
+    op159                  1, 8, 0x8C, 0x4000    ;= "Standing up high on a Tree Stump is so fun! My EXP went up!"
     op91                   0
 L129C:
     flag_goto_47           L1318, 0x7B, 1
@@ -284,7 +284,7 @@ L129C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x8C, 0x4000
+    op159                  1, 8, 0x8C, 0x4000    ;= "Standing up high on a Tree Stump is so fun! My EXP went up!"
     op91                   0
 L1318:
     flag_goto_47           L1380, 0x7C, 1
@@ -293,7 +293,7 @@ L1318:
     op82                   8, 1
     wait_frames_11         0x1E
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x8D, 0x4000
+    op159                  1, 8, 0x8D, 0x4000    ;= "Hrmmm... This turned out much more boring than I expected..."
     op91                   0
 L1380:
     wait_frames_11         0x5A

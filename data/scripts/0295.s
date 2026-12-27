@@ -193,7 +193,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6F, 0x4000
+    op159                  1, 8, 0x6F, 0x4000    ;= "This is Stonehenge, isn't it? I wonder what will happen if I walk through it...?"
     op91                   0
     wait_frames_11         0x1E
     camera_look_at_74      9, 0, -4, 0x800, 1
@@ -229,7 +229,7 @@ L0E90:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x70, 0x4000
+    op159                  1, 8, 0x70, 0x4000    ;= "Wow, that was amazing! I felt a huge rush of power! My EXP went up a lot!"
     op91                   0
 L0FC0:
     flag_goto_47           L10E8, 0x7B, 1
@@ -250,7 +250,7 @@ L0FC0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x70, 0x4000
+    op159                  1, 8, 0x70, 0x4000    ;= "Wow, that was amazing! I felt a huge rush of power! My EXP went up a lot!"
     op91                   0
 L10E8:
     flag_goto_47           L1194, 0x7C, 1
@@ -263,7 +263,7 @@ L10E8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x71, 0x4000
+    op159                  1, 8, 0x71, 0x4000    ;= "Hrmmm, nothing happened. I'm kinda disappointed."
     op91                   0
 L1194:
     wait_frames_11         0x5A

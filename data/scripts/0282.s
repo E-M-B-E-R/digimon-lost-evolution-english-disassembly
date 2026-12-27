@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4B, 0x4000
+    op159                  1, 8, 0x4B, 0x4000    ;= "This is a Mini-Pond, isn't it? It looks like fun! I think I'll give it a go!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x10, -8, 0x1000, 1
@@ -226,7 +226,7 @@ L0E6C:
     actor_set_frame_79     9, 0, -1, 1
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4C, 0x4000
+    op159                  1, 8, 0x4C, 0x4000    ;= "Hah! It's so easy to catch fish in this thing! My EXP went up."
     op91                   0
 L0F58:
     flag_goto_47           L103C, 0x7B, 1
@@ -243,7 +243,7 @@ L0F58:
     actor_set_frame_79     9, 0, -1, 1
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4C, 0x4000
+    op159                  1, 8, 0x4C, 0x4000    ;= "Hah! It's so easy to catch fish in this thing! My EXP went up."
     op91                   0
 L103C:
     flag_goto_47           L10B8, 0x7C, 1
@@ -253,7 +253,7 @@ L103C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4D, 0x4000
+    op159                  1, 8, 0x4D, 0x4000    ;= "Hrmmm, nothing is biting... This is boring..."
     op91                   0
 L10B8:
     wait_frames_11         0x5A

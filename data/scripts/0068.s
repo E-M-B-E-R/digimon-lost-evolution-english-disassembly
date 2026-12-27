@@ -44,14 +44,14 @@ L01E8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1C1, 0x966
+    say_93                 0x12, 0x1C1, 0x966    ;= "I took Dorumon away? Pffft, you must be mistaken. But being accused of something I didn't do... It puts me in a bad mood, and it's all your fault, ya know?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x34, 0x33, 0x35, -1
+    op101                  -1, 0x34, 0x33, 0x35, -1    ;= "-" | "Hagurumon" | "Hookmon" | "Gotsumon" | "-"
     op103                  0x27
     op104                  5
     op102                  0x10
@@ -74,7 +74,7 @@ L0300:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1C1, 0x967
+    say_93                 0x12, 0x1C1, 0x967    ;= "Hahah, you really are strong! Alright fine, I'll talk. Dorumon was knocked out by his own brother's tail. And then BAM! He fell and hit the ground. All I did was watch the scene unfold. His brother is probably ran off. He's probably looking for ice. I wouldn't be concerned, I'm sure he'll return soon enough. Do inform Kamemon about this, as well."
     textbox_close_92
     flag_set_45            0x645
     actor_set_pose_114     0x12, 1, 1, 0
@@ -85,7 +85,7 @@ L038C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1C1, 0x968
+    say_93                 0x12, 0x1C1, 0x968    ;= "Even so, his little brother sure is a hasty one... Labelling me as the culprit so carelessly like that..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 1, 0
     op57
@@ -107,8 +107,8 @@ L0420:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          5, 2
-    say_93                 0, 0, 0x7E8
+    give_item_121          5, 2    ;= "Ether"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -189,7 +189,7 @@ L06D4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0754, 0, 0
     op175                  1

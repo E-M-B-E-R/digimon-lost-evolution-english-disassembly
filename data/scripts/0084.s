@@ -91,7 +91,7 @@ L0304:
     actor_set_pose_114     0xA, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x341
+    say_93                 0xA, 0x1C6, 0x341    ;= "I found you!!!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 2, 0
@@ -109,17 +109,17 @@ L0304:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x342
+    say_93                 9, 0x181, 0x342    ;= "You really surprised us, jeez...! What are you doing around here?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x343
+    say_93                 0xA, 0x1C6, 0x343    ;= "Where is Asuka?! Who took her, and where did they go?!?! What are you planning on doing to her?!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x344
+    say_93                 9, 0x181, 0x344    ;= "Hold on, I have no clue what you're going on about... But... you must be that Digimon Terriermon told us about...! What do you plan on doing once you find Asuka?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 1, 0
@@ -127,12 +127,12 @@ L0304:
     op82                   8, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x345
+    say_93                 0xA, 0x1C6, 0x345    ;= "What are you going on about, you fool!? It's not what I'm planning on doing, it's what you're planning on doing!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x346
+    say_93                 9, 0x181, 0x346    ;= "Huh...!? I don't get this at all... Just who are you?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 0, 0
@@ -142,11 +142,11 @@ L0304:
     actor_set_pose_114     9, 1, 3, 0
     wait_frames_11         0xF
 L086C:
-    msg_setup_110          1, 0, 1, 0x348, 0x349, 0x348, 0x347
+    msg_setup_110          1, 0, 1, 0x348, 0x349, 0x348, 0x347    ;= "The Devimon Asuka knows." | "A strange, unknown Digimon." | "The Devimon Asuka knows." | "Who on earth is this Digimon?"
     if_var_goto_21         L08F0, 0, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x34B
+    say_93                 9, 0x181, 0x34B    ;= "Huh? 'From before'... wait, you mean that DemiDevimon? So it evolved into Devimon, and then again into VenomMyotismon? You sure know a lot about Digimon, ^P! ……… ………"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     branch2_2              L0954
@@ -154,7 +154,7 @@ L08F0:
     if_var_goto_21         L094C, 0, 1
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x34A
+    say_93                 9, 0x181, 0x34A    ;= "I thought as much, this guy sure is a strange one. Should we just ignore him...? But... just how on earth does this guy know Asuka...? Don't you think something's off?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
 L094C:
@@ -168,7 +168,7 @@ L0954:
     textbox_open_90        0, 7, 0
     op124                  4, 0x20000000
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x34C
+    say_93                 9, 0x181, 0x34C    ;= "...Wait a minute?! Then this guy...! He's searching for Asuka because he's worried about her?! You've gotta be kidding me!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -178,18 +178,18 @@ L0954:
     textbox_open_90        0, 0, 0
     op124                  4, 0x20000000
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x34D
+    say_93                 0xA, 0x1C6, 0x34D    ;= "Why you...! I'll send you flying...!!!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x34E
+    say_93                 9, 0x181, 0x34E    ;= "Wait, what?! Why?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x1E, -1, 0x1F, -1
+    op101                  -1, 0x1E, -1, 0x1F, -1    ;= "-" | "VNMyotismon" | "-" | "Scorpiomon" | "-"
     op103                  0x26
     op104                  3
     op102                  0x10
@@ -213,17 +213,17 @@ L0B58:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x34F
+    say_93                 9, 0x181, 0x34F    ;= "So you're the one who's been going around beating up Digimon? Just what exactly are you trying to do?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x350
+    say_93                 0xA, 0x1C6, 0x350    ;= "Shut up, you spineless humans! What were YOU doing?! Why didn't you protect her?! Why didn't you chase after them?! What are you doing just messing around out here?! You need to hurry and go find her, you brainless idiots!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x351
+    say_93                 9, 0x181, 0x351    ;= "...Hey, that was harsh. You don't need to yell so much. On top of that, why are you so worried about Asuka?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 1, 0
@@ -236,19 +236,19 @@ L0B58:
     wait_frames_11         0x1E
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x352
+    say_93                 0xA, 0x1C6, 0x352    ;= "I don't know!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x353
+    say_93                 9, 0x181, 0x353    ;= "What...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x354
+    say_93                 0xA, 0x1C6, 0x354    ;= "I can't answer what I don't know! What does it matter!?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 2, 0
@@ -259,19 +259,19 @@ L0B58:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x355
+    say_93                 9, 0x181, 0x355    ;= "Now now, there's no need to lash out..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     op124                  4, 0x20000000
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x356
+    say_93                 0xA, 0x1C6, 0x356    ;= "You just be quiet!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1C6, 0x357
+    say_93                 0xA, 0x1C6, 0x357    ;= "I can't count on guys like you! I'll search for her myself! First I need to identify the red Digimon who kidnapped her! So I'm beating up every red Digimon that I can find! If I continue to do that, eventually... Eventually I'll find the one who kidnapped Asuka!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     0xA, 3, 1, 0
@@ -286,7 +286,7 @@ L0B58:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x358
+    say_93                 9, 0x181, 0x358    ;= "That may be true, but... we already know who kidnapped her. It'd be fine if he could just go beat up WarGrowlmon and Kuwagamon! It'll be troublesome if he continues to beat up every red Digimon, huh? ………"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 0, 0
@@ -294,7 +294,7 @@ L0B58:
     op82                   9, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x359
+    say_93                 9, 0x181, 0x359    ;= "Hey, ^P, I just noticed something... ...Isn't he also red...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -411,7 +411,7 @@ L1404:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L16E4, 0x381, 1
+    op141                  L16E4, 0x381, 1    ;= "Register Jungle Key"
     flag_set_45            0x9C2
     op118                  8
     actor_set_frame_79     0x13, 2, -1, 0
@@ -434,7 +434,7 @@ L1404:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -451,7 +451,7 @@ L1404:
 L16E4:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -514,7 +514,7 @@ L181C:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74B
+    say_93                 0, 0, 0x74B    ;= "You used the 'Dig' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L4B44
@@ -528,7 +528,7 @@ L181C:
 L1A2C:
     if_var_goto_21         L1A94, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74A
+    say_93                 0, 0, 0x74A    ;= "You do not have a Digimon with the skill 'Dig' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -549,7 +549,7 @@ L1AB8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1B38, 0, 0
     op175                  1

@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x78, 0x4000
+    op159                  1, 8, 0x78, 0x4000    ;= "Hm? Could this be... A Dark Tower? Alright! I'm gonna take a closer look!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x20, 0, 0x1333, 1
@@ -231,7 +231,7 @@ L0F60:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x79, 0x4000
+    op159                  1, 8, 0x79, 0x4000    ;= "Uwaaah! I can feel the Dark Power flowing within me! My EXP went up a lot!"
     op91                   0
 L1010:
     flag_goto_47           L10B8, 0x7B, 1
@@ -244,7 +244,7 @@ L1010:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x79, 0x4000
+    op159                  1, 8, 0x79, 0x4000    ;= "Uwaaah! I can feel the Dark Power flowing within me! My EXP went up a lot!"
     op91                   0
 L10B8:
     flag_goto_47           L1134, 0x7C, 1
@@ -254,7 +254,7 @@ L10B8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7A, 0x4000
+    op159                  1, 8, 0x7A, 0x4000    ;= "Hrmmm, nothing happened... Guess this wasn't a Dark Tower."
     op91                   0
 L1134:
     wait_frames_11         0x5A

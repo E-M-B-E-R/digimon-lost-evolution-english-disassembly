@@ -195,7 +195,7 @@ L0C98:
     wait_actor_idle_78     8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x75, 0x4000
+    op159                  1, 8, 0x75, 0x4000    ;= "What's this? What a weird aura! Looks like its a Cursed Chest. I better take a closer look!"
     op91                   0
     wait_frames_11         0x3C
     flag_goto_47           L0DFC, 0x7A, 1
@@ -221,7 +221,7 @@ L0E34:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x76, 0x4000
+    op159                  1, 8, 0x76, 0x4000    ;= "Amazing! This is Dark Power! My EXP went up!"
     op91                   0
 L0F28:
     flag_goto_47           L1014, 0x7B, 1
@@ -237,7 +237,7 @@ L0F28:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x76, 0x4000
+    op159                  1, 8, 0x76, 0x4000    ;= "Amazing! This is Dark Power! My EXP went up!"
     op91                   0
 L1014:
     flag_goto_47           L1090, 0x7C, 1
@@ -247,7 +247,7 @@ L1014:
     op82                   8, 1
     wait_frames_11         0x1E
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x77, 0x4000
+    op159                  1, 8, 0x77, 0x4000    ;= "Urrgh, I can't get the lid off! I give up!"
     op91                   0
 L1090:
     wait_frames_11         0x5A

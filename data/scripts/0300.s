@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x88, 0x4000
+    op159                  1, 8, 0x88, 0x4000    ;= "Wow! What a Huge Tree!"
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 0x20, 0x4CD, 1
@@ -234,7 +234,7 @@ L0FA0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x89, 0x4000
+    op159                  1, 8, 0x89, 0x4000    ;= "Climbing trees is the best! So much fun! My EXP went up a bit."
     op91                   0
 L1024:
     flag_goto_47           L10A0, 0x7B, 1
@@ -244,7 +244,7 @@ L1024:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x89, 0x4000
+    op159                  1, 8, 0x89, 0x4000    ;= "Climbing trees is the best! So much fun! My EXP went up a bit."
     op91                   0
 L10A0:
     flag_goto_47           L11CC, 0x7C, 1
@@ -264,7 +264,7 @@ L10A0:
     op82                   8, 1
     wait_frames_11         0x1E
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x8A, 0x4000
+    op159                  1, 8, 0x8A, 0x4000    ;= "Hrmmm... This turned out much more boring than I expected... Tree climbing, that is..."
     op91                   0
 L11CC:
     wait_frames_11         0x5A

@@ -65,7 +65,7 @@ L02F4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BE, 0xC29
+    say_93                 0x12, 0x1BE, 0xC29    ;= "Hey, ^P! Thanks for before! I was mistaken, I was always cool even without the DigiStone. I'm really grateful to you for showing me that, ^P. I'll be sure to follow in your footsteps from now on!"
     textbox_close_92
     flag_set_45            0xB7B
     actor_set_pose_114     0x12, 1, 3, 0
@@ -76,7 +76,7 @@ L035C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BE, 0xC2A
+    say_93                 0x12, 0x1BE, 0xC2A    ;= "Here's some advice! Always go with what's flashier!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -86,7 +86,7 @@ L03BC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BE, 0xC9F
+    say_93                 0x12, 0x1BE, 0xC9F    ;= "Want some advice? Make some strong armor!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -96,7 +96,7 @@ L041C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BE, 0xE87
+    say_93                 0x12, 0x1BE, 0xE87    ;= "Advice? You want some advice? What? You don't need any?!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -106,7 +106,7 @@ L047C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BE, 0xF05
+    say_93                 0x12, 0x1BE, 0xF05    ;= "You want my advice? I...If you don't, you'll regret it! I heard you can find Azulongmon's Plate on an expedition...! You'll need a level 70 Baby stage Digimon to find it though... How was that?! Useful, huh?!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -142,7 +142,7 @@ L05AC:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DE, 0xC2B
+    say_93                 0x13, 0x1DE, 0xC2B    ;= "Oh, ^P, you've come! This is the best place for me to keep up my diet! I'll be continuing my training for a while, so see you later!"
     textbox_close_92
     flag_set_45            0xB7F
     actor_set_pose_114     0x13, 1, 5, 0
@@ -153,7 +153,7 @@ L0614:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DE, 0xC2C
+    say_93                 0x13, 0x1DE, 0xC2C    ;= "When it comes to a diet, first you need to make sure it's balanced."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -163,7 +163,7 @@ L0674:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DE, 0xCA0
+    say_93                 0x13, 0x1DE, 0xCA0    ;= "Oh, ^P! Wanna hear something cool? You can find Ebonwumon's Plate during Expeditions. But you'll need two level 70+ Ultimate Digimon to get it! You should jot this down!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -173,7 +173,7 @@ L06D4:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DE, 0xE88
+    say_93                 0x13, 0x1DE, 0xE88    ;= "Dieting isn't about overdoing it! You gotta do it in moderation!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -183,7 +183,7 @@ L0734:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1DE, 0xF06
+    say_93                 0x13, 0x1DE, 0xF06    ;= "How's the diet going? Don't overwork yourself!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -214,7 +214,7 @@ L0838:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1EB, 0xCA1
+    say_93                 0x14, 0x1EB, 0xCA1    ;= "Oh, ^P! I've been looking for you! I've gotten much stronger than I ever expected! I'm gonna keep going like this until I find a Tamer! See you around!"
     textbox_close_92
     flag_set_45            0xB85
     actor_set_pose_114     0x14, 1, 3, 0
@@ -225,7 +225,7 @@ L08A0:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1EB, 0xCA2
+    say_93                 0x14, 0x1EB, 0xCA2    ;= "Which do you like better, plants or animals? I like animals better, they're just so much more active, you know?"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -235,7 +235,7 @@ L0900:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1EB, 0xE89
+    say_93                 0x14, 0x1EB, 0xE89    ;= "Where'd my Tamer gooo?!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -245,7 +245,7 @@ L0960:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x14, 0x1EB, 0xF07
+    say_93                 0x14, 0x1EB, 0xF07    ;= "You're amazing, ^P! Please be my Tamer!"
     textbox_close_92
     actor_set_pose_114     0x14, 1, 3, 0
     op57
@@ -266,7 +266,7 @@ L0A0C:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x215, 0xF08
+    say_93                 0x15, 0x215, 0xF08    ;= "An ally of justice! That's me! I visited the DigiBase... In order to protect the peace! What's that?! Peace is already here?! Damn it! I was too late!"
     textbox_close_92
     flag_set_45            0xB8E
     actor_set_pose_114     0x15, 1, 5, 0
@@ -277,7 +277,7 @@ L0A74:
     op58
     op106                  0x15, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x15, 0x215, 0xF09
+    say_93                 0x15, 0x215, 0xF09    ;= "From now on, I'll protect this place in order to keep the peace!"
     textbox_close_92
     actor_set_pose_114     0x15, 1, 5, 0
     op57
@@ -299,8 +299,8 @@ L0B08:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0, 3
-    say_93                 0, 0, 0x7E8
+    give_item_121          0, 3    ;= "Bandage"
+    say_93                 0, 0, 0x7E8    ;= "Obtained consumable items! ^i ×^n"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -368,7 +368,7 @@ L0D1C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0D9C, 0, 0
     op175                  1

@@ -37,14 +37,14 @@ L0158:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1C3, 0x97B
+    say_93                 0x12, 0x1C3, 0x97B    ;= "Hehehe... With this shampoo, I can... Hm? What? What do you want? This? This is Beauty Shampoo, it makes you sleek and beautiful! ...Don't tell me you want it, too? No way! Absolutely not! I'll never hand it over to you!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x36, -1, -1
+    op101                  -1, -1, 0x36, -1, -1    ;= "-" | "-" | "Floramon" | "-" | "-"
     op103                  0x26
     op104                  0
     op102                  0x10
@@ -67,18 +67,18 @@ L0270:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1C3, 0x97C
+    say_93                 0x12, 0x1C3, 0x97C    ;= "Grrr! How frustrating! I thought I could have it all to myself! But fine! You win! I'll give you some, but only a little."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x320, 1
-    say_93                 0, 0, 0x97D
+    give_item_121          0x320, 1    ;= "Beauty Shampoo"
+    say_93                 0, 0, 0x97D    ;= "Obtained a Key Item! Beauty Shampoo"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1C3, 0x97E
+    say_93                 0x12, 0x1C3, 0x97E    ;= "Here! That should be enough, right? Now leave. I want to try it myself."
     textbox_close_92
     flag_set_45            0x658
     actor_set_pose_114     0x12, 1, 7, 0
@@ -89,7 +89,7 @@ L0378:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1C3, 0x97F
+    say_93                 0x12, 0x1C3, 0x97F    ;= "Getting so worked up is bad for my skin!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -121,7 +121,7 @@ L0448:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L04C8, 0, 0
     op175                  1

@@ -49,13 +49,13 @@ L00FC:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x240
+    say_93                 9, 0x182, 0x240    ;= "Hmmm... So this is the DigiPort."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     camera_set_72          0xD0, 0, 0x2000, 0
     wait_camera_73         0
     textbox_open_90        0, 7, 0
-    say_93                 9, 0x182, 0x241
+    say_93                 9, 0x182, 0x241    ;= "I see... This is where the DigiShip will land..."
     textbox_close_92
     camera_look_at_74      8, 0, 0, 0x2000, 0
     wait_camera_73         0
@@ -80,8 +80,8 @@ L00FC:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x122, 0x14
-    say_93                 0, 0, 0x242
+    give_item_121          0x122, 0x14    ;= "Devimon"
+    say_93                 0, 0, 0x242    ;= "Obtained a DigiPlate! Devimon"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -96,7 +96,7 @@ L00FC:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x243
+    say_93                 9, 0x182, 0x243    ;= "That's a DigiPlate, right? What Digimon is it... ...Devimon??"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -110,58 +110,58 @@ L00FC:
     sound_wait_44          0x6E
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x244
+    say_93                 0, 0x195, 0x244    ;= "Did you make it to the DigiPort?"
     textbox_close_92
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x245
+    say_93                 9, 0x182, 0x245    ;= "Yeah, we're currently waiting inside it. We also picked up a DigiPlate. I wonder what a plate was doing in a place like this, though?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x246
+    say_93                 0, 0x195, 0x246    ;= "Someone must have dropped it... But that's odd... this DigiPort... No one's used it since the Tamers all disappeared..."
     textbox_close_92
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x247
+    say_93                 9, 0x182, 0x247    ;= "Hey, Terriermon... Is there any connection between Devimon and DemiDevimon...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x248
+    say_93                 0, 0x195, 0x248    ;= "Yes, Devimon is DemiDevimon's Champion form."
     textbox_close_92
     op81                   9, 0, 0
     sound_play_43          0x6A
     op82                   9, 0
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x249
+    say_93                 0, 0x195, 0x249    ;= "But to think you'd find Devimon's DigiPlate in there, of all places... Hey, ^P, could you bring that plate back here? Calumon's been searching for it for a very long time."
     textbox_close_92
     op81                   9, 1, 0
     sound_play_43          0x6A
     op82                   9, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x24A
+    say_93                 9, 0x182, 0x24A    ;= "A very long time? How long, exactly?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x24B
+    say_93                 0, 0x195, 0x24B    ;= "Hmm... Quite a while. Since before the Tamers all disappeared. But... it's so strange. Just when we finally found the one plate that was originally missing, now the rest of the Evolution tree is missing."
     textbox_close_92
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x24C
+    say_93                 9, 0x182, 0x24C    ;= "I see, so that's how it is..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 6, 0
     sound_play_43          0x6A
     op82                   8, 0
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x195, 0x24D
+    say_93                 0, 0x195, 0x24D    ;= "^P, right now you're at the center of North Bridge, which is located to the north of Motherboard Continent. Where you are is called Login Port, within Login Mountain. Could you please return to the DigiBase for a moment?"
     textbox_close_92
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x24E
+    say_93                 9, 0x182, 0x24E    ;= "Alright, let's go back! We need to put this Plate back into the tree. Then we can return here and find that little Demi guy!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -219,7 +219,7 @@ L0A64:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0AE4, 0, 0
     op175                  1

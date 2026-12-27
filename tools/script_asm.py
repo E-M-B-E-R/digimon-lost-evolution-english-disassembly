@@ -12,7 +12,7 @@ Source format (see docs/script_vm.md for the opcodes):
   .word 0x1, 2, -3, ...          raw 32-bit words (file header, data tables, unreached code)
   .byte 0x1, 2                   raw bytes (only the odd tail of a file)
 Operands are decimal or 0x hex numbers, `v0`..`v7` (script variables) or a label (jump targets).
-Text after `;` is a comment.
+Text after `;` is a comment.  `;= "..."` comments show dialogue and names; tools/script_comments.py writes them.
 
 Editing rules:
   * Operands and same-size instruction swaps can be done anywhere.
@@ -203,13 +203,14 @@ def _entries(ex):
 
 
 def export(ex, out):
+    import script_comments
     os.makedirs(out, exist_ok=True)
-    n = 0
+    names, n = script_comments.Names(ex), 0
     for idx, raw in _entries(ex):
-        text = disassemble(raw)
+        text = script_comments.annotate(disassemble(raw), names)
         if assemble(text) != raw:
             sys.exit("script %d does not round-trip" % idx)
-        open(os.path.join(out, "%04d.s" % idx), "w").write(text)
+        open(os.path.join(out, "%04d.s" % idx), "w", encoding="utf-8").write(text)
         n += 1
     print("wrote %d scripts to %s" % (n, out))
 
@@ -243,7 +244,7 @@ def apply(rom, src=DEFAULT_DIR):
             continue
         idx = int(f[:4])
         try:
-            data = assemble(open(os.path.join(src, f)).read(), f)
+            data = assemble(open(os.path.join(src, f), encoding="utf-8").read(), f)
         except ValueError as e:
             sys.exit(str(e))
         if len(data) > MAX_SCRIPT_SIZE:

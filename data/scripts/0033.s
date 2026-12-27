@@ -44,7 +44,7 @@ L01E4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B7, 0x92A
+    say_93                 0x12, 0x1B7, 0x92A    ;= "Diving underwater...? To do that, you just gotta ride a Digimon with the 'Dive' skill. Just like that! Boing! Splosh! And there ya go! Hm? Lunamon asked you to ask me about it...? You could have said that earlier! Ahem...! First you'll need to find a Digimon with the 'Dive' skill... Betamon, for example. Then you just place them in your party. Then just go to any place with a fountain spring and... Dive right in! Give it a try! Of course, you'll need a Digimon with the 'Dive' skill, first, though."
     textbox_close_92
     flag_set_45            0x5FE
     actor_set_pose_114     0x12, 1, 3, 0
@@ -55,7 +55,7 @@ L024C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B7, 0x92B
+    say_93                 0x12, 0x1B7, 0x92B    ;= "Betamon has the 'Dive' skill. You can find them around this area. You just gotta scan and convert them... There's a fountain near the sea, so you can just dive right in there. Oh, and in Loop Swamp, there'll be whirlpools you can use to travel, too. You can go to another location just by approaching a big whirlpool! But take note, you can't go back through a whirlpool you came from. So be careful!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -77,8 +77,8 @@ L02E0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0, 1
-    say_93                 0, 0, 0x7E7
+    give_item_121          0, 1    ;= "Bandage"
+    say_93                 0, 0, 0x7E7    ;= "Obtained a consumable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -143,7 +143,7 @@ L0440:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74F
+    say_93                 0, 0, 0x74F    ;= "You used the 'Dive' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L37A4
@@ -157,7 +157,7 @@ L0440:
 L0650:
     if_var_goto_21         L06B8, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74E
+    say_93                 0, 0, 0x74E    ;= "You do not have a Digimon with the skill 'Dive' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -178,7 +178,7 @@ L06DC:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L075C, 0, 0
     op175                  1

@@ -69,7 +69,7 @@ L0218:
     actor_set_pose_114     0xB, 3, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x253, 0x382
+    say_93                 0xA, 0x253, 0x382    ;= "Oh, you've managed to make it this far...? It's too bad... This is as far as you'll go, teehee♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         0xA, -1, 0x67, 0x1000, 0
@@ -98,7 +98,7 @@ L0218:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x383
+    say_93                 9, 0x181, 0x383    ;= "Hearing Asuka say 'teehee' is odd no matter how you look at it. That...is Asuka... isn't it?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -107,7 +107,7 @@ L0218:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x384
+    say_93                 9, 0x181, 0x384    ;= "Don't let your guard down, ^P. I've got a bad feeling about this... Considering all that's happened, something's gotta be up..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -119,7 +119,7 @@ L0218:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x253, 0x385
+    say_93                 0xA, 0x253, 0x385    ;= "I had no idea fighting was so much fun... Flames and light across the field, electricity and ice through the air. To win over and over, everything bursting and spilling apart. Destroying everything until nothing but dust remains... Isn't it just exhilarating?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 6, 0
@@ -133,7 +133,7 @@ L0218:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x386
+    say_93                 9, 0x181, 0x386    ;= "What on earth is she going on about...? Did she eat something weird earlier or something??"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 7, 0
@@ -142,7 +142,7 @@ L0218:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x253, 0x387
+    say_93                 0xA, 0x253, 0x387    ;= "Acquiring strength... gaining power... Don't you get it? Weak, easily breakable things... Deserve to be broken."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_place_77         0xB, -1, 0x69, 0x1000, 0
@@ -153,7 +153,7 @@ L0218:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x253, 0x388
+    say_93                 0xA, 0x253, 0x388    ;= "And that's why... I'm gonna go ahead and break everyone here♪"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   8, 0, 0
@@ -165,7 +165,7 @@ L0218:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x26, -1, 0x27
+    op101                  -1, -1, 0x26, -1, 0x27    ;= "-" | "-" | "GrapLeomon" | "-" | "Mermaidmon"
     op103                  0x26
     op104                  0x16
     op102                  0x10
@@ -191,7 +191,7 @@ L09E4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x389
+    say_93                 9, 0x181, 0x389    ;= "What's up with her? 'I'll break everyone', pah! The one being broken is you, Asuka! Just what is going on with all of you? First Takuto, now Asuka..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -201,7 +201,7 @@ L09E4:
     actor_set_pose_114     0xB, 3, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x253, 0x38A
+    say_93                 0xA, 0x253, 0x38A    ;= "...How boring. When I say power, I mean powerful Digimon. This one's just no good... I don't need you anymore."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     0xA, 1, 1, 0
@@ -221,7 +221,7 @@ L09E4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x38B
+    say_93                 9, 0x181, 0x38B    ;= "Huuuuh!? What's up with you?! You're abandoning this Digimon? Aren't you guys partners!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -242,7 +242,7 @@ L09E4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D9, 0x38C
+    say_93                 0xB, 0x1D9, 0x38C    ;= "Huh... Where... am I?"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     actor_set_pose_114     0xB, 3, 1, 0
@@ -255,17 +255,17 @@ L09E4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D9, 0x38D
+    say_93                 0xB, 0x1D9, 0x38D    ;= "Where is my Tamer?"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x38E
+    say_93                 9, 0x181, 0x38E    ;= "Unfortunately, it's just us here right now..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D9, 0x38F
+    say_93                 0xB, 0x1D9, 0x38F    ;= "...Where did my Tamer go...? They promised they'd always stay by my side..."
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     actor_place_77         0xB, -1, 0x6E, 0x1000, 0
@@ -281,14 +281,14 @@ L09E4:
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x390
+    say_93                 9, 0x181, 0x390    ;= "Hey, where are you going?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xB, 3, 7, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x1D9, 0x391
+    say_93                 0xB, 0x1D9, 0x391    ;= "I don't know... But I must find my Tamer. Nothing will come of me remaining here."
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     actor_place_77         0xB, -1, 0x72, 0x2000, 0
@@ -302,7 +302,7 @@ L09E4:
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x181, 0x392
+    say_93                 9, 0x181, 0x392    ;= "I don't get what's going on, but we can't just leave things be! For now, we need to go after Asuka!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -344,7 +344,7 @@ L12C8:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x12A, 0x127, 0x126, 0x128, 0x129
+    op101                  0x12A, 0x127, 0x126, 0x128, 0x129    ;= "Chicchimon" | "Butenmon" | "Chronomon HM" | "Buraimon" | "Hyokomon"
     op103                  0x27
     op104                  0x16
     op102                  0x10
@@ -368,8 +368,8 @@ L13C4:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x34A, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x34A, 1    ;= "Map Piece B"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -429,7 +429,7 @@ L15AC:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L162C, 0, 0
     op175                  1

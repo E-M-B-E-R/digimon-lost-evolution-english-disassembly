@@ -26,7 +26,7 @@ L012C:
 L013C:
     op58
     textbox_open_90        0, 2, 0
-    say_93                 0x12, 0x1A7, 0xDE1
+    say_93                 0x12, 0x1A7, 0xDE1    ;= "Welcome to the Item Shop! Is there anything you need?"
     textbox_close_92
     op153                  3, 0
     spawn_task_120         6
@@ -42,7 +42,7 @@ L019C:
 L01AC:
     op58
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1A8, 0xDE2
+    say_93                 0x13, 0x1A8, 0xDE2    ;= "This is the Farm Shop. Do you need anything?"
     textbox_close_92
     op153                  3, 0
     spawn_task_120         7
@@ -59,9 +59,9 @@ L021C:
     op58
     op106                  0x14, 0, 4, 0
     textbox_open_90        0, 0, 0
-    say_93                 0x14, 0x1A9, 0x726
+    say_93                 0x14, 0x1A9, 0x726    ;= "It'll cost 300 bits to recover, is that okay?"
     textbox_close_92
-    msg_setup_110          1, 0, 2, 0x727, 0x728, 0x727, 0x727
+    msg_setup_110          1, 0, 2, 0x727, 0x728, 0x727, 0x727    ;= "Recover" | "Don't recover" | "Recover" | "Recover"
     if_var_goto_21         L04C0, 0, 0
     op133                  4, 1, -1
     if_var_goto_21         L048C, 0x4001, 0x12C
@@ -80,19 +80,19 @@ L021C:
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1A9, 0x72B
+    say_93                 0x14, 0x1A9, 0x72B    ;= "Okay! Here goes!"
     textbox_close_92
     spawn_slot_22          0, L0518
     wait_frames_11         0x5A
     op26                   0
     textbox_open_90        0, 0xC, 1, 0, 0x12
     op138
-    say_93                 0, 0, 0x72C
+    say_93                 0, 0, 0x72C    ;= "Your Digimon's HP and MP were fully restored!"
     textbox_close_92
     op122                  -300
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
-    say_93                 0x14, 0x1A9, 0x72E
+    say_93                 0x14, 0x1A9, 0x72E    ;= "Thank you for your patronage! Please come again!"
     textbox_close_92
     wait_frames_11         0xF
     actor_set_pose_114     0, 1, 5, 0
@@ -103,13 +103,13 @@ L021C:
     branch5_5              L04C0
 L048C:
     textbox_open_90        0, 0, 0
-    say_93                 0x14, 0x1A9, 0x729
-    say_93                 0x14, 0x1A9, 0x72A
+    say_93                 0x14, 0x1A9, 0x729    ;= "You don't have enough bits!"
+    say_93                 0x14, 0x1A9, 0x72A    ;= "That's too bad. Come back again when you have enough."
     textbox_close_92
 L04C0:
     if_var_goto_21         L04F4, 0, 1
     textbox_open_90        0, 0, 0
-    say_93                 0x14, 0x1A9, 0x72A
+    say_93                 0x14, 0x1A9, 0x72A    ;= "That's too bad. Come back again when you have enough."
     textbox_close_92
 L04F4:
     actor_set_pose_114     0x14, 1, 5, 0
@@ -140,7 +140,7 @@ L0598:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0618, 0, 0
     op175                  1

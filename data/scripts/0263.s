@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x12, 0x4000
+    op159                  1, 8, 0x12, 0x4000    ;= "Oh, this is a Sandbag, right? Alright, I'll practice my attacks using it!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, 1, 8, -4, 0x1800, 1
@@ -231,11 +231,11 @@ L0F48:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x13, 0x4000
+    op159                  1, 8, 0x13, 0x4000    ;= "Hmmm, feels like I've grown a bit stronger... My Attack went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x93, 0
+    op159                  1, 0, 0x93, 0    ;= "Attack went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1048:
@@ -246,11 +246,11 @@ L1048:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x13, 0x4000
+    op159                  1, 8, 0x13, 0x4000    ;= "Hmmm, feels like I've grown a bit stronger... My Attack went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x93, 0
+    op159                  1, 0, 0x93, 0    ;= "Attack went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1104:
@@ -261,7 +261,7 @@ L1104:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x14, 0x4000
+    op159                  1, 8, 0x14, 0x4000    ;= "Ow! Ouch! I think that's enough for today..."
     op91                   0
 L1180:
     wait_frames_11         0x5A

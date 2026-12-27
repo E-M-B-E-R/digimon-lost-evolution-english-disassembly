@@ -83,12 +83,12 @@ L01BC:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x18B, 0x633
+    say_93                 0xE, 0x18B, 0x633    ;= "Erasure is... freedom... Erasure is... liberation... Everything is for... the sake of... the great Selectors..."
     textbox_close_92
     actor_set_pose_114     0xE, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xF, 4, -1, 0
-    say_93                 0xF, 0x249, 0x634
+    say_93                 0xF, 0x249, 0x634    ;= "Erasure is... happiness... Erasure is... eternal... Everything is for... the sake of... our mother, the Ancient Tree..."
     textbox_close_92
     actor_set_pose_114     0xF, 3, -1, 0
     actor_place_77         0xE, -1, 0x6D, 0x1000, 0
@@ -124,7 +124,7 @@ L01BC:
     actor_set_pose_114     0xD, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x189, 0x635
+    say_93                 0xD, 0x189, 0x635    ;= "Erasure complete...!!!"
     textbox_close_92
     actor_set_pose_114     0xD, 1, -1, 0
     actor_set_pose_114     8, 1, 3, 0
@@ -143,7 +143,7 @@ L01BC:
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x188, 0x636
+    say_93                 0, 0x188, 0x636    ;= "Hey there, ^P... Welcome to the Ancient Tree, where evolution is governed. All those who we captured from the Colosseum... They're all part of the Selectors, now. Their first task was to erase... themselves. Only by abandoning everything unnecessary, throwing it away, Can they become chosen beings like us Selectors."
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L2B18
@@ -159,7 +159,7 @@ L01BC:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x637
+    say_93                 9, 0x188, 0x637    ;= "I've only ever told you the truth. If the Tamer Union exists to protect this world, Then it is we Selectors that are the new Tamer Union. All Tamers and Digimon will be turned into their ideal forms... That's right, into Erasers... Isn't it just wonderful...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
@@ -168,7 +168,7 @@ L01BC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x638
+    say_93                 9, 0x188, 0x638    ;= "Well, I'm sure you'll understand soon enough. ...once you become one with us, that is."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 3, 0
@@ -176,7 +176,7 @@ L01BC:
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
-    say_93                 0, 0x185, 0x639
+    say_93                 0, 0x185, 0x639    ;= "Sorry, but that's not happening! Looks like we've finally found you. We're going to trash every last one of your disgusting Selectors, And we're going to be the Tamers who saved the Digital World!"
     textbox_close_92
     camera_set_72          0, 0x40, 0x1800, 0
     wait_camera_73         0
@@ -206,14 +206,14 @@ L01BC:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x63A
+    say_93                 0xA, 0x185, 0x63A    ;= "We really should have been more suspicious of you, Kernel... I can't believe YOU were the boss of the Selectors all along. You're a copy of an engineer that helped create the Digital World. Born here, closest to the Ancient Tree out of anyone, It's that closeness that's allowed you to carry out your plans. But to think you'd aim to destroy the very world you helped build?! Damn it...! How did we fall for something like this...?!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x63B
+    say_93                 9, 0x188, 0x63B    ;= "You Numbers don't understand... You really don't get it at all... The ones destroying this world are Tamers and their Digimon. All I've done is try to stop them. Right now, the biggest threat to the Digital World... Is the needlessly increasing amount of garbage data. If this keeps on, this world will collapse completely. To avoid that, excess data must go, while useful data is given streamlined form. It is a necessary measure to protect the Digital World. See for yourself... their new forms."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0x89
@@ -232,23 +232,23 @@ L01BC:
     sound_wait_44          0x89
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x63C
+    say_93                 9, 0x188, 0x63C    ;= "Every Eraser is simultaneously both Tamer and Digimon. Though their data size is roughly the same as a single Digimon, They are more powerful than Gold Tamers with 6 Mega level Digimon. They have no need to undergo Digivolution, nor Degeneration, thus, less stress on the server. Everything about them is ideal."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x63D
+    say_93                 0xB, 0x186, 0x63D    ;= "Everything about them is ideal? To who, exactly?"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x63E
+    say_93                 0xC, 0x187, 0x63E    ;= "I don't know much about specs or data size... But those things... they're neither Tamers nor Digimon... ...They're an abomination."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x63F
+    say_93                 0xA, 0x185, 0x63F    ;= "Whether Erasers are good or evil, I couldn't care less... But wiping out weak Digimon? That, I can never forgive you for! How are you protecting the Digital World while wiping out Digimon? This world, it exists FOR the Digimon! All of them! Digimon don't exist for the sake of the Digital World!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   9, 3, 0
@@ -258,7 +258,7 @@ L01BC:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x640
+    say_93                 9, 0x188, 0x640    ;= "Wasn't it you, Tamers of the Old Union, who made the Defrag Plan? You came up with it to try to save the Digital World. Then, when the Ancient Tree went berserk, you were dragged in... and it made you 'Digimon Replicas' ...effectively Eraser prototypes. If you consider Erasers to be monsters, then you're no different. If you say that nobody wishes to become such beings, then... I'll send you back to the Ancient Tree's Data Source right now! Just like I did to your comrades and their Digimon!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 0, 0
@@ -268,17 +268,17 @@ L01BC:
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x641
+    say_93                 0xA, 0x185, 0x641    ;= "We know full well that we're abominations! That's exactly why we're telling you how messed up this is!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x642
+    say_93                 0xB, 0x186, 0x642    ;= "As long as ^P exists, you won't get away with this. Even if you erase the three of us, it changes nothing!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x643
+    say_93                 0xC, 0x187, 0x643    ;= "Uhhh.... I have a bad feeling about this... Why do we sound like characters giving their final lines before dying?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     wait_frames_11         0xF
@@ -288,7 +288,7 @@ L01BC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x644
+    say_93                 9, 0x188, 0x644    ;= "ERASE!!!!!!!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op19                   1, 1
@@ -306,7 +306,7 @@ L01BC:
     op27                   3
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x645
+    say_93                 9, 0x188, 0x645    ;= "^P... You probably didn't know this, but Those three tried to warn everyone originally, to tell them the truth. About how the Digital World won't last at the rate it's going. However, not a single Tamer paid any attention to them... Instead, they came to me, and began disappearing, one by one... Such a pleasant story, isn't it...? People believe those who they chose to believe. Not those they can believe in, nor those they should believe. No, they cling to whatever sounds good to them, their beliefs... And in the end, they lose it all... as expected."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 1, 0
@@ -317,7 +317,7 @@ L01BC:
     actor_set_frame_79     8, 0x3A, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x646
+    say_93                 9, 0x188, 0x646    ;= "Those pitiful losers have been absorbed into the tree now. The only problem left... ...is you. You have too much power, and too many people believe in you. That's why I've been broadcasting everything for the world to see... So that I can completely crush you in front of all of your friends. Then no one will dare oppose me again. But try not to fret, okay?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -330,7 +330,7 @@ L01BC:
     sound_play_43          0x2795
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x647
+    say_93                 9, 0x188, 0x647    ;= "Once you bear witness to my true form... All of those foolish dreams you've been hanging on to will vanish."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op19                   2, 2
@@ -357,7 +357,7 @@ L01BC:
     op27                   2
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1CF, 0x648
+    say_93                 9, 0x1CF, 0x648    ;= "The true power of the Ancient Tree is right here, in my hands. The data of all those consumed as trash? It lies here, within me. Don't you see? I am now the Digital World, itself! It's time to get a taste of your own foolishness... for trying to turn against the world!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
@@ -367,7 +367,7 @@ L01BC:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x175, -1, -1, -1
+    op101                  -1, 0x175, -1, -1, -1    ;= "-" | "Giga Devast" | "-" | "-" | "-"
     op103                  0x28
     op104                  0x17
     op102                  0x10
@@ -394,7 +394,7 @@ L1474:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1CF, 0x649
+    say_93                 9, 0x1CF, 0x649    ;= "...Gah! What are you protecting with these foolish actions of yours? Those useless pieces of trash? The ones messing everything up? They're foolish, selfish, dirty, disorganized, annoying and ugly! Digimon are nothing but viruses, devouring the Digital World! All I did was destroy them and gather up their data... All for the sake of a beautiful, well-organized Digital World! ...The only unique creation this world needs is me!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     spawn_slot_22          0, L2DA8
@@ -413,7 +413,7 @@ L1474:
     op27                   0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1D0, 0x64A
+    say_93                 9, 0x1D0, 0x64A    ;= "All will become one! All will be the same! That is how it should be! The new Digital World! Nothing useless, no distortion, no doubts nor any waste! Just a wonderful, beautiful world! And you too, will... Become... one... with... u...s... ugh... Gaaaahhhh?!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 0, 0
@@ -421,23 +421,23 @@ L1474:
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x185, 0x64B
+    say_93                 0, 0x185, 0x64B    ;= "Yo, Kernel...! Did you really think you could absorb us unscathed?! We've started wrecking your body from the inside out!"
     textbox_close_92
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x186, 0x64C
+    say_93                 0, 0x186, 0x64C    ;= "What are you waiting for, ^P?! Now's your chance! Kernel is data-linked to the Ancient Tree! There's nowhere he can run to!"
     textbox_close_92
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x187, 0x64D
+    say_93                 0, 0x187, 0x64D    ;= "You were meant to be the bait, ^P, but oh well. Beat the stuffing out of him! Grind him to dust and send him flying♪"
     textbox_close_92
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1D0, 0x64E
+    say_93                 9, 0x1D0, 0x64E    ;= "Y-you prattling dogs! Your resistance is pointless...! This won't save you from being wiped out with the rest! Soon... your voices... even... your memories... will vanish! You fools will... be annihilated... Gone, forever...!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x185, 0x64F
+    say_93                 0, 0x185, 0x64F    ;= "...like we care! We'll show you how persistent we dogs can be... Once we've gotten ahold of our prey...!"
     textbox_close_92
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x28, -1, 0
@@ -452,7 +452,7 @@ L1474:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x176, -1, -1, -1
+    op101                  -1, 0x176, -1, -1, -1    ;= "-" | "Tera Devast" | "-" | "-" | "-"
     op103                  0x28
     op104                  0x17
     op102                  0x10
@@ -477,7 +477,7 @@ L18D0:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x1D0, 0x650
+    say_93                 9, 0x1D0, 0x650    ;= "...W-why... why am I.. H-how is... this... T-this... this is... ...s-stop... l-let go..! I'm... fading... I don't... Don't... w-want to... ...dis... appear... ...M-memories... my... c-consciousnes... they're all... all... d-disappea... ri... .............................."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     spawn_slot_22          0, L2DA8
@@ -488,14 +488,14 @@ L18D0:
     op19                   3, 1
     wait_frames_11         0x3C
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x185, 0x651
+    say_93                 0, 0x185, 0x651    ;= "That guy sure was a pain, right up 'til the end. But we just force-ended Kernel's task. Looks like we can give ourselves a pat on the back... That is, if we can figure out how the heck to get out of here."
     textbox_close_92
     op81                   8, 4, 0
     sound_play_43          0x6A
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x185, 0x652
+    say_93                 0, 0x185, 0x652    ;= "Hey, relax, we'll figure it out. Dos is already accessing the Ancient Tree. More importantly, ^P, you did great! You're even almost good enough to become one of the Bandits! We knew you were good, but we didn't think you were THAT good!"
     textbox_close_92
     actor_set_frame_79     8, 0x31, 3, 0
     op80                   8, 0
@@ -565,14 +565,14 @@ L18D0:
     wait_camera_73         0
     sound_play_43          0x2764
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x186, 0x653
+    say_93                 0, 0x186, 0x653    ;= "........................... It looks like we may have a problem. Before he shut down, Kernel... ran the Catastrophe Code. Put simply... we have 30 seconds before this place self-destructs."
     textbox_close_92
     op81                   8, 0, 0
     sound_play_43          0x6A
     op82                   8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x187, 0x654
+    say_93                 0, 0x187, 0x654    ;= "Well... Looks like it's the Bandits' time to shine. We'll contain the damage so it doesn't spread outside. ^P, would you mind heading out ahead of us?"
     textbox_close_92
     op81                   8, 1, 0
     sound_play_43          0x6A
@@ -583,16 +583,16 @@ L18D0:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     op124                  4, 0x20000000
-    say_93                 0, 0x185, 0x655
+    say_93                 0, 0x185, 0x655    ;= "Enough whining! Just get the hell out of this place, now!"
     textbox_close_92
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x185, 0x656
+    say_93                 0, 0x185, 0x656    ;= "^P, don't get the wrong idea. We're right behind you. There's no way we're going down together with that idiot."
     textbox_close_92
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x186, 0x657
+    say_93                 0, 0x186, 0x657    ;= "Don't worry, we're pretty good at this kinda stuff. We'll wrap this up and bail out in no time."
     textbox_close_92
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x187, 0x658
+    say_93                 0, 0x187, 0x658    ;= "That's right, everyone has something they're good at. And when it comes to escapes, we're the best in the Digital World!"
     textbox_close_92
     op81                   8, 1, 0
     sound_play_43          0x6A
@@ -662,7 +662,7 @@ L18D0:
     wait_camera_73         0
     sound_play_43          0x2764
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x185, 0x659
+    say_93                 0, 0x185, 0x659    ;= "That's why I'm saying, you'll just be in our way if you stick around. We're doing you a favor here, so you better pay us back later! Don't forget that!"
     textbox_close_92
     op81                   8, 1, 0
     sound_play_43          0x6A
@@ -686,13 +686,13 @@ L18D0:
     camera_set_72          0, 0x20, 0x1800, 0
     wait_camera_73         0
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x185, 0x65A
+    say_93                 0, 0x185, 0x65A    ;= "Now then... let's quit with the struggling, shall we? Either way, we've done what we can. Nothing else matters."
     textbox_close_92
     textbox_open_90        0, 7, 0
-    say_93                 0, 0x186, 0x65B
+    say_93                 0, 0x186, 0x65B    ;= "We sure chose a difficult way to live our lives, didn't we? What the Selectors left with the one who defeated them... Was a favor that can't be returned and a debt that can't be repaid..."
     textbox_close_92
     textbox_open_90        0, 2, 0
-    say_93                 0, 0x187, 0x65C
+    say_93                 0, 0x187, 0x65C    ;= "If we didn't try and act so cool, we might have had it a little better. But, well... it is what it is... ...and it wasn't so bad."
     textbox_close_92
     op19                   3, 3
     sound_play_43          0x88
@@ -969,7 +969,7 @@ L2F5C:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x6DD
+    say_93                 9, 0x188, 0x6DD    ;= "Ahhh, Dos, Dos! You're getting it all wrong...! The setting over here should only go from 2488 to 2702. You should be connecting the leftover part to 402 instead. Then you need to replace values 3231 through 2502 at 501 next... ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xB, 3, 0
@@ -979,17 +979,17 @@ L2F5C:
     actor_set_pose_114     0xB, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x6DE
+    say_93                 0xB, 0x186, 0x6DE    ;= "Arghhh! I've had enough of this! Just be quiet already! I can't concentrate with all that blabbering coming from beside me!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6DF
+    say_93                 0xA, 0x185, 0x6DF    ;= "Isn't it your fault we ended up like this in the first place...?"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x6E0
+    say_93                 0xC, 0x187, 0x6E0    ;= "Right? Isn't that why I told you, 'Cut Kernel off from the Evolution System completely.' But no, you just HAD to go get a backup..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     op81                   0xB, 1, 0
@@ -998,14 +998,14 @@ L2F5C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x6E1
+    say_93                 0xB, 0x186, 0x6E1    ;= "I was preparing for a worst-case scenario! If we'd deleted the backup, we might have been done for!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_pose_114     9, 1, 4, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_frame_79     9, 0x28, -1, 0
-    say_93                 9, 0x188, 0x6E2
+    say_93                 9, 0x188, 0x6E2    ;= "What are you getting so worked up about? You must calm down. Firstly, what in the world did you three DO that could have damaged the Ancient Tree this badly? And you erased those Digimon and Tamers without permission, too. If you don't return them to normal, even I won't be able to cover for you. ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 2, 0
@@ -1019,13 +1019,13 @@ L2F5C:
     wait_frames_11         0x2D
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, 1, 0
-    say_93                 0xA, 0x185, 0x6E3
+    say_93                 0xA, 0x185, 0x6E3    ;= "That idiot... does he seriously not remember?? Who does he think caused this whole mess in the first place?! Hey Dos, just erase him already! Nothing's worth this!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x6E4
+    say_93                 0xB, 0x186, 0x6E4    ;= "I'm definitely in favor of erasing him."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     wait_frames_11         0xF
@@ -1037,7 +1037,7 @@ L2F5C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x6E5
+    say_93                 0xC, 0x187, 0x6E5    ;= "While I'm all for erasing him, too... Isn't he connected to the Ancient Tree's Evolution System? If we erase him, he'll just restart all over again..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     op81                   0xA, 1, 0
@@ -1048,12 +1048,12 @@ L2F5C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6E6
+    say_93                 0xA, 0x185, 0x6E6    ;= "Ugh, then there's nothing for it. Let's just get this over with. C'mon Dos, you're currently the greatest engineer in this world. You stopped that idiot's self-destruction, cancelled the defragmentation, and returned all of those Erasers to normal. There's no way you can't fix the Ancient Tree as well!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x6E7
+    say_93                 0xB, 0x186, 0x6E7    ;= "I don't know whether I can fix this, but, well... Since it's come to this, all I can do is give it a try."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_pose_114     0xB, 1, 1, 0
@@ -1061,12 +1061,12 @@ L2F5C:
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x6E8
+    say_93                 9, 0x188, 0x6E8    ;= "Ahhh, Dos, Dos! Enough with the idle chatter, just get back to work! We don't have much time, so you need to hurry it up. ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6E9
+    say_93                 0xA, 0x185, 0x6E9    ;= "You're the one who needs to quit the idle chatter, moron! If you don't, I'm gonna tie you to the Digiship and swing you from it!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   0xA, 3, 0
@@ -1077,7 +1077,7 @@ L2F5C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x23F, 0x6EA
+    say_93                 0xE, 0x23F, 0x6EA    ;= "But can we really resurrect our friends who've been erased...? I have a bad feeling about it, somehow..."
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     actor_place_77         0xD, -1, 0x6D, 0x1000, 0
@@ -1085,7 +1085,7 @@ L2F5C:
     actor_set_pose_114     0xD, 3, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x199, 0x6EB
+    say_93                 0xD, 0x199, 0x6EB    ;= "What's that, nume? Looks like a huge tunnel..."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_set_pose_114     0xC, 1, 7, 0
@@ -1149,7 +1149,7 @@ L2F5C:
     actor_set_pose_114     0xE, 3, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x23F, 0x6EC
+    say_93                 0xE, 0x23F, 0x6EC    ;= "Whoa! You actually did it! You resurrected our friend! I knew you could do it, Dos! You're a genius!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     op81                   0xE, 1, 0
@@ -1158,7 +1158,7 @@ L2F5C:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xE, 4, -1, 0
-    say_93                 0xE, 0x23F, 0x6ED
+    say_93                 0xE, 0x23F, 0x6ED    ;= ".....wait, it's just Numemon! Come on, can you quit fooling around?!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
     op81                   9, 2, 0
@@ -1178,7 +1178,7 @@ L2F5C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x6EE
+    say_93                 9, 0x188, 0x6EE    ;= "Ahhh, Dos! Dos! Just ignore that racket. You're a prodigy, after all! Give it your all! But kindly hurry up, and be thorough while you're at it! ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -1192,7 +1192,7 @@ L2F5C:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x6EF
+    say_93                 0xC, 0x187, 0x6EF    ;= "...Is there seriously nothing we can do about this guy...?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     wait_frames_11         0xF
@@ -1257,7 +1257,7 @@ L3FF4:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x6F0
+    say_93                 9, 0x188, 0x6F0    ;= "Ahhh, Dos! Dos! Hurry, Hurry! Make sure you do it speedily, thoroughly, precisely and reliably! ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xB, 3, 0
@@ -1266,7 +1266,7 @@ L3FF4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6F1
+    say_93                 0xA, 0x185, 0x6F1    ;= "Gah! Just shut up already! If you want him to make any progress then go get lost!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   0xC, 1, 0
@@ -1283,18 +1283,18 @@ L3FF4:
     actor_set_pose_114     0xC, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x6F2
+    say_93                 0xC, 0x187, 0x6F2    ;= "Heheh...♪ I just had a brilliant idea. A very simple way to shut Kernel up for a while..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     actor_set_pose_114     0xA, 1, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6F3
+    say_93                 0xA, 0x185, 0x6F3    ;= "And that'd be what, exactly? You gonna feed him to a Digimon?? That'd destroy the poor Digimon's stomach..."
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x6F4
+    say_93                 0xC, 0x187, 0x6F4    ;= "We'll open a Legend Tamer match at the Colosseum! Look, isn't the data for it in the Tamer Union Library there?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     op81                   0xA, 6, 0
@@ -1307,27 +1307,27 @@ L3FF4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6F5
+    say_93                 0xA, 0x185, 0x6F5    ;= "Hah, now I get it! Great work, Tres!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     0xA, 1, 1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6F6
+    say_93                 0xA, 0x185, 0x6F6    ;= "Dos! Access the Colosseum data right now! Open up the Legend Tamer Rank-Up Battle!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     0xB, 1, 5, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x6F7
+    say_93                 0xB, 0x186, 0x6F7    ;= "I'm a little busy over here! Do you seriously need to add more work?! What on earth is so important?! And right now?!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6F8
+    say_93                 0xA, 0x185, 0x6F8    ;= "Don't you get it? It'll keep this idiot quiet for a while!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     op81                   0xB, 0, 0
@@ -1336,13 +1336,13 @@ L3FF4:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x6F9
+    say_93                 0xB, 0x186, 0x6F9    ;= "Oh! Now that you mention it, you're absolutely right! Okay, I'll overwrite the Colosseum data right away then♪"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     actor_set_pose_114     0xB, 1, 1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6FA
+    say_93                 0xA, 0x185, 0x6FA    ;= "Great! We'll leave it to you, Dos!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1000, 0
@@ -1406,7 +1406,7 @@ L48E4:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x188, 0x6FB
+    say_93                 9, 0x188, 0x6FB    ;= "Looking good! You're the best, Dos! That's the spirit! Don't give up! You're almost there! You can do it! You can achieve anything if you just try! ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xB, 3, 0
@@ -1415,13 +1415,13 @@ L48E4:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x185, 0x6FC
+    say_93                 0xA, 0x185, 0x6FC    ;= "Whoa, Dos, easy there! Just keep it together a little more! If you don't hurry and open the Legend Tamer battle... Who's to say how long this idiot will keep blabbering on!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     actor_set_pose_114     0xB, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x186, 0x6FD
+    say_93                 0xB, 0x186, 0x6FD    ;= "I would have been done a long time ago, If it weren't for this fluttering idiot hanging around! ............................... Alright, it should be good to go! The Legend Tamer battle is now open for entries!"
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     wait_frames_11         0xF
@@ -1491,17 +1491,17 @@ L4E04:
     actor_set_pose_114     0xA, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x186, 0x6FE
+    say_93                 0xA, 0x186, 0x6FE    ;= "Without him around, we can finally make some progress♪ The evil Kernel was definitely cruel, but... Somehow the good Kernel is so much worse!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x185, 0x6FF
+    say_93                 9, 0x185, 0x6FF    ;= "Enough about him, Let's hurry and finish this off so we can escape somewhere! Maybe somewhere like... The Real World!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x187, 0x700
+    say_93                 0xB, 0x187, 0x700    ;= "....um, no thanks."
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1000, 0
@@ -1565,12 +1565,12 @@ L52E0:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x199, 0x701
+    say_93                 9, 0x199, 0x701    ;= "If you're looking for the Bandits, they've already left, nume. They left to chase down an unfulfilled dream or something. I have no idea where they went or what they're planning, nume, but... they left a message for you, ^P. Let's see here... 'We acknowledge you as a member of the Bandits from now on. You can't cancel that membership, by the way♪ See you, Champion. Thanks, and goodbye.'"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x23F, 0x702
+    say_93                 0xA, 0x23F, 0x702    ;= "They were pretty hopeless right up until the very end, weren't they?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     camera_look_at_74      8, 0, 0, 0x1000, 0
@@ -1611,7 +1611,7 @@ L56C0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L5740, 0, 0
     op175                  1

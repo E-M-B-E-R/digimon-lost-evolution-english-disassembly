@@ -209,7 +209,7 @@ OPS = {
 }
 
 # Operands that are message ids: op -> (pack, [operand indices]). Pack 3 pages
-# hold 200 strings each (msg_setup_pack3_slot6).
+# hold 200 strings each (msg_setup_pack3_slot6).  msg_setup reads two more messages when it has 9 operands.
 MSG_ARGS = {
     93: (3, (2,)),
     110: (3, (3, 4, 5, 6)),

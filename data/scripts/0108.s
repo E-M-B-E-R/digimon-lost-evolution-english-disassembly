@@ -55,7 +55,7 @@ L0158:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x739
+    say_93                 0, 0, 0x739    ;= "You used the 'Bulldoze' skill!"
     textbox_close_92
     actor_set_frame_79     0x12, 1, -1, 0
     sound_play_43          0x7C
@@ -77,7 +77,7 @@ L0158:
 L03AC:
     if_var_goto_21         L0414, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x738
+    say_93                 0, 0, 0x738    ;= "You do not have a Digimon with the skill 'Bulldoze' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -136,7 +136,7 @@ L04A8:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74B
+    say_93                 0, 0, 0x74B    ;= "You used the 'Dig' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L37D0
@@ -150,7 +150,7 @@ L04A8:
 L06B8:
     if_var_goto_21         L0720, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74A
+    say_93                 0, 0, 0x74A    ;= "You do not have a Digimon with the skill 'Dig' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -171,7 +171,7 @@ L0744:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L07C4, 0, 0
     op175                  1

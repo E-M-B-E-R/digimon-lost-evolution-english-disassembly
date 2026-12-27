@@ -49,7 +49,7 @@ L01D8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0x9B8
+    say_93                 0x12, 0x1BB, 0x9B8    ;= "W-what... What's this? Ugh! Not you again! I didn't do anything this time, so leave me alone, okay?! ...Come to think of it, you're a Tamer, aren't you? ...That's it! I've got a request for ya! If you help out, I'll stop playing pranks. I'm after a Purple Stone! W-what? What's that? I'm not plotting anything, okay?! You're a Tamer, aren't you? Hurry and go get that Stone!"
     textbox_close_92
     flag_set_45            0x68A
     actor_set_pose_114     0x12, 1, 3, 0
@@ -60,7 +60,7 @@ L0240:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0x9B9
+    say_93                 0x12, 0x1BB, 0x9B9    ;= "If you bring me that Stone, I'll quit playing pranks on everyone. The Stone should be somewhere in Palette Amazon! A more exact location...? As if I know! Go look yourself!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -70,14 +70,14 @@ L02A0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0x9BC
+    say_93                 0x12, 0x1BB, 0x9BC    ;= "So this is a Purple Stone...! With this, I can finally Digivolve! What? What's that? You didn't know about this, despite being a Tamer?? With this, I'll be able to Digivolve into the strongest Digimon ever! You didn't know that, either? What are you, stupid?? ...What? Evolution Tree? DigiPlate?? What? What's that?? You never told me about that! You tricked me! You're in for it, now!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, -1, 0x3F, -1
+    op101                  -1, -1, -1, 0x3F, -1    ;= "-" | "-" | "-" | "Dracumon" | "-"
     op103                  0x27
     op104                  7
     op102                  0x10
@@ -100,9 +100,9 @@ L03B8:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0x9BD
+    say_93                 0x12, 0x1BB, 0x9BD    ;= "If I could just... If I could just... Digivolve... Then I'd be able to crush you to dust like it was nothing! You idiot! I'm not gonna stop my pranks! Now get lost! Or I'll bite you! Chomp chomp!"
     textbox_close_92
-    give_item_121          0x326, -1
+    give_item_121          0x326, -1    ;= "Purple Stone"
     flag_set_45            0x68C
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -112,7 +112,7 @@ L0450:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1BB, 0x9BE
+    say_93                 0x12, 0x1BB, 0x9BE    ;= "I won't be tricked by you again! Just get lost, already!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -158,7 +158,7 @@ L0578:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L05F8, 0, 0
     op175                  1

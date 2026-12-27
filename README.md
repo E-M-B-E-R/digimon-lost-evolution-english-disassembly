@@ -45,6 +45,7 @@ cp /path/to/your.rom "Digimon Story - Lost Evolution Patched.nds"   # or: make R
 make setup     # venv with capstone + keystone
 make init      # once: extract the ROM, rebuild it untouched and check the SHA-1
 make           # build your hack: asm/ + src/ + data/ + text/  ->  build/asm_rom.nds (same as `make build`)
+make comments  # refresh the dialogue/name comments in data/scripts after editing text/ or data/
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
 ```
 Typical hacking loop: edit `text/*.tsv` (dialogue, names), `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or

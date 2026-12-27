@@ -59,7 +59,7 @@ L0240:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x894
+    say_93                 9, 0x195, 0x894    ;= "Hey... Patamon??"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         8, -1, 0x68, 0x1000, 0
@@ -73,7 +73,7 @@ L0240:
     actor_set_pose_114     9, 3, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x895
+    say_93                 9, 0x195, 0x895    ;= "Oh, Shuu! You opened the gate!♪ The DigiPort System is linked to the gates, So this DigiPort should be usable as well...!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -94,7 +94,7 @@ L0240:
     wait_frames_11         0x5A
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x896
+    say_93                 0xA, 0x1A4, 0x896    ;= "I knew it, it's no use... ...Oh! Shuu!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_place_77         0xA, -1, 0x66, 0x2000, 0
@@ -102,19 +102,19 @@ L0240:
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x897
+    say_93                 9, 0x195, 0x897    ;= "I told you, didn't I? That he'd definitely come for us!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x898
+    say_93                 0xA, 0x1A4, 0x898    ;= "Thank goodness! I'm saved!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     9, 3, 3, 0
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x899
+    say_93                 0xA, 0x1A4, 0x899    ;= "I knew we could rely on you, Shuu♪"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -124,22 +124,22 @@ L0240:
     actor_set_pose_114     9, 3, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x89A
+    say_93                 9, 0x195, 0x89A    ;= "Now that Shuu has opened up the Gate, It means that this DigiPort is now usable. So why aren't you going back to the DigiBase...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x89B
+    say_93                 0xA, 0x1A4, 0x89B    ;= "It's impossible."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x89C
+    say_93                 9, 0x195, 0x89C    ;= "What...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x89D
+    say_93                 0xA, 0x1A4, 0x89D    ;= "Well you see, when the Bandits captured us... They also stole the Black Box from the DigiShip!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   9, 1, 0
@@ -160,19 +160,19 @@ L0240:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x89E
+    say_93                 9, 0x195, 0x89E    ;= "I feel like I've heard of this 'Black Box' somewhere before... Isn't that a very important part of the DigiShip...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x89F
+    say_93                 0xA, 0x1A4, 0x89F    ;= "It's extremely important! Without the Black Box... The DigiShip is unable to leave this island!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     9, 3, 3, 0
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8A0
+    say_93                 9, 0x195, 0x8A0    ;= "Please, Shuu! Go and capture those Bandits, And take back our Black Box!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -181,7 +181,7 @@ L0240:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8A1
+    say_93                 0xA, 0x1A4, 0x8A1    ;= "It hasn't been long since we were locked in here, So they can't have gone too far! I'm counting on you, Shuu... Okay?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     8, 0x2B, -1, 0
@@ -255,7 +255,7 @@ L0CF4:
     actor_set_pose_114     9, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8A2
+    say_93                 9, 0x195, 0x8A2    ;= "Oh, Shuu! Welcome back! Did you find the Black Box??"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   0, 1, 0
@@ -264,12 +264,12 @@ L0CF4:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8A3
+    say_93                 9, 0x195, 0x8A3    ;= "T-that's fine! I'm sure you can handle it, Shuu! You just gotta Momentai!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8A4
+    say_93                 0xA, 0x1A4, 0x8A4    ;= "Good luck, Shuu!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     0, 1, 3, 0
@@ -320,18 +320,18 @@ L1078:
     actor_set_pose_114     9, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8A5
+    say_93                 9, 0x195, 0x8A5    ;= "Welcome back, Shuu! How'd it go? What's that...? You found Dos...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8A6
+    say_93                 0xA, 0x1A4, 0x8A6    ;= "Isn't Dos that skinny guy in the Bandits group? He's the most technologically inclined among the Bandits, So I'm certain he's the one who stole the Black Box!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     9, 3, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8A7
+    say_93                 9, 0x195, 0x8A7    ;= "But isn't it kinda strange...?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   0, 6, 0
@@ -341,39 +341,39 @@ L1078:
     actor_set_pose_114     9, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8A8
+    say_93                 9, 0x195, 0x8A8    ;= "Why would he be loitering around here instead of escaping...? And all on his own, at that..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8A9
+    say_93                 0xA, 0x1A4, 0x8A9    ;= "It's most likely Uno and Tres are nearby, too..."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     9, 3, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8AA
+    say_93                 9, 0x195, 0x8AA    ;= "If that's the case, then their intentions are pretty clear. They probably intend to steal something else from us, too."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8AB
+    say_93                 0xA, 0x1A4, 0x8AB    ;= "W-what should we do?? We can't run from here right now!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8AC
+    say_93                 9, 0x195, 0x8AC    ;= "Don't worry about it, just Momentaiii!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_pose_114     9, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8AD
+    say_93                 9, 0x195, 0x8AD    ;= "Those Bandits aren't a problem, so long as Shuu is around! After all, Shuu is the best Tamer there is!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8AE
+    say_93                 0xA, 0x1A4, 0x8AE    ;= "Y-y-you're right! I'm sure! Shuu will be totally fine...! There's not a single Tamer that can stand up to Shuu!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     0, 0x31, 3, 0
@@ -382,12 +382,12 @@ L1078:
     actor_set_pose_114     0, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8AF
+    say_93                 9, 0x195, 0x8AF    ;= "I believe the one with the Black Box is most likely their leader, Uno. If you follow Dos, I'm sure you'll be able to find Uno, too."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8B0
+    say_93                 0xA, 0x1A4, 0x8B0    ;= "Good luck, Shuu!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_frame_79     0, 0x2B, -1, 0
@@ -437,12 +437,12 @@ L175C:
     actor_set_pose_114     9, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x195, 0x8B1
+    say_93                 9, 0x195, 0x8B1    ;= "Welcome back, Shuu! Did you find those Bandits?! What...? You haven't yet...? But I'm sure you should find Uno if you just follow after Dos..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x1A4, 0x8B2
+    say_93                 0xA, 0x1A4, 0x8B2    ;= "Please, Shuu! You've gotta go find them! Find them and get our Black Box back!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     0, 1, 3, 0
@@ -481,7 +481,7 @@ L1AAC:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1B2C, 0, 0
     op175                  1

@@ -44,14 +44,14 @@ L01E8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1F0, 0xA60
+    say_93                 0x12, 0x1F0, 0xA60    ;= "What do you want? This ice...? I was also looking for this piece of ice, earlier, but... It's simply too big... Hey, how about we split it? Hmm... It's pretty hard, but if I train a little, I can break it! Have a quick match with me!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x4F, -1, 0x50
+    op101                  -1, -1, 0x4F, -1, 0x50    ;= "-" | "-" | "Zudomon" | "-" | "Frigimon"
     op103                  0x26
     op104                  0xA
     op102                  0x10
@@ -74,18 +74,18 @@ L0300:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1F0, 0xA61
+    say_93                 0x12, 0x1F0, 0xA61    ;= "Look! The ice broke! It split right in half! Alright, I'll take this half, and you can have the other half."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x33A, 1
-    say_93                 0, 0, 0xA62
+    give_item_121          0x33A, 1    ;= "Giant Iceberg"
+    say_93                 0, 0, 0xA62    ;= "Obtained a Key Item! Giant Ice"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1F0, 0xA63
+    say_93                 0x12, 0x1F0, 0xA63    ;= "Training is the best way you can manage to break tough things! That's a good lesson to remember!"
     textbox_close_92
     flag_set_45            0x716
     actor_set_pose_114     0x12, 1, 7, 0
@@ -96,7 +96,7 @@ L0408:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1F0, 0xA64
+    say_93                 0x12, 0x1F0, 0xA64    ;= "With this ice, I can keep my noodles cold!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -133,7 +133,7 @@ L0488:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x745
+    say_93                 0, 0, 0x745    ;= "You used the 'Ice Melt' skill!"
     textbox_close_92
     actor_set_frame_79     0x13, 1, -1, 0
     sound_play_43          0x7E
@@ -155,7 +155,7 @@ L0488:
 L06DC:
     if_var_goto_21         L0744, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0
-    say_93                 0, 0, 0x744
+    say_93                 0, 0, 0x744    ;= "You do not have a Digimon with the skill 'Ice Melt' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -220,7 +220,7 @@ L08B4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0934, 0, 0
     op175                  1

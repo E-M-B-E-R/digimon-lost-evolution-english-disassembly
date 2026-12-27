@@ -52,7 +52,7 @@ L028C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1D7, 0x9A3
+    say_93                 0x12, 0x1D7, 0x9A3    ;= "Each Digimon in this area currently holds a Courage Piece. Please go and gather up three of the Pieces, ^P...! I'll also do my best to get a piece! I'll fight with all my might! Once we've gathered the pieces, let's meet back up at the DigiBase. It's a promise! Let's both give it our all!"
     textbox_close_92
     flag_set_45            0x680
     actor_set_pose_114     0x12, 1, 3, 0
@@ -63,7 +63,7 @@ L02F4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1D7, 0x9A4
+    say_93                 0x12, 0x1D7, 0x9A4    ;= "The Digimon carrying pieces are somewhere in Shadow Hell. Please collect three pieces for me, ^P."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -85,14 +85,14 @@ L03B0:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1F9, 0xAAD
+    say_93                 0x13, 0x1F9, 0xAAD    ;= "In a fight, there's a winner, and there's a loser. That's why it's so interesting! Fight with me!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x5B, -1, 0x5C, -1
+    op101                  -1, 0x5B, -1, 0x5C, -1    ;= "-" | "Sakuyamon" | "-" | "Lunamon" | "-"
     op103                  0x26
     op104                  0xD
     op102                  0x10
@@ -115,7 +115,7 @@ L04C8:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1F9, 0xAAE
+    say_93                 0x13, 0x1F9, 0xAAE    ;= "You have won. You have gained strength by your own hand, alone."
     textbox_close_92
     flag_set_45            0x755
     actor_set_pose_114     0x13, 1, 5, 0
@@ -126,7 +126,7 @@ L0554:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x13, 0x1F9, 0xAAF
+    say_93                 0x13, 0x1F9, 0xAAF    ;= "You are strong. But AncientSphinxmon is strong, too."
     textbox_close_92
     actor_set_pose_114     0x13, 1, 5, 0
     op57
@@ -148,8 +148,8 @@ L05E8:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x384, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x384, 1    ;= "Shadow Hell Key"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -187,7 +187,7 @@ L06AC:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x739
+    say_93                 0, 0, 0x739    ;= "You used the 'Bulldoze' skill!"
     textbox_close_92
     actor_set_frame_79     0x14, 1, -1, 0
     sound_play_43          0x7C
@@ -209,7 +209,7 @@ L06AC:
 L0900:
     if_var_goto_21         L0968, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x738
+    say_93                 0, 0, 0x738    ;= "You do not have a Digimon with the skill 'Bulldoze' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -282,7 +282,7 @@ L0A54:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74B
+    say_93                 0, 0, 0x74B    ;= "You used the 'Dig' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L3D7C
@@ -296,7 +296,7 @@ L0A54:
 L0C64:
     if_var_goto_21         L0CCC, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74A
+    say_93                 0, 0, 0x74A    ;= "You do not have a Digimon with the skill 'Dig' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -317,7 +317,7 @@ L0CF0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0D70, 0, 0
     op175                  1

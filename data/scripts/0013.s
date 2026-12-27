@@ -61,7 +61,7 @@ L0134:
     wait_frames_11         0xF
     actor_set_pose_114     0x12, 3, 3, 0
     textbox_open_90        0, 0, 0
-    say_93                 0x12, 0x1A4, 0x2DB
+    say_93                 0x12, 0x1A4, 0x2DB    ;= "Thanks for all your hard work, ^P!"
     textbox_close_92
     op81                   8, 4, 0
     sound_play_43          0x6A
@@ -79,7 +79,7 @@ L0134:
     actor_set_pose_114     0x12, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1A4, 0x2DC
+    say_93                 0x12, 0x1A4, 0x2DC    ;= "Now we can finally use this DigiPort!♪"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_pose_114     8, 1, 5, 0
@@ -91,14 +91,14 @@ L0134:
     camera_set_72          0x40, 0x58, 0xB33, 0
     wait_camera_73         0
     textbox_open_90        0, 0, 0
-    say_93                 0x12, 0x1A4, 0x2DD
+    say_93                 0x12, 0x1A4, 0x2DD    ;= "Thanks to you, we were able to retrieve the DigiShip, ^P! The repair and maintenance are progressing well!"
     textbox_close_92
     camera_look_at_74      8, 0, 0, 0x2000, 0
     wait_camera_73         0
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1A4, 0x2DE
+    say_93                 0x12, 0x1A4, 0x2DE    ;= "You've already opened that DigiPort for us, haven't you? If you continue to open up more and more DigiPorts... You'll be able to travel to each location much easier! I'm so excited!♪ With you around, it feels like everything will work out!♪"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -107,7 +107,7 @@ L0134:
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1A4, 0x2DF
+    say_93                 0x12, 0x1A4, 0x2DF    ;= "Everyone's counting on you, so good luck!"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -247,7 +247,7 @@ L0B3C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xBEC
+    say_93                 0x12, 0x1A4, 0xBEC    ;= "The DigiShip can't travel very far right now. You can't reach South Bridge using it just yet."
     textbox_close_92
     flag_set_45            0xABC
     actor_set_pose_114     0x12, 1, 7, 0
@@ -258,7 +258,7 @@ L0BA4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xBED
+    say_93                 0x12, 0x1A4, 0xBED    ;= "Did you hear the details about the DigiShip? If you know a specific address between two DigiPorts... You can dock the DigiShip at that address. However you can't dock at ports you don't know the location of, nor ports that are still unlocked. Be sure to unlock many ports!"
     textbox_close_92
     flag_clear_46          0xABC
     actor_set_pose_114     0x12, 1, 7, 0
@@ -269,7 +269,7 @@ L0C0C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC00
+    say_93                 0x12, 0x1A4, 0xC00    ;= "Have you found Hiroyuki, yet? No? If you go to South Bridge, you might figure something out. Go ask Armadillomon over at Login Mountain for directions."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -279,7 +279,7 @@ L0C6C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC01
+    say_93                 0x12, 0x1A4, 0xC01    ;= "Welcome back, ^P♪ Seems you've managed to make it to South Bridge, huh? ......... Wait, where's Asuka?"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -289,7 +289,7 @@ L0CCC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC02
+    say_93                 0x12, 0x1A4, 0xC02    ;= "You found Hiroyuki? Wow, great job!♪ I knew you could do it!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -299,7 +299,7 @@ L0D2C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC03
+    say_93                 0x12, 0x1A4, 0xC03    ;= "Your next destination is Graphics Board Continent, huh? I'll be sure to keep the DigiShip in top condition for you!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -309,7 +309,7 @@ L0D8C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC6F
+    say_93                 0x12, 0x1A4, 0xC6F    ;= "The DigiShip is now in tip-top shape! Ready to tackle any trouble Graphics Board throws at you!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -319,7 +319,7 @@ L0DEC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC70
+    say_93                 0x12, 0x1A4, 0xC70    ;= "The DigiShip is in perfect shape! You can leave any time!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -329,7 +329,7 @@ L0E4C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC71
+    say_93                 0x12, 0x1A4, 0xC71    ;= "The DigiShip is in perfect shape! You can leave any time!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -339,7 +339,7 @@ L0EAC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC72
+    say_93                 0x12, 0x1A4, 0xC72    ;= "The DigiShip is in perfect shape! You can leave any time!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -349,7 +349,7 @@ L0F0C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC73
+    say_93                 0x12, 0x1A4, 0xC73    ;= "The DigiShip is in perfect shape! You can leave any time!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -359,7 +359,7 @@ L0F6C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC74
+    say_93                 0x12, 0x1A4, 0xC74    ;= "The DigiShip is in perfect shape! Good luck, ^P!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -369,7 +369,7 @@ L0FCC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC75
+    say_93                 0x12, 0x1A4, 0xC75    ;= "The DigiShip is in perfect shape! Good luck, ^P!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -379,7 +379,7 @@ L102C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC76
+    say_93                 0x12, 0x1A4, 0xC76    ;= "The DigiShip is in perfect shape! Good luck, ^P!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -389,7 +389,7 @@ L108C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC77
+    say_93                 0x12, 0x1A4, 0xC77    ;= "The DigiShip is in perfect shape! Good luck, ^P!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -399,7 +399,7 @@ L10EC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xC78
+    say_93                 0x12, 0x1A4, 0xC78    ;= "While the DigiShip is in perfect shape... Please be careful out there, ^P!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -409,7 +409,7 @@ L114C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xE75
+    say_93                 0x12, 0x1A4, 0xE75    ;= "It's true that the DigiShip can go anywhere, but... I never expected it could also fly to Archive Island!"
     textbox_close_92
     flag_set_45            0xB0B
     actor_set_pose_114     0x12, 1, 7, 0
@@ -420,7 +420,7 @@ L11B4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xE76
+    say_93                 0x12, 0x1A4, 0xE76    ;= "You're off to Risk Port on Archive Island this time, right? The DigiShip is in perfect shape! You can leave anytime!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -430,7 +430,7 @@ L1214:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xE77
+    say_93                 0x12, 0x1A4, 0xE77    ;= "Everyone's been cheering you on while watching on the monitor. 'Good luck, ^P!' Of course, I have been too."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -440,7 +440,7 @@ L1274:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1A4, 0xE78
+    say_93                 0x12, 0x1A4, 0xE78    ;= "The DigiShip is in perfect shape! Good luck out there, ^P! We all believe in you!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 7, 0
     op57
@@ -468,7 +468,7 @@ L1324:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L13A4, 0, 0
     op175                  1

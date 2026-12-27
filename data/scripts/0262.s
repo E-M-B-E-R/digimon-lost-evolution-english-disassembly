@@ -190,7 +190,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0xF, 0x4000
+    op159                  1, 8, 0xF, 0x4000    ;= "Oh, this is a Pyramid, isn't it? This is perfect! I think I'll take a rest inside!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x18, -12, 0x1000, 1
@@ -220,11 +220,11 @@ L0E18:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x10, 0x4000
+    op159                  1, 8, 0x10, 0x4000    ;= "Hmmm, this strange power feels oddly refreshing... My Max MP went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x92, 0
+    op159                  1, 0, 0x92, 0    ;= "Max MP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0F60:
@@ -241,11 +241,11 @@ L0F60:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x10, 0x4000
+    op159                  1, 8, 0x10, 0x4000    ;= "Hmmm, this strange power feels oddly refreshing... My Max MP went up a lot!"
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x92, 0
+    op159                  1, 0, 0x92, 0    ;= "Max MP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L10A0:
@@ -261,7 +261,7 @@ L10A0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x11, 0x4000
+    op159                  1, 8, 0x11, 0x4000    ;= "I'm completely lost! It's pointless... I can't go on..."
     op91                   0
 L1184:
     wait_frames_11         0x5A

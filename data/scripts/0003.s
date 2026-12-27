@@ -59,8 +59,8 @@ L0210:
 L0234:
     op154                  0
     op155                  0
-    scan_rate_set_142      0x81, 0x64
-    give_digimon_143       0x81, 1
+    scan_rate_set_142      0x81, 0x64    ;= "Leomon"
+    give_digimon_143       0x81, 1    ;= "Leomon"
     op144                  1
     op156
     op57
@@ -87,7 +87,7 @@ L02D8:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0358, 0, 0
     op175                  1

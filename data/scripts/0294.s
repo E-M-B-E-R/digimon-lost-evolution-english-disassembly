@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6C, 0x4000
+    op159                  1, 8, 0x6C, 0x4000    ;= "This is a Holy Bell, right? I think I'll try ringing it!"
     op91                   0
     wait_frames_11         0x1E
     actor_move_rel_76      8, 1, 0x14, -10, 0x1000, 1
@@ -221,7 +221,7 @@ L0E64:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6D, 0x4000
+    op159                  1, 8, 0x6D, 0x4000    ;= "Wow, how beautiful! What a wonderful sound! My EXP went up!"
     op91                   0
 L0F2C:
     flag_goto_47           L0FEC, 0x7B, 1
@@ -234,7 +234,7 @@ L0F2C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6D, 0x4000
+    op159                  1, 8, 0x6D, 0x4000    ;= "Wow, how beautiful! What a wonderful sound! My EXP went up!"
     op91                   0
 L0FEC:
     flag_goto_47           L1068, 0x7C, 1
@@ -244,7 +244,7 @@ L0FEC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x6E, 0x4000
+    op159                  1, 8, 0x6E, 0x4000    ;= "Hrmmm, I can't get any sound out of it... Is it broken?"
     op91                   0
 L1068:
     wait_frames_11         0x5A

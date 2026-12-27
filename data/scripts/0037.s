@@ -117,13 +117,13 @@ L0474:
     actor_set_pose_114     0xA, 3, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x24F
+    say_93                 9, 0x182, 0x24F    ;= "H-hey, wait, DemiDevimon!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B1, 0x250
+    say_93                 9, 0x1B1, 0x250    ;= "Hmph! Just try and catch me, you slowpokes!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 2, 0
@@ -136,12 +136,12 @@ L0474:
     wait_actor_idle_78     9, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x251
+    say_93                 9, 0x182, 0x251    ;= "Grrr... you're really starting to get on my nerves, you know... I won't let you get away so easily!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B1, 0x252
+    say_93                 9, 0x1B1, 0x252    ;= "Shut it! Like I care! Now, get lost! Go away! Scram! Just beat it, you liars! Pathetic cowards! Short-stacks! Brats!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     spawn_slot_22          0, L2974
@@ -157,7 +157,7 @@ L0474:
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x253
+    say_93                 9, 0x182, 0x253    ;= "Grrrr...! Those are such pathetically bad insults, and yet... When it's him saying it, it really does tick me off!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -171,11 +171,11 @@ L0474:
     wait_actor_idle_78     9, 0
     actor_set_pose_114     9, 1, 3, 0
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x195, 0x254
+    say_93                 0, 0x195, 0x254    ;= "How'd it go? Are you alright, Asuka?"
     textbox_close_92
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x255
+    say_93                 9, 0x182, 0x255    ;= "I'm not alright, not at all! His hatred for Tamers is insane, and he just keeps picking fights, despite the fact that his issues have nothing to do with us! He's just taking all his anger out on us!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 2, 0
@@ -184,22 +184,22 @@ L0474:
     op82                   8, 0
     op82                   9, 0
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x195, 0x256
+    say_93                 0, 0x195, 0x256    ;= "Hmmm... Hey, Asuka...? Maybe he's just desperate to be able to Digivolve again...?"
     textbox_close_92
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x257
+    say_93                 9, 0x182, 0x257    ;= "Give me a break! If that's the kind of attitude he's going to take with someone trying to help, then I'll just have to beat some common sense into him!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
-    say_93                 0, 0x195, 0x258
+    say_93                 0, 0x195, 0x258    ;= "N-now now, let's just settle down... alright? Just do your best."
     textbox_close_92
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0x1E
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x259
+    say_93                 9, 0x182, 0x259    ;= "Jeez..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x64, 0x1000, 0
@@ -261,13 +261,13 @@ L0C94:
     actor_set_pose_114     0xA, 3, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x25A
+    say_93                 9, 0x182, 0x25A    ;= "Hey little Demi! Just wait a moment, please?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B1, 0x25B
+    say_93                 9, 0x1B1, 0x25B    ;= "Stop following me, you stupid Tamers! Just you wait! Once I Digivolve... Once I Digivolve, you're in for a world of hurt!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 2, 0
@@ -291,7 +291,7 @@ L0C94:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x25C
+    say_93                 9, 0x182, 0x25C    ;= "Enough already! Just what's up with that guy?! I'm at my wit's end, here!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -300,7 +300,7 @@ L0C94:
     op82                   8, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x25D
+    say_93                 9, 0x182, 0x25D    ;= "But that little Demi... Does he really plan on fighting us once he manages to Digivolve...?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x67, 0x1000, 0
@@ -361,7 +361,7 @@ L1268:
     op82                   9, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x265
+    say_93                 9, 0x182, 0x265    ;= "Whoa... Is that him? He turned into something quite impressive looking, but..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         0xA, -1, 0x65, 0x1000, 0
@@ -369,22 +369,22 @@ L1268:
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x266
+    say_93                 9, 0x1B2, 0x266    ;= "You guys again! Why do you keep following me?!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x267
+    say_93                 9, 0x182, 0x267    ;= "Hey, you're the same DemiDevimon from before, right?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x268
+    say_93                 9, 0x1B2, 0x268    ;= "So what if I am?! No matter how many times you try, you're not gonna change my mind!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x269
+    say_93                 9, 0x182, 0x269    ;= "Forget about changing your mind! Look, if we win this fight... we win the Black Box, alright, Ex-Demi!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 3, 0
@@ -392,24 +392,24 @@ L1268:
     op82                   0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x26A
+    say_93                 9, 0x1B2, 0x26A    ;= "Stop calling me Demi! There's no doubt I'll win, but what's in it for me...?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x26B
+    say_93                 9, 0x182, 0x26B    ;= "If we lose, you can do whatever you want to us. Boil us, burn us, steam us, fry us, do whatever you want!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x26C
+    say_93                 9, 0x1B2, 0x26C    ;= "I'll make sure you remember that!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     actor_set_pose_114     9, 1, 1, 0
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x26D
+    say_93                 9, 0x182, 0x26D    ;= "^P... I believe in you, alright?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -422,7 +422,7 @@ L1268:
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x13, -1, -1
+    op101                  -1, -1, 0x13, -1, -1    ;= "-" | "-" | "Devimon" | "-" | "-"
     op103                  0x26
     op104                  1
     op102                  0x10
@@ -446,7 +446,7 @@ L18E0:
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x26E
+    say_93                 9, 0x182, 0x26E    ;= "We did it! Great job, ^P! To be honest, I was a little nervous...!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x31, 3, 0
@@ -460,7 +460,7 @@ L18E0:
     op82                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x26F
+    say_93                 9, 0x182, 0x26F    ;= "Now then, as promised, hand over the Black Box!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 3, 0
@@ -468,7 +468,7 @@ L18E0:
     op82                   0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x270
+    say_93                 9, 0x1B2, 0x270    ;= "...Hmph! If you want it so much, then here, just take it!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     wait_frames_11         0xF
@@ -481,8 +481,8 @@ L18E0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x361, 1
-    say_93                 0, 0, 0x271
+    give_item_121          0x361, 1    ;= "Black Box"
+    say_93                 0, 0, 0x271    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -491,7 +491,7 @@ L18E0:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x272
+    say_93                 9, 0x182, 0x272    ;= "Hey, little Demi? Do you still want to find your Tamer, after all this time?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 4, 0
@@ -499,12 +499,12 @@ L18E0:
     op82                   0xA, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x273
+    say_93                 9, 0x1B2, 0x273    ;= "Still? I never said I wanted to find him! I don't want to! And I never wanted to! I don't want anything to do with him! Now leave me alone!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x274
+    say_93                 9, 0x182, 0x274    ;= "I see... Then let me tell you something. Your... I mean, Devimon's DigiPlate, you see... It's been missing from the Tree for a very long time. But we found it, and we put it back in the Tree where it belongs. We found it in the DigiPort, which had been locked for a long time."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 6, 0
@@ -512,17 +512,17 @@ L18E0:
     op82                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x275
+    say_93                 9, 0x182, 0x275    ;= "You know, it must have been your partner who left it there. Because then, even if the tree was destroyed... you'd remain safe."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x276
+    say_93                 9, 0x1B2, 0x276    ;= "I find that hard to believe... Besides, after that, he just used that DigiPort to escape, didn't he?"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x277
+    say_93                 9, 0x182, 0x277    ;= "You're the one who ran! You have no idea what's going on! It's your fault for not doing anything about it! If you had just investigated their disappearance, you'd know! You'd know it wasn't just your partner who disappeared, that every Tamer in the Digital World has vanished. They're probably being held somewhere, unable to escape!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 0, 0
@@ -530,7 +530,7 @@ L18E0:
     op82                   0xA, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x278
+    say_93                 9, 0x182, 0x278    ;= "We're going to South Bridge in order to find our friends. Unlike you, we won't quit until we find them. But that's why we'll search for your partner, as well, for you. If you happen to have any clues, you'd better let us know now."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xA, 1, 0
@@ -539,29 +539,29 @@ L18E0:
     wait_frames_11         0x3C
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x279
+    say_93                 9, 0x1B2, 0x279    ;= "...Annoying."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x27A
+    say_93                 9, 0x182, 0x27A    ;= "What?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x27B
+    say_93                 9, 0x1B2, 0x27B    ;= "...If you find an annoying Tamer, that's probably Bibir. With his annoying laugh, his irritating way of speaking. His terrible comedic sense, and his tendency to burst into laughter. He's an obscene idiot with a bad mouth and personality, and yet... ... ... ... ... ... ... ... ... ... ... ... ... ...And yet, we're partners. For better or for worse."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     wait_frames_11         0x3C
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x27C
+    say_93                 9, 0x182, 0x27C    ;= "...Got it! Just leave it to us! It'll be alright, we'll find him for sure! See you later!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0x3C
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x27D
+    say_93                 9, 0x1B2, 0x27D    ;= "...Wait."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     wait_frames_11         0xF
@@ -574,8 +574,8 @@ L18E0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x396, 1
-    say_93                 0, 0, 0x27E
+    give_item_121          0x396, 1    ;= "Login Mountain Card"
+    say_93                 0, 0, 0x27E    ;= "Obtained a Key Item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -584,7 +584,7 @@ L18E0:
     actor_set_pose_114     8, 3, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B2, 0x27F
+    say_93                 9, 0x1B2, 0x27F    ;= "The area ahead is locked, so Tamers can't enter. ...but it's not like I need the key anymore."
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     spawn_slot_22          0, L29AC
@@ -594,14 +594,14 @@ L18E0:
     sound_wait_44          0x65
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x280
+    say_93                 9, 0x182, 0x280    ;= "T-thank you, Devimon!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 5, 0
     actor_set_pose_114     9, 1, 1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x281
+    say_93                 9, 0x182, 0x281    ;= "Let's go, ^P! Let's get going and return this Black Box to the DigiBase!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -676,13 +676,13 @@ L2338:
     actor_set_pose_114     0xA, 3, 1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x25E
+    say_93                 9, 0x182, 0x25E    ;= "Enough of this, you stupid little Demi! Just stop and listen to us for a second, okay?!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     0xA, 3, 3, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 9, 0x1B1, 0x25F
+    say_93                 9, 0x1B1, 0x25F    ;= "Who'd ever listen to anything you dumb Tamers have to say, huh?! There's no way I'll be caught by the likes of you! Just you wait 'til I can finally Digivolve... Then you'll be in for it!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     op81                   8, 2, 0
@@ -706,7 +706,7 @@ L2338:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x260
+    say_93                 9, 0x182, 0x260    ;= "He's running away again? I just cannot believe this guy! Argh!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
@@ -715,7 +715,7 @@ L2338:
     op82                   8, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x261
+    say_93                 9, 0x182, 0x261    ;= "Saying he's gonna Digivolve, but... who does he think is helping him?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_place_77         9, -1, 0x67, 0x1000, 0
@@ -787,7 +787,7 @@ L2A34:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x262
+    say_93                 9, 0x182, 0x262    ;= "...I just had a thought that's making me really uneasy..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   8, 6, 0
@@ -795,7 +795,7 @@ L2A34:
     op82                   8, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x263
+    say_93                 9, 0x182, 0x263    ;= "Now that we've put the Plate back into the Evolution tree... Doesn't that mean little Demi really is able to Digivolve, now? While it's great he'll finally be able to Digivolve like he wants... I'm worried about what kind of Digimon he might become..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   9, 1, 0
@@ -803,7 +803,7 @@ L2A34:
     op82                   9, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x264
+    say_93                 9, 0x182, 0x264    ;= "Well I guess there's no point worrying about it. Let's go see..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -853,7 +853,7 @@ L2E54:
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x739
+    say_93                 0, 0, 0x739    ;= "You used the 'Bulldoze' skill!"
     textbox_close_92
     actor_set_frame_79     0x14, 1, -1, 0
     sound_play_43          0x7C
@@ -875,7 +875,7 @@ L2E54:
 L30A8:
     if_var_goto_21         L3110, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x738
+    say_93                 0, 0, 0x738    ;= "You do not have a Digimon with the skill 'Bulldoze' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x2BE, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -931,7 +931,7 @@ L3204:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L34DC, 0x396, 1
+    op141                  L34DC, 0x396, 1    ;= "Login Mountain Card"
     flag_set_45            0x9D8
     actor_set_frame_79     0x13, 2, -1, 0
     sound_play_43          0x6C
@@ -953,7 +953,7 @@ L3204:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x76B
+    say_93                 0, 0, 0x76B    ;= "The Switch Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -970,7 +970,7 @@ L3204:
 L34DC:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x76A
+    say_93                 0, 0, 0x76A    ;= "You do not have the card to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -1015,7 +1015,7 @@ L3620:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L36A0, 0, 0
     op175                  1

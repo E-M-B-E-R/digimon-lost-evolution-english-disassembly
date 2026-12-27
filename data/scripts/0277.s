@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3C, 0x4000
+    op159                  1, 8, 0x3C, 0x4000    ;= "Oh, aren't these Fireworks? Looks fun! I should try setting some off!"
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 8, 0x800, 1
@@ -236,7 +236,7 @@ L0E90:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3D, 0x4000
+    op159                  1, 8, 0x3D, 0x4000    ;= "Success! They went off! They're so pretty! My EXP went up a lot!"
     op91                   0
     wait_frames_11         0x3C
 L1054:
@@ -263,7 +263,7 @@ L1054:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3D, 0x4000
+    op159                  1, 8, 0x3D, 0x4000    ;= "Success! They went off! They're so pretty! My EXP went up a lot!"
     op91                   0
     wait_frames_11         0x3C
 L1210:
@@ -276,7 +276,7 @@ L1210:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x3E, 0x4000
+    op159                  1, 8, 0x3E, 0x4000    ;= "Hm? They didn't go off? Guess they were duds..."
     op91                   0
 L12AC:
     wait_frames_11         0x5A

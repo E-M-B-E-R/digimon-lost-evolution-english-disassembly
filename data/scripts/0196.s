@@ -44,7 +44,7 @@ L01E0:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BA, 0xAC3
+    say_93                 0x12, 0x1BA, 0xAC3    ;= "I saw Dracmon earlier. He said he'd get a DigiPlate from GranDracmon, but... I doubt that GranDracmon will give him one so easily. Because despite being super strong, he's not very nice. I hope Dracmon doesn't get shoved around too much..."
     textbox_close_92
     flag_set_45            0x766
     actor_set_pose_114     0x12, 1, 5, 0
@@ -55,7 +55,7 @@ L0248:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1BA, 0xAC4
+    say_93                 0x12, 0x1BA, 0xAC4    ;= "Dracmon said he was meeting someone at Graphics Board Central."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -156,7 +156,7 @@ L055C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L05DC, 0, 0
     op175                  1

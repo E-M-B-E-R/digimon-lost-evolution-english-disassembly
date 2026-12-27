@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x24, 0x4000
+    op159                  1, 8, 0x24, 0x4000    ;= "This is Side Stepping training, huh? I'll give it a try!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x10, -8, 0x1000, 1
@@ -295,11 +295,11 @@ L10A0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x25, 0x4000
+    op159                  1, 8, 0x25, 0x4000    ;= "Something like this is easy for me! My Speed went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x95, 0
+    op159                  1, 0, 0x95, 0    ;= "Speed went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L13EC:
@@ -351,11 +351,11 @@ L13EC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x25, 0x4000
+    op159                  1, 8, 0x25, 0x4000    ;= "Something like this is easy for me! My Speed went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x95, 0
+    op159                  1, 0, 0x95, 0    ;= "Speed went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L1730:
@@ -382,7 +382,7 @@ L1730:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x26, 0x4000
+    op159                  1, 8, 0x26, 0x4000    ;= "Haaah... haaah... I'm so tired... No more, please...!"
     op91                   0
 L18AC:
     wait_frames_11         0x5A

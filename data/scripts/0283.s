@@ -192,7 +192,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4E, 0x4000
+    op159                  1, 8, 0x4E, 0x4000    ;= "Oh, there's a Large Waterfall here. Alright, I'm going to try training under it!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x1E, -18, 0xCCD, 1
@@ -222,7 +222,7 @@ L0E6C:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4F, 0x4000
+    op159                  1, 8, 0x4F, 0x4000    ;= "Yay! My EXP went up a lot!"
     op91                   0
 L0F14:
     flag_goto_47           L0FB4, 0x7B, 1
@@ -235,7 +235,7 @@ L0F14:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x4F, 0x4000
+    op159                  1, 8, 0x4F, 0x4000    ;= "Yay! My EXP went up a lot!"
     op91                   0
 L0FB4:
     flag_goto_47           L1058, 0x7C, 1
@@ -247,7 +247,7 @@ L0FB4:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x50, 0x4000
+    op159                  1, 8, 0x50, 0x4000    ;= "Yikes! It's so cold! That's enough training for me!"
     op91                   0
 L1058:
     wait_frames_11         0x5A

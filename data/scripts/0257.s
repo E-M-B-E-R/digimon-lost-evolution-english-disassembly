@@ -193,7 +193,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0, 0x4000
+    op159                  1, 8, 0, 0x4000    ;= "Hmm? This is a Scale, right? Okay! I'll give it a try!"
     op91                   0
     wait_frames_11         0x3C
     actor_move_rel_76      8, -1, 0x15, -13, 0x1000, 1
@@ -225,11 +225,11 @@ L0E90:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 1, 0x4000
+    op159                  1, 8, 1, 0x4000    ;= "That went well! My Max HP went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x91, 0
+    op159                  1, 0, 0x91, 0    ;= "Max HP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L0FB0:
@@ -246,11 +246,11 @@ L0FB0:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 1, 0x4000
+    op159                  1, 8, 1, 0x4000    ;= "That went well! My Max HP went up a little."
     op91                   0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x91, 0
+    op159                  1, 0, 0x91, 0    ;= "Max HP went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
 L10C8:
@@ -267,7 +267,7 @@ L10C8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 2, 0x4000
+    op159                  1, 8, 2, 0x4000    ;= "I gained weight?! No way! I'm so shocked!!"
     op91                   0
 L11A0:
     wait_frames_11         0x5A

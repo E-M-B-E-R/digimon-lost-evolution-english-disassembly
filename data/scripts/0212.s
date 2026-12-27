@@ -60,7 +60,7 @@ L038C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EC, 0xA2D
+    say_93                 0x12, 0x1EC, 0xA2D    ;= "Bounce bounce... What is it? Andromon is worried? Really?? Then I'll go home, once Gigimon apologizes to me. I'll wait for that apology inside. See you later!"
     textbox_close_92
     flag_set_45            0x6F9
     actor_set_pose_114     0x12, 1, 3, 0
@@ -71,7 +71,7 @@ L03F4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1EC, 0xA2E
+    say_93                 0x12, 0x1EC, 0xA2E    ;= "Gigimon will apologize, right??"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 3, 0
     op57
@@ -125,7 +125,7 @@ L0544:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L081C, 0x39B, 1
+    op141                  L081C, 0x39B, 1    ;= "Angler Tunnel Card"
     flag_set_45            0x9DD
     actor_set_frame_79     0x14, 2, -1, 0
     sound_play_43          0x6C
@@ -147,7 +147,7 @@ L0544:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x76B
+    say_93                 0, 0, 0x76B    ;= "The Switch Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -164,7 +164,7 @@ L0544:
 L081C:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x76A
+    say_93                 0, 0, 0x76A    ;= "You do not have the card to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -196,7 +196,7 @@ L0914:
     wait_frames_11         0x3C
     actor_set_frame_79     0x15, 1, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x7F2
+    say_93                 0, 0, 0x7F2    ;= "Closed the valve!"
     textbox_close_92
     flag_set_45            0x45D
     op132                  0, 0, -1, 7, 0, 7, 2
@@ -206,7 +206,7 @@ L09C8:
     op58
     actor_set_pose_114     0, 1, 7, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x7F3
+    say_93                 0, 0, 0x7F3    ;= "The valve is already closed!"
     textbox_close_92
     op132                  0, 0, -1, 7, 0, 7, 2
     op57
@@ -244,7 +244,7 @@ L0AD0:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L0B50, 0, 0
     op175                  1

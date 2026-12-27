@@ -58,14 +58,14 @@ L0340:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CD, 0x9AA
+    say_93                 0x12, 0x1CD, 0x9AA    ;= "You wish to obtain this piece that I possess? Then you'll have to beat me...!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x3B, 0x3C, -1
+    op101                  -1, -1, 0x3B, 0x3C, -1    ;= "-" | "-" | "MetalGreymon" | "Guardromon" | "-"
     op103                  0x26
     op104                  0xD
     op102                  0x10
@@ -87,18 +87,18 @@ L0458:
     wait_fade_87           0
     op153                  0, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CD, 0x9AB
+    say_93                 0x12, 0x1CD, 0x9AB    ;= "You have done well. Here, take this piece, as promised."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x324, 1
-    say_93                 0, 0, 0x9AC
+    give_item_121          0x324, 1    ;= "Courage Piece C"
+    say_93                 0, 0, 0x9AC    ;= "Obtained a Key Item! Courage Piece C"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CD, 0x9AD
+    say_93                 0x12, 0x1CD, 0x9AD    ;= "This is but a mere fragment, you'll need to gather more."
     textbox_close_92
     flag_set_45            0x682
     actor_set_pose_114     0x12, 1, 5, 0
@@ -109,7 +109,7 @@ L054C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1CD, 0x9AE
+    say_93                 0x12, 0x1CD, 0x9AE    ;= "This is but a mere fragment, you'll need to gather more."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -143,7 +143,7 @@ L0694:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F6, 0xAA2
+    say_93                 0x12, 0x1F6, 0xAA2    ;= "You have come, I see. There are three Digimon scattered throughout Shadow Hell. Win against all three, that is the only rule. Once you have defeated all three, report back to me. That is all."
     textbox_close_92
     flag_set_45            0x752
     actor_set_pose_114     0x12, 1, 5, 0
@@ -154,7 +154,7 @@ L06FC:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F6, 0xAA3
+    say_93                 0x12, 0x1F6, 0xAA3    ;= "Once you have defeated all three, report back to me. That is all."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -164,14 +164,14 @@ L075C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F6, 0xAA4
+    say_93                 0x12, 0x1F6, 0xAA4    ;= "So you won against all three? Now that is true strength. Now I shall test you on how much you amount to! Come!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, 0x56, -1, -1
+    op101                  -1, -1, 0x56, -1, -1    ;= "-" | "-" | "ASphinxmon" | "-" | "-"
     op103                  0x27
     op104                  0xD
     op102                  0x10
@@ -194,7 +194,7 @@ L0874:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F6, 0xAA5
+    say_93                 0x12, 0x1F6, 0xAA5    ;= "With this, my training is over. Trust your power and work harder! That is all."
     textbox_close_92
     flag_set_45            0x756
     actor_set_pose_114     0x12, 1, 5, 0
@@ -205,7 +205,7 @@ L0900:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F6, 0xAA6
+    say_93                 0x12, 0x1F6, 0xAA6    ;= "Training is over! Dismissed!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -226,14 +226,14 @@ L09AC:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x185, 0xB14
+    say_93                 0x13, 0x185, 0xB14    ;= "For a Tamer, I can clearly see that you are strong. But I think you've gone too far by becoming a Legendary Tamer. Allow me, Uno, to show you... That if you get carried away, you're gonna get hurt!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x8D, -1, -1, 0x8E
+    op101                  -1, 0x8D, -1, -1, 0x8E    ;= "-" | "EXEraser α" | "-" | "-" | "Kentaurosmon"
     op103                  0x27
     op104                  0xD
     op102                  0x10
@@ -256,7 +256,7 @@ L0AC4:
     op153                  0, 0
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x185, 0xB15
+    say_93                 0x13, 0x185, 0xB15    ;= "Jeez... In the end, I was the one getting hurt...! Damn it, you'd better remember this, next time we meet... I'll be the main character, and you'll just be the underdog!"
     textbox_close_92
     flag_set_45            0x7B8
     actor_set_pose_114     0x13, 1, 3, 0
@@ -267,7 +267,7 @@ L0B50:
     op58
     op106                  0x13, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x13, 0x185, 0xB16
+    say_93                 0x13, 0x185, 0xB16    ;= "Damn it, you'd better remember this, next time we meet... I'll be the main character, and you'll just be the underdog!"
     textbox_close_92
     actor_set_pose_114     0x13, 1, 3, 0
     op57
@@ -289,7 +289,7 @@ L0BE4:
     sound_play_43          0xA
     op97
     op105
-    op101                  0x116, 0x118, 0x115, 0x119, 0x117
+    op101                  0x116, 0x118, 0x115, 0x119, 0x117    ;= "METyranomon" | "DarkTyranomon" | "MTyrannomon" | "Tyranomon" | "MameTyranomon"
     op103                  0x27
     op104                  0xD
     op102                  0x10
@@ -313,8 +313,8 @@ L0CE0:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x32, 1
-    say_93                 0, 0, 0x7E9
+    give_item_121          0x32, 1    ;= "Sure-Fire Sword"
+    say_93                 0, 0, 0x7E9    ;= "Obtained an equipable item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -345,7 +345,7 @@ L0D90:
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
-    op141                  L1070, 0x384, 1
+    op141                  L1070, 0x384, 1    ;= "Shadow Hell Key"
     flag_set_45            0x9C5
     op118                  0xB
     actor_set_frame_79     0x15, 2, -1, 0
@@ -368,7 +368,7 @@ L0D90:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    say_93                 0, 0, 0x759
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -385,7 +385,7 @@ L0D90:
 L1070:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
@@ -430,7 +430,7 @@ L11B4:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1234, 0, 0
     op175                  1

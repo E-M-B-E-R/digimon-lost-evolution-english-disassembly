@@ -48,14 +48,14 @@ L0234:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F2, 0xA78
+    say_93                 0x12, 0x1F2, 0xA78    ;= "Hm? Hey, you! You were staring at me just then, weren't you?! Don't lie! You absolutely were staring! You're looking for a fake? And you're saying I'M the fake?! You incomprehensible fool! Now I'm annoyed! You'll pay!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, -1, 0
     wait_frames_11         0x1E
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, -1, -1, 0x52, -1
+    op101                  -1, -1, -1, 0x52, -1    ;= "-" | "-" | "-" | "WereGarurumonB" | "-"
     op103                  0x26
     op104                  0x10
     op102                  0x10
@@ -78,7 +78,7 @@ L034C:
     op153                  0, 0
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F2, 0xA79
+    say_93                 0x12, 0x1F2, 0xA79    ;= "I'm so annoyed! Why was I the one to lose?! I'm telling you! I don't know any fake! You're completely mistaken! But I did see someone similar to me before. Maybe you're mistaking me for them?"
     textbox_close_92
     flag_set_45            0x72A
     actor_set_pose_114     0x12, 1, 5, 0
@@ -89,7 +89,7 @@ L03D8:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 9, 0
-    say_93                 0x12, 0x1F2, 0xA7A
+    say_93                 0x12, 0x1F2, 0xA7A    ;= "It's not me! I'm telling you, you've made a mistake!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -111,8 +111,8 @@ L046C:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x39A, 1
-    say_93                 0, 0, 0x7F0
+    give_item_121          0x39A, 1    ;= "Thriller Ruins Card"
+    say_93                 0, 0, 0x7F0    ;= "Obtained a key item! ^i"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -224,7 +224,7 @@ L081C:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L089C, 0, 0
     op175                  1

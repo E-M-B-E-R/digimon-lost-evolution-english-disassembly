@@ -86,7 +86,7 @@ L03EC:
     actor_set_pose_114     9, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x42F
+    say_93                 9, 0x240, 0x42F    ;= "What's that? You want to meet the Champion of South City, nume?"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -95,7 +95,7 @@ L03EC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x430
+    say_93                 9, 0x240, 0x430    ;= "You're not worthy of such a privilege, nume! Open your eyes and get ahold of reality, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 2, 0
@@ -104,7 +104,7 @@ L03EC:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x431
+    say_93                 9, 0x240, 0x431    ;= "The only ones allowed to meet with the Champion of this city, nume, Are those who have been acknowledged by our comrades,!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x67, 0x1000, 0
@@ -156,28 +156,28 @@ L07F4:
     op71                   8, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x432
+    say_93                 9, 0x240, 0x432    ;= "Could you be... ^P, nume!? Rumors have been spreading all across town about you! H-however, We cannot allow you to pass through here, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x241, 0x433
+    say_93                 0xA, 0x241, 0x433    ;= "Just ahead of here is our Champion's room. We cannot allow you to proceed any further past this point, nume!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x242, 0x434
+    say_93                 0xB, 0x242, 0x434    ;= "We are the chosen elite of the Numemon, nume! No matter what you do, we mustn't allow you to pass, Nume!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x435
+    say_93                 9, 0x240, 0x435    ;= "If you think we*re on the same level as all those other Numemon... ...You're sorely mistaken, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     sound_play_43          0xA
     op97
     op105
-    op101                  0x71, -1, 0x72, -1, 0x73
+    op101                  0x71, -1, 0x72, -1, 0x73    ;= "Numemon" | "-" | "Numemon" | "-" | "Numemon"
     op103                  0x26
     op104                  0x19
     op102                  0x10
@@ -197,7 +197,7 @@ L0B48:
     flag_set_45            0x506
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x436
+    say_93                 9, 0x240, 0x436    ;= "Looks like we have no choice, we'll open up the door for you, nume! However, if you want to challenge our Champion... There are conditions, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 4, 0
@@ -206,22 +206,22 @@ L0B48:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x437
+    say_93                 9, 0x240, 0x437    ;= "There's a mysterious Digimon in Thriller Ruins called Ebemon, nume. You must steal their treasured 'Ebe Pop' and bring it back! You'll get the Ebe Pop by defeating the Ebemon, nume."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xA, 4, -1, 0
-    say_93                 0xA, 0x241, 0x438
+    say_93                 0xA, 0x241, 0x438    ;= "You cannot meet the Champion, nor will we acknowledge our defeat. However if you want us to acknowledge our defeat, nume... Then be a good Tamer and go get us some of that Ebe Pop, nume!"
     textbox_close_92
     actor_set_pose_114     0xA, 3, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xB, 4, -1, 0
-    say_93                 0xB, 0x242, 0x439
+    say_93                 0xB, 0x242, 0x439    ;= "You'll find Ebemon near Thriller Port West, nume. Nearby a clocktower, just continue from the city gate. That pesky Guard Tamer should be gone by now, nume!"
     textbox_close_92
     actor_set_pose_114     0xB, 3, -1, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x43A
+    say_93                 9, 0x240, 0x43A    ;= "If you understand, then hurry and get going, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 1, 0
@@ -278,7 +278,7 @@ L0E54:
     actor_set_pose_114     9, 3, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x43B
+    say_93                 9, 0x240, 0x43B    ;= "You're saying you forgot where to get the Ebe Pop, nume?! Are you really taking this seriously, nume?!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_set_frame_79     8, 0x28, -1, 0
@@ -287,7 +287,7 @@ L0E54:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x43C
+    say_93                 9, 0x240, 0x43C    ;= "So you are serious, its just your memory isn't so good, nume... Then fine, I guess thats how it is. I'll tell you once more, so listen carefully this time, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     op81                   8, 2, 0
@@ -296,7 +296,7 @@ L0E54:
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x240, 0x43D
+    say_93                 9, 0x240, 0x43D    ;= "You'll find Ebemon near the West Thriller Port. Go there and seal the Ebe Pop from them, nume! They hang out around Thriller Port West, nume! Just go to the clock tower near the city gates. If you understand, then hurry and get going, nume!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     actor_place_77         9, -1, 0x67, 0x1000, 0
@@ -344,7 +344,7 @@ L12CC:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L134C, 0, 0
     op175                  1

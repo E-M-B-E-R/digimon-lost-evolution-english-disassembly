@@ -191,7 +191,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x66, 0x4000
+    op159                  1, 8, 0x66, 0x4000    ;= "Hm? This looks like a Diving Board! I'd love to try diving off it!"
     op91                   0
     wait_frames_11         0x3C
     camera_look_at_74      9, 0, 0xC, 0x4CD, 1
@@ -249,7 +249,7 @@ L0FB8:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x67, 0x4000
+    op159                  1, 8, 0x67, 0x4000    ;= "Yeah, that was awesome! Felt great, too! My EXP went up a lot!"
     op91                   0
     wait_frames_11         0x5A
 L1154:
@@ -274,7 +274,7 @@ L1154:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x67, 0x4000
+    op159                  1, 8, 0x67, 0x4000    ;= "Yeah, that was awesome! Felt great, too! My EXP went up a lot!"
     op91                   0
     wait_frames_11         0x5A
 L12D0:
@@ -287,7 +287,7 @@ L12D0:
     spawn_slot_22          0, L1384
     op19                   0, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x68, 0x4000
+    op159                  1, 8, 0x68, 0x4000    ;= "Nevermind, it looks too scary. Not a great idea."
     op91                   0
     wait_frames_11         0x78
     op26                   0

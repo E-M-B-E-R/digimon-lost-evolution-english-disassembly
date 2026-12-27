@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAD4, 0
+    op159                  0, v0, 0xAD4, 0    ;= "S...say, ^P... Do you know...? Only specially selected Tamers can take this... Special... training. In addition to being special, it's also a crash course, So it's called 'Special Crash Training'. It looks like... you were the specially chosen Tamer, so... If you feel like it, how about trying out this training...?"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAD5, 0
+    op159                  0, v0, 0xAD5, 0    ;= "It... It's alright. You can do it, ^P... Coronamon is waiting for you at Palace Laboratory... S...so, good luck..."
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L0234
@@ -25,7 +25,7 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAD6, 0
+    op159                  0, v0, 0xAD6, 0    ;= "Welcome back, ^P...! ^P... Y...you really are strong after all... You look... far stronger than before you took that crash training... I... I should work harder... too! H...here is your reward... Please, take it..."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -41,7 +41,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xAD7, 0
+    op159                  0, v0, 0xAD7, 0    ;= "M... maybe I'll have Coronamon train me, too..."
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L0234:

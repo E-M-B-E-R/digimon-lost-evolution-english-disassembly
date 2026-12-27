@@ -6,7 +6,7 @@ L0020:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA0B, 0
+    op159                  0, v0, 0xA0B, 0    ;= "I've been waiting for you, there's someting I'd like to discuss My friend Deputymon is looking for a special training partner, but... Despite our searching, we have yet to find anyone... I'd like to train with them, but I have an errand to run... So could you train with Deputymon in my place? Deputymon is currently training in Limit Valley. I'm counting on you!"
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     op174
@@ -16,7 +16,7 @@ L00A0:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA0C, 0
+    op159                  0, v0, 0xA0C, 0    ;= "Deputymon special training is tough, so good luck! Deputymon is currently in the middle of training at Limit Valley."
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
     branch5_5              L0234
@@ -25,7 +25,7 @@ L011C:
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA0D, 0
+    op159                  0, v0, 0xA0D, 0    ;= "I see, so Deputymon was satisfied, huh...? I must thank you, ^P, you did a great job. If anything else comes up, I'll be sure to seek your help again. Here's your reward, as promised."
     textbox_close_92
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 9
@@ -41,7 +41,7 @@ L011C:
     op173
     actor_set_frame_79     v0, 0, -1, 0
     textbox_open_90        0, 4, 8
-    op159                  0, v0, 0xA0E, 0
+    op159                  0, v0, 0xA0E, 0    ;= "I ought to undergo special training and improve, myself..."
     textbox_close_92
     actor_set_frame_79     v0, -1, -1, 0
 L0234:

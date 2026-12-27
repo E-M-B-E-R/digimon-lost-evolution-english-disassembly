@@ -73,7 +73,7 @@ L0290:
     actor_set_pose_114     8, 1, 7, 0
     textbox_open_90        0, 2, 0
     op124                  4, 0x20000000
-    say_93                 0xD, 0x1B3, 0x28A
+    say_93                 0xD, 0x1B3, 0x28A    ;= "Don't mess with me!"
     textbox_close_92
     op81                   8, 4, 0
     sound_play_43          0x6A
@@ -91,7 +91,7 @@ L0290:
     actor_set_pose_114     9, 1, 5, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x28B
+    say_93                 9, 0x182, 0x28B    ;= "Hey, ^P... What... is that?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x2D, -1, 0
@@ -101,7 +101,7 @@ L0290:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x28C
+    say_93                 0xD, 0x1B3, 0x28C    ;= "I won't forgive you for what you've come here to do! Stealing DigiPlates! Kidnapping Digimon! Destroying the Evolution Tree, bringing ruin to the Digital World... And worst of all, you're the ones who summoned the Erasers here! No matter how many of you there are... I, HerculesKabuterimon, shall not lose to the likes of you!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 1, 0
@@ -113,7 +113,7 @@ L0290:
     wait_camera_73         0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x28D
+    say_93                 9, 0x182, 0x28D    ;= "I don't quite understand what's going on here, but... It appears that Digimon is trying to stop the Bandits, like us, right? Then why don't we stay here and cheer it on?♪"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     op81                   0xD, 0, 0
@@ -124,7 +124,7 @@ L0290:
     wait_camera_73         0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x28E
+    say_93                 0xD, 0x1B3, 0x28E    ;= "...Hm?! Have you no shame? Calling more of your underlings like this!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   0xA, 4, 0
@@ -143,12 +143,12 @@ L0290:
     wait_actor_idle_78     0xC, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x28F
+    say_93                 9, 0x182, 0x28F    ;= "Huh? Underlings? Who??"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xC, 4, -1, 0
-    say_93                 0xC, 0x187, 0x290
+    say_93                 0xC, 0x187, 0x290    ;= "...Goodness, this old codger. He just doesn't understand. Not even willing to talk it out. I'll leave the rest to you, underlings!"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
     spawn_slot_22          0, L14B4
@@ -164,22 +164,22 @@ L0290:
     sound_wait_44          0x65
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x291
+    say_93                 9, 0x182, 0x291    ;= "H-hey, wait...? What's going on!?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x292
+    say_93                 0xD, 0x1B3, 0x292    ;= "Hmph, I see. You sure are confident in yourselves. You think you can stand in my way, huh?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x293
+    say_93                 9, 0x182, 0x293    ;= "Now wait a minute, you've got this all wrong. This is all a misunderstanding, so let's just calm down, alright?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x294
+    say_93                 0xD, 0x1B3, 0x294    ;= "I'll show you... The true meaning of fear!"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_place_77         0xD, -1, 0x6A, 0x2000, 0
@@ -187,13 +187,13 @@ L0290:
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x295
+    say_93                 9, 0x182, 0x295    ;= "Can't you just listen to us?! Oh dear... here he comes!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     sound_play_43          0xA
     op97
     op105
-    op101                  -1, 0x15, 0x14, -1, -1
+    op101                  -1, 0x15, 0x14, -1, -1    ;= "-" | "Ankylomon" | "HKabuterimon" | "-" | "-"
     op103                  0x27
     op104                  1
     op102                  0x10
@@ -225,7 +225,7 @@ L0BE8:
     wait_frames_11         0x1E
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x296
+    say_93                 0xD, 0x1B3, 0x296    ;= "What's this...? You guys don't appear to be with the Selectors after all."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 2, 0
@@ -233,22 +233,22 @@ L0BE8:
     op82                   8, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x297
+    say_93                 9, 0x182, 0x297    ;= "That's what I've been trying to tell you! We've been saying that from the very beginning, haven't we?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x298
+    say_93                 0xD, 0x1B3, 0x298    ;= "Then what are you doing all the way out here?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x299
+    say_93                 9, 0x182, 0x299    ;= "We heard an ally was in trouble, so we came to help. The Digimon from the DigiBase asked us to!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x29A
+    say_93                 0xD, 0x1B3, 0x29A    ;= "Ah... I see. Then I must say you've done a good job. Here, take these. They're Bug Plates I took from those Bandits."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     wait_frames_11         0xF
@@ -261,12 +261,12 @@ L0BE8:
     op95                   0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
     sound_play_43          0x7F
-    give_item_121          0x225, 1
-    say_93                 0, 0, 0x29B
+    give_item_121          0x225, 1    ;= "Leomon"
+    say_93                 0, 0, 0x29B    ;= "Obtained Bug Plate! ？？？？？？？？"
     textbox_close_92
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    give_item_121          0x22A, 1
-    say_93                 0, 0, 0x29C
+    give_item_121          0x22A, 1    ;= "ExVeemon"
+    say_93                 0, 0, 0x29C    ;= "Obtained Bug Plate! ？？？？？？？？"
     sound_wait_44          0x7F
     textbox_close_92
     op95                   -1
@@ -275,12 +275,12 @@ L0BE8:
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x29D
+    say_93                 9, 0x182, 0x29D    ;= "Huh? You took them yourself? Nice work!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x29E
+    say_93                 0xD, 0x1B3, 0x29E    ;= "...'Nice work' you say. It would be... but I didn't get them back. Those guys brought the plates here and gave them to me. They told me to return them to the Evolution Tree. Were they mocking me...!?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 6, 0
@@ -290,22 +290,22 @@ L0BE8:
     op82                   9, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x29F
+    say_93                 9, 0x182, 0x29F    ;= "Wait, what...? Normally they show up to steal things. Why would they come here in order to return something?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x2A0
+    say_93                 0xD, 0x1B3, 0x2A0    ;= "Who knows? I have absolutely no clue how those Bandits think."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2A1
+    say_93                 9, 0x182, 0x2A1    ;= "...Alright then. Well, we'll take these with us. We'll fix them at the DigiBase and place them on the Tree."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x2A2
+    say_93                 0xD, 0x1B3, 0x2A2    ;= "I'll leave them in your hands. That reminds me... I heard you're headed to South Bridge. Is this true?"
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_set_frame_79     8, 0x2A, -1, 0
@@ -314,7 +314,7 @@ L0BE8:
     wait_frames_11         0xF
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x2A3
+    say_93                 0xD, 0x1B3, 0x2A3    ;= "In that case, once you reach South Bridge, can I ask you to look into a place called 'Palace Laboratory'? Many Tamers and Digimon have entered that place... but as of yet, none of them have ever returned."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 4, 0
@@ -324,12 +324,12 @@ L0BE8:
     op82                   9, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2A4
+    say_93                 9, 0x182, 0x2A4    ;= "Understood. We'll take a look once we're in the area. Although, if that's true, we may not be able to return, either..."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     textbox_open_90        0, 7, 0
     actor_set_pose_114     0xD, 4, -1, 0
-    say_93                 0xD, 0x1B3, 0x2A5
+    say_93                 0xD, 0x1B3, 0x2A5    ;= "If that happens... well, I suppose that's just how life goes. I hope you can instead find and rescue those who have been lost."
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     op81                   8, 2, 0
@@ -347,7 +347,7 @@ L0BE8:
     actor_set_pose_114     9, 1, 7, 0
     textbox_open_90        0, 9, 0
     actor_set_pose_114     9, 4, -1, 0
-    say_93                 9, 0x182, 0x2A6
+    say_93                 9, 0x182, 0x2A6    ;= "Alright, why don't we bring these Bug Plates back to the DigiBase?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x29, -1, 0
@@ -402,7 +402,7 @@ L160C:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B6, 0x915
+    say_93                 0x12, 0x1B6, 0x915    ;= "You want to know how to 'Dig'? I absolutely LOVE to dig! I want everyone in the world to understand the joys of digging! But only certain kinds of Digimon can use that skill. So if you want to go digging underground, You'll need to have a Digimon with the 'Dig' skill in your party. The Dorumon around here have the 'Dig' skill! Remember! The 'Dig' skill is a very valuable one!"
     textbox_close_92
     flag_set_45            0x5EA
     actor_set_pose_114     0x12, 1, 5, 0
@@ -413,7 +413,7 @@ L1674:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B6, 0x916
+    say_93                 0x12, 0x1B6, 0x916    ;= "Dorumon possess the 'Dig' skill! You wanna get to Magnet Mine? Then use that large hole thats at the other end, it's just over there!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -423,7 +423,7 @@ L16D4:
     op58
     op106                  0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1B6, 0xC2F
+    say_93                 0x12, 0x1B6, 0xC2F    ;= "Oh! ^P! Have you been digging holes? Hm? You want to go to South Bridge? I see... hmmm... I know! Theres a large hole over in Chip Forest! If you go through that, I'm sure you'll make it to South Bridge!"
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
     op57
@@ -466,7 +466,7 @@ L176C:
     wait_actor_idle_78     0, 0
     actor_set_frame_79     0, 0x21, -1, 0
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74B
+    say_93                 0, 0, 0x74B    ;= "You used the 'Dig' skill!"
     textbox_close_92
     wait_frames_11         0xF
     spawn_slot_22          0, L4A94
@@ -480,7 +480,7 @@ L176C:
 L197C:
     if_var_goto_21         L19E4, 0, -1
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x74A
+    say_93                 0, 0, 0x74A    ;= "You do not have a Digimon with the skill 'Dig' in your party."
     textbox_close_92
     actor_place_77         0, -1, 0x322, 0x1000, 0
     wait_actor_idle_78     0, 0
@@ -501,7 +501,7 @@ L1A08:
     op58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
+    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
     op153                  3, 0
     if_var_goto_21         L1A88, 0, 0
     op175                  1

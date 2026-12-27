@@ -193,7 +193,7 @@ L0C98:
     op82                   8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x36, 0x4000
+    op159                  1, 8, 0x36, 0x4000    ;= "Hm? This here is a Flaming Wheel, isn't it? Looks interesting! I think I'll give it a go!"
     op91                   0
     wait_frames_11         0x1E
     actor_move_rel_76      8, 1, -8, 4, 0x1000, 1
@@ -241,7 +241,7 @@ L0E64:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x37, 0x4000
+    op159                  1, 8, 0x37, 0x4000    ;= "I did it! My EXP went up."
     op91                   0
 L10B4:
     flag_goto_47           L12FC, 0x7B, 1
@@ -276,7 +276,7 @@ L10B4:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x37, 0x4000
+    op159                  1, 8, 0x37, 0x4000    ;= "I did it! My EXP went up."
     op91                   0
 L12FC:
     flag_goto_47           L13D0, 0x7C, 1
@@ -291,7 +291,7 @@ L12FC:
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x38, 0x4000
+    op159                  1, 8, 0x38, 0x4000    ;= "Ow, that's hot! This isn't fun at all!"
     op91                   0
 L13D0:
     wait_frames_11         0x5A
