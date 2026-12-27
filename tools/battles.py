@@ -72,7 +72,7 @@ def apply(rom, txt=DEFAULT_TXT):
             checks.columns(w, ("script", "offset", "operation") + tuple("enemy %d" % (i + 1) for i in range(NARGS)))
             if w[2] != "battle_enemies":
                 raise ValueError("unknown operation '%s' (battle_enemies)" % w[2])
-            args = [checks.number(x, "enemy", 0, ENEMY_COUNT - 1, none=-1) for x in w[3:]]
+            args = [checks.number(x, "enemy", 0, checks.ENEMIES - 1, none=-1) for x in w[3:]]
             if all(a == -1 for a in args):
                 raise ValueError("a battle needs at least one enemy")
             changed |= script_asm.apply_row(p, rows, n, w, OP, args)

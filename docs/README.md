@@ -8,6 +8,7 @@
 |---|---|
 | [text_system](text_system.md) | dialogue, names, menus; special codes such as the player's name |
 | [data_tables](data_tables.md) | the format of the files in `data/`, and what the build checks |
+| [adding_content](adding_content.md) | new enemies, skills, shops, maps and songs, and what cannot grow |
 | [digimon_data](digimon_data.md) | species, Digivolution, gifts, how a Digimon is stored |
 | [enemies](enemies.md) | enemy records, boss and tamer battles |
 | [encounters](encounters.md) | wild Digimon, how often battles start, drops |

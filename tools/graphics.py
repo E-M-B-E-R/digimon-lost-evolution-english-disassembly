@@ -280,12 +280,18 @@ class Tables:
                     self.maps[files[0]] = self.maps[files[0]] or files
                     self.used_by.setdefault(files[0], []).append((m, layer))
 
+    def with_map(self, files):
+        """The same with one more picture: (screen, tiles, palette)."""
+        self.maps += [()] * (files[0] + 1 - len(self.maps))
+        self.maps[files[0]] = self.maps[files[0]] or tuple(files)
+        return self
+
     def files(self, kind, n):
         return getattr(self, kind)[n]
 
     def sharing(self, kind, part, i):
         """Pictures whose screen, tiles or palette (part 0, 1, 2) is file i."""
-        return [n for n, f in enumerate(getattr(self, kind)) if f[part] == i]
+        return [n for n, f in enumerate(getattr(self, kind)) if f and f[part] == i]
 
 
 def flips(tile):
@@ -789,7 +795,7 @@ def rel(path):
     return os.path.relpath(path, ROOT)
 
 
-def edited_files(folder=FOLDER):
+def edited_files(folder=FOLDER, counts=KINDS):
     """{(kind, number): {".png": path, ".pal": path}}"""
     out, bad = {}, []
     for d, dirs, files in os.walk(folder):
@@ -802,9 +808,9 @@ def edited_files(folder=FOLDER):
             m = re.match(r"(\d{4})(?!\d)", stem)
             if kind not in KINDS:
                 bad.append("%s: put it in graphics/%s" % (rel(path), " or graphics/".join(KINDS)))
-            elif not m or int(m.group(1)) >= KINDS[kind]:
+            elif not m or int(m.group(1)) >= counts[kind]:
                 bad.append("%s: the name must start with the 4-digit number of the original (0000 to %04d)" % (
-                    rel(path), KINDS[kind] - 1))
+                    rel(path), counts[kind] - 1))
             elif ext in out.setdefault((kind, int(m.group(1))), {}):
                 bad.append("%s: %s has the same number" % (rel(path), rel(out[kind, int(m.group(1))][ext])))
             else:
@@ -860,10 +866,13 @@ def apply(rom, folder=FOLDER, warnings=None):
     """Put the edited pictures into the ROM. Returns how many differ from the original."""
     warnings = [] if warnings is None else warnings
     try:
-        files = edited_files(folder)
+        new_maps, new_walls = getattr(rom, "new_pictures", ((), 0))     # records of data/maps.txt
+        files = edited_files(folder, {**KINDS, "maps": KINDS["maps"] + len(new_maps), "walls": KINDS["walls"] + new_walls})
         if not files:
             return 0
         entry, tables = RomEntries(rom), Tables(rom.arm9.orig)
+        for f in new_maps:
+            tables.with_map(f)
         jobs, errors, count = [], [], 0
         for (kind, n), f in sorted(files.items()):
             pic = load(kind, entry.original, n, tables)

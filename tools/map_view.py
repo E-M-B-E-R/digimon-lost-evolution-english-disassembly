@@ -103,7 +103,7 @@ def map_row(raw):
 
 def draw(rom, script, path, tables):
     get, raw = Entries(rom), bytes(rom.pak(script_asm.PAK_NAME).entries[script])
-    row = map_data.map_rows(rom.arm9.data)[map_row(raw)]
+    row = map_data.table_row(rom, map_row(raw))
     ids = map_data.sprite_ids(rom.arm9.data)
     info = map_data.unpack_info(get("MAP_INFO", row[0]), ids)
     walls = graphics.Walls(get, row[1])
@@ -111,7 +111,7 @@ def draw(rom, script, path, tables):
     layers = []
     for at in (2, 5):
         if row[at] >= 0:
-            layers.append(graphics.Screen("maps", get, row[at], tables))
+            layers.append(graphics.Screen("maps", get, row[at], tables.with_map(row[at:at + 3])))
     px = bytearray(3 * w * h)
     paint(px, w, h, layers[0], 0, 0)
 

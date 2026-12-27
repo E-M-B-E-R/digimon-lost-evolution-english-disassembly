@@ -224,7 +224,7 @@ def apply(rom, src_dir=None):
     blocks = placed
 
     # pass 1: size and place the free blocks
-    extra = 0
+    first = extra = (len(rom.extra) + 3) & ~3       # new records of data/ come before the code
     for b in (b for b in blocks if b["kind"] == "free"):
         size = len(assemble(b, 0, {**{f["name"]: 0 for f in blocks if f["kind"] == "free"}, **syms}))
         for pool in pools.get(b["module"], []):
@@ -243,8 +243,8 @@ def apply(rom, src_dir=None):
         syms[b["name"]] = b["addr"]
 
     # pass 2: assemble for real and write
-    changed = extra > 0
-    rom.extra[:] = bytes(extra)
+    changed = extra > first
+    rom.extra += bytes(extra - len(rom.extra)) if changed else b""
     for b in blocks:
         data = assemble(b, b["addr"] & ~1, syms)
         if b.get("pad"):

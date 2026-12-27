@@ -19,6 +19,7 @@ enemy 0  # Numemon
   only the number works. `none` empties a skill slot.
 * Names are the original game's. If you rename something in `text/MESPAK00.tsv`, the new name works too, and the old
   one keeps working. If a name fits both, the original meaning wins.
+* New enemies and skills can be added after the last one, see [adding_content](adding_content.md).
 * Fields and records you delete keep the original game's value.
 * `families` (who can equip an item) takes any of `mythical`, `beast`, `angel`, `demon`, `water`, `machine`,
   `bird`, `insect` and `plant`, separated by spaces, or `all` or `none`.
@@ -38,7 +39,7 @@ What the fields mean: `docs/enemies.md`, `docs/items.md`, `docs/skills.md`, `doc
 
 All files in `data/` are checked while they are read. The build stops and lists every bad line (up to 20 of a file) when
 
-* an id does not exist: item 0-952, species 0-375, enemy 0-581, script, shop list, drop row, map row, message;
+* an id does not exist: item 0-952, species 0-375, enemy 0-581 and your new ones, script, shop list, drop row, map row, message;
 * a number does not fit its place in the ROM, or is outside the limits known for the game (level 1-99, drop chance 0-1000);
 * a line has too few or too many values, or the same id is there twice.
 

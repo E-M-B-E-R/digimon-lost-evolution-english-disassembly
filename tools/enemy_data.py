@@ -32,7 +32,8 @@ LAYOUT = records.Layout(
      ("unk_2A", "u16", "hex"), ("bits", "u32"), ("exp", "u32"), ("unk_34", "u16", "hex"), ("unk_36", "u16", "hex")],
     lambda names, rec, v: names.name("species", v["species"]), check,
     {"unk_0E": "evasion", "unk_0F": "accuracy", "unk_10": "critical",
-     "unk_12": "trait_1", "unk_14": "trait_2", "unk_16": "trait_3", "unk_18": "trait_4"})
+     "unk_12": "trait_1", "unk_14": "trait_2", "unk_16": "trait_3", "unk_18": "trait_4"},
+    records.Grow(0x020AC8B0, 2047))
 TABLE = records.File("enemies", [LAYOUT],
     ["Enemy records (ARM9 0x0213782C, 0x38 bytes each).  Fields: docs/enemies.md.",
      "The four skill chances of an enemy add up to 100 in the original game."])
