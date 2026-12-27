@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build a ROM from the asm/ sources.
 
-Also applies the code in src/ (hooks.py), the event scripts (script_asm.py) and every data/*.txt table.
+Also applies the code in src/ (hooks.py), the event scripts (script_asm.py), the game text (text_data.py) and every
+data/*.txt table.
 
 Some bytes can be edited in more than one place (a table in data/ is also `.word`s in asm/, a gift is also a
 script operand).  Each source is compared with the original ROM: the edited one wins over the unedited one,
@@ -29,7 +30,6 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import armasm  # noqa: E402
-import extract_strings  # noqa: E402
 from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
@@ -38,6 +38,7 @@ import script_asm  # noqa: E402
 import species_data  # noqa: E402
 import enemy_data  # noqa: E402
 import item_data  # noqa: E402
+import text_data  # noqa: E402
 import skill_data  # noqa: E402
 import shop_data  # noqa: E402
 import quest_data  # noqa: E402
@@ -203,9 +204,9 @@ def main(rom_path, out_path, asm_dir="asm"):
                        (quest_data, "data/quests.txt")]:
         if tool.apply(rom):
             changed.append(path)
-    for path, lines in extract_strings.edited(rom, os.path.join(os.path.dirname(HERE), "text")):
-        warnings.append("%s is edited (line %s%s), but text/ is not built yet: those edits are NOT in the ROM" % (
-            os.path.relpath(path), ", ".join(map(str, lines[:5])), ", ..." if len(lines) > 5 else ""))
+    # after evolution_req_data, which regenerates some descriptions: a string edited by hand wins
+    if text_data.apply(rom, warnings=warnings):
+        changed.append("text")
     rom.finish(out_path)
     print("built %s (modules changed: %s)" % (out_path, ", ".join(changed) or "none"))
     for w in warnings:

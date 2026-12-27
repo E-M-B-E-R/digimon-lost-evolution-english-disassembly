@@ -3,9 +3,34 @@
 Findings from Ghidra analysis of `arm9_02000000.bin` (names are Ghidra labels, addresses are RAM).
 
 ## Files
-`data/MSG/MESPAK00-05.PAK` hold the game text as NUL-terminated, 4-byte aligned ASCII
+`data/MSG/MESPAK00-05.PAK` hold the game text as NUL-terminated, 4-byte aligned Shift-JIS
 (English patch). A pointer table at the start of each pack points to the strings.
-`tools/extract_strings.py` dumps them to `text/*.tsv`.
+`text/MESPAK0N.tsv` holds them as editable source.
+
+## Editing text
+Edit `text/MESPAK0N.tsv` and run `make`. Each line is `<message id> TAB <text>`:
+
+| Pack | Ids | Used by |
+|---|---|---|
+| 00 | decimal | name ids in `data/items.txt`, `data/skills.txt`, ... |
+| 01 | `<page>:<index>` | menus; each screen loads its own page |
+| 02 | decimal, 100 per page | Digimon descriptions |
+| 03 | hex, 200 per page | `say` and `msg_setup` in `data/scripts` (`say_93 9, 0x19A, 0xF2` shows message `0xF2`) |
+| 04 | decimal, 50 per page | description ids; Digivolution conditions (id = species id) |
+| 05 | hex, 100 per page | more script and battle messages |
+
+- `\n` is a line break. A space at the end of a string is written `\u0020`, because many editors strip it.
+- Do not delete or renumber lines; leave the text empty instead.
+- New messages take the next free ids at the end of a file (pack 03: `0x12D1` to `0x1387`), or of a page in pack 01.
+- `data/evolution_requirements.txt` regenerates the description of each species you edit there. A description also
+  edited in `MESPAK04.tsv` keeps your own text.
+
+The build stops at the limits known from the code: 65535 bytes per page (`msg_load_pack` buffer sizes at `0x02121F30`) and
+2047 bytes per dialogue message with names filled in (`msg_box_task`, buffer of 0x800). Many menus copy text into smaller
+buffers that are not mapped, so for other strings it only warns when one is longer than the originals. It also warns
+about over-long lines and characters the original text never uses. Check those strings in the game.
+
+Boot-tested: a longer item name (message 1619, "Test Bandage") and a longer opening line (pack 03, message 0) both display.
 
 | Pack | Content (observed) |
 |---|---|

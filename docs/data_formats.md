@@ -33,7 +33,7 @@ PAK archives to `extracted/pak/<name>/NNNN.<ext>` (git-ignored).
 | `P2D_DATA.PAK` | 749 | 2D data blocks |
 | `FONT_NFTR.PAK` | 8 | Fonts (NFTR) |
 | `SUBQUEST.PAK` | 1 | Sub-quest table (u32 values, `0xFFFF` padding) |
-| `MSG/MESPAK00-05.PAK` | 1-45 | Text (see `text_system.md`, dumped to `text/`) |
+| `MSG/MESPAK00-05.PAK` | 1-45 | Text (see `text_system.md`, source in `text/`) |
 
 Files not using the PAK container: `BPDATA.BIN`, `BTLEFF.BIN` (u32 tables), `dwc/utility.bin`
 (WFC overlay), `sound_data.sdat` (standard SDAT) and `NCG_MOVIE/MV000x.bin` (movies).

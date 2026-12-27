@@ -13,8 +13,8 @@ into `extracted/` (about 220 MB). The conversion is therefore the main work.
 |---|---|
 | Code (ARM9, ARM7, overlays) | Disassembled to `asm/`, lossless, named incrementally (Ghidra symbols) |
 | Game data tables | Editable text in `data/`: species, enemies, items, skills, shops, encounters, gifts, evolution, quests |
-| Text | `text/*.tsv` extracted from the MSG packs |
-| Scripts | Disassembler and opcode table; not yet editable source |
+| Text | Editable source in `text/*.tsv`, built into the MSG packs |
+| Scripts | Editable source in `data/scripts/` |
 | Everything else (graphics, maps, sound, effects) | Opaque blobs in `extracted/` |
 
 Size of what is left to convert (from `extracted/data`): `SPR_NCGR.PAK` 20 MB (sprite graphics),

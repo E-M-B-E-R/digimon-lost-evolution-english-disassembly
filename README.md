@@ -44,10 +44,10 @@ You need your own copy of the (English-patched) ROM: game code `BLEJ`, SHA-1
 cp /path/to/your.rom "Digimon Story - Lost Evolution Patched.nds"   # or: make ROM=/path/to/rom.nds ...
 make setup     # venv with capstone + keystone
 make init      # once: extract the ROM, rebuild it untouched and check the SHA-1
-make           # build your hack: asm/ + src/ + data/  ->  build/asm_rom.nds (same as `make build`)
+make           # build your hack: asm/ + src/ + data/ + text/  ->  build/asm_rom.nds (same as `make build`)
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
 ```
-Typical hacking loop: edit `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or
+Typical hacking loop: edit `text/*.tsv` (dialogue, names), `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or
 `src/*.s` (new code), run `make build`, boot `build/asm_rom.nds` in an emulator.
 `make build` with no edits reproduces the original ROM (SHA-1 above).
 
@@ -60,7 +60,7 @@ Tables in `data/` are also raw words in `asm/`, gifts and scripted battles are a
 functions in `src/funcs/` are also in `asm/`. Edit whichever you like: the build keeps the edited copy. If both
 copies are edited differently it stops and names both places.
 
-`text/*.tsv` and `asm/arm7` are not built into the ROM yet; the build prints a warning if you edit them.
+`asm/arm7` is not built into the ROM yet; the build prints a warning if you edit it.
 
 ## Building a ROM from the asm
 `make build` reassembles `asm/` into `build/asm_rom.nds` (an unmodified tree gives a
@@ -72,6 +72,8 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 
 ### Editable data
 `make build` also applies these files:
+- `text/MESPAK00-05.tsv` (`tools/text_data.py export`): every string of the game, keyed by message id: dialogue (03), names (00),
+  menus (01), descriptions (02, 04). Strings can get longer and new ones can be added (`docs/text_system.md`).
 - `data/encounters.txt` (`tools/data_text.py export`): map records, drop rows and wild-encounter
   tables of `STAGE_DATA.PAK`. Changing an enemy id changes which Digimon appear (`docs/encounters.md`).
 - `docs/battle_animation.md`: how fast HP/MP bars drain (editable float constant), battle UI and death animations, and other battle timers.
@@ -108,8 +110,7 @@ Next steps for ROM hacking:
 1. Free-space ranges passed a marker test in melonDS; keep re-checking as more code is added.
 2. Extract and verify more functions (`EncounterStructInit` failed; the battle code in overlay 2 is mostly untouched).
 3. Name the remaining battle-setup ops and the other words of the enemy records (levels, skills).
-4. More text data exports (skills, items).
-5. Automatic relocation of `bl`/literal pools so more functions can grow safely.
+4. Automatic relocation of `bl`/literal pools so more functions can grow safely.
 
 Local labels are `loc_XXXXXXXX`; refining names, functions, splitting the ARM9 by
 module and building with a real ARM toolchain are future work. The first 0x800 bytes of

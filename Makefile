@@ -69,16 +69,18 @@ check: rom
 	@echo "$$(cat rom.sha1)  $(OUT)" | sha1sum -c -
 
 # Re-export every data/*.txt table from the extracted ROM into build/export/ (data/ is left untouched;
-# `diff -r build/export data` shows your edits)
+# `diff -r build/export data` shows your edits),
+# and the text into build/export_text/
 EXPORTS := data_text:encounters gifts:gifts item_gifts:item_gifts battles:battles enemy_data:enemies item_data:items \
            skill_data:skills item_effect_data:item_effects shop_data:shops quest_data:quests \
            evolution_data:evolution evolution_req_data:evolution_requirements species_data:species
 export: | $(PAKS) $(FLAT)
 	@mkdir -p build/export
 	@$(PY) tools/script_asm.py export extracted build/export/scripts
+	@$(PY) tools/text_data.py export extracted build/export_text
 	@for e in $(EXPORTS); do $(PY) tools/$${e%%:*}.py export extracted build/export/$${e##*:}.txt || exit 1; done
 
-# Build the hacked ROM from asm/, src/ and data/ -> build/asm_rom.nds
+# Build the hacked ROM from asm/, src/, data/ and text/ -> build/asm_rom.nds
 build: | $(FLAT)
 	@mkdir -p build
 	$(PY) tools/build_asm.py "$(ROM)" build/asm_rom.nds
