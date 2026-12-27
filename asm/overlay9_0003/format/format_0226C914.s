@@ -586,7 +586,7 @@ NetStepWlA::
 	str      r0, [sl, #0x1c]          ; 0226D0E4 1c008ae5
 	b        .loc_0226D928            ; 0226D0E8 0e0200ea
 .loc_0226D0EC:
-	bl       Sub_02111320             ; 0226D0EC 8b90faeb
+	bl       SaveSub_02111320         ; 0226D0EC 8b90faeb
 	cmp      r0, #0                   ; 0226D0F0 000050e3
 	bne      .loc_0226D928            ; 0226D0F4 0b02001a
 	bl       NetSub_02266C5C          ; 0226D0F8 d7e6ffeb
@@ -999,7 +999,7 @@ NetStepWlA::
 	bl       Sub_021111B0             ; 0226D6B8 bc8efaeb
 	b        .loc_0226D3A4            ; 0226D6BC 38ffffea
 .loc_0226D6C0:
-	bl       Sub_02111320             ; 0226D6C0 168ffaeb
+	bl       SaveSub_02111320         ; 0226D6C0 168ffaeb
 	cmp      r0, #0                   ; 0226D6C4 000050e3
 	bne      .loc_0226D928            ; 0226D6C8 9600001a
 	ldr      r1, [sl, #0x4c]          ; 0226D6CC 4c109ae5

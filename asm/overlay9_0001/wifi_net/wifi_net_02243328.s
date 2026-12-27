@@ -7376,7 +7376,7 @@ UiYbBgOption_02248534::
 	mov      r0, r5                   ; 0224863C 0500a0e1
 	mov      r2, r4                   ; 02248640 0420a0e1
 	mov      r1, #0                   ; 02248644 0010a0e3
-	bl       Sub_02002440             ; 02248648 7ce7f6eb
+	bl       SoftSub_02002440         ; 02248648 7ce7f6eb
 	mov      r0, r5                   ; 0224864C 0500a0e1
 	bl       Sub_0225A69C             ; 02248650 114800eb
 	; HW: Engine B display regs

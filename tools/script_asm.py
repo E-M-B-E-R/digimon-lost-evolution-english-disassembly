@@ -37,7 +37,7 @@ sys.path.insert(0, HERE)
 import checks  # noqa: E402
 import script_dis  # noqa: E402
 import text_data  # noqa: E402
-from script_ops import MSG_ARGS, OPS, extra_args  # noqa: E402
+from script_ops import MSG_ARGS, OPS, extra_args, mnemonic  # noqa: E402
 
 DEFAULT_DIR = os.path.join(ROOT, "data", "scripts")
 PAK_NAME = "SCRIPT_DATA_ROM.PAK"
@@ -63,11 +63,6 @@ def _num(v):
     if v < 0:
         return str(v)
     return "0x%X" % v if v > 9 else str(v)
-
-
-def mnemonic(op):
-    name = OPS[op][0]
-    return "%s_%d" % (name, op) if name else "op%d" % op
 
 
 def position_lists(raw):

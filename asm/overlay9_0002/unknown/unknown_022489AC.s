@@ -2149,7 +2149,7 @@ UnitPanelsUpdate::
 	cmp      r0, #0                   ; 0224A904 000050e3
 	bne      .loc_0224A920            ; 0224A908 0400001a
 	mov      r0, #0xec                ; 0224A90C ec00a0e3
-	bl       Thunk_02088128           ; 0224A910 04f6f8eb
+	bl       ImageLoad                ; 0224A910 04f6f8eb
 	ldr      r0, [r4]                 ; 0224A914 000094e5
 	add      r0, r0, #0x500           ; 0224A918 050c80e2
 	strh     r7, [r0, #0x42]          ; 0224A91C b274c0e1
@@ -2529,7 +2529,7 @@ UnitPanelsUpdate::
 	mov      r0, #0                   ; 0224AE70 0000a0e3
 	mov      r1, #5                   ; 0224AE74 0510a0e3
 	mov      r2, #0x3a                ; 0224AE78 3a20a0e3
-	bl       Sub_0207FEC4             ; 0224AE7C 10d4f8eb
+	bl       BlendSetPercent          ; 0224AE7C 10d4f8eb
 	b        .loc_0224C870            ; 0224AE80 7a0600ea
 .loc_0224AE84:
 	mov      r0, r6                   ; 0224AE84 0600a0e1
@@ -2537,7 +2537,7 @@ UnitPanelsUpdate::
 	mov      r2, #0x3a                ; 0224AE8C 3a20a0e3
 	mov      r3, #0x64                ; 0224AE90 6430a0e3
 	str      r6, [sp]                 ; 0224AE94 00608de5
-	bl       Sub_0207FEC4             ; 0224AE98 09d4f8eb
+	bl       BlendSetPercent          ; 0224AE98 09d4f8eb
 	stm      sp, {r8, sb}             ; 0224AE9C 00038de8
 	mov      r0, r6                   ; 0224AEA0 0600a0e1
 	mov      r1, r6                   ; 0224AEA4 0610a0e1
@@ -2584,7 +2584,7 @@ UnitPanelsUpdate::
 	cmp      r0, #0                   ; 0224AF3C 000050e3
 	bne      .loc_0224AF58            ; 0224AF40 0400001a
 	mov      r0, #0xec                ; 0224AF44 ec00a0e3
-	bl       Thunk_02088128           ; 0224AF48 76f4f8eb
+	bl       ImageLoad                ; 0224AF48 76f4f8eb
 	ldr      r0, [r4]                 ; 0224AF4C 000094e5
 	add      r0, r0, #0x500           ; 0224AF50 050c80e2
 	strh     r7, [r0, #0x42]          ; 0224AF54 b274c0e1
@@ -2996,7 +2996,7 @@ UnitPanelsUpdate::
 	mov      r2, #0x3a                ; 0224B52C 3a20a0e3
 	mov      r3, #0x64                ; 0224B530 6430a0e3
 	str      r6, [sp]                 ; 0224B534 00608de5
-	bl       Sub_0207FEC4             ; 0224B538 61d2f8eb
+	bl       BlendSetPercent          ; 0224B538 61d2f8eb
 	str      r8, [sp]                 ; 0224B53C 00808de5
 	stmib    sp, {r5, r6}             ; 0224B540 60008de9
 	mov      r0, r6                   ; 0224B544 0600a0e1
@@ -3050,7 +3050,7 @@ UnitPanelsUpdate::
 	cmp      r0, #0                   ; 0224B5F8 000050e3
 	bne      .loc_0224B614            ; 0224B5FC 0400001a
 	mov      r0, #0xec                ; 0224B600 ec00a0e3
-	bl       Thunk_02088128           ; 0224B604 c7f2f8eb
+	bl       ImageLoad                ; 0224B604 c7f2f8eb
 	ldr      r0, [r4]                 ; 0224B608 000094e5
 	add      r0, r0, #0x500           ; 0224B60C 050c80e2
 	strh     r7, [r0, #0x42]          ; 0224B610 b274c0e1
@@ -3124,7 +3124,7 @@ UnitPanelsUpdate::
 	mov      r2, #0x3a                ; 0224B710 3a20a0e3
 	mov      r3, #0x64                ; 0224B714 6430a0e3
 	str      r6, [sp]                 ; 0224B718 00608de5
-	bl       Sub_0207FEC4             ; 0224B71C e8d1f8eb
+	bl       BlendSetPercent          ; 0224B71C e8d1f8eb
 	stm      sp, {r5, r8}             ; 0224B720 20018de8
 	mov      r0, r6                   ; 0224B724 0600a0e1
 	mov      r1, r6                   ; 0224B728 0610a0e1
@@ -3659,7 +3659,7 @@ UnitPanelsUpdate::
 	ldrb     r3, [r1, #0x51b]         ; 0224BEB4 1b35d1e5
 	mov      r1, #5                   ; 0224BEB8 0510a0e3
 	mov      r2, #0x3a                ; 0224BEBC 3a20a0e3
-	bl       Sub_0207FEC4             ; 0224BEC0 ffcff8eb
+	bl       BlendSetPercent          ; 0224BEC0 ffcff8eb
 	ldr      r1, [r8]                 ; 0224BEC4 001098e5
 	ldr      r0, [r1, #0x500]         ; 0224BEC8 000591e5
 	cmp      r0, #0x4b0               ; 0224BECC 4b0e50e3
@@ -4096,7 +4096,7 @@ UnitPanelsUpdate::
 	ldrb     r3, [r1, #0x51b]         ; 0224C4F0 1b35d1e5
 	mov      r1, #5                   ; 0224C4F4 0510a0e3
 	mov      r2, #0x3a                ; 0224C4F8 3a20a0e3
-	bl       Sub_0207FEC4             ; 0224C4FC 70cef8eb
+	bl       BlendSetPercent          ; 0224C4FC 70cef8eb
 	ldr      r1, [r7]                 ; 0224C500 001097e5
 	ldr      r0, [r1, #0x500]         ; 0224C504 000591e5
 	cmp      r0, r6                   ; 0224C508 060050e1
@@ -4401,7 +4401,7 @@ UnitSub_0224C8E8::
 	strh     r2, [r0, #0x2e]          ; 0224C910 be22c0e1
 	mov      r1, r4                   ; 0224C914 0410a0e1
 	mov      r0, #0                   ; 0224C918 0000a0e3
-	bl       Sub_0207F640             ; 0224C91C 47cbf8eb
+	bl       PaletteGetPtr            ; 0224C91C 47cbf8eb
 	ldr      r1, [pc, #0x228]         ; 0224C920 28129fe5
 	mov      r2, r4                   ; 0224C924 0420a0e1
 	ldr      r1, [r1]                 ; 0224C928 001091e5
@@ -4418,7 +4418,7 @@ UnitSub_0224C8E8::
 	strh     r1, [r0, #0x30]          ; 0224C950 b013c0e1
 	mov      r0, #0                   ; 0224C954 0000a0e3
 	mov      r1, #0x90                ; 0224C958 9010a0e3
-	bl       Sub_0207F640             ; 0224C95C 37cbf8eb
+	bl       PaletteGetPtr            ; 0224C95C 37cbf8eb
 	ldr      r1, [pc, #0x1e8]         ; 0224C960 e8119fe5
 	mov      r2, #0xa0                ; 0224C964 a020a0e3
 	ldr      r1, [r1]                 ; 0224C968 001091e5
@@ -4436,7 +4436,7 @@ UnitSub_0224C8E8::
 	strh     r1, [r0, #0x32]          ; 0224C994 b213c0e1
 	mov      r0, #0                   ; 0224C998 0000a0e3
 	mov      r1, #0x60                ; 0224C99C 6010a0e3
-	bl       Sub_0207F640             ; 0224C9A0 26cbf8eb
+	bl       PaletteGetPtr            ; 0224C9A0 26cbf8eb
 	ldr      r1, [pc, #0x1a4]         ; 0224C9A4 a4119fe5
 	mov      r2, #0xc0                ; 0224C9A8 c020a0e3
 	ldr      r1, [r1]                 ; 0224C9AC 001091e5
@@ -4567,7 +4567,7 @@ UnitSub_0224CB5C::
 	add      r0, r4, #6               ; 0224CB64 060084e2
 	lsl      r1, r0, #4               ; 0224CB68 0012a0e1
 	mov      r0, #0                   ; 0224CB6C 0000a0e3
-	bl       Sub_0207F640             ; 0224CB70 b2caf8eb
+	bl       PaletteGetPtr            ; 0224CB70 b2caf8eb
 	ldr      r1, [pc, #0x14]          ; 0224CB74 14109fe5
 	mov      r2, #0x20                ; 0224CB78 2020a0e3
 	ldr      r1, [r1]                 ; 0224CB7C 001091e5
@@ -4738,7 +4738,7 @@ BattleSub_0224CD14::
 	mov      r1, #2                   ; 0224CD58 0210a0e3
 	mov      r2, #0x38                ; 0224CD5C 3820a0e3
 	str      r3, [sp]                 ; 0224CD60 00308de5
-	bl       Sub_0207FEC4             ; 0224CD64 56ccf8eb
+	bl       BlendSetPercent          ; 0224CD64 56ccf8eb
 	mov      r0, r5                   ; 0224CD68 0500a0e1
 	bl       BattleSub_022423B8       ; 0224CD6C 91d5ffeb
 	mov      r2, r4                   ; 0224CD70 0420a0e1
@@ -4924,7 +4924,7 @@ BattleSub_0224CF68::
 	mov      r2, r7                   ; 0224CFA8 0720a0e1
 	mov      r3, r6                   ; 0224CFAC 0630a0e1
 	str      r4, [sp]                 ; 0224CFB0 00408de5
-	bl       Sub_0207FEC4             ; 0224CFB4 c2cbf8eb
+	bl       BlendSetPercent          ; 0224CFB4 c2cbf8eb
 	ldr      r0, [r5]                 ; 0224CFB8 000095e5
 	add      r1, r0, #0x900           ; 0224CFBC 091c80e2
 	ldrsh    r3, [r1, #0xea]          ; 0224CFC0 fa3ed1e1
@@ -5135,7 +5135,7 @@ BattleSub_0224CF68::
 	blo      .loc_0224D034            ; 0224D2E0 53ffff3a
 	mov      r4, #0xeb                ; 0224D2E4 eb40a0e3
 	mov      r0, r4                   ; 0224D2E8 0400a0e1
-	bl       Thunk_02088128           ; 0224D2EC 8debf8eb
+	bl       ImageLoad                ; 0224D2EC 8debf8eb
 	mov      r1, #2                   ; 0224D2F0 0210a0e3
 	mov      r0, #0                   ; 0224D2F4 0000a0e3
 	str      r1, [sp]                 ; 0224D2F8 00108de5
@@ -7648,7 +7648,7 @@ BattleSub_0224F5DC::
 	sub      sp, sp, #0xc             ; 0224F5E0 0cd04de2
 	mov      r5, #0xcb                ; 0224F5E4 cb50a0e3
 	mov      r0, r5                   ; 0224F5E8 0500a0e1
-	bl       Thunk_02088128           ; 0224F5EC cde2f8eb
+	bl       ImageLoad                ; 0224F5EC cde2f8eb
 	mov      r4, #0                   ; 0224F5F0 0040a0e3
 	str      r4, [sp]                 ; 0224F5F4 00408de5
 	str      r4, [sp, #4]             ; 0224F5F8 04408de5
@@ -7688,7 +7688,7 @@ BattleSub_0224F638::
 	strh     r7, [sp, #0x16]          ; 0224F664 b671cde1
 	strh     sb, [sp, #0xc]           ; 0224F668 bc90cde1
 	strh     r1, [sp, #0xe]           ; 0224F66C be10cde1
-	bl       Thunk_02088128           ; 0224F670 ace2f8eb
+	bl       ImageLoad                ; 0224F670 ace2f8eb
 	mov      r6, #1                   ; 0224F674 0160a0e3
 	add      r5, sp, #0x10            ; 0224F678 10508de2
 	str      r6, [sp]                 ; 0224F67C 00608de5
@@ -7712,7 +7712,7 @@ BattleSub_0224F638::
 	strh     sb, [sp, #0x10]          ; 0224F6C4 b091cde1
 	strh     sb, [sp, #0x12]          ; 0224F6C8 b291cde1
 	strh     sb, [sp, #0xe]           ; 0224F6CC be90cde1
-	bl       Thunk_02088128           ; 0224F6D0 94e2f8eb
+	bl       ImageLoad                ; 0224F6D0 94e2f8eb
 	mov      r0, #2                   ; 0224F6D4 0200a0e3
 	stm      sp, {r0, r5}             ; 0224F6D8 21008de8
 	mov      r0, r6                   ; 0224F6DC 0600a0e1

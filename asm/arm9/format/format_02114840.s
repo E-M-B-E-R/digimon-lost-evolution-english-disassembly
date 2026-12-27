@@ -350,7 +350,7 @@ Format_02114840::
 	strb     r3, [sp, #0x25]          ; 02114D30 2530cde5
 	strb     r7, [sp, #0x26]          ; 02114D34 2670cde5
 	strb     r7, [sp, #0x27]          ; 02114D38 2770cde5
-	bl       CacheMpu_02110CD0        ; 02114D3C e3efffeb
+	bl       SaveScreenStart          ; 02114D3C e3efffeb
 	add      r0, r4, #0x7d0           ; 02114D40 7d0e84e2
 	add      sp, sp, #0xd4            ; 02114D44 d4d08de2
 	str      r0, [r8, #0x1c]          ; 02114D48 1c0088e5
@@ -1706,7 +1706,7 @@ Sub_0211588C::
 	strb     r2, [sp, #0x35]          ; 02115EF0 3520cde5
 	strb     r2, [sp, #0x36]          ; 02115EF4 3620cde5
 	strb     r2, [sp, #0x37]          ; 02115EF8 3720cde5
-	bl       CacheMpu_02110CD0        ; 02115EFC 73ebffeb
+	bl       SaveScreenStart          ; 02115EFC 73ebffeb
 	sub      r0, r4, #0x64            ; 02115F00 640044e2
 	add      sp, sp, #0x84            ; 02115F04 84d08de2
 	str      r0, [sl, #0x1c]          ; 02115F08 1c008ae5
@@ -2456,7 +2456,7 @@ Sub_02116480::
 	strb     r3, [sp, #0x71]          ; 02116920 7130cde5
 	strb     r2, [sp, #0x72]          ; 02116924 7220cde5
 	strb     r2, [sp, #0x73]          ; 02116928 7320cde5
-	bl       CacheMpu_02110CD0        ; 0211692C e7e8ffeb
+	bl       SaveScreenStart          ; 0211692C e7e8ffeb
 	add      r0, r4, #0x3e8           ; 02116930 fa0f84e2
 	add      sp, sp, #0x130           ; 02116934 13de8de2
 	str      r0, [r7, #0x1c]          ; 02116938 1c0087e5
@@ -2696,7 +2696,7 @@ CacheMpu_02116B4C::
 Sub_02116BA0::
 ; Contains a loop
 ; arm at 0x02116BA0, 0x528 bytes
-; calls: TaskGetCurrent, Thunk_021170E8, MiCpuFill8, Sub_020E9B74, Sub_020AF3FC, Format_020AF3C4, Sub_020AF478, Thunk_020AF494 ...
+; calls: TaskGetCurrent, Thunk_021170E8, MiCpuFill8, Sub_020E9B74, Sub_020AF3FC, PasswordScreenStart, PasswordScreenIsClosed, Thunk_020AF494 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02116BA0 f0412de9
@@ -2824,13 +2824,13 @@ Sub_02116BA0::
 	str      r0, [r6]                 ; 02116D4C 000086e5
 	ldm      r8, {r0, r1, r2, r3}     ; 02116D50 0f0098e8
 	bl       Sub_020AF3FC             ; 02116D54 a861feeb
-	bl       Format_020AF3C4          ; 02116D58 9961feeb
+	bl       PasswordScreenStart      ; 02116D58 9961feeb
 	add      r0, r5, #0x430           ; 02116D5C 430e85e2
 	add      sp, sp, #0xb8            ; 02116D60 b8d08de2
 	str      r0, [r4, #0x1c]          ; 02116D64 1c0084e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 02116D68 f081bde8
 .loc_02116D6C:
-	bl       Sub_020AF478             ; 02116D6C c161feeb
+	bl       PasswordScreenIsClosed   ; 02116D6C c161feeb
 	cmp      r0, #0                   ; 02116D70 000050e3
 	addeq    sp, sp, #0xb8            ; 02116D74 b8d08d02
 	popeq    {r4, r5, r6, r7, r8, pc} ; 02116D78 f081bd08
@@ -3022,7 +3022,7 @@ Sub_02116BA0::
 	strb     r3, [sp, #0x34]          ; 02117014 3430cde5
 	strb     r2, [sp, #0x36]          ; 02117018 3620cde5
 	strb     r2, [sp, #0x37]          ; 0211701C 3720cde5
-	bl       CacheMpu_02110CD0        ; 02117020 2ae7ffeb
+	bl       SaveScreenStart          ; 02117020 2ae7ffeb
 	add      sp, sp, #0xb8            ; 02117024 b8d08de2
 	str      r6, [r4, #0x1c]          ; 02117028 1c6084e5
 	pop      {r4, r5, r6, r7, r8, pc} ; 0211702C f081bde8
@@ -3118,7 +3118,7 @@ Sub_021170F0::
 	.word    0x02146084          ; 02117100
 
 
-CacheMpu_02117104::
+WfcCheckStart::
 ; General logic (not yet identified)
 ; arm at 0x02117104, 0x64 bytes, class: cache_mpu
 ; calls: OverlayLoad, CacheMpu_020076A4, Sub_020AD398, TaskCreate
@@ -3151,11 +3151,11 @@ CacheMpu_02117104::
 	str      r5, [r0, #0x20]          ; 02117158 205080e5
 	str      r1, [r5]                 ; 0211715C 001085e5
 	pop      {r3, r4, r5, pc}         ; 02117160 3880bde8
-	; func pointer -> Sub_02117168
+	; func pointer -> WfcCheckUpdate
 	.word    0x02117168          ; 02117164
 
 
-Sub_02117168::
+WfcCheckUpdate::
 ; General logic (not yet identified)
 ; arm at 0x02117168, 0x144 bytes
 ; calls: TaskGetCurrent, Sub_0207EC24, ScreenEffectStart, Sub_02111110, Sub_02111140, Sub_021111B0, Sub_02111304, Sub_020AD398 ...

@@ -2251,7 +2251,7 @@ MenuSub_020BC9AC::
 MenuSub_020BCDA0::
 ; General logic (not yet identified)
 ; arm at 0x020BCDA0, 0xB0 bytes
-; calls: ObjFlagsSet, ObjSetAnim, ObjGetAnim, Sub_020850D8
+; calls: ObjFlagsSet, ObjSetAnim, ObjGetAnim, ObjGetFlags
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020BCDA0 70402de9
@@ -2289,7 +2289,7 @@ MenuSub_020BCDA0::
 	ldr      r1, [r5, #0x8c]          ; 020BCE18 8c1095e5
 	mov      r6, r0                   ; 020BCE1C 0060a0e1
 	ldr      r0, [r1, #0x28]          ; 020BCE20 280091e5
-	bl       Sub_020850D8             ; 020BCE24 ab20ffeb
+	bl       ObjGetFlags              ; 020BCE24 ab20ffeb
 	cmp      r6, #1                   ; 020BCE28 010056e3
 	bne      .loc_020BCE48            ; 020BCE2C 0500001a
 	tst      r0, #0x40                ; 020BCE30 400010e3
@@ -8928,7 +8928,7 @@ MenuPartyUpdate::
 MenuPartyEnd::
 ; Contains a loop
 ; arm at 0x020C2A00, 0xF4 bytes
-; calls: TaskGetCurrent, CanvasFree, ResourceRefRelease, UiObjSlotsResetOrFree, MenuSub_020B8E68, MenuSub_020B8F48, Sub_0207FF4C, Sub_0208AFC0 ...
+; calls: TaskGetCurrent, CanvasFree, ResourceRefRelease, UiObjSlotsResetOrFree, MenuSub_020B8E68, MenuSub_020B8F48, BlendOff, PaletteAnimStop ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020C2A00 38402de9
@@ -8973,12 +8973,12 @@ MenuPartyEnd::
 	bgt      .loc_020C2A6C            ; 020C2A94 f4ffffca
 .loc_020C2A98:
 	ldr      r0, [r4, #0x20]          ; 020C2A98 200094e5
-	bl       Sub_0207FF4C             ; 020C2A9C 2af5feeb
+	bl       BlendOff                 ; 020C2A9C 2af5feeb
 	ldr      r0, [r4, #0x8c]          ; 020C2AA0 8c0094e5
 	ldr      r0, [r0, #0x184]         ; 020C2AA4 840190e5
 	cmp      r0, #0                   ; 020C2AA8 000050e3
 	beq      .loc_020C2AC0            ; 020C2AAC 0300000a
-	bl       Sub_0208AFC0             ; 020C2AB0 4221ffeb
+	bl       PaletteAnimStop          ; 020C2AB0 4221ffeb
 	ldr      r0, [r4, #0x8c]          ; 020C2AB4 8c0094e5
 	mov      r1, #0                   ; 020C2AB8 0010a0e3
 	str      r1, [r0, #0x184]         ; 020C2ABC 841180e5

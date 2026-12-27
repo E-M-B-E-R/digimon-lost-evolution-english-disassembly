@@ -14,6 +14,7 @@
 | [items](items.md) | items, their effects, shops, quests, pickups |
 | [skills](skills.md) | skill records |
 | [script_vm](script_vm.md) | event scripts: scenes, conditions, warps |
+| [script_commands](script_commands.md) | every script command with its operands |
 | [maps](maps.md) | walls, exits, positions, scenery |
 | [graphics](graphics.md) | sprites, DigiPlates, backgrounds, map pictures |
 
@@ -34,7 +35,6 @@
 |---|---|
 | [patching](patching.md) | sharing a hack, and patches written in Python |
 | [data_formats](data_formats.md) | the game's archives and what is in them |
-| [roadmap](roadmap.md) | what is converted and what is left |
 | [CONTRIBUTING](../CONTRIBUTING.md) | how to help, how to update a fork |
 
 ## Words used here

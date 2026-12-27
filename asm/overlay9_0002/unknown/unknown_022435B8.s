@@ -1568,7 +1568,7 @@ BattleSub_02244A3C::
 	pop      {r4, r5, r6, r7, pc}     ; 02244A7C f080bde8
 .loc_02244A80:
 	ldr      r0, [r2, #0x1c]          ; 02244A80 1c0092e5
-	bl       Thunk_02088128           ; 02244A84 a70df9eb
+	bl       ImageLoad                ; 02244A84 a70df9eb
 	mov      r0, #4                   ; 02244A88 0400a0e3
 	stm      sp, {r0, r6}             ; 02244A8C 41008de8
 	str      r6, [sp, #8]             ; 02244A90 08608de5
@@ -2221,7 +2221,7 @@ Sub_022452A4::
 	add      r1, r1, #0x100           ; 02245318 011c81e2
 	str      sb, [sp, #8]             ; 0224531C 08908de5
 	mov      r3, r5                   ; 02245320 0530a0e1
-	bl       Sub_0208AEC0             ; 02245324 e516f9eb
+	bl       PaletteFlashStart        ; 02245324 e516f9eb
 	ldr      r1, [r4]                 ; 02245328 001094e5
 	add      r1, r1, r8               ; 0224532C 081081e0
 	str      r0, [r1, #0x1bc]         ; 02245330 bc0181e5
@@ -2465,7 +2465,7 @@ UnitFadeApply::
 	mov      r2, #0x38                ; 022455E8 3820a0e3
 	mov      r3, #0x64                ; 022455EC 6430a0e3
 	str      ip, [sp]                 ; 022455F0 00c08de5
-	bl       Sub_0207FEC4             ; 022455F4 32eaf8eb
+	bl       BlendSetPercent          ; 022455F4 32eaf8eb
 	pop      {r3, pc}                 ; 022455F8 0880bde8
 	.word    0x0225F900          ; 022455FC
 
@@ -2516,7 +2516,7 @@ UnitsFadeUpdate::
 	strb     r1, [r3, #0x23f]         ; 02245688 3f12c3e5
 	ldr      r1, [r4]                 ; 0224568C 001094e5
 	strb     r0, [r1, #0x23e]         ; 02245690 3e02c1e5
-	bl       Sub_0207FF4C             ; 02245694 2ceaf8eb
+	bl       BlendOff                 ; 02245694 2ceaf8eb
 .loc_02245698:
 	ldr      r4, [pc, #0x4a4]         ; 02245698 a4449fe5
 	ldr      r2, [r4]                 ; 0224569C 002094e5
@@ -2542,7 +2542,7 @@ UnitsFadeUpdate::
 	bne      .loc_022456FC            ; 022456EC 0200001a
 	mov      r0, #0                   ; 022456F0 0000a0e3
 	strb     r0, [r2, #0x23e]         ; 022456F4 3e02c2e5
-	bl       Sub_0207FF4C             ; 022456F8 13eaf8eb
+	bl       BlendOff                 ; 022456F8 13eaf8eb
 .loc_022456FC:
 	ldr      r4, [pc, #0x440]         ; 022456FC 40449fe5
 	ldr      r0, [r4]                 ; 02245700 000094e5
@@ -5540,7 +5540,7 @@ BattleSub_02247F60::
 	mov      r2, #0x3a                ; 02247F74 3a20a0e3
 	mov      r3, #0x64                ; 02247F78 6430a0e3
 	str      r4, [sp]                 ; 02247F7C 00408de5
-	bl       Sub_0207FEC4             ; 02247F80 cfdff8eb
+	bl       BlendSetPercent          ; 02247F80 cfdff8eb
 	mov      r0, #0x20                ; 02247F84 2000a0e3
 	str      r0, [sp]                 ; 02247F88 00008de5
 	mov      r0, #0x18                ; 02247F8C 1800a0e3
@@ -5739,7 +5739,7 @@ BattleSub_022481B4::
 	cmp      r0, #0                   ; 022481E0 000050e3
 	beq      .loc_022481FC            ; 022481E4 0400000a
 	mov      r0, #0xec                ; 022481E8 ec00a0e3
-	bl       Thunk_02088148           ; 022481EC d5fff8eb
+	bl       ImageFree                ; 022481EC d5fff8eb
 	ldr      r0, [r4]                 ; 022481F0 000094e5
 	add      r0, r0, #0x500           ; 022481F4 050c80e2
 	strh     r5, [r0, #0x42]          ; 022481F8 b254c0e1

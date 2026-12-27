@@ -598,7 +598,7 @@ MenuSub_020D34FC::
 MenuSub_020D3784::
 ; General logic (not yet identified)
 ; arm at 0x020D3784, 0xA0 bytes
-; calls: ObjFlagsSet, ObjSetAnim, ObjGetAnim, Sub_020850D8
+; calls: ObjFlagsSet, ObjSetAnim, ObjGetAnim, ObjGetFlags
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020D3784 70402de9
@@ -632,7 +632,7 @@ MenuSub_020D3784::
 	ldr      r1, [r5, #0x8c]          ; 020D37EC 8c1095e5
 	mov      r6, r0                   ; 020D37F0 0060a0e1
 	ldr      r0, [r1, #0x2c]          ; 020D37F4 2c0091e5
-	bl       Sub_020850D8             ; 020D37F8 36c6feeb
+	bl       ObjGetFlags              ; 020D37F8 36c6feeb
 	cmp      r6, #1                   ; 020D37FC 010056e3
 	bne      .loc_020D381C            ; 020D3800 0500001a
 	tst      r0, #0x40                ; 020D3804 400010e3
@@ -4179,7 +4179,7 @@ Sub_020D6118::
 	pop      {r3, r4, r5, pc}         ; 020D6148 3880bde8
 
 
-ScriptSub_020D614C::
+QuestFinish::
 ; Contains a loop
 ; arm at 0x020D614C, 0xB0 bytes
 ; calls: QuestDataOpen, QuestDataGet, EventFlagClear, EventFlagSet, Sub_020AEA40, SaveDigimonFindSlot, SaveDigimonGet, QuestDataClose
@@ -4236,7 +4236,7 @@ ScriptSub_020D614C::
 	pop      {r3, r4, r5, pc}         ; 020D61F8 3880bde8
 
 
-Sub_020D61FC::
+QuestCountFinished::
 ; Contains a loop
 ; arm at 0x020D61FC, 0x50 bytes
 ; calls: QuestDataOpen, QuestDataGet, EventFlagTest, QuestDataClose
@@ -4268,11 +4268,11 @@ Sub_020D61FC::
 MenuSub_020D624C::
 ; Uses multiply instructions
 ; arm at 0x020D624C, 0x30 bytes
-; calls: Sub_020D61FC
+; calls: QuestCountFinished
 ; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020D624C 08402de9
-	bl       Sub_020D61FC             ; 020D6250 e9ffffeb
+	bl       QuestCountFinished       ; 020D6250 e9ffffeb
 	mov      r1, #0x64                ; 020D6254 6410a0e3
 	mul      r1, r0, r1               ; 020D6258 900101e0
 	ldr      r2, [pc, #0x14]          ; 020D625C 14209fe5
@@ -4352,7 +4352,7 @@ Sub_020D62DC::
 Sub_020D6324::
 ; General logic (not yet identified)
 ; arm at 0x020D6324, 0xB0 bytes
-; calls: QuestDataOpen, QuestDataGet, Sub_020AEA40, SaveDigimonFindSlot, SaveDigimonGet, EventFlagTest, Sub_020D61FC, QuestDataClose
+; calls: QuestDataOpen, QuestDataGet, Sub_020AEA40, SaveDigimonFindSlot, SaveDigimonGet, EventFlagTest, QuestCountFinished, QuestDataClose
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020D6324 70402de9
@@ -4395,7 +4395,7 @@ Sub_020D6324::
 	cmp      r0, #0                   ; 020D63B0 000050e3
 	moveq    r6, #0                   ; 020D63B4 0060a003
 .loc_020D63B8:
-	bl       Sub_020D61FC             ; 020D63B8 8fffffeb
+	bl       QuestCountFinished       ; 020D63B8 8fffffeb
 	ldrsh    r1, [r5, #0xa8]          ; 020D63BC f81ad5e1
 	cmp      r0, r1                   ; 020D63C0 010050e1
 	movlt    r6, #0                   ; 020D63C4 0060a0b3
@@ -4404,7 +4404,7 @@ Sub_020D6324::
 	pop      {r4, r5, r6, pc}         ; 020D63D0 7080bde8
 
 
-Sub_020D63D4::
+QuestGetStep::
 ; Contains a loop
 ; arm at 0x020D63D4, 0xA4 bytes
 ; calls: QuestDataOpen, QuestDataGet, EventFlagTest, QuestDataClose
@@ -5905,7 +5905,7 @@ Sub_020D774C::
 Sub_020D77B0::
 ; Contains a loop
 ; arm at 0x020D77B0, 0x634 bytes
-; calls: ObjFlagsSet, Sub_020AE81C, MsgNameSlotSet, CanvasFree, GfxDrawClipped, Thunk_020DC4C4, CanvasCreateFromTemplate, CanvasClear ...
+; calls: ObjFlagsSet, FarmGetCount, MsgNameSlotSet, CanvasFree, GfxDrawClipped, Thunk_020DC4C4, CanvasCreateFromTemplate, CanvasClear ...
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020D77B0 f0432de9
@@ -5945,7 +5945,7 @@ Sub_020D77B0::
 	asr      sb, r0, #0x10            ; 020D7830 4098a0e1
 	cmp      sb, #8                   ; 020D7834 080059e3
 	blt      .loc_020D7800            ; 020D7838 f0ffffba
-	bl       Sub_020AE81C             ; 020D783C f65bffeb
+	bl       FarmGetCount             ; 020D783C f65bffeb
 	cmp      r0, #0                   ; 020D7840 000050e3
 	addeq    sp, sp, #0xc             ; 020D7844 0cd08d02
 	popeq    {r4, r5, r6, r7, r8, sb, pc} ; 020D7848 f083bd08
@@ -7175,14 +7175,14 @@ MenuSub_020D8970::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020D8970, 0x3D0 bytes
-; calls: Sub_020AE81C, CanvasClear, Sub_020AE894, CanvasDrawText, CanvasUpload, Sub_020AE97C, CanvasDrawNumber, Sub_020AEB70 ...
+; calls: FarmGetCount, CanvasClear, FarmGetName, CanvasDrawText, CanvasUpload, Sub_020AE97C, CanvasDrawNumber, Sub_020AEB70 ...
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020D8970 f04f2de9
 	sub      sp, sp, #0x44            ; 020D8974 44d04de2
 	mov      r4, r0                   ; 020D8978 0040a0e1
 	mov      fp, #0                   ; 020D897C 00b0a0e3
-	bl       Sub_020AE81C             ; 020D8980 a557ffeb
+	bl       FarmGetCount             ; 020D8980 a557ffeb
 	cmp      r0, #0                   ; 020D8984 000050e3
 	addeq    sp, sp, #0x44            ; 020D8988 44d08d02
 	popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020D898C f08fbd08
@@ -7196,7 +7196,7 @@ MenuSub_020D8970::
 	add      r0, r0, #0x200           ; 020D89AC 020c80e2
 	ldrsh    sb, [r0, #0x18]          ; 020D89B0 f891d0e1
 	mov      r0, sb                   ; 020D89B4 0900a0e1
-	bl       Sub_020AE894             ; 020D89B8 b557ffeb
+	bl       FarmGetName              ; 020D89B8 b557ffeb
 	ldr      r1, [r4, #0x8c]          ; 020D89BC 8c1094e5
 	mvn      r5, #0                   ; 020D89C0 0050e0e3
 	ldr      r6, [r1]                 ; 020D89C4 006091e5
@@ -7389,7 +7389,7 @@ MenuSub_020D8970::
 	ldr      r0, [r1, #0x1d4]         ; 020D8C88 d40191e5
 	orr      r0, r0, #8               ; 020D8C8C 080080e3
 	str      r0, [r1, #0x1d4]         ; 020D8C90 d40181e5
-	bl       Sub_020AE81C             ; 020D8C94 e056ffeb
+	bl       FarmGetCount             ; 020D8C94 e056ffeb
 	cmp      r0, #1                   ; 020D8C98 010050e3
 	ble      .loc_020D8CB0            ; 020D8C9C 030000da
 	ldr      r0, [r4, #0x8c]          ; 020D8CA0 8c0094e5
@@ -7482,7 +7482,7 @@ MenuSub_020D8D40::
 MenuSub_020D8DC0::
 ; General logic (not yet identified)
 ; arm at 0x020D8DC0, 0x33C bytes
-; calls: PadGetPressed, PadGetRepeat, MenuSub_020DC4E8, TouchFindRect, Sub_020AE81C, UiFadeOut, SoundEffectPlay, MenuSub_020D8970 ...
+; calls: PadGetPressed, PadGetRepeat, MenuSub_020DC4E8, TouchFindRect, FarmGetCount, UiFadeOut, SoundEffectPlay, MenuSub_020D8970 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020D8DC0 f0432de9
@@ -7544,7 +7544,7 @@ MenuSub_020D8DC0::
 	movge    r1, #4                   ; 020D8E9C 0410a0a3
 	strhge   r1, [r0, #0xea]          ; 020D8EA0 ba1ec0a1
 .loc_020D8EA4:
-	bl       Sub_020AE81C             ; 020D8EA4 5c56ffeb
+	bl       FarmGetCount             ; 020D8EA4 5c56ffeb
 	cmp      r0, #1                   ; 020D8EA8 010050e3
 	ble      .loc_020D8F44            ; 020D8EAC 240000da
 	ldr      r2, [sb, #0x8c]          ; 020D8EB0 8c2099e5
@@ -11511,7 +11511,7 @@ MenuSub_020DC0D8::
 MenuSub_020DC348::
 ; General logic (not yet identified)
 ; arm at 0x020DC348, 0x84 bytes
-; calls: ObjSetAnim, ObjGetAnim, Sub_020850D8
+; calls: ObjSetAnim, ObjGetAnim, ObjGetFlags
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020DC348 70402de9
@@ -11537,7 +11537,7 @@ MenuSub_020DC348::
 	ldr      r1, [r5, #0x8c]          ; 020DC394 8c1095e5
 	mov      r6, r0                   ; 020DC398 0060a0e1
 	ldr      r0, [r1, #0x2c]          ; 020DC39C 2c0091e5
-	bl       Sub_020850D8             ; 020DC3A0 4ca3feeb
+	bl       ObjGetFlags              ; 020DC3A0 4ca3feeb
 	cmp      r6, #1                   ; 020DC3A4 010056e3
 	bne      .loc_020DC3C4            ; 020DC3A8 0500001a
 	tst      r0, #0x40                ; 020DC3AC 400010e3
@@ -12151,29 +12151,29 @@ MenuSub_020DC71C::
 	.word    0x02143B66          ; 020DC728
 
 
-Sub_020DC72C::
+DigireportSkip::
 ; General logic (not yet identified)
 ; arm at 0x020DC72C, 0x2C bytes
-; calls: Sub_020DCA54, Sub_02112AA4, Sub_020DD570, Sub_020DD3C4, Sub_020DCCA0, Thunk_020E1280
+; calls: DigireportSub_020DCA54, DigireportSub_02112AA4, DigireportSub_020DD570, DigireportSub_020DD3C4, DigireportSub_020DCCA0, Thunk_020E1280
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020DC72C 08402de9
-	bl       Sub_020DCA54             ; 020DC730 c70000eb
-	bl       Sub_02112AA4             ; 020DC734 dad800eb
+	bl       DigireportSub_020DCA54   ; 020DC730 c70000eb
+	bl       DigireportSub_02112AA4   ; 020DC734 dad800eb
 	bl       #0x22483d0               ; 020DC738 24af05eb
-	bl       Sub_020DD570             ; 020DC73C 8b0300eb
-	bl       Sub_020DD3C4             ; 020DC740 1f0300eb
-	bl       Sub_020DCCA0             ; 020DC744 550100eb
+	bl       DigireportSub_020DD570   ; 020DC73C 8b0300eb
+	bl       DigireportSub_020DD3C4   ; 020DC740 1f0300eb
+	bl       DigireportSub_020DCCA0   ; 020DC744 550100eb
 	bl       #0x22485d8               ; 020DC748 a2af05eb
 	mov      r0, #1                   ; 020DC74C 0100a0e3
 	bl       Thunk_020E1280           ; 020DC750 ca1200eb
 	pop      {r3, pc}                 ; 020DC754 0880bde8
 
 
-Display_020DC758::
+DigireportOpen::
 ; General logic (not yet identified)
 ; arm at 0x020DC758, 0x48 bytes, class: display
-; calls: TaskCreate, ModeChange, Sub_020DC7B0, Sub_020DD6A4
+; calls: TaskCreate, ModeChange, DigireportSub_020DC7B0, DigireportSub_020DD6A4
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020DC758 08402de9
@@ -12189,8 +12189,8 @@ Display_020DC758::
 	mov      r0, #8                   ; 020DC778 0800a0e3
 	bl       ModeChange               ; 020DC77C e29cfeeb
 	bl       #0x22483d0               ; 020DC780 12af05eb
-	bl       Sub_020DC7B0             ; 020DC784 090000eb
-	bl       Sub_020DD6A4             ; 020DC788 c50300eb
+	bl       DigireportSub_020DC7B0   ; 020DC784 090000eb
+	bl       DigireportSub_020DD6A4   ; 020DC788 c50300eb
 	pop      {r3, pc}                 ; 020DC78C 0880bde8
 	; func pointer -> Sub_020DC8CC
 	.word    0x020DC8CC          ; 020DC790

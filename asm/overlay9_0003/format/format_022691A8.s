@@ -1759,7 +1759,7 @@ Sub_0226A62C::
 	bl       TaskGetCurrent           ; 0226A630 c23af8eb
 	bl       Sub_0226A690             ; 0226A634 150000eb
 	bl       Thunk_020DFEA0           ; 0226A638 18d6f9eb
-	bl       Sub_0208C648             ; 0226A63C 0188f8eb
+	bl       SoftResetAllow           ; 0226A63C 0188f8eb
 	bl       Sub_0208C678             ; 0226A640 0c88f8eb
 	ldr      r0, [pc, #8]             ; 0226A644 08009fe5
 	mov      r1, #0                   ; 0226A648 0010a0e3
@@ -1973,7 +1973,7 @@ Sub_0226A874::
 	beq      .loc_0226A944            ; 0226A898 2900000a
 	b        .loc_0226A958            ; 0226A89C 2d0000ea
 .loc_0226A8A0:
-	bl       Sub_0208C660             ; 0226A8A0 6e87f8eb
+	bl       SoftResetForbid          ; 0226A8A0 6e87f8eb
 	bl       Sub_0208C690             ; 0226A8A4 7987f8eb
 	ldr      r1, [r4, #0xc]           ; 0226A8A8 0c1094e5
 	cmp      r1, #0                   ; 0226A8AC 000051e3
@@ -2074,7 +2074,7 @@ Sub_0226A964::
 	ldr      r0, [r4, #8]             ; 0226A9DC 080094e5
 	cmp      r0, #0                   ; 0226A9E0 000050e3
 	beq      .loc_0226AA40            ; 0226A9E4 1500000a
-	bl       Sub_0208C648             ; 0226A9E8 1687f8eb
+	bl       SoftResetAllow           ; 0226A9E8 1687f8eb
 	bl       Sub_0208C678             ; 0226A9EC 2187f8eb
 	ldr      r0, [r4, #8]             ; 0226A9F0 080094e5
 	cmp      r0, #1                   ; 0226A9F4 010050e3
@@ -3395,7 +3395,7 @@ Sub_0226B4A4::
 	strb     fp, [sp, #0x1d]          ; 0226B914 1db0cde5
 	strb     r2, [sp, #0x1e]          ; 0226B918 1e20cde5
 	strb     r2, [sp, #0x1f]          ; 0226B91C 1f20cde5
-	bl       CacheMpu_02110CD0        ; 0226B920 ea94faeb
+	bl       SaveScreenStart          ; 0226B920 ea94faeb
 	add      r0, r6, #0xa             ; 0226B924 0a0086e2
 	b        .loc_0226C68C            ; 0226B928 570300ea
 .loc_0226B92C:

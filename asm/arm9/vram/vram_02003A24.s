@@ -2169,7 +2169,7 @@ CacheMpu_02004B50::
 	.word    0x0215C1BC          ; 02004B7C
 
 
-Ipc_02004B80::
+SoftSub_02004B80::
 ; Contains a loop
 ; arm at 0x02004B80, 0x2C bytes, class: ipc
 ; calls: Ipc_02009E58
@@ -6501,10 +6501,10 @@ Sub_020073C8::
 	.word    0x02004B50          ; 02007418
 
 
-Sub_0200741C::
+SoftSub_0200741C::
 ; General logic (not yet identified)
 ; arm at 0x0200741C, 0x60 bytes
-; calls: CacheMpu_020076A4, Sub_02004EC4, Sub_0200FC3C, Irq_02004A54, Irq_02004AE0, Sub_02007D14, Ipc_02004B80
+; calls: CacheMpu_020076A4, Sub_02004EC4, Sub_0200FC3C, Irq_02004A54, Irq_02004AE0, Sub_02007D14, SoftSub_02004B80
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0200741C 10402de9
@@ -6527,7 +6527,7 @@ Sub_0200741C::
 	ldr      r1, [pc, #0x14]          ; 0200745C 14109fe5
 	mov      r0, #0x10                ; 02007460 1000a0e3
 	str      r4, [r1]                 ; 02007464 004081e5
-	bl       Ipc_02004B80             ; 02007468 c4f5ffeb
+	bl       SoftSub_02004B80         ; 02007468 c4f5ffeb
 	bl       #0x1ff81b8               ; 0200746C 51c3ffeb
 	pop      {r4, pc}                 ; 02007470 1080bde8
 	.word    0x02FFFC40          ; 02007474

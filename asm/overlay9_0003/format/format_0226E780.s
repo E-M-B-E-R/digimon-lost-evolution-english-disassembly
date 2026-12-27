@@ -527,7 +527,7 @@ NetSub_0226EBAC::
 	add      r0, r5, #0x3e8           ; 0226EE3C fa0f85e2
 	b        .loc_0226F070            ; 0226EE40 8a0000ea
 .loc_0226EE44:
-	bl       Sub_02111320             ; 0226EE44 3589faeb
+	bl       SaveSub_02111320         ; 0226EE44 3589faeb
 	cmp      r0, #0                   ; 0226EE48 000050e3
 	bne      .loc_0226F204            ; 0226EE4C ec00001a
 	bl       NetSub_02266C5C          ; 0226EE50 81dfffeb
@@ -669,7 +669,7 @@ NetSub_0226EBAC::
 	strb     r7, [sp, #0x15]          ; 0226F030 1570cde5
 	strb     r7, [sp, #0x16]          ; 0226F034 1670cde5
 	strb     r7, [sp, #0x17]          ; 0226F038 1770cde5
-	bl       CacheMpu_02110CD0        ; 0226F03C 2387faeb
+	bl       SaveScreenStart          ; 0226F03C 2387faeb
 	add      r0, r6, #0x64            ; 0226F040 640086e2
 	b        .loc_0226F070            ; 0226F044 090000ea
 .loc_0226F048:
@@ -987,7 +987,7 @@ NetSub_0226F3A0::
 	sub      r0, r4, #0x384           ; 0226F45C e10f44e2
 	b        .loc_0226F5E4            ; 0226F460 5f0000ea
 .loc_0226F464:
-	bl       Sub_02111320             ; 0226F464 ad87faeb
+	bl       SaveSub_02111320         ; 0226F464 ad87faeb
 	cmp      r0, #0                   ; 0226F468 000050e3
 	bne      .loc_0226F5E8            ; 0226F46C 5d00001a
 	ldr      r0, [r6, #0x34]          ; 0226F470 340096e5
@@ -1386,7 +1386,7 @@ NetFormatFriendCode::
 	str      r4, [r7, #0x1c]          ; 0226F994 1c4087e5
 	b        .loc_0226FBD0            ; 0226F998 8c0000ea
 .loc_0226F99C:
-	bl       Sub_02111320             ; 0226F99C 5f86faeb
+	bl       SaveSub_02111320         ; 0226F99C 5f86faeb
 	cmp      r0, #0                   ; 0226F9A0 000050e3
 	bne      .loc_0226FBD0            ; 0226F9A4 8900001a
 	mov      r0, #2                   ; 0226F9A8 0200a0e3
@@ -1442,7 +1442,7 @@ NetFormatFriendCode::
 	strb     r2, [sp, #0x31]          ; 0226FA58 3120cde5
 	strb     r2, [sp, #0x32]          ; 0226FA5C 3220cde5
 	strb     r2, [sp, #0x33]          ; 0226FA60 3320cde5
-	bl       CacheMpu_02110CD0        ; 0226FA64 9984faeb
+	bl       SaveScreenStart          ; 0226FA64 9984faeb
 	add      r0, r5, #0x64            ; 0226FA68 640085e2
 .loc_0226FA6C:
 	b        .loc_0226FA08            ; 0226FA6C e5ffffea
@@ -1491,7 +1491,7 @@ NetFormatFriendCode::
 	ldr      r0, [pc, #0xec]          ; 0226FAFC ec009fe5
 	bl       Sub_02111140             ; 0226FB00 8e85faeb
 	mov      r0, r6                   ; 0226FB04 0600a0e1
-	bl       Thunk_021111A0           ; 0226FB08 a485faeb
+	bl       SaveSub_021111A0         ; 0226FB08 a485faeb
 	mov      r0, #0x2a                ; 0226FB0C 2a00a0e3
 	bl       MsgGetStringBank7        ; 0226FB10 575afaeb
 	str      r0, [sp]                 ; 0226FB14 00008de5

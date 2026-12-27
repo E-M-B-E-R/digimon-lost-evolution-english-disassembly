@@ -3,7 +3,7 @@
     .word 0x68656164, 0xC98, 0x14EC, 0x156C, 0x2710, 0x3E9, 0x6, 0x7
 L0020:
     obj_create_59          1, 0x61, 0, 0x40, 0x80, 0, 0, 0, 0, 1
-    op61
+    obj_wait_anim_61
     spawn_slot_22          0, L00CC
     wait_frames_11         4
     spawn_slot_22          1, L0160
@@ -15,54 +15,54 @@ L0020:
     spawn_slot_22          4, L031C
     wait_frames_11         4
     spawn_slot_22          5, L03B0
-    op27                   5
+    slot_wait_27           5
     exit_0
 L00CC:
     obj_create_59          1, 0x61, 1, 0x40, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L0160:
     obj_create_59          1, 0x61, 9, 0x58, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L01F4:
     obj_create_59          1, 0x61, 0xA, 0x70, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L0288:
     obj_create_59          1, 0x61, 0xB, 0x88, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L031C:
     obj_create_59          1, 0x61, 0xC, 0xA0, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L03B0:
     obj_create_59          1, 0x61, 4, 0xB8, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         0x3C
     exit_0
 L0448:
     obj_create_59          1, 0x61, 0, 0x40, 0x80, 0, 0, 0, 0, 1
-    op61
+    obj_wait_anim_61
     spawn_slot_22          0, L04F4
     wait_frames_11         4
     spawn_slot_22          1, L0588
@@ -74,54 +74,54 @@ L0448:
     spawn_slot_22          4, L0744
     wait_frames_11         4
     spawn_slot_22          5, L07D8
-    op27                   5
+    slot_wait_27           5
     exit_0
 L04F4:
     obj_create_59          1, 0x61, 1, 0x40, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L0588:
     obj_create_59          1, 0x61, 2, 0x58, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L061C:
     obj_create_59          1, 0x61, 2, 0x70, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L06B0:
     obj_create_59          1, 0x61, 3, 0x88, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L0744:
     obj_create_59          1, 0x61, 4, 0xA0, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         -1
 L07D8:
     obj_create_59          1, 0x61, 4, 0xB0, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, 0x32, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, 0xD, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, 0x32, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, 0xD, 0, 0
     wait_frames_11         0x3C
     exit_0
 L0870:
     obj_create_59          1, 0x61, 0, 0x40, 0x80, 0, 0, 0, 0, 1
-    op61
+    obj_wait_anim_61
     spawn_slot_22          0, L091C
     wait_frames_11         4
     spawn_slot_22          1, L09B0
@@ -133,88 +133,88 @@ L0870:
     spawn_slot_22          4, L0B6C
     wait_frames_11         4
     spawn_slot_22          5, L0C00
-    op27                   5
+    slot_wait_27           5
     exit_0
 L091C:
     obj_create_59          1, 0x61, 5, 0x40, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, -50, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, -13, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, -50, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, -13, 0, 0
     wait_frames_11         -1
 L09B0:
     obj_create_59          1, 0x61, 6, 0x58, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, -50, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, -13, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, -50, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, -13, 0, 0
     wait_frames_11         -1
 L0A44:
     obj_create_59          1, 0x61, 7, 0x70, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, -50, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, -13, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, -50, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, -13, 0, 0
     wait_frames_11         -1
 L0AD8:
     obj_create_59          1, 0x61, 8, 0x88, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, -50, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, -13, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, -50, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, -13, 0, 0
     wait_frames_11         -1
 L0B6C:
     obj_create_59          1, 0x61, 8, 0x98, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, -50, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, -13, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, -50, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, -13, 0, 0
     wait_frames_11         -1
 L0C00:
     obj_create_59          1, 0x61, 8, 0xA8, 0x80, 0, 0, 0, 0, 1
-    op64                   0x10, 0, -100, 0, 0
-    op64                   0x10, 0, -50, 0, 0
-    op64                   0x10, 0, -25, 0, 0
-    op64                   0x10, 0, -13, 0, 0
+    obj_move_curve_64      0x10, 0, -100, 0, 0
+    obj_move_curve_64      0x10, 0, -50, 0, 0
+    obj_move_curve_64      0x10, 0, -25, 0, 0
+    obj_move_curve_64      0x10, 0, -13, 0, 0
     wait_frames_11         0x3C
     exit_0
 L0C98:
-    op162                  0x14D8
-    op161                  0
-    op160                  0
-    op167                  1, -1, 0x18, -8, 0
+    nop_162                0x14D8
+    field_screen_actors_161 0
+    field_screen_panel_160 0
+    camera_look_at_point_167 1, -1, 0x18, -8, 0
     actor_spawn_53         -1, 0, 9, 0x2C7, 0, 2, 0xC, 2, 1, 0, 0
     actor_spawn_53         -1, 0, 0xA, 0x2C8, 0, 2, 2, 2, 1, 0, 0
     actor_spawn_53         -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
     actor_move_rel_76      8, 1, 0x10, -8, 0x1000, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x1E
-    op81                   8, 0, 1
-    op82                   8, 1
+    actor_emote_81         8, 0, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x63, 0x4000    ;= "Hey, that there is a Highjump Pole, isn't it? I wonder if I can jump that high? I'll give it a try!"
-    op91                   0
+    digimon_say_159        1, 8, 0x63, 0x4000    ;= "Hey, that there is a Highjump Pole, isn't it? I wonder if I can jump that high? I'll give it a try!"
+    textbox_clear_91       0
     actor_move_rel_76      8, 1, -16, 8, 0x1800, 1
     wait_actor_idle_78     8, 1
     actor_set_pose_114     8, 3, 1, 1
     wait_frames_11         0x3C
-    flag_goto_47           L0E38, 0x7A, 1
+    if_flag_47             L0E38, 0x7A, 1
     spawn_slot_22          0, L0020
 L0E38:
-    flag_goto_47           L0E54, 0x7B, 1
+    if_flag_47             L0E54, 0x7B, 1
     spawn_slot_22          0, L0448
 L0E54:
-    flag_goto_47           L0E70, 0x7C, 1
+    if_flag_47             L0E70, 0x7C, 1
     spawn_slot_22          0, L0870
 L0E70:
-    op27                   0
-    flag_goto_47           L1080, 0x7A, 1
+    slot_wait_27           0
+    if_flag_47             L1080, 0x7A, 1
     camera_look_at_74      9, 0, 0, 0x800, 1
     actor_move_rel_76      8, 1, 0x10, -8, 0x2000, 1
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 0xC, -26, 0x2000, 1
-    actor_show_134         1, 8, 0
+    actor_shadow_134       1, 8, 0
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 0x12, -16, 0x2000, 1
     wait_actor_idle_78     8, 1
@@ -222,30 +222,30 @@ L0E70:
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 6, 0xA, 0x2000, 1
     wait_actor_idle_78     8, 1
-    actor_show_134         1, 8, 1
+    actor_shadow_134       1, 8, 1
     actor_move_rel_76      8, 1, 2, -6, 0x2000, 1
-    actor_show_134         1, 8, 0
+    actor_shadow_134       1, 8, 0
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 2, 2, 0x2000, 1
     wait_actor_idle_78     8, 1
-    actor_show_134         1, 8, 1
+    actor_shadow_134       1, 8, 1
     wait_frames_11         0x3C
     actor_set_pose_114     8, 3, 5, 1
     wait_frames_11         0x1E
-    op81                   8, 5, 1
-    op82                   8, 1
+    actor_emote_81         8, 5, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x64, 0x4000    ;= "Hooray! I did it! I knew I could do it! My EXP went up."
-    op91                   0
+    digimon_say_159        1, 8, 0x64, 0x4000    ;= "Hooray! I did it! I knew I could do it! My EXP went up."
+    textbox_clear_91       0
 L1080:
-    flag_goto_47           L1288, 0x7B, 1
+    if_flag_47             L1288, 0x7B, 1
     camera_look_at_74      9, 0, 0, 0x800, 1
     actor_move_rel_76      8, 1, 0x10, -8, 0x2000, 1
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 0xC, -26, 0x2000, 1
-    actor_show_134         1, 8, 0
+    actor_shadow_134       1, 8, 0
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 0x12, -16, 0x2000, 1
     wait_actor_idle_78     8, 1
@@ -253,32 +253,32 @@ L1080:
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 6, 0xA, 0x2000, 1
     wait_actor_idle_78     8, 1
-    actor_show_134         1, 8, 1
+    actor_shadow_134       1, 8, 1
     actor_move_rel_76      8, 1, 2, -6, 0x2000, 1
-    actor_show_134         1, 8, 0
+    actor_shadow_134       1, 8, 0
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 2, 2, 0x2000, 1
     wait_actor_idle_78     8, 1
-    actor_show_134         1, 8, 1
+    actor_shadow_134       1, 8, 1
     wait_frames_11         0x3C
     actor_set_pose_114     8, 3, 5, 1
     wait_frames_11         0x1E
-    op81                   8, 5, 1
-    op82                   8, 1
+    actor_emote_81         8, 5, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x64, 0x4000    ;= "Hooray! I did it! I knew I could do it! My EXP went up."
-    op91                   0
+    digimon_say_159        1, 8, 0x64, 0x4000    ;= "Hooray! I did it! I knew I could do it! My EXP went up."
+    textbox_clear_91       0
 L1288:
-    flag_goto_47           L14CC, 0x7C, 1
+    if_flag_47             L14CC, 0x7C, 1
     camera_look_at_74      9, 0, 0, 0x800, 1
     actor_move_rel_76      8, 1, 0x14, -8, 0x2000, 1
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 0x10, -16, 0x2000, 1
-    actor_show_134         1, 8, 0
+    actor_shadow_134       1, 8, 0
     wait_actor_idle_78     8, 1
-    op83                   9, 1
+    actor_remove_83        9, 1
     actor_spawn_53         -1, 0, 9, 0x2C8, 1, 2, 0xC, 2, 1, 0, 0
     actor_move_rel_76      8, 1, 0xC, -14, 0x2000, 1
     wait_actor_idle_78     8, 1
@@ -286,28 +286,28 @@ L1288:
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 3, 6, 0x2000, 1
     wait_actor_idle_78     8, 1
-    actor_show_134         1, 8, 1
+    actor_shadow_134       1, 8, 1
     actor_move_rel_76      8, 1, 8, -12, 0x2000, 1
-    actor_show_134         1, 8, 0
+    actor_shadow_134       1, 8, 0
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, 1, 8, 6, 0x2000, 1
     wait_actor_idle_78     8, 1
-    actor_show_134         1, 8, 1
+    actor_shadow_134       1, 8, 1
     wait_frames_11         0x3C
     actor_set_pose_114     8, 3, 5, 1
     wait_frames_11         0x1E
-    op81                   8, 2, 1
-    op82                   8, 1
+    actor_emote_81         8, 2, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 5, 4, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x65, 0x4000    ;= "I couldn't jump high enough. Oh well..."
-    op91                   0
+    digimon_say_159        1, 8, 0x65, 0x4000    ;= "I couldn't jump high enough. Oh well..."
+    textbox_clear_91       0
 L14CC:
     wait_frames_11         0x5A
     textbox_close_92
-    op160                  1
-    op161                  1
+    field_screen_panel_160 1
+    field_screen_actors_161 1
     exit_0
 .data
 .points  ; id, x, y

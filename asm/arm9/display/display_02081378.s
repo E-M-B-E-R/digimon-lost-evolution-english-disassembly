@@ -5409,7 +5409,7 @@ ObjFlagsClear::
 	pop      {r4, pc}                 ; 020850D4 1080bde8
 
 
-Sub_020850D8::
+ObjGetFlags::
 ; General logic (not yet identified)
 ; arm at 0x020850D8, 0x18 bytes
 ; calls: ObjHandleLookup
@@ -5442,7 +5442,7 @@ Sub_020850F0::
 	pop      {r4, pc}                 ; 02085118 1080bde8
 
 
-ScriptSub_0208511C::
+ObjMoveTo::
 ; Uses multiply instructions
 ; arm at 0x0208511C, 0xD0 bytes, class: math
 ; calls: ObjHandleLookup, Math_0200144C

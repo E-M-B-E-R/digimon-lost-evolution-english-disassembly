@@ -63,7 +63,7 @@ Sub_0225A844::
 	mov      r0, r4                   ; 0225A8F4 0400a0e1
 	bl       Memcpy_0225A7FC          ; 0225A8F8 bfffffeb
 	mov      r0, #0x6d                ; 0225A8FC 6d00a0e3
-	bl       Thunk_02088148           ; 0225A900 10b6f8eb
+	bl       ImageFree                ; 0225A900 10b6f8eb
 	pop      {r4, r5, r6, pc}         ; 0225A904 7080bde8
 
 
@@ -118,7 +118,7 @@ Sub_0225A908::
 	stm      ip, {r0, r1}             ; 0225A9A0 03008ce8
 	mov      r0, fp                   ; 0225A9A4 0b00a0e1
 	ldm      r4, {r1, r2, r3}         ; 0225A9A8 0e0094e8
-	bl       Sub_02097930             ; 0225A9AC dff3f8eb
+	bl       CurveInit                ; 0225A9AC dff3f8eb
 	add      r7, r7, #1               ; 0225A9B0 017087e2
 	cmp      r7, #4                   ; 0225A9B4 040057e3
 	blt      .loc_0225A968            ; 0225A9B8 eaffffba
@@ -183,7 +183,7 @@ Sub_0225A9CC::
 	str      r0, [r6]                 ; 0225AA74 000086e5
 .loc_0225AA78:
 	add      r0, r6, #0x14            ; 0225AA78 140086e2
-	bl       Sub_02097A24             ; 0225AA7C e8f3f8eb
+	bl       CurveStep                ; 0225AA7C e8f3f8eb
 	cmp      r0, #0                   ; 0225AA80 000050e3
 	bne      .loc_0225AAD0            ; 0225AA84 1100001a
 	ldr      r0, [r6]                 ; 0225AA88 000096e5
@@ -1241,7 +1241,7 @@ Sub_0225B728::
 	mov      r6, #0x66                ; 0225B730 6660a0e3
 	mov      r8, r0                   ; 0225B734 0080a0e1
 	mov      r0, r6                   ; 0225B738 0600a0e1
-	bl       Thunk_02088128           ; 0225B73C 79b2f8eb
+	bl       ImageLoad                ; 0225B73C 79b2f8eb
 	mov      r5, #1                   ; 0225B740 0150a0e3
 	str      r5, [sp]                 ; 0225B744 00508de5
 	mov      r4, #0xa                 ; 0225B748 0a40a0e3
@@ -1354,7 +1354,7 @@ Sub_0225B898::
 	push     {r3, lr}                 ; 0225B898 08402de9
 	bl       Memcpy_0225B8AC          ; 0225B89C 020000eb
 	mov      r0, #0x66                ; 0225B8A0 6600a0e3
-	bl       Thunk_02088148           ; 0225B8A4 27b2f8eb
+	bl       ImageFree                ; 0225B8A4 27b2f8eb
 	pop      {r3, pc}                 ; 0225B8A8 0880bde8
 
 
@@ -1544,7 +1544,7 @@ Sub_0225B9D8::
 	ldr      r0, [r0, #0x154]         ; 0225BB00 540190e5
 	cmp      r0, r4                   ; 0225BB04 040050e1
 	beq      .loc_0225BBA0            ; 0225BB08 2400000a
-	bl       Sub_020850D8             ; 0225BB0C 71a5f8eb
+	bl       ObjGetFlags              ; 0225BB0C 71a5f8eb
 	tst      r0, #0x40                ; 0225BB10 400010e3
 	beq      .loc_0225BBA0            ; 0225BB14 2100000a
 	strh     r8, [sp, #0x18]          ; 0225BB18 b881cde1
@@ -1981,7 +1981,7 @@ Sub_0225C07C::
 	mov      r0, r4                   ; 0225C0A8 0400a0e1
 	bl       Sub_0225C468             ; 0225C0AC ed0000eb
 	mov      r0, #1                   ; 0225C0B0 0100a0e3
-	bl       Sub_0207FF4C             ; 0225C0B4 a48ff8eb
+	bl       BlendOff                 ; 0225C0B4 a48ff8eb
 	pop      {r4, pc}                 ; 0225C0B8 1080bde8
 
 

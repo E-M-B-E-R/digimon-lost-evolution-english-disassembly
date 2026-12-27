@@ -446,7 +446,7 @@ Sub_020FBD98::
 	str      r0, [sb, #0xf8]          ; 020FC320 f80089e5
 .loc_020FC324:
 	ldr      r0, [sb, #0x48]          ; 020FC324 480099e5
-	bl       Sub_020850D8             ; 020FC328 6a23feeb
+	bl       ObjGetFlags              ; 020FC328 6a23feeb
 	tst      r0, #0x40                ; 020FC32C 400010e3
 	beq      .loc_020FC8A0            ; 020FC330 5a01000a
 	mov      r0, #0xd2                ; 020FC334 d200a0e3
@@ -3917,13 +3917,13 @@ MenuSub_020FF0C4::
 MenuSub_020FF160::
 ; General logic (not yet identified)
 ; arm at 0x020FF160, 0xB4 bytes
-; calls: Sub_020AE81C
+; calls: FarmGetCount
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020FF160 38402de9
 	mov      r5, r0                   ; 020FF164 0050a0e1
 	mov      r4, r1                   ; 020FF168 0140a0e1
-	bl       Sub_020AE81C             ; 020FF16C aabdfeeb
+	bl       FarmGetCount             ; 020FF16C aabdfeeb
 	cmp      r0, #0                   ; 020FF170 000050e3
 	bne      .loc_020FF198            ; 020FF174 0700001a
 	cmp      r5, #0                   ; 020FF178 000055e3
@@ -6456,7 +6456,7 @@ Sub_02100E78::
 	strb     r4, [sp, #0xd]           ; 02101300 0d40cde5
 	strb     r6, [sp, #0xe]           ; 02101304 0e60cde5
 	strb     r3, [sp, #0xf]           ; 02101308 0f30cde5
-	bl       CacheMpu_02110CD0        ; 0210130C 6f3e00eb
+	bl       SaveScreenStart          ; 0210130C 6f3e00eb
 	b        .loc_021015D4            ; 02101310 af0000ea
 .loc_02101314:
 	ldr      r0, [r4, #0x50]          ; 02101314 500094e5
@@ -7715,7 +7715,7 @@ Sub_02101E20::
 	strb     r5, [sp, #0xd]           ; 021022C0 0d50cde5
 	strb     sl, [sp, #0xe]           ; 021022C4 0ea0cde5
 	strb     r3, [sp, #0xf]           ; 021022C8 0f30cde5
-	bl       CacheMpu_02110CD0        ; 021022CC 7f3a00eb
+	bl       SaveScreenStart          ; 021022CC 7f3a00eb
 	b        .loc_02102454            ; 021022D0 5f0000ea
 .loc_021022D4:
 	ldr      r0, [r4, #0x78]          ; 021022D4 780094e5
@@ -8935,7 +8935,7 @@ Sub_02102D8C::
 	strb     r4, [sp, #0xd]           ; 021031F0 0d40cde5
 	strb     r7, [sp, #0xe]           ; 021031F4 0e70cde5
 	strb     r3, [sp, #0xf]           ; 021031F8 0f30cde5
-	bl       CacheMpu_02110CD0        ; 021031FC b33600eb
+	bl       SaveScreenStart          ; 021031FC b33600eb
 	b        .loc_02103384            ; 02103200 5f0000ea
 .loc_02103204:
 	ldr      r0, [r4, #0x50]          ; 02103204 500094e5
@@ -12766,7 +12766,7 @@ Sub_02106154::
 Sub_021061D0::
 ; General logic (not yet identified)
 ; arm at 0x021061D0, 0x188 bytes
-; calls: HeapAlloc, AllocCountInc, MiCpuFill8, Thunk_02088128, Sub_02087A48, Sub_0208AC90, Sub_020881FC
+; calls: HeapAlloc, AllocCountInc, MiCpuFill8, ImageLoad, Sub_02087A48, Sub_0208AC90, Sub_020881FC
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 021061D0 f0432de9
@@ -12795,7 +12795,7 @@ Sub_021061D0::
 	cmp      sb, #0                   ; 02106228 000059e3
 	beq      .loc_021062B4            ; 0210622C 2000000a
 	ldrsh    r0, [sb, #4]             ; 02106230 f400d9e1
-	bl       Thunk_02088128           ; 02106234 bb07feeb
+	bl       ImageLoad                ; 02106234 bb07feeb
 	ldrb     r0, [sb, #6]             ; 02106238 0600d9e5
 	mov      r4, #1                   ; 0210623C 0140a0e3
 	ldrsh    r2, [sb, #4]             ; 02106240 f420d9e1
@@ -12832,7 +12832,7 @@ Sub_021061D0::
 	cmp      r8, #0                   ; 021062B4 000058e3
 	beq      .loc_02106348            ; 021062B8 2200000a
 	ldrsh    r0, [r8, #4]             ; 021062BC f400d8e1
-	bl       Thunk_02088128           ; 021062C0 9807feeb
+	bl       ImageLoad                ; 021062C0 9807feeb
 	mov      r4, #1                   ; 021062C4 0140a0e3
 	ldrb     r0, [r8, #6]             ; 021062C8 0600d8e5
 	ldrsh    r2, [r8, #4]             ; 021062CC f420d8e1
@@ -12877,7 +12877,7 @@ Sub_021061D0::
 Sub_02106358::
 ; General logic (not yet identified)
 ; arm at 0x02106358, 0x100 bytes
-; calls: Sub_0208AFC0, Sub_0207B7B0, GfxDrawClipped, AllocCountDec, HeapFree
+; calls: PaletteAnimStop, Sub_0207B7B0, GfxDrawClipped, AllocCountDec, HeapFree
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, lr}     ; 02106358 f0402de9
@@ -12889,7 +12889,7 @@ Sub_02106358::
 	ldr      r0, [r4, #4]             ; 02106370 040094e5
 	cmp      r0, #0                   ; 02106374 000050e3
 	beq      .loc_02106388            ; 02106378 0200000a
-	bl       Sub_0208AFC0             ; 0210637C 0f13feeb
+	bl       PaletteAnimStop          ; 0210637C 0f13feeb
 	mov      r0, #0                   ; 02106380 0000a0e3
 	str      r0, [r4, #4]             ; 02106384 040084e5
 .loc_02106388:
@@ -12916,7 +12916,7 @@ Sub_02106358::
 	ldr      r0, [r4, #8]             ; 021063D4 080094e5
 	cmp      r0, #0                   ; 021063D8 000050e3
 	beq      .loc_021063EC            ; 021063DC 0200000a
-	bl       Sub_0208AFC0             ; 021063E0 f612feeb
+	bl       PaletteAnimStop          ; 021063E0 f612feeb
 	mov      r0, #0                   ; 021063E4 0000a0e3
 	str      r0, [r4, #8]             ; 021063E8 080084e5
 .loc_021063EC:

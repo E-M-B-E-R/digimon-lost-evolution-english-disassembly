@@ -15,10 +15,10 @@ Thunk_020DC7A0::
 	.word    0x0223B3A8          ; 020DC7AC
 
 
-Sub_020DC7B0::
+DigireportSub_020DC7B0::
 ; General logic (not yet identified)
 ; arm at 0x020DC7B0, 0xB0 bytes
-; calls: Sub_0207EC24, HeapAlloc, AllocCountInc, MiCpuFill8, ResourceRefAcquire, Sub_020DEF8C
+; calls: Sub_0207EC24, HeapAlloc, AllocCountInc, MiCpuFill8, ResourceRefAcquire, DigireportSub_020DEF8C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020DC7B0 70402de9
@@ -58,7 +58,7 @@ Sub_020DC7B0::
 	bl       ResourceRefAcquire       ; 020DC834 3cb1feeb
 	ldr      r0, [r4]                 ; 020DC838 000094e5
 	ldr      r0, [r0, #0x1c]          ; 020DC83C 1c0090e5
-	bl       Sub_020DEF8C             ; 020DC840 d10900eb
+	bl       DigireportSub_020DEF8C   ; 020DC840 d10900eb
 	mov      r0, #1                   ; 020DC844 0100a0e3
 	str      r0, [r4, #4]             ; 020DC848 040084e5
 	pop      {r4, r5, r6, pc}         ; 020DC84C 7080bde8
@@ -125,7 +125,7 @@ Sub_020DC8CC::
 	.word    0x0223B3A8          ; 020DC8FC
 
 
-Sub_020DC900::
+DigireportSub_020DC900::
 ; Contains a loop
 ; arm at 0x020DC900, 0x154 bytes
 ; calls: SaveDigimonGet, DigimonUidValid, Sub_020AE4C4, Sub_020AEB70, Sub_020AEB94, SpeciesGetInfo, Sub_020CBBB8, Sub_020AEBE4 ...
@@ -220,7 +220,7 @@ Sub_020DC900::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020DCA50 f88fbde8
 
 
-Sub_020DCA54::
+DigireportSub_020DCA54::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020DCA54, 0x24C bytes
@@ -378,11 +378,11 @@ Sub_020DCA54::
 	.word    0x0223B3A8          ; 020DCC9C
 
 
-Sub_020DCCA0::
+DigireportSub_020DCCA0::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020DCCA0, 0x3D4 bytes
-; calls: MiCpuFill8, Sub_020E32D8, Sub_020DC900, SaveDigimonGet, DigimonUidValid, Sub_020CF768, SpeciesGetInfo, DigimonAddExp
+; calls: MiCpuFill8, Sub_020E32D8, DigireportSub_020DC900, SaveDigimonGet, DigimonUidValid, Sub_020CF768, SpeciesGetInfo, DigimonAddExp
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020DCCA0 f0472de9
@@ -397,7 +397,7 @@ Sub_020DCCA0::
 	bl       MiCpuFill8               ; 020DCCC4 afacfceb
 	bl       Sub_020E32D8             ; 020DCCC8 821900eb
 .loc_020DCCCC:
-	bl       Sub_020DC900             ; 020DCCCC 0bffffeb
+	bl       DigireportSub_020DC900   ; 020DCCCC 0bffffeb
 	mov      r4, #0                   ; 020DCCD0 0040a0e3
 .loc_020DCCD4:
 	mov      r0, r4                   ; 020DCCD4 0400a0e1
@@ -767,7 +767,7 @@ Sub_020DD140::
 Sub_020DD1FC::
 ; General logic (not yet identified)
 ; arm at 0x020DD1FC, 0x1C8 bytes
-; calls: Sub_020CB68C, Sub_020E2FAC, Sub_02093330, Sub_020EA1E0, Sub_020AE81C
+; calls: Sub_020CB68C, Sub_020E2FAC, Sub_02093330, Sub_020EA1E0, FarmGetCount
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020DD1FC 38402de9
@@ -891,7 +891,7 @@ Sub_020DD1FC::
 	add      r0, r0, #0x22            ; 020DD398 220080e2
 	add      r0, r0, #0x2500          ; 020DD39C 250c80e2
 	bl       Sub_020EA1E0             ; 020DD3A0 8e3300eb
-	bl       Sub_020AE81C             ; 020DD3A4 1c45ffeb
+	bl       FarmGetCount             ; 020DD3A4 1c45ffeb
 	lsl      r0, r0, #0x13            ; 020DD3A8 8009a0e1
 	asr      r0, r0, #0x10            ; 020DD3AC 4008a0e1
 	bl       Sub_02093330             ; 020DD3B0 ded7feeb
@@ -901,10 +901,10 @@ Sub_020DD1FC::
 	.word    0x0223B3A8          ; 020DD3C0
 
 
-Sub_020DD3C4::
+DigireportSub_020DD3C4::
 ; Contains a loop
 ; arm at 0x020DD3C4, 0x1AC bytes
-; calls: SaveDigimonFindSlot, Sub_021100A8, SaveDigimonGet
+; calls: SaveDigimonFindSlot, DigireportSub_021100A8, SaveDigimonGet
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020DD3C4 f04f2de9
@@ -973,7 +973,7 @@ Sub_020DD3C4::
 	ldr      r0, [r1, #8]             ; 020DD4B4 080091e5
 	ldr      r1, [r1, #0xc]           ; 020DD4B8 0c1091e5
 	asr      r2, r2, #0x10            ; 020DD4BC 4228a0e1
-	bl       Sub_021100A8             ; 020DD4C0 f8ca00eb
+	bl       DigireportSub_021100A8   ; 020DD4C0 f8ca00eb
 	add      r1, sb, sl, lsl #4       ; 020DD4C4 0a1289e0
 	ldr      r0, [r1, #8]             ; 020DD4C8 080091e5
 	ldr      r1, [r1, #0xc]           ; 020DD4CC 0c1091e5
@@ -1022,10 +1022,10 @@ Sub_020DD3C4::
 	.word    0x0223B3A8          ; 020DD56C
 
 
-Sub_020DD570::
+DigireportSub_020DD570::
 ; Contains a loop
 ; arm at 0x020DD570, 0x134 bytes
-; calls: SaveDigimonGet, DigimonUidValid, Sub_020AE508, Sub_02110254, Sub_02110318
+; calls: SaveDigimonGet, DigimonUidValid, Sub_020AE508, DigireportSub_02110254, DigireportSub_02110318
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020DD570 f0432de9
@@ -1072,7 +1072,7 @@ Sub_020DD570::
 	cmp      r0, #0                   ; 020DD608 000050e3
 	beq      .loc_020DD684            ; 020DD60C 1c00000a
 	ldm      r7, {r0, r1}             ; 020DD610 030097e8
-	bl       Sub_02110254             ; 020DD614 0ecb00eb
+	bl       DigireportSub_02110254   ; 020DD614 0ecb00eb
 	cmp      r0, #0                   ; 020DD618 000050e3
 	blt      .loc_020DD684            ; 020DD61C 180000ba
 	lsl      r2, r0, #0x18            ; 020DD620 002ca0e1
@@ -1080,7 +1080,7 @@ Sub_020DD570::
 	mov      r3, r5                   ; 020DD628 0530a0e1
 	asr      r2, r2, #0x18            ; 020DD62C 422ca0e1
 	ldm      r7, {r0, r1}             ; 020DD630 030097e8
-	bl       Sub_02110318             ; 020DD634 37cb00eb
+	bl       DigireportSub_02110318   ; 020DD634 37cb00eb
 	ldr      r1, [r4]                 ; 020DD638 001094e5
 	cmp      r1, #0                   ; 020DD63C 000051e3
 	beq      .loc_020DD678            ; 020DD640 0c00000a
@@ -1112,24 +1112,24 @@ Sub_020DD570::
 	.word    0x0223B3A8          ; 020DD6A0
 
 
-Sub_020DD6A4::
+DigireportSub_020DD6A4::
 ; General logic (not yet identified)
 ; arm at 0x020DD6A4, 0x10C bytes
-; calls: Sub_020DCA54, Sub_02112AA4, Sub_020DD3C4, Sub_020DD570, Sub_020DCCA0, Sub_020AED04
+; calls: DigireportSub_020DCA54, DigireportSub_02112AA4, DigireportSub_020DD3C4, DigireportSub_020DD570, DigireportSub_020DCCA0, Sub_020AED04
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020DD6A4 10402de9
-	bl       Sub_020DCA54             ; 020DD6A8 e9fcffeb
-	bl       Sub_02112AA4             ; 020DD6AC fcd400eb
-	bl       Sub_020DD3C4             ; 020DD6B0 43ffffeb
-	bl       Sub_020DD570             ; 020DD6B4 adffffeb
+	bl       DigireportSub_020DCA54   ; 020DD6A8 e9fcffeb
+	bl       DigireportSub_02112AA4   ; 020DD6AC fcd400eb
+	bl       DigireportSub_020DD3C4   ; 020DD6B0 43ffffeb
+	bl       DigireportSub_020DD570   ; 020DD6B4 adffffeb
 	ldr      r4, [pc, #0xec]          ; 020DD6B8 ec409fe5
 	mov      r1, #0                   ; 020DD6BC 0010a0e3
 	ldr      r0, [r4]                 ; 020DD6C0 000094e5
 	ldr      r0, [r0, #0x1c]          ; 020DD6C4 1c0090e5
 	add      r0, r0, #0x2500          ; 020DD6C8 250c80e2
 	strh     r1, [r0, #0x18]          ; 020DD6CC b811c0e1
-	bl       Sub_020DCCA0             ; 020DD6D0 72fdffeb
+	bl       DigireportSub_020DCCA0   ; 020DD6D0 72fdffeb
 	cmp      r0, #0                   ; 020DD6D4 000050e3
 	ldrne    r0, [r4]                 ; 020DD6D8 00009415
 	movne    r1, #1                   ; 020DD6DC 0110a013
@@ -2083,7 +2083,7 @@ Sub_020DD7B0::
 	bl       Sub_020EA250             ; 020DE4A0 6a2f00eb
 	mov      sl, r0                   ; 020DE4A4 00a0a0e1
 	ldr      r7, [pc, #0x7c]          ; 020DE4A8 7c709fe5
-	bl       Sub_020AE81C             ; 020DE4AC da40ffeb
+	bl       FarmGetCount             ; 020DE4AC da40ffeb
 	lsl      r0, r0, #0x10            ; 020DE4B0 0008a0e1
 	asr      r1, r0, #0x10            ; 020DE4B4 4018a0e1
 	cmp      r1, #1                   ; 020DE4B8 010051e3
@@ -2363,7 +2363,7 @@ Sub_020DD7B0::
 	bl       Sub_020EA250             ; 020DE8C8 602e00eb
 	mov      sl, r0                   ; 020DE8CC 00a0a0e1
 	ldr      r6, [pc, #0x6b0]         ; 020DE8D0 b0669fe5
-	bl       Sub_020AE81C             ; 020DE8D4 d03fffeb
+	bl       FarmGetCount             ; 020DE8D4 d03fffeb
 	lsl      r0, r0, #0x10            ; 020DE8D8 0008a0e1
 	asr      r1, r0, #0x10            ; 020DE8DC 4018a0e1
 	cmp      r1, #1                   ; 020DE8E0 010051e3
@@ -2821,10 +2821,10 @@ Sub_020DD7B0::
 	.word    0x0000011E          ; 020DEF88
 
 
-Sub_020DEF8C::
+DigireportSub_020DEF8C::
 ; General logic (not yet identified)
 ; arm at 0x020DEF8C, 0x2C0 bytes
-; calls: HeapAlloc, AllocCountInc, MiCpuFill8, Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_0208AC90, Memset_020CA784 ...
+; calls: HeapAlloc, AllocCountInc, MiCpuFill8, ImageLoad, Sub_02087A48, Sub_020881FC, Sub_0208AC90, Memset_020CA784 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020DEF8C f0472de9
@@ -2850,7 +2850,7 @@ Sub_020DEF8C::
 	mov      r4, #0x68                ; 020DEFD8 6840a0e3
 	mov      r0, r4                   ; 020DEFDC 0400a0e1
 	str      r5, [r1, #0x2d8]         ; 020DEFE0 d85281e5
-	bl       Thunk_02088128           ; 020DEFE4 4fa4feeb
+	bl       ImageLoad                ; 020DEFE4 4fa4feeb
 	str      r6, [sp]                 ; 020DEFE8 00608de5
 	mov      sl, #3                   ; 020DEFEC 03a0a0e3
 	str      r6, [sp, #4]             ; 020DEFF0 04608de5
@@ -3009,7 +3009,7 @@ Sub_020DEF8C::
 Sub_020DF24C::
 ; Contains a loop
 ; arm at 0x020DF24C, 0x98 bytes
-; calls: Sub_0208AFC0, Sub_020CA888, AllocCountDec, HeapFree
+; calls: PaletteAnimStop, Sub_020CA888, AllocCountDec, HeapFree
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020DF24C 70402de9
@@ -3022,7 +3022,7 @@ Sub_020DF24C::
 	ldr      r0, [r0, #0x2dc]         ; 020DF264 dc0290e5
 	cmp      r0, #0                   ; 020DF268 000050e3
 	beq      .loc_020DF280            ; 020DF26C 0300000a
-	bl       Sub_0208AFC0             ; 020DF270 52affeeb
+	bl       PaletteAnimStop          ; 020DF270 52affeeb
 	ldr      r0, [r4]                 ; 020DF274 000094e5
 	add      r0, r0, r6, lsl #2       ; 020DF278 060180e0
 	str      r5, [r0, #0x2dc]         ; 020DF27C dc5280e5
@@ -4150,7 +4150,7 @@ Sub_020DFFD8::
 Sub_020E0014::
 ; General logic (not yet identified)
 ; arm at 0x020E0014, 0xDC bytes
-; calls: Sub_020DFD98, Sub_020DFE44, Sub_020850D8, Sub_0208506C, Sub_02085674
+; calls: Sub_020DFD98, Sub_020DFE44, ObjGetFlags, Sub_0208506C, Sub_02085674
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020E0014 f8402de9
@@ -4167,7 +4167,7 @@ Sub_020E0014::
 	popeq    {r3, r4, r5, r6, r7, pc} ; 020E0040 f880bd08
 	ldr      r0, [r4]                 ; 020E0044 000094e5
 	mov      r5, #0                   ; 020E0048 0050a0e3
-	bl       Sub_020850D8             ; 020E004C 2194feeb
+	bl       ObjGetFlags              ; 020E004C 2194feeb
 	mov      r6, r0                   ; 020E0050 0060a0e1
 	ldr      r0, [r4]                 ; 020E0054 000094e5
 	bl       Sub_0208506C             ; 020E0058 0394feeb
@@ -4582,7 +4582,7 @@ Sub_020E0534::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020E0534, 0xF4 bytes
-; calls: Sub_0208523C, Sub_02085274, Sub_020850D8, ObjSetAnimEx
+; calls: Sub_0208523C, Sub_02085274, ObjGetFlags, ObjSetAnimEx
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020E0534 f8402de9
@@ -4622,7 +4622,7 @@ Sub_020E0534::
 	cmn      r0, #1                   ; 020E05B0 010070e3
 	beq      .loc_020E0610            ; 020E05B4 1500000a
 	ldr      r0, [r5]                 ; 020E05B8 000095e5
-	bl       Sub_020850D8             ; 020E05BC c592feeb
+	bl       ObjGetFlags              ; 020E05BC c592feeb
 	tst      r0, #0x40                ; 020E05C0 400010e3
 	beq      .loc_020E0610            ; 020E05C4 1100000a
 	ldrsh    r1, [r5, #0x18]          ; 020E05C8 f811d5e1
@@ -5964,7 +5964,7 @@ Thunk_020E1280::
 Sub_020E1290::
 ; Contains a loop
 ; arm at 0x020E1290, 0x230 bytes
-; calls: Sub_0208C118, SaveDigimonGet, DigimonUidValid, SpeciesGetInfo, MiCpuFill8, MusicPlay, Sub_020E14C0
+; calls: MusicGetCurrent, SaveDigimonGet, DigimonUidValid, SpeciesGetInfo, MiCpuFill8, MusicPlay, Sub_020E14C0
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020E1290 f8432de9
@@ -5974,7 +5974,7 @@ Sub_020E1290::
 	ldrsh    r0, [r7]                 ; 020E129C f000d7e1
 	cmp      r0, #0                   ; 020E12A0 000050e3
 	bne      .loc_020E12CC            ; 020E12A4 0800001a
-	bl       Sub_0208C118             ; 020E12A8 9aabfeeb
+	bl       MusicGetCurrent          ; 020E12A8 9aabfeeb
 	str      r0, [r7, #8]             ; 020E12AC 080087e5
 	str      r5, [r7, #0x10]          ; 020E12B0 105087e5
 	str      r5, [r7, #0xc]           ; 020E12B4 0c5087e5
@@ -6127,7 +6127,7 @@ Sub_020E1290::
 Sub_020E14C0::
 ; General logic (not yet identified)
 ; arm at 0x020E14C0, 0xB4 bytes
-; calls: TaskCreate, HeapAlloc, AllocCountInc, MiCpuFill8, MiCpuCopy8, Display_020E1574, Sub_0207FEC4
+; calls: TaskCreate, HeapAlloc, AllocCountInc, MiCpuFill8, MiCpuCopy8, Display_020E1574, BlendSetPercent
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020E14C0 f8402de9
@@ -6172,7 +6172,7 @@ Sub_020E14C0::
 	mov      r1, #5                   ; 020E1550 0510a0e3
 	mov      r2, #0x3a                ; 020E1554 3a20a0e3
 	mov      r3, #0x64                ; 020E1558 6430a0e3
-	bl       Sub_0207FEC4             ; 020E155C 587afeeb
+	bl       BlendSetPercent          ; 020E155C 587afeeb
 	pop      {r3, r4, r5, r6, r7, pc} ; 020E1560 f880bde8
 	; func pointer -> Sub_020E18BC
 	.word    0x020E18BC          ; 020E1564
@@ -6283,7 +6283,7 @@ Sub_020E15D0::
 Sub_020E16B0::
 ; General logic (not yet identified)
 ; arm at 0x020E16B0, 0x188 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, CanvasClear
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, CanvasClear
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020E16B0 f0472de9
@@ -6309,7 +6309,7 @@ Sub_020E16B0::
 	strh     r1, [sp, #0x16]          ; 020E1700 b611cde1
 	strh     r7, [sp, #0xc]           ; 020E1704 bc70cde1
 	strh     r7, [sp, #0xe]           ; 020E1708 be70cde1
-	bl       Thunk_02088128           ; 020E170C 859afeeb
+	bl       ImageLoad                ; 020E170C 859afeeb
 	mov      r5, #7                   ; 020E1710 0750a0e3
 	mov      sl, #1                   ; 020E1714 01a0a0e3
 	add      r0, sp, #0x10            ; 020E1718 10008de2
@@ -6431,7 +6431,7 @@ Sub_020E1838::
 Sub_020E18BC::
 ; Contains a loop
 ; arm at 0x020E18BC, 0xD88 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020CA7D4, UiObjSetFlag2, Sub_020CA930, ScreenEffectStart, MusicPlay ...
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Sub_020CA7D4, UiObjSetFlag2, Sub_020CA930, ScreenEffectStart, MusicPlay ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E18BC f84f2de9
@@ -6450,7 +6450,7 @@ Sub_020E18BC::
 	bne      .loc_020E1A1C            ; 020E18F0 4900001a
 	mov      sb, #0xcb                ; 020E18F4 cb90a0e3
 	mov      r0, sb                   ; 020E18F8 0900a0e1
-	bl       Thunk_02088128           ; 020E18FC 099afeeb
+	bl       ImageLoad                ; 020E18FC 099afeeb
 	str      r7, [sp]                 ; 020E1900 00708de5
 	str      r7, [sp, #4]             ; 020E1904 04708de5
 	mov      r0, r7                   ; 020E1908 0700a0e1
@@ -7746,7 +7746,7 @@ Sub_020E2A24::
 Sub_020E2AC0::
 ; General logic (not yet identified)
 ; arm at 0x020E2AC0, 0x174 bytes
-; calls: TaskGetCurrent, ModeChange, Sub_020E2718, Thunk_02088128, Sub_02087A48, Sub_020FA844, Sub_020FA80C, ObjCreate
+; calls: TaskGetCurrent, ModeChange, Sub_020E2718, ImageLoad, Sub_02087A48, Sub_020FA844, Sub_020FA80C, ObjCreate
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} ; 020E2AC0 f8472de9
@@ -7777,7 +7777,7 @@ Sub_020E2AC0::
 	bl       #0x2259920               ; 020E2B20 7edb05eb
 	mov      r5, #0x62                ; 020E2B24 6250a0e3
 	mov      r0, r5                   ; 020E2B28 0500a0e1
-	bl       Thunk_02088128           ; 020E2B2C 7d95feeb
+	bl       ImageLoad                ; 020E2B2C 7d95feeb
 	stm      sp, {r7, sb}             ; 020E2B30 80028de8
 	mov      r4, #3                   ; 020E2B34 0340a0e3
 	mov      r0, r7                   ; 020E2B38 0700a0e1
@@ -7850,7 +7850,7 @@ Sub_020E2AC0::
 Sub_020E2C34::
 ; General logic (not yet identified)
 ; arm at 0x020E2C34, 0x40 bytes
-; calls: TaskGetCurrent, ObjDestroy, Thunk_02088148, Sub_020E2754, Display_02083B54
+; calls: TaskGetCurrent, ObjDestroy, ImageFree, Sub_020E2754, Display_02083B54
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020E2C34 10402de9
@@ -7861,7 +7861,7 @@ Sub_020E2C34::
 	ldr      r0, [r4, #0x38]          ; 020E2C48 380094e5
 	bl       #0x22596d0               ; 020E2C4C 9fda05eb
 	mov      r0, #0x62                ; 020E2C50 6200a0e3
-	bl       Thunk_02088148           ; 020E2C54 3b95feeb
+	bl       ImageFree                ; 020E2C54 3b95feeb
 	bl       Sub_020E2754             ; 020E2C58 bdfeffeb
 	bl       Display_02083B54         ; 020E2C5C bc83feeb
 	ldr      r0, [pc, #8]             ; 020E2C60 08009fe5

@@ -1589,7 +1589,7 @@ Sub_02087FE8::
 	pop      {r3, pc}                 ; 02088124 0880bde8
 
 
-Thunk_02088128::
+ImageLoad::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02088128, 0x10 bytes
 ; called from 29 known site(s)
@@ -1615,7 +1615,7 @@ Thunk_02088138::
 	.word    0x02088220          ; 02088144
 
 
-Thunk_02088148::
+ImageFree::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02088148, 0xC bytes
 ; called from 6 known site(s)

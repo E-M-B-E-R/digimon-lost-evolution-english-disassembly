@@ -37,7 +37,7 @@ the money and the plate never appeared. Keep categories 4 and 5 out of shop list
 ## Shops
 
 `data/shops.txt` (`tools/shop_data.py`) holds 12 shops (5 bytes each at `0x0226137E` in overlay 0: four list numbers and a type) and 18 lists of
-item ids (pointers at `0x022613BC`). The shop id is the operand of script op 120 `spawn_task`; 0 is the Item Shop of scripts 6 and 9. A list can
+item ids (pointers at `0x022613BC`). The shop id is the operand of `shop_open_120`; 0 is the Item Shop of scripts 6 and 9. A list can
 shrink but not grow, because the lists are packed back to back.
 
 The type selects the screen and which list slots it reads (boot-tested):

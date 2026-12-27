@@ -997,13 +997,13 @@ MenuSub_020C8B64::
 UiSub_020C8BAC::
 ; Contains a loop
 ; arm at 0x020C8BAC, 0x8C bytes
-; calls: Sub_020AE81C, Sub_020AED78, UiSub_020AF098
+; calls: FarmGetCount, Sub_020AED78, UiSub_020AF098
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020C8BAC f0472de9
 	mov      sl, r0                   ; 020C8BB0 00a0a0e1
 	mov      r6, #0                   ; 020C8BB4 0060a0e3
-	bl       Sub_020AE81C             ; 020C8BB8 1797ffeb
+	bl       FarmGetCount             ; 020C8BB8 1797ffeb
 	mov      r7, r0                   ; 020C8BBC 0070a0e1
 	mov      sb, r6                   ; 020C8BC0 0690a0e1
 	cmp      r7, #0                   ; 020C8BC4 000057e3
@@ -4775,7 +4775,7 @@ Sub_020CB5F4::
 Sub_020CB68C::
 ; General logic (not yet identified)
 ; arm at 0x020CB68C, 0xE8 bytes
-; calls: MsgCopyStringPack1, Sub_020AE894, Sprintf
+; calls: MsgCopyStringPack1, FarmGetName, Sprintf
 ; called from 6 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020CB68C 10402de9
@@ -4808,28 +4808,28 @@ Sub_020CB68C::
 	pop      {r4, pc}                 ; 020CB6D0 1080bde8
 .loc_020CB6D4:
 	mov      r0, #0                   ; 020CB6D4 0000a0e3
-	bl       Sub_020AE894             ; 020CB6D8 6d8cffeb
+	bl       FarmGetName              ; 020CB6D8 6d8cffeb
 	mov      r1, r0                   ; 020CB6DC 0010a0e1
 	mov      r0, r4                   ; 020CB6E0 0400a0e1
 	bl       Sprintf                  ; 020CB6E4 304cfdeb
 	pop      {r4, pc}                 ; 020CB6E8 1080bde8
 .loc_020CB6EC:
 	mov      r0, #1                   ; 020CB6EC 0100a0e3
-	bl       Sub_020AE894             ; 020CB6F0 678cffeb
+	bl       FarmGetName              ; 020CB6F0 678cffeb
 	mov      r1, r0                   ; 020CB6F4 0010a0e1
 	mov      r0, r4                   ; 020CB6F8 0400a0e1
 	bl       Sprintf                  ; 020CB6FC 2a4cfdeb
 	pop      {r4, pc}                 ; 020CB700 1080bde8
 .loc_020CB704:
 	mov      r0, #2                   ; 020CB704 0200a0e3
-	bl       Sub_020AE894             ; 020CB708 618cffeb
+	bl       FarmGetName              ; 020CB708 618cffeb
 	mov      r1, r0                   ; 020CB70C 0010a0e1
 	mov      r0, r4                   ; 020CB710 0400a0e1
 	bl       Sprintf                  ; 020CB714 244cfdeb
 	pop      {r4, pc}                 ; 020CB718 1080bde8
 .loc_020CB71C:
 	mov      r0, #3                   ; 020CB71C 0300a0e3
-	bl       Sub_020AE894             ; 020CB720 5b8cffeb
+	bl       FarmGetName              ; 020CB720 5b8cffeb
 	mov      r1, r0                   ; 020CB724 0010a0e1
 	mov      r0, r4                   ; 020CB728 0400a0e1
 	bl       Sprintf                  ; 020CB72C 1e4cfdeb
@@ -5152,7 +5152,7 @@ Sub_020CBACC::
 Sub_020CBB20::
 ; General logic (not yet identified)
 ; arm at 0x020CBB20, 0x54 bytes
-; calls: Sub_020AE3F4, Sub_020AE8DC, Sub_020AEC30
+; calls: Sub_020AE3F4, FarmAddDigimon, Sub_020AEC30
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020CBB20 08402de9
@@ -5180,7 +5180,7 @@ Sub_020CBB20::
 	sub      r0, r2, #1               ; 020CBB58 010042e2
 	mov      r1, ip                   ; 020CBB5C 0c10a0e1
 	mov      r2, r3                   ; 020CBB60 0320a0e1
-	bl       Sub_020AE8DC             ; 020CBB64 5c8bffeb
+	bl       FarmAddDigimon           ; 020CBB64 5c8bffeb
 	pop      {r3, pc}                 ; 020CBB68 0880bde8
 .loc_020CBB6C:
 	bl       Sub_020AEC30             ; 020CBB6C 2f8cffeb
@@ -5380,10 +5380,10 @@ Sub_020CBCB0::
 	pop      {r4, r5, r6, pc}         ; 020CBD70 7080bde8
 
 
-Sub_020CBD74::
+QuestSub_020CBD74::
 ; General logic (not yet identified)
 ; arm at 0x020CBD74, 0x50 bytes
-; calls: HeapAlloc, AllocCountInc, Sub_020CD874, Sub_020CC7F4, Sub_020CC288, Sub_020CEA08, Sub_020CF204
+; calls: HeapAlloc, AllocCountInc, QuestSub_020CD874, QuestSub_020CC7F4, QuestSub_020CC288, QuestSub_020CEA08, QuestSub_020CF204
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020CBD74 10402de9
@@ -5398,11 +5398,11 @@ Sub_020CBD74::
 .loc_020CBD98:
 	ldr      r0, [pc, #0x20]          ; 020CBD98 20009fe5
 	str      r4, [r0]                 ; 020CBD9C 004080e5
-	bl       Sub_020CD874             ; 020CBDA0 b30600eb
-	bl       Sub_020CC7F4             ; 020CBDA4 920200eb
-	bl       Sub_020CC288             ; 020CBDA8 360100eb
-	bl       Sub_020CEA08             ; 020CBDAC 150b00eb
-	bl       Sub_020CF204             ; 020CBDB0 130d00eb
+	bl       QuestSub_020CD874        ; 020CBDA0 b30600eb
+	bl       QuestSub_020CC7F4        ; 020CBDA4 920200eb
+	bl       QuestSub_020CC288        ; 020CBDA8 360100eb
+	bl       QuestSub_020CEA08        ; 020CBDAC 150b00eb
+	bl       QuestSub_020CF204        ; 020CBDB0 130d00eb
 	pop      {r4, pc}                 ; 020CBDB4 1080bde8
 	.word    0x02173614          ; 020CBDB8
 	.word    0x0000059C          ; 020CBDBC

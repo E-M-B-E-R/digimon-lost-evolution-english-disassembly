@@ -9,7 +9,7 @@ Display_0210DFB4::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x0210DFB4, 0x57C bytes, class: display
-; calls: TaskGetCurrent, Sub_0210F2EC, ScreenEffectIsIdle, SoundEffectPlay, Sub_02087A8C, Sub_0208AEC0, Sub_0208C2DC, Sub_0208AF4C ...
+; calls: TaskGetCurrent, Sub_0210F2EC, ScreenEffectIsIdle, SoundEffectPlay, Sub_02087A8C, PaletteFlashStart, Sub_0208C2DC, PaletteAnimIsRunning ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0210DFB4 f8432de9
@@ -162,7 +162,7 @@ Display_0210DFB4::
 	mov      r0, #0x84                ; 0210E1C4 8400a0e3
 	mov      r1, #0x40                ; 0210E1C8 4010a0e3
 	mov      r2, #0x30                ; 0210E1CC 3020a0e3
-	bl       Sub_0208AEC0             ; 0210E1D0 3af3fdeb
+	bl       PaletteFlashStart        ; 0210E1D0 3af3fdeb
 	str      r0, [r4, #0xb4]          ; 0210E1D4 b40084e5
 	str      sb, [sp]                 ; 0210E1D8 00908de5
 	str      r8, [sp, #4]             ; 0210E1DC 04808de5
@@ -171,7 +171,7 @@ Display_0210DFB4::
 	mov      r0, #0x80                ; 0210E1E8 8000a0e3
 	mov      r1, #0x100               ; 0210E1EC 011ca0e3
 	mov      r2, #0x20                ; 0210E1F0 2020a0e3
-	bl       Sub_0208AEC0             ; 0210E1F4 31f3fdeb
+	bl       PaletteFlashStart        ; 0210E1F4 31f3fdeb
 	str      r0, [r4, #0xb8]          ; 0210E1F8 b80084e5
 	mov      r0, #0xf8                ; 0210E1FC f800a0e3
 	bl       Sub_0208C2DC             ; 0210E200 35f8fdeb
@@ -181,11 +181,11 @@ Display_0210DFB4::
 	b        .loc_0210E484            ; 0210E210 9b0000ea
 .loc_0210E214:
 	ldr      r0, [r4, #0xb4]          ; 0210E214 b40094e5
-	bl       Sub_0208AF4C             ; 0210E218 4bf3fdeb
+	bl       PaletteAnimIsRunning     ; 0210E218 4bf3fdeb
 	cmp      r0, #0                   ; 0210E21C 000050e3
 	bne      .loc_0210E484            ; 0210E220 9700001a
 	ldr      r0, [r4, #0xb8]          ; 0210E224 b80094e5
-	bl       Sub_0208AF4C             ; 0210E228 47f3fdeb
+	bl       PaletteAnimIsRunning     ; 0210E228 47f3fdeb
 	cmp      r0, #0                   ; 0210E22C 000050e3
 	bne      .loc_0210E484            ; 0210E230 9300001a
 	mov      r1, r6                   ; 0210E234 0610a0e1
@@ -548,7 +548,7 @@ Display_0210E544::
 Display_0210E708::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 ; arm at 0x0210E708, 0x13C bytes, class: display
-; calls: ObjDestroy, Sub_0210EA08, Sub_0207B7B0, GfxDrawClipped, AllocCountDec, HeapFree, Thunk_02088148, BgSetScroll
+; calls: ObjDestroy, Sub_0210EA08, Sub_0207B7B0, GfxDrawClipped, AllocCountDec, HeapFree, ImageFree, BgSetScroll
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 0210E708 f8412de9
@@ -617,7 +617,7 @@ Display_0210E708::
 	ldr      r0, [r0]                 ; 0210E7FC 000090e5
 	bl       HeapFree                 ; 0210E800 bd67fceb
 	mov      r0, #0x33                ; 0210E804 3300a0e3
-	bl       Thunk_02088148           ; 0210E808 4ee6fdeb
+	bl       ImageFree                ; 0210E808 4ee6fdeb
 	mov      r4, #0                   ; 0210E80C 0040a0e3
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 	mov      r5, #0x4000000           ; 0210E810 0153a0e3

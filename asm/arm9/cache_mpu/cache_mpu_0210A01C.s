@@ -1950,16 +1950,16 @@ Sub_0210B56C::
 Sub_0210B844::
 ; General logic (not yet identified)
 ; arm at 0x0210B844, 0x94 bytes
-; calls: Sub_0210BEB8, Sub_0208AFC0, Sub_020A97E8, AllocCountDec, HeapFree, Sub_0207D22C
+; calls: Sub_0210BEB8, PaletteAnimStop, Sub_020A97E8, AllocCountDec, HeapFree, Sub_0207D22C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0210B844 38402de9
 	mov      r5, r0                   ; 0210B848 0050a0e1
 	bl       Sub_0210BEB8             ; 0210B84C 990100eb
 	ldr      r0, [r5, #0x214]         ; 0210B850 140295e5
-	bl       Sub_0208AFC0             ; 0210B854 d9fdfdeb
+	bl       PaletteAnimStop          ; 0210B854 d9fdfdeb
 	ldr      r0, [r5, #0x218]         ; 0210B858 180295e5
-	bl       Sub_0208AFC0             ; 0210B85C d7fdfdeb
+	bl       PaletteAnimStop          ; 0210B85C d7fdfdeb
 	ldr      r0, [r5, #0x1c]          ; 0210B860 1c0095e5
 	cmp      r0, #0                   ; 0210B864 000050e3
 	beq      .loc_0210B870            ; 0210B868 0000000a

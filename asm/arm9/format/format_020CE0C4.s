@@ -750,7 +750,7 @@ Sub_020CE99C::
 	.word    0x02140C4C          ; 020CEA04
 
 
-Sub_020CEA08::
+QuestSub_020CEA08::
 ; Leaf function (calls nothing)
 ; arm at 0x020CEA08, 0x3C bytes
 ; called from 1 known site(s)
@@ -810,7 +810,7 @@ Sub_020CEA44::
 Sub_020CEAA8::
 ; Contains a loop
 ; arm at 0x020CEAA8, 0x5FC bytes
-; calls: GfxDrawClipped, Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, QuestDataGet, ItemGetRecord, MsgCopyStringPack1Page5Slot0 ...
+; calls: GfxDrawClipped, ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, QuestDataGet, ItemGetRecord, MsgCopyStringPack1Page5Slot0 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020CEAA8 f04f2de9
@@ -842,7 +842,7 @@ Sub_020CEAA8::
 	bl       GfxDrawClipped           ; 020CEB10 77bafeeb
 	mov      r6, #0x3d                ; 020CEB14 3d60a0e3
 	mov      r0, r6                   ; 020CEB18 0600a0e1
-	bl       Thunk_02088128           ; 020CEB1C 81e5feeb
+	bl       ImageLoad                ; 020CEB1C 81e5feeb
 	mov      r0, #0x1a                ; 020CEB20 1a00a0e3
 	strh     r0, [sp, #0x2c]          ; 020CEB24 bc02cde1
 	mov      r0, #0x15                ; 020CEB28 1500a0e3
@@ -1321,7 +1321,7 @@ Sub_020CF198::
 	.word    0x02140C5C          ; 020CF200
 
 
-Sub_020CF204::
+QuestSub_020CF204::
 ; Leaf function (calls nothing)
 ; arm at 0x020CF204, 0x40 bytes
 ; called from 1 known site(s)
@@ -1383,7 +1383,7 @@ Sub_020CF244::
 Sub_020CF2AC::
 ; Contains a loop
 ; arm at 0x020CF2AC, 0x298 bytes
-; calls: GfxDrawClipped, Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, QuestDataGet, MsgCopyStringPack1Page12Slot1, CanvasDrawText ...
+; calls: GfxDrawClipped, ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, QuestDataGet, MsgCopyStringPack1Page12Slot1, CanvasDrawText ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020CF2AC f04f2de9
@@ -1415,7 +1415,7 @@ Sub_020CF2AC::
 	bl       GfxDrawClipped           ; 020CF314 76b8feeb
 	mov      r6, #0x3d                ; 020CF318 3d60a0e3
 	mov      r0, r6                   ; 020CF31C 0600a0e1
-	bl       Thunk_02088128           ; 020CF320 80e3feeb
+	bl       ImageLoad                ; 020CF320 80e3feeb
 	mov      r0, #0x15                ; 020CF324 1500a0e3
 	mov      r5, #3                   ; 020CF328 0350a0e3
 	strh     r0, [sp, #0x12]          ; 020CF32C b201cde1

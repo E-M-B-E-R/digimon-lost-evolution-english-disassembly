@@ -2,10 +2,10 @@
 ; header
     .word 0x68656164, 0x20, 0x23C, 0x2BC, 0x2710, 0x3E9, 0x6, 0x7
 L0020:
-    op162                  0x228
-    op161                  0
-    op160                  0
-    op167                  1, -1, 0, 0, 0
+    nop_162                0x228
+    field_screen_actors_161 0
+    field_screen_panel_160 0
+    camera_look_at_point_167 1, -1, 0, 0, 0
     actor_spawn_53         -1, 0, 8, 0x2E6, 1, 1, 7, 2, 1, -48, 0x18
     actor_move_rel_76      8, 1, 0x30, -24, 0xCCD, 1
     wait_actor_idle_78     8, 1
@@ -18,29 +18,29 @@ L0020:
     actor_set_pose_114     8, 3, 1, 1
     wait_frames_11         5
     wait_frames_11         0x1E
-    op81                   8, 0, 1
-    op82                   8, 1
+    actor_emote_81         8, 0, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0xF
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7D, 0x4000    ;= "Heheheh, I feel so great today! It's like I could just relax here forever. And we owe all this to ^P! I really want to thank ^P next time I see them!"
-    op91                   0
+    digimon_say_159        1, 8, 0x7D, 0x4000    ;= "Heheheh, I feel so great today! It's like I could just relax here forever. And we owe all this to ^P! I really want to thank ^P next time I see them!"
+    textbox_clear_91       0
     wait_frames_11         0x78
-    op81                   8, 5, 1
-    op82                   8, 1
+    actor_emote_81         8, 5, 1
+    actor_wait_emote_82    8, 1
     wait_frames_11         0x1E
     actor_set_pose_114     8, 0, 5, 1
     textbox_open_90        1, 5, 0x14
-    op159                  1, 8, 0x7E, 0x4000    ;= "'Dear ^P. Thank you for everything. Everyone here is so thankful for everything you've done.' I really hope my words will reach ^P someday! My Friendship level went up a lot!"
-    op91                   0
+    digimon_say_159        1, 8, 0x7E, 0x4000    ;= "'Dear ^P. Thank you for everything. Everyone here is so thankful for everything you've done.' I really hope my words will reach ^P someday! My Friendship level went up a lot!"
+    textbox_clear_91       0
     wait_frames_11         0x3C
     textbox_open_90        1, 0xC, 0x17, 0, 0x12
-    op159                  1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
+    digimon_say_159        1, 0, 0x96, 0    ;= "Friendship went up! ^6 → ^7"
     wait_frames_11         0x78
     textbox_close_92
     wait_frames_11         0x5A
     textbox_close_92
-    op160                  1
-    op161                  1
+    field_screen_panel_160 1
+    field_screen_actors_161 1
     exit_0
 .data
 .points  ; id, x, y

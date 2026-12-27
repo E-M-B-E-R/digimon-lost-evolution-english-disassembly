@@ -49,6 +49,14 @@ Commit your work first. If a data file has a conflict because its layout changed
 If only field names changed (`unk_14` became `trait_2`), keep your version: old names still work. The files in `asm/` are generated, so after
 a conflict there take the upstream version (`git checkout --theirs asm`) and make your edits in it again.
 
+Commands in `data/scripts/` have new names, which touches almost every line. If your fork has edited scripts, give them the
+new names *before* the merge. Then only the lines you edited conflict, and there you keep your version:
+
+    git checkout upstream/main -- tools
+    make comments
+    git commit -am "Use the new script command names"
+    git merge upstream/main
+
 ## Reporting a problem
 
 Include the command, everything it printed, your system, and `python3 --version`. Describe the edit, but do not attach a ROM.

@@ -27,7 +27,7 @@ Sub_020B90EC::
 	.word    0x0223AC88          ; 020B9120
 
 
-Sub_020B9124::
+AreaSub_020B9124::
 ; Contains a loop
 ; arm at 0x020B9124, 0xA0 bytes
 ; calls: MsgAllocSlot
@@ -77,14 +77,14 @@ Sub_020B9124::
 	.word    0x0223AD94          ; 020B91C0
 
 
-Sub_020B91C4::
+AreaSub_020B91C4::
 ; Contains a loop
 ; arm at 0x020B91C4, 0x90 bytes
-; calls: Sub_020B9298
+; calls: AreaSub_020B9298
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020B91C4 70402de9
-	bl       Sub_020B9298             ; 020B91C8 320000eb
+	bl       AreaSub_020B9298         ; 020B91C8 320000eb
 	ldr      r1, [pc, #0x7c]          ; 020B91CC 7c109fe5
 	mov      ip, #0                   ; 020B91D0 00c0a0e3
 	ldr      r1, [r1, #0x1b4]         ; 020B91D4 b41191e5
@@ -147,7 +147,7 @@ Sub_020B9254::
 	.word    0x0223AD94          ; 020B9294
 
 
-Sub_020B9298::
+AreaSub_020B9298::
 ; General logic (not yet identified)
 ; arm at 0x020B9298, 0x24 bytes
 ; calls: EventFlagTest
@@ -164,7 +164,7 @@ Sub_020B9298::
 	.word    0x0000016B          ; 020B92B8
 
 
-Sub_020B92BC::
+AreaSub_020B92BC::
 ; General logic (not yet identified)
 ; arm at 0x020B92BC, 0x34 bytes
 ; calls: TaskCreate
@@ -1253,7 +1253,7 @@ Sub_020BA01C::
 Sub_020BA0B4::
 ; General logic (not yet identified)
 ; arm at 0x020BA0B4, 0xE0 bytes
-; calls: ObjGetAnim, Sub_020850D8, ObjSetAnim
+; calls: ObjGetAnim, ObjGetFlags, ObjSetAnim
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020BA0B4 70402de9
@@ -1262,7 +1262,7 @@ Sub_020BA0B4::
 	bl       ObjGetAnim               ; 020BA0C0 a02bffeb
 	mov      r5, r0                   ; 020BA0C4 0050a0e1
 	ldr      r0, [r4]                 ; 020BA0C8 000094e5
-	bl       Sub_020850D8             ; 020BA0CC 012cffeb
+	bl       ObjGetFlags              ; 020BA0CC 012cffeb
 	ldr      r0, [r4, #0x180]         ; 020BA0D0 800194e5
 	mov      r1, #0                   ; 020BA0D4 0010a0e3
 	tst      r0, #8                   ; 020BA0D8 080010e3
@@ -1574,7 +1574,7 @@ Sub_020BA434::
 Sub_020BA4F0::
 ; General logic (not yet identified)
 ; arm at 0x020BA4F0, 0x12C bytes
-; calls: ObjGetAnim, Sub_020850D8, Sub_020BA434, MsgWindowIsClosed, Sub_020BA83C, ScreenEffectStart
+; calls: ObjGetAnim, ObjGetFlags, Sub_020BA434, MsgWindowIsClosed, Sub_020BA83C, ScreenEffectStart
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020BA4F0 f8402de9
@@ -1596,7 +1596,7 @@ Sub_020BA4F0::
 	bne      .loc_020BA54C            ; 020BA530 0500001a
 .loc_020BA534:
 	ldr      r0, [r4]                 ; 020BA534 000094e5
-	bl       Sub_020850D8             ; 020BA538 e62affeb
+	bl       ObjGetFlags              ; 020BA538 e62affeb
 	tst      r0, #0x40                ; 020BA53C 400010e3
 	beq      .loc_020BA54C            ; 020BA540 0100000a
 	bl       Sub_020BA434             ; 020BA544 baffffeb
@@ -1647,7 +1647,7 @@ Sub_020BA4F0::
 	popne    {r3, r4, r5, r6, r7, pc} ; 020BA5F0 f880bd18
 .loc_020BA5F4:
 	ldr      r0, [r4]                 ; 020BA5F4 000094e5
-	bl       Sub_020850D8             ; 020BA5F8 b62affeb
+	bl       ObjGetFlags              ; 020BA5F8 b62affeb
 	tst      r0, #0x40                ; 020BA5FC 400010e3
 	ldrne    r0, [r4, #0x180]         ; 020BA600 80019415
 	bicne    r0, r0, #0x40            ; 020BA604 4000c013

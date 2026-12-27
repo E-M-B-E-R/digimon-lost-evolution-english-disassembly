@@ -2856,7 +2856,7 @@ Sub_0207F60C::
 	.word    0x0221CE18          ; 0207F63C
 
 
-Sub_0207F640::
+PaletteGetPtr::
 ; Leaf function (calls nothing)
 ; arm at 0x0207F640, 0x2C bytes
 ; called from 3 known site(s)
@@ -2874,7 +2874,7 @@ Sub_0207F640::
 	.word    0x0221CE18          ; 0207F668
 
 
-Sub_0207F66C::
+PaletteMarkChanged::
 ; General logic (not yet identified)
 ; arm at 0x0207F66C, 0x34 bytes
 ; calls: Sub_0207F8C8
@@ -3540,7 +3540,7 @@ Sub_0207FDB8::
 	.word    0x0221F220          ; 0207FE38
 
 
-Sub_0207FE3C::
+BgShowLayers::
 ; Leaf function (calls nothing)
 ; arm at 0x0207FE3C, 0x38 bytes
 ; called from 3 known site(s)
@@ -3564,7 +3564,7 @@ Sub_0207FE3C::
 Sub_0207FE74::
 ; General logic (not yet identified)
 ; arm at 0x0207FE74, 0x34 bytes
-; calls: Sub_0207FEC4
+; calls: BlendSetPercent
 ; called from 6 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0207FE74 08402de9
@@ -3579,14 +3579,14 @@ Sub_0207FE74::
 	rsb      ip, r3, #0x64            ; 0207FE94 64c063e2
 	and      r2, r2, #0x3f            ; 0207FE98 3f2002e2
 	str      ip, [sp]                 ; 0207FE9C 00c08de5
-	bl       Sub_0207FEC4             ; 0207FEA0 070000eb
+	bl       BlendSetPercent          ; 0207FEA0 070000eb
 	pop      {r3, pc}                 ; 0207FEA4 0880bde8
 
 
 Sub_0207FEA8::
 ; General logic (not yet identified)
 ; arm at 0x0207FEA8, 0x1C bytes
-; calls: Sub_0207FEC4
+; calls: BlendSetPercent
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0207FEA8 08402de9
@@ -3594,11 +3594,11 @@ Sub_0207FEA8::
 	str      r3, [sp]                 ; 0207FEB0 00308de5
 	mov      r3, r2                   ; 0207FEB4 0230a0e1
 	and      r2, ip, #0x3f            ; 0207FEB8 3f200ce2
-	bl       Sub_0207FEC4             ; 0207FEBC 000000eb
+	bl       BlendSetPercent          ; 0207FEBC 000000eb
 	pop      {r3, pc}                 ; 0207FEC0 0880bde8
 
 
-Sub_0207FEC4::
+BlendSetPercent::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x0207FEC4, 0x88 bytes
@@ -3641,7 +3641,7 @@ Sub_0207FEC4::
 	.word    0x0221F220          ; 0207FF48
 
 
-Sub_0207FF4C::
+BlendOff::
 ; Leaf function (calls nothing)
 ; arm at 0x0207FF4C, 0x30 bytes
 ; called from 7 known site(s)

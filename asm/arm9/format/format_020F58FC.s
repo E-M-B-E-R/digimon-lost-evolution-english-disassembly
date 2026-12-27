@@ -885,7 +885,7 @@ Sub_020F6430::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020F6430, 0x650 bytes
-; calls: TaskGetCurrent, CacheMpu_0208938C, Sub_02106154, ObjCreate, Sub_0208AE1C, Sub_0208AF4C, SoundEffectPlay, Sub_02079BE8 ...
+; calls: TaskGetCurrent, CacheMpu_0208938C, Sub_02106154, ObjCreate, Sub_0208AE1C, PaletteAnimIsRunning, SoundEffectPlay, Sub_02079BE8 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 020F6430 f8412de9
@@ -1009,7 +1009,7 @@ Sub_020F6430::
 	b        .loc_020F6844            ; 020F65B4 a20000ea
 .loc_020F65B8:
 	ldr      r0, [r7, #0x7c]          ; 020F65B8 7c0097e5
-	bl       Sub_0208AF4C             ; 020F65BC 6252feeb
+	bl       PaletteAnimIsRunning     ; 020F65BC 6252feeb
 	cmp      r0, #0                   ; 020F65C0 000050e3
 	streq    r5, [r7, #0x7c]          ; 020F65C4 7c508705
 	streq    r4, [r7, #0x38]          ; 020F65C8 38408705
@@ -1087,7 +1087,7 @@ Sub_020F6430::
 	lsr      r1, r0, #0x10            ; 020F66D0 2018a0e1
 	mov      r3, r6                   ; 020F66D4 0630a0e1
 	mov      r0, #0xc4                ; 020F66D8 c400a0e3
-	bl       Sub_0208AEC0             ; 020F66DC f751feeb
+	bl       PaletteFlashStart        ; 020F66DC f751feeb
 	str      r0, [r7, #0x78]          ; 020F66E0 780087e5
 	str      r5, [sp]                 ; 020F66E4 00508de5
 	str      r4, [sp, #4]             ; 020F66E8 04408de5
@@ -1103,7 +1103,7 @@ Sub_020F6430::
 	b        .loc_020F6844            ; 020F6710 4b0000ea
 .loc_020F6714:
 	ldr      r0, [r7, #0x7c]          ; 020F6714 7c0097e5
-	bl       Sub_0208AF4C             ; 020F6718 0b52feeb
+	bl       PaletteAnimIsRunning     ; 020F6718 0b52feeb
 	cmp      r0, #0                   ; 020F671C 000050e3
 	bne      .loc_020F6A2C            ; 020F6720 c100001a
 	ldr      r0, [r7, #0x78]          ; 020F6724 780097e5
@@ -1194,11 +1194,11 @@ Sub_020F6430::
 	bl       Sub_0208AF64             ; 020F686C bc51feeb
 .loc_020F6870:
 	ldr      r0, [r7, #0x78]          ; 020F6870 780097e5
-	bl       Sub_0208AF4C             ; 020F6874 b451feeb
+	bl       PaletteAnimIsRunning     ; 020F6874 b451feeb
 	cmp      r0, #0                   ; 020F6878 000050e3
 	bne      .loc_020F6A2C            ; 020F687C 6a00001a
 	ldr      r0, [r7, #0x7c]          ; 020F6880 7c0097e5
-	bl       Sub_0208AF4C             ; 020F6884 b051feeb
+	bl       PaletteAnimIsRunning     ; 020F6884 b051feeb
 	cmp      r0, #0                   ; 020F6888 000050e3
 	bne      .loc_020F6A2C            ; 020F688C 6600001a
 	str      r5, [r7, #0x78]          ; 020F6890 785087e5

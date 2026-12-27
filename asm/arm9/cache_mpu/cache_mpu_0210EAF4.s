@@ -1736,7 +1736,7 @@ Sub_0210FFBC::
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 021100A4 f883bde8
 
 
-Sub_021100A8::
+DigireportSub_021100A8::
 ; Uses multiply instructions
 ; arm at 0x021100A8, 0x198 bytes
 ; calls: SaveDigimonFindSlot, SaveDigimonGet, SpeciesGetInfo, Memcpy_0210FE04, InventoryAddItem
@@ -1858,7 +1858,7 @@ Sub_021100A8::
 	pop      {r4, r5, r6, r7, r8, pc} ; 0211023C f081bde8
 
 
-Sub_02110240::
+DigireportSub_02110240::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x02110240, 0x14 bytes
@@ -1872,7 +1872,7 @@ Sub_02110240::
 	.word    0x0215BD38          ; 02110250
 
 
-Sub_02110254::
+DigireportSub_02110254::
 ; Uses multiply instructions
 ; arm at 0x02110254, 0xC4 bytes
 ; calls: SaveDigimonFindSlot, SaveDigimonGet, SpeciesGetInfo, RandRange
@@ -1930,10 +1930,10 @@ Sub_02110254::
 	.word    0x55555556          ; 02110314
 
 
-Sub_02110318::
+DigireportSub_02110318::
 ; General logic (not yet identified)
 ; arm at 0x02110318, 0x7C bytes
-; calls: SaveDigimonFindSlot, SaveDigimonGet, SpeciesGetInfo, Sub_02110240, InventoryAddItem
+; calls: SaveDigimonFindSlot, SaveDigimonGet, SpeciesGetInfo, DigireportSub_02110240, InventoryAddItem
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02110318 f0412de9
@@ -1950,7 +1950,7 @@ Sub_02110318::
 	bl       SpeciesGetInfo           ; 02110344 2371feeb
 	mov      r7, r0                   ; 02110348 0070a0e1
 	mov      r0, r8                   ; 0211034C 0800a0e1
-	bl       Sub_02110240             ; 02110350 baffffeb
+	bl       DigireportSub_02110240   ; 02110350 baffffeb
 	ldr      r2, [r7]                 ; 02110354 002097e5
 	mov      r1, #1                   ; 02110358 0110a0e3
 	ldrsb    r2, [r2, #2]             ; 0211035C d220d2e1

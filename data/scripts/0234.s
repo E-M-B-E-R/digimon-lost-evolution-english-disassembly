@@ -2,37 +2,37 @@
 ; header
     .word 0x68656164, 0x20, 0x8818, 0x88AA, 0x2710, 0x3E9, 0x6, 0x7
 L0020:
-    op88                   0, 0
+    layers_show_88         0, 0
     map_load_50            0, 0xEE, 0, 0
-    op41                   0x10
-    op69                   L5770
-    flag_goto_47           L0088, 0x452, 1
-    flag_goto_47           L0088, 0x535, 1
-    flag_goto_47           L0088, 0x536, 0
+    music_play_41          0x10
+    menu_script_69         L5770
+    if_flag_47             L0088, 0x452, 1
+    if_flag_47             L0088, 0x535, 1
+    if_flag_47             L0088, 0x536, 0
     call_6                 L01BC
 L0088:
-    flag_goto_47           L0178, 0x453, 1
-    flag_goto_47           L00C0, 0x544, 1
-    flag_goto_47           L00C0, 0x545, 0
+    if_flag_47             L0178, 0x453, 1
+    if_flag_47             L00C0, 0x544, 1
+    if_flag_47             L00C0, 0x545, 0
     call_6                 L2F5C
 L00C0:
-    flag_goto_47           L00E8, 0x545, 1
-    flag_goto_47           L00E8, 0x546, 0
+    if_flag_47             L00E8, 0x545, 1
+    if_flag_47             L00E8, 0x546, 0
     call_6                 L3FF4
 L00E8:
-    flag_goto_47           L0110, 0x546, 1
-    flag_goto_47           L0110, 0x472, 0
+    if_flag_47             L0110, 0x546, 1
+    if_flag_47             L0110, 0x472, 0
     call_6                 L48E4
 L0110:
-    flag_goto_47           L0178, 0x472, 1
-    flag_goto_47           L0138, 0x7B4, 0
+    if_flag_47             L0178, 0x472, 1
+    if_flag_47             L0138, 0x7B4, 0
     call_6                 L4E04
 L0138:
-    flag_goto_47           L0150, 0x7BA, 1
+    if_flag_47             L0150, 0x7BA, 1
     call_6                 L4E04
 L0150:
-    flag_goto_47           L0178, 0x7B4, 1
-    flag_goto_47           L0178, 0x7BA, 0
+    if_flag_47             L0178, 0x7B4, 1
+    if_flag_47             L0178, 0x7BA, 0
     call_6                 L52E0
 L0178:
     stage_trigger_99       -1, L5948
@@ -46,34 +46,34 @@ L01B4:
 L01B8:
     ret_7
 L01BC:
-    op88                   3, 0x1F
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    draw_68                1, 0, 0x10, 0
+    layers_show_88         3, 0x1F
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    image_show_68          1, 0, 0x10, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 4, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x6C, 0, 0xE, 0x18B, 1, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x6B, 0, 0xF, 0x249, 1, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xF, 3, -1, 0
-    op19                   0, 0
-    op19                   1, 0
-    op19                   2, 0
-    op19                   3, 0
+    var_set_19             0, 0
+    var_set_19             1, 0
+    var_set_19             2, 0
+    var_set_19             3, 0
     spawn_slot_22          0, L2924
     flag_set_45            0x536
     camera_look_at_74      8, 0, 0, 0, 0
     wait_camera_73         0
-    op71                   8, 0
+    camera_follow_71       8, 0
     wait_frames_11         5
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x2F, -1, 0
-    op80                   8, 0
+    actor_wait_anim_80     8, 0
     actor_set_pose_114     8, 1, 5, 0
-    op81                   8, 0, 0
+    actor_emote_81         8, 0, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 7, 0
     actor_place_77         8, -1, 0x65, 0x1000, 0
@@ -94,9 +94,9 @@ L01BC:
     actor_place_77         0xE, -1, 0x6D, 0x1000, 0
     actor_place_77         0xF, -1, 0x6D, 0x1000, 0
     wait_actor_idle_78     0xE, 0
-    op83                   0xE, 0
+    actor_remove_83        0xE, 0
     wait_actor_idle_78     0xF, 0
-    op83                   0xF, 0
+    actor_remove_83        0xF, 0
     spawn_slot_22          1, L29C4
     sound_play_43          0x82
     wait_frames_11         0x1E
@@ -110,14 +110,14 @@ L01BC:
     wait_frames_11         0xC8
     actor_set_pose_114     8, 1, 1, 0
     sound_wait_44          0x82
-    op19                   0, 1
+    var_set_19             0, 1
     wait_frames_11         0x5A
-    op26                   0
-    op26                   1
-    op26                   2
-    op26                   3
-    op26                   4
-    op26                   5
+    slot_stop_26           0
+    slot_stop_26           1
+    slot_stop_26           2
+    slot_stop_26           3
+    slot_stop_26           4
+    slot_stop_26           5
     actor_spawn_53         0x6F, 0, 0xD, 0x189, 5, 0, 7, 2, 0, 0, 0
     actor_place_77         0xD, -1, 0x70, 0x1000, 0
     wait_actor_idle_78     0xD, 0
@@ -135,12 +135,12 @@ L01BC:
     actor_set_pose_114     0xD, 1, 5, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L2ADC
-    op83                   0xD, 0
-    op27                   0
+    actor_remove_83        0xD, 0
+    slot_wait_27           0
     wait_frames_11         0xF
-    op81                   8, 1, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     say_93                 0, 0x188, 0x636    ;= "Hey there, ^P... Welcome to the Ancient Tree, where evolution is governed. All those who we captured from the Colosseum... They're all part of the Selectors, now. Their first task was to erase... themselves. Only by abandoning everything unnecessary, throwing it away, Can they become chosen beings like us Selectors."
@@ -148,11 +148,11 @@ L01BC:
     wait_frames_11         0xF
     spawn_slot_22          0, L2B18
     actor_spawn_53         0x73, 0, 9, 0x188, 5, 0, 7, 2, 0, 0, 0
-    op27                   0
+    slot_wait_27           0
     wait_frames_11         0xF
-    op81                   8, 0, 0
+    actor_emote_81         8, 0, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     actor_set_pose_114     8, 1, 1, 0
     actor_place_77         8, -1, 0x66, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -163,7 +163,7 @@ L01BC:
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_frame_79     8, 0x38, -1, 0
-    op80                   8, 0
+    actor_wait_anim_80     8, 0
     actor_set_pose_114     8, 1, 1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
@@ -171,9 +171,9 @@ L01BC:
     say_93                 9, 0x188, 0x638    ;= "Well, I'm sure you'll understand soon enough. ...once you become one with us, that is."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op81                   8, 3, 0
+    actor_emote_81         8, 3, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 9, 0
     say_93                 0, 0x185, 0x639    ;= "Sorry, but that's not happening! Looks like we've finally found you. We're going to trash every last one of your disgusting Selectors, And we're going to be the Tamers who saved the Digital World!"
@@ -182,7 +182,7 @@ L01BC:
     wait_camera_73         0
     spawn_slot_22          0, L2ADC
     actor_spawn_53         0x64, 0, 0xA, 0x185, 7, 0, 7, 2, 0, 0, 0
-    op27                   0
+    slot_wait_27           0
     actor_set_pose_114     8, 1, 5, 0
     actor_place_77         0xA, -1, 0x65, 0x1000, 0
     wait_actor_idle_78     0xA, 0
@@ -191,13 +191,13 @@ L01BC:
     actor_set_pose_114     0xA, 1, 1, 0
     spawn_slot_22          0, L2ADC
     actor_spawn_53         0x64, 0, 0xB, 0x186, 7, 0, 7, 2, 0, 0, 0
-    op27                   0
+    slot_wait_27           0
     actor_place_77         0xB, -1, 0x69, 0x1000, 0
     wait_actor_idle_78     0xB, 0
     actor_set_pose_114     0xB, 1, 1, 0
     spawn_slot_22          0, L2ADC
     actor_spawn_53         0x64, 0, 0xC, 0x187, 7, 0, 7, 2, 0, 0, 0
-    op27                   0
+    slot_wait_27           0
     actor_place_77         0xC, -1, 0x68, 0x1000, 0
     wait_actor_idle_78     0xC, 0
     actor_set_pose_114     0xC, 1, 1, 0
@@ -219,13 +219,13 @@ L01BC:
     sound_play_43          0x89
     screen_fade_86         1, 1, 0x10
     wait_fade_87           1
-    draw_68                1, 0, -1, 0
-    draw_68                1, 3, 0xB, 0
-    draw_68                1, 2, 0xC, 0
-    draw_68                1, 1, 0xD, 0
-    op193                  0, 1, 4, 0x6A, 3, 1, 0x10000, 0
-    op193                  1, 1, 4, 0x55, 5, 1, 0x18000, 0
-    op193                  2, 1, 4, 0x6D, 3, 1, 0x10000, 0
+    image_show_68          1, 0, -1, 0
+    image_show_68          1, 3, 0xB, 0
+    image_show_68          1, 2, 0xC, 0
+    image_show_68          1, 1, 0xD, 0
+    palette_anim_193       0, 1, 4, 0x6A, 3, 1, 0x10000, 0
+    palette_anim_193       1, 1, 4, 0x55, 5, 1, 0x18000, 0
+    palette_anim_193       2, 1, 4, 0x6D, 3, 1, 0x10000, 0
     spawn_slot_22          0, L2B54
     screen_fade_86         0, 1, 0x10
     wait_fade_87           1
@@ -251,9 +251,9 @@ L01BC:
     say_93                 0xA, 0x185, 0x63F    ;= "Whether Erasers are good or evil, I couldn't care less... But wiping out weak Digimon? That, I can never forgive you for! How are you protecting the Digital World while wiping out Digimon? This world, it exists FOR the Digimon! All of them! Digimon don't exist for the sake of the Digital World!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
-    op81                   9, 3, 0
+    actor_emote_81         9, 3, 0
     sound_play_43          0x6A
-    op82                   9, 0
+    actor_wait_emote_82    9, 0
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 1, 0
     textbox_open_90        0, 0, 0
@@ -261,9 +261,9 @@ L01BC:
     say_93                 9, 0x188, 0x640    ;= "Wasn't it you, Tamers of the Old Union, who made the Defrag Plan? You came up with it to try to save the Digital World. Then, when the Ancient Tree went berserk, you were dragged in... and it made you 'Digimon Replicas' ...effectively Eraser prototypes. If you consider Erasers to be monsters, then you're no different. If you say that nobody wishes to become such beings, then... I'll send you back to the Ancient Tree's Data Source right now! Just like I did to your comrades and their Digimon!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op81                   8, 0, 0
+    actor_emote_81         8, 0, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 5, 0
     textbox_open_90        0, 2, 0
@@ -283,7 +283,7 @@ L01BC:
     actor_set_pose_114     0xC, 1, -1, 0
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x2A, -1, 0
-    op80                   8, 0
+    actor_wait_anim_80     8, 0
     actor_set_pose_114     8, 1, 5, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
@@ -291,28 +291,28 @@ L01BC:
     say_93                 9, 0x188, 0x644    ;= "ERASE!!!!!!!"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op19                   1, 1
+    var_set_19             1, 1
     wait_frames_11         0x78
     spawn_slot_22          1, L2E8C
     spawn_slot_22          2, L2EC0
     spawn_slot_22          3, L2EF4
     sound_play_43          0x84
     wait_frames_11         0x5A
-    op83                   0xA, 0
-    op83                   0xB, 0
-    op83                   0xC, 0
-    op27                   1
-    op27                   2
-    op27                   3
+    actor_remove_83        0xA, 0
+    actor_remove_83        0xB, 0
+    actor_remove_83        0xC, 0
+    slot_wait_27           1
+    slot_wait_27           2
+    slot_wait_27           3
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
     say_93                 9, 0x188, 0x645    ;= "^P... You probably didn't know this, but Those three tried to warn everyone originally, to tell them the truth. About how the Digital World won't last at the rate it's going. However, not a single Tamer paid any attention to them... Instead, they came to me, and began disappearing, one by one... Such a pleasant story, isn't it...? People believe those who they chose to believe. Not those they can believe in, nor those they should believe. No, they cling to whatever sounds good to them, their beliefs... And in the end, they lose it all... as expected."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     actor_set_pose_114     8, 1, 1, 0
-    op81                   8, 3, 0
+    actor_emote_81         8, 3, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x3A, -1, 0
     textbox_open_90        0, 0, 0
@@ -321,11 +321,11 @@ L01BC:
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
-    op19                   1, 2
+    var_set_19             1, 2
     sound_play_43          0x85
     wait_frames_11         0xB4
     spawn_slot_22          1, L2C4C
-    op19                   2, 1
+    var_set_19             2, 1
     wait_frames_11         0xF0
     sound_play_43          0x2795
     textbox_open_90        0, 0, 0
@@ -333,61 +333,61 @@ L01BC:
     say_93                 9, 0x188, 0x647    ;= "Once you bear witness to my true form... All of those foolish dreams you've been hanging on to will vanish."
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op19                   2, 2
+    var_set_19             2, 2
     sound_play_43          0x83
     sound_wait_44          0x83
     wait_frames_11         0x2D
     spawn_slot_22          2, L2F28
     sound_play_43          0x84
-    op83                   9, 0
+    actor_remove_83        9, 0
     sound_wait_44          0x84
-    op27                   2
+    slot_wait_27           2
     wait_frames_11         0xF
-    op19                   2, 3
+    var_set_19             2, 3
     sound_play_43          0x85
     wait_frames_11         0xB4
     sound_play_43          0x2795
     wait_frames_11         0x3C
-    op19                   2, 5
+    var_set_19             2, 5
     sound_play_43          0x86
     actor_spawn_53         0x73, 0, 9, 0x1CF, 5, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     9, 3, -1, 0
     sound_wait_44          0x86
-    op27                   1
-    op27                   2
+    slot_wait_27           1
+    slot_wait_27           2
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
     say_93                 9, 0x1CF, 0x648    ;= "The true power of the Ancient Tree is right here, in my hands. The data of all those consumed as trash? It lies here, within me. Don't you see? I am now the Digital World, itself! It's time to get a taste of your own foolishness... for trying to turn against the world!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
     wait_frames_11         0xF
-    op194                  0
-    op194                  1
-    op194                  2
+    palette_anim_stop_194  0
+    palette_anim_stop_194  1
+    palette_anim_stop_194  2
     sound_play_43          0xA
-    op97
-    op105
-    op101                  -1, 0x175, -1, -1, -1    ;= "-" | "Giga Devast" | "-" | "-" | "-"
-    op103                  0x28
-    op104                  0x17
-    op102                  0x10
-    op102                  0x40
-    op153                  3, 0
+    music_save_97
+    battle_init_105
+    battle_enemies_101     -1, 0x175, -1, -1, -1    ;= "-" | "Giga Devast" | "-" | "-" | "-"
+    battle_music_103       0x28
+    battle_background_104  0x17
+    battle_option_102      0x10
+    battle_option_102      0x40
+    field_screen_153       3, 0
     encounter_start_96
-    flag_goto_47           L1474, 0x65, 1
+    if_flag_47             L1474, 0x65, 1
     flag_set_45            0x68
     flag_clear_46          0x536
-    obj_destroy_51         0
+    map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L1474:
-    draw_68                1, 3, 0xB, 0
-    draw_68                1, 2, 0xC, 0
-    draw_68                1, 1, 0xD, 0
-    op193                  0, 1, 4, 0x6A, 3, 1, 0x10000, 0
-    op193                  1, 1, 4, 0x55, 5, 1, 0x18000, 0
-    op193                  2, 1, 4, 0x6D, 3, 1, 0x10000, 0
+    image_show_68          1, 3, 0xB, 0
+    image_show_68          1, 2, 0xC, 0
+    image_show_68          1, 1, 0xD, 0
+    palette_anim_193       0, 1, 4, 0x6A, 3, 1, 0x10000, 0
+    palette_anim_193       1, 1, 4, 0x55, 5, 1, 0x18000, 0
+    palette_anim_193       2, 1, 4, 0x6D, 3, 1, 0x10000, 0
     actor_set_pose_114     8, 1, 1, 0
-    op98
+    music_restore_98
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
     flag_set_45            0x537
@@ -400,25 +400,25 @@ L1474:
     spawn_slot_22          0, L2DA8
     sound_play_43          0x87
     wait_frames_11         0x3C
-    op83                   9, 0
+    actor_remove_83        9, 0
     wait_frames_11         0x78
-    op19                   3, 1
+    var_set_19             3, 1
     wait_frames_11         0x3C
-    op19                   3, 2
+    var_set_19             3, 2
     sound_play_43          0x86
     actor_spawn_53         0x73, 0, 9, 0x1D0, 5, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     9, 3, -1, 0
     sound_wait_44          0x86
     wait_frames_11         0xF
-    op27                   0
+    slot_wait_27           0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     9, 4, -1, 0
     say_93                 9, 0x1D0, 0x64A    ;= "All will become one! All will be the same! That is how it should be! The new Digital World! Nothing useless, no distortion, no doubts nor any waste! Just a wonderful, beautiful world! And you too, will... Become... one... with... u...s... ugh... Gaaaahhhh?!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    op81                   8, 0, 0
+    actor_emote_81         8, 0, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     say_93                 0, 0x185, 0x64B    ;= "Yo, Kernel...! Did you really think you could absorb us unscathed?! We've started wrecking your body from the inside out!"
@@ -441,33 +441,33 @@ L1474:
     textbox_close_92
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x28, -1, 0
-    op80                   8, 0
+    actor_wait_anim_80     8, 0
     actor_set_pose_114     8, 1, 1, 0
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x3A, -1, 0
     wait_frames_11         0xF
-    op194                  0
-    op194                  1
-    op194                  2
+    palette_anim_stop_194  0
+    palette_anim_stop_194  1
+    palette_anim_stop_194  2
     sound_play_43          0xA
-    op97
-    op105
-    op101                  -1, 0x176, -1, -1, -1    ;= "-" | "Tera Devast" | "-" | "-" | "-"
-    op103                  0x28
-    op104                  0x17
-    op102                  0x10
-    op102                  0x40
-    op153                  3, 0
+    music_save_97
+    battle_init_105
+    battle_enemies_101     -1, 0x176, -1, -1, -1    ;= "-" | "Tera Devast" | "-" | "-" | "-"
+    battle_music_103       0x28
+    battle_background_104  0x17
+    battle_option_102      0x10
+    battle_option_102      0x40
+    field_screen_153       3, 0
     encounter_start_96
-    flag_goto_47           L18D0, 0x65, 1
+    if_flag_47             L18D0, 0x65, 1
     flag_set_45            0x68
     flag_clear_46          0x536
     flag_clear_46          0x537
-    obj_destroy_51         0
+    map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L18D0:
-    draw_68                1, 0, 0x10, 0
-    op19                   3, 0
+    image_show_68          1, 0, 0x10, 0
+    var_set_19             3, 0
     actor_set_pose_114     8, 1, 1, 0
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
@@ -483,22 +483,22 @@ L18D0:
     spawn_slot_22          0, L2DA8
     sound_play_43          0x87
     wait_frames_11         0x3C
-    op83                   9, 0
+    actor_remove_83        9, 0
     wait_frames_11         0x78
-    op19                   3, 1
+    var_set_19             3, 1
     wait_frames_11         0x3C
     textbox_open_90        0, 2, 0
     say_93                 0, 0x185, 0x651    ;= "That guy sure was a pain, right up 'til the end. But we just force-ended Kernel's task. Looks like we can give ourselves a pat on the back... That is, if we can figure out how the heck to get out of here."
     textbox_close_92
-    op81                   8, 4, 0
+    actor_emote_81         8, 4, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     say_93                 0, 0x185, 0x652    ;= "Hey, relax, we'll figure it out. Dos is already accessing the Ancient Tree. More importantly, ^P, you did great! You're even almost good enough to become one of the Bandits! We knew you were good, but we didn't think you were THAT good!"
     textbox_close_92
     actor_set_frame_79     8, 0x31, 3, 0
-    op80                   8, 0
+    actor_wait_anim_80     8, 0
     actor_set_pose_114     8, 1, 1, 0
     sound_play_43          0x54
     camera_set_72          0, 0x28, 0x8000, 0
@@ -567,22 +567,22 @@ L18D0:
     textbox_open_90        0, 2, 0
     say_93                 0, 0x186, 0x653    ;= "........................... It looks like we may have a problem. Before he shut down, Kernel... ran the Catastrophe Code. Put simply... we have 30 seconds before this place self-destructs."
     textbox_close_92
-    op81                   8, 0, 0
+    actor_emote_81         8, 0, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     say_93                 0, 0x187, 0x654    ;= "Well... Looks like it's the Bandits' time to shine. We'll contain the damage so it doesn't spread outside. ^P, would you mind heading out ahead of us?"
     textbox_close_92
-    op81                   8, 1, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     actor_set_frame_79     8, 0x38, -1, 0
-    op80                   8, 0
+    actor_wait_anim_80     8, 0
     actor_set_pose_114     8, 1, 1, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
-    op124                  4, 0x20000000
+    textbox_shake_124      4, 0x20000000
     say_93                 0, 0x185, 0x655    ;= "Enough whining! Just get the hell out of this place, now!"
     textbox_close_92
     textbox_open_90        0, 2, 0
@@ -594,9 +594,9 @@ L18D0:
     textbox_open_90        0, 2, 0
     say_93                 0, 0x187, 0x658    ;= "That's right, everyone has something they're good at. And when it comes to escapes, we're the best in the Digital World!"
     textbox_close_92
-    op81                   8, 1, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     sound_play_43          0x54
     camera_set_72          0, 0x28, 0x8000, 0
     wait_camera_73         0
@@ -664,12 +664,12 @@ L18D0:
     textbox_open_90        0, 2, 0
     say_93                 0, 0x185, 0x659    ;= "That's why I'm saying, you'll just be in our way if you stick around. We're doing you a favor here, so you better pay us back later! Don't forget that!"
     textbox_close_92
-    op81                   8, 1, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_set_frame_79     8, 0x28, -1, 0
-    op80                   8, 0
+    actor_wait_anim_80     8, 0
     actor_set_pose_114     8, 1, 1, 0
     wait_frames_11         0xF
     camera_set_72          0, 0x40, 0x1800, 0
@@ -681,8 +681,8 @@ L18D0:
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          1, L2ADC
-    op83                   8, 0
-    op27                   1
+    actor_remove_83        8, 0
+    slot_wait_27           1
     camera_set_72          0, 0x20, 0x1800, 0
     wait_camera_73         0
     textbox_open_90        0, 2, 0
@@ -694,7 +694,7 @@ L18D0:
     textbox_open_90        0, 2, 0
     say_93                 0, 0x187, 0x65C    ;= "If we didn't try and act so cool, we might have had it a little better. But, well... it is what it is... ...and it wasn't so bad."
     textbox_close_92
-    op19                   3, 3
+    var_set_19             3, 3
     sound_play_43          0x88
     screen_fade_86         3, 0, 0x14
     wait_fade_87           0
@@ -709,7 +709,7 @@ L18D0:
     screen_fade_86         2, 0, 0x14
     wait_fade_87           0
     sound_wait_44          0x88
-    op27                   0
+    slot_wait_27           0
     sound_play_43          0x54
     camera_set_72          0, 0x28, 0x8000, 0
     wait_camera_73         0
@@ -777,24 +777,24 @@ L18D0:
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
     wait_frames_11         0xB4
-    draw_68                1, 0, -1, 0
-    op41                   -1
-    obj_destroy_51         0
+    image_show_68          1, 0, -1, 0
+    music_play_41          -1
+    map_unload_51          0
     warp_70                6, 0x64, 0    ;= "Entrance Room, map 1000"
     ret_7
 L2924:
-    obj_create_128         0, 0x9F0, 0, 0x6E, 0xF, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9F0, 0, 0x6E, 0xF, 0, 0, 0, 0
 L294C:
-    op29                   0, 0
-    if_var_goto_21         L2968, 0, 0
+    parent_var_get_29      0, 0
+    if_var_21              L2968, 0, 0
 L2968:
-    if_var_goto_21         L29B0, 0, 1
-    op60                   2, 1
+    if_var_21              L29B0, 0, 1
+    obj_set_anim_60        2, 1
     sound_play_43          0x61
-    op61
+    obj_wait_anim_61
     sound_wait_44          0x61
-    op60                   1, 1
-    op28                   0, 0
+    obj_set_anim_60        1, 1
+    parent_var_set_28      0, 0
 L29B0:
     wait_frames_11         0
     jump_1                 L294C
@@ -821,37 +821,37 @@ L2AA4:
     wait_frames_11         0x12C
     exit_0
 L2ADC:
-    obj_create_128         0, 0x9D5, 0, 0x64, 0xD, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9D5, 0, 0x64, 0xD, 0, 0, 0, 0
     sound_play_43          0x65
     sound_wait_44          0x65
     exit_0
 L2B18:
-    obj_create_128         0, 0x9D5, 0, 0x73, 0xD, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9D5, 0, 0x73, 0xD, 0, 0, 0, 0
     sound_play_43          0x65
     sound_wait_44          0x65
     exit_0
 L2B54:
     obj_create_59          1, 0x9EC, 0, 0x80, 0x73, 0xC, 0, 0, 0, 1
 L2B80:
-    op29                   1, 1
-    if_var_goto_21         L2B9C, 1, 0
+    parent_var_get_29      1, 1
+    if_var_21              L2B9C, 1, 0
 L2B9C:
-    if_var_goto_21         L2BE4, 1, 1
-    op60                   1, 1
+    if_var_21              L2BE4, 1, 1
+    obj_set_anim_60        1, 1
     sound_play_43          0x83
-    op61
+    obj_wait_anim_61
     sound_wait_44          0x83
-    op60                   0, -1
-    op28                   1, 0
+    obj_set_anim_60        0, -1
+    parent_var_set_28      1, 0
 L2BE4:
-    if_var_goto_21         L2C0C, 1, 2
-    op60                   2, -1
-    op28                   1, 3
+    if_var_21              L2C0C, 1, 2
+    obj_set_anim_60        2, -1
+    parent_var_set_28      1, 3
 L2C0C:
-    if_var_goto_21         L2C38, 1, 3
-    op63                   0x80, 0x100, 0x800
-    op65
-    branch2_2              L2C48
+    if_var_21              L2C38, 1, 3
+    obj_move_63            0x80, 0x100, 0x800
+    obj_wait_move_65
+    jump_2                 L2C48
 L2C38:
     wait_frames_11         0
     jump_1                 L2B80
@@ -860,35 +860,35 @@ L2C48:
 L2C4C:
     obj_create_59          0, 0x9EC, 2, 0x80, -32, 0xC, 0, 0x14, 2, 0
 L2C78:
-    op29                   2, 2
-    if_var_goto_21         L2C94, 2, 0
+    parent_var_get_29      2, 2
+    if_var_21              L2C94, 2, 0
 L2C94:
-    if_var_goto_21         L2CD0, 2, 1
-    op63                   0x80, 0x44, 0x800
-    op65
-    op60                   0, -1
-    op28                   2, 0
+    if_var_21              L2CD0, 2, 1
+    obj_move_63            0x80, 0x44, 0x800
+    obj_wait_move_65
+    obj_set_anim_60        0, -1
+    parent_var_set_28      2, 0
 L2CD0:
-    if_var_goto_21         L2D08, 2, 2
-    op60                   1, 1
-    op61
-    op60                   0, -1
-    op28                   2, 0
+    if_var_21              L2D08, 2, 2
+    obj_set_anim_60        1, 1
+    obj_wait_anim_61
+    obj_set_anim_60        0, -1
+    parent_var_set_28      2, 0
 L2D08:
-    if_var_goto_21         L2D30, 2, 3
-    op60                   2, -1
-    op28                   2, 4
+    if_var_21              L2D30, 2, 3
+    obj_set_anim_60        2, -1
+    parent_var_set_28      2, 4
 L2D30:
-    if_var_goto_21         L2D6C, 2, 4
-    op63                   0x80, 0x7C, 0x800
-    op65
-    op60                   0, -1
-    op28                   2, 0
+    if_var_21              L2D6C, 2, 4
+    obj_move_63            0x80, 0x7C, 0x800
+    obj_wait_move_65
+    obj_set_anim_60        0, -1
+    parent_var_set_28      2, 0
 L2D6C:
-    if_var_goto_21         L2D94, 2, 5
-    op60                   3, 1
-    op61
-    branch2_2              L2DA4
+    if_var_21              L2D94, 2, 5
+    obj_set_anim_60        3, 1
+    obj_wait_anim_61
+    jump_2                 L2DA4
 L2D94:
     wait_frames_11         0
     jump_1                 L2C78
@@ -896,52 +896,52 @@ L2DA4:
     exit_0
 L2DA8:
     obj_create_59          0, 0x9ED, 1, 0x80, 0x7C, 0xC, 0, 0x14, 2, 0
-    op61
-    op60                   0, 0
+    obj_wait_anim_61
+    obj_set_anim_60        0, 0
 L2DE4:
-    op29                   3, 3
-    if_var_goto_21         L2E00, 3, 0
+    parent_var_get_29      3, 3
+    if_var_21              L2E00, 3, 0
 L2E00:
-    if_var_goto_21         L2E28, 3, 1
-    op60                   0, 0
-    op28                   3, 0
+    if_var_21              L2E28, 3, 1
+    obj_set_anim_60        0, 0
+    parent_var_set_28      3, 0
 L2E28:
-    if_var_goto_21         L2E50, 3, 2
-    op60                   2, 1
-    op61
-    branch2_2              L2E88
+    if_var_21              L2E50, 3, 2
+    obj_set_anim_60        2, 1
+    obj_wait_anim_61
+    jump_2                 L2E88
 L2E50:
-    if_var_goto_21         L2E78, 3, 3
-    op60                   3, 1
-    op61
-    branch2_2              L2E88
+    if_var_21              L2E78, 3, 3
+    obj_set_anim_60        3, 1
+    obj_wait_anim_61
+    jump_2                 L2E88
 L2E78:
     wait_frames_11         0
     jump_1                 L2DE4
 L2E88:
     exit_0
 L2E8C:
-    obj_create_128         0, 0x9EE, 0, 0x67, 0xB, 0, 0x50, 1, 0
+    obj_create_at_point_128 0, 0x9EE, 0, 0x67, 0xB, 0, 0x50, 1, 0
     wait_frames_11         0xD2
     exit_0
 L2EC0:
-    obj_create_128         0, 0x9EE, 0, 0x68, 0xB, 0, 0x28, 1, 0
+    obj_create_at_point_128 0, 0x9EE, 0, 0x68, 0xB, 0, 0x28, 1, 0
     wait_frames_11         0xD2
     exit_0
 L2EF4:
-    obj_create_128         0, 0x9EE, 0, 0x69, 0xB, 0, 0x3C, 1, 0
+    obj_create_at_point_128 0, 0x9EE, 0, 0x69, 0xB, 0, 0x3C, 1, 0
     wait_frames_11         0xD2
     exit_0
 L2F28:
-    obj_create_128         0, 0x9EE, 0, 0x73, 0xB, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9EE, 0, 0x73, 0xB, 0, 0, 0, 0
     wait_frames_11         0xD2
     exit_0
 L2F5C:
-    op88                   3, 0x1F
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    draw_68                1, 0, 0x10, 0
+    layers_show_88         3, 0x1F
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    image_show_68          1, 0, 0x10, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 4, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x77, 0, 9, 0x188, 1, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x66, 0, 0xA, 0x185, 1, 0, 7, 2, 0, 0, 0
@@ -951,12 +951,12 @@ L2F5C:
     actor_set_pose_114     0xD, 3, -1, 0
     actor_spawn_53         0x79, 0, 0xE, 0x23F, 7, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xE, 3, -1, 0
-    op19                   0, 0
+    var_set_19             0, 0
     spawn_slot_22          0, L2924
     flag_set_45            0x545
     camera_look_at_74      8, 0, 0, 0, 0
     wait_camera_73         0
-    op71                   8, 0
+    camera_follow_71       8, 0
     wait_frames_11         5
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
@@ -972,9 +972,9 @@ L2F5C:
     say_93                 9, 0x188, 0x6DD    ;= "Ahhh, Dos, Dos! You're getting it all wrong...! The setting over here should only go from 2488 to 2702. You should be connecting the leftover part to 402 instead. Then you need to replace values 3231 through 2502 at 501 next... ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op81                   0xB, 3, 0
+    actor_emote_81         0xB, 3, 0
     sound_play_43          0x6A
-    op82                   0xB, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     actor_set_pose_114     0xB, 1, 5, 0
     textbox_open_90        0, 0, 0
@@ -992,9 +992,9 @@ L2F5C:
     say_93                 0xC, 0x187, 0x6E0    ;= "Right? Isn't that why I told you, 'Cut Kernel off from the Evolution System completely.' But no, you just HAD to go get a backup..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
-    op81                   0xB, 1, 0
+    actor_emote_81         0xB, 1, 0
     sound_play_43          0x6A
-    op82                   0xB, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
@@ -1008,13 +1008,13 @@ L2F5C:
     say_93                 9, 0x188, 0x6E2    ;= "What are you getting so worked up about? You must calm down. Firstly, what in the world did you three DO that could have damaged the Ancient Tree this badly? And you erased those Digimon and Tamers without permission, too. If you don't return them to normal, even I won't be able to cover for you. ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op81                   0xA, 2, 0
-    op81                   0xB, 2, 0
-    op81                   0xC, 2, 0
+    actor_emote_81         0xA, 2, 0
+    actor_emote_81         0xB, 2, 0
+    actor_emote_81         0xC, 2, 0
     sound_play_43          0x6A
-    op82                   0xA, 0
-    op82                   0xB, 0
-    op82                   0xC, 0
+    actor_wait_emote_82    0xA, 0
+    actor_wait_emote_82    0xB, 0
+    actor_wait_emote_82    0xC, 0
     actor_set_frame_79     0xA, 0x28, -1, 0
     wait_frames_11         0x2D
     textbox_open_90        0, 2, 0
@@ -1029,22 +1029,22 @@ L2F5C:
     textbox_close_92
     actor_set_pose_114     0xB, 1, -1, 0
     wait_frames_11         0xF
-    op81                   0xA, 3, 0
-    op81                   0xB, 3, 0
+    actor_emote_81         0xA, 3, 0
+    actor_emote_81         0xB, 3, 0
     sound_play_43          0x6A
-    op82                   0xA, 0
-    op82                   0xB, 0
+    actor_wait_emote_82    0xA, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
     say_93                 0xC, 0x187, 0x6E5    ;= "While I'm all for erasing him, too... Isn't he connected to the Ancient Tree's Evolution System? If we erase him, he'll just restart all over again..."
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
-    op81                   0xA, 1, 0
-    op81                   0xB, 1, 0
+    actor_emote_81         0xA, 1, 0
+    actor_emote_81         0xB, 1, 0
     sound_play_43          0x6A
-    op82                   0xA, 0
-    op82                   0xB, 0
+    actor_wait_emote_82    0xA, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
@@ -1069,11 +1069,11 @@ L2F5C:
     say_93                 0xA, 0x185, 0x6E9    ;= "You're the one who needs to quit the idle chatter, moron! If you don't, I'm gonna tie you to the Digiship and swing you from it!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
-    op81                   0xA, 3, 0
-    op81                   0xB, 3, 0
+    actor_emote_81         0xA, 3, 0
+    actor_emote_81         0xB, 3, 0
     sound_play_43          0x6A
-    op82                   0xA, 0
-    op82                   0xB, 0
+    actor_wait_emote_82    0xA, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xE, 4, -1, 0
@@ -1089,25 +1089,25 @@ L2F5C:
     textbox_close_92
     actor_set_pose_114     0xD, 3, -1, 0
     actor_set_pose_114     0xC, 1, 7, 0
-    op81                   0xB, 4, 0
+    actor_emote_81         0xB, 4, 0
     sound_play_43          0x6A
-    op82                   0xB, 0
+    actor_wait_emote_82    0xB, 0
     sound_play_43          0x82
-    op81                   0xC, 4, 0
-    op81                   0xD, 4, 0
+    actor_emote_81         0xC, 4, 0
+    actor_emote_81         0xD, 4, 0
     sound_play_43          0x6A
-    op82                   0xC, 0
-    op82                   0xD, 0
-    op83                   0xD, 0
+    actor_wait_emote_82    0xC, 0
+    actor_wait_emote_82    0xD, 0
+    actor_remove_83        0xD, 0
     wait_frames_11         0xF
     actor_place_77         0xC, -1, 0x6B, 0x2000, 0
     wait_actor_idle_78     0xC, 0
     actor_place_77         0xC, -1, 0x6C, 0x2000, 0
     wait_actor_idle_78     0xC, 0
     actor_set_pose_114     0xC, 1, 1, 0
-    op81                   0xB, 2, 0
+    actor_emote_81         0xB, 2, 0
     sound_play_43          0x6A
-    op82                   0xB, 0
+    actor_wait_emote_82    0xB, 0
     spawn_slot_22          1, L29C4
     sound_play_43          0x82
     wait_frames_11         0x1E
@@ -1120,14 +1120,14 @@ L2F5C:
     spawn_slot_22          5, L2AA4
     wait_frames_11         0xC8
     actor_spawn_53         0x6F, 0, 0xD, 0x199, 0x28, 2, 7, 2, 0, 0, 0
-    op19                   0, 1
+    var_set_19             0, 1
     wait_frames_11         0x5A
-    op26                   0
-    op26                   1
-    op26                   2
-    op26                   3
-    op26                   4
-    op26                   5
+    slot_stop_26           0
+    slot_stop_26           1
+    slot_stop_26           2
+    slot_stop_26           3
+    slot_stop_26           4
+    slot_stop_26           5
     actor_spawn_53         0x6F, 0, 0xD, 0x199, 0x28, 2, 7, 2, 0, 0, 0
     actor_set_pose_114     9, 1, 3, 0
     actor_set_pose_114     0xA, 1, 3, 0
@@ -1140,9 +1140,9 @@ L2F5C:
     wait_actor_idle_78     0xC, 0
     actor_set_pose_114     0xC, 1, 3, 0
     wait_frames_11         0xF
-    op81                   0xE, 4, 0
+    actor_emote_81         0xE, 4, 0
     sound_play_43          0x6A
-    op82                   0xE, 0
+    actor_wait_emote_82    0xE, 0
     wait_frames_11         0xF
     actor_place_77         0xE, -1, 0x70, 0x2000, 0
     wait_actor_idle_78     0xE, 0
@@ -1152,24 +1152,24 @@ L2F5C:
     say_93                 0xE, 0x23F, 0x6EC    ;= "Whoa! You actually did it! You resurrected our friend! I knew you could do it, Dos! You're a genius!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
-    op81                   0xE, 1, 0
+    actor_emote_81         0xE, 1, 0
     sound_play_43          0x6A
-    op82                   0xE, 0
+    actor_wait_emote_82    0xE, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xE, 4, -1, 0
     say_93                 0xE, 0x23F, 0x6ED    ;= ".....wait, it's just Numemon! Come on, can you quit fooling around?!"
     textbox_close_92
     actor_set_pose_114     0xE, 3, -1, 0
-    op81                   9, 2, 0
-    op81                   0xA, 2, 0
-    op81                   0xB, 2, 0
-    op81                   0xC, 2, 0
+    actor_emote_81         9, 2, 0
+    actor_emote_81         0xA, 2, 0
+    actor_emote_81         0xB, 2, 0
+    actor_emote_81         0xC, 2, 0
     sound_play_43          0x6A
-    op82                   9, 0
-    op82                   0xA, 0
-    op82                   0xB, 0
-    op82                   0xC, 0
+    actor_wait_emote_82    9, 0
+    actor_wait_emote_82    0xA, 0
+    actor_wait_emote_82    0xB, 0
+    actor_wait_emote_82    0xC, 0
     wait_frames_11         0xF
     actor_set_pose_114     9, 1, 1, 0
     actor_set_pose_114     0xB, 1, 5, 0
@@ -1182,13 +1182,13 @@ L2F5C:
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
     wait_frames_11         0xF
-    op81                   0xA, 2, 0
-    op81                   0xB, 2, 0
-    op81                   0xC, 2, 0
+    actor_emote_81         0xA, 2, 0
+    actor_emote_81         0xB, 2, 0
+    actor_emote_81         0xC, 2, 0
     sound_play_43          0x6A
-    op82                   0xA, 0
-    op82                   0xB, 0
-    op82                   0xC, 0
+    actor_wait_emote_82    0xA, 0
+    actor_wait_emote_82    0xB, 0
+    actor_wait_emote_82    0xC, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xC, 4, -1, 0
@@ -1198,38 +1198,38 @@ L2F5C:
     wait_frames_11         0xF
     camera_look_at_74      8, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   8, 0
-    op81                   8, 1, 0
+    camera_follow_71       8, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         8, -1, 0x64, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          1, L2ADC
-    op83                   8, 0
-    op27                   1
+    actor_remove_83        8, 0
+    slot_wait_27           1
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    draw_68                1, 0, -1, 0
-    op153                  0, 0
-    op83                   9, 0
-    op83                   0xA, 0
-    op83                   0xB, 0
-    op83                   0xC, 0
-    op83                   0xD, 0
-    op83                   0xE, 0
-    op41                   -1
-    obj_destroy_51         0
+    image_show_68          1, 0, -1, 0
+    field_screen_153       0, 0
+    actor_remove_83        9, 0
+    actor_remove_83        0xA, 0
+    actor_remove_83        0xB, 0
+    actor_remove_83        0xC, 0
+    actor_remove_83        0xD, 0
+    actor_remove_83        0xE, 0
+    music_play_41          -1
+    map_unload_51          0
     warp_70                0xE6, 3, 0    ;= "Risk Factory, map 2524"
     ret_7
 L3FF4:
-    op88                   3, 0x1F
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    draw_68                1, 0, 0x10, 0
+    layers_show_88         3, 0x1F
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    image_show_68          1, 0, 0x10, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 4, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x77, 0, 9, 0x188, 1, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x66, 0, 0xA, 0x185, 1, 0, 7, 2, 0, 0, 0
@@ -1239,12 +1239,12 @@ L3FF4:
     actor_set_pose_114     0xD, 3, -1, 0
     actor_spawn_53         0x79, 0, 0xE, 0x23F, 7, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xE, 3, -1, 0
-    op19                   0, 0
+    var_set_19             0, 0
     spawn_slot_22          0, L2924
     flag_set_45            0x546
     camera_look_at_74      8, 0, 0, 0, 0
     wait_camera_73         0
-    op71                   8, 0
+    camera_follow_71       8, 0
     wait_frames_11         5
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
@@ -1260,22 +1260,22 @@ L3FF4:
     say_93                 9, 0x188, 0x6F0    ;= "Ahhh, Dos! Dos! Hurry, Hurry! Make sure you do it speedily, thoroughly, precisely and reliably! ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op81                   0xB, 3, 0
+    actor_emote_81         0xB, 3, 0
     sound_play_43          0x6A
-    op82                   0xB, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
     say_93                 0xA, 0x185, 0x6F1    ;= "Gah! Just shut up already! If you want him to make any progress then go get lost!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
-    op81                   0xC, 1, 0
+    actor_emote_81         0xC, 1, 0
     sound_play_43          0x6A
-    op82                   0xC, 0
+    actor_wait_emote_82    0xC, 0
     wait_frames_11         0x3C
-    op81                   0xC, 4, 0
+    actor_emote_81         0xC, 4, 0
     sound_play_43          0x6A
-    op82                   0xC, 0
+    actor_wait_emote_82    0xC, 0
     actor_place_77         0xC, -1, 0x65, 0x1000, 0
     wait_actor_idle_78     0xC, 0
     actor_place_77         0xC, -1, 0x67, 0x1000, 0
@@ -1297,13 +1297,13 @@ L3FF4:
     say_93                 0xC, 0x187, 0x6F4    ;= "We'll open a Legend Tamer match at the Colosseum! Look, isn't the data for it in the Tamer Union Library there?"
     textbox_close_92
     actor_set_pose_114     0xC, 1, -1, 0
-    op81                   0xA, 6, 0
+    actor_emote_81         0xA, 6, 0
     sound_play_43          0x6A
-    op82                   0xA, 0
+    actor_wait_emote_82    0xA, 0
     wait_frames_11         0xF
-    op81                   0xA, 1, 0
+    actor_emote_81         0xA, 1, 0
     sound_play_43          0x6A
-    op82                   0xA, 0
+    actor_wait_emote_82    0xA, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
@@ -1330,9 +1330,9 @@ L3FF4:
     say_93                 0xA, 0x185, 0x6F8    ;= "Don't you get it? It'll keep this idiot quiet for a while!"
     textbox_close_92
     actor_set_pose_114     0xA, 1, -1, 0
-    op81                   0xB, 0, 0
+    actor_emote_81         0xB, 0, 0
     sound_play_43          0x6A
-    op82                   0xB, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0xB, 4, -1, 0
@@ -1347,39 +1347,39 @@ L3FF4:
     actor_set_pose_114     0xA, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   8, 0
-    op81                   8, 1, 0
+    camera_follow_71       8, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         8, -1, 0x64, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          1, L2ADC
-    op83                   8, 0
-    op27                   1
+    actor_remove_83        8, 0
+    slot_wait_27           1
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    op26                   0
-    draw_68                1, 0, -1, 0
-    op153                  0, 0
-    op83                   9, 0
-    op83                   0xA, 0
-    op83                   0xB, 0
-    op83                   0xC, 0
-    op83                   0xD, 0
-    op83                   0xE, 0
-    op41                   -1
-    obj_destroy_51         0
+    slot_stop_26           0
+    image_show_68          1, 0, -1, 0
+    field_screen_153       0, 0
+    actor_remove_83        9, 0
+    actor_remove_83        0xA, 0
+    actor_remove_83        0xB, 0
+    actor_remove_83        0xC, 0
+    actor_remove_83        0xD, 0
+    actor_remove_83        0xE, 0
+    music_play_41          -1
+    map_unload_51          0
     warp_70                0xE6, 3, 0    ;= "Risk Factory, map 2524"
     ret_7
 L48E4:
-    op88                   3, 0x1F
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    draw_68                1, 0, 0x10, 0
+    layers_show_88         3, 0x1F
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    image_show_68          1, 0, 0x10, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 4, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x77, 0, 9, 0x188, 1, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x66, 0, 0xA, 0x185, 1, 0, 7, 2, 0, 0, 0
@@ -1389,11 +1389,11 @@ L48E4:
     actor_set_pose_114     0xD, 3, -1, 0
     actor_spawn_53         0x79, 0, 0xE, 0x23F, 7, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xE, 3, -1, 0
-    op19                   0, 0
+    var_set_19             0, 0
     spawn_slot_22          0, L2924
     camera_look_at_74      8, 0, 0, 0, 0
     wait_camera_73         0
-    op71                   8, 0
+    camera_follow_71       8, 0
     wait_frames_11         5
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
@@ -1409,9 +1409,9 @@ L48E4:
     say_93                 9, 0x188, 0x6FB    ;= "Looking good! You're the best, Dos! That's the spirit! Don't give up! You're almost there! You can do it! You can achieve anything if you just try! ...Over?"
     textbox_close_92
     actor_set_pose_114     9, 1, -1, 0
-    op81                   0xB, 3, 0
+    actor_emote_81         0xB, 3, 0
     sound_play_43          0x6A
-    op82                   0xB, 0
+    actor_wait_emote_82    0xB, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0xA, 4, -1, 0
@@ -1428,39 +1428,39 @@ L48E4:
     actor_set_pose_114     0xB, 1, 1, 0
     camera_look_at_74      8, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   8, 0
-    op81                   8, 1, 0
+    camera_follow_71       8, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         8, -1, 0x64, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          1, L2ADC
-    op83                   8, 0
-    op27                   1
+    actor_remove_83        8, 0
+    slot_wait_27           1
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    op26                   0
-    draw_68                1, 0, -1, 0
-    op153                  0, 0
-    op83                   9, 0
-    op83                   0xA, 0
-    op83                   0xB, 0
-    op83                   0xC, 0
-    op83                   0xD, 0
-    op83                   0xE, 0
-    op41                   -1
-    obj_destroy_51         0
+    slot_stop_26           0
+    image_show_68          1, 0, -1, 0
+    field_screen_153       0, 0
+    actor_remove_83        9, 0
+    actor_remove_83        0xA, 0
+    actor_remove_83        0xB, 0
+    actor_remove_83        0xC, 0
+    actor_remove_83        0xD, 0
+    actor_remove_83        0xE, 0
+    music_play_41          -1
+    map_unload_51          0
     warp_70                0xE6, 3, 0    ;= "Risk Factory, map 2524"
     ret_7
 L4E04:
-    op88                   3, 0x1F
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    draw_68                1, 0, 0x10, 0
+    layers_show_88         3, 0x1F
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    image_show_68          1, 0, 0x10, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 4, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x66, 0, 9, 0x185, 1, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x76, 0, 0xA, 0x186, 1, 0, 7, 2, 0, 0, 0
@@ -1469,19 +1469,19 @@ L4E04:
     actor_set_pose_114     0xC, 3, -1, 0
     actor_spawn_53         0x79, 0, 0xD, 0x23F, 7, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xD, 3, -1, 0
-    op19                   0, 0
+    var_set_19             0, 0
     spawn_slot_22          0, L2924
     camera_look_at_74      8, 0, 0, 0, 0
     wait_camera_73         0
-    op71                   8, 0
+    camera_follow_71       8, 0
     wait_frames_11         5
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 7, 0
-    op81                   8, 0, 0
+    actor_emote_81         8, 0, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     actor_place_77         8, -1, 0x7A, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 7, 0
@@ -1506,57 +1506,57 @@ L4E04:
     actor_set_pose_114     0xB, 1, -1, 0
     camera_look_at_74      8, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   8, 0
-    op81                   8, 1, 0
+    camera_follow_71       8, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         8, -1, 0x64, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          1, L2ADC
-    op83                   8, 0
-    op27                   1
+    actor_remove_83        8, 0
+    slot_wait_27           1
     wait_frames_11         0x3C
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    op26                   0
-    draw_68                1, 0, -1, 0
-    op153                  0, 0
-    op83                   9, 0
-    op83                   0xA, 0
-    op83                   0xB, 0
-    op83                   0xC, 0
-    op83                   0xD, 0
-    op41                   -1
-    obj_destroy_51         0
+    slot_stop_26           0
+    image_show_68          1, 0, -1, 0
+    field_screen_153       0, 0
+    actor_remove_83        9, 0
+    actor_remove_83        0xA, 0
+    actor_remove_83        0xB, 0
+    actor_remove_83        0xC, 0
+    actor_remove_83        0xD, 0
+    music_play_41          -1
+    map_unload_51          0
     warp_70                0xE6, 3, 0    ;= "Risk Factory, map 2524"
     ret_7
 L52E0:
-    op88                   3, 0x1F
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    draw_68                1, 0, 0x10, 0
+    layers_show_88         3, 0x1F
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    image_show_68          1, 0, 0x10, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 4, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x78, 0, 9, 0x199, 3, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     9, 3, -1, 0
     actor_spawn_53         0x79, 0, 0xA, 0x23F, 7, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xA, 3, -1, 0
-    op19                   0, 0
+    var_set_19             0, 0
     spawn_slot_22          0, L2924
     camera_look_at_74      8, 0, 0, 0, 0
     wait_camera_73         0
-    op71                   8, 0
+    camera_follow_71       8, 0
     wait_frames_11         5
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
     wait_frames_11         0xF
     actor_set_pose_114     8, 1, 7, 0
-    op81                   8, 0, 0
+    actor_emote_81         8, 0, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     actor_place_77         8, -1, 0x7A, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 7, 0
@@ -1575,53 +1575,53 @@ L52E0:
     actor_set_pose_114     0xA, 3, -1, 0
     camera_look_at_74      8, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   8, 0
-    op81                   8, 1, 0
+    camera_follow_71       8, 0
+    actor_emote_81         8, 1, 0
     sound_play_43          0x6A
-    op82                   8, 0
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         8, -1, 0x64, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          1, L2ADC
-    op83                   8, 0
-    op27                   1
+    actor_remove_83        8, 0
+    slot_wait_27           1
     wait_frames_11         0x3C
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    op26                   0
-    draw_68                1, 0, -1, 0
-    op153                  0, 0
-    op83                   9, 0
-    op83                   0xA, 0
-    op41                   -1
-    obj_destroy_51         0
+    slot_stop_26           0
+    image_show_68          1, 0, -1, 0
+    field_screen_153       0, 0
+    actor_remove_83        9, 0
+    actor_remove_83        0xA, 0
+    music_play_41          -1
+    map_unload_51          0
     warp_70                0xE6, 3, 0    ;= "Risk Factory, map 2524"
     ret_7
 L56A8:
-    op158
-    op153                  0, 0
-    op176
-    op57
+    resume_done_158
+    field_screen_153       0, 0
+    place_name_show_176
+    control_on_57
 L56C0:
     run_handler_56
-    flag_test_192          0x6A, 0
-    flag_goto_47           L5760, 0xBE, 1
-    op58
+    wait_flag_192          0x6A, 0
+    if_flag_47             L5760, 0xBE, 1
+    control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
-    op153                  3, 0
-    if_var_goto_21         L5740, 0, 0
-    op175                  1
-    branch5_5              L5748
+    choice_110             0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
+    field_screen_153       3, 0
+    if_var_21              L5740, 0, 0
+    digireport_175         1
+    jump_5                 L5748
 L5740:
-    op175                  0
+    digireport_175         0
 L5748:
     flag_clear_46          0xBE
-    op153                  0, 0
-    op57
+    field_screen_153       0, 0
+    control_on_57
 L5760:
     wait_frames_11         0
     jump_1                 L56C0
@@ -1631,46 +1631,46 @@ L5770:
 L577C:
     wait_frames_11         1
     sound_play_43          5
-    op153                  3, 0
-    op146
-    op153                  0, 0
-    flag_goto_47           L57C0, 0x77, 1
+    field_screen_153       3, 0
+    menu_open_146
+    field_screen_153       0, 0
+    if_flag_47             L57C0, 0x77, 1
     goto_10                L57D0
 L57C0:
-    op57
+    control_on_57
     set_handler_55         0
     ret_7
 L57D0:
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_set_pose_114     0, 1, 4, 0
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   0, 0
+    camera_follow_71       0, 0
     spawn_slot_22          0, L87C4
     wait_frames_11         0x5A
-    op26                   0
+    slot_stop_26           0
     call_6                 L58F8
-    flag_goto_47           L58D0, 0x453, 0
-    obj_destroy_51         0
+    if_flag_47             L58D0, 0x453, 0
+    map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L58D0:
-    flag_goto_47           L58F8, 0x453, 1
-    obj_destroy_51         0
+    if_flag_47             L58F8, 0x453, 1
+    map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L58F8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     ret_7
 L5914:
-    op153                  0, 0
-    op88                   0, 0x1F
+    field_screen_153       0, 0
+    layers_show_88         0, 0x1F
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     ret_7
@@ -1679,171 +1679,171 @@ L5948:
     exit_0
 L5954:
     sound_play_43          0xA
-    op97
-    op153                  3, 2
+    music_save_97
+    field_screen_153       3, 2
     flag_clear_46          0x74
     encounter_start_96
-    flag_goto_47           L5EE4, 0x65, 1
-    draw_68                1, 0, 0x10, 0
-    op126
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x18, 0, 0
-    op132                  0, 0, 0x17B, 1, 0, 7, 2
+    if_flag_47             L5EE4, 0x65, 1
+    image_show_68          1, 0, 0x10, 0
+    party_actors_remove_126
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x18, 0, 0
+    actor_change_sprite_132 0, 0, 0x17B, 1, 0, 7, 2
     actor_set_frame_79     0, 0x35, -1, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     screen_fade_86         0, 1, 0x10
-    spawn_task_109
+    fade_on_player_109
     wait_frames_11         0x1E
     sound_play_43          0x8A
     sound_wait_44          0x8A
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x16, 0, 1
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x16, 0, 1
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x14, 0, 2
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x14, 0, 2
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x12, 0, 3
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x12, 0, 3
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x10, 0, 4
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x10, 0, 4
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0xE, 0, 5
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0xE, 0, 5
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0xC, 0, 6
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0xC, 0, 6
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0xA, 0, 7
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0xA, 0, 7
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 8, 0, 8
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 8, 0, 8
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 6, 0, 9
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 6, 0, 9
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 4, 0, 0xA
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 4, 0, 0xA
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 2, 0, 0xB
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 2, 0, 0xB
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
+    image_show_68          0, 0, 0x12, 0xF
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    draw_68                0, 0, -1, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
-    draw_68                1, 0, -1, 0
+    image_show_68          0, 0, -1, 0
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
+    image_show_68          1, 0, -1, 0
     flag_set_45            0x68
-    flag_goto_47           L5E1C, 0x577, 1
-    flag_goto_47           L5E1C, 0x580, 0
-    obj_destroy_51         0
+    if_flag_47             L5E1C, 0x577, 1
+    if_flag_47             L5E1C, 0x580, 0
+    map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L5E1C:
-    flag_goto_47           L5EBC, 0x453, 0
-    flag_goto_47           L5E54, 0x492, 0
-    obj_destroy_51         0
+    if_flag_47             L5EBC, 0x453, 0
+    if_flag_47             L5E54, 0x492, 0
+    map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
 L5E54:
-    flag_goto_47           L5E7C, 0x495, 0
-    obj_destroy_51         0
+    if_flag_47             L5E7C, 0x495, 0
+    map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L5E7C:
-    flag_goto_47           L5EA4, 0x4B8, 0
-    obj_destroy_51         0
+    if_flag_47             L5EA4, 0x4B8, 0
+    map_unload_51          0
     warp_70                0x1D, 0x64, 0    ;= "Patch Prairie, map 2002"
 L5EA4:
-    obj_destroy_51         0
+    map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L5EBC:
-    flag_goto_47           L5EE4, 0x453, 1
-    obj_destroy_51         0
+    if_flag_47             L5EE4, 0x453, 1
+    map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L5EE4:
-    op153                  0, 0
-    spawn_task_109
-    op98
-    op57
+    field_screen_153       0, 0
+    fade_on_player_109
+    music_restore_98
+    control_on_57
     set_handler_55         0
     ret_7
 L5F08:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L5FF4, 0, -1
+    world_menu_119         0
+    if_var_21              L5FF4, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L5FF4:
-    if_var_goto_21         L6030, 0, 0
+    if_var_21              L6030, 0, 0
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L6030:
-    if_var_goto_21         L6128, 0x2000, 0
+    if_var_21              L6128, 0x2000, 0
     actor_spawn_53         0xC8, 0, 8, 0x17B, 5, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
-    op19                   2, 0xB2
-    op19                   3, 0x12A
+    var_set_19             2, 0xB2
+    var_set_19             3, 0x12A
     spawn_slot_22          0, L714C
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
+    slot_stop_26           0
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
     call_6                 L6C54
 L6128:
     set_handler_55         0
     ret_7
 L6134:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L6220, 0, -1
+    world_menu_119         0
+    if_var_21              L6220, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L6220:
-    if_var_goto_21         L63F0, 0x5000, -1
+    if_var_21              L63F0, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1F2, 0x28, 0xE, 0, 0x48, 2, 0
     sound_play_43          0x6F
-    op63                   0x170, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
+    obj_move_63            0x170, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
     sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
@@ -1851,59 +1851,59 @@ L6220:
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L718C
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L63C0, 0, 0
+    slot_stop_26           0
+    if_var_21              L63C0, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L6398, 0x453, 0
-    obj_destroy_51         0
+    obj_remove_100
+    if_flag_47             L6398, 0x453, 0
+    map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L6398:
-    flag_goto_47           L63C0, 0x453, 1
-    obj_destroy_51         0
+    if_flag_47             L63C0, 0x453, 1
+    map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L63C0:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L6C54
 L63F0:
     set_handler_55         0
     ret_7
 L63FC:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L64E8, 0, -1
+    world_menu_119         0
+    if_var_21              L64E8, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L64E8:
-    if_var_goto_21         L66B8, 0x5000, -1
+    if_var_21              L66B8, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 7, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x140, 0x10, 0xE, 0, 0x48, 2, 0
     sound_play_43          0x6F
-    op63                   0x92, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
+    obj_move_63            0x92, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
     sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
@@ -1911,59 +1911,59 @@ L64E8:
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L71CC
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L6688, 0, 0
+    slot_stop_26           0
+    if_var_21              L6688, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L6660, 0x453, 0
-    obj_destroy_51         0
+    obj_remove_100
+    if_flag_47             L6660, 0x453, 0
+    map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L6660:
-    flag_goto_47           L6688, 0x453, 1
-    obj_destroy_51         0
+    if_flag_47             L6688, 0x453, 1
+    map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L6688:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L6C54
 L66B8:
     set_handler_55         0
     ret_7
 L66C4:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L67B0, 0, -1
+    world_menu_119         0
+    if_var_21              L67B0, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L67B0:
-    if_var_goto_21         L6980, 0x5000, -1
+    if_var_21              L6980, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1E6, 0x18, 0xE, 0, 0x48, 2, 0
     sound_play_43          0x6F
-    op63                   0x150, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
+    obj_move_63            0x150, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
     sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
@@ -1971,59 +1971,59 @@ L67B0:
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L720C
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L6950, 0, 0
+    slot_stop_26           0
+    if_var_21              L6950, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L6928, 0x453, 0
-    obj_destroy_51         0
+    obj_remove_100
+    if_flag_47             L6928, 0x453, 0
+    map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L6928:
-    flag_goto_47           L6950, 0x453, 1
-    obj_destroy_51         0
+    if_flag_47             L6950, 0x453, 1
+    map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L6950:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L6C54
 L6980:
     set_handler_55         0
     ret_7
 L698C:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L6A78, 0, -1
+    world_menu_119         0
+    if_var_21              L6A78, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L6A78:
-    if_var_goto_21         L6C48, 0x5000, -1
+    if_var_21              L6C48, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1C0, 0x30, 0xE, 0, 0x48, 2, 0
     sound_play_43          0x6F
-    op63                   0x150, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
+    obj_move_63            0x150, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
     sound_play_43          0x277F
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
@@ -2031,155 +2031,155 @@ L6A78:
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L720C
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L6C18, 0, 0
+    slot_stop_26           0
+    if_var_21              L6C18, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L6BF0, 0x453, 0
-    obj_destroy_51         0
+    obj_remove_100
+    if_flag_47             L6BF0, 0x453, 0
+    map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L6BF0:
-    flag_goto_47           L6C18, 0x453, 1
-    obj_destroy_51         0
+    if_flag_47             L6C18, 0x453, 1
+    map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L6C18:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L6C54
 L6C48:
     set_handler_55         0
     ret_7
 L6C54:
-    op19                   1, 0
-    op97
-    if_var_goto_21         L6C8C, 0, 1
-    op153                  3, 0
-    spawn_task_116         1, 0
+    var_set_19             1, 0
+    music_save_97
+    if_var_21              L6C8C, 0, 1
+    field_screen_153       3, 0
+    area_map_116           1, 0
 L6C8C:
-    if_var_goto_21         L6CB4, 0, 2
-    op153                  3, 0
-    spawn_task_116         1, 1
+    if_var_21              L6CB4, 0, 2
+    field_screen_153       3, 0
+    area_map_116           1, 1
 L6CB4:
-    op153                  0, 0
-    if_var_goto_21         L6D00, 1, -1
+    field_screen_153       0, 0
+    if_var_21              L6D00, 1, -1
     player_place_54        4, 0xCA, 0
     screen_fade_86         0, 0, 0x10
-    op98
+    music_restore_98
     wait_fade_87           0
-    op57
+    control_on_57
 L6D00:
-    if_var_goto_21         L6D60, 1, 0
-    flag_goto_47           L6D38, 0x453, 0
-    obj_destroy_51         0
+    if_var_21              L6D60, 1, 0
+    if_flag_47             L6D38, 0x453, 0
+    map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L6D38:
-    flag_goto_47           L6D60, 0x453, 1
-    obj_destroy_51         0
+    if_flag_47             L6D60, 0x453, 1
+    map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L6D60:
-    if_var_goto_21         L6D88, 1, 1
-    obj_destroy_51         0
+    if_var_21              L6D88, 1, 1
+    map_unload_51          0
     warp_70                0x23, 0xCA, 0    ;= "Login Mountain Port, map 2024"
 L6D88:
-    if_var_goto_21         L6DB0, 1, 2
-    obj_destroy_51         0
+    if_var_21              L6DB0, 1, 2
+    map_unload_51          0
     warp_70                0x29, 0xCA, 0    ;= "Chip Forest Port, map 2060"
 L6DB0:
-    if_var_goto_21         L6DD8, 1, 3
-    obj_destroy_51         0
+    if_var_21              L6DD8, 1, 3
+    map_unload_51          0
     warp_70                0x2E, 0xCA, 0    ;= "Label Forest Port, map 2080"
 L6DD8:
-    if_var_goto_21         L6E00, 1, 4
-    obj_destroy_51         0
+    if_var_21              L6E00, 1, 4
+    map_unload_51          0
     warp_70                0x34, 0xCA, 0    ;= "Loop Swamp Port, map 2120"
 L6E00:
-    if_var_goto_21         L6E28, 1, 5
-    obj_destroy_51         0
+    if_var_21              L6E28, 1, 5
+    map_unload_51          0
     warp_70                0x41, 0xCA, 0    ;= "Magnet Mine Port, map 2160"
 L6E28:
-    if_var_goto_21         L6E50, 1, 6
-    obj_destroy_51         0
+    if_var_21              L6E50, 1, 6
+    map_unload_51          0
     warp_70                0x47, 0xCA, 0    ;= "Pallet Amazon Port, map 2180"
 L6E50:
-    if_var_goto_21         L6E78, 1, 7
-    obj_destroy_51         0
+    if_var_21              L6E78, 1, 7
+    map_unload_51          0
     warp_70                0x18, 0xCA, 0    ;= "Tamer Town Port, map 1200"
 L6E78:
-    if_var_goto_21         L6EA0, 1, 8
-    obj_destroy_51         0
+    if_var_21              L6EA0, 1, 8
+    map_unload_51          0
     warp_70                0x55, 0xCA, 0    ;= "Register Jungle Port, map 2206"
 L6EA0:
-    if_var_goto_21         L6EC8, 1, 9
-    obj_destroy_51         0
+    if_var_21              L6EC8, 1, 9
+    map_unload_51          0
     warp_70                0x5C, 0xCA, 0    ;= "Limit Valley Port, map 2226"
 L6EC8:
-    if_var_goto_21         L6EF0, 1, 0xA
-    obj_destroy_51         0
+    if_var_21              L6EF0, 1, 0xA
+    map_unload_51          0
     warp_70                0x6A, 0xCA, 0    ;= "Pixel Desert Port, map 2280"
 L6EF0:
-    if_var_goto_21         L6F18, 1, 0xB
-    obj_destroy_51         0
+    if_var_21              L6F18, 1, 0xB
+    map_unload_51          0
     warp_70                0x70, 0xCA, 0    ;= "Shadow Hell Port, map 2320"
 L6F18:
-    if_var_goto_21         L6F40, 1, 0xC
-    obj_destroy_51         0
+    if_var_21              L6F40, 1, 0xC
+    map_unload_51          0
     warp_70                0x76, 0xCA, 0    ;= "Task Canyon North Port, map 2340"
 L6F40:
-    if_var_goto_21         L6F68, 1, 0xD
-    obj_destroy_51         0
+    if_var_21              L6F68, 1, 0xD
+    map_unload_51          0
     warp_70                0x86, 0xCA, 0    ;= "Task Canyon South Port, map 2356"
 L6F68:
-    if_var_goto_21         L6F90, 1, 0xE
-    obj_destroy_51         0
+    if_var_21              L6F90, 1, 0xE
+    map_unload_51          0
     warp_70                0x89, 0xCA, 0    ;= "Thriller Ruins East Port, map 2360"
 L6F90:
-    if_var_goto_21         L6FB8, 1, 0xF
-    obj_destroy_51         0
+    if_var_21              L6FB8, 1, 0xF
+    map_unload_51          0
     warp_70                0x99, 0xCA, 0    ;= "Thriller Ruins West Port, map 2376"
 L6FB8:
-    if_var_goto_21         L6FE0, 1, 0x10
-    obj_destroy_51         0
+    if_var_21              L6FE0, 1, 0x10
+    map_unload_51          0
     warp_70                0x9B, 0xCA, 0    ;= "Access Glacier South Port, map 2380"
 L6FE0:
-    if_var_goto_21         L7008, 1, 0x11
-    obj_destroy_51         0
+    if_var_21              L7008, 1, 0x11
+    map_unload_51          0
     warp_70                0xAB, 0xCA, 0    ;= "Access Glacier North Port, map 2396"
 L7008:
-    if_var_goto_21         L7030, 1, 0x12
-    obj_destroy_51         0
+    if_var_21              L7030, 1, 0x12
+    map_unload_51          0
     warp_70                0xBE, 0xCA, 0    ;= "Proxy Island West Port, map 2416"
 L7030:
-    if_var_goto_21         L7058, 1, 0x13
-    obj_destroy_51         0
+    if_var_21              L7058, 1, 0x13
+    map_unload_51          0
     warp_70                0xAE, 0xCA, 0    ;= "Proxy Island East Port, map 2400"
 L7058:
-    if_var_goto_21         L7080, 1, 0x14
-    obj_destroy_51         0
+    if_var_21              L7080, 1, 0x14
+    map_unload_51          0
     warp_70                0xD7, 0xCA, 0    ;= "Angler Tunnel Port, map 2467"
 L7080:
-    if_var_goto_21         L70A8, 1, 0x15
-    obj_destroy_51         0
+    if_var_21              L70A8, 1, 0x15
+    map_unload_51          0
     warp_70                0xCF, 0xCA, 0    ;= "Wizard Temple Port, map 2446"
 L70A8:
-    if_var_goto_21         L70D0, 1, 0x16
-    obj_destroy_51         0
+    if_var_21              L70D0, 1, 0x16
+    map_unload_51          0
     warp_70                0xC0, 0xCA, 0    ;= "Graphics Board Central Port, map 2420"
 L70D0:
-    if_var_goto_21         L70F8, 1, 0x17
-    obj_destroy_51         0
+    if_var_21              L70F8, 1, 0x17
+    map_unload_51          0
     warp_70                0xE2, 0xCA, 0    ;= "Risk Factory Port, map 2520"
 L70F8:
-    if_var_goto_21         L7120, 1, 0x18
-    obj_destroy_51         0
+    if_var_21              L7120, 1, 0x18
+    map_unload_51          0
     warp_70                0xEB, 0xCA, 0    ;= "Chrome Mine Port, map 2560"
 L7120:
-    if_var_goto_21         L7148, 1, 0x19
-    obj_destroy_51         0
+    if_var_21              L7148, 1, 0x19
+    map_unload_51          0
     warp_70                0xF1, 0xCA, 0    ;= "Class Desert Port, map 2580"
 L7148:
     ret_7
@@ -2206,177 +2206,177 @@ L720C:
 L724C:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7324:
     actor_move_rel_76      0, -1, 8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L73FC:
     actor_move_rel_76      0, -1, -8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 7, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 7, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L74D4:
     actor_move_rel_76      0, -1, -8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 5, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 5, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L75AC:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -32, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7684:
     actor_move_rel_76      0, -1, -8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x20, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 5, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 5, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L775C:
     actor_move_rel_76      0, -1, -8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -64, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 7, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 7, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7834:
     actor_move_rel_76      0, -1, 8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x40, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L790C:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x2A, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L79E4:
     actor_move_rel_76      0, -1, 8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x2B, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7ABC:
     actor_move_rel_76      0, -1, -8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x2B, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 7, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 7, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7B94:
     actor_move_rel_76      0, -1, -8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x2A, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 5, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 5, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7C6C:
     actor_set_pose_114     0, 1, 3, 0
     wait_frames_11         0x1E
     actor_set_frame_79     0, 0x2C, -1, 0
-    op80                   0, 0
-    actor_show_134         0, 0, 0
+    actor_wait_anim_80     0, 0
+    actor_shadow_134       0, 0, 0
     sound_play_43          0x1C
     actor_move_rel_76      0, -1, 8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x31, -1, 0
@@ -2387,22 +2387,22 @@ L7C6C:
     actor_move_rel_76      0, -1, 0, 0x38, 0x3000, 0
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     sound_play_43          0x72
     actor_set_frame_79     0, 0x2F, 1, 0
-    op80                   0, 0
+    actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, 0x10, 8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7E00:
     actor_set_pose_114     0, 1, 5, 0
     wait_frames_11         0x1E
     actor_set_frame_79     0, 0x2D, -1, 0
-    op80                   0, 0
-    actor_show_134         0, 0, 0
+    actor_wait_anim_80     0, 0
+    actor_shadow_134       0, 0, 0
     sound_play_43          0x1C
     actor_move_rel_76      0, -1, -8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x32, -1, 0
@@ -2413,76 +2413,76 @@ L7E00:
     actor_move_rel_76      0, -1, 0, 0x38, 0x3000, 0
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     sound_play_43          0x72
     actor_set_frame_79     0, 0x30, 1, 0
-    op80                   0, 0
+    actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, -16, 8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L7F94:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x384, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
     spawn_slot_22          0, L8090
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x3C
-    op26                   0
+    slot_stop_26           0
     ret_7
 L8090:
-    obj_create_128         0, 0x9D5, 0, 0x384, 0xF, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9D5, 0, 0x384, 0xF, 0, 0, 0, 0
     sound_play_43          0x65
     sound_wait_44          0x65
     exit_0
 L80CC:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x385, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
     spawn_slot_22          0, L81C8
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x3C
-    op26                   0
+    slot_stop_26           0
     ret_7
 L81C8:
-    obj_create_128         0, 0x9D5, 0, 0x385, 0xF, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9D5, 0, 0x385, 0xF, 0, 0, 0, 0
     sound_play_43          0x65
     sound_wait_44          0x65
     exit_0
 L8204:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x384, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
@@ -2515,25 +2515,25 @@ L8204:
     actor_set_pose_114     0, 1, 4, 0
     wait_frames_11         5
     spawn_slot_22          0, L846C
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x5A
-    op26                   0
+    slot_stop_26           0
     ret_7
 L846C:
-    obj_create_128         0, 0x9EA, 0, 0x384, 0xE, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9EA, 0, 0x384, 0xE, 0, 0, 0, 0
     sound_play_43          0x81
     sound_wait_44          0x81
     exit_0
 L84A8:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x385, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
@@ -2566,28 +2566,28 @@ L84A8:
     actor_set_pose_114     0, 1, 4, 0
     wait_frames_11         5
     spawn_slot_22          0, L8710
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x5A
-    op26                   0
+    slot_stop_26           0
     ret_7
 L8710:
-    obj_create_128         0, 0x9EA, 0, 0x385, 0xE, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9EA, 0, 0x385, 0xE, 0, 0, 0, 0
     sound_play_43          0x81
     wait_frames_11         0x5A
     exit_0
 L874C:
-    obj_create_128         0, 0x9E8, 0, 0x321, 0xD, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9E8, 0, 0x321, 0xD, 0, 0, 0, 0
     sound_play_43          0x7A
     wait_frames_11         0x5A
     exit_0
 L8788:
-    obj_create_128         0, 0x9E9, 0, 0x321, 0xD, 0, 0, 0, 0
+    obj_create_at_point_128 0, 0x9E9, 0, 0x321, 0xD, 0, 0, 0, 0
     sound_play_43          0x7B
     wait_frames_11         0x5A
     exit_0
 L87C4:
-    op182                  0, 1
-    op84
+    player_get_position_182 0, 1
+    player_remove_84
     obj_create_59          0, 0x9E1, 0, v0, v1, 0xE, 0, 0, 0, 0
     sound_play_43          0x65
     sound_wait_44          0x65

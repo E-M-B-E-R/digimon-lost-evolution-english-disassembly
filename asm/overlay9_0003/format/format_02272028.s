@@ -416,7 +416,7 @@ NetStepBattleResult::
 	addne    sp, sp, #0x58            ; 022725E8 58d08d12
 	strne    r0, [r4, #0x1c]          ; 022725EC 1c008415
 	popne    {r3, r4, r5, r6, r7, r8, sb, pc} ; 022725F0 f883bd18
-	bl       Sub_02111320             ; 022725F4 497bfaeb
+	bl       SaveSub_02111320         ; 022725F4 497bfaeb
 	cmp      r0, #0                   ; 022725F8 000050e3
 	addne    sp, sp, #0x58            ; 022725FC 58d08d12
 	popne    {r3, r4, r5, r6, r7, r8, sb, pc} ; 02272600 f883bd18
@@ -1017,7 +1017,7 @@ Sub_02272C1C::
 	cmp      r0, #0                   ; 02272E30 000050e3
 	strne    r4, [r5, #0x1c]          ; 02272E34 1c408515
 	popne    {r3, r4, r5, r6, r7, pc} ; 02272E38 f880bd18
-	bl       Sub_02111320             ; 02272E3C 3779faeb
+	bl       SaveSub_02111320         ; 02272E3C 3779faeb
 	cmp      r0, #0                   ; 02272E40 000050e3
 	streq    r7, [r5, #0x48]          ; 02272E44 48708505
 	streq    r7, [r5, #0x44]          ; 02272E48 44708505
@@ -1828,7 +1828,7 @@ Sub_02273700::
 	cmp      r0, #0                   ; 0227391C 000050e3
 	strne    r6, [r7, #0x1c]          ; 02273920 1c608715
 	popne    {r3, r4, r5, r6, r7, pc} ; 02273924 f880bd18
-	bl       Sub_02111320             ; 02273928 7c76faeb
+	bl       SaveSub_02111320         ; 02273928 7c76faeb
 	cmp      r0, #0                   ; 0227392C 000050e3
 	popne    {r3, r4, r5, r6, r7, pc} ; 02273930 f880bd18
 	bl       Sub_02266F0C             ; 02273934 74cdffeb
@@ -2242,7 +2242,7 @@ Sub_02273BDC::
 	strb     r2, [sp, #0xd]           ; 02273EA4 0d20cde5
 	strb     r2, [sp, #0xe]           ; 02273EA8 0e20cde5
 	strb     r2, [sp, #0xf]           ; 02273EAC 0f20cde5
-	bl       CacheMpu_02110CD0        ; 02273EB0 8673faeb
+	bl       SaveScreenStart          ; 02273EB0 8673faeb
 	add      sp, sp, #0x34            ; 02273EB4 34d08de2
 	str      r5, [r4, #0x1c]          ; 02273EB8 1c5084e5
 	pop      {r3, r4, r5, r6, pc}     ; 02273EBC 7880bde8

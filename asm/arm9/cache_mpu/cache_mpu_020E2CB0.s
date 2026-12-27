@@ -351,7 +351,7 @@ Sub_020E2FAC::
 Sub_020E3044::
 ; General logic (not yet identified)
 ; arm at 0x020E3044, 0x60 bytes
-; calls: Sub_020AE81C
+; calls: FarmGetCount
 ; called from 3 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020E3044 08402de9
@@ -361,7 +361,7 @@ Sub_020E3044::
 	popeq    {r3, pc}                 ; 020E3054 0880bd08
 	cmp      r0, #0x1e                ; 020E3058 1e0050e3
 	bne      .loc_020E3070            ; 020E305C 0300001a
-	bl       Sub_020AE81C             ; 020E3060 ed2dffeb
+	bl       FarmGetCount             ; 020E3060 ed2dffeb
 	lsl      r0, r0, #0x13            ; 020E3064 8009a0e1
 	asr      r0, r0, #0x10            ; 020E3068 4008a0e1
 	pop      {r3, pc}                 ; 020E306C 0880bde8
@@ -3980,7 +3980,7 @@ MenuSub_020E6220::
 MenuSub_020E6260::
 ; General logic (not yet identified)
 ; arm at 0x020E6260, 0x98 bytes
-; calls: ObjSetAnimEx, Sub_020850D8, ObjSetAnim
+; calls: ObjSetAnimEx, ObjGetFlags, ObjSetAnim
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020E6260 10402de9
@@ -4011,7 +4011,7 @@ MenuSub_020E6260::
 	tst      r0, #8                   ; 020E62BC 080010e3
 	popeq    {r4, pc}                 ; 020E62C0 1080bd08
 	ldr      r0, [r1, #0x34]          ; 020E62C4 340091e5
-	bl       Sub_020850D8             ; 020E62C8 827bfeeb
+	bl       ObjGetFlags              ; 020E62C8 827bfeeb
 	tst      r0, #0x40                ; 020E62CC 400010e3
 	popeq    {r4, pc}                 ; 020E62D0 1080bd08
 	ldr      r0, [r4, #0x8c]          ; 020E62D4 8c0094e5

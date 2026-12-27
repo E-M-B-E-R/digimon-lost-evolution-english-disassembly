@@ -4,10 +4,10 @@
 	.text
 
 
-Format_020AF4A0::
+PasswordSub_020AF4A0::
 ; Contains a loop
 ; arm at 0x020AF4A0, 0x64 bytes, class: format
-; calls: MsgAllocSlot, MsgLoadPack, Sub_020AF5E4
+; calls: MsgAllocSlot, MsgLoadPack, PasswordSub_020AF5E4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AF4A0 08402de9
@@ -33,15 +33,15 @@ Format_020AF4A0::
 	ldrsh    r0, [r3, #8]             ; 020AF4EC f800d3e1
 	mov      r3, r1                   ; 020AF4F0 0130a0e1
 	bl       MsgLoadPack              ; 020AF4F4 57d8ffeb
-	bl       Sub_020AF5E4             ; 020AF4F8 390000eb
+	bl       PasswordSub_020AF5E4     ; 020AF4F8 390000eb
 	pop      {r3, pc}                 ; 020AF4FC 0880bde8
 	.word    0x0223A76C          ; 020AF500
 
 
-Sub_020AF504::
+PasswordScreenUpdate::
 ; General logic (not yet identified)
 ; arm at 0x020AF504, 0xB8 bytes
-; calls: Sub_020B7084, Sub_020AF8D4, Sub_020AF744, Sub_020AF848, Sub_020AF6EC
+; calls: Sub_020B7084, PasswordFind, PasswordSub_020AF744, PasswordSub_020AF848, PasswordSub_020AF6EC
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020AF504 38402de9
@@ -60,7 +60,7 @@ Sub_020AF504::
 	bne      .loc_020AF584            ; 020AF538 1100001a
 	ldrsh    r0, [r5, #8]             ; 020AF53C f800d5e1
 	add      r1, sp, #0               ; 020AF540 00108de2
-	bl       Sub_020AF8D4             ; 020AF544 e20000eb
+	bl       PasswordFind             ; 020AF544 e20000eb
 	cmp      r0, #1                   ; 020AF548 010050e3
 	bne      .loc_020AF58C            ; 020AF54C 0e00001a
 	ldr      r1, [sp]                 ; 020AF550 00109de5
@@ -69,7 +69,7 @@ Sub_020AF504::
 	movne    r4, #2                   ; 020AF55C 0240a013
 	bne      .loc_020AF570            ; 020AF560 0200001a
 	mov      r0, r4                   ; 020AF564 0400a0e1
-	bl       Sub_020AF744             ; 020AF568 750000eb
+	bl       PasswordSub_020AF744     ; 020AF568 750000eb
 	mov      r4, #1                   ; 020AF56C 0140a0e3
 .loc_020AF570:
 	ldr      r0, [pc, #0x40]          ; 020AF570 40009fe5
@@ -90,13 +90,13 @@ Sub_020AF504::
 	str      r2, [r0]                 ; 020AF5A4 002080e5
 	strh     r1, [r0, #0xc]           ; 020AF5A8 bc10c0e1
 .loc_020AF5AC:
-	bl       Sub_020AF848             ; 020AF5AC a50000eb
-	bl       Sub_020AF6EC             ; 020AF5B0 4d0000eb
+	bl       PasswordSub_020AF848     ; 020AF5AC a50000eb
+	bl       PasswordSub_020AF6EC     ; 020AF5B0 4d0000eb
 	pop      {r3, r4, r5, pc}         ; 020AF5B4 3880bde8
 	.word    0x0223A76C          ; 020AF5B8
 
 
-Sub_020AF5BC::
+PasswordScreenEnd::
 ; General logic (not yet identified)
 ; arm at 0x020AF5BC, 0x28 bytes
 ; calls: MsgFreeSlot
@@ -114,7 +114,7 @@ Sub_020AF5BC::
 	.word    0x0223A768          ; 020AF5E0
 
 
-Sub_020AF5E4::
+PasswordSub_020AF5E4::
 ; Contains a loop
 ; arm at 0x020AF5E4, 0x108 bytes
 ; calls: Sub_020B6F9C, Sub_020B6F64
@@ -192,7 +192,7 @@ Sub_020AF5E4::
 	.word    0x0223A77C          ; 020AF6E8
 
 
-Sub_020AF6EC::
+PasswordSub_020AF6EC::
 ; General logic (not yet identified)
 ; arm at 0x020AF6EC, 0x58 bytes
 ; calls: TaskFindById, TaskDelete
@@ -223,7 +223,7 @@ Sub_020AF6EC::
 	.word    0x0223A768          ; 020AF740
 
 
-Sub_020AF744::
+PasswordSub_020AF744::
 ; General logic (not yet identified)
 ; arm at 0x020AF744, 0x104 bytes
 ; calls: MsgGetString, MsgWindowOpen
@@ -301,10 +301,10 @@ Sub_020AF744::
 	.word    0x0223A770          ; 020AF844
 
 
-Sub_020AF848::
+PasswordSub_020AF848::
 ; General logic (not yet identified)
 ; arm at 0x020AF848, 0x8C bytes
-; calls: MsgWindowIsClosed, Sub_020AF744, Sub_020AF5E4
+; calls: MsgWindowIsClosed, PasswordSub_020AF744, PasswordSub_020AF5E4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020AF848 10402de9
@@ -328,7 +328,7 @@ Sub_020AF848::
 	cmp      r0, #1                   ; 020AF890 010050e3
 	bne      .loc_020AF8A4            ; 020AF894 0200001a
 	mov      r0, #2                   ; 020AF898 0200a0e3
-	bl       Sub_020AF744             ; 020AF89C a8ffffeb
+	bl       PasswordSub_020AF744     ; 020AF89C a8ffffeb
 	pop      {r4, pc}                 ; 020AF8A0 1080bde8
 .loc_020AF8A4:
 	cmp      r0, #2                   ; 020AF8A4 020050e3
@@ -340,12 +340,12 @@ Sub_020AF848::
 	moveq    r0, #1                   ; 020AF8BC 0100a003
 	strheq   r0, [r4, #0xc]           ; 020AF8C0 bc00c401
 	popeq    {r4, pc}                 ; 020AF8C4 1080bd08
-	bl       Sub_020AF5E4             ; 020AF8C8 45ffffeb
+	bl       PasswordSub_020AF5E4     ; 020AF8C8 45ffffeb
 	pop      {r4, pc}                 ; 020AF8CC 1080bde8
 	.word    0x0223A76C          ; 020AF8D0
 
 
-Sub_020AF8D4::
+PasswordFind::
 ; Contains a loop
 ; arm at 0x020AF8D4, 0xE4 bytes
 ; calls: Thunk_020AF494
@@ -505,7 +505,7 @@ PartySub_020AFAAC::
 	bx       lr                       ; 020AFAC4 1eff2fe1
 
 
-ScriptSub_020AFAC8::
+PartySub_020AFAC8::
 ; Leaf function (calls nothing)
 ; arm at 0x020AFAC8, 0x20 bytes
 ; called from 1 known site(s)
@@ -589,7 +589,7 @@ DigimonSub_020AFAE8::
 	pop      {r4, r5, r6, pc}         ; 020AFBC4 7080bde8
 
 
-ScriptSub_020AFBC8::
+PartySub_020AFBC8::
 ; Leaf function (calls nothing)
 ; arm at 0x020AFBC8, 0x1C bytes
 ; called from 1 known site(s)
@@ -3281,7 +3281,7 @@ Sub_020B1C88::
 Sub_020B1DA0::
 ; Contains a loop
 ; arm at 0x020B1DA0, 0x260 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020B278C, Thunk_02088E5C, Sub_020B2000, Sub_020CA888, Sub_0208D7D4 ...
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Sub_020B278C, Thunk_02088E5C, Sub_020B2000, Sub_020CA888, Sub_0208D7D4 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020B1DA0 f8402de9
@@ -3306,7 +3306,7 @@ Sub_020B1DA0::
 	mov      r0, r5                   ; 020B1DEC 0500a0e1
 	ldrsh    r1, [r1, #0xe]           ; 020B1DF0 fe10d1e1
 	strh     r1, [sp, #0xe]           ; 020B1DF4 be10cde1
-	bl       Thunk_02088128           ; 020B1DF8 ca58ffeb
+	bl       ImageLoad                ; 020B1DF8 ca58ffeb
 	ldr      r0, [r4]                 ; 020B1DFC 000094e5
 	add      r1, sp, #0x10            ; 020B1E00 10108de2
 	ldr      ip, [r0, #0x1c]          ; 020B1E04 1cc090e5

@@ -6554,7 +6554,7 @@ Sub_020F334C::
 .loc_020F36F8:
 	cmp      r0, #2                   ; 020F36F8 020050e3
 	bne      .loc_020F371C            ; 020F36FC 0600001a
-	bl       Sub_0208C118             ; 020F3700 8462feeb
+	bl       MusicGetCurrent          ; 020F3700 8462feeb
 	str      r0, [r6, #0x44]          ; 020F3704 440086e5
 	bl       Sub_0208C0BC             ; 020F3708 6b62feeb
 	mov      r0, #0xfa0               ; 020F370C fa0ea0e3
