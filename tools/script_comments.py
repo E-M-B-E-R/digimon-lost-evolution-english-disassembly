@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep readable `;= "..."` comments in data/scripts/*.s: dialogue text and item, Digimon and enemy names.
+"""Keep readable `;= "..."` comments in data/scripts/*.s: dialogue text and item, Digimon, enemy and place names.
 
   script_comments.py [scripts_dir]     (or `make comments`, after editing text/ or data/)
 
@@ -16,6 +16,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import enemy_data  # noqa: E402
 import item_data  # noqa: E402
+import map_data  # noqa: E402
 import records  # noqa: E402
 import text_data  # noqa: E402
 
@@ -26,13 +27,14 @@ INSN = re.compile(r"^\s+(?:\w*_|op)(\d+)\s+(.*)$")
 class Names:
     def __init__(self, ex=None):
         self.text = {}
-        for pack in (0, 3, 5):
+        for pack in (0, 1, 3, 5):
             path = os.path.join(text_data.DEFAULT_DIR, text_data.file_name(pack) + ".tsv")
             self.text[pack] = {k: v[0] for k, v in text_data.parse(path, pack).items()} if os.path.exists(path) else {}
         rec = records.Names.from_extracted(ex)
         self.items = {i: v["name_msg"] for i, v in item_data.TABLE.load(rec)["item"].items()}
         self.enemies = {i: v["species"] for i, v in enemy_data.TABLE.load(rec)["enemy"].items()}
         self.digimon = rec.msgs["species"]
+        self.places = map_data.Places.from_extracted(ex or os.path.join(ROOT, "extracted"))
 
     def message(self, pack, mid):
         return self.text[pack].get(text_data.parse_id(pack, str(mid))) if mid is not None and mid >= 0 else None
@@ -45,6 +47,13 @@ class Names:
 
     def enemy(self, i):
         return "-" if i == -1 else self.species(self.enemies.get(i))
+
+    def place(self, script):
+        """Name of the place a script shows, with its map id."""
+        m = self.places.scripts.get(script)
+        n = self.places.records.get(m, (0, -1))[1]
+        name = self.text[1].get((3, n)) if n >= 0 else None
+        return None if m is None else "%s, map %d" % (name, m) if name else "map %d" % m
 
     def describe(self, op, a):
         """Texts for one instruction; None entries are unknown.  `a` holds ints, or None for variables and labels."""
@@ -60,6 +69,8 @@ class Names:
             return [self.item(a[1])]
         if op in (142, 143) and a:
             return [self.species(a[0])]
+        if op == 70 and len(a) == 3:                    # warp: script, point
+            return [self.place(a[0])]
         if op == 101:
             return [self.enemy(e) for e in a]
         return []

@@ -282,9 +282,26 @@ L1230:
     op161                  1
     exit_0
 .data
-; data tables
-    .word 0x1700131, 0x1300108, 0x12800F0, 0x80012F, 0x12E0100, 0x700160, 0xE0012D, 0x12C00A0
-    .word 0x700080, 0x1A000CD, 0xCC00F0, 0x1100120, 0xB000CB, 0xCA00E8, 0x580190, 0x11000C9
-    .word 0xC80088, 0x5800B0, 0x150006B, 0x6A0088, 0xD80150, 0x1700069, 0x680138, 0x7800B0
-    .word 0xE00067, 0x6600A0, 0xE000E0, 0xA00065, 0x640110, 0x14000A0, 0xD00000, 0xFFFF0128
-    .byte 0xFF, 0xFF
+.points  ; id, x, y
+    .point 305, 368, 264
+    .point 304, 240, 296
+    .point 303, 128, 256
+    .point 302, 352, 112
+    .point 301, 224, 160
+    .point 300, 128, 112
+    .point 205, 416, 240
+    .point 204, 288, 272
+    .point 203, 176, 232
+    .point 202, 400, 88
+    .point 201, 272, 136
+    .point 200, 176, 88
+    .point 107, 336, 136
+    .point 106, 336, 216
+    .point 105, 368, 312
+    .point 104, 176, 120
+    .point 103, 224, 160
+    .point 102, 224, 224
+    .point 101, 160, 272
+    .point 100, 160, 320
+    .point 0, 208, 296
+.areas  ; id, then the x, y of 4 corners, clockwise

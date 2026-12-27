@@ -23,8 +23,8 @@ every `SCRIPT_DATA_ROM` entry; `tools/script_ops.py` holds the opcode table.
 
 - File header (`"daeh"`): `u32 entry_pc, code_end, file_size`, then constants
   (10000, 1001, 6, 7), counts and table offsets. Code runs from `entry_pc` (usually
-  `0x20`) to `code_end`; after `code_end` come data tables (records of position/trigger
-  shorts looked up by id via ARM9 `0x0209E4BC`).
+  `0x20`) to `code_end`; after `code_end` come the points and areas of the map
+  (`docs/maps.md`); `file_size` is really the offset of the areas.
 - Code is a stream of `u32` words: opcode, then its operands. An operand below
   `-0x7FFFFFF8` is a variable reference `v0..v7` (`ctx+0x78+n*4`). Jump, call and
   spawn operands are byte offsets into the same file.
@@ -53,7 +53,7 @@ Digimon speak: with mode 1 the message is in `MESPAK05`, and the engine adds 151
 the first; the others are at id + 151, + 302, + 453, + 604 and + 755. Other modes seen (0) read `MESPAK03`. Message ids index `MESPAK03` (pack 3): page = id / 200, string =
 id % 200 (page entry = `u32 0, u32 count`, then `u32` offsets from the page start).
 `script_dis.py` prints the resolved text under these ops when `extracted/data/MSG` exists.
-Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at a table position, `actor_move_rel` (76) offsets it, `wait_actor_idle` (78) waits for it; `warp` (70, tentative) loads another scene.
+Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at a table position, `actor_move_rel` (76) offsets it, `wait_actor_idle` (78) waits for it; `warp` (70: script, point, 0) goes to another place. `map_load` (50), `area_trigger` (52) and `player_place` (54) are described in `docs/maps.md`.
 `actor_anim` (114) is a tentative name: it runs on actor `a0` just before each `say`.
 
 Most actor/sprite/camera ops are only known by number; their operand
@@ -84,10 +84,11 @@ L0044:
 - The number after the last `_` of a mnemonic is the opcode; `opNN` is used for opcodes without a
   name. Operands are numbers, variables (`v0`-`v7`) or labels.
 - `;= "..."` comments show what an operand means: the text of `say`, `msg_setup` and `op159`, and the names in `give_item`,
-  `op141`, `give_digimon`, `scan_rate_set` and `op101`. Search `data/scripts/` for a sentence to find its scene.
+  `op141`, `give_digimon`, `scan_rate_set`, `op101` and `warp`. Search `data/scripts/` for a sentence to find its scene.
   After editing `text/` or `data/`, run `make comments` to refresh them. It only rewrites the `;= "..."` part, so your own
   `; comments` are safe, and comments never change the ROM.
-- `.word` / `.byte` lines hold the header, data tables and code not reachable from any entry point.
+- `.point` and `.area` lines are positions on the map (`docs/maps.md`).
+- `.word` / `.byte` lines hold the header and code not reachable from any entry point.
 - Original code cannot move: the engine starts some blocks by address without any reference in the
   script, so a label named after an original offset (`L0044`) must stay at that offset (the assembler
   checks this). Operands and same-size instruction swaps can be edited anywhere.

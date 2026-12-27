@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Convert data/enemies.txt, items.txt, item_effects.txt, skills.txt and species.txt from the old layout (one row of numbers per
-record) to named fields, keeping your edits and comments.
+record) to named fields, keeping your edits and comments.  Also turns the position lists at the end of data/scripts/*.s
+from raw words into .point and .area lines.
 
-  convert_tables.py [file.txt ...]     (or `make convert`; default: those files in data/)
+  convert_tables.py [file.txt ...]     (or `make convert`; default: those files and the scripts in data/)
 
 Files that already use named fields are left alone.  The old file is kept in build/table_backup/.
 """
@@ -78,6 +79,16 @@ def main(argv):
         if stem not in TABLES:
             sys.exit("%s: expected a file called %s" % (p, ", ".join(s + ".txt" for s in TABLES)))
         new[p] = convert(TABLES[stem], p, names)
+    if not argv[1:]:
+        import script_asm
+        done = 0
+        for f in sorted(os.listdir(script_asm.DEFAULT_DIR)) if os.path.isdir(script_asm.DEFAULT_DIR) else []:
+            if f.endswith(".s"):
+                try:
+                    done += script_asm.convert(os.path.join(script_asm.DEFAULT_DIR, f))
+                except ValueError as e:
+                    sys.exit(str(e))
+        print("data/scripts: position lists of %d script(s) converted" % done)
     backup = os.path.join(ROOT, "build", "table_backup", time.strftime("%Y%m%d-%H%M%S"))
     for p, text in new.items():
         if text is None:

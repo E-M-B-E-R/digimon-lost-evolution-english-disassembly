@@ -71,5 +71,4 @@ L0224:
 L033C:
     exit_0
 .data
-; data tables
-    .byte 0xFF, 0xFF
+.areas  ; id, then the x, y of 4 corners, clockwise

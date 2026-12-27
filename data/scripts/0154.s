@@ -3,12 +3,12 @@
     .word 0x68656164, 0x20, 0x4424, 0x44AA, 0x2710, 0x3E9, 0x6, 0x7
 L0020:
     op88                   0, 0
-    op50                   0, 0x9E, 0, 0
+    map_load_50            0, 0x9E, 0, 0
     op41                   0xE
     op69                   L137C
     call_6                 L02DC
     call_6                 L0080
-    op54                   4, 0, 0
+    player_place_54        4, 0, 0
     call_6                 L1520
     goto_10                L12B4
 L0080:
@@ -33,9 +33,9 @@ L0228:
 L02D8:
     ret_7
 L02DC:
-    op52                   0, L125C, 1, 0
-    op52                   1, L1288, 1, 0
-    op52                   2, L031C, 1, 0
+    area_trigger_52        0, L125C, 1, 0
+    area_trigger_52        1, L1288, 1, 0
+    area_trigger_52        2, L031C, 1, 0
     ret_7
 L031C:
     flag_goto_47           L03E8, 0x451, 1
@@ -124,7 +124,7 @@ L03EC:
     draw_68                1, 0, -1, 0
     op153                  0, 0
     obj_destroy_51         0
-    warp_70                0x9A, 0x65, 0
+    warp_70                0x9A, 0x65, 0    ;= "South City, map 2377"
     ret_7
 L07F4:
     flag_set_45            0x505
@@ -188,7 +188,7 @@ L07F4:
     flag_set_45            0x68
     flag_clear_46          0x505
     obj_destroy_51         0
-    warp_70                0xA, 0x64, 0
+    warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0B48:
     draw_68                1, 0, 0x10, 0
     op98
@@ -245,7 +245,7 @@ L0B48:
     draw_68                1, 0, -1, 0
     op153                  0, 0
     obj_destroy_51         0
-    warp_70                0x9A, 0x65, 0
+    warp_70                0x9A, 0x65, 0    ;= "South City, map 2377"
     ret_7
 L0E54:
     op58
@@ -316,7 +316,7 @@ L0E54:
     draw_68                1, 0, -1, 0
     op153                  0, 0
     obj_destroy_51         0
-    warp_70                0x9A, 0x65, 0
+    warp_70                0x9A, 0x65, 0    ;= "South City, map 2377"
     ret_7
 L125C:
     set_handler_55         L1268
@@ -324,14 +324,14 @@ L125C:
 L1268:
     call_6                 L1504
     obj_destroy_51         0
-    warp_70                0x97, 1, 0
+    warp_70                0x97, 1, 0    ;= "South City, map 2374"
 L1288:
     set_handler_55         L1294
     exit_0
 L1294:
     call_6                 L1504
     obj_destroy_51         0
-    warp_70                0x98, 0, 0
+    warp_70                0x98, 0, 0    ;= "South Leader Room, map 2375"
 L12B4:
     op158
     op153                  0, 0
@@ -392,11 +392,11 @@ L13DC:
     call_6                 L1504
     flag_goto_47           L14DC, 0x453, 0
     obj_destroy_51         0
-    warp_70                0xA, 0x68, 0
+    warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L14DC:
     flag_goto_47           L1504, 0x453, 1
     obj_destroy_51         0
-    warp_70                7, 0x68, 0
+    warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L1504:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
@@ -472,27 +472,27 @@ L1560:
     flag_goto_47           L1A28, 0x577, 1
     flag_goto_47           L1A28, 0x580, 0
     obj_destroy_51         0
-    warp_70                0x15A, 0x64, 0
+    warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L1A28:
     flag_goto_47           L1AC8, 0x453, 0
     flag_goto_47           L1A60, 0x492, 0
     obj_destroy_51         0
-    warp_70                0x16, 0x64, 0
+    warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
 L1A60:
     flag_goto_47           L1A88, 0x495, 0
     obj_destroy_51         0
-    warp_70                7, 0x64, 0
+    warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1A88:
     flag_goto_47           L1AB0, 0x4B8, 0
     obj_destroy_51         0
-    warp_70                0x1D, 0x64, 0
+    warp_70                0x1D, 0x64, 0    ;= "Patch Prairie, map 2002"
 L1AB0:
     obj_destroy_51         0
-    warp_70                0xA, 0x64, 0
+    warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L1AC8:
     flag_goto_47           L1AF0, 0x453, 1
     obj_destroy_51         0
-    warp_70                7, 0x64, 0
+    warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1AF0:
     op153                  0, 0
     spawn_task_109
@@ -593,11 +593,11 @@ L1E2C:
     op100
     flag_goto_47           L1FA4, 0x453, 0
     obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1FA4:
     flag_goto_47           L1FCC, 0x453, 1
     obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1FCC:
     screen_fade_86         1, 0, 0x10
     op153                  3, 0
@@ -653,11 +653,11 @@ L20F4:
     op100
     flag_goto_47           L226C, 0x453, 0
     obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L226C:
     flag_goto_47           L2294, 0x453, 1
     obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2294:
     screen_fade_86         1, 0, 0x10
     op153                  3, 0
@@ -713,11 +713,11 @@ L23BC:
     op100
     flag_goto_47           L2534, 0x453, 0
     obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2534:
     flag_goto_47           L255C, 0x453, 1
     obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L255C:
     screen_fade_86         1, 0, 0x10
     op153                  3, 0
@@ -773,11 +773,11 @@ L2684:
     op100
     flag_goto_47           L27FC, 0x453, 0
     obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L27FC:
     flag_goto_47           L2824, 0x453, 1
     obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2824:
     screen_fade_86         1, 0, 0x10
     op153                  3, 0
@@ -800,7 +800,7 @@ L2898:
 L28C0:
     op153                  0, 0
     if_var_goto_21         L290C, 1, -1
-    op54                   4, 0xCA, 0
+    player_place_54        4, 0xCA, 0
     screen_fade_86         0, 0, 0x10
     op98
     wait_fade_87           0
@@ -809,111 +809,111 @@ L290C:
     if_var_goto_21         L296C, 1, 0
     flag_goto_47           L2944, 0x453, 0
     obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2944:
     flag_goto_47           L296C, 0x453, 1
     obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L296C:
     if_var_goto_21         L2994, 1, 1
     obj_destroy_51         0
-    warp_70                0x23, 0xCA, 0
+    warp_70                0x23, 0xCA, 0    ;= "Login Mountain Port, map 2024"
 L2994:
     if_var_goto_21         L29BC, 1, 2
     obj_destroy_51         0
-    warp_70                0x29, 0xCA, 0
+    warp_70                0x29, 0xCA, 0    ;= "Chip Forest Port, map 2060"
 L29BC:
     if_var_goto_21         L29E4, 1, 3
     obj_destroy_51         0
-    warp_70                0x2E, 0xCA, 0
+    warp_70                0x2E, 0xCA, 0    ;= "Label Forest Port, map 2080"
 L29E4:
     if_var_goto_21         L2A0C, 1, 4
     obj_destroy_51         0
-    warp_70                0x34, 0xCA, 0
+    warp_70                0x34, 0xCA, 0    ;= "Loop Swamp Port, map 2120"
 L2A0C:
     if_var_goto_21         L2A34, 1, 5
     obj_destroy_51         0
-    warp_70                0x41, 0xCA, 0
+    warp_70                0x41, 0xCA, 0    ;= "Magnet Mine Port, map 2160"
 L2A34:
     if_var_goto_21         L2A5C, 1, 6
     obj_destroy_51         0
-    warp_70                0x47, 0xCA, 0
+    warp_70                0x47, 0xCA, 0    ;= "Pallet Amazon Port, map 2180"
 L2A5C:
     if_var_goto_21         L2A84, 1, 7
     obj_destroy_51         0
-    warp_70                0x18, 0xCA, 0
+    warp_70                0x18, 0xCA, 0    ;= "Tamer Town Port, map 1200"
 L2A84:
     if_var_goto_21         L2AAC, 1, 8
     obj_destroy_51         0
-    warp_70                0x55, 0xCA, 0
+    warp_70                0x55, 0xCA, 0    ;= "Register Jungle Port, map 2206"
 L2AAC:
     if_var_goto_21         L2AD4, 1, 9
     obj_destroy_51         0
-    warp_70                0x5C, 0xCA, 0
+    warp_70                0x5C, 0xCA, 0    ;= "Limit Valley Port, map 2226"
 L2AD4:
     if_var_goto_21         L2AFC, 1, 0xA
     obj_destroy_51         0
-    warp_70                0x6A, 0xCA, 0
+    warp_70                0x6A, 0xCA, 0    ;= "Pixel Desert Port, map 2280"
 L2AFC:
     if_var_goto_21         L2B24, 1, 0xB
     obj_destroy_51         0
-    warp_70                0x70, 0xCA, 0
+    warp_70                0x70, 0xCA, 0    ;= "Shadow Hell Port, map 2320"
 L2B24:
     if_var_goto_21         L2B4C, 1, 0xC
     obj_destroy_51         0
-    warp_70                0x76, 0xCA, 0
+    warp_70                0x76, 0xCA, 0    ;= "Task Canyon North Port, map 2340"
 L2B4C:
     if_var_goto_21         L2B74, 1, 0xD
     obj_destroy_51         0
-    warp_70                0x86, 0xCA, 0
+    warp_70                0x86, 0xCA, 0    ;= "Task Canyon South Port, map 2356"
 L2B74:
     if_var_goto_21         L2B9C, 1, 0xE
     obj_destroy_51         0
-    warp_70                0x89, 0xCA, 0
+    warp_70                0x89, 0xCA, 0    ;= "Thriller Ruins East Port, map 2360"
 L2B9C:
     if_var_goto_21         L2BC4, 1, 0xF
     obj_destroy_51         0
-    warp_70                0x99, 0xCA, 0
+    warp_70                0x99, 0xCA, 0    ;= "Thriller Ruins West Port, map 2376"
 L2BC4:
     if_var_goto_21         L2BEC, 1, 0x10
     obj_destroy_51         0
-    warp_70                0x9B, 0xCA, 0
+    warp_70                0x9B, 0xCA, 0    ;= "Access Glacier South Port, map 2380"
 L2BEC:
     if_var_goto_21         L2C14, 1, 0x11
     obj_destroy_51         0
-    warp_70                0xAB, 0xCA, 0
+    warp_70                0xAB, 0xCA, 0    ;= "Access Glacier North Port, map 2396"
 L2C14:
     if_var_goto_21         L2C3C, 1, 0x12
     obj_destroy_51         0
-    warp_70                0xBE, 0xCA, 0
+    warp_70                0xBE, 0xCA, 0    ;= "Proxy Island West Port, map 2416"
 L2C3C:
     if_var_goto_21         L2C64, 1, 0x13
     obj_destroy_51         0
-    warp_70                0xAE, 0xCA, 0
+    warp_70                0xAE, 0xCA, 0    ;= "Proxy Island East Port, map 2400"
 L2C64:
     if_var_goto_21         L2C8C, 1, 0x14
     obj_destroy_51         0
-    warp_70                0xD7, 0xCA, 0
+    warp_70                0xD7, 0xCA, 0    ;= "Angler Tunnel Port, map 2467"
 L2C8C:
     if_var_goto_21         L2CB4, 1, 0x15
     obj_destroy_51         0
-    warp_70                0xCF, 0xCA, 0
+    warp_70                0xCF, 0xCA, 0    ;= "Wizard Temple Port, map 2446"
 L2CB4:
     if_var_goto_21         L2CDC, 1, 0x16
     obj_destroy_51         0
-    warp_70                0xC0, 0xCA, 0
+    warp_70                0xC0, 0xCA, 0    ;= "Graphics Board Central Port, map 2420"
 L2CDC:
     if_var_goto_21         L2D04, 1, 0x17
     obj_destroy_51         0
-    warp_70                0xE2, 0xCA, 0
+    warp_70                0xE2, 0xCA, 0    ;= "Risk Factory Port, map 2520"
 L2D04:
     if_var_goto_21         L2D2C, 1, 0x18
     obj_destroy_51         0
-    warp_70                0xEB, 0xCA, 0
+    warp_70                0xEB, 0xCA, 0    ;= "Chrome Mine Port, map 2560"
 L2D2C:
     if_var_goto_21         L2D54, 1, 0x19
     obj_destroy_51         0
-    warp_70                0xF1, 0xCA, 0
+    warp_70                0xF1, 0xCA, 0    ;= "Class Desert Port, map 2580"
 L2D54:
     ret_7
 L2D58:
@@ -1328,11 +1328,30 @@ L43D0:
 L4420:
     exit_0
 .data
-; data tables
-    .word 0x1500073, 0x7200E8, 0xD00180, 0x1600071, 0x660180, 0x17000A0, 0x700065, 0x700188
-    .word 0x18000A0, 0x30006F, 0x6E01A8, 0xD80170, 0x140006D, 0x6C00F0, 0x1300100, 0xE0006B
-    .word 0x6A0140, 0x16000C0, 0xA00069, 0x680160, 0x17000C0, 0xB00067, 0x640168, 0x1780090
-    .word 0x190012D, 0x12D00D8, 0xC40170, 0x168012D, 0x12C00EC, 0xDC0148, 0x600000, 0x10190
-    .word 0xE00160, 0x2FFFF, 0x1700080, 0x18000A0, 0x1880090, 0x1780070, 0x1600001, 0x1A000C0
-    .word 0x19000E0, 0x15000E8, 0xC8, 0x1A80050, 0x1B80031, 0x1A80010, 0x1980030
-    .byte 0xFF, 0xFF
+.points  ; id, x, y
+    .point 115, 336, 232
+    .point 114, 384, 208
+    .point 113, 352, 384
+    .point 102, 160, 368
+    .point 101, 112, 392
+    .point 112, 160, 384
+    .point 111, 48, 424
+    .point 110, 368, 216
+    .point 109, 320, 240
+    .point 108, 256, 304
+    .point 107, 224, 320
+    .point 106, 192, 352
+    .point 105, 160, 352
+    .point 104, 192, 368
+    .point 103, 176, 360
+    .point 100, 144, 376
+    .point 301, 400, 216
+    .point 301, 368, 196
+    .point 301, 360, 236
+    .point 300, 328, 220
+    .point 0, 96, 400
+    .point 1, 352, 224
+.areas  ; id, then the x, y of 4 corners, clockwise
+    .area 2,  128, 368,  160, 384,  144, 392,  112, 376
+    .area 1,  352, 192,  416, 224,  400, 232,  336, 200
+    .area 0,  80, 424,  49, 440,  16, 424,  48, 408
