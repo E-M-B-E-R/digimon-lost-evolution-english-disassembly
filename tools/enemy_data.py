@@ -14,8 +14,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import records  # noqa: E402
 
-TABLE = records.Table(
-    "enemy", "enemies", 0x0213782C, 0x38, 582,
+LAYOUT = records.Layout(
+    "enemy", 0x0213782C, 0x38, 582,
     [("species", "u16", "species"), ("flags", "u8", "hex"), ("level", "u8"), ("hp", "u32"),
      ("attack", "s16"), ("defense", "s16"), ("speed", "s16"),
      ("unk_0E", "s8"), ("unk_0F", "s8"), ("unk_10", "u8"), ("unk_11", "u8"),
@@ -23,9 +23,10 @@ TABLE = records.Table(
      ("skill_1", "u16", "skill"), ("skill_2", "u16", "skill"), ("skill_3", "u16", "skill"), ("skill_4", "u16", "skill"),
      ("skill_1_chance", "u16"), ("skill_2_chance", "u16"), ("skill_3_chance", "u16"), ("skill_4_chance", "u16"),
      ("unk_2A", "u16", "hex"), ("bits", "u32"), ("exp", "u32"), ("unk_34", "u16", "hex"), ("unk_36", "u16", "hex")],
-    ["Enemy records (ARM9 0x0213782C, 0x38 bytes each).  Fields: docs/enemies.md.",
-     "The four skill chances of an enemy add up to 100 in the original game."],
     lambda names, rec, v: names.name("species", v["species"]))
+TABLE = records.File("enemies", [LAYOUT],
+    ["Enemy records (ARM9 0x0213782C, 0x38 bytes each).  Fields: docs/enemies.md.",
+     "The four skill chances of an enemy add up to 100 in the original game."])
 export, apply = TABLE.export, TABLE.apply
 
 if __name__ == "__main__":

@@ -13,19 +13,20 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import records  # noqa: E402
 
-TABLE = records.Table(
-    "skill", "skills", records.SKILLS, records.SKILL_SIZE, records.SKILL_COUNT,
+LAYOUT = records.Layout(
+    "skill", records.SKILLS, records.SKILL_SIZE, records.SKILL_COUNT,
     [("unk_00", "u16"), ("mp_cost", "s16"), ("element", "s8"), ("kind", "s8"),
      ("effect_a_type", "s8"), ("effect_a_subtype", "s8"), ("effect_a_value", "s16"),
      ("effect_b_type", "s8"), ("effect_b_subtype", "s8"), ("effect_b_value", "s16"),
      ("flags", "u16", "hex"), ("unk_10", "u8"), ("accuracy", "u8"),
      ("unk_12", "u8"), ("unk_13", "u8"), ("unk_14", "u8"), ("unk_15", "u8"),
      ("use_msg_1", "u16"), ("use_msg_2", "u16"), ("name_msg", "u16"), ("description_msg", "u16", "message4")],
+    lambda names, rec, v: names.message(v["name_msg"]))
+TABLE = records.File("skills", [LAYOUT],
     ["Skill records (ARM9 0x0212D9C0, 0x1E bytes each).  Fields: docs/skills.md.",
      "element: 0 wind, 1 dark, 2 neutral, 3 fire, 4 water, 5 thunder.  kind: 0 attack, 1 support, 2 recovery.",
      "(Both lists are inferred from the skill names.)  effect_a_value is the power of an attack.",
-     "effect type -1 = no effect.  flags: bits 11-15 are the target mask."],
-    lambda names, rec, v: names.message(v["name_msg"]))
+     "effect type -1 = no effect.  flags: bits 11-15 are the target mask."])
 export, apply = TABLE.export, TABLE.apply
 
 if __name__ == "__main__":

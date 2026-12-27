@@ -64,7 +64,7 @@ PER_PAGE = 50
 
 def _item_names():
     names = records.Names.from_extracted()
-    return {i: names.message(v["name_msg"]) for i, v in item_data.TABLE.load(names).items()}
+    return {i: names.message(v["name_msg"]) for i, v in item_data.TABLE.load(names)["item"].items()}
 
 
 def _condition_text(words, names, items, kind):

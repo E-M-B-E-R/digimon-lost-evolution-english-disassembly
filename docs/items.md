@@ -37,8 +37,8 @@ There is no starting-inventory table: new-game init (`0x020ACD34`) zero-fills th
 
 ## Effect records
 
-`data/item_effects.txt` (`tools/item_effect_data.py`) lists the per-category effect tables (953 records in total,
-one per item). Item word 6 is the index into the table of its category (`0x020ACC0C` builds the pointers):
+`data/item_effects.txt` (`tools/item_effect_data.py`, format: `docs/data_tables.md`) lists the per-category effect tables (953 records in total,
+one per item). The `effect` field of an item is the index into the table of its category (`0x020ACC0C` builds the pointers):
 
 | cat | kind | table | record | count |
 |---|---|---|---|---|
@@ -56,21 +56,23 @@ at `0x020ACC4C` confirm the mapping above.)
 Consumables (cat 0), read by the overlay 2 accessors `0x0223EE1C`-`0x0223EEE8` and the item-use code at
 `0x02257F2C`:
 
-| word | offset | meaning |
-|---|---|---|
-| 0 | +0 | low byte read by `0x0223EE98` (class 0-4); high byte 1-3, unknown |
-| 1 | +2 | effect/animation id passed to the battle command queue (`0x0223EEE8`) |
-| 2 | +4 | effect kind (`0x0223EE84`): 1 = restore HP, 2 = restore MP, 9 = special (revive-like), 3-8 stat boosts, 10-11 EXP; the item-use code branches on 1, 2 and 9 |
-| 3 | +6 | bit 0 = value is a percentage of the maximum (`0x0223EEAC`), bits 1-15 = amount / 2 (`0x0223EECC`). `EXP8000` has 0x3E80 and gives 8000 |
-| 4 | +8 | target mask, same layout as skill flags: bits 11-15 are a 5-bit mask (`0x0223EE1C`); 0x2100 = one target, 0xF910 = all |
+| word | offset | field | meaning |
+|---|---|---|---|
+| 0 | +0 | `unk_00`, `unk_01` | low byte read by `0x0223EE98` (class 0-4); high byte 1-3, unknown |
+| 1 | +2 | `use_skill` | id passed to the battle command queue (`0x0223EEE8`). It is a skill id: the numbers match skills with fitting names (Bandage: HP Disk, Ether: MP Disk) |
+| 2 | +4 | `kind` | effect kind (`0x0223EE84`): 1 restore HP, 2 restore MP, 3-6 cure confusion, paralysis, poison, sleep, 7 cure all, 8 full restore, 9 revive, 10 Gate Disk, 11 EXP; the item-use code branches on 1, 2 and 9. The others come from the item descriptions |
+| 3 | +6 | `amount` | bit 0 = percentage of the maximum (`0x0223EEAC`), bits 1-15 = amount (`0x0223EECC`). Written `300` or `50%` in `data/item_effects.txt` |
+| 4 | +8 | `target_flags` | target mask, same layout as skill flags: bits 11-15 are a 5-bit mask (`0x0223EE1C`); 0x2100 = one target, 0xF910 = all |
 
-Boot-tested edits (cat 0): word 2 (kind) 1 = HP and 2 = MP switch what an item restores (Ether with kind 1 healed 300 HP, Medicine with kind 2 restored 500 MP); the amount is word 3 / 2 (0x3E8 = 500); word 3 = 0xC9 (percent bit set, 100) fully healed. Word 4 bits 11-15 are the range: the number of set bits is the number of Digimon hit, shown in the shop's Range column (`0x2100` = 1, `0x3100` = 2, `0x7100` = 3, `0xF800`/`0xF910` = 5, boot-tested). The targets are the player's own party only; no value tested could target enemies. The "a row of Digimon" in Medicine's description is just its text for range 5. The description text is a fixed message (MESPAK04) and does not change with the effect, so edit the message too when changing an item's behaviour.
+Boot-tested edits (cat 0): word 2 (kind) 1 = HP and 2 = MP switch what an item restores (Ether with kind 1 healed 300 HP, Medicine with kind 2 restored 500 MP); the amount is word 3 / 2 (0x3E8 = 500); word 3 = 0xC9 (`100%`) fully healed. Word 4 bits 11-15 are the range: the number of set bits is the number of Digimon hit, shown in the shop's Range column (`0x2100` = 1, `0x3100` = 2, `0x7100` = 3, `0xF800`/`0xF910` = 5, boot-tested). The targets are the player's own party only; no value tested could target enemies. The "a row of Digimon" in Medicine's description is just its text for range 5. The description text is a fixed message (MESPAK04) and does not change with the effect, so edit the message too when changing an item's behaviour.
 
-Weapons and armor (cat 1/2): the words after the first two are stat bonuses. Word 2 is attack on weapons
-(Novice Dagger 20, Master Dagger 250) and word 3 is defense on guards (Novice Guard 20, Master Guard 250); word 1
-is 0x01FF (none) or a skill id (0x0123 on One-Shot Claws). The other words were matched against the
-item descriptions, which agree on 200 of the 202 records (the exceptions look like mistakes in the game: Gradalpha
-gives 360 attack, not 370, and Ring Shield gives attack, not defense):
+Weapons and armor (cat 1/2): word 0 is the `type` (0 dagger to 10 ring, named after the items that use it). Word 1 is
+`families`, a bit mask of the species families that can equip the item: `0x020C7540` tests it against
+`1 << family` of the Digimon (0x01FF = all). An earlier note called it a skill id, which was wrong.
+
+The other words are stat bonuses. They were matched against the item descriptions, which agree on 200 of the 202
+records (the exceptions look like mistakes in the game: Gradalpha gives 360 attack, not 370, and Ring Shield gives
+attack, not defense):
 
 | word | bonus | word | bonus |
 |---|---|---|---|
@@ -83,11 +85,20 @@ gives 360 attack, not 370, and Ring Shield gives attack, not defense):
 | 8 | escape chance % | 16 | sleep resist, 10 = 1% |
 | 9 | damage bonus % | | |
 
-Farm goods (cat 3): words 0-1 are small ids, word 2 looks like a pair of bytes (0x41, 0x64), 4-8 are numeric
-(growth/size/capacity) and 10 is an id (0x1F41...). Not decoded.
+Farm goods (cat 3):
 
-Cat 4 words: 0 is 0/1 and 1 is 0xFFFF or a text id (0x0B30..). Cat 5 word 0 is the item id of the matching cat 4
-item (cat 5 item 539 + i points at item 286 + i). Cat 6 word 0 is a message id (0x09EC = 2540...).
+| offset | field | meaning |
+|---|---|---|
+| +8 | `effect` | what it raises: 1 max HP, 2 max MP, 3 attack, 4 defense, 5 speed, 6-14 EXP (one per family), 15 friendship (from the descriptions). 16 is used by the "Discovery" goods, 17 by weapon shops and 18 by armor shops |
+| +0xA | `amount` | the amount in the description |
+| +0xC | `family_amount` | on EXP goods, the amount for the favoured family. The small ones hold 25 where the text says 24. Also set on the stat goods, where its use is unconfirmed |
+| +0xE | `limit` | -1 on EXP goods; otherwise 400/700/999 for stats, 3000/6000/9999 for HP and MP, 100 for friendship. Probably the stat value above which it stops working (inferred) |
+
+The other fields are not decoded.
+
+Cat 4: `unk_00` is 0/1 and `unk_02` is 0xFFFF or an id (0x0B30..). Cat 5: `plate_item` is the item id of the matching
+cat 4 item (cat 5 item 539 + i points at item 286 + i). Cat 6: `event_flag` is the flag that records owning the item
+(see "Key Items screen" below).
 
 An earlier note guessed this was the skill table; the skill table is `docs/skills.md`.
 

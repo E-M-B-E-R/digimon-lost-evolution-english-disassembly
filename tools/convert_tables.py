@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Convert data/enemies.txt, items.txt, skills.txt and species.txt from the old layout (one row of numbers per
+"""Convert data/enemies.txt, items.txt, item_effects.txt, skills.txt and species.txt from the old layout (one row of numbers per
 record) to named fields, keeping your edits and comments.
 
-  convert_tables.py [file.txt ...]     (or `make convert`; default: the four files in data/)
+  convert_tables.py [file.txt ...]     (or `make convert`; default: those files in data/)
 
 Files that already use named fields are left alone.  The old file is kept in build/table_backup/.
 """
@@ -18,11 +18,13 @@ sys.path.insert(0, HERE)
 import records  # noqa: E402
 from enemy_data import TABLE as ENEMIES  # noqa: E402
 from item_data import TABLE as ITEMS  # noqa: E402
+from item_effect_data import TABLE as ITEM_EFFECTS  # noqa: E402
 from skill_data import TABLE as SKILLS  # noqa: E402
 from species_data import TABLE as SPECIES  # noqa: E402
 
-TABLES = {t.stem: t for t in (ENEMIES, ITEMS, SKILLS, SPECIES)}
+TABLES = {t.stem: t for t in (ENEMIES, ITEMS, ITEM_EFFECTS, SKILLS, SPECIES)}
 OLD_HEADER = ("# Enemy records (ARM9", "# Item records (ARM9", "# Skill records (ARM9", "# Species stat records (ARM9",
+              "# Item effect records, per category.",
               "# Edit, then `make build`.", "# words: 0 w0(?)", "#        7 flags (bits 11-15", "# Words 3-7 decimal")
 
 
@@ -31,27 +33,32 @@ def _plain(s):
     return "".join(c if c.isascii() else "?" for c in " ".join(s.split()))
 
 
-def convert(table, path, names):
+def convert(file, path, names):
     """The new text, or None when the file has no old-layout rows."""
     with open(path, encoding="utf-8-sig") as f:
         lines = f.read().split("\n")
     rows = [ln.split("#")[0].split() for ln in lines]
     if not any(r and records._int(r[0]) is not None for r in rows):
         return None
-    out, seen, notes = table.header(), set(), []
+    out, seen, notes = file.header(), set(), []
     for n, (line, row) in enumerate(zip(lines, rows), 1):
         if not row:
             if line.strip() and not line.startswith(OLD_HEADER):
                 notes.append(line.strip())
             continue
         try:
-            rec, words = int(row[0]), [int(x, 0) for x in row[1:]]
-            if not 0 <= rec < table.count or rec in seen or len(words) != table.size // 2:
+            nums, table = [int(x, 0) for x in row], file.layouts[0]
+            if len(file.layouts) > 1:              # rows of item_effects.txt start with the category
+                if not 0 <= nums[0] < len(file.layouts):
+                    raise ValueError
+                table = file.layouts[nums.pop(0)]
+            rec, words = nums[0], nums[1:]
+            if not 0 <= rec < table.count or (table.word, rec) in seen or len(words) != table.size // 2:
                 raise ValueError
             values = table.unpack(struct.pack("<%dH" % len(words), *words))
-        except (ValueError, struct.error):
+        except (ValueError, IndexError, struct.error):
             sys.exit("%s:%d: bad line, nothing was converted: %s" % (path, n, line.strip()))
-        seen.add(rec)
+        seen.add((table.word, rec))
         titles = [table.title(names, rec, v) for v in (values, table.original(names, rec))]
         note = line.partition("#")[2].strip()
         if note and _plain(note) not in map(_plain, titles):

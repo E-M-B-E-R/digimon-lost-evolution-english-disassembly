@@ -1,4 +1,4 @@
-"""Named-field text format shared by data/enemies.txt, items.txt, skills.txt and species.txt.
+"""Named-field text format shared by data/enemies.txt, items.txt, item_effects.txt, skills.txt and species.txt.
 
     enemy 0  # Numemon
         species            Numemon
@@ -125,7 +125,8 @@ def _int(text):
 
 class Field:
     """name, storage type, then how it is written: None (decimal), "hex", "skill", "species", "message4" (a string
-    of text/MESPAK04.tsv) or a tuple of words for the values 0, 1, 2, ..."""
+    of text/MESPAK04.tsv), "amount" (`300` or `50%`; bit 0 = percent), a tuple of words for the values 0, 1, 2, ...
+    or a list of words for bits 0, 1, 2, ... (written `beast bird`, `all` or `none`)."""
 
     def __init__(self, name, code, style=None):
         self.name, self.code, self.style = name, CODES[code], style
@@ -140,14 +141,36 @@ class Field:
             return "0x%0*X" % (self.size * 2, v), ""
         if self.style == "message4":
             return str(v), "text/MESPAK04.tsv %d:%02d" % divmod(v, 50)
+        if self.style == "amount":
+            return "%d%s" % (v >> 1, "%" if v & 1 else ""), ""
         if isinstance(self.style, tuple) and v < len(self.style):
             return self.style[v], ""
+        if isinstance(self.style, list):
+            if v >> len(self.style):
+                return "0x%04X" % v, ""
+            on = [w for i, w in enumerate(self.style) if v >> i & 1]
+            return "all" if on == self.style else " ".join(on) or "none", ""
         return str(v), ""
 
     def parse(self, text, names):
         if self.style in ("skill", "species"):
             return names.find(self.style, text)
         v = _int(text)
+        if self.style == "amount":
+            v = _int(text.rstrip("%").rstrip())
+            if v is None or text.count("%") > 1:
+                raise ValueError("'%s' is not a number or a percentage like 50%%" % text)
+            if not 0 <= v <= self.hi >> 1:
+                raise ValueError("%s is out of range (0 to %d)" % (text, self.hi >> 1))
+            return v << 1 | ("%" in text)
+        if isinstance(self.style, list) and v is None:
+            words = text.lower().replace(",", " ").split()
+            if words in (["all"], ["none"]):
+                return (1 << len(self.style)) - 1 if words == ["all"] else 0
+            for w in words:
+                if w not in self.style:
+                    raise ValueError("'%s' is not one of: %s, all, none" % (w, ", ".join(self.style)))
+            return sum(1 << self.style.index(w) for w in set(words))
         if isinstance(self.style, tuple):
             if text.lower() in self.style:
                 return self.style.index(text.lower())
@@ -160,14 +183,14 @@ class Field:
         return v
 
 
-class Table:
-    def __init__(self, word, stem, addr, size, count, fields, head, title):
-        self.word, self.stem, self.addr, self.size, self.count = word, stem, addr, size, count
+class Layout:
+    """One kind of record: `word` starts it in the text, `addr`, `size` and `count` place the table in ARM9."""
+
+    def __init__(self, word, addr, size, count, fields, title):
+        self.word, self.addr, self.size, self.count, self.title = word, addr, size, count, title
         self.fields = [Field(*f) for f in fields]
         self.by_name = {f.name: f for f in self.fields}
         self.format = "<" + "".join(f.code for f in self.fields)
-        self.head, self.title = head, title
-        self.path = os.path.join(ROOT, "data", stem + ".txt")
         assert struct.calcsize(self.format) == size and len(self.by_name) == len(self.fields)
 
     # ---- records <-> text
@@ -181,13 +204,21 @@ class Table:
         o = self.addr + rec * self.size - BASE
         return self.unpack(names.arm9[o:o + self.size])
 
-    def render(self, rec, values, names, note=None):
-        title = self.title(names, rec, values)
-        L = ["%s %d  # %s" % (self.word, rec, title if note is None else note)]
+    def render(self, rec, values, names):
+        L = ["%s %d  # %s" % (self.word, rec, self.title(names, rec, values))]
         for f in self.fields:
             text, comment = f.show(values[f.name], names)
             L.append("    %-18s %s%s" % (f.name, text, "  # " + comment if comment else ""))
         return L
+
+
+class File:
+    """data/<stem>.txt, holding the records of one or more layouts."""
+
+    def __init__(self, stem, layouts, head):
+        self.stem, self.layouts, self.head = stem, layouts, head
+        self.by_word = {t.word: t for t in layouts}
+        self.path = os.path.join(ROOT, "data", stem + ".txt")
 
     def header(self):
         return ["# " + h if h else "#" for h in self.head + [
@@ -195,8 +226,9 @@ class Table:
             "The format is described in docs/data_tables.md."]]
 
     def parse(self, txt, names):
-        """{record id: {field: value}} for what the file holds.  Stops with every bad line listed."""
-        out, bad, cur, where = {}, [], None, {}
+        """{word: {record id: {field: value}}} for what the file holds.  Stops with every bad line listed."""
+        out, bad, cur, where = {w: {} for w in self.by_word}, [], None, {}
+        table = self.layouts[0]
         shown = os.path.relpath(txt) if os.path.abspath(txt).startswith(os.getcwd() + os.sep) else txt
         with open(txt, encoding="utf-8-sig") as fh:
             lines = fh.read().split("\n")
@@ -209,26 +241,26 @@ class Table:
                 if _int(key) is not None:
                     sys.exit("%s:%d: this file uses the old layout (rows of numbers).\n"
                              "Convert it, keeping your edits, with: make convert" % (shown, n))
-                if key == self.word:
-                    cur = None
+                if key in self.by_word:
+                    cur, table = None, self.by_word[key]
                     rec = _int(val)
-                    if rec is None or not 0 <= rec < self.count:
-                        raise ValueError("expected `%s <0 to %d>`" % (self.word, self.count - 1))
-                    if rec in out:
-                        raise ValueError("%s %d is already at line %d" % (self.word, rec, where[rec]))
-                    cur = out[rec] = {}
-                    where[rec] = n
+                    if rec is None or not 0 <= rec < table.count:
+                        raise ValueError("expected `%s <0 to %d>`" % (key, table.count - 1))
+                    if rec in out[key]:
+                        raise ValueError("%s %d is already at line %d" % (key, rec, where[key, rec]))
+                    cur = out[key][rec] = {}
+                    where[key, rec] = n
                     continue
-                f = self.by_name.get(key)
+                f = table.by_name.get(key)
                 if f is None:
                     if not line[0].isspace():
                         cur = None                 # most likely a misspelled record line: skip its fields
                     near = difflib.get_close_matches(
-                        key, [self.word] + [f for f in self.by_name if not f.startswith("unk_")], 1)
+                        key, list(self.by_word) + [f for f in table.by_name if not f.startswith("unk_")], 1)
                     raise ValueError("unknown field '%s'%s" % (key, "; did you mean '%s'?" % near[0] if near else ""))
                 if cur is None:
-                    if not out and not bad:
-                        raise ValueError("'%s' comes before any `%s <id>` line" % (key, self.word))
+                    if not where and not bad:
+                        raise ValueError("'%s' comes before any `%s <id>` line" % (key, table.word))
                     continue                       # fields of a record whose own line was bad
                 if key in cur:
                     raise ValueError("'%s' is set twice in this record" % key)
@@ -243,21 +275,23 @@ class Table:
         return out
 
     def load(self, names, txt=None):
-        """Every record as {field: value}: the file's values over the original ones."""
+        """{word: every record as {field: value}}: the file's values over the original ones."""
         txt = txt or self.path
         edits = self.parse(txt, names) if os.path.exists(txt) else {}
-        return {r: {**self.original(names, r), **edits.get(r, {})} for r in range(self.count)}
+        return {t.word: {r: {**t.original(names, r), **edits.get(t.word, {}).get(r, {})} for r in range(t.count)}
+                for t in self.layouts}
 
     # ---- commands
     def export(self, ex, out):
         names = Names.from_extracted(ex)
         L = self.header()
-        for rec in range(self.count):
-            L += [""] + self.render(rec, self.original(names, rec), names)
+        for t in self.layouts:
+            for rec in range(t.count):
+                L += [""] + t.render(rec, t.original(names, rec), names)
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
             f.write("\n".join(L) + "\n")
-        print("wrote %s (%d records)" % (out, self.count))
+        print("wrote %s (%d records)" % (out, sum(t.count for t in self.layouts)))
 
     def apply(self, rom, txt=None):
         txt = txt or self.path
@@ -265,9 +299,11 @@ class Table:
             return False
         names, blob = Names.from_rom(rom), rom.arm9
         before = bytes(blob.data)
-        for rec, edits in self.parse(txt, names).items():
-            addr = self.addr + rec * self.size
-            blob.write(addr, self.pack({**self.unpack(bytes(blob.read(addr, self.size))), **edits}))
+        for word, recs in self.parse(txt, names).items():
+            t = self.by_word[word]
+            for rec, edits in recs.items():
+                addr = t.addr + rec * t.size
+                blob.write(addr, t.pack({**t.unpack(bytes(blob.read(addr, t.size))), **edits}))
         return bytes(blob.data) != before
 
     def main(self, argv, doc):

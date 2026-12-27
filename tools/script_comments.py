@@ -30,8 +30,8 @@ class Names:
             path = os.path.join(text_data.DEFAULT_DIR, text_data.file_name(pack) + ".tsv")
             self.text[pack] = {k: v[0] for k, v in text_data.parse(path, pack).items()} if os.path.exists(path) else {}
         rec = records.Names.from_extracted(ex)
-        self.items = {i: v["name_msg"] for i, v in item_data.TABLE.load(rec).items()}
-        self.enemies = {i: v["species"] for i, v in enemy_data.TABLE.load(rec).items()}
+        self.items = {i: v["name_msg"] for i, v in item_data.TABLE.load(rec)["item"].items()}
+        self.enemies = {i: v["species"] for i, v in enemy_data.TABLE.load(rec)["enemy"].items()}
         self.digimon = rec.msgs["species"]
 
     def message(self, pack, mid):

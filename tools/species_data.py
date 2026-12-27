@@ -29,8 +29,8 @@ def users(names, rec, values):
     return ", ".join(names.stat_users.get(rec, ["unused"]))
 
 
-TABLE = records.Table(
-    "species", "species", species_table.STATS, species_table.STAT_SIZE, 376,
+LAYOUT = records.Layout(
+    "species", species_table.STATS, species_table.STAT_SIZE, 376,
     [("unk_00", "u16", "hex"), ("stage", "u8", STAGES), ("family", "u8", FAMILIES), ("unk_04", "u16", "hex"),
      ("hp", "s16"), ("mp", "s16"), ("attack", "s16"), ("defense", "s16"), ("speed", "s16"),
      ("unk_10", "u8"), ("unk_11", "s8"), ("growth_flags", "u16", "hex"),
@@ -38,9 +38,10 @@ TABLE = records.Table(
      ("unk_1C", "u16", "hex")]
     + [("skill_%d" % (i + 1), "u16", "skill") for i in range(6)]
     + [("unk_%02X" % o, "u16", "hex") for o in range(0x2A, 0x38, 2)],
-    ["Species stat records (ARM9 0x021325EC, 0x38 bytes each).  Fields: docs/digimon_data.md.",
-     "hp to speed are the base stats.  growth_flags: bits 0-2 are the growth class."],
     users)
+TABLE = records.File("species", [LAYOUT],
+    ["Species stat records (ARM9 0x021325EC, 0x38 bytes each).  Fields: docs/digimon_data.md.",
+     "hp to speed are the base stats.  growth_flags: bits 0-2 are the growth class."])
 export, apply = TABLE.export, TABLE.apply
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@ make init      # once: extract the ROM, rebuild it untouched and check the SHA-1
 make           # build your hack: asm/ + src/ + data/ + text/  ->  build/asm_rom.nds (same as `make build`)
 make comments  # refresh the dialogue/name comments in data/scripts after editing text/ or data/
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
-make convert   # turn old-layout enemies/items/skills/species files into named fields (keeps your edits)
+make convert   # turn old-layout data tables (enemies, items, skills, ...) into named fields (keeps your edits)
 ```
 Typical hacking loop: edit `text/*.tsv` (dialogue, names), `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or
 `src/*.s` (new code), run `make build`, boot `build/asm_rom.nds` in an emulator.
@@ -98,7 +98,7 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 - `data/species.txt` (`tools/species_data.py export`): the 376 species stat records (base stats, stage,
   family, growth class, skills) from ARM9 `0x021325EC`; the species each record belongs to is in the comment.
 
-The enemy, item, skill and species files use named fields, and species and skills can be written by name
+The enemy, item, item effect, skill and species files use named fields, and species and skills can be written by name
 (`docs/data_tables.md`). If your fork still has them as rows of numbers, run `make convert`.
 
 ### Adding code

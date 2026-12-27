@@ -74,7 +74,7 @@ check: rom
 comments: | $(FLAT)
 	@$(PY) tools/script_comments.py
 
-# Convert data/enemies, items, skills and species from the old rows of numbers to named fields (edits are kept)
+# Convert data/enemies, items, item_effects, skills and species from the old rows of numbers to named fields (edits are kept)
 convert: | $(FLAT)
 	@$(PY) tools/convert_tables.py
 

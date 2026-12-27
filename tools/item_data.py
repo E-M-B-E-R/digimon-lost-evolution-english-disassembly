@@ -14,15 +14,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import records  # noqa: E402
 
 CATEGORIES = ("consumable", "weapon", "guard", "farm_goods", "digiplate", "digiplate_link", "key_item")
-TABLE = records.Table(
-    "item", "items", 0x021559B0, 0x10, 953,
+LAYOUT = records.Layout(
+    "item", 0x021559B0, 0x10, 953,
     [("category", "u8", CATEGORIES), ("unk_01", "u8", "hex"), ("unk_02", "u16"),
      ("name_msg", "u16"), ("description_msg", "u16", "message4"),
      ("price", "u32"), ("effect", "u16"), ("unk_0E", "u16", "hex")],
+    lambda names, rec, v: names.message(v["name_msg"]))
+TABLE = records.File("items", [LAYOUT],
     ["Item records (ARM9 0x021559B0, 0x10 bytes each).  Fields: docs/items.md.",
      "name_msg is a message id of text/MESPAK00.tsv; to rename an item, edit its text there.",
-     "effect is the row of the item's category in data/item_effects.txt."],
-    lambda names, rec, v: names.message(v["name_msg"]))
+     "effect is the row of the item's category in data/item_effects.txt."])
 export, apply = TABLE.export, TABLE.apply
 
 if __name__ == "__main__":
