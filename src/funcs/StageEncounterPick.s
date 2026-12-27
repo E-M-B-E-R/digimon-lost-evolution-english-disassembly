@@ -1,5 +1,5 @@
 @module arm9
-@replace StageEncounterPick 0x020B3450 0x128 arm
+@replace StageEncounterPick 0x020B3450 0x128 arm ; unedited 1E93FA73
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r0, Pool_020B3574

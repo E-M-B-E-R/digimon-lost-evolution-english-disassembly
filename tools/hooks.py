@@ -37,6 +37,7 @@ import glob
 import os
 import re
 import sys
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -46,7 +47,21 @@ import build_asm  # noqa: E402
 from rompatch import EXTRA_BASE, EXTRA_MAX  # noqa: E402
 
 IDENT = build_asm.IDENT
+UNEDITED = re.compile(r";\s*unedited ([0-9A-F]{8})\s*$")
 DIRECTIVE = re.compile(r"^\s*@(module|org|free|hook|replace)\s+(.*?)\s*(?:;.*)?$")
+
+
+def checksum(b):
+    """Of a @replace block: extract_func.py writes it into the file, so an untouched one can be skipped unassembled."""
+    head = "%s %X %X %d %d\n" % (b["name"], b["addr"], b["size"], b["thumb"], b["pinned"])
+    return "%08X" % zlib.crc32((head + b["text"].strip()).encode())
+
+
+def stamp(path):
+    """Add the checksum to a file that holds one unedited @replace block."""
+    (b,), text = parse_sources([path]), open(path).read()
+    with open(path, "w") as f:
+        f.write(re.sub(r"(?m)^(@replace [^;\n]*?)\s*(;.*)?$", r"\1 ; unedited " + checksum(b), text))
 
 
 def parse_sources(paths):
@@ -71,6 +86,8 @@ def parse_sources(paths):
             cur = dict(module=module, kind=kind, thumb=thumb, lines=[], where="%s:%d" % (path, n))
             if kind == "replace":
                 cur.update(name=parts[0], addr=int(parts[1], 0), size=int(parts[2], 0), pinned="pinned" in parts)
+                mark = UNEDITED.search(line)
+                cur["mark"] = mark and mark.group(1)
                 blocks.append(cur)
                 continue
             if kind in ("org", "hook"):
@@ -181,6 +198,8 @@ def apply(rom, src_dir=None):
     for b in blocks:
         if b["kind"] != "replace":
             placed.append(b)
+            continue
+        if b["mark"] == checksum(b):
             continue
         o = b["addr"] - blob(b["module"]).base
         if assemble(b, b["addr"], {**holders, **syms}, check=False) == blob(b["module"]).orig[o:o + b["size"]]:

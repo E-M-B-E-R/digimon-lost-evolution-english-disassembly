@@ -1,5 +1,5 @@
 @module arm9
-@replace ScriptOp096EncounterStart 0x020A0360 0xB0 arm
+@replace ScriptOp096EncounterStart 0x020A0360 0xB0 arm ; unedited 62143168
 	push {r3, r4, r5, lr}
 	bl ScriptGetContext
 	mov r4, r0

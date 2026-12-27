@@ -1,0 +1,52 @@
+# Contributing
+
+There are two ways to use this project.
+
+* **Your own hack:** fork it and change whatever you like. You do not need to send anything back. Start with
+  [the tutorial](docs/tutorial.md).
+* **Improving the project for everyone:** names, documentation, tools, or finding out what an unknown value does. This page is about that.
+
+## The one rule
+
+`make` without edits must give the original ROM, byte for byte. So changes to `asm/`, `data/`, `text/` and `src/` in this repository may
+rename things and add comments, but not change the game. Changes to the game belong in your fork.
+
+## Never add these
+
+* A ROM, a save file, or anything from `extracted/` or `build/`. Git ignores them; do not force them in.
+* Code or data from leaked or official Nintendo or Bandai Namco source material. Everything here comes from studying the game itself.
+
+## Before you send a pull request
+
+    make            # must print "modules changed: none"
+    make verify     # asm/ still matches the ROM
+    make check      # extracting and rebuilding still gives the original
+    make tables     # if you changed a table tool
+
+If you changed a tool in `tools/`, also make a small edit of the kind it handles, build it and look at it in an emulator. In the pull
+request, say what you tested and what you did not.
+
+By sending a pull request you agree that your own work in it is published under the [MIT license](LICENSE).
+
+## Naming and documenting
+
+* Function names go in `symbols/<module>.sym` (`<hex address> <name>`), then `make asm` updates the listings. Do not rename by hand in
+  `asm/`: the next `make asm` stops because of it.
+* Say how you know. "Changed 5 to 50 and the damage went up" and "guess from the neighbouring values" are both fine, as long as the
+  reader can tell which it is. Unknown fields stay `unk_XX`.
+* Documentation describes what the game does and how the files work.
+* When you find out what a field of `data/*.txt` means, rename it in its tool (`tools/enemy_data.py`, ...), run `make export`, and copy the
+  result from `build/export/` to `data/`.
+
+## Updating a fork
+
+    git remote add upstream https://github.com/E-M-B-E-R/digimon-lost-evolution-english-disassembly.git     # once
+    git fetch upstream
+    git merge upstream/main
+    make
+
+Commit your work first. If a data file has a conflict because its layout changed, see the end of `docs/data_tables.md`.
+
+## Reporting a problem
+
+Include the command, everything it printed, your system, and `python3 --version`. Describe the edit, but do not attach a ROM.

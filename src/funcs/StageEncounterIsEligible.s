@@ -1,5 +1,5 @@
 @module arm9
-@replace StageEncounterIsEligible 0x020B36E4 0xBC arm
+@replace StageEncounterIsEligible 0x020B36E4 0xBC arm ; unedited 95A9D8F6
 	push {r3, r4, r5, r6, r7, lr}
 	mov r6, #0
 	mov r4, r0

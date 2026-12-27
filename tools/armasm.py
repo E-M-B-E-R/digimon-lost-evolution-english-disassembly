@@ -8,9 +8,9 @@ capstone, and one that needs a newer CPU is an error.  `nop` is emitted as the A
 `mov r8, r8`, because the dedicated nop encodings do not exist there either.
 """
 import re
+import sys
 
 import capstone as cs
-import keystone as ks
 from capstone import arm as carm
 
 NOP = {False: b"\x00\x00\xa0\xe1", True: b"\xc0\x46"}
@@ -24,12 +24,21 @@ _LABEL = re.compile(r"^\s*(?:\.?[A-Za-z_$][\w.$]*:\s*)+")
 _NOP = re.compile(r"^((?:\s*\.?[A-Za-z_$][\w.$]*:)?\s*)nop\s*$", re.I)
 _KS, _CS = {}, {}
 
+try:
+    import keystone as ks
+except ImportError:         # some systems have no ready-made package; only edited code needs it
+    ks = None
+MISSING = ("this build contains edited code (asm/ or src/), which needs the keystone-engine package, and it is not installed.\n"
+           "`make setup` tries to install it; see \"Other systems\" in README.md if it cannot")
+
 
 class AsmError(Exception):
     pass
 
 
 def _ks(thumb):
+    if ks is None:
+        sys.exit(MISSING)
     if thumb not in _KS:
         _KS[thumb] = ks.Ks(ks.KS_ARCH_ARM, ks.KS_MODE_THUMB if thumb else ks.KS_MODE_ARM)
         _CS[thumb] = cs.Cs(cs.CS_ARCH_ARM, cs.CS_MODE_THUMB if thumb else cs.CS_MODE_ARM)
@@ -42,8 +51,9 @@ def _check(line, addr, thumb):
     s = _LABEL.sub("", line).strip()
     if not s or s.startswith("."):
         return
+    engine = _ks(thumb)
     try:
-        out, _ = _ks(thumb).asm(s, addr)
+        out, _ = engine.asm(s, addr)
     except ks.KsError:
         return  # refers to a label of the block: only branches and pc-relative loads do that
     got = list(_CS[thumb].disasm(bytes(out or b""), addr, 1))
@@ -70,8 +80,9 @@ def asm(addr, text, thumb=False, check=True):
         lines = [_NOP.sub(lambda m: m.group(1) + ("mov r8, r8" if thumb else "mov r0, r0"), ln) for ln in lines]
         for ln in lines:
             _check(ln, addr, thumb)
+    engine = _ks(thumb)
     try:
-        out, _ = _ks(thumb).asm("\n".join(lines), addr)
+        out, _ = engine.asm("\n".join(lines), addr)
     except ks.KsError as e:
         raise AsmError(str(e))
     return bytes(out or b"")

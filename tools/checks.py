@@ -103,3 +103,10 @@ class Rows:
         if self.bad:
             more = len(self.bad) - MAX_ERRORS
             sys.exit("\n".join(self.bad[:MAX_ERRORS] + (["... and %d more" % more] if more > 0 else [])))
+
+
+if __name__ == "__main__":          # checks.py <file>: is it exactly the original ROM?
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    read_rom(sys.argv[1])
+    print("%s: OK" % sys.argv[1])

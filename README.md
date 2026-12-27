@@ -44,7 +44,7 @@ You need your own copy of the (English-patched) ROM: game code `BLEJ`, SHA-1
 `085f670ee12c7c20c06ba7930958f96d4b590690` (also in `rom.sha1`). It is never committed.
 ```
 cp /path/to/your.rom "Digimon Story - Lost Evolution Patched.nds"   # or: make ROM=/path/to/rom.nds ...
-make setup     # venv with capstone + keystone
+make setup     # Python packages, in .venv/
 make init      # once: extract the ROM, rebuild it untouched and check the SHA-1
 make           # build your hack: asm/ + src/ + data/ + text/ + graphics/  ->  build/asm_rom.nds (same as `make build`)
 make comments  # refresh the dialogue/name comments in data/scripts after editing text/ or data/
@@ -54,6 +54,23 @@ make patch NAME=my-hack   # build, then write build/my-hack.bps, a patch to shar
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
 make convert   # turn old-layout data tables (enemies, items, skills, ...) into named fields (keeps your edits)
 ```
+### What you need
+Git, GNU make and Python 3.9 or newer (tested with 3.9, 3.12 and 3.14). The build uses about 500 MB of disk space. The package versions are fixed in
+`requirements.txt` and `requirements-asm.txt`.
+
+| System | |
+|---|---|
+| Linux (x86-64) | Developed and tested here. On Ubuntu and Debian: `sudo apt install git make python3 python3-venv` |
+| Windows | Use WSL: run `wsl --install` in PowerShell, restart, open Ubuntu and follow the Linux steps there. Clone into your Linux home folder (`~`), not `/mnt/c`, which is much slower. In Explorer the files are under `\\wsl.localhost\Ubuntu\home`; the emulator can stay a Windows program |
+| macOS | `xcode-select --install` gives you git, make and Python |
+
+Windows and macOS have not been tested yet. Reports are welcome.
+
+#### Other systems
+The assembler package `keystone-engine` has no ready-made version for Macs with Apple chips or for ARM Linux. There, `make setup` prints a
+note and everything works except editing code (`asm/` and `src/`). You can try to compile the package yourself with
+`.venv/bin/pip install -r requirements-asm.txt` (it needs CMake and a C++ compiler).
+
 Typical hacking loop: edit `text/*.tsv` (dialogue, names), `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or
 `src/*.s` (new code), run `make build`, boot `build/asm_rom.nds` in an emulator.
 `make build` with no edits reproduces the original ROM (SHA-1 above).
@@ -118,6 +135,12 @@ room for about 130 KB of new code; the build finds the place for it.
 - `@replace <Name> <addr> <size>` replaces a whole function (it moves to free space if it grows).
 - `python tools/extract_func.py <module> <Name>` turns an existing function into an editable,
   verified `src/funcs/<Name>.s` (the wild-encounter and reward functions are already extracted).
+
+To help with the project itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+The tools and documentation are under the [MIT license](LICENSE). The game's own code, data and text are not covered by it and belong to their
+owners. This is an unofficial fan project; see [NOTICE.md](NOTICE.md).
 
 ## Notes / next steps
 Next steps for ROM hacking:

@@ -1,5 +1,5 @@
 @module overlay9_0002
-@replace BattleCalcReward 0x02240214 0xF0 arm
+@replace BattleCalcReward 0x02240214 0xF0 arm ; unedited A5352176
 	push {r4, lr}
 	mov r4, #0
 	ldr r3, Pool_022402F8

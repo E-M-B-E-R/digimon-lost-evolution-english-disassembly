@@ -1,5 +1,5 @@
 @module arm9
-@replace StageDataOpen 0x020B32F8 0x40 arm
+@replace StageDataOpen 0x020B32F8 0x40 arm ; unedited EA42AE69
 	push {r4, lr}
 	ldr r4, Pool_020B3330
 	ldr r0, [r4, #0x10]

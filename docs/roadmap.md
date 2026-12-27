@@ -47,7 +47,6 @@ byte for byte before it replaces the blob.
 
 ## Legal note
 
-Converted assets are still copyrighted game content. pokecrystal and pokeemerald publish them
-anyway, but that is the owner's call. Until that decision is made, keep `*.nds`, `/extracted/` and `/build/`
-ignored, and consider keeping converted assets out of the public repo (for example a private
-submodule) if you want to avoid distributing game content.
+Converted game content is still copyrighted by the owners of the game (`NOTICE.md`). The disassembly, scripts, tables and text are published
+here, as pokecrystal and pokeemerald do. `*.nds`, `/extracted/` and `/build/` stay ignored. Publishing pictures and sound as source files
+would be a new step (phases 4 and 6) and needs its own decision by the owner of this repository.

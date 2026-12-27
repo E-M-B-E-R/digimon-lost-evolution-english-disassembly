@@ -1,5 +1,5 @@
 @module arm9
-@replace ScriptOp099StageTrigger 0x020A0D2C 0x100 arm
+@replace ScriptOp099StageTrigger 0x020A0D2C 0x100 arm ; unedited 3E2B3131
 	push {r4, r5, r6, r7, r8, lr}
 	bl ScriptGetContext
 	mov r6, r0
