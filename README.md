@@ -50,6 +50,7 @@ make           # build your hack: asm/ + src/ + data/ + text/ + graphics/  ->  b
 make comments  # refresh the dialogue/name comments in data/scripts after editing text/ or data/
 make graphics  # write sprites, plates, backgrounds, maps and walls as PNG to extracted/graphics/
 make maps      # build, then draw every map with walls, exits and positions marked to build/maps/
+make patch NAME=my-hack   # build, then write build/my-hack.bps, a patch to share your hack without the ROM
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
 make convert   # turn old-layout data tables (enemies, items, skills, ...) into named fields (keeps your edits)
 ```

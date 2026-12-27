@@ -1,5 +1,22 @@
 # Patching and data tables
 
+## Sharing a hack (`make patch`)
+`make patch NAME=my-hack` builds your hack and writes `build/my-hack.bps`, the difference between the original ROM and yours. Share
+that file, not the ROM. The tool applies every patch it makes and compares the result before it reports success.
+
+Players need the same English-patched ROM (SHA-1 in `rom.sha1`) and a program for BPS patches, such as Flips or
+Rom Patcher JS. `python3 tools/bps.py apply original.nds my-hack.bps my-hack.nds` does the same and needs only Python. A BPS patch holds
+checksums, so it refuses any other ROM. Tell players which ROM they need.
+
+* Sizes measured: 1 to 5 KB for edits to scripts, text or map objects, 33 KB for the colours of one Digimon, and 1 to 1.1 MB as soon as the
+  ARM9 changes: `asm/arm9`, new messages, new code blocks, and the tables stored there, such as items, enemies, skills and
+  species. An edited ARM9 is stored uncompressed, so nearly all of it is new to the patch.
+* Such a patch therefore holds most of the game's program code, not only your changes.
+* Make patches with `make patch`, not from a ROM that was saved or trimmed by another program.
+
+Format: `"BPS1"`, source, target and metadata size, then commands (copy from the same place, new bytes, copy from the source, copy from
+the target) and the CRC-32 of source, target and patch.
+
 ## Building a modified ROM
 `make patched` runs `tools/rompatch.py` on the original ROM and applies every
 `patches/*.py` that does not set `ENABLED = False`; the result is `build/patched.nds`
