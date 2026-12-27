@@ -34,6 +34,22 @@ the item id; the comment shows the item.
 
 What the fields mean: `docs/enemies.md`, `docs/items.md`, `docs/skills.md`, `docs/digimon_data.md`.
 
+## What the build checks
+
+All files in `data/` are checked while they are read. The build stops and lists every bad line (up to 20 of a file) when
+
+* an id does not exist: item 0-952, species 0-375, enemy 0-581, script, shop list, drop row, map row, message;
+* a number does not fit its place in the ROM, or is outside the limits known for the game (level 1-99, drop chance 0-1000);
+* a line has too few or too many values, or the same id is there twice.
+
+It goes on but prints a `WARNING` for things that work and are probably a mistake: skill chances that do not add up to 100, and ids in
+`data/scripts/` that do not exist, when the original script does not have the same one.
+
+The original game passes all of these. The limits are in `tools/checks.py` and in the tool of each file. If you find a value that
+works in the game although the build refuses it, change the limit there. Fields called `unk_` are only checked for size.
+
+The build also compares the ROM with `rom.sha1` before it starts, because every address in this project belongs to that one file.
+
 ## Forks with the old layout
 
 These files used to be rows of numbers (`0 122 0x0502 90 ...`). `make convert` rewrites such files with named fields

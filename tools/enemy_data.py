@@ -14,16 +14,23 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import records  # noqa: E402
 
+def check(v):
+    chance = [v["skill_%d_chance" % i] for i in range(1, 5)]
+    out = [] if sum(chance) == 100 else ["the skill chances add up to %d, not 100" % sum(chance)]
+    return out + ["skill_%d is none but has a chance of %d" % (i, c) for i, c in enumerate(chance, 1)
+                  if c and v["skill_%d" % i] == records.NONE]
+
+
 LAYOUT = records.Layout(
     "enemy", 0x0213782C, 0x38, 582,
-    [("species", "u16", "species"), ("flags", "u8", "hex"), ("level", "u8"), ("hp", "u32"),
+    [("species", "u16", "species"), ("flags", "u8", "hex"), ("level", "u8", None, (1, 99)), ("hp", "u32", None, (1, 0x7FFFFFFF)),
      ("attack", "s16"), ("defense", "s16"), ("speed", "s16"),
      ("unk_0E", "s8"), ("unk_0F", "s8"), ("unk_10", "u8"), ("unk_11", "u8"),
      ("unk_12", "u16", "hex"), ("unk_14", "u16", "hex"), ("unk_16", "u16", "hex"), ("unk_18", "u16", "hex"),
      ("skill_1", "u16", "skill"), ("skill_2", "u16", "skill"), ("skill_3", "u16", "skill"), ("skill_4", "u16", "skill"),
      ("skill_1_chance", "u16"), ("skill_2_chance", "u16"), ("skill_3_chance", "u16"), ("skill_4_chance", "u16"),
      ("unk_2A", "u16", "hex"), ("bits", "u32"), ("exp", "u32"), ("unk_34", "u16", "hex"), ("unk_36", "u16", "hex")],
-    lambda names, rec, v: names.name("species", v["species"]))
+    lambda names, rec, v: names.name("species", v["species"]), check)
 TABLE = records.File("enemies", [LAYOUT],
     ["Enemy records (ARM9 0x0213782C, 0x38 bytes each).  Fields: docs/enemies.md.",
      "The four skill chances of an enemy add up to 100 in the original game."])

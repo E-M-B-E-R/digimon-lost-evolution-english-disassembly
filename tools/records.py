@@ -22,6 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
 import species_table  # noqa: E402
 import tables  # noqa: E402
 
@@ -126,13 +127,15 @@ def _int(text):
 class Field:
     """name, storage type, then how it is written: None (decimal), "hex", "skill", "species", "message4" (a string
     of text/MESPAK04.tsv), "amount" (`300` or `50%`; bit 0 = percent), a tuple of words for the values 0, 1, 2, ...
-    or a list of words for bits 0, 1, 2, ... (written `beast bird`, `all` or `none`)."""
+    or a list of words for bits 0, 1, 2, ... (written `beast bird`, `all` or `none`).  `limits`: the lowest and highest
+    number the game can use, when the storage type holds more."""
 
-    def __init__(self, name, code, style=None):
+    def __init__(self, name, code, style=None, limits=None):
         self.name, self.code, self.style = name, CODES[code], style
         self.size = struct.calcsize(self.code)
         bits = self.size * 8
         self.lo, self.hi = (-(1 << bits - 1), (1 << bits - 1) - 1) if code[0] == "s" else (0, (1 << bits) - 1)
+        self.lo, self.hi = limits or (self.lo, self.hi)
 
     def show(self, v, names):
         if self.style in ("skill", "species"):
@@ -186,9 +189,10 @@ class Field:
 class Layout:
     """One kind of record: `word` starts it in the text, `addr`, `size` and `count` place the table in ARM9."""
 
-    def __init__(self, word, addr, size, count, fields, title):
+    def __init__(self, word, addr, size, count, fields, title, check=None):
         self.word, self.addr, self.size, self.count, self.title = word, addr, size, count, title
         self.fields = [Field(*f) for f in fields]
+        self.check = check      # check(values) -> warnings; raises ValueError for what the game cannot use
         self.by_name = {f.name: f for f in self.fields}
         self.format = "<" + "".join(f.code for f in self.fields)
         assert struct.calcsize(self.format) == size and len(self.by_name) == len(self.fields)
@@ -229,9 +233,8 @@ class File:
         """{word: {record id: {field: value}}} for what the file holds.  Stops with every bad line listed."""
         out, bad, cur, where = {w: {} for w in self.by_word}, [], None, {}
         table = self.layouts[0]
-        shown = os.path.relpath(txt) if os.path.abspath(txt).startswith(os.getcwd() + os.sep) else txt
-        with open(txt, encoding="utf-8-sig") as fh:
-            lines = fh.read().split("\n")
+        shown = checks.shown(txt)
+        lines = checks.Rows(txt).lines
         for n, line in enumerate(lines, 1):
             s = line.split("#")[0].split(None, 1)
             if not s:
@@ -266,7 +269,10 @@ class File:
                     raise ValueError("'%s' is set twice in this record" % key)
                 if not val:
                     raise ValueError("'%s' has no value" % key)
-                cur[key] = f.parse(val, names)
+                try:
+                    cur[key] = f.parse(val, names)
+                except ValueError as e:
+                    raise ValueError("%s: %s" % (key, e)) from None
             except ValueError as e:
                 bad.append("%s:%d: %s" % (shown, n, e))
         if bad:
@@ -293,17 +299,30 @@ class File:
             f.write("\n".join(L) + "\n")
         print("wrote %s (%d records)" % (out, sum(t.count for t in self.layouts)))
 
-    def apply(self, rom, txt=None):
+    def apply(self, rom, txt=None, warnings=None):
         txt = txt or self.path
         if not os.path.exists(txt):
             return False
         names, blob = Names.from_rom(rom), rom.arm9
-        before = bytes(blob.data)
+        before, bad = bytes(blob.data), []
         for word, recs in self.parse(txt, names).items():
             t = self.by_word[word]
             for rec, edits in recs.items():
                 addr = t.addr + rec * t.size
-                blob.write(addr, t.pack({**t.unpack(bytes(blob.read(addr, t.size))), **edits}))
+                old = t.unpack(bytes(blob.read(addr, t.size)))
+                new = {**old, **edits}
+                if t.check and new != old:
+                    where = "%s: %s %d: " % (checks.shown(txt), word, rec)
+                    try:
+                        found = t.check(new)
+                    except ValueError as e:
+                        bad.append(where + str(e))
+                    else:
+                        if warnings is not None:
+                            warnings += [where + w for w in found]
+                blob.write(addr, t.pack(new))
+        if bad:
+            sys.exit("\n".join(bad[:MAX_ERRORS]))
         return bytes(blob.data) != before
 
     def main(self, argv, doc):

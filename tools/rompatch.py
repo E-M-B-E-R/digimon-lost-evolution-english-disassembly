@@ -35,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import pak as pakmod  # noqa: E402
+import checks  # noqa: E402
 from disasm import blz_decompress  # noqa: E402
 
 ARM9_BASE = 0x02000000
@@ -341,6 +342,7 @@ def main(argv):
     src, out = argv[1], argv[2]
     explicit = bool(argv[3:])
     files = argv[3:] or sorted(glob.glob(os.path.join(ROOT, "patches", "*.py")))
+    checks.read_rom(src)
     rom = Rom(src)
     for f in files:
         mod = load_patch(f)

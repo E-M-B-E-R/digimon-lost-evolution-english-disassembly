@@ -67,7 +67,7 @@ The per-evolution requirements are a separate table (next section).
 ### Digivolution requirements (`data/evolution_requirements.txt`, `tools/evolution_req_data.py`)
 Found at ARM9 `0x02127D70`: 314 records of 0x1C bytes, one per species id 54..367 (id, id, then 5 u32 condition
 slots `type | value<<8`, `0xFF` = empty). Types: 0 level, 2 attack, 3 defense, 4 speed, 5 level cap,
-6 aptitude, 7 friendship, 8/11 item id (plates / Digimentals / Spirits), 9 befriended species,
+6 aptitude, 7 friendship, 8 species befriended now, 9 befriended species, 11 item id (Digimentals / Spirits),
 10 revived species. Verified against the GameFAQs evolution guide by garmmon (Koromon Lv5, Greymon Lv17 + FND 50,
 GeoGreymon Lv19 ATK 115, MetalGreymon Lv27 DEF 100 FND 70, Baihumon Lv61 ATK 360 SPD 300 Apt 10). Levels are the
 game's own values. Species word 8's high byte is therefore not the level requirement.

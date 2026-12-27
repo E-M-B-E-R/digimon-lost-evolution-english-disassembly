@@ -42,6 +42,7 @@ import enemy_data  # noqa: E402
 import item_data  # noqa: E402
 import text_data  # noqa: E402
 import skill_data  # noqa: E402
+import checks  # noqa: E402
 import shop_data  # noqa: E402
 import quest_data  # noqa: E402
 import item_effect_data  # noqa: E402
@@ -50,6 +51,7 @@ import evolution_req_data  # noqa: E402
 import battles  # noqa: E402
 
 INSN = re.compile(r"^\s+(\S+)(?:\s+(.*?))?\s*; ([0-9A-F]{8})(?: ([0-9a-f]+))?$")
+DATA = {".word": 4, ".hword": 2, ".byte": 1}
 LABEL = re.compile(r"^(\.?[A-Za-z_][\w.]*)::?$")
 IDENT = re.compile(r"\.?[A-Za-z_][\w.]*")
 
@@ -79,12 +81,14 @@ def parse_module(moddir):
             for name in pending:
                 labels[name] = a
             pending = []
-            if mn == ".word":
-                pieces[a] = struct.pack("<I", int(op, 16))
-            elif mn == ".hword":
-                pieces[a] = struct.pack("<H", int(op, 16))
-            elif mn == ".byte":
-                pieces[a] = bytes([int(op, 16)])
+            if a in pieces:
+                sys.exit("%s:%d: address %s is already used by an earlier line" % (path, ln, addr))
+            if mn in DATA:
+                try:
+                    pieces[a] = int(op or "", 16).to_bytes(DATA[mn], "little")
+                except (ValueError, OverflowError):
+                    sys.exit("%s:%d: %s needs one hexadecimal number from 0x0 to 0x%X, not '%s'"
+                             % (path, ln, mn, 256 ** DATA[mn] - 1, op or ""))
             elif raw:
                 pieces[a] = bytes.fromhex(raw)
             else:
@@ -107,7 +111,9 @@ def build_module(moddir):
     base = pos
     for a in sorted(pieces):
         if a != pos:
-            sys.exit("%s: gap or overlap at 0x%08X (expected 0x%08X)" % (moddir, a, pos))
+            sys.exit("%s: the line for address %08X is missing or cannot be read (the next one is %08X). Every line must "
+                     "keep its `; address`" % (moddir, pos, a) if a > pos else
+                     "%s: the line at %08X overlaps the one before it" % (moddir, a))
         p = pieces[a]
         if isinstance(p, tuple):
             p = assemble(p, a, labels)
@@ -147,6 +153,7 @@ MODULE_TABLES = [(enemy_data, "enemies"), (item_data, "items"), (skill_data, "sk
                  (item_effect_data, "item_effects"), (shop_data, "shops"), (evolution_data, "evolution"),
                  (evolution_req_data, "evolution_requirements"), (species_data, "species"), (map_data, "maps")]
 
+RECORD_TABLES = (enemy_data, item_data, skill_data, item_effect_data, species_data)   # these can also give warnings
 
 def module_blob(rom, name):
     if name == "arm9":
@@ -156,6 +163,7 @@ def module_blob(rom, name):
 
 
 def main(rom_path, out_path, asm_dir="asm"):
+    checks.read_rom(rom_path)
     rom = Rom(rom_path)
     changed, warnings, conflicts = [], [], []
     names = [n for n in sorted(os.listdir(asm_dir)) if os.path.isdir(os.path.join(asm_dir, n))]
@@ -164,7 +172,7 @@ def main(rom_path, out_path, asm_dir="asm"):
     owner = {}  # (module, word address) -> data file that edited it
     for tool, stem in MODULE_TABLES:
         before = {n: bytes(b.data) for n, b in blobs.items()}
-        if tool.apply(rom):
+        if tool.apply(rom, warnings=warnings) if tool in RECORD_TABLES else tool.apply(rom):
             path = "data/%s.txt" % stem
             changed.append(path)
             for n, b in blobs.items():

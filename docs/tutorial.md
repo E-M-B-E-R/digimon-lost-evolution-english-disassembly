@@ -15,7 +15,7 @@ In the folder of your fork:
     make init
     make
 
-`make setup` and `make init` are needed only once. `make init` checks that you have the right ROM.
+`make setup` and `make init` are needed only once. `make init` checks that you have the right ROM and tells you if not.
 
 `make` writes `build/asm_rom.nds`. Open that file in the emulator. Without edits it is exactly the original game.
 

@@ -5,6 +5,13 @@ OUT     := build/rebuilt.nds
 # The sources are UTF-8 on every system
 export PYTHONUTF8 := 1
 
+# Everything except these needs the Python packages of `make setup`
+ifeq ($(PY)$(wildcard $(PY)),.venv/bin/python)
+ifneq ($(filter-out setup clean extract rom check,$(or $(MAKECMDGOALS),build)),)
+$(error Run `make setup` first (once per clone))
+endif
+endif
+
 # Made from the ROM once, on first use
 MANIFEST := extracted/manifest.json
 FLAT     := extracted/ghidra/arm9_02000000.bin
