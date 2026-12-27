@@ -41,7 +41,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import keystone as ks  # noqa: E402
+import armasm  # noqa: E402
 import build_asm  # noqa: E402
 
 IDENT = build_asm.IDENT
@@ -88,13 +88,11 @@ def sub(text, syms):
                      else t.group(0), text)
 
 
-def assemble(b, addr, syms):
-    k = ks.Ks(ks.KS_ARCH_ARM, ks.KS_MODE_THUMB if b["thumb"] else ks.KS_MODE_ARM)
+def assemble(b, addr, syms, check=True):
     try:
-        out, _ = k.asm(sub(b["text"], syms), addr)
-    except ks.KsError as e:
+        return armasm.asm(addr, sub(b["text"], syms), b["thumb"], check)
+    except armasm.AsmError as e:
         sys.exit("%s: cannot assemble block: %s" % (b["where"], e))
-    return bytes(out or b"")
 
 
 def load_freespace(path):
@@ -132,7 +130,7 @@ def expand_hooks(rom, blocks):
                 % (int.from_bytes(orig, "little"), b["addr"] + 4))
         out.append(dict(module=b["module"], kind="free", name=name, thumb=False, text=body, where=b["where"]))
         out.append(dict(module=b["module"], kind="org", addr=b["addr"], thumb=False, text="    b %s" % name,
-                        where=b["where"]))
+                        where=b["where"], displaced=True))
     return out
 
 
@@ -160,12 +158,32 @@ def apply(rom, src_dir=None):
     for mod in {b["module"] for b in blocks}:
         syms.update(build_asm.parse_module(os.path.join(asm_dir, mod))[1])
 
+    claimed = []  # (module, start, end, where) of the original code each block takes over
+
+    def claim(b, addr, size, displaced=False):
+        """Stop if another block or an asm/ or data/ edit already changed the bytes this block replaces."""
+        for mod, s, e, where in claimed:
+            if mod == b["module"] and addr < e and s < addr + size:
+                sys.exit("%s: overlaps the block at %s (0x%08X)" % (b["where"], where, max(addr, s)))
+        claimed.append((b["module"], addr, addr + size, b["where"]))
+        bl = blob(b["module"])
+        if displaced:  # @hook runs the instruction it found there, edited or not
+            return
+        o = addr - bl.base
+        for i in range(size):
+            if bl.data[o + i] != bl.orig[o + i]:
+                sys.exit("%s: conflicts with an edit in asm/ or data/ at 0x%08X, which this block would overwrite. "
+                         "Keep the change in one place." % (b["where"], (addr + i) & ~3))
+
     holders = {f["name"]: 0 for f in blocks if f["kind"] in ("free", "replace")}
     placed = []
     for b in blocks:
         if b["kind"] != "replace":
             placed.append(b)
             continue
+        o = b["addr"] - blob(b["module"]).base
+        if assemble(b, b["addr"], {**holders, **syms}, check=False) == blob(b["module"]).orig[o:o + b["size"]]:
+            continue  # unedited extract_func.py output: nothing to replace, and asm/ or data/ edits stay
         size = len(assemble(b, b["addr"], {**holders, **syms}))
         if size <= b["size"]:
             placed.append(dict(b, kind="org", pad=b["size"] - size))
@@ -174,11 +192,12 @@ def apply(rom, src_dir=None):
                      "keep it within %d bytes" % (b["where"], b["size"]))
         elif not b["thumb"] and b["size"] >= 8:
             placed.append(dict(b, kind="free"))
+            claim(b, b["addr"], b["size"])
             start, left = (b["addr"] + 8 + 3) & ~3, b["size"] - 8
             blob(b["module"]).write(b["addr"] + 8, b"\0" * left)
             pools.setdefault(b["module"], []).append([start, b["addr"] + b["size"] - start])
             placed.append(dict(module=b["module"], kind="org", addr=b["addr"], thumb=False, where=b["where"],
-                               text="    ldr pc, [pc, #-4]\n    .word %s" % b["name"]))
+                               claimed=True, text="    ldr pc, [pc, #-4]\n    .word %s" % b["name"]))
         else:
             sys.exit("%s: function grew from %d to %d bytes and cannot be moved (Thumb or too small)"
                      % (b["where"], b["size"], size))
@@ -203,11 +222,16 @@ def apply(rom, src_dir=None):
     for b in blocks:
         data = assemble(b, b["addr"] & ~1, syms)
         if b.get("pad"):
-            nop = b"\x00\xbf" if b["thumb"] else b"\x00\x00\xa0\xe1"
+            nop = armasm.NOP[b["thumb"]]
             data += nop * (b["pad"] // len(nop))
         bl = blob(b["module"])
         if b["kind"] == "free" and any(bl.read(b["addr"], len(data))):
             sys.exit("%s: free space at 0x%08X is not zero-filled" % (b["where"], b["addr"]))
+        if b["kind"] == "org" and not b.get("claimed"):
+            o = b["addr"] - bl.base
+            if bl.orig[o:o + len(data)] == data:
+                continue  # same as the original (e.g. an unedited src/funcs file): leave asm/ and data/ edits alone
+            claim(b, b["addr"], len(data), b.get("displaced"))
         if bl.read(b["addr"], len(data)) != data:
             changed = True
         bl.write(b["addr"], data)

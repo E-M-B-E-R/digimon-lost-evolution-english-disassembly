@@ -252,6 +252,33 @@ def apply(rom, src=DEFAULT_DIR):
     return p.dirty()
 
 
+def apply_operands(pak, idx, pc, op, args, where):
+    """Put one row of an operand table (gifts, item_gifts, battles) into script `idx`; True if it wrote.
+
+    data/scripts/*.s holds the same operands, so the row is merged three ways against the original ROM: an
+    unedited row leaves the script source alone, and a row and a source edited differently stop the build.
+    """
+    if idx < 0 or pc < 0:
+        raise ValueError("negative script or offset")
+    new = struct.pack("<I%di" % len(args), op, *args)
+    end = pc + len(new)
+    ent, base = pak.entries[idx], pak.orig[idx][pc:end]
+    cur = bytes(ent[pc:end])
+    if base[:4] != new[:4] or len(base) != len(new):
+        raise ValueError("no such instruction in the original script")
+    if new == base or new == cur:
+        return False
+    if cur != base:
+        def show(b):
+            if b[:4] != new[:4] or len(b) != len(new):
+                return "a different instruction"
+            return " ".join(str(v) for v in struct.unpack("<%di" % len(args), b[4:]))
+        sys.exit("%s: conflicts with data/scripts/%04d.s at offset 0x%X: this row says %s, the script says %s "
+                 "(original %s). Change one of them back." % (where, idx, pc, show(new), show(cur), show(base)))
+    ent[pc:end] = new
+    return True
+
+
 def main(argv):
     if len(argv) >= 2 and argv[1] == "export":
         export(argv[2] if len(argv) > 2 else os.path.join(ROOT, "extracted"),

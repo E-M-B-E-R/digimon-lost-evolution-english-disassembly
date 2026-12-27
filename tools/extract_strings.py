@@ -15,8 +15,8 @@ import sys
 STR = re.compile(rb"[\x20-\x7e\n]{3,}\x00")
 
 
-def extract(path):
-    d = open(path, "rb").read()
+def extract(d):
+    """Strings of one MSG pack given its bytes: [(file offset, text)]."""
     out = []
     for m in STR.finditer(d):
         s = m.start()
@@ -32,15 +32,32 @@ def extract(path):
     return out
 
 
+def rows(d):
+    return ["%08X\t%s" % (off, t.replace("\\", "\\\\").replace("\n", "\\n")) for off, t in extract(d)]
+
+
+def edited(rom, text_dir):
+    """[(path, line numbers)] of text/*.tsv files that differ from the strings of the original ROM."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(text_dir, "*.tsv"))):
+        rel = "MSG/%s.PAK" % os.path.splitext(os.path.basename(p))[0]
+        if rel not in rom.paths:
+            continue
+        want, have = rows(bytes(rom.file(rel))), open(p).read().splitlines()
+        if want != have:
+            bad = [n for n, (a, b) in enumerate(zip(have, want), 1) if a != b]
+            out.append((p, bad or [min(len(have), len(want)) + 1]))
+    return out
+
+
 def main(ex, out):
     os.makedirs(out, exist_ok=True)
     for p in sorted(glob.glob(os.path.join(ex, "data", "MSG", "*.PAK"))):
-        rows = extract(p)
+        lines = rows(open(p, "rb").read())
         name = os.path.splitext(os.path.basename(p))[0]
         with open(os.path.join(out, name + ".tsv"), "w") as fh:
-            for off, t in rows:
-                fh.write("%08X\t%s\n" % (off, t.replace("\\", "\\\\").replace("\n", "\\n")))
-        print(name, len(rows), "strings")
+            fh.writelines(ln + "\n" for ln in lines)
+        print(name, len(lines), "strings")
 
 
 if __name__ == "__main__":

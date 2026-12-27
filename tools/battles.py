@@ -18,6 +18,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import script_asm  # noqa: E402
 import script_dis  # noqa: E402
 import species_table  # noqa: E402
 
@@ -63,6 +64,7 @@ def apply(rom, txt=DEFAULT_TXT):
     if not os.path.exists(txt):
         return False
     p = rom.pak(PAK_NAME)
+    changed = False
     for n, line in enumerate(open(txt), 1):
         s = line.split("#")[0].split()
         if not s:
@@ -74,12 +76,10 @@ def apply(rom, txt=DEFAULT_TXT):
             args = [int(x, 0) for x in s[3:]]
             if len(args) != NARGS or any(not -1 <= a < ENEMY_COUNT for a in args):
                 raise ValueError
-            ent = p.entries[idx]
-            assert struct.unpack_from("<I", ent, pc)[0] == OP
-            struct.pack_into("<%di" % NARGS, ent, pc + 4, *args)
-        except (ValueError, IndexError, AssertionError, struct.error):
+            changed |= script_asm.apply_operands(p, idx, pc, OP, args, "%s:%d" % (os.path.relpath(txt, ROOT), n))
+        except (ValueError, IndexError, struct.error):
             sys.exit("%s:%d: bad or stale line: %s" % (txt, n, line.strip()))
-    return p.dirty()
+    return changed
 
 
 def main(argv):

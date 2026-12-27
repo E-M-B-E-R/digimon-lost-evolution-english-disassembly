@@ -28,4 +28,9 @@ the ARM9 autoload/BSS layout reworked (not done).  Always boot-test a build that
 - `@replace <Name> <addr> <size> [arm|thumb] [pinned]` replaces a whole function. If the new code fits it is nop-padded. If an ARM function grows it moves to free space and the old entry jumps to it. Thumb and `pinned` functions must fit.
 - `python tools/extract_func.py <module> <Name|0xADDR>` writes a verified, editable `src/funcs/<Name>.s`. Edit it, then `make build`. Functions that do not disassemble cleanly are refused.
 
-The ARM9 is ARMv5TE: it has no `movw`/`movt`. An immediate that is not an encodable rotated byte (for example `mov r0, #286`) is silently assembled as `movw`, which freezes the DS when run. Build such constants with two instructions (`mov r0, #0x100` / `add r0, r0, #0x1E`) or load them from a literal.
+The ARM9 is ARMv5TE. The build refuses instructions it does not have, such as `movw`/`movt`, `uxtb` or `cbz`, because
+they freeze the DS. The usual cause is an immediate that is not an encodable rotated byte (`mov r0, #286`). Use
+`ldr r0, =286`, or build it with two instructions (`mov r0, #0x100` / `add r0, r0, #0x1E`).
+
+A block that would overwrite an edit made in `asm/`, `data/` or another block also stops the build. An unedited
+`src/funcs/*.s` file is ignored, so it never undoes an edit elsewhere.

@@ -42,6 +42,7 @@ ARM9_BASE = 0x02000000
 class Blob:
     def __init__(self, data, base):
         self.data = bytearray(data)
+        self.orig = bytes(data)  # contents in the unmodified ROM
         self.base = base
 
     def _o(self, addr, n=1):

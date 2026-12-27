@@ -66,9 +66,9 @@ part a2 of group a4 is, at speed a3; `0x020AB5A8`, followed by `wait_actor_idle`
 ## Editable script source (`data/scripts/NNNN.s`)
 
 Every script is also committed as assembler-style source, one file per `SCRIPT_DATA_ROM.PAK`
-entry, and `make build` assembles them back into the ROM (`tools/script_asm.py`). It runs before the
-`gifts`/`item_gifts`/`battles` tables, which patch operands in the same files and therefore win on
-conflict. Unedited sources rebuild the original bytes exactly (`script_asm.py verify` checks all
+entry, and `make build` assembles them back into the ROM (`tools/script_asm.py`). The
+`gifts`/`item_gifts`/`battles` tables list operands of the same files: an edit in either place is kept, and
+two different edits of the same operand stop the build. Unedited sources rebuild the original bytes exactly (`script_asm.py verify` checks all
 343 scripts).
 
 ```

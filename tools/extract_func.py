@@ -226,7 +226,7 @@ def check(moddir, name, addr, size, thumb, body, priv):
             syms[line[:-1]] = int(m.group(1), 16)
     blk = dict(text="\n".join(body[:priv]), thumb=thumb, where=name)
     try:
-        new = hooks.assemble(blk, addr, syms)
+        new = hooks.assemble(blk, addr, syms, check=False)
     except SystemExit as e:
         sys.exit("%s: extraction does not assemble (%s)" % (name, e))
     if new != orig:

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Build a ROM from the asm/ sources.
 
-Also applies the code hooks in src/ (hooks.py), data/encounters.txt (data_text.py) and data/gifts.txt (gifts.py) and data/species.txt (species_data.py), data/evolution.txt (evolution_data.py).
+Also applies the code in src/ (hooks.py), the event scripts (script_asm.py) and every data/*.txt table.
+
+Some bytes can be edited in more than one place (a table in data/ is also `.word`s in asm/, a gift is also a
+script operand).  Each source is compared with the original ROM: the edited one wins over the unedited one,
+and two different edits of the same place stop the build.
 
 Usage: build_asm.py <base.nds> <out.nds> [asm_dir]
 
@@ -22,8 +26,10 @@ import re
 import struct
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
-import keystone as ks  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import armasm  # noqa: E402
+import extract_strings  # noqa: E402
 from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
@@ -86,12 +92,10 @@ def parse_module(moddir):
 def assemble(piece, addr, labels):
     _, mn, op, thumb, where = piece
     op = IDENT.sub(lambda t: "0x%x" % labels[t.group(0)] if t.group(0) in labels else t.group(0), op)
-    k = ks.Ks(ks.KS_ARCH_ARM, ks.KS_MODE_THUMB if thumb else ks.KS_MODE_ARM)
     try:
-        out, _ = k.asm("%s %s" % (mn, op), addr)
-    except ks.KsError as e:
+        return armasm.asm(addr, "%s %s" % (mn, op), thumb)
+    except armasm.AsmError as e:
         sys.exit("%s: cannot assemble '%s %s': %s" % (where, mn, op, e))
-    return bytes(out)
 
 
 def build_module(moddir):
@@ -114,61 +118,98 @@ def build_module(moddir):
     return base, bytes(out)
 
 
+def diff_words(a, b, base):
+    """Addresses of the 4-byte words that differ between two equally long images."""
+    out = []
+    for p in range(0, len(a), 4096):
+        if a[p:p + 4096] != b[p:p + 4096]:
+            out += [base + o for o in range(p, min(p + 4096, len(a)), 4) if a[o:o + 4] != b[o:o + 4]]
+    return out
+
+
+def find_line(moddir, addr):
+    """"path:line" of the listing line(s) that hold the word at `addr`."""
+    want = re.compile("; (%s)( |$)" % "|".join("%08X" % (addr + i) for i in range(4)))
+    for d, _, fs in os.walk(moddir):
+        for f in sorted(fs):
+            if f.endswith(".s"):
+                for n, line in enumerate(open(os.path.join(d, f)), 1):
+                    if want.search(line):
+                        return "%s:%d" % (os.path.join(d, f), n)
+    return "%s 0x%08X" % (moddir, addr)
+
+
+# Tables stored inside a code module, which asm/ also lists as raw words
+MODULE_TABLES = [(enemy_data, "enemies"), (item_data, "items"), (skill_data, "skills"),
+                 (item_effect_data, "item_effects"), (shop_data, "shops"), (evolution_data, "evolution"),
+                 (evolution_req_data, "evolution_requirements"), (species_data, "species")]
+
+
+def module_blob(rom, name):
+    if name == "arm9":
+        return rom.arm9
+    oid = int(name.split("_")[1])
+    return rom.overlay(next(i for i, o in enumerate(rom.ovl) if o["id"] == oid))
+
+
 def main(rom_path, out_path, asm_dir="asm"):
     rom = Rom(rom_path)
-    changed = []
-    for name in sorted(os.listdir(asm_dir)):
+    changed, warnings, conflicts = [], [], []
+    names = [n for n in sorted(os.listdir(asm_dir)) if os.path.isdir(os.path.join(asm_dir, n))]
+    blobs = {n: module_blob(rom, n) for n in names if n == "arm9" or n.startswith("overlay9_")}
+
+    owner = {}  # (module, word address) -> data file that edited it
+    for tool, stem in MODULE_TABLES:
+        before = {n: bytes(b.data) for n, b in blobs.items()}
+        if tool.apply(rom):
+            path = "data/%s.txt" % stem
+            changed.append(path)
+            for n, b in blobs.items():
+                owner.update({(n, a): path for a in diff_words(before[n], b.data, b.base)})
+
+    for name in names:
         moddir = os.path.join(asm_dir, name)
-        if not os.path.isdir(moddir):
-            continue
         base, data = build_module(moddir)
-        if name == "arm9":
-            blob = rom.arm9
-        elif name.startswith("overlay9_"):
-            oid = int(name.split("_")[1])
-            blob = rom.overlay(next(i for i, o in enumerate(rom.ovl) if o["id"] == oid))
-        else:
-            continue  # arm7 is not rebuilt from asm yet
+        if name == "arm7":
+            off, size = rom.u32(0x30), rom.u32(0x3C)
+            if data != bytes(rom.buf[off:off + size]):
+                warnings.append("asm/arm7 is edited, but ARM7 is not rebuilt yet: those edits are NOT in the ROM")
+        if name not in blobs:
+            continue
+        blob = blobs[name]
         if blob.base != base or len(blob.data) != len(data):
             sys.exit("%s: size/base mismatch with the ROM (0x%X/%d vs 0x%X/%d)"
                      % (name, base, len(data), blob.base, len(blob.data)))
-        if bytes(blob.data) != data:
-            blob.write(base, data)
+        edits = diff_words(blob.orig, data, base)
+        for a in edits:
+            o = a - base
+            new, cur = data[o:o + 4], bytes(blob.data[o:o + 4])
+            if cur != new and cur != blob.orig[o:o + 4]:
+                conflicts.append("%s: 0x%08X is also edited in %s (asm %s, table %s, original %s)" % (
+                    find_line(moddir, a), a, owner.get((name, a), "data/"),
+                    *("0x%08X" % int.from_bytes(x, "little") for x in (new, cur, blob.orig[o:o + 4]))))
+            blob.data[o:o + 4] = new
+        if edits:
             changed.append(name)
+    if conflicts:
+        sys.exit("\n".join(conflicts[:20]) + "\n%d conflicting word(s): change one of the two files back" % len(conflicts))
+
     import hooks
     if hooks.apply(rom):
         changed.append("src/*.s hooks")
-    if data_text.apply(rom):
-        changed.append("data/encounters.txt")
-    # scripts first: gifts/item_gifts/battles patch operands inside the same script files
-    if script_asm.apply(rom):
-        changed.append("data/scripts")
-    if gifts.apply(rom):
-        changed.append("data/gifts.txt")
-    if item_gifts.apply(rom):
-        changed.append("data/item_gifts.txt")
-    if battles.apply(rom):
-        changed.append("data/battles.txt")
-    if enemy_data.apply(rom):
-        changed.append("data/enemies.txt")
-    if item_data.apply(rom):
-        changed.append("data/items.txt")
-    if skill_data.apply(rom):
-        changed.append("data/skills.txt")
-    if item_effect_data.apply(rom):
-        changed.append("data/item_effects.txt")
-    if shop_data.apply(rom):
-        changed.append("data/shops.txt")
-    if quest_data.apply(rom):
-        changed.append("data/quests.txt")
-    if evolution_data.apply(rom):
-        changed.append("data/evolution.txt")
-    if evolution_req_data.apply(rom):
-        changed.append("data/evolution_requirements.txt")
-    if species_data.apply(rom):
-        changed.append("data/species.txt")
+    # scripts first: gifts/item_gifts/battles merge into operands of the same script files
+    for tool, path in [(data_text, "data/encounters.txt"), (script_asm, "data/scripts"), (gifts, "data/gifts.txt"),
+                       (item_gifts, "data/item_gifts.txt"), (battles, "data/battles.txt"),
+                       (quest_data, "data/quests.txt")]:
+        if tool.apply(rom):
+            changed.append(path)
+    for path, lines in extract_strings.edited(rom, os.path.join(os.path.dirname(HERE), "text")):
+        warnings.append("%s is edited (line %s%s), but text/ is not built yet: those edits are NOT in the ROM" % (
+            os.path.relpath(path), ", ".join(map(str, lines[:5])), ", ..." if len(lines) > 5 else ""))
     rom.finish(out_path)
     print("built %s (modules changed: %s)" % (out_path, ", ".join(changed) or "none"))
+    for w in warnings:
+        print("WARNING: " + w, file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ addresses, so a file is only "mostly" its category.
 ### Symbols from Ghidra
 `symbols/<module>.sym` (`<hex address> <name>`) holds names assigned in Ghidra. Run
 `tools/export_symbols.py` with GhidraMCP serving the program (it merges into the file),
-then `make asm verify`: `organize.py` uses these names in the listings and `INDEX.txt`.
+then `make asm verify` (before making code edits in `asm/`): `organize.py` uses these names in the listings and `INDEX.txt`.
 
 ## Quick start
 You need your own copy of the (English-patched) ROM: game code `BLEJ`, SHA-1
@@ -43,13 +43,24 @@ You need your own copy of the (English-patched) ROM: game code `BLEJ`, SHA-1
 ```
 cp /path/to/your.rom "Digimon Story - Lost Evolution Patched.nds"   # or: make ROM=/path/to/rom.nds ...
 make setup     # venv with capstone + keystone
-make           # extract, disassemble, verify the listings, rebuild the ROM and check SHA-1
-make build     # reassemble asm/ + src/ hooks + data/*.txt  ->  build/asm_rom.nds
+make init      # once: extract the ROM, rebuild it untouched and check the SHA-1
+make           # build your hack: asm/ + src/ + data/  ->  build/asm_rom.nds (same as `make build`)
 make export    # re-export every data/*.txt table from the ROM into build/export/ (data/ untouched)
 ```
 Typical hacking loop: edit `data/*.txt` (encounters, gifts), `asm/` (instructions/data) or
 `src/*.s` (new code), run `make build`, boot `build/asm_rom.nds` in an emulator.
 `make build` with no edits reproduces the original ROM (SHA-1 above).
+
+`make` never overwrites your files. Only `make asm` rewrites `asm/` from the original ROM (needed after changing
+`symbols/`); it stops if `asm/` holds code or data edits. `make asm FORCE=1` overrides that, and the replaced files are
+kept in `build/asm_backup/` (`make clean` deletes them).
+
+### When the same thing can be edited in two places
+Tables in `data/` are also raw words in `asm/`, gifts and scripted battles are also operands in `data/scripts/`, and
+functions in `src/funcs/` are also in `asm/`. Edit whichever you like: the build keeps the edited copy. If both
+copies are edited differently it stops and names both places.
+
+`text/*.tsv` and `asm/arm7` are not built into the ROM yet; the build prints a warning if you edit them.
 
 ## Building a ROM from the asm
 `make build` reassembles `asm/` into `build/asm_rom.nds` (an unmodified tree gives a
@@ -60,7 +71,7 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
 `tools/build_asm.py`. ARM7 is not rebuilt from asm yet.
 
 ### Editable data
-`make build` also applies five text files:
+`make build` also applies these files:
 - `data/encounters.txt` (`tools/data_text.py export`): map records, drop rows and wild-encounter
   tables of `STAGE_DATA.PAK`. Changing an enemy id changes which Digimon appear (`docs/encounters.md`).
 - `docs/battle_animation.md`: how fast HP/MP bars drain (editable float constant), battle UI and death animations, and other battle timers.
