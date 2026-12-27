@@ -199,17 +199,17 @@ L0C98:
     actor_move_rel_76      8, -1, 8, -4, 0x1000, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0x3C
-    if_flag_47             L0E2C, 0x7A, 1
+    if_flag_47             L0E2C, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L0E2C:
-    if_flag_47             L0E48, 0x7B, 1
+    if_flag_47             L0E48, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L0E48:
-    if_flag_47             L0E64, 0x7C, 1
+    if_flag_47             L0E64, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L0E64:
     slot_wait_27           0
-    if_flag_47             L0F64, 0x7A, 1
+    if_flag_47             L0F64, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     actor_move_rel_76      8, -1, 0x38, -28, 0x1333, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0xA
@@ -227,7 +227,7 @@ L0E64:
     textbox_clear_91       0
     wait_frames_11         0x3C
 L0F64:
-    if_flag_47             L105C, 0x7B, 1
+    if_flag_47             L105C, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     actor_move_rel_76      8, -1, 0x38, -28, 0x1333, 1
     wait_actor_idle_78     8, 1
     wait_frames_11         0xA
@@ -245,7 +245,7 @@ L0F64:
     textbox_clear_91       0
     wait_frames_11         0x3C
 L105C:
-    if_flag_47             L1130, 0x7C, 1
+    if_flag_47             L1130, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     actor_move_rel_76      8, -1, 0x20, -16, 0x1000, 1
     wait_actor_idle_78     8, 1
     actor_move_rel_76      8, -1, -32, 0x10, 0x3000, 1

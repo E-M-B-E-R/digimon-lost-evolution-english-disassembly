@@ -13,23 +13,23 @@ L0020:
     call_6                 L11A4
     goto_10                L0F38
 L008C:
-    if_flag_47             L00FC, 0x9D2, 0
+    if_flag_47             L00FC, 0x9D2, 0    ;= "opened with: Chrome Mine Key"
     actor_spawn_53         0x1F5, L40A4, 0x13, 0x26E, 0, 3, 7, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L40A4, 0x14, 0x271, 4, 3, 7, 2, 0, 0, 0
 L00FC:
-    if_flag_47             L016C, 0x9D2, 1
+    if_flag_47             L016C, 0x9D2, 1    ;= "opened with: Chrome Mine Key"
     actor_spawn_53         0x1F5, L40A4, 0x1A, 0x270, 0, 2, 0xC, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L40A4, 0x19, 0x271, 5, 3, 7, 2, 0, 0, 0
 L016C:
-    if_flag_47             L01AC, 0x836, 0
+    if_flag_47             L01AC, 0x836, 0    ;= "got: Chrome Mine Key"
     actor_spawn_53         0x258, L05E8, 0x1B, 0x269, 3, 3, 7, 2, 0, 0, 0
 L01AC:
-    if_flag_47             L01FC, 0x797, 1
-    if_flag_47             L01FC, 0x798, 0
+    if_flag_47             L01FC, 0x797, 1    ;= "quest 44 started: A great discovery! The Chrome Hot Springs!"
+    if_flag_47             L01FC, 0x798, 0    ;= "quest 44 step 2 done: A great discovery! The Chrome Hot Springs!"
     actor_spawn_53         0x190, L036C, 0x12, 0x211, 3, 1, 7, 2, 0, 0, 0
 L01FC:
-    if_flag_47             L024C, 0x799, 1
-    if_flag_47             L024C, 0x79A, 0
+    if_flag_47             L024C, 0x799, 1    ;= "quest 44 step 3 done: A great discovery! The Chrome Hot Springs!"
+    if_flag_47             L024C, 0x79A, 0    ;= "quest 44 step 4 done: A great discovery! The Chrome Hot Springs!"
     actor_spawn_53         0x190, L036C, 0x12, 0x211, 3, 1, 7, 2, 0, 0, 0
 L024C:
     ret_7
@@ -50,21 +50,21 @@ L0250:
     area_trigger_52        0xD, L0B38, 3, 0
     ret_7
 L036C:
-    if_flag_47             L0398, 0x797, 1
-    if_flag_47             L0398, 0x798, 0
+    if_flag_47             L0398, 0x797, 1    ;= "quest 44 started: A great discovery! The Chrome Hot Springs!"
+    if_flag_47             L0398, 0x798, 0    ;= "quest 44 step 2 done: A great discovery! The Chrome Hot Springs!"
     set_handler_55         L0400
     run_handler_56
 L0398:
-    if_flag_47             L03B4, 0x798, 1
+    if_flag_47             L03B4, 0x798, 1    ;= "quest 44 step 2 done: A great discovery! The Chrome Hot Springs!"
     set_handler_55         L0468
     run_handler_56
 L03B4:
-    if_flag_47             L03E0, 0x799, 1
-    if_flag_47             L03E0, 0x79A, 0
+    if_flag_47             L03E0, 0x799, 1    ;= "quest 44 step 3 done: A great discovery! The Chrome Hot Springs!"
+    if_flag_47             L03E0, 0x79A, 0    ;= "quest 44 step 4 done: A great discovery! The Chrome Hot Springs!"
     set_handler_55         L04C8
     run_handler_56
 L03E0:
-    if_flag_47             L03FC, 0x79A, 1
+    if_flag_47             L03FC, 0x79A, 1    ;= "quest 44 step 4 done: A great discovery! The Chrome Hot Springs!"
     set_handler_55         L0588
     run_handler_56
 L03FC:
@@ -75,7 +75,7 @@ L0400:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x211, 0xAED    ;= "Hot spring...? Well, the water is always steaming hot... It's out back... Maybe try telling her that...?"
     textbox_close_92
-    flag_set_45            0x798
+    flag_set_45            0x798    ;= "quest 44 step 2 done: A great discovery! The Chrome Hot Springs!"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -104,7 +104,7 @@ L04C8:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x79A
+    flag_set_45            0x79A    ;= "quest 44 step 4 done: A great discovery! The Chrome Hot Springs!"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -120,7 +120,7 @@ L0588:
     set_handler_55         0
     ret_7
 L05E8:
-    if_flag_47             L0618, 0x836, 0
+    if_flag_47             L0618, 0x836, 0    ;= "got: Chrome Mine Key"
     if_facing_115          L0618, 0, 0xC1, 0
     set_handler_55         L061C
     run_handler_56
@@ -140,7 +140,7 @@ L061C:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x836
+    flag_set_45            0x836    ;= "got: Chrome Mine Key"
     control_on_57
     ret_7
 L06C0:
@@ -276,7 +276,7 @@ L0AE0:
     call_6                 L34FC
     ret_7
 L0B38:
-    if_flag_47             L0B54, 0x9D2, 0
+    if_flag_47             L0B54, 0x9D2, 0    ;= "opened with: Chrome Mine Key"
     set_handler_55         L0B58
     run_handler_56
 L0B54:
@@ -300,7 +300,7 @@ L0B58:
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
     if_item_141            L0E38, 0x38E, 1    ;= "Chrome Mine Key"
-    flag_set_45            0x9D2
+    flag_set_45            0x9D2    ;= "opened with: Chrome Mine Key"
     area_unlock_118        0x18
     actor_set_frame_79     0x14, 6, -1, 0
     sound_play_43          0x6C
@@ -372,8 +372,8 @@ L0F38:
     control_on_57
 L0F50:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0FF0, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0FF0, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -385,7 +385,7 @@ L0F50:
 L0FD0:
     digireport_175         0
 L0FD8:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0FF0:
@@ -400,7 +400,7 @@ L100C:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L1050, 0x77, 1
+    if_flag_47             L1050, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L1060
 L1050:
     control_on_57
@@ -423,11 +423,11 @@ L1060:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L1188
-    if_flag_47             L1160, 0x453, 0
+    if_flag_47             L1160, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L1160:
-    if_flag_47             L1188, 0x453, 1
+    if_flag_47             L1188, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L1188:
@@ -447,9 +447,9 @@ L11E4:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L1774, 0x65, 1
+    if_flag_47             L1774, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -501,13 +501,13 @@ L11E4:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L16AC, 0x577, 1
     if_flag_47             L16AC, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L16AC:
-    if_flag_47             L174C, 0x453, 0
+    if_flag_47             L174C, 0x453, 0    ;= "story finished"
     if_flag_47             L16E4, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -523,7 +523,7 @@ L1734:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L174C:
-    if_flag_47             L1774, 0x453, 1
+    if_flag_47             L1774, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1774:
@@ -624,11 +624,11 @@ L1AB0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1C28, 0x453, 0
+    if_flag_47             L1C28, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1C28:
-    if_flag_47             L1C50, 0x453, 1
+    if_flag_47             L1C50, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1C50:
@@ -684,11 +684,11 @@ L1D78:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1EF0, 0x453, 0
+    if_flag_47             L1EF0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1EF0:
-    if_flag_47             L1F18, 0x453, 1
+    if_flag_47             L1F18, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1F18:
@@ -744,11 +744,11 @@ L2040:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L21B8, 0x453, 0
+    if_flag_47             L21B8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L21B8:
-    if_flag_47             L21E0, 0x453, 1
+    if_flag_47             L21E0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L21E0:
@@ -804,11 +804,11 @@ L2308:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L2480, 0x453, 0
+    if_flag_47             L2480, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2480:
-    if_flag_47             L24A8, 0x453, 1
+    if_flag_47             L24A8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L24A8:
@@ -840,11 +840,11 @@ L2544:
     control_on_57
 L2590:
     if_var_21              L25F0, 1, 0
-    if_flag_47             L25C8, 0x453, 0
+    if_flag_47             L25C8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L25C8:
-    if_flag_47             L25F0, 0x453, 1
+    if_flag_47             L25F0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L25F0:

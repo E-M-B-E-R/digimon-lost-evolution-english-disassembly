@@ -2931,7 +2931,7 @@ ScriptOp119WorldMenu::
 WorldMenuTask::
 ; General logic (not yet identified)
 ; arm at 0x020A1664, 0x140 bytes
-; calls: TaskGetCurrent, WorldGetUnlocked, WorldSub_020B76DC, WorldSub_020B76A4, WorldSub_020B7728, WorldSub_020ADD78, TaskDelete
+; calls: TaskGetCurrent, WorldGetUnlocked, WorldSub_020B76DC, WorldSub_020B76A4, WorldSub_020B7728, WorldGetCurrent, TaskDelete
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A1664 70402de9
@@ -3002,7 +3002,7 @@ WorldMenuTask::
 	mvn      r5, #0                   ; 020A1758 0050e0e3
 	cmp      r6, r5                   ; 020A175C 050056e1
 	bne      .loc_020A1778            ; 020A1760 0400001a
-	bl       WorldSub_020ADD78        ; 020A1764 833100eb
+	bl       WorldGetCurrent          ; 020A1764 833100eb
 	cmp      r6, r0                   ; 020A1768 000056e1
 	ldreq    r0, [r4, #0x30]          ; 020A176C 30009405
 	streq    r5, [r0]                 ; 020A1770 00508005
@@ -3210,15 +3210,15 @@ AreaMapTask::
 	bl       Display_02083B54         ; 020A19C0 6388ffeb
 	ldr      r0, [r4, #0x34]          ; 020A19C4 340094e5
 	str      r0, [sp, #8]             ; 020A19C8 08008de5
-	bl       AreaSub_020ADAF0         ; 020A19CC 473000eb
+	bl       StoryGetPart             ; 020A19CC 473000eb
 	str      r0, [sp, #0xc]           ; 020A19D0 0c008de5
 	bl       AreaSub_020ADB50         ; 020A19D4 5d3000eb
 	add      r1, r4, #0x2c            ; 020A19D8 2c1084e2
 	str      r1, [sp, #0x14]          ; 020A19DC 14108de5
 	str      r0, [sp, #0x10]          ; 020A19E0 10008de5
-	bl       AreaSub_020ADB98         ; 020A19E4 6b3000eb
+	bl       AreaGetOpen              ; 020A19E4 6b3000eb
 	str      r0, [sp, #0x18]          ; 020A19E8 18008de5
-	bl       AreaSub_020ADBFC         ; 020A19EC 823000eb
+	bl       AreaGetNew               ; 020A19EC 823000eb
 	sub      r5, sp, #0x10            ; 020A19F0 10504de2
 	add      lr, sp, #8               ; 020A19F4 08e08de2
 	str      r0, [sp, #0x1c]          ; 020A19F8 1c008de5
@@ -3249,9 +3249,9 @@ AreaMapTask::
 	sub      r1, r5, #1               ; 020A1A58 011045e2
 	cmp      r0, r1                   ; 020A1A5C 010050e1
 	beq      .loc_020A1A78            ; 020A1A60 0400000a
-	bl       AreaSub_020ADC54         ; 020A1A64 7a3000eb
+	bl       AreaClearNew             ; 020A1A64 7a3000eb
 	ldr      r0, [r4, #0x34]          ; 020A1A68 340094e5
-	bl       AreaSub_020ADD60         ; 020A1A6C bb3000eb
+	bl       WorldSetCurrent          ; 020A1A6C bb3000eb
 	ldr      r0, [r4, #0x2c]          ; 020A1A70 2c0094e5
 	bl       AreaSub_020ADD90         ; 020A1A74 c53000eb
 .loc_020A1A78:
@@ -5886,7 +5886,7 @@ ScriptOpenScreen::
 Sub_020A3720::
 ; Contains a loop
 ; arm at 0x020A3720, 0x2D0 bytes
-; calls: TaskGetCurrent, MusicGetCurrent, MusicStop, Sub_020A3A48, Sub_020AD004, FieldStateStore, ScreenEffectStart, ScreenEffectIsIdle ...
+; calls: TaskGetCurrent, MusicGetCurrent, MusicStop, Sub_020A3A48, SaveGetFieldState, FieldStateStore, ScreenEffectStart, ScreenEffectIsIdle ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020A3720 70402de9
@@ -5945,7 +5945,7 @@ Sub_020A3720::
 	ldr      r0, [r5, #0x28]          ; 020A37E0 280095e5
 	tst      r0, #1                   ; 020A37E4 010010e3
 	bne      .loc_020A3830            ; 020A37E8 1000001a
-	bl       Sub_020AD004             ; 020A37EC 042600eb
+	bl       SaveGetFieldState        ; 020A37EC 042600eb
 	mov      r1, r0                   ; 020A37F0 0010a0e1
 	mov      r0, #0                   ; 020A37F4 0000a0e3
 	bl       FieldStateStore          ; 020A37F8 a11d00eb
@@ -6050,7 +6050,7 @@ Sub_020A3720::
 	ldr      r0, [r5, #0x28]          ; 020A3958 280095e5
 	tst      r0, #0x40000000          ; 020A395C 010110e3
 	beq      .loc_020A39A8            ; 020A3960 1000000a
-	bl       Sub_020AD004             ; 020A3964 a62500eb
+	bl       SaveGetFieldState        ; 020A3964 a62500eb
 	mov      r1, r0                   ; 020A3968 0010a0e1
 	mov      r0, r4                   ; 020A396C 0400a0e1
 	bl       FieldStateRestore        ; 020A3970 661d00eb

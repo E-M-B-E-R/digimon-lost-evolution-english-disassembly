@@ -18,7 +18,7 @@ FLAT     := extracted/ghidra/arm9_02000000.bin
 PAKS     := extracted/pak/.done
 
 .DEFAULT_GOAL := build
-.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments convert graphics maps patch
+.PHONY: build all init setup extract asm names verify rom check clean pak scripts patched tables export comments flags convert graphics maps patch
 all: build
 
 setup:
@@ -80,9 +80,13 @@ rom: | $(MANIFEST)
 check: rom
 	@python3 tools/checks.py $(OUT)
 
-# Refresh the ;= "..." comments (dialogue, names) and command names in data/scripts after editing text/ or data/
+# Refresh the ;= "..." comments (dialogue, item, place and flag names) and command names in data/scripts after editing text/ or data/
 comments: | $(FLAT)
 	@$(PY) tools/script_comments.py
+
+# Write docs/flag_list.md: every event flag with its name and the scripts that use it
+flags: | $(FLAT)
+	@$(PY) tools/flags.py doc
 
 # Convert data/enemies, items, item_effects, skills and species from the old rows of numbers to named fields (edits are kept)
 convert: | $(FLAT)

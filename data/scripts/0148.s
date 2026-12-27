@@ -74,8 +74,8 @@ L0268:
     control_on_57
 L0280:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0320, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0320, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -87,7 +87,7 @@ L0280:
 L0300:
     digireport_175         0
 L0308:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0320:
@@ -102,7 +102,7 @@ L033C:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L0380, 0x77, 1
+    if_flag_47             L0380, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L0390
 L0380:
     control_on_57
@@ -125,11 +125,11 @@ L0390:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L04B8
-    if_flag_47             L0490, 0x453, 0
+    if_flag_47             L0490, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L0490:
-    if_flag_47             L04B8, 0x453, 1
+    if_flag_47             L04B8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L04B8:
@@ -149,9 +149,9 @@ L0514:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L0AA4, 0x65, 1
+    if_flag_47             L0AA4, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -203,13 +203,13 @@ L0514:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L09DC, 0x577, 1
     if_flag_47             L09DC, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L09DC:
-    if_flag_47             L0A7C, 0x453, 0
+    if_flag_47             L0A7C, 0x453, 0    ;= "story finished"
     if_flag_47             L0A14, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -225,7 +225,7 @@ L0A64:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0A7C:
-    if_flag_47             L0AA4, 0x453, 1
+    if_flag_47             L0AA4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L0AA4:
@@ -326,11 +326,11 @@ L0DE0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L0F58, 0x453, 0
+    if_flag_47             L0F58, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L0F58:
-    if_flag_47             L0F80, 0x453, 1
+    if_flag_47             L0F80, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L0F80:
@@ -386,11 +386,11 @@ L10A8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1220, 0x453, 0
+    if_flag_47             L1220, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1220:
-    if_flag_47             L1248, 0x453, 1
+    if_flag_47             L1248, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1248:
@@ -446,11 +446,11 @@ L1370:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L14E8, 0x453, 0
+    if_flag_47             L14E8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L14E8:
-    if_flag_47             L1510, 0x453, 1
+    if_flag_47             L1510, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1510:
@@ -506,11 +506,11 @@ L1638:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L17B0, 0x453, 0
+    if_flag_47             L17B0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L17B0:
-    if_flag_47             L17D8, 0x453, 1
+    if_flag_47             L17D8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L17D8:
@@ -542,11 +542,11 @@ L1874:
     control_on_57
 L18C0:
     if_var_21              L1920, 1, 0
-    if_flag_47             L18F8, 0x453, 0
+    if_flag_47             L18F8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L18F8:
-    if_flag_47             L1920, 0x453, 1
+    if_flag_47             L1920, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1920:

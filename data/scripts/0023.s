@@ -4,23 +4,23 @@
 L0020:
     layers_show_88         0, 0
     map_load_50            0, 0x1B, 0, 0
-    if_flags_all_48        L006C, 2, 0x44F, 1, 0x4B7, 0
+    if_flags_all_48        L006C, 2, 0x44F, 1, 0x4B7, 0    ;= "story part 2" | "?"
     music_play_41          0x2D
     jump_5                 L0074
 L006C:
     music_play_41          0x14
 L0074:
-    if_flag_47             L00AC, 0x44F, 1
-    if_flag_47             L00AC, 0x4B2, 1
+    if_flag_47             L00AC, 0x44F, 1    ;= "story part 2"
+    if_flag_47             L00AC, 0x4B2, 1    ;= "got: Crash Site Address"
     if_flag_47             L00AC, 0x4B3, 0
     music_play_41          0x2E
 L00AC:
     menu_script_69         L5E68
-    if_flag_47             L0104, 0x44F, 1
+    if_flag_47             L0104, 0x44F, 1    ;= "story part 2"
     if_flag_47             L00DC, 0x4B0, 0
     call_6                 L0548
 L00DC:
-    if_flag_47             L0104, 0x4B2, 1
+    if_flag_47             L0104, 0x4B2, 1    ;= "got: Crash Site Address"
     if_flag_47             L0104, 0x4B3, 0
     call_6                 L28B4
 L0104:
@@ -31,52 +31,52 @@ L0104:
     call_6                 L600C
     goto_10                L5DA0
 L0140:
-    if_flag_47             L01D8, 0xB9C, 1
-    if_flag_47             L01D8, 0xB9D, 0
-    if_flag_47             L01A8, 0x97, 1
+    if_flag_47             L01D8, 0xB9C, 1    ;= "quest 48 started: Password Quest: UlforceVeedramon!"
+    if_flag_47             L01D8, 0xB9D, 0    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
+    if_flag_47             L01A8, 0x97, 1    ;= "the player is the girl"
     actor_spawn_53         0x86, L48F8, 0x1A, 0x17D, 7, 1, 7, 2, 0, 0, 0
     jump_5                 L01D8
 L01A8:
     actor_spawn_53         0x86, L3D24, 0x1A, 0x17C, 7, 1, 7, 2, 0, 0, 0
 L01D8:
-    if_flag_47             L0270, 0xBA3, 1
-    if_flag_47             L0270, 0xBA4, 0
-    if_flag_47             L0240, 0x97, 1
+    if_flag_47             L0270, 0xBA3, 1    ;= "quest 49 started: Password Quest: Craniamon!"
+    if_flag_47             L0270, 0xBA4, 0    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
+    if_flag_47             L0240, 0x97, 1    ;= "the player is the girl"
     actor_spawn_53         0x86, L48F8, 0x1A, 0x17D, 7, 1, 7, 2, 0, 0, 0
     jump_5                 L0270
 L0240:
     actor_spawn_53         0x86, L3D24, 0x1A, 0x17C, 7, 1, 7, 2, 0, 0, 0
 L0270:
-    if_flag_47             L0308, 0xBAA, 1
-    if_flag_47             L0308, 0xBAB, 0
-    if_flag_47             L02D8, 0x97, 1
+    if_flag_47             L0308, 0xBAA, 1    ;= "quest 50 started: Password Quest: Examon!"
+    if_flag_47             L0308, 0xBAB, 0    ;= "quest 50 step 2 done: Password Quest: Examon!"
+    if_flag_47             L02D8, 0x97, 1    ;= "the player is the girl"
     actor_spawn_53         0x86, L48F8, 0x1A, 0x17D, 7, 1, 7, 2, 0, 0, 0
     jump_5                 L0308
 L02D8:
     actor_spawn_53         0x86, L3D24, 0x1A, 0x17C, 7, 1, 7, 2, 0, 0, 0
 L0308:
-    if_flag_47             L03A0, 0xBB1, 1
-    if_flag_47             L03A0, 0xBB2, 0
-    if_flag_47             L0370, 0x97, 1
+    if_flag_47             L03A0, 0xBB1, 1    ;= "quest 51 started: Password Quest: Aegisdramon!"
+    if_flag_47             L03A0, 0xBB2, 0    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
+    if_flag_47             L0370, 0x97, 1    ;= "the player is the girl"
     actor_spawn_53         0x86, L48F8, 0x1A, 0x17D, 7, 1, 7, 2, 0, 0, 0
     jump_5                 L03A0
 L0370:
     actor_spawn_53         0x86, L3D24, 0x1A, 0x17C, 7, 1, 7, 2, 0, 0, 0
 L03A0:
-    if_flag_47             L03E0, 0x5E1, 1
+    if_flag_47             L03E0, 0x5E1, 1    ;= "quest 0 finished: Tanemon's Important Lost Goods"
     actor_spawn_53         0x191, L54CC, 0x12, 0x1B4, 3, 1, 7, 2, 0, 0, 0
 L03E0:
-    if_flag_47             L0420, 0x679, 1
+    if_flag_47             L0420, 0x679, 1    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     actor_spawn_53         0x190, L5784, 0x13, 0x1CB, 5, 1, 7, 2, 0, 0, 0
 L0420:
-    if_flag_47             L0460, 0x742, 1
+    if_flag_47             L0460, 0x742, 1    ;= "quest 38 finished: The big family gathering? Chicchimon's family."
     actor_spawn_53         0x192, L59B0, 0x14, 0x1D8, 7, 1, 7, 2, 0, 0, 0
 L0460:
-    if_flag_47             L04A0, 0x749, 1
+    if_flag_47             L04A0, 0x749, 1    ;= "quest 36 finished: Sending a reply! Mermaidmon's feelings!"
     actor_spawn_53         0x193, L5B50, 0x15, 0x1F5, 3, 1, 7, 2, 0, 0, 0
 L04A0:
-    if_flag_47             L04F0, 0x44F, 1
-    if_flag_47             L04F0, 0x4B9, 0
+    if_flag_47             L04F0, 0x44F, 1    ;= "story part 2"
+    if_flag_47             L04F0, 0x4B9, 0    ;= "opens an entry of the tamer menu"
     actor_spawn_53         3, L8F0C, 0x16, 0x26C, 1, 1, 7, 2, 0, 0, 0
 L04F0:
     ret_7
@@ -998,8 +998,8 @@ L28B4:
     actor_set_pose_114     0xA, 1, 7, 0
     actor_set_pose_114     0xB, 1, 3, 0
     actor_set_pose_114     0xC, 1, 3, 0
-    if_flag_47             L33E4, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L33E4, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x4B3
     map_unload_51          0
     warp_70                0x1D, 0x64, 0    ;= "Patch Prairie, map 2002"
@@ -1072,8 +1072,8 @@ L33E4:
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0xD, 3, 3, 0
     actor_set_pose_114     0xE, 3, 3, 0
-    if_flag_47             L3804, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L3804, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x4B3
     flag_clear_46          0x4B4
     map_unload_51          0
@@ -1172,39 +1172,39 @@ L3CEC:
     wait_frames_11         0x5A
     exit_0
 L3D24:
-    if_flag_47             L3D50, 0xB9C, 1
-    if_flag_47             L3D50, 0xB9D, 0
+    if_flag_47             L3D50, 0xB9C, 1    ;= "quest 48 started: Password Quest: UlforceVeedramon!"
+    if_flag_47             L3D50, 0xB9D, 0    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
     set_handler_55         L3E48
     run_handler_56
 L3D50:
-    if_flag_47             L3D6C, 0xB9D, 1
+    if_flag_47             L3D6C, 0xB9D, 1    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
     set_handler_55         L4094
     run_handler_56
 L3D6C:
-    if_flag_47             L3D98, 0xBA3, 1
-    if_flag_47             L3D98, 0xBA4, 0
+    if_flag_47             L3D98, 0xBA3, 1    ;= "quest 49 started: Password Quest: Craniamon!"
+    if_flag_47             L3D98, 0xBA4, 0    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
     set_handler_55         L40F4
     run_handler_56
 L3D98:
-    if_flag_47             L3DB4, 0xBA4, 1
+    if_flag_47             L3DB4, 0xBA4, 1    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
     set_handler_55         L4340
     run_handler_56
 L3DB4:
-    if_flag_47             L3DE0, 0xBAA, 1
-    if_flag_47             L3DE0, 0xBAB, 0
+    if_flag_47             L3DE0, 0xBAA, 1    ;= "quest 50 started: Password Quest: Examon!"
+    if_flag_47             L3DE0, 0xBAB, 0    ;= "quest 50 step 2 done: Password Quest: Examon!"
     set_handler_55         L43A0
     run_handler_56
 L3DE0:
-    if_flag_47             L3DFC, 0xBAB, 1
+    if_flag_47             L3DFC, 0xBAB, 1    ;= "quest 50 step 2 done: Password Quest: Examon!"
     set_handler_55         L45EC
     run_handler_56
 L3DFC:
-    if_flag_47             L3E28, 0xBB1, 1
-    if_flag_47             L3E28, 0xBB2, 0
+    if_flag_47             L3E28, 0xBB1, 1    ;= "quest 51 started: Password Quest: Aegisdramon!"
+    if_flag_47             L3E28, 0xBB2, 0    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
     set_handler_55         L464C
     run_handler_56
 L3E28:
-    if_flag_47             L3E44, 0xBB2, 1
+    if_flag_47             L3E44, 0xBB2, 1    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
     set_handler_55         L4898
     run_handler_56
 L3E44:
@@ -1240,13 +1240,13 @@ L3F70:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L4008, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L3FE0, 0x453, 0
+    if_flag_47             L4008, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L3FE0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L3FE0:
-    if_flag_47             L4008, 0x453, 1
+    if_flag_47             L4008, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L4008:
@@ -1258,7 +1258,7 @@ L4008:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17C, 0xB1E    ;= "That was amazing! Well done, ^P! Hm? How to restore UFVeedramon? You should look for the Blue Patch in Patch Prarie. Once you've found it, hand it over to UFVeedramon."
     textbox_close_92
-    flag_set_45            0xB9D
+    flag_set_45            0xB9D    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1304,13 +1304,13 @@ L421C:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L42B4, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L428C, 0x453, 0
+    if_flag_47             L42B4, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L428C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L428C:
-    if_flag_47             L42B4, 0x453, 1
+    if_flag_47             L42B4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L42B4:
@@ -1322,7 +1322,7 @@ L42B4:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17C, 0xB2A    ;= "Not bad... You really destroyed me. Hm? You want to know how to restore Craniamon? In that case, I suggest you go and find a Black Patch! In order to find one, you first gotta go to Login Mountain, Then you'll find a deep tunnel, in there should be the Patch! Once you find it, hand it over to Craniamon!"
     textbox_close_92
-    flag_set_45            0xBA4
+    flag_set_45            0xBA4    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1368,13 +1368,13 @@ L44C8:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L4560, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L4538, 0x453, 0
+    if_flag_47             L4560, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L4538, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L4538:
-    if_flag_47             L4560, 0x453, 1
+    if_flag_47             L4560, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L4560:
@@ -1386,7 +1386,7 @@ L4560:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17C, 0xB36    ;= "Why'd I lose...? I bet it's due to the name I gave it. What's that? You want to know how to restore Examon...? Well first I think you should go find the Red Patch at Login Mountain. Then return here and hand it over to Examon. Now where was Login Mountain, again...? Ah... I forgot!"
     textbox_close_92
-    flag_set_45            0xBAB
+    flag_set_45            0xBAB    ;= "quest 50 step 2 done: Password Quest: Examon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1432,13 +1432,13 @@ L4774:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L480C, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L47E4, 0x453, 0
+    if_flag_47             L480C, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L47E4, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L47E4:
-    if_flag_47             L480C, 0x453, 1
+    if_flag_47             L480C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L480C:
@@ -1450,7 +1450,7 @@ L480C:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17C, 0xB42    ;= "……… ...How to restore Aegisdramon? In that case you'll need a Yellow Patch. First dive into the fountain over at Packet Coast. Then find the Patch and bring it back to Aegisdramon. That's all."
     textbox_close_92
-    flag_set_45            0xBB2
+    flag_set_45            0xBB2    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1466,39 +1466,39 @@ L4898:
     set_handler_55         0
     ret_7
 L48F8:
-    if_flag_47             L4924, 0xB9C, 1
-    if_flag_47             L4924, 0xB9D, 0
+    if_flag_47             L4924, 0xB9C, 1    ;= "quest 48 started: Password Quest: UlforceVeedramon!"
+    if_flag_47             L4924, 0xB9D, 0    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
     set_handler_55         L4A1C
     run_handler_56
 L4924:
-    if_flag_47             L4940, 0xB9D, 1
+    if_flag_47             L4940, 0xB9D, 1    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
     set_handler_55         L4C68
     run_handler_56
 L4940:
-    if_flag_47             L496C, 0xBA3, 1
-    if_flag_47             L496C, 0xBA4, 0
+    if_flag_47             L496C, 0xBA3, 1    ;= "quest 49 started: Password Quest: Craniamon!"
+    if_flag_47             L496C, 0xBA4, 0    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
     set_handler_55         L4CC8
     run_handler_56
 L496C:
-    if_flag_47             L4988, 0xBA4, 1
+    if_flag_47             L4988, 0xBA4, 1    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
     set_handler_55         L4F14
     run_handler_56
 L4988:
-    if_flag_47             L49B4, 0xBAA, 1
-    if_flag_47             L49B4, 0xBAB, 0
+    if_flag_47             L49B4, 0xBAA, 1    ;= "quest 50 started: Password Quest: Examon!"
+    if_flag_47             L49B4, 0xBAB, 0    ;= "quest 50 step 2 done: Password Quest: Examon!"
     set_handler_55         L4F74
     run_handler_56
 L49B4:
-    if_flag_47             L49D0, 0xBAB, 1
+    if_flag_47             L49D0, 0xBAB, 1    ;= "quest 50 step 2 done: Password Quest: Examon!"
     set_handler_55         L51C0
     run_handler_56
 L49D0:
-    if_flag_47             L49FC, 0xBB1, 1
-    if_flag_47             L49FC, 0xBB2, 0
+    if_flag_47             L49FC, 0xBB1, 1    ;= "quest 51 started: Password Quest: Aegisdramon!"
+    if_flag_47             L49FC, 0xBB2, 0    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
     set_handler_55         L5220
     run_handler_56
 L49FC:
-    if_flag_47             L4A18, 0xBB2, 1
+    if_flag_47             L4A18, 0xBB2, 1    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
     set_handler_55         L546C
     run_handler_56
 L4A18:
@@ -1534,13 +1534,13 @@ L4B44:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L4BDC, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L4BB4, 0x453, 0
+    if_flag_47             L4BDC, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L4BB4, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L4BB4:
-    if_flag_47             L4BDC, 0x453, 1
+    if_flag_47             L4BDC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L4BDC:
@@ -1552,7 +1552,7 @@ L4BDC:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17D, 0xB21    ;= "That was amazing! You did well, ^P! Huh? You want to know how to restore UFVeedramon? You should look for the Blue Patch in Patch Prarie! Once you've found it, go hand it over to UFVeedramon."
     textbox_close_92
-    flag_set_45            0xB9D
+    flag_set_45            0xB9D    ;= "quest 48 step 2 done: Password Quest: UlforceVeedramon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1598,13 +1598,13 @@ L4DF0:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L4E88, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L4E60, 0x453, 0
+    if_flag_47             L4E88, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L4E60, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L4E60:
-    if_flag_47             L4E88, 0x453, 1
+    if_flag_47             L4E88, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L4E88:
@@ -1616,7 +1616,7 @@ L4E88:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17D, 0xB2D    ;= "You're pretty good... Alright, you got me. Hm? You want to know how to restore Craniamon? In that case, you should go and find a Black Patch! In order to find one, you first need to go to Login Mountain, Then you'll find a deep tunnel, in there should be the Patch! Once you find it, go give it to Craniamon!"
     textbox_close_92
-    flag_set_45            0xBA4
+    flag_set_45            0xBA4    ;= "quest 49 step 2 done: Password Quest: Craniamon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1662,13 +1662,13 @@ L509C:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L5134, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L510C, 0x453, 0
+    if_flag_47             L5134, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L510C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L510C:
-    if_flag_47             L5134, 0x453, 1
+    if_flag_47             L5134, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L5134:
@@ -1680,7 +1680,7 @@ L5134:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17D, 0xB39    ;= "I lost...? It must be the lame name I gave it. What's that? You want to know how to restore Examon...? Well first I think you should go find the Red Patch at Login Mountain. Then return here and hand it over to Examon. Where was Login Mountain, again...? Oops... I forgot!"
     textbox_close_92
-    flag_set_45            0xBAB
+    flag_set_45            0xBAB    ;= "quest 50 step 2 done: Password Quest: Examon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1726,13 +1726,13 @@ L5348:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L53E0, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L53B8, 0x453, 0
+    if_flag_47             L53E0, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L53B8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L53B8:
-    if_flag_47             L53E0, 0x453, 1
+    if_flag_47             L53E0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L53E0:
@@ -1744,7 +1744,7 @@ L53E0:
     textbox_open_90        0, 9, 0
     say_93                 0x1A, 0x17D, 0xB45    ;= "……… ...How to restore Aegisdramon? You'll need a Yellow Patch. First dive into the fountain over at Packet Coast. Then find the Patch and bring it back to Aegisdramon. That's all..."
     textbox_close_92
-    flag_set_45            0xBB2
+    flag_set_45            0xBB2    ;= "quest 51 step 2 done: Password Quest: Aegisdramon!"
     actor_set_pose_114     0x1A, 1, 7, 0
     control_on_57
     set_handler_55         0
@@ -1764,22 +1764,22 @@ L54CC:
     set_handler_55         L559C
     run_handler_56
 L54E8:
-    if_flag_47             L5514, 0x44F, 1
+    if_flag_47             L5514, 0x44F, 1    ;= "story part 2"
     if_flag_47             L5514, 0xB7A, 1
     set_handler_55         L5604
     run_handler_56
 L5514:
-    if_flag_47             L5540, 0x450, 1
+    if_flag_47             L5540, 0x450, 1    ;= "story part 3"
     if_flag_47             L5540, 0xB7A, 1
     set_handler_55         L5664
     run_handler_56
 L5540:
-    if_flag_47             L556C, 0x451, 1
+    if_flag_47             L556C, 0x451, 1    ;= "story part 4"
     if_flag_47             L556C, 0xB7A, 1
     set_handler_55         L56C4
     run_handler_56
 L556C:
-    if_flag_47             L5598, 0x452, 1
+    if_flag_47             L5598, 0x452, 1    ;= "story part 5"
     if_flag_47             L5598, 0xB7A, 1
     set_handler_55         L5724
     run_handler_56
@@ -1841,17 +1841,17 @@ L5784:
     set_handler_55         L5828
     run_handler_56
 L57A0:
-    if_flag_47             L57CC, 0x450, 1
+    if_flag_47             L57CC, 0x450, 1    ;= "story part 3"
     if_flag_47             L57CC, 0xB7E, 1
     set_handler_55         L5890
     run_handler_56
 L57CC:
-    if_flag_47             L57F8, 0x451, 1
+    if_flag_47             L57F8, 0x451, 1    ;= "story part 4"
     if_flag_47             L57F8, 0xB7E, 1
     set_handler_55         L58F0
     run_handler_56
 L57F8:
-    if_flag_47             L5824, 0x452, 1
+    if_flag_47             L5824, 0x452, 1    ;= "story part 5"
     if_flag_47             L5824, 0xB7E, 1
     set_handler_55         L5950
     run_handler_56
@@ -1903,12 +1903,12 @@ L59B0:
     set_handler_55         L5A28
     run_handler_56
 L59CC:
-    if_flag_47             L59F8, 0x451, 1
+    if_flag_47             L59F8, 0x451, 1    ;= "story part 4"
     if_flag_47             L59F8, 0xB83, 1
     set_handler_55         L5A90
     run_handler_56
 L59F8:
-    if_flag_47             L5A24, 0x452, 1
+    if_flag_47             L5A24, 0x452, 1    ;= "story part 5"
     if_flag_47             L5A24, 0xB83, 1
     set_handler_55         L5AF0
     run_handler_56
@@ -1950,12 +1950,12 @@ L5B50:
     set_handler_55         L5BC8
     run_handler_56
 L5B6C:
-    if_flag_47             L5B98, 0x451, 1
+    if_flag_47             L5B98, 0x451, 1    ;= "story part 4"
     if_flag_47             L5B98, 0xB84, 1
     set_handler_55         L5C30
     run_handler_56
 L5B98:
-    if_flag_47             L5BC4, 0x452, 1
+    if_flag_47             L5BC4, 0x452, 1    ;= "story part 5"
     if_flag_47             L5BC4, 0xB84, 1
     set_handler_55         L5C90
     run_handler_56
@@ -2027,8 +2027,8 @@ L5DA0:
     control_on_57
 L5DB8:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L5E58, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L5E58, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -2040,7 +2040,7 @@ L5DB8:
 L5E38:
     digireport_175         0
 L5E40:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L5E58:
@@ -2055,7 +2055,7 @@ L5E74:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L5EB8, 0x77, 1
+    if_flag_47             L5EB8, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L5EC8
 L5EB8:
     control_on_57
@@ -2078,11 +2078,11 @@ L5EC8:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L5FF0
-    if_flag_47             L5FC8, 0x453, 0
+    if_flag_47             L5FC8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L5FC8:
-    if_flag_47             L5FF0, 0x453, 1
+    if_flag_47             L5FF0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L5FF0:
@@ -2102,9 +2102,9 @@ L604C:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L65DC, 0x65, 1
+    if_flag_47             L65DC, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -2156,13 +2156,13 @@ L604C:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L6514, 0x577, 1
     if_flag_47             L6514, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L6514:
-    if_flag_47             L65B4, 0x453, 0
+    if_flag_47             L65B4, 0x453, 0    ;= "story finished"
     if_flag_47             L654C, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -2178,7 +2178,7 @@ L659C:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L65B4:
-    if_flag_47             L65DC, 0x453, 1
+    if_flag_47             L65DC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L65DC:
@@ -2279,11 +2279,11 @@ L6918:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L6A90, 0x453, 0
+    if_flag_47             L6A90, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L6A90:
-    if_flag_47             L6AB8, 0x453, 1
+    if_flag_47             L6AB8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L6AB8:
@@ -2339,11 +2339,11 @@ L6BE0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L6D58, 0x453, 0
+    if_flag_47             L6D58, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L6D58:
-    if_flag_47             L6D80, 0x453, 1
+    if_flag_47             L6D80, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L6D80:
@@ -2399,11 +2399,11 @@ L6EA8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L7020, 0x453, 0
+    if_flag_47             L7020, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L7020:
-    if_flag_47             L7048, 0x453, 1
+    if_flag_47             L7048, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L7048:
@@ -2459,11 +2459,11 @@ L7170:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L72E8, 0x453, 0
+    if_flag_47             L72E8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L72E8:
-    if_flag_47             L7310, 0x453, 1
+    if_flag_47             L7310, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L7310:
@@ -2495,11 +2495,11 @@ L73AC:
     control_on_57
 L73F8:
     if_var_21              L7458, 1, 0
-    if_flag_47             L7430, 0x453, 0
+    if_flag_47             L7430, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L7430:
-    if_flag_47             L7458, 0x453, 1
+    if_flag_47             L7458, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L7458:

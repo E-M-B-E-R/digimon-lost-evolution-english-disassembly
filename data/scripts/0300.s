@@ -217,17 +217,17 @@ L0C98:
     wait_actor_idle_78     8, 1
     actor_set_pose_114     8, 3, 3, 1
     wait_frames_11         0x3C
-    if_flag_47             L0F68, 0x7A, 1
+    if_flag_47             L0F68, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L0F68:
-    if_flag_47             L0F84, 0x7B, 1
+    if_flag_47             L0F84, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L0F84:
-    if_flag_47             L0FA0, 0x7C, 1
+    if_flag_47             L0FA0, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L0FA0:
     slot_wait_27           0
-    if_flag_47             L1024, 0x7A, 1
+    if_flag_47             L1024, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     wait_frames_11         0x1E
     actor_emote_81         8, 5, 1
     actor_wait_emote_82    8, 1
@@ -237,7 +237,7 @@ L0FA0:
     digimon_say_159        1, 8, 0x89, 0x4000    ;= "Climbing trees is the best! So much fun! My EXP went up a bit."
     textbox_clear_91       0
 L1024:
-    if_flag_47             L10A0, 0x7B, 1
+    if_flag_47             L10A0, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     wait_frames_11         0x1E
     actor_emote_81         8, 5, 1
     actor_wait_emote_82    8, 1
@@ -247,7 +247,7 @@ L1024:
     digimon_say_159        1, 8, 0x89, 0x4000    ;= "Climbing trees is the best! So much fun! My EXP went up a bit."
     textbox_clear_91       0
 L10A0:
-    if_flag_47             L11CC, 0x7C, 1
+    if_flag_47             L11CC, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     wait_frames_11         0x1E
     actor_set_pose_114     8, 3, 5, 1
     camera_look_at_74      9, 0x10, 0, 0x4CD, 1

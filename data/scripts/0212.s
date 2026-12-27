@@ -13,15 +13,15 @@ L0020:
     call_6                 L0D24
     goto_10                L0AB8
 L008C:
-    if_flag_47             L00DC, 0x6F7, 1
-    if_flag_47             L00DC, 0x6F9, 0
+    if_flag_47             L00DC, 0x6F7, 1    ;= "quest 28 started: The adorable pairs big fight?!"
+    if_flag_47             L00DC, 0x6F9, 0    ;= "quest 28 step 3 done: The adorable pairs big fight?!"
     actor_spawn_53         0x190, L0340, 0x12, 0x1EC, 3, 1, 7, 2, 0, 0, 0
 L00DC:
-    if_flag_47             L014C, 0x9DD, 0
+    if_flag_47             L014C, 0x9DD, 0    ;= "opened with: Angler Tunnel Card"
     actor_spawn_53         0x1F5, L3C24, 0x13, 0x276, 0, 3, 7, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L3C24, 0x14, 0x279, 0, 3, 7, 2, 0, 0, 0
 L014C:
-    if_flag_47             L01BC, 0x9DD, 1
+    if_flag_47             L01BC, 0x9DD, 1    ;= "opened with: Angler Tunnel Card"
     actor_spawn_53         0x1F5, L3C24, 0x13, 0x276, 1, 2, 0xC, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L3C24, 0x14, 0x279, 1, 3, 7, 2, 0, 0, 0
 L01BC:
@@ -46,12 +46,12 @@ L02B0:
     area_trigger_52        6, L0524, 3, 0
     ret_7
 L0340:
-    if_flag_47             L036C, 0x6F7, 1
-    if_flag_47             L036C, 0x6F9, 0
+    if_flag_47             L036C, 0x6F7, 1    ;= "quest 28 started: The adorable pairs big fight?!"
+    if_flag_47             L036C, 0x6F9, 0    ;= "quest 28 step 3 done: The adorable pairs big fight?!"
     set_handler_55         L038C
     run_handler_56
 L036C:
-    if_flag_47             L0388, 0x6F9, 1
+    if_flag_47             L0388, 0x6F9, 1    ;= "quest 28 step 3 done: The adorable pairs big fight?!"
     set_handler_55         L03F4
     run_handler_56
 L0388:
@@ -62,7 +62,7 @@ L038C:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x1EC, 0xA2D    ;= "Bounce bounce... What is it? Andromon is worried? Really?? Then I'll go home, once Gigimon apologizes to me. I'll wait for that apology inside. See you later!"
     textbox_close_92
-    flag_set_45            0x6F9
+    flag_set_45            0x6F9    ;= "quest 28 step 3 done: The adorable pairs big fight?!"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -102,7 +102,7 @@ L04CC:
     call_6                 L28E4
     ret_7
 L0524:
-    if_flag_47             L0540, 0x9DD, 0
+    if_flag_47             L0540, 0x9DD, 0    ;= "opened with: Angler Tunnel Card"
     set_handler_55         L0544
     run_handler_56
 L0540:
@@ -126,7 +126,7 @@ L0544:
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
     if_item_141            L081C, 0x39B, 1    ;= "Angler Tunnel Card"
-    flag_set_45            0x9DD
+    flag_set_45            0x9DD    ;= "opened with: Angler Tunnel Card"
     actor_set_frame_79     0x14, 2, -1, 0
     sound_play_43          0x6C
     actor_wait_anim_80     0x14, 0
@@ -239,8 +239,8 @@ L0AB8:
     control_on_57
 L0AD0:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0B70, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0B70, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -252,7 +252,7 @@ L0AD0:
 L0B50:
     digireport_175         0
 L0B58:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0B70:
@@ -267,7 +267,7 @@ L0B8C:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L0BD0, 0x77, 1
+    if_flag_47             L0BD0, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L0BE0
 L0BD0:
     control_on_57
@@ -290,11 +290,11 @@ L0BE0:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L0D08
-    if_flag_47             L0CE0, 0x453, 0
+    if_flag_47             L0CE0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L0CE0:
-    if_flag_47             L0D08, 0x453, 1
+    if_flag_47             L0D08, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L0D08:
@@ -314,9 +314,9 @@ L0D64:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L12F4, 0x65, 1
+    if_flag_47             L12F4, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -368,13 +368,13 @@ L0D64:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L122C, 0x577, 1
     if_flag_47             L122C, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L122C:
-    if_flag_47             L12CC, 0x453, 0
+    if_flag_47             L12CC, 0x453, 0    ;= "story finished"
     if_flag_47             L1264, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -390,7 +390,7 @@ L12B4:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L12CC:
-    if_flag_47             L12F4, 0x453, 1
+    if_flag_47             L12F4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L12F4:
@@ -491,11 +491,11 @@ L1630:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L17A8, 0x453, 0
+    if_flag_47             L17A8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L17A8:
-    if_flag_47             L17D0, 0x453, 1
+    if_flag_47             L17D0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L17D0:
@@ -551,11 +551,11 @@ L18F8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1A70, 0x453, 0
+    if_flag_47             L1A70, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1A70:
-    if_flag_47             L1A98, 0x453, 1
+    if_flag_47             L1A98, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1A98:
@@ -611,11 +611,11 @@ L1BC0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1D38, 0x453, 0
+    if_flag_47             L1D38, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1D38:
-    if_flag_47             L1D60, 0x453, 1
+    if_flag_47             L1D60, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1D60:
@@ -671,11 +671,11 @@ L1E88:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L2000, 0x453, 0
+    if_flag_47             L2000, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2000:
-    if_flag_47             L2028, 0x453, 1
+    if_flag_47             L2028, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2028:
@@ -707,11 +707,11 @@ L20C4:
     control_on_57
 L2110:
     if_var_21              L2170, 1, 0
-    if_flag_47             L2148, 0x453, 0
+    if_flag_47             L2148, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2148:
-    if_flag_47             L2170, 0x453, 1
+    if_flag_47             L2170, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2170:

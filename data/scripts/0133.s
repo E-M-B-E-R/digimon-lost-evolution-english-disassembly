@@ -12,17 +12,17 @@ L0020:
     call_6                 L48B4
     goto_10                L4648
 L0080:
-    if_flag_47             L00D0, 0x451, 1
+    if_flag_47             L00D0, 0x451, 1    ;= "story part 4"
     if_flag_47             L00D0, 0x4F2, 0
     actor_spawn_53         0x65, 0, 9, 0x191, 5, 0, 7, 2, 0, 0, 0
 L00D0:
-    if_flag_47             L0160, 0x451, 1
+    if_flag_47             L0160, 0x451, 1    ;= "story part 4"
     if_flag_47             L0160, 0x4F3, 1
     if_flag_47             L0160, 0x4F4, 0
     actor_spawn_53         0x6A, 0, 9, 0x193, 7, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x6B, 0, 0xA, 0x1EF, 3, 0, 7, 2, 0, 0, 0
 L0160:
-    if_flag_47             L0250, 0x451, 1
+    if_flag_47             L0250, 0x451, 1    ;= "story part 4"
     if_flag_47             L0250, 0x4F6, 1
     if_flag_47             L0250, 0x4F7, 0
     actor_spawn_53         0x77, 0, 9, 0x193, 0x28, 2, 7, 2, 0, 0, 0
@@ -30,7 +30,7 @@ L0160:
     actor_spawn_53         0x79, 0, 0xB, 0x253, 3, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x7C, 0, 0xC, 0x1D2, 3, 0, 7, 2, 0, 0, 0
 L0250:
-    if_flag_47             L0340, 0x451, 1
+    if_flag_47             L0340, 0x451, 1    ;= "story part 4"
     if_flag_47             L0340, 0x4F7, 1
     if_flag_47             L0340, 0x4F8, 0
     actor_spawn_53         0x77, 0, 9, 0x193, 0x28, 2, 7, 2, 0, 0, 0
@@ -38,7 +38,7 @@ L0250:
     actor_spawn_53         0x79, 0, 0xB, 0x253, 3, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x7C, 0, 0xC, 0x1D2, 3, 0, 7, 2, 0, 0, 0
 L0340:
-    if_flag_47             L03A0, 0x451, 1
+    if_flag_47             L03A0, 0x451, 1    ;= "story part 4"
     if_flag_47             L03A0, 0x4F3, 1
     if_flag_47             L03A0, 0x4FA, 0
     actor_spawn_53         0x65, L3920, 0x12, 0x191, 5, 1, 7, 2, 0, 0, 0
@@ -58,7 +58,7 @@ L0424:
     area_trigger_52        5, L048C, 1, 0
     ret_7
 L048C:
-    if_flag_47             L04B8, 0x451, 1
+    if_flag_47             L04B8, 0x451, 1    ;= "story part 4"
     if_flag_47             L04B8, 0x4F2, 0
     set_handler_55         L04BC
     run_handler_56
@@ -69,7 +69,7 @@ L04BC:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     screen_fade_86         0, 1, 0x10
     wait_fade_87           1
@@ -121,8 +121,8 @@ L04BC:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L07E4, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L07E4, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x4F2
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
@@ -185,7 +185,7 @@ L07E4:
     warp_70                0x85, 0x67, 0    ;= "East Leader Room, map 2355"
     ret_7
 L0AE4:
-    if_flag_47             L0B20, 0x451, 1
+    if_flag_47             L0B20, 0x451, 1    ;= "story part 4"
     if_flag_47             L0B20, 0x4F3, 1
     if_flag_47             L0B20, 0x4F4, 0
     set_handler_55         L0B24
@@ -197,7 +197,7 @@ L0B24:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0xA, 3, 3, 0
     screen_fade_86         0, 1, 0x10
@@ -301,8 +301,8 @@ L0B24:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L1170, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L1170, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x4F4
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
@@ -416,8 +416,8 @@ L1170:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L17B4, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L17B4, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x4F4
     flag_clear_46          0x4F5
     map_unload_51          0
@@ -484,7 +484,7 @@ L1ABC:
     wait_frames_11         0x5A
     exit_0
 L1AF4:
-    if_flag_47             L1B30, 0x451, 1
+    if_flag_47             L1B30, 0x451, 1    ;= "story part 4"
     if_flag_47             L1B30, 0x4F6, 1
     if_flag_47             L1B30, 0x4F7, 0
     set_handler_55         L1B34
@@ -496,7 +496,7 @@ L1B34:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0xC, 3, 3, 0
     screen_fade_86         0, 1, 0x10
@@ -608,7 +608,7 @@ L1B34:
     warp_70                0x85, 0x74, 0    ;= "East Leader Room, map 2355"
     ret_7
 L216C:
-    if_flag_47             L21A8, 0x451, 1
+    if_flag_47             L21A8, 0x451, 1    ;= "story part 4"
     if_flag_47             L21A8, 0x4F7, 1
     if_flag_47             L21A8, 0x4F8, 0
     set_handler_55         L21AC
@@ -620,7 +620,7 @@ L21AC:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0xC, 3, 3, 0
     screen_fade_86         0, 1, 0x10
@@ -683,8 +683,8 @@ L21AC:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L2594, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L2594, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x4F8
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
@@ -1036,12 +1036,12 @@ L38EC:
     wait_frames_11         0x5A
     exit_0
 L3920:
-    if_flag_47             L394C, 0x451, 1
+    if_flag_47             L394C, 0x451, 1    ;= "story part 4"
     if_flag_47             L394C, 0xAE5, 0
     set_handler_55         L397C
     run_handler_56
 L394C:
-    if_flag_47             L3978, 0x451, 1
+    if_flag_47             L3978, 0x451, 1    ;= "story part 4"
     if_flag_47             L3978, 0xAE5, 1
     set_handler_55         L39E4
     run_handler_56
@@ -1069,59 +1069,59 @@ L39E4:
     set_handler_55         0
     ret_7
 L3A44:
-    if_flag_47             L3A80, 0x451, 1
+    if_flag_47             L3A80, 0x451, 1    ;= "story part 4"
     if_flag_47             L3A80, 0x4FA, 1
-    if_flag_47             L3A80, 0x461, 0
+    if_flag_47             L3A80, 0x461, 0    ;= "Tamer Rank 1"
     set_handler_55         L3C60
     run_handler_56
 L3A80:
-    if_flag_47             L3ABC, 0x451, 1
-    if_flag_47             L3ABC, 0x461, 1
-    if_flag_47             L3ABC, 0x462, 0
+    if_flag_47             L3ABC, 0x451, 1    ;= "story part 4"
+    if_flag_47             L3ABC, 0x461, 1    ;= "Tamer Rank 1"
+    if_flag_47             L3ABC, 0x462, 0    ;= "Tamer Rank 2"
     set_handler_55         L3CC0
     run_handler_56
 L3ABC:
-    if_flag_47             L3AF8, 0x451, 1
-    if_flag_47             L3AF8, 0x462, 1
-    if_flag_47             L3AF8, 0x463, 0
+    if_flag_47             L3AF8, 0x451, 1    ;= "story part 4"
+    if_flag_47             L3AF8, 0x462, 1    ;= "Tamer Rank 2"
+    if_flag_47             L3AF8, 0x463, 0    ;= "Tamer Rank 3"
     set_handler_55         L3D20
     run_handler_56
 L3AF8:
-    if_flag_47             L3B34, 0x451, 1
-    if_flag_47             L3B34, 0x463, 1
-    if_flag_47             L3B34, 0x464, 0
+    if_flag_47             L3B34, 0x451, 1    ;= "story part 4"
+    if_flag_47             L3B34, 0x463, 1    ;= "Tamer Rank 3"
+    if_flag_47             L3B34, 0x464, 0    ;= "Tamer Rank 4"
     set_handler_55         L3D80
     run_handler_56
 L3B34:
-    if_flag_47             L3B70, 0x451, 1
-    if_flag_47             L3B70, 0x464, 1
+    if_flag_47             L3B70, 0x451, 1    ;= "story part 4"
+    if_flag_47             L3B70, 0x464, 1    ;= "Tamer Rank 4"
     if_flag_47             L3B70, 0xAE7, 0
     set_handler_55         L3DE0
     run_handler_56
 L3B70:
-    if_flag_47             L3B9C, 0x451, 1
+    if_flag_47             L3B9C, 0x451, 1    ;= "story part 4"
     if_flag_47             L3B9C, 0xAE7, 1
     set_handler_55         L3E48
     run_handler_56
 L3B9C:
-    if_flag_47             L3BB8, 0x452, 1
+    if_flag_47             L3BB8, 0x452, 1    ;= "story part 5"
     set_handler_55         L3EA8
     run_handler_56
 L3BB8:
-    if_flag_47             L3BF4, 0x453, 1
-    if_flag_47             L3BF4, 0x465, 0
+    if_flag_47             L3BF4, 0x453, 1    ;= "story finished"
+    if_flag_47             L3BF4, 0x465, 0    ;= "Tamer Rank 5"
     if_flag_47             L3BF4, 0xB2E, 0
     set_handler_55         L3F08
     run_handler_56
 L3BF4:
-    if_flag_47             L3C30, 0x453, 1
-    if_flag_47             L3C30, 0x465, 0
+    if_flag_47             L3C30, 0x453, 1    ;= "story finished"
+    if_flag_47             L3C30, 0x465, 0    ;= "Tamer Rank 5"
     if_flag_47             L3C30, 0xB2E, 1
     set_handler_55         L3F70
     run_handler_56
 L3C30:
-    if_flag_47             L3C5C, 0x453, 1
-    if_flag_47             L3C5C, 0x465, 1
+    if_flag_47             L3C5C, 0x453, 1    ;= "story finished"
+    if_flag_47             L3C5C, 0x465, 1    ;= "Tamer Rank 5"
     set_handler_55         L3FD0
     run_handler_56
 L3C5C:
@@ -1229,59 +1229,59 @@ L3FD0:
     set_handler_55         0
     ret_7
 L4030:
-    if_flag_47             L406C, 0x451, 1
+    if_flag_47             L406C, 0x451, 1    ;= "story part 4"
     if_flag_47             L406C, 0x4FA, 1
-    if_flag_47             L406C, 0x461, 0
+    if_flag_47             L406C, 0x461, 0    ;= "Tamer Rank 1"
     set_handler_55         L424C
     run_handler_56
 L406C:
-    if_flag_47             L40A8, 0x451, 1
-    if_flag_47             L40A8, 0x461, 1
-    if_flag_47             L40A8, 0x462, 0
+    if_flag_47             L40A8, 0x451, 1    ;= "story part 4"
+    if_flag_47             L40A8, 0x461, 1    ;= "Tamer Rank 1"
+    if_flag_47             L40A8, 0x462, 0    ;= "Tamer Rank 2"
     set_handler_55         L42AC
     run_handler_56
 L40A8:
-    if_flag_47             L40E4, 0x451, 1
-    if_flag_47             L40E4, 0x462, 1
-    if_flag_47             L40E4, 0x463, 0
+    if_flag_47             L40E4, 0x451, 1    ;= "story part 4"
+    if_flag_47             L40E4, 0x462, 1    ;= "Tamer Rank 2"
+    if_flag_47             L40E4, 0x463, 0    ;= "Tamer Rank 3"
     set_handler_55         L430C
     run_handler_56
 L40E4:
-    if_flag_47             L4120, 0x451, 1
-    if_flag_47             L4120, 0x463, 1
-    if_flag_47             L4120, 0x464, 0
+    if_flag_47             L4120, 0x451, 1    ;= "story part 4"
+    if_flag_47             L4120, 0x463, 1    ;= "Tamer Rank 3"
+    if_flag_47             L4120, 0x464, 0    ;= "Tamer Rank 4"
     set_handler_55         L436C
     run_handler_56
 L4120:
-    if_flag_47             L415C, 0x451, 1
-    if_flag_47             L415C, 0x464, 1
+    if_flag_47             L415C, 0x451, 1    ;= "story part 4"
+    if_flag_47             L415C, 0x464, 1    ;= "Tamer Rank 4"
     if_flag_47             L415C, 0xAE9, 0
     set_handler_55         L43CC
     run_handler_56
 L415C:
-    if_flag_47             L4188, 0x451, 1
+    if_flag_47             L4188, 0x451, 1    ;= "story part 4"
     if_flag_47             L4188, 0xAE9, 1
     set_handler_55         L4434
     run_handler_56
 L4188:
-    if_flag_47             L41A4, 0x452, 1
+    if_flag_47             L41A4, 0x452, 1    ;= "story part 5"
     set_handler_55         L4494
     run_handler_56
 L41A4:
-    if_flag_47             L41E0, 0x453, 1
-    if_flag_47             L41E0, 0x465, 0
+    if_flag_47             L41E0, 0x453, 1    ;= "story finished"
+    if_flag_47             L41E0, 0x465, 0    ;= "Tamer Rank 5"
     if_flag_47             L41E0, 0xB2F, 0
     set_handler_55         L44F4
     run_handler_56
 L41E0:
-    if_flag_47             L421C, 0x453, 1
-    if_flag_47             L421C, 0x465, 0
+    if_flag_47             L421C, 0x453, 1    ;= "story finished"
+    if_flag_47             L421C, 0x465, 0    ;= "Tamer Rank 5"
     if_flag_47             L421C, 0xB2F, 1
     set_handler_55         L455C
     run_handler_56
 L421C:
-    if_flag_47             L4248, 0x453, 1
-    if_flag_47             L4248, 0x465, 1
+    if_flag_47             L4248, 0x453, 1    ;= "story finished"
+    if_flag_47             L4248, 0x465, 1    ;= "Tamer Rank 5"
     set_handler_55         L45BC
     run_handler_56
 L4248:
@@ -1402,8 +1402,8 @@ L4648:
     control_on_57
 L4660:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L4700, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L4700, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -1415,7 +1415,7 @@ L4660:
 L46E0:
     digireport_175         0
 L46E8:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L4700:
@@ -1430,7 +1430,7 @@ L471C:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L4760, 0x77, 1
+    if_flag_47             L4760, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L4770
 L4760:
     control_on_57
@@ -1453,11 +1453,11 @@ L4770:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L4898
-    if_flag_47             L4870, 0x453, 0
+    if_flag_47             L4870, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L4870:
-    if_flag_47             L4898, 0x453, 1
+    if_flag_47             L4898, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L4898:
@@ -1477,9 +1477,9 @@ L48F4:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L4E84, 0x65, 1
+    if_flag_47             L4E84, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -1531,13 +1531,13 @@ L48F4:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L4DBC, 0x577, 1
     if_flag_47             L4DBC, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L4DBC:
-    if_flag_47             L4E5C, 0x453, 0
+    if_flag_47             L4E5C, 0x453, 0    ;= "story finished"
     if_flag_47             L4DF4, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -1553,7 +1553,7 @@ L4E44:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L4E5C:
-    if_flag_47             L4E84, 0x453, 1
+    if_flag_47             L4E84, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L4E84:
@@ -1654,11 +1654,11 @@ L51C0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L5338, 0x453, 0
+    if_flag_47             L5338, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5338:
-    if_flag_47             L5360, 0x453, 1
+    if_flag_47             L5360, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5360:
@@ -1714,11 +1714,11 @@ L5488:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L5600, 0x453, 0
+    if_flag_47             L5600, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5600:
-    if_flag_47             L5628, 0x453, 1
+    if_flag_47             L5628, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5628:
@@ -1774,11 +1774,11 @@ L5750:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L58C8, 0x453, 0
+    if_flag_47             L58C8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L58C8:
-    if_flag_47             L58F0, 0x453, 1
+    if_flag_47             L58F0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L58F0:
@@ -1834,11 +1834,11 @@ L5A18:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L5B90, 0x453, 0
+    if_flag_47             L5B90, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5B90:
-    if_flag_47             L5BB8, 0x453, 1
+    if_flag_47             L5BB8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5BB8:
@@ -1870,11 +1870,11 @@ L5C54:
     control_on_57
 L5CA0:
     if_var_21              L5D00, 1, 0
-    if_flag_47             L5CD8, 0x453, 0
+    if_flag_47             L5CD8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L5CD8:
-    if_flag_47             L5D00, 0x453, 1
+    if_flag_47             L5D00, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L5D00:

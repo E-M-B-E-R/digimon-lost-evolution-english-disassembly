@@ -182,13 +182,13 @@ L0C98:
     nop_162                0xD3C
     field_screen_actors_161 0
     field_screen_panel_160 0
-    if_flag_47             L0CCC, 0x7A, 1
+    if_flag_47             L0CCC, 0x7A, 1    ;= "Farm Goods result: low (inferred)"
     spawn_slot_22          0, L0020
 L0CCC:
-    if_flag_47             L0CE8, 0x7B, 1
+    if_flag_47             L0CE8, 0x7B, 1    ;= "Farm Goods result: middle (inferred)"
     spawn_slot_22          0, L0448
 L0CE8:
-    if_flag_47             L0D04, 0x7C, 1
+    if_flag_47             L0D04, 0x7C, 1    ;= "Farm Goods result: high (inferred)"
     spawn_slot_22          0, L0870
 L0D04:
     slot_wait_27           0

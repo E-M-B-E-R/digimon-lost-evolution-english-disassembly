@@ -2071,7 +2071,7 @@ Sub_020F96AC::
 SaveUpdateInfo::
 ; General logic (not yet identified)
 ; arm at 0x020F96D0, 0x58 bytes
-; calls: PlayTimeGet, Sub_020ADDBC, SaveSub_020F9694
+; calls: PlayTimeGet, SaveGetMap, SaveSub_020F9694
 ; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020F96D0 08402de9
@@ -2083,7 +2083,7 @@ SaveUpdateInfo::
 	add      r1, sp, #4               ; 020F96E8 04108de2
 	add      r2, sp, #8               ; 020F96EC 08208de2
 	bl       PlayTimeGet              ; 020F96F0 f7cefeeb
-	bl       Sub_020ADDBC             ; 020F96F4 b0d1feeb
+	bl       SaveGetMap               ; 020F96F4 b0d1feeb
 	mov      r3, r0                   ; 020F96F8 0030a0e1
 	ldr      r0, [sp]                 ; 020F96FC 00009de5
 	ldr      r1, [sp, #4]             ; 020F9700 04109de5

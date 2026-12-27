@@ -306,14 +306,15 @@ def _entries(ex):
 def export(ex, out):
     import script_comments
     os.makedirs(out, exist_ok=True)
-    names, n = script_comments.Names(ex), 0
-    for idx, raw in _entries(ex):
-        text = script_comments.annotate(disassemble(raw), names)
+    names, scripts = script_comments.Names(ex), dict(_entries(ex))
+    texts = {idx: disassemble(raw) for idx, raw in scripts.items()}
+    names.flags(texts)
+    for idx, raw in scripts.items():
+        text = script_comments.annotate(texts[idx], names)
         if assemble(text) != raw:
             sys.exit("script %d does not round-trip" % idx)
         open(os.path.join(out, "%04d.s" % idx), "w", encoding="utf-8").write(text)
-        n += 1
-    print("wrote %d scripts to %s" % (n, out))
+    print("wrote %d scripts to %s" % (len(scripts), out))
 
 
 def convert(path):

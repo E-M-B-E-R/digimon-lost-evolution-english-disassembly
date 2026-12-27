@@ -24,17 +24,17 @@ L01F4:
     exit_0
 L0200:
     control_off_58
-    if_flag_47             L0248, 0x97, 1
+    if_flag_47             L0248, 0x97, 1    ;= "the player is the girl"
     textbox_open_90        0, 2, 0
     say_93                 0xC, 0x17D, 0x322    ;= "This is where we live. It's called Tamer Town."
     textbox_close_92
-    flag_clear_46          0x97
+    flag_clear_46          0x97    ;= "the player is the girl"
     jump_5                 L0274
 L0248:
     textbox_open_90        0, 9, 0
     say_93                 0xC, 0x17C, 0x323    ;= "This is Tamer Town, it's where we live."
     textbox_close_92
-    flag_set_45            0x97
+    flag_set_45            0x97    ;= "the player is the girl"
 L0274:
     control_on_57
     set_handler_55         0
@@ -56,39 +56,39 @@ L0290:
     give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     party_add_145
     digimon_set_level_157  0x64
-    flag_set_45            0xC8
+    flag_set_45            0xC8    ;= "next Digimon gets growth type 0"
     scan_rate_set_142      0x107, 0x64    ;= "WarGreymon"
     give_digimon_143       0x107, 0x3C    ;= "WarGreymon"
     farm_add_digimon_156
-    flag_set_45            0xC9
+    flag_set_45            0xC9    ;= "next Digimon gets growth type 1"
     scan_rate_set_142      0x13A, 0x64    ;= "Lilithmon"
     give_digimon_143       0x13A, 0x3C    ;= "Lilithmon"
     farm_add_digimon_156
-    flag_set_45            0xCC
+    flag_set_45            0xCC    ;= "next Digimon gets growth type 4"
     scan_rate_set_142      0x11F, 0x64    ;= "Anubismon"
     give_digimon_143       0x11F, 0x3C    ;= "Anubismon"
     farm_add_digimon_156
-    flag_set_45            0xC9
+    flag_set_45            0xC9    ;= "next Digimon gets growth type 1"
     scan_rate_set_142      0x108, 0x64    ;= "MetalGarurumon"
     give_digimon_143       0x108, 0x3C    ;= "MetalGarurumon"
     farm_add_digimon_156
-    flag_set_45            0xCD
+    flag_set_45            0xCD    ;= "next Digimon gets growth type 5"
     scan_rate_set_142      0x127, 0x64    ;= "Ebemon"
     give_digimon_143       0x127, 0x3C    ;= "Ebemon"
     farm_add_digimon_156
-    flag_set_45            0xCC
+    flag_set_45            0xCC    ;= "next Digimon gets growth type 4"
     scan_rate_set_142      0x147, 0x64    ;= "AIrismon"
     give_digimon_143       0x147, 0x3C    ;= "AIrismon"
     farm_add_digimon_156
-    flag_set_45            0xCA
+    flag_set_45            0xCA    ;= "next Digimon gets growth type 2"
     scan_rate_set_142      0x137, 0x64    ;= "JumboGamemon"
     give_digimon_143       0x137, 0x3C    ;= "JumboGamemon"
     farm_add_digimon_156
-    flag_set_45            0xCB
+    flag_set_45            0xCB    ;= "next Digimon gets growth type 3"
     scan_rate_set_142      0x154, 0x64    ;= "TGVespamon"
     give_digimon_143       0x154, 0x3C    ;= "TGVespamon"
     farm_add_digimon_156
-    flag_set_45            0xCA
+    flag_set_45            0xCA    ;= "next Digimon gets growth type 2"
     scan_rate_set_142      0x169, 0x64    ;= "Rosemon BM"
     give_digimon_143       0x169, 0x3C    ;= "Rosemon BM"
     farm_add_digimon_156
@@ -98,7 +98,7 @@ L0290:
     give_item_121          0xF9, 1    ;= "Circus Tent"
     give_item_121          0x105, 1    ;= "Large Waterfall"
     give_item_121          0xFD, 1    ;= "Mysterious Jar"
-    flag_set_45            0x452
+    flag_set_45            0x452    ;= "story part 5"
     flag_set_45            0x488
     flag_set_45            0x489
     flag_set_45            0x48A
@@ -106,7 +106,7 @@ L0290:
     flag_set_45            0x48C
     flag_set_45            0x48D
     flag_set_45            0x48E
-    flag_set_45            0x48F
+    flag_set_45            0x48F    ;= "got: Digivice"
     flag_set_45            0x490
     flag_set_45            0x491
     flag_set_45            0x492
@@ -117,15 +117,15 @@ L0290:
     flag_set_45            0x496
     flag_set_45            0x4B0
     flag_set_45            0x4B1
-    flag_set_45            0x4B2
+    flag_set_45            0x4B2    ;= "got: Crash Site Address"
     flag_set_45            0x4B3
     flag_set_45            0x4B4
     flag_set_45            0x4B5
     flag_set_45            0x4B6
     flag_set_45            0x4B7
     flag_set_45            0x4B8
-    flag_set_45            0x4B9
-    flag_set_45            0x4BA
+    flag_set_45            0x4B9    ;= "opens an entry of the tamer menu"
+    flag_set_45            0x4BA    ;= "later wild Digimon in the first areas"
     flag_set_45            0x4BB
     flag_set_45            0x4BC
     flag_set_45            0x4BD
@@ -140,7 +140,7 @@ L0290:
     flag_set_45            0x4C5
     flag_set_45            0x4C6
     flag_set_45            0x4C7
-    flag_set_45            0x4C8
+    flag_set_45            0x4C8    ;= "quest counter visited"
     flag_set_45            0x4C9
     flag_set_45            0x4CA
     flag_set_45            0x4D2
@@ -217,31 +217,31 @@ L0290:
     flag_set_45            0x51E
     flag_set_45            0x51F
     flag_set_45            0x520
-    flag_set_45            0x521
+    flag_set_45            0x521    ;= "got: Graphics Board Central Address"
     flag_set_45            0x522
     flag_set_45            0x523
     flag_set_45            0x459
-    flag_set_45            0x461
-    flag_set_45            0x462
-    flag_set_45            0x463
-    flag_set_45            0x464
+    flag_set_45            0x461    ;= "Tamer Rank 1"
+    flag_set_45            0x462    ;= "Tamer Rank 2"
+    flag_set_45            0x463    ;= "Tamer Rank 3"
+    flag_set_45            0x464    ;= "Tamer Rank 4"
     flag_set_45            0x524
     flag_set_45            0x525
     flag_set_45            0x526
     flag_set_45            0x529
     flag_set_45            0x52A
-    flag_set_45            0x5E1
-    flag_set_45            0x5EC
-    flag_set_45            0x5F6
-    flag_set_45            0x600
-    flag_set_45            0x663
-    flag_set_45            0x66D
-    flag_set_45            0x679
-    flag_set_45            0x684
-    flag_set_45            0x6E7
-    flag_set_45            0x6F1
-    flag_set_45            0x6FB
-    flag_set_45            0x707
+    flag_set_45            0x5E1    ;= "quest 0 finished: Tanemon's Important Lost Goods"
+    flag_set_45            0x5EC    ;= "quest 2 finished: A Digging Digimon and Agumon's Lunchbox."
+    flag_set_45            0x5F6    ;= "quest 1 finished: Gomamon's Test of Strength."
+    flag_set_45            0x600    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
+    flag_set_45            0x663    ;= "quest 13 finished: Defeat the one blocking Login Mountain!"
+    flag_set_45            0x66D    ;= "quest 14 finished: Rival or friend?"
+    flag_set_45            0x679    ;= "quest 15 finished: Desert Apple Discovery Operation?"
+    flag_set_45            0x684    ;= "quest 16 finished: Set your sights at the Certificate of Courage!"
+    flag_set_45            0x6E7    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
+    flag_set_45            0x6F1    ;= "quest 27 finished: Secret Training! Take back the scroll!"
+    flag_set_45            0x6FB    ;= "quest 28 finished: The adorable pairs big fight?!"
+    flag_set_45            0x707    ;= "quest 29 finished: What's the important matter? The three's letter."
     give_item_121          0xE2, 1    ;= "Scales"
     give_item_121          0, 2    ;= "Bandage"
     give_item_121          1, 2    ;= "Bandage α"
@@ -267,33 +267,33 @@ L0290:
     give_item_121          0x35F, 1    ;= "Digivice"
     give_item_121          0x360, 1    ;= "Crash Site Address"
     give_item_121          0x37C, 1    ;= "Login Mountain Key"
-    flag_set_45            0x7D6
-    flag_set_45            0x9BC
+    flag_set_45            0x7D6    ;= "got: Login Mountain Key"
+    flag_set_45            0x9BC    ;= "opened with: Login Mountain Key"
     give_item_121          0x37F, 1    ;= "Palette Amazon Key"
-    flag_set_45            0x7E8
-    flag_set_45            0x9C1
+    flag_set_45            0x7E8    ;= "got: Palette Amazon Key"
+    flag_set_45            0x9C1    ;= "opened with: Palette Amazon Key"
     give_item_121          0x361, 1    ;= "Black Box"
     give_item_121          0x3A2, 1    ;= "Chip Forest Address"
     give_item_121          0x3A3, 1    ;= "Label Forest Address"
     give_item_121          0x396, 1    ;= "Login Mountain Card"
-    flag_set_45            0x9D8
+    flag_set_45            0x9D8    ;= "opened with: Login Mountain Card"
     give_item_121          0x225, 1    ;= "Leomon"
     give_item_121          0x22A, 1    ;= "ExVeemon"
     give_item_121          0x397, 1    ;= "Register Jungle Card"
-    flag_set_45            0x7EF
-    flag_set_45            0x9D9
+    flag_set_45            0x7EF    ;= "got: Register Jungle Card"
+    flag_set_45            0x9D9    ;= "opened with: Register Jungle Card"
     give_item_121          0x380, 1    ;= "Tamer Town Key"
     flag_set_45            0x9BB
     give_item_121          0x3A4, 1    ;= "Task Canyon North Address"
     give_item_121          0x398, 1    ;= "Limit Valley Card"
-    flag_set_45            0x7F2
-    flag_set_45            0x9DA
+    flag_set_45            0x7F2    ;= "got: Limit Valley Card"
+    flag_set_45            0x9DA    ;= "opened with: Limit Valley Card"
     give_item_121          0x382, 1    ;= "Limit Valley Key"
-    flag_set_45            0x7F4
-    flag_set_45            0x9C3
+    flag_set_45            0x7F4    ;= "got: Limit Valley Key"
+    flag_set_45            0x9C3    ;= "opened with: Limit Valley Key"
     give_item_121          0x39A, 1    ;= "Thriller Ruins Card"
-    flag_set_45            0x80C
-    flag_set_45            0x9DC
+    flag_set_45            0x80C    ;= "got: Gate Disk"
+    flag_set_45            0x9DC    ;= "opened with: Thriller Ruins Card"
     give_item_121          0x362, 1    ;= "Ebe-Soda"
     give_item_121          0x363, 1    ;= "Ginseng"
     give_item_121          0x39E, 1    ;= "East City Address"
@@ -302,8 +302,8 @@ L0290:
     give_item_121          0x3A5, 1    ;= "Graphics Board Central Address"
     give_item_121          0x3A6, 1    ;= "Risk Factory Address"
     give_item_121          0x39C, 1    ;= "Risk Factory Card"
-    flag_set_45            0x831
-    flag_set_45            0x9DE
+    flag_set_45            0x831    ;= "got: Risk Factory Card"
+    flag_set_45            0x9DE    ;= "opened with: Risk Factory Card"
     give_item_121          0x364, 1    ;= "ＤigiBase Address"
     give_item_121          0x121, 0x64    ;= "Greymon"
     give_item_121          0x122, 0x14    ;= "Devimon"
@@ -366,22 +366,22 @@ L0D7C:
 L0D88:
     control_off_58
     if_var_21              L0DA4, 1, 0
-    flag_set_45            0xC8
+    flag_set_45            0xC8    ;= "next Digimon gets growth type 0"
 L0DA4:
     if_var_21              L0DBC, 1, 1
-    flag_set_45            0xC9
+    flag_set_45            0xC9    ;= "next Digimon gets growth type 1"
 L0DBC:
     if_var_21              L0DD4, 1, 2
-    flag_set_45            0xCA
+    flag_set_45            0xCA    ;= "next Digimon gets growth type 2"
 L0DD4:
     if_var_21              L0DEC, 1, 3
-    flag_set_45            0xCB
+    flag_set_45            0xCB    ;= "next Digimon gets growth type 3"
 L0DEC:
     if_var_21              L0E04, 1, 4
-    flag_set_45            0xCC
+    flag_set_45            0xCC    ;= "next Digimon gets growth type 4"
 L0E04:
     if_var_21              L0E1C, 1, 5
-    flag_set_45            0xCD
+    flag_set_45            0xCD    ;= "next Digimon gets growth type 5"
 L0E1C:
     if_var_21              L0E44, 3, 0
     scan_rate_set_142      0x36, 0x64    ;= "Chicchimon"
@@ -2447,39 +2447,39 @@ L5BA0:
     give_digimon_143       0x52, 0x3C    ;= "Gabumon"
     party_add_145
     digimon_set_level_157  0x64
-    flag_set_45            0xC8
+    flag_set_45            0xC8    ;= "next Digimon gets growth type 0"
     scan_rate_set_142      0x107, 0x64    ;= "WarGreymon"
     give_digimon_143       0x107, 0x3C    ;= "WarGreymon"
     farm_add_digimon_156
-    flag_set_45            0xC9
+    flag_set_45            0xC9    ;= "next Digimon gets growth type 1"
     scan_rate_set_142      0x13A, 0x64    ;= "Lilithmon"
     give_digimon_143       0x13A, 0x3C    ;= "Lilithmon"
     farm_add_digimon_156
-    flag_set_45            0xCC
+    flag_set_45            0xCC    ;= "next Digimon gets growth type 4"
     scan_rate_set_142      0x11F, 0x64    ;= "Anubismon"
     give_digimon_143       0x11F, 0x3C    ;= "Anubismon"
     farm_add_digimon_156
-    flag_set_45            0xC9
+    flag_set_45            0xC9    ;= "next Digimon gets growth type 1"
     scan_rate_set_142      0x108, 0x64    ;= "MetalGarurumon"
     give_digimon_143       0x108, 0x3C    ;= "MetalGarurumon"
     farm_add_digimon_156
-    flag_set_45            0xCD
+    flag_set_45            0xCD    ;= "next Digimon gets growth type 5"
     scan_rate_set_142      0x127, 0x64    ;= "Ebemon"
     give_digimon_143       0x127, 0x3C    ;= "Ebemon"
     farm_add_digimon_156
-    flag_set_45            0xCC
+    flag_set_45            0xCC    ;= "next Digimon gets growth type 4"
     scan_rate_set_142      0x147, 0x64    ;= "AIrismon"
     give_digimon_143       0x147, 0x3C    ;= "AIrismon"
     farm_add_digimon_156
-    flag_set_45            0xCA
+    flag_set_45            0xCA    ;= "next Digimon gets growth type 2"
     scan_rate_set_142      0x137, 0x64    ;= "JumboGamemon"
     give_digimon_143       0x137, 0x3C    ;= "JumboGamemon"
     farm_add_digimon_156
-    flag_set_45            0xCB
+    flag_set_45            0xCB    ;= "next Digimon gets growth type 3"
     scan_rate_set_142      0x154, 0x64    ;= "TGVespamon"
     give_digimon_143       0x154, 0x3C    ;= "TGVespamon"
     farm_add_digimon_156
-    flag_set_45            0xCA
+    flag_set_45            0xCA    ;= "next Digimon gets growth type 2"
     scan_rate_set_142      0x169, 0x64    ;= "Rosemon BM"
     give_digimon_143       0x169, 0x3C    ;= "Rosemon BM"
     farm_add_digimon_156
@@ -2489,7 +2489,7 @@ L5BA0:
     give_item_121          0xF9, 1    ;= "Circus Tent"
     give_item_121          0x105, 1    ;= "Large Waterfall"
     give_item_121          0xFD, 1    ;= "Mysterious Jar"
-    flag_set_45            0x452
+    flag_set_45            0x452    ;= "story part 5"
     flag_set_45            0x488
     flag_set_45            0x489
     flag_set_45            0x48A
@@ -2497,7 +2497,7 @@ L5BA0:
     flag_set_45            0x48C
     flag_set_45            0x48D
     flag_set_45            0x48E
-    flag_set_45            0x48F
+    flag_set_45            0x48F    ;= "got: Digivice"
     flag_set_45            0x490
     flag_set_45            0x491
     flag_set_45            0x492
@@ -2508,15 +2508,15 @@ L5BA0:
     flag_set_45            0x496
     flag_set_45            0x4B0
     flag_set_45            0x4B1
-    flag_set_45            0x4B2
+    flag_set_45            0x4B2    ;= "got: Crash Site Address"
     flag_set_45            0x4B3
     flag_set_45            0x4B4
     flag_set_45            0x4B5
     flag_set_45            0x4B6
     flag_set_45            0x4B7
     flag_set_45            0x4B8
-    flag_set_45            0x4B9
-    flag_set_45            0x4BA
+    flag_set_45            0x4B9    ;= "opens an entry of the tamer menu"
+    flag_set_45            0x4BA    ;= "later wild Digimon in the first areas"
     flag_set_45            0x4BB
     flag_set_45            0x4BC
     flag_set_45            0x4BD
@@ -2531,7 +2531,7 @@ L5BA0:
     flag_set_45            0x4C5
     flag_set_45            0x4C6
     flag_set_45            0x4C7
-    flag_set_45            0x4C8
+    flag_set_45            0x4C8    ;= "quest counter visited"
     flag_set_45            0x4C9
     flag_set_45            0x4CA
     flag_set_45            0x4D2
@@ -2608,14 +2608,14 @@ L5BA0:
     flag_set_45            0x51E
     flag_set_45            0x51F
     flag_set_45            0x520
-    flag_set_45            0x521
+    flag_set_45            0x521    ;= "got: Graphics Board Central Address"
     flag_set_45            0x522
     flag_set_45            0x523
     flag_set_45            0x459
-    flag_set_45            0x461
-    flag_set_45            0x462
-    flag_set_45            0x463
-    flag_set_45            0x464
+    flag_set_45            0x461    ;= "Tamer Rank 1"
+    flag_set_45            0x462    ;= "Tamer Rank 2"
+    flag_set_45            0x463    ;= "Tamer Rank 3"
+    flag_set_45            0x464    ;= "Tamer Rank 4"
     flag_set_45            0x524
     flag_set_45            0x525
     flag_set_45            0x526
@@ -2631,18 +2631,18 @@ L5BA0:
     flag_set_45            0x91F
     flag_set_45            0x920
     flag_set_45            0x539
-    flag_set_45            0x5E1
-    flag_set_45            0x5EC
-    flag_set_45            0x5F6
-    flag_set_45            0x600
-    flag_set_45            0x663
-    flag_set_45            0x66D
-    flag_set_45            0x679
-    flag_set_45            0x684
-    flag_set_45            0x6E7
-    flag_set_45            0x6F1
-    flag_set_45            0x6FB
-    flag_set_45            0x707
+    flag_set_45            0x5E1    ;= "quest 0 finished: Tanemon's Important Lost Goods"
+    flag_set_45            0x5EC    ;= "quest 2 finished: A Digging Digimon and Agumon's Lunchbox."
+    flag_set_45            0x5F6    ;= "quest 1 finished: Gomamon's Test of Strength."
+    flag_set_45            0x600    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
+    flag_set_45            0x663    ;= "quest 13 finished: Defeat the one blocking Login Mountain!"
+    flag_set_45            0x66D    ;= "quest 14 finished: Rival or friend?"
+    flag_set_45            0x679    ;= "quest 15 finished: Desert Apple Discovery Operation?"
+    flag_set_45            0x684    ;= "quest 16 finished: Set your sights at the Certificate of Courage!"
+    flag_set_45            0x6E7    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
+    flag_set_45            0x6F1    ;= "quest 27 finished: Secret Training! Take back the scroll!"
+    flag_set_45            0x6FB    ;= "quest 28 finished: The adorable pairs big fight?!"
+    flag_set_45            0x707    ;= "quest 29 finished: What's the important matter? The three's letter."
     give_item_121          0xE2, 1    ;= "Scales"
     give_item_121          0, 2    ;= "Bandage"
     give_item_121          1, 2    ;= "Bandage α"
@@ -2668,33 +2668,33 @@ L5BA0:
     give_item_121          0x35F, 1    ;= "Digivice"
     give_item_121          0x360, 1    ;= "Crash Site Address"
     give_item_121          0x37C, 1    ;= "Login Mountain Key"
-    flag_set_45            0x7D6
-    flag_set_45            0x9BC
+    flag_set_45            0x7D6    ;= "got: Login Mountain Key"
+    flag_set_45            0x9BC    ;= "opened with: Login Mountain Key"
     give_item_121          0x37F, 1    ;= "Palette Amazon Key"
-    flag_set_45            0x7E8
-    flag_set_45            0x9C1
+    flag_set_45            0x7E8    ;= "got: Palette Amazon Key"
+    flag_set_45            0x9C1    ;= "opened with: Palette Amazon Key"
     give_item_121          0x361, 1    ;= "Black Box"
     give_item_121          0x3A2, 1    ;= "Chip Forest Address"
     give_item_121          0x3A3, 1    ;= "Label Forest Address"
     give_item_121          0x396, 1    ;= "Login Mountain Card"
-    flag_set_45            0x9D8
+    flag_set_45            0x9D8    ;= "opened with: Login Mountain Card"
     give_item_121          0x225, 1    ;= "Leomon"
     give_item_121          0x22A, 1    ;= "ExVeemon"
     give_item_121          0x397, 1    ;= "Register Jungle Card"
-    flag_set_45            0x7EF
-    flag_set_45            0x9D9
+    flag_set_45            0x7EF    ;= "got: Register Jungle Card"
+    flag_set_45            0x9D9    ;= "opened with: Register Jungle Card"
     give_item_121          0x380, 1    ;= "Tamer Town Key"
     flag_set_45            0x9BB
     give_item_121          0x3A4, 1    ;= "Task Canyon North Address"
     give_item_121          0x398, 1    ;= "Limit Valley Card"
-    flag_set_45            0x7F2
-    flag_set_45            0x9DA
+    flag_set_45            0x7F2    ;= "got: Limit Valley Card"
+    flag_set_45            0x9DA    ;= "opened with: Limit Valley Card"
     give_item_121          0x382, 1    ;= "Limit Valley Key"
-    flag_set_45            0x7F4
-    flag_set_45            0x9C3
+    flag_set_45            0x7F4    ;= "got: Limit Valley Key"
+    flag_set_45            0x9C3    ;= "opened with: Limit Valley Key"
     give_item_121          0x39A, 1    ;= "Thriller Ruins Card"
-    flag_set_45            0x80C
-    flag_set_45            0x9DC
+    flag_set_45            0x80C    ;= "got: Gate Disk"
+    flag_set_45            0x9DC    ;= "opened with: Thriller Ruins Card"
     give_item_121          0x362, 1    ;= "Ebe-Soda"
     give_item_121          0x363, 1    ;= "Ginseng"
     give_item_121          0x39E, 1    ;= "East City Address"
@@ -2703,8 +2703,8 @@ L5BA0:
     give_item_121          0x3A5, 1    ;= "Graphics Board Central Address"
     give_item_121          0x3A6, 1    ;= "Risk Factory Address"
     give_item_121          0x39C, 1    ;= "Risk Factory Card"
-    flag_set_45            0x831
-    flag_set_45            0x9DE
+    flag_set_45            0x831    ;= "got: Risk Factory Card"
+    flag_set_45            0x9DE    ;= "opened with: Risk Factory Card"
     give_item_121          0x364, 1    ;= "ＤigiBase Address"
     give_item_121          0x121, 0x64    ;= "Greymon"
     give_item_121          0x122, 0x14    ;= "Devimon"
@@ -2763,8 +2763,8 @@ L66B0:
     control_on_57
 L66C8:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L6768, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L6768, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -2776,7 +2776,7 @@ L66C8:
 L6748:
     digireport_175         0
 L6750:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L6768:
@@ -2791,7 +2791,7 @@ L6784:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L67C8, 0x77, 1
+    if_flag_47             L67C8, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L67D8
 L67C8:
     control_on_57
@@ -2814,11 +2814,11 @@ L67D8:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L6900
-    if_flag_47             L68D8, 0x453, 0
+    if_flag_47             L68D8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L68D8:
-    if_flag_47             L6900, 0x453, 1
+    if_flag_47             L6900, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L6900:
@@ -2838,9 +2838,9 @@ L695C:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L6EEC, 0x65, 1
+    if_flag_47             L6EEC, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -2892,13 +2892,13 @@ L695C:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L6E24, 0x577, 1
     if_flag_47             L6E24, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L6E24:
-    if_flag_47             L6EC4, 0x453, 0
+    if_flag_47             L6EC4, 0x453, 0    ;= "story finished"
     if_flag_47             L6E5C, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -2914,7 +2914,7 @@ L6EAC:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L6EC4:
-    if_flag_47             L6EEC, 0x453, 1
+    if_flag_47             L6EEC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L6EEC:
@@ -3015,11 +3015,11 @@ L7228:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L73A0, 0x453, 0
+    if_flag_47             L73A0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L73A0:
-    if_flag_47             L73C8, 0x453, 1
+    if_flag_47             L73C8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L73C8:
@@ -3075,11 +3075,11 @@ L74F0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L7668, 0x453, 0
+    if_flag_47             L7668, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L7668:
-    if_flag_47             L7690, 0x453, 1
+    if_flag_47             L7690, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L7690:
@@ -3135,11 +3135,11 @@ L77B8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L7930, 0x453, 0
+    if_flag_47             L7930, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L7930:
-    if_flag_47             L7958, 0x453, 1
+    if_flag_47             L7958, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L7958:
@@ -3195,11 +3195,11 @@ L7A80:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L7BF8, 0x453, 0
+    if_flag_47             L7BF8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L7BF8:
-    if_flag_47             L7C20, 0x453, 1
+    if_flag_47             L7C20, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L7C20:
@@ -3231,11 +3231,11 @@ L7CBC:
     control_on_57
 L7D08:
     if_var_21              L7D68, 1, 0
-    if_flag_47             L7D40, 0x453, 0
+    if_flag_47             L7D40, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L7D40:
-    if_flag_47             L7D68, 0x453, 1
+    if_flag_47             L7D68, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L7D68:

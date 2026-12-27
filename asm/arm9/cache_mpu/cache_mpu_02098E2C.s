@@ -5061,7 +5061,7 @@ ScriptLoad::
 ; References strings: "/SCRIPT_DATA_ROM.PAK"
 ; Contains a loop
 ; arm at 0x0209CBFC, 0x160 bytes, class: filesys
-; calls: HeapAlloc, AllocCountInc, EventFlagTest, ScriptSub_020ADDE8, ScriptSub_020B35FC, ScriptSub_0208A1C0, FsReadFileRange, ScriptTaskCreate ...
+; calls: HeapAlloc, AllocCountInc, EventFlagTest, SaveGetMapCopy, ScriptSub_020B35FC, ScriptSub_0208A1C0, FsReadFileRange, ScriptTaskCreate ...
 ; called from 5 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0209CBFC f8402de9
@@ -5084,7 +5084,7 @@ ScriptLoad::
 	bl       EventFlagTest            ; 0209CC3C 264100eb
 	cmp      r0, #0                   ; 0209CC40 000050e3
 	beq      .loc_0209CC50            ; 0209CC44 0100000a
-	bl       ScriptSub_020ADDE8       ; 0209CC48 664400eb
+	bl       SaveGetMapCopy           ; 0209CC48 664400eb
 	b        .loc_0209CC5C            ; 0209CC4C 020000ea
 .loc_0209CC50:
 	tst      r6, #0x20000000          ; 0209CC50 020216e3
@@ -6914,7 +6914,7 @@ ScriptOp049IfFlagsAny::
 ScriptOp050MapLoad::
 ; General logic (not yet identified)
 ; arm at 0x0209DEE4, 0x74 bytes
-; calls: ScriptReadArg, EventFlagTest, Sub_020AD004, FieldStateRestore, CacheMpu_020AACFC, ScriptClearRunFlag
+; calls: ScriptReadArg, EventFlagTest, SaveGetFieldState, FieldStateRestore, CacheMpu_020AACFC, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0209DEE4 f8402de9
@@ -6934,7 +6934,7 @@ ScriptOp050MapLoad::
 	bl       EventFlagTest            ; 0209DF18 6f3c00eb
 	cmp      r0, #0                   ; 0209DF1C 000050e3
 	beq      .loc_0209DF38            ; 0209DF20 0400000a
-	bl       Sub_020AD004             ; 0209DF24 363c00eb
+	bl       SaveGetFieldState        ; 0209DF24 363c00eb
 	mov      r1, r0                   ; 0209DF28 0010a0e1
 	mov      r0, r7                   ; 0209DF2C 0700a0e1
 	bl       FieldStateRestore        ; 0209DF30 f63300eb
@@ -8228,7 +8228,7 @@ ScriptOp070Warp::
 ScriptEnterMap::
 ; Contains a loop
 ; arm at 0x0209EE00, 0x90 bytes
-; calls: ScriptSub_020ADDD0, ScriptSub_020ADDA8, Sub_020B38D4, EventFlagSet, EventFlagClear
+; calls: SaveSetMapCopy, SaveSetMap, Sub_020B38D4, EventFlagSet, EventFlagClear
 ; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0209EE00 70402de9
@@ -8238,9 +8238,9 @@ ScriptEnterMap::
 	beq      .loc_0209EE68            ; 0209EE10 1400000a
 	lsl      r0, r6, #0x10            ; 0209EE14 0608a0e1
 	asr      r0, r0, #0x10            ; 0209EE18 4008a0e1
-	bl       ScriptSub_020ADDD0       ; 0209EE1C eb3b00eb
+	bl       SaveSetMapCopy           ; 0209EE1C eb3b00eb
 	mov      r0, r6                   ; 0209EE20 0600a0e1
-	bl       ScriptSub_020ADDA8       ; 0209EE24 df3b00eb
+	bl       SaveSetMap               ; 0209EE24 df3b00eb
 	ldr      r4, [pc, #0x58]          ; 0209EE28 58409fe5
 	mov      r1, #0                   ; 0209EE2C 0010a0e3
 	ldr      r0, [r4]                 ; 0209EE30 000094e5

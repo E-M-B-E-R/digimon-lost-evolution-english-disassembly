@@ -7,17 +7,17 @@ L0020:
     music_play_41          8
     menu_script_69         L966C
     if_flag_47             L0078, 0x494, 0
-    if_flag_47             L0078, 0x44E, 1
+    if_flag_47             L0078, 0x44E, 1    ;= "story part 1"
     call_6                 L0318
 L0078:
-    if_flag_47             L00B0, 0x452, 1
+    if_flag_47             L00B0, 0x452, 1    ;= "story part 5"
     if_flag_47             L00B0, 0x538, 1
     if_flag_47             L00B0, 0x539, 0
     call_6                 L59B8
 L00B0:
-    if_flag_47             L00E8, 0x453, 1
+    if_flag_47             L00E8, 0x453, 1    ;= "story finished"
     if_flag_47             L00E8, 0x542, 1
-    if_flag_47             L00E8, 0x543, 0
+    if_flag_47             L00E8, 0x543, 0    ;= "got: Peacemaker"
     call_6                 L3CDC
 L00E8:
     call_6                 L029C
@@ -35,7 +35,7 @@ L0198:
     if_flag_47             L01D8, 0x494, 1
     actor_spawn_53         0x74, L8970, 0x14, 0x1AA, 5, 1, 7, 2, 0, 0, 0
 L01D8:
-    if_flag_47             L0218, 0x4B9, 1
+    if_flag_47             L0218, 0x4B9, 1    ;= "opens an entry of the tamer menu"
     actor_spawn_53         0x7E, L9124, 0x16, 0x1A7, 5, 1, 7, 2, 0, 0, 0
 L0218:
     if_flag_47             L0258, 0x4FA, 1
@@ -311,7 +311,7 @@ L0318:
     warp_70                6, 0x73, 0    ;= "Entrance Room, map 1000"
     ret_7
 L141C:
-    if_flag_47             L1458, 0x44E, 1
+    if_flag_47             L1458, 0x44E, 1    ;= "story part 1"
     if_flag_47             L1458, 0x494, 1
     if_flag_47             L1458, 0x4CB, 0
     set_handler_55         L145C
@@ -531,7 +531,7 @@ L20B4:
     say_93                 9, 0x1A8, 0xF0    ;= "The name's ToyAgumon. I'm a Machine type Digimon. Nice to meet 'cha!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xC8
+    flag_set_45            0xC8    ;= "next Digimon gets growth type 0"
     scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
     give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     farm_add_digimon_156
@@ -543,7 +543,7 @@ L2174:
     say_93                 9, 0x251, 0xF1    ;= "I'm an Angel type Digimon, the name's Kudamon! Glad to be workin' with ya!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xCA
+    flag_set_45            0xCA    ;= "next Digimon gets growth type 2"
     scan_rate_set_142      0x6D, 0x64    ;= "Kudamon"
     give_digimon_143       0x6D, 1    ;= "Kudamon"
     farm_add_digimon_156
@@ -555,7 +555,7 @@ L21FC:
     say_93                 9, 0x19A, 0xF2    ;= "Hello, my name is Palmon, and I'm a Plant type Digimon. It's very nice to meet you."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xCD
+    flag_set_45            0xCD    ;= "next Digimon gets growth type 5"
     scan_rate_set_142      0x55, 0x64    ;= "Palmon"
     give_digimon_143       0x55, 1    ;= "Palmon"
     farm_add_digimon_156
@@ -598,7 +598,7 @@ L23A0:
     say_93                 9, 0x1C0, 0xF6    ;= "My name... it's Dorumon.. I-I'm a Mythical Beast Digimon... N-nice to meet you..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xC9
+    flag_set_45            0xC9    ;= "next Digimon gets growth type 1"
     scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
     give_digimon_143       0x50, 1    ;= "Dorumon"
     farm_add_digimon_156
@@ -624,7 +624,7 @@ L23A0:
     say_93                 9, 0x252, 0xF8    ;= "I'm Falcomon, a Bird type Digimon! I look forward to working with you!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xCC
+    flag_set_45            0xCC    ;= "next Digimon gets growth type 4"
     scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
     give_digimon_143       0x65, 1    ;= "Falcomon"
     farm_add_digimon_156
@@ -667,7 +667,7 @@ L23A0:
     warp_70                6, 2, 0    ;= "Entrance Room, map 1000"
     ret_7
 L2888:
-    if_flag_47             L28C4, 0x44E, 1
+    if_flag_47             L28C4, 0x44E, 1    ;= "story part 1"
     if_flag_47             L28C4, 0x494, 1
     if_flag_47             L28C4, 0x4CB, 0
     set_handler_55         L28C8
@@ -886,7 +886,7 @@ L3514:
     say_93                 9, 0x1A8, 0x10F    ;= "The name's ToyAgumon, I'm a Machine type Digimon. Nice to meet 'cha!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xC8
+    flag_set_45            0xC8    ;= "next Digimon gets growth type 0"
     scan_rate_set_142      0x5A, 0x64    ;= "ToyAgumon"
     give_digimon_143       0x5A, 1    ;= "ToyAgumon"
     farm_add_digimon_156
@@ -898,7 +898,7 @@ L35D4:
     say_93                 9, 0x251, 0x110    ;= "I'm an Angel type Digimon, the name's Kudamon! Glad to be workin' with ya!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xCA
+    flag_set_45            0xCA    ;= "next Digimon gets growth type 2"
     scan_rate_set_142      0x6D, 0x64    ;= "Kudamon"
     give_digimon_143       0x6D, 1    ;= "Kudamon"
     farm_add_digimon_156
@@ -910,7 +910,7 @@ L365C:
     say_93                 9, 0x19A, 0x111    ;= "Hello, my name is Palmon, and I'm a Plant type Digimon. It's very nice to meet you."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xCD
+    flag_set_45            0xCD    ;= "next Digimon gets growth type 5"
     scan_rate_set_142      0x55, 0x64    ;= "Palmon"
     give_digimon_143       0x55, 1    ;= "Palmon"
     farm_add_digimon_156
@@ -953,7 +953,7 @@ L3800:
     say_93                 9, 0x1C0, 0x115    ;= "My name... it's Dorumon... I-I'm a Mythical Beast Digimon... N-nice to meet you..."
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xC9
+    flag_set_45            0xC9    ;= "next Digimon gets growth type 1"
     scan_rate_set_142      0x50, 0x64    ;= "Dorumon"
     give_digimon_143       0x50, 1    ;= "Dorumon"
     farm_add_digimon_156
@@ -979,7 +979,7 @@ L3800:
     say_93                 9, 0x252, 0x117    ;= "I'm Falcomon, a Bird type Digimon! I look forward to working with you!"
     textbox_close_92
     actor_set_pose_114     9, 3, -1, 0
-    flag_set_45            0xCC
+    flag_set_45            0xCC    ;= "next Digimon gets growth type 4"
     scan_rate_set_142      0x65, 0x64    ;= "Falcomon"
     give_digimon_143       0x65, 1    ;= "Falcomon"
     farm_add_digimon_156
@@ -1036,7 +1036,7 @@ L3CDC:
     actor_set_pose_114     0xE, 3, -1, 0
     actor_spawn_53         0x96, 0, 0xF, 0x1AA, 7, 0, 7, 2, 0, 0, 0
     actor_set_pose_114     0xF, 3, -1, 0
-    flag_set_45            0x543
+    flag_set_45            0x543    ;= "got: Peacemaker"
     camera_look_at_74      8, 0, 0, 0, 0
     wait_camera_73         0
     camera_follow_71       8, 0
@@ -1964,7 +1964,7 @@ L59B8:
     warp_70                0x15E, 0, 0    ;= "Heritage Cape, map 6500"
     ret_7
 L75D8:
-    if_flag_47             L7620, 0x44E, 1
+    if_flag_47             L7620, 0x44E, 1    ;= "story part 1"
     if_flag_47             L7604, 0x479, 0
     set_handler_55         L7640
     run_handler_56
@@ -1973,7 +1973,7 @@ L7604:
     set_handler_55         L7970
     run_handler_56
 L7620:
-    if_flag_47             L763C, 0x44E, 0
+    if_flag_47             L763C, 0x44E, 0    ;= "story part 1"
     set_handler_55         L7C28
     run_handler_56
 L763C:
@@ -2144,30 +2144,30 @@ L7DA4:
     set_handler_55         0
     ret_7
 L7F10:
-    if_flag_47             L7F3C, 0x44E, 1
+    if_flag_47             L7F3C, 0x44E, 1    ;= "story part 1"
     if_flag_47             L7F3C, 0xAA1, 0
     set_handler_55         L8010
     run_handler_56
 L7F3C:
-    if_flag_47             L7F68, 0x44E, 1
+    if_flag_47             L7F68, 0x44E, 1    ;= "story part 1"
     if_flag_47             L7F68, 0xAA1, 1
     set_handler_55         L8078
     run_handler_56
 L7F68:
-    if_flag_47             L7FA4, 0x453, 1
+    if_flag_47             L7FA4, 0x453, 1    ;= "story finished"
     if_flag_47             L7FA4, 0x546, 0
-    if_flag_47             L7FA4, 0x465, 0
+    if_flag_47             L7FA4, 0x465, 0    ;= "Tamer Rank 5"
     set_handler_55         L80E0
     run_handler_56
 L7FA4:
-    if_flag_47             L7FE0, 0x453, 1
+    if_flag_47             L7FE0, 0x453, 1    ;= "story finished"
     if_flag_47             L7FE0, 0x546, 1
-    if_flag_47             L7FE0, 0x465, 0
+    if_flag_47             L7FE0, 0x465, 0    ;= "Tamer Rank 5"
     set_handler_55         L8140
     run_handler_56
 L7FE0:
-    if_flag_47             L800C, 0x453, 1
-    if_flag_47             L800C, 0x465, 1
+    if_flag_47             L800C, 0x453, 1    ;= "story finished"
+    if_flag_47             L800C, 0x465, 1    ;= "Tamer Rank 5"
     set_handler_55         L81A0
     run_handler_56
 L800C:
@@ -2414,7 +2414,7 @@ L894C:
     set_handler_55         0
     ret_7
 L8970:
-    if_flag_47             L89B8, 0x44E, 1
+    if_flag_47             L89B8, 0x44E, 1    ;= "story part 1"
     if_flag_47             L899C, 0x4CB, 0
     set_handler_55         L89D8
     run_handler_56
@@ -2423,7 +2423,7 @@ L899C:
     set_handler_55         L8A38
     run_handler_56
 L89B8:
-    if_flag_47             L89D4, 0x44E, 0
+    if_flag_47             L89D4, 0x44E, 0    ;= "story part 1"
     set_handler_55         L8A98
     run_handler_56
 L89D4:
@@ -2452,7 +2452,7 @@ L8A98:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 3, 0x10, 0
     screen_fade_86         0, 1, 0x10
     wait_fade_87           1
@@ -2608,20 +2608,20 @@ L9134:
     set_handler_55         0
     ret_7
 L91BC:
-    if_flag_47             L91F8, 0x453, 1
+    if_flag_47             L91F8, 0x453, 1    ;= "story finished"
     if_flag_47             L91F8, 0x546, 0
-    if_flag_47             L91F8, 0x465, 0
+    if_flag_47             L91F8, 0x465, 0    ;= "Tamer Rank 5"
     set_handler_55         L9264
     run_handler_56
 L91F8:
-    if_flag_47             L9234, 0x453, 1
+    if_flag_47             L9234, 0x453, 1    ;= "story finished"
     if_flag_47             L9234, 0x546, 1
-    if_flag_47             L9234, 0x465, 0
+    if_flag_47             L9234, 0x465, 0    ;= "Tamer Rank 5"
     set_handler_55         L92C4
     run_handler_56
 L9234:
-    if_flag_47             L9260, 0x453, 1
-    if_flag_47             L9260, 0x465, 1
+    if_flag_47             L9260, 0x453, 1    ;= "story finished"
+    if_flag_47             L9260, 0x465, 1    ;= "Tamer Rank 5"
     set_handler_55         L9324
     run_handler_56
 L9260:
@@ -2657,20 +2657,20 @@ L9324:
     set_handler_55         0
     ret_7
 L9384:
-    if_flag_47             L93C0, 0x453, 1
+    if_flag_47             L93C0, 0x453, 1    ;= "story finished"
     if_flag_47             L93C0, 0x546, 0
-    if_flag_47             L93C0, 0x465, 0
+    if_flag_47             L93C0, 0x465, 0    ;= "Tamer Rank 5"
     set_handler_55         L942C
     run_handler_56
 L93C0:
-    if_flag_47             L93FC, 0x453, 1
+    if_flag_47             L93FC, 0x453, 1    ;= "story finished"
     if_flag_47             L93FC, 0x546, 1
-    if_flag_47             L93FC, 0x465, 0
+    if_flag_47             L93FC, 0x465, 0    ;= "Tamer Rank 5"
     set_handler_55         L948C
     run_handler_56
 L93FC:
-    if_flag_47             L9428, 0x453, 1
-    if_flag_47             L9428, 0x465, 1
+    if_flag_47             L9428, 0x453, 1    ;= "story finished"
+    if_flag_47             L9428, 0x465, 1    ;= "Tamer Rank 5"
     set_handler_55         L94EC
     run_handler_56
 L9428:
@@ -2726,8 +2726,8 @@ L95A4:
     control_on_57
 L95BC:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L965C, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L965C, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -2739,7 +2739,7 @@ L95BC:
 L963C:
     digireport_175         0
 L9644:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L965C:
@@ -2754,7 +2754,7 @@ L9678:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L96BC, 0x77, 1
+    if_flag_47             L96BC, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L96CC
 L96BC:
     control_on_57
@@ -2777,11 +2777,11 @@ L96CC:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L97F4
-    if_flag_47             L97CC, 0x453, 0
+    if_flag_47             L97CC, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L97CC:
-    if_flag_47             L97F4, 0x453, 1
+    if_flag_47             L97F4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L97F4:
@@ -2801,9 +2801,9 @@ L9850:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L9DE0, 0x65, 1
+    if_flag_47             L9DE0, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -2855,13 +2855,13 @@ L9850:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L9D18, 0x577, 1
     if_flag_47             L9D18, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L9D18:
-    if_flag_47             L9DB8, 0x453, 0
+    if_flag_47             L9DB8, 0x453, 0    ;= "story finished"
     if_flag_47             L9D50, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -2877,7 +2877,7 @@ L9DA0:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L9DB8:
-    if_flag_47             L9DE0, 0x453, 1
+    if_flag_47             L9DE0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L9DE0:
@@ -2978,11 +2978,11 @@ LA11C:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             LA294, 0x453, 0
+    if_flag_47             LA294, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 LA294:
-    if_flag_47             LA2BC, 0x453, 1
+    if_flag_47             LA2BC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 LA2BC:
@@ -3038,11 +3038,11 @@ LA3E4:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             LA55C, 0x453, 0
+    if_flag_47             LA55C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 LA55C:
-    if_flag_47             LA584, 0x453, 1
+    if_flag_47             LA584, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 LA584:
@@ -3098,11 +3098,11 @@ LA6AC:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             LA824, 0x453, 0
+    if_flag_47             LA824, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 LA824:
-    if_flag_47             LA84C, 0x453, 1
+    if_flag_47             LA84C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 LA84C:
@@ -3158,11 +3158,11 @@ LA974:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             LAAEC, 0x453, 0
+    if_flag_47             LAAEC, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 LAAEC:
-    if_flag_47             LAB14, 0x453, 1
+    if_flag_47             LAB14, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 LAB14:
@@ -3194,11 +3194,11 @@ LABB0:
     control_on_57
 LABFC:
     if_var_21              LAC5C, 1, 0
-    if_flag_47             LAC34, 0x453, 0
+    if_flag_47             LAC34, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 LAC34:
-    if_flag_47             LAC5C, 0x453, 1
+    if_flag_47             LAC5C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 LAC5C:

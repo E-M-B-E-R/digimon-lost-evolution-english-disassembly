@@ -5550,7 +5550,7 @@ Sub_020CBEF0::
 Sub_020CBF00::
 ; Contains a loop
 ; arm at 0x020CBF00, 0x7C bytes
-; calls: MiCpuFill8, Sub_020D62DC
+; calls: MiCpuFill8, QuestIsShown
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020CBF00 38402de9
@@ -5566,7 +5566,7 @@ Sub_020CBF00::
 	bl       MiCpuFill8               ; 020CBF28 16f0fceb
 .loc_020CBF2C:
 	mov      r0, r4                   ; 020CBF2C 0400a0e1
-	bl       Sub_020D62DC             ; 020CBF30 e92800eb
+	bl       QuestIsShown             ; 020CBF30 e92800eb
 	cmp      r0, #0                   ; 020CBF34 000050e3
 	beq      .loc_020CBF60            ; 020CBF38 0800000a
 	ldr      r0, [r5]                 ; 020CBF3C 000095e5
@@ -5632,7 +5632,7 @@ Sub_020CBFB0::
 Sub_020CBFC8::
 ; General logic (not yet identified)
 ; arm at 0x020CBFC8, 0x2C bytes
-; calls: Sub_020D6118
+; calls: QuestIsFinished
 ; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020CBFC8 08402de9
@@ -5641,7 +5641,7 @@ Sub_020CBFC8::
 	add      r0, r1, r0, lsl #1       ; 020CBFD4 800081e0
 	add      r0, r0, #0x500           ; 020CBFD8 050c80e2
 	ldrsh    r0, [r0, #0x30]          ; 020CBFDC f003d0e1
-	bl       Sub_020D6118             ; 020CBFE0 4c2800eb
+	bl       QuestIsFinished          ; 020CBFE0 4c2800eb
 	lsl      r0, r0, #0x10            ; 020CBFE4 0008a0e1
 	asr      r0, r0, #0x10            ; 020CBFE8 4008a0e1
 	pop      {r3, pc}                 ; 020CBFEC 0880bde8
@@ -5711,21 +5711,21 @@ Sub_020CC078::
 	ldrsh    r0, [r0, #0x30]          ; 020CC08C f003d0e1
 	bx       ip                       ; 020CC090 1cff2fe1
 	.word    0x0223AFF0          ; 020CC094
-	; func pointer -> Sub_020D5FB8
+	; func pointer -> QuestAccept
 	.word    0x020D5FB8          ; 020CC098
 
 
 Sub_020CC09C::
 ; General logic (not yet identified)
 ; arm at 0x020CC09C, 0x18 bytes
-; calls: QuestFindActive, Sub_020D6020
+; calls: QuestFindActive, QuestAbandon
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020CC09C 08402de9
 	bl       QuestFindActive          ; 020CC0A0 b22700eb
 	cmp      r0, #0                   ; 020CC0A4 000050e3
 	poplt    {r3, pc}                 ; 020CC0A8 0880bdb8
-	bl       Sub_020D6020             ; 020CC0AC db2700eb
+	bl       QuestAbandon             ; 020CC0AC db2700eb
 	pop      {r3, pc}                 ; 020CC0B0 0880bde8
 
 

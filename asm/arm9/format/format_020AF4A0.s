@@ -419,7 +419,7 @@ PasswordFind::
 	.word    0x02159544          ; 020AF9B4
 
 
-NewSub_020AF9B8::
+PartyInit::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020AF9B8, 0xF4 bytes
@@ -887,7 +887,7 @@ Sub_020AFEC8::
 	.word    0x000003E7          ; 020AFF3C
 
 
-NewSub_020AFF40::
+DigimonPoolInit::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020AFF40, 0x4C bytes
@@ -2732,7 +2732,7 @@ BagGetMaxCount::
 	bx       lr                       ; 020B171C 1eff2fe1
 
 
-NewSub_020B1720::
+BagInit::
 ; Leaf function (calls nothing)
 ; arm at 0x020B1720, 0x18 bytes
 ; called from 1 known site(s)
@@ -4458,7 +4458,7 @@ SpeciesIsInGallery::
 	pop      {r4, pc}                 ; 020B2EC4 1080bde8
 
 
-NewSub_020B2EC8::
+DexInit::
 ; Small leaf loop that only stores memory (memset/fill-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -4520,7 +4520,7 @@ DexGetField::
 	pop      {r3, r4, r5, r6, r7, pc} ; 020B2F74 f880bde8
 
 
-Sub_020B2F78::
+DexSetField::
 ; General logic (not yet identified)
 ; arm at 0x020B2F78, 0x15C bytes
 ; calls: SpeciesIsInGallery
@@ -5360,12 +5360,12 @@ Sub_020B38B4::
 Sub_020B38D4::
 ; General logic (not yet identified)
 ; arm at 0x020B38D4, 0x28 bytes
-; calls: StageDataOpen, Sub_020ADDBC, StageMapRecordGet, StageDataClose
+; calls: StageDataOpen, SaveGetMap, StageMapRecordGet, StageDataClose
 ; called from 2 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020B38D4 10402de9
 	bl       StageDataOpen            ; 020B38D8 86feffeb
-	bl       Sub_020ADDBC             ; 020B38DC 36e9ffeb
+	bl       SaveGetMap               ; 020B38DC 36e9ffeb
 	bl       StageMapRecordGet        ; 020B38E0 aafeffeb
 	mvn      r4, #0                   ; 020B38E4 0040e0e3
 	cmp      r0, #0                   ; 020B38E8 000050e3

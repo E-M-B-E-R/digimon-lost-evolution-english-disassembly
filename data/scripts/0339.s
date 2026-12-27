@@ -13,8 +13,8 @@ L0020:
     jump_5                 L03A0
 L00A0:
     if_quest_171           L0270, 1
-    if_flag_47             L013C, 0x797, 1
-    if_flag_47             L013C, 0x798, 0
+    if_flag_47             L013C, 0x797, 1    ;= "quest 44 started: A great discovery! The Chrome Hot Springs!"
+    if_flag_47             L013C, 0x798, 0    ;= "quest 44 step 2 done: A great discovery! The Chrome Hot Springs!"
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
@@ -23,9 +23,9 @@ L00A0:
     actor_set_frame_79     v0, -1, -1, 0
     goto_10                L03A0
 L013C:
-    if_flag_47             L01D4, 0x798, 1
-    if_flag_47             L01D4, 0x799, 0
-    flag_set_45            0x799
+    if_flag_47             L01D4, 0x798, 1    ;= "quest 44 step 2 done: A great discovery! The Chrome Hot Springs!"
+    if_flag_47             L01D4, 0x799, 0    ;= "quest 44 step 3 done: A great discovery! The Chrome Hot Springs!"
+    flag_set_45            0x799    ;= "quest 44 step 3 done: A great discovery! The Chrome Hot Springs!"
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8
@@ -34,8 +34,8 @@ L013C:
     actor_set_frame_79     v0, -1, -1, 0
     goto_10                L03A0
 L01D4:
-    if_flag_47             L0268, 0x799, 1
-    if_flags_any_49        L0268, 2, 0x79A, 0, 0x79B, 0
+    if_flag_47             L0268, 0x799, 1    ;= "quest 44 step 3 done: A great discovery! The Chrome Hot Springs!"
+    if_flags_any_49        L0268, 2, 0x79A, 0, 0x79B, 0    ;= "quest 44 step 4 done: A great discovery! The Chrome Hot Springs!" | "quest 44 step 5 done: A great discovery! The Chrome Hot Springs!"
     camera_look_at_74      v0, 0, 0x18, 0x8000, 0
     actor_set_frame_79     v0, 0x21, -1, 0
     textbox_open_90        0, 4, 8

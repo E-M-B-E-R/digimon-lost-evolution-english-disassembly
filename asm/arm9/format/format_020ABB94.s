@@ -1772,7 +1772,7 @@ NewGameInit::
 ; New-game init: zero-fills the save block and initialises the inventory
 ; container; the epilogue at 0x020ACE4C is where starting items can be added.
 ; arm at 0x020ACD34, 0x128 bytes
-; calls: MiCpuFill8, NewSub_020ACFF0, NewSub_020AD01C, NewSub_020AF9B8, NewSub_020B2EC8, NewSub_020EB354, NewSub_020EA750, NewSub_020EB3B8 ...
+; calls: MiCpuFill8, NewSub_020ACFF0, NewSub_020AD01C, PartyInit, DexInit, EggGalleryInit, FarmInit, DigibankInit ...
 ; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ACD34 70402de9
@@ -1797,30 +1797,30 @@ NewGameInit::
 	str      r4, [r0, #0xc]           ; 020ACD7C 0c4080e5
 	ldr      r0, [r5]                 ; 020ACD80 000095e5
 	add      r0, r0, #0x3ac           ; 020ACD84 eb0f80e2
-	bl       NewSub_020AF9B8          ; 020ACD88 0a0b00eb
+	bl       PartyInit                ; 020ACD88 0a0b00eb
 	ldr      r0, [r5]                 ; 020ACD8C 000095e5
 	add      r0, r0, #0x460           ; 020ACD90 460e80e2
-	bl       NewSub_020B2EC8          ; 020ACD94 4b1800eb
+	bl       DexInit                  ; 020ACD94 4b1800eb
 	ldr      r0, [r5]                 ; 020ACD98 000095e5
 	add      r0, r0, #0x20            ; 020ACD9C 200080e2
 	add      r0, r0, #0x1000          ; 020ACDA0 010a80e2
-	bl       NewSub_020EB354          ; 020ACDA4 6af900eb
+	bl       EggGalleryInit           ; 020ACDA4 6af900eb
 	ldr      r0, [r5]                 ; 020ACDA8 000095e5
 	add      r0, r0, #0x1d0           ; 020ACDAC 1d0e80e2
 	add      r0, r0, #0x1000          ; 020ACDB0 010a80e2
-	bl       NewSub_020EA750          ; 020ACDB4 65f600eb
+	bl       FarmInit                 ; 020ACDB4 65f600eb
 	ldr      r0, [r5]                 ; 020ACDB8 000095e5
 	add      r0, r0, #0x17c           ; 020ACDBC 5f0f80e2
 	add      r0, r0, #0x1400          ; 020ACDC0 050b80e2
-	bl       NewSub_020EB3B8          ; 020ACDC4 7bf900eb
+	bl       DigibankInit             ; 020ACDC4 7bf900eb
 	ldr      r0, [r5]                 ; 020ACDC8 000095e5
 	add      r0, r0, #0x830           ; 020ACDCC 830e80e2
 	add      r0, r0, #0x1000          ; 020ACDD0 010a80e2
-	bl       NewSub_020AFF40          ; 020ACDD4 590c00eb
+	bl       DigimonPoolInit          ; 020ACDD4 590c00eb
 	ldr      r0, [r5]                 ; 020ACDD8 000095e5
 	add      r0, r0, #0xaf0           ; 020ACDDC af0e80e2
 	add      r0, r0, #0x2000          ; 020ACDE0 020a80e2
-	bl       NewSub_020B1720          ; 020ACDE4 4d1200eb
+	bl       BagInit                  ; 020ACDE4 4d1200eb
 	ldr      r0, [r5]                 ; 020ACDE8 000095e5
 	mov      ip, r4                   ; 020ACDEC 04c0a0e1
 	ldr      lr, [r0, #0x3ac]         ; 020ACDF0 ace390e5
@@ -1858,7 +1858,7 @@ SaveDataStore::
 ; into the buffer, mode 2 creates a new game there; then time, save counter
 ; and checksum.
 ; arm at 0x020ACE5C, 0x128 bytes
-; calls: Memcpy_02007EA8, Sub_0208A004, ClockGetSeconds, SaveSub_0209BC58, SaveChecksumClear, SaveChecksumCalc, SaveDataSetAddress, NewGameInit
+; calls: Memcpy_02007EA8, BitsetClear, ClockGetSeconds, SaveSub_0209BC58, SaveChecksumClear, SaveChecksumCalc, SaveDataSetAddress, NewGameInit
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ACE5C 70402de9
@@ -1893,7 +1893,7 @@ SaveDataStore::
 .loc_020ACEC4:
 	mov      r0, r6                   ; 020ACEC4 0600a0e1
 	add      r1, r5, #0x1400          ; 020ACEC8 051b85e2
-	bl       Sub_0208A004             ; 020ACECC 4c74ffeb
+	bl       BitsetClear              ; 020ACECC 4c74ffeb
 	add      r6, r6, #1               ; 020ACED0 016086e2
 	cmp      r6, #0x95                ; 020ACED4 950056e3
 	ble      .loc_020ACEC4            ; 020ACED8 f9ffffda
@@ -2009,7 +2009,7 @@ NewSub_020ACFF0::
 	.word    0x02159540          ; 020AD000
 
 
-Sub_020AD004::
+SaveGetFieldState::
 ; Leaf function (calls nothing)
 ; arm at 0x020AD004, 0x18 bytes
 ; called from 2 known site(s)
@@ -2058,7 +2058,7 @@ SaveSub_020AD048::
 EventFlagSet::
 ; General logic (not yet identified)
 ; arm at 0x020AD05C, 0x40 bytes
-; calls: EventSub_02089FB4
+; calls: BitsetSet
 ; called from 22 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AD05C 08402de9
@@ -2076,7 +2076,7 @@ EventFlagSet::
 	ldr      r1, [r1]                 ; 020AD080 001091e5
 	add      r1, r1, #0x1bc           ; 020AD084 6f1f81e2
 	add      r1, r1, #0x1400          ; 020AD088 051b81e2
-	bl       EventSub_02089FB4        ; 020AD08C c873ffeb
+	bl       BitsetSet                ; 020AD08C c873ffeb
 	pop      {r3, pc}                 ; 020AD090 0880bde8
 	.word    0x00001388          ; 020AD094
 	.word    0x02159540          ; 020AD098
@@ -2085,7 +2085,7 @@ EventFlagSet::
 EventFlagClear::
 ; General logic (not yet identified)
 ; arm at 0x020AD09C, 0x40 bytes
-; calls: Sub_0208A004
+; calls: BitsetClear
 ; called from 12 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020AD09C 08402de9
@@ -2103,7 +2103,7 @@ EventFlagClear::
 	ldr      r1, [r1]                 ; 020AD0C0 001091e5
 	add      r1, r1, #0x1bc           ; 020AD0C4 6f1f81e2
 	add      r1, r1, #0x1400          ; 020AD0C8 051b81e2
-	bl       Sub_0208A004             ; 020AD0CC cc73ffeb
+	bl       BitsetClear              ; 020AD0CC cc73ffeb
 	pop      {r3, pc}                 ; 020AD0D0 0880bde8
 	.word    0x00001388          ; 020AD0D4
 	.word    0x02159540          ; 020AD0D8
@@ -3000,7 +3000,7 @@ TamerPointsAdd::
 	.word    0x000F423F          ; 020AD92C
 
 
-MenuSub_020AD930::
+TamerRankGet::
 ; General logic (not yet identified)
 ; arm at 0x020AD930, 0x74 bytes
 ; calls: EventFlagTest
@@ -3173,7 +3173,7 @@ Sub_020ADAAC::
 	.word    0x02159540          ; 020ADABC
 
 
-Sub_020ADAC0::
+PlayerSetGirl::
 ; General logic (not yet identified)
 ; arm at 0x020ADAC0, 0x20 bytes
 ; calls: EventFlagSet, EventFlagClear
@@ -3190,7 +3190,7 @@ Sub_020ADAC0::
 	pop      {r3, pc}                 ; 020ADADC 0880bde8
 
 
-MenuSub_020ADAE0::
+PlayerIsGirl::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020ADAE0, 0x10 bytes
 ; called from 1 known site(s)
@@ -3203,7 +3203,7 @@ MenuSub_020ADAE0::
 	.word    0x020AD0DC          ; 020ADAEC
 
 
-AreaSub_020ADAF0::
+StoryGetPart::
 ; General logic (not yet identified)
 ; arm at 0x020ADAF0, 0x60 bytes
 ; calls: EventFlagTest
@@ -3262,10 +3262,10 @@ AreaSub_020ADB50::
 	pop      {r3, r4, r5, pc}         ; 020ADB94 3880bde8
 
 
-AreaSub_020ADB98::
+AreaGetOpen::
 ; Contains a loop
 ; arm at 0x020ADB98, 0x34 bytes
-; calls: AreaSub_020ADBEC
+; calls: AreaIsOpen
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ADB98 70402de9
@@ -3274,7 +3274,7 @@ AreaSub_020ADB98::
 	mov      r4, #1                   ; 020ADBA4 0140a0e3
 .loc_020ADBA8:
 	mov      r0, r5                   ; 020ADBA8 0500a0e1
-	bl       AreaSub_020ADBEC         ; 020ADBAC 0e0000eb
+	bl       AreaIsOpen               ; 020ADBAC 0e0000eb
 	cmp      r0, #0                   ; 020ADBB0 000050e3
 	orrne    r6, r6, r4, lsl r5       ; 020ADBB4 14658611
 	add      r5, r5, #1               ; 020ADBB8 015085e2
@@ -3284,7 +3284,7 @@ AreaSub_020ADB98::
 	pop      {r4, r5, r6, pc}         ; 020ADBC8 7080bde8
 
 
-AreaSub_020ADBCC::
+AreaSetOpen::
 ; General logic (not yet identified)
 ; arm at 0x020ADBCC, 0x20 bytes
 ; calls: EventFlagSet
@@ -3300,7 +3300,7 @@ AreaSub_020ADBCC::
 	pop      {r3, pc}                 ; 020ADBE8 0880bde8
 
 
-AreaSub_020ADBEC::
+AreaIsOpen::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x020ADBEC, 0x10 bytes
 ; called from 1 known site(s)
@@ -3313,10 +3313,10 @@ AreaSub_020ADBEC::
 	.word    0x020AD0DC          ; 020ADBF8
 
 
-AreaSub_020ADBFC::
+AreaGetNew::
 ; Contains a loop
 ; arm at 0x020ADBFC, 0x34 bytes
-; calls: AreaSub_020ADC78
+; calls: AreaIsNew
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020ADBFC 70402de9
@@ -3325,7 +3325,7 @@ AreaSub_020ADBFC::
 	mov      r4, #1                   ; 020ADC08 0140a0e3
 .loc_020ADC0C:
 	mov      r0, r5                   ; 020ADC0C 0500a0e1
-	bl       AreaSub_020ADC78         ; 020ADC10 180000eb
+	bl       AreaIsNew                ; 020ADC10 180000eb
 	cmp      r0, #0                   ; 020ADC14 000050e3
 	orrne    r6, r6, r4, lsl r5       ; 020ADC18 14658611
 	add      r5, r5, #1               ; 020ADC1C 015085e2
@@ -3335,7 +3335,7 @@ AreaSub_020ADBFC::
 	pop      {r4, r5, r6, pc}         ; 020ADC2C 7080bde8
 
 
-AreaSub_020ADC30::
+AreaSetNew::
 ; General logic (not yet identified)
 ; arm at 0x020ADC30, 0x24 bytes
 ; calls: EventFlagSet
@@ -3352,7 +3352,7 @@ AreaSub_020ADC30::
 	pop      {r3, pc}                 ; 020ADC50 0880bde8
 
 
-AreaSub_020ADC54::
+AreaClearNew::
 ; General logic (not yet identified)
 ; arm at 0x020ADC54, 0x24 bytes
 ; calls: EventFlagClear
@@ -3369,7 +3369,7 @@ AreaSub_020ADC54::
 	pop      {r3, pc}                 ; 020ADC74 0880bde8
 
 
-AreaSub_020ADC78::
+AreaIsNew::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADC78, 0x14 bytes
 ; called from 1 known site(s)
@@ -3386,7 +3386,7 @@ AreaSub_020ADC78::
 AreaUnlock::
 ; Contains a loop
 ; arm at 0x020ADC8C, 0x44 bytes
-; calls: AreaSub_020ADC54, EventFlagTest, AreaSub_020ADBCC, AreaSub_020ADC30
+; calls: AreaClearNew, EventFlagTest, AreaSetOpen, AreaSetNew
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020ADC8C 38402de9
@@ -3394,7 +3394,7 @@ AreaUnlock::
 	mov      r4, #0                   ; 020ADC94 0040a0e3
 .loc_020ADC98:
 	mov      r0, r4                   ; 020ADC98 0400a0e1
-	bl       AreaSub_020ADC54         ; 020ADC9C ecffffeb
+	bl       AreaClearNew             ; 020ADC9C ecffffeb
 	add      r4, r4, #1               ; 020ADCA0 014084e2
 	cmp      r4, #0x1a                ; 020ADCA4 1a0054e3
 	blt      .loc_020ADC98            ; 020ADCA8 faffffba
@@ -3403,9 +3403,9 @@ AreaUnlock::
 	cmp      r0, #0                   ; 020ADCB4 000050e3
 	popne    {r3, r4, r5, pc}         ; 020ADCB8 3880bd18
 	mov      r0, r5                   ; 020ADCBC 0500a0e1
-	bl       AreaSub_020ADBCC         ; 020ADCC0 c1ffffeb
+	bl       AreaSetOpen              ; 020ADCC0 c1ffffeb
 	mov      r0, r5                   ; 020ADCC4 0500a0e1
-	bl       AreaSub_020ADC30         ; 020ADCC8 d8ffffeb
+	bl       AreaSetNew               ; 020ADCC8 d8ffffeb
 	pop      {r3, r4, r5, pc}         ; 020ADCCC 3880bde8
 
 
@@ -3463,7 +3463,7 @@ WorldGetUnlocked::
 	.word    0x0000016A          ; 020ADD5C
 
 
-AreaSub_020ADD60::
+WorldSetCurrent::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADD60, 0x18 bytes
 ; called from 1 known site(s)
@@ -3477,7 +3477,7 @@ AreaSub_020ADD60::
 	.word    0x02159540          ; 020ADD74
 
 
-WorldSub_020ADD78::
+WorldGetCurrent::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADD78, 0x18 bytes
 ; called from 1 known site(s)
@@ -3505,7 +3505,7 @@ AreaSub_020ADD90::
 	.word    0x02159540          ; 020ADDA4
 
 
-ScriptSub_020ADDA8::
+SaveSetMap::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADDA8, 0x14 bytes
 ; called from 1 known site(s)
@@ -3518,7 +3518,7 @@ ScriptSub_020ADDA8::
 	.word    0x02159540          ; 020ADDB8
 
 
-Sub_020ADDBC::
+SaveGetMap::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADDBC, 0x14 bytes
 ; called from 3 known site(s)
@@ -3531,7 +3531,7 @@ Sub_020ADDBC::
 	.word    0x02159540          ; 020ADDCC
 
 
-ScriptSub_020ADDD0::
+SaveSetMapCopy::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADDD0, 0x18 bytes
 ; called from 1 known site(s)
@@ -3545,7 +3545,7 @@ ScriptSub_020ADDD0::
 	.word    0x02159540          ; 020ADDE4
 
 
-ScriptSub_020ADDE8::
+SaveGetMapCopy::
 ; Leaf function (calls nothing)
 ; arm at 0x020ADDE8, 0x18 bytes
 ; called from 1 known site(s)
@@ -4542,7 +4542,7 @@ Sub_020AE72C::
 	mov      r2, #2                   ; 020AE744 0220a0e3
 	bx       ip                       ; 020AE748 1cff2fe1
 	.word    0x02159540          ; 020AE74C
-	; func pointer -> Sub_020B2F78
+	; func pointer -> DexSetField
 	.word    0x020B2F78          ; 020AE750
 
 
@@ -4591,7 +4591,7 @@ Sub_020AE77C::
 Sub_020AE7AC::
 ; General logic (not yet identified)
 ; arm at 0x020AE7AC, 0x4C bytes
-; calls: Sub_020B2F78, Sub_020AE670, Sub_020AE694
+; calls: DexSetField, Sub_020AE670, Sub_020AE694
 ; called from 4 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020AE7AC 38402de9
@@ -4604,7 +4604,7 @@ Sub_020AE7AC::
 	mov      r3, r4                   ; 020AE7C4 0430a0e1
 	add      r0, r0, #0x460           ; 020AE7C8 460e80e2
 	mov      r2, #3                   ; 020AE7CC 0320a0e3
-	bl       Sub_020B2F78             ; 020AE7D0 e81100eb
+	bl       DexSetField              ; 020AE7D0 e81100eb
 	mov      r0, r5                   ; 020AE7D4 0500a0e1
 	bl       Sub_020AE670             ; 020AE7D8 a4ffffeb
 	cmp      r0, #0                   ; 020AE7DC 000050e3
@@ -4631,7 +4631,7 @@ Sub_020AE7F8::
 	add      r0, r0, #0x1000          ; 020AE80C 010a80e2
 	bx       ip                       ; 020AE810 1cff2fe1
 	.word    0x02159540          ; 020AE814
-	; func pointer -> Sub_020EB38C
+	; func pointer -> EggGalleryGet
 	.word    0x020EB38C          ; 020AE818
 
 
@@ -5114,7 +5114,7 @@ Sub_020AEC30::
 	add      r0, r3, #0x1400          ; 020AEC48 050b83e2
 	bx       ip                       ; 020AEC4C 1cff2fe1
 	.word    0x02159540          ; 020AEC50
-	; func pointer -> Memcpy_020EB3E0
+	; func pointer -> DigibankAdd
 	.word    0x020EB3E0          ; 020AEC54
 
 
@@ -5134,7 +5134,7 @@ Sub_020AEC58::
 	add      r0, r3, #0x1400          ; 020AEC70 050b83e2
 	bx       ip                       ; 020AEC74 1cff2fe1
 	.word    0x02159540          ; 020AEC78
-	; func pointer -> Memcpy_020EB41C
+	; func pointer -> DigibankRemove
 	.word    0x020EB41C          ; 020AEC7C
 
 

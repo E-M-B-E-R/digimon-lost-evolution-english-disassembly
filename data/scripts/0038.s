@@ -13,7 +13,7 @@ L0020:
     call_6                 L1C5C
     goto_10                L19F0
 L008C:
-    if_flag_47             L017C, 0x44F, 1
+    if_flag_47             L017C, 0x44F, 1    ;= "story part 2"
     if_flag_47             L017C, 0x4C5, 1
     if_flag_47             L017C, 0x4C6, 0
     actor_spawn_53         0x70, 0, 0xA, 0x185, 1, 0, 7, 2, 0, 0, 0
@@ -21,11 +21,11 @@ L008C:
     actor_spawn_53         0x71, 0, 0xC, 0x187, 1, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x6B, 0, 0xD, 0x1B3, 5, 0, 7, 2, 0, 0, 0
 L017C:
-    if_flag_47             L01CC, 0x5E9, 1
-    if_flag_47             L01CC, 0x5EB, 0
+    if_flag_47             L01CC, 0x5E9, 1    ;= "quest 2 started: A Digging Digimon and Agumon's Lunchbox."
+    if_flag_47             L01CC, 0x5EB, 0    ;= "quest 2 step 3 done: A Digging Digimon and Agumon's Lunchbox."
     actor_spawn_53         0x190, L1594, 0x12, 0x1B6, 5, 1, 7, 2, 0, 0, 0
 L01CC:
-    if_flag_47             L020C, 0x450, 1
+    if_flag_47             L020C, 0x450, 1    ;= "story part 3"
     actor_spawn_53         0x190, L1594, 0x12, 0x1B6, 5, 1, 7, 2, 0, 0, 0
 L020C:
     ret_7
@@ -35,7 +35,7 @@ L0210:
     area_trigger_52        0x320, L1760, 1, 0
     ret_7
 L0250:
-    if_flag_47             L028C, 0x44F, 1
+    if_flag_47             L028C, 0x44F, 1    ;= "story part 2"
     if_flag_47             L028C, 0x4C5, 1
     if_flag_47             L028C, 0x4C6, 0
     set_handler_55         L0290
@@ -47,7 +47,7 @@ L0290:
     control_off_58
     field_screen_153       3, 0
     layers_show_88         1, 0x1F
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0xD, 3, 5, 0
     screen_fade_86         0, 1, 0x10
@@ -200,8 +200,8 @@ L0290:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L0BE8, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L0BE8, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x4C6
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
@@ -383,17 +383,17 @@ L155C:
     wait_frames_11         0x5A
     exit_0
 L1594:
-    if_flag_47             L15C0, 0x5E9, 1
-    if_flag_47             L15C0, 0x5EA, 0
+    if_flag_47             L15C0, 0x5E9, 1    ;= "quest 2 started: A Digging Digimon and Agumon's Lunchbox."
+    if_flag_47             L15C0, 0x5EA, 0    ;= "quest 2 step 2 done: A Digging Digimon and Agumon's Lunchbox."
     set_handler_55         L160C
     run_handler_56
 L15C0:
-    if_flag_47             L15EC, 0x5EA, 1
-    if_flag_47             L15EC, 0x5EB, 0
+    if_flag_47             L15EC, 0x5EA, 1    ;= "quest 2 step 2 done: A Digging Digimon and Agumon's Lunchbox."
+    if_flag_47             L15EC, 0x5EB, 0    ;= "quest 2 step 3 done: A Digging Digimon and Agumon's Lunchbox."
     set_handler_55         L1674
     run_handler_56
 L15EC:
-    if_flag_47             L1608, 0x450, 1
+    if_flag_47             L1608, 0x450, 1    ;= "story part 3"
     set_handler_55         L16D4
     run_handler_56
 L1608:
@@ -404,7 +404,7 @@ L160C:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x1B6, 0x915    ;= "You want to know how to 'Dig'? I absolutely LOVE to dig! I want everyone in the world to understand the joys of digging! But only certain kinds of Digimon can use that skill. So if you want to go digging underground, You'll need to have a Digimon with the 'Dig' skill in your party. The Dorumon around here have the 'Dig' skill! Remember! The 'Dig' skill is a very valuable one!"
     textbox_close_92
-    flag_set_45            0x5EA
+    flag_set_45            0x5EA    ;= "quest 2 step 2 done: A Digging Digimon and Agumon's Lunchbox."
     actor_set_pose_114     0x12, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -496,8 +496,8 @@ L19F0:
     control_on_57
 L1A08:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L1AA8, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L1AA8, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -509,7 +509,7 @@ L1A08:
 L1A88:
     digireport_175         0
 L1A90:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L1AA8:
@@ -524,7 +524,7 @@ L1AC4:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L1B08, 0x77, 1
+    if_flag_47             L1B08, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L1B18
 L1B08:
     control_on_57
@@ -547,11 +547,11 @@ L1B18:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L1C40
-    if_flag_47             L1C18, 0x453, 0
+    if_flag_47             L1C18, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L1C18:
-    if_flag_47             L1C40, 0x453, 1
+    if_flag_47             L1C40, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L1C40:
@@ -571,9 +571,9 @@ L1C9C:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L222C, 0x65, 1
+    if_flag_47             L222C, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -625,13 +625,13 @@ L1C9C:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L2164, 0x577, 1
     if_flag_47             L2164, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L2164:
-    if_flag_47             L2204, 0x453, 0
+    if_flag_47             L2204, 0x453, 0    ;= "story finished"
     if_flag_47             L219C, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -647,7 +647,7 @@ L21EC:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L2204:
-    if_flag_47             L222C, 0x453, 1
+    if_flag_47             L222C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L222C:
@@ -748,11 +748,11 @@ L2568:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L26E0, 0x453, 0
+    if_flag_47             L26E0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L26E0:
-    if_flag_47             L2708, 0x453, 1
+    if_flag_47             L2708, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2708:
@@ -808,11 +808,11 @@ L2830:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L29A8, 0x453, 0
+    if_flag_47             L29A8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L29A8:
-    if_flag_47             L29D0, 0x453, 1
+    if_flag_47             L29D0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L29D0:
@@ -868,11 +868,11 @@ L2AF8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L2C70, 0x453, 0
+    if_flag_47             L2C70, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2C70:
-    if_flag_47             L2C98, 0x453, 1
+    if_flag_47             L2C98, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2C98:
@@ -928,11 +928,11 @@ L2DC0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L2F38, 0x453, 0
+    if_flag_47             L2F38, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2F38:
-    if_flag_47             L2F60, 0x453, 1
+    if_flag_47             L2F60, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2F60:
@@ -964,11 +964,11 @@ L2FFC:
     control_on_57
 L3048:
     if_var_21              L30A8, 1, 0
-    if_flag_47             L3080, 0x453, 0
+    if_flag_47             L3080, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L3080:
-    if_flag_47             L30A8, 0x453, 1
+    if_flag_47             L30A8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L30A8:

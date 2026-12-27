@@ -4886,7 +4886,7 @@ Sub_020EA380::
 	.word    0x02144A04          ; 020EA74C
 
 
-NewSub_020EA750::
+FarmInit::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020EA750, 0xC4 bytes
@@ -6030,7 +6030,7 @@ Sub_020EB2E8::
 	.word    0xE12FFF1E          ; 020EB350
 
 
-NewSub_020EB354::
+EggGalleryInit::
 ; Small leaf loop that only stores memory (memset/fill-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -6054,7 +6054,7 @@ NewSub_020EB354::
 	bx       lr                       ; 020EB388 1eff2fe1
 
 
-Sub_020EB38C::
+EggGalleryGet::
 ; General logic (not yet identified)
 ; arm at 0x020EB38C, 0x20 bytes
 ; calls: Thunk_020EB3AC
@@ -6080,7 +6080,7 @@ Thunk_020EB3AC::
 	bx       lr                       ; 020EB3B4 1eff2fe1
 
 
-NewSub_020EB3B8::
+DigibankInit::
 ; Small leaf loop that only stores memory (memset/fill-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -6100,7 +6100,7 @@ NewSub_020EB3B8::
 	bx       lr                       ; 020EB3DC 1eff2fe1
 
 
-Memcpy_020EB3E0::
+DigibankAdd::
 ; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -6125,7 +6125,7 @@ Memcpy_020EB3E0::
 	pop      {r4, pc}                 ; 020EB418 1080bde8
 
 
-Memcpy_020EB41C::
+DigibankRemove::
 ; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
 ; Contains a loop

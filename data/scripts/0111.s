@@ -13,15 +13,15 @@ L0020:
     call_6                 L0A4C
     goto_10                L07E0
 L008C:
-    if_flag_47             L00DC, 0x675, 1
-    if_flag_47             L00DC, 0x679, 0
+    if_flag_47             L00DC, 0x675, 1    ;= "quest 15 started: Desert Apple Discovery Operation?"
+    if_flag_47             L00DC, 0x679, 0    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     actor_spawn_53         0x190, L01C4, 0x12, 0x198, 3, 1, 7, 2, 0, 0, 0
 L00DC:
-    if_flag_47             L012C, 0x6B2, 1
-    if_flag_47             L012C, 0x6B3, 0
+    if_flag_47             L012C, 0x6B2, 1    ;= "quest 21 step 2 done: Tankmon's Treads? Return the Caterpillar Tracks!"
+    if_flag_47             L012C, 0x6B3, 0    ;= "quest 21 step 3 done: Tankmon's Treads? Return the Caterpillar Tracks!"
     actor_spawn_53         0x190, L0408, 0x12, 0x1DC, 3, 1, 7, 2, 0, 0, 0
 L012C:
-    if_flag_47             L016C, 0x7FD, 0
+    if_flag_47             L016C, 0x7FD, 0    ;= "got: Antidote"
     actor_spawn_53         0x258, L0658, 0x1B, 0x269, 0, 3, 7, 2, 0, 0, 0
 L016C:
     ret_7
@@ -32,23 +32,23 @@ L0170:
     area_trigger_52        3, L07B4, 1, 0
     ret_7
 L01C4:
-    if_flag_47             L01F0, 0x675, 1
-    if_flag_47             L01F0, 0x676, 0
+    if_flag_47             L01F0, 0x675, 1    ;= "quest 15 started: Desert Apple Discovery Operation?"
+    if_flag_47             L01F0, 0x676, 0    ;= "quest 15 step 2 done: Desert Apple Discovery Operation?"
     set_handler_55         L0278
     run_handler_56
 L01F0:
-    if_flag_47             L021C, 0x676, 1
-    if_flag_47             L021C, 0x677, 0
+    if_flag_47             L021C, 0x676, 1    ;= "quest 15 step 2 done: Desert Apple Discovery Operation?"
+    if_flag_47             L021C, 0x677, 0    ;= "quest 15 step 3 done: Desert Apple Discovery Operation?"
     set_handler_55         L02E0
     run_handler_56
 L021C:
-    if_flag_47             L0248, 0x677, 1
-    if_flag_47             L0248, 0x678, 0
+    if_flag_47             L0248, 0x677, 1    ;= "quest 15 step 3 done: Desert Apple Discovery Operation?"
+    if_flag_47             L0248, 0x678, 0    ;= "quest 15 step 4 done: Desert Apple Discovery Operation?"
     set_handler_55         L0340
     run_handler_56
 L0248:
-    if_flag_47             L0274, 0x678, 1
-    if_flag_47             L0274, 0x679, 0
+    if_flag_47             L0274, 0x678, 1    ;= "quest 15 step 4 done: Desert Apple Discovery Operation?"
+    if_flag_47             L0274, 0x679, 0    ;= "quest 15 finished: Desert Apple Discovery Operation?"
     set_handler_55         L03A8
     run_handler_56
 L0274:
@@ -59,7 +59,7 @@ L0278:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x198, 0x996    ;= "A Golden Apple? Are you sure that's edible?? It's probably covered in sand right now, no one would eat that. But I can clean it up with this Golden Brush I have here. Come back once you've found a Golden Apple."
     textbox_close_92
-    flag_set_45            0x676
+    flag_set_45            0x676    ;= "quest 15 step 2 done: Desert Apple Discovery Operation?"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -80,7 +80,7 @@ L0340:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x198, 0x998    ;= "Oh, you've found a Golden Apple. Then let us begin. ............ Aaand done. Thank you for bringing it to me. Oh, that's right... I won't stop you from eating it, but I suggest you prepare some stomach medicine before you do."
     textbox_close_92
-    flag_set_45            0x678
+    flag_set_45            0x678    ;= "quest 15 step 4 done: Desert Apple Discovery Operation?"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -96,12 +96,12 @@ L03A8:
     set_handler_55         0
     ret_7
 L0408:
-    if_flag_47             L0434, 0x6B2, 1
-    if_flag_47             L0434, 0x6B3, 0
+    if_flag_47             L0434, 0x6B2, 1    ;= "quest 21 step 2 done: Tankmon's Treads? Return the Caterpillar Tracks!"
+    if_flag_47             L0434, 0x6B3, 0    ;= "quest 21 step 3 done: Tankmon's Treads? Return the Caterpillar Tracks!"
     set_handler_55         L0454
     run_handler_56
 L0434:
-    if_flag_47             L0450, 0x6B3, 1
+    if_flag_47             L0450, 0x6B3, 1    ;= "quest 21 step 3 done: Tankmon's Treads? Return the Caterpillar Tracks!"
     set_handler_55         L05F8
     run_handler_56
 L0450:
@@ -124,13 +124,13 @@ L0454:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L056C, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L0544, 0x453, 0
+    if_flag_47             L056C, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L0544, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0544:
-    if_flag_47             L056C, 0x453, 1
+    if_flag_47             L056C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L056C:
@@ -142,7 +142,7 @@ L056C:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x1DC, 0x9ED    ;= "You didn't intend to accuse me as the culprit...? Oh yeah, you did mention hearing about it from Matadormon... You gotta be more careful, that one's lying. I'm sure they know something, go and see what they have to say."
     textbox_close_92
-    flag_set_45            0x6B3
+    flag_set_45            0x6B3    ;= "quest 21 step 3 done: Tankmon's Treads? Return the Caterpillar Tracks!"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -158,7 +158,7 @@ L05F8:
     set_handler_55         0
     ret_7
 L0658:
-    if_flag_47             L0688, 0x7FD, 0
+    if_flag_47             L0688, 0x7FD, 0    ;= "got: Antidote"
     if_facing_115          L0688, 0, 7, 0
     set_handler_55         L068C
     run_handler_56
@@ -178,7 +178,7 @@ L068C:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x7FD
+    flag_set_45            0x7FD    ;= "got: Antidote"
     control_on_57
     ret_7
 L0730:
@@ -216,8 +216,8 @@ L07E0:
     control_on_57
 L07F8:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0898, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0898, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -229,7 +229,7 @@ L07F8:
 L0878:
     digireport_175         0
 L0880:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0898:
@@ -244,7 +244,7 @@ L08B4:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L08F8, 0x77, 1
+    if_flag_47             L08F8, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L0908
 L08F8:
     control_on_57
@@ -267,11 +267,11 @@ L0908:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L0A30
-    if_flag_47             L0A08, 0x453, 0
+    if_flag_47             L0A08, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L0A08:
-    if_flag_47             L0A30, 0x453, 1
+    if_flag_47             L0A30, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L0A30:
@@ -291,9 +291,9 @@ L0A8C:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L101C, 0x65, 1
+    if_flag_47             L101C, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -345,13 +345,13 @@ L0A8C:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L0F54, 0x577, 1
     if_flag_47             L0F54, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L0F54:
-    if_flag_47             L0FF4, 0x453, 0
+    if_flag_47             L0FF4, 0x453, 0    ;= "story finished"
     if_flag_47             L0F8C, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -367,7 +367,7 @@ L0FDC:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0FF4:
-    if_flag_47             L101C, 0x453, 1
+    if_flag_47             L101C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L101C:
@@ -468,11 +468,11 @@ L1358:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L14D0, 0x453, 0
+    if_flag_47             L14D0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L14D0:
-    if_flag_47             L14F8, 0x453, 1
+    if_flag_47             L14F8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L14F8:
@@ -528,11 +528,11 @@ L1620:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1798, 0x453, 0
+    if_flag_47             L1798, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1798:
-    if_flag_47             L17C0, 0x453, 1
+    if_flag_47             L17C0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L17C0:
@@ -588,11 +588,11 @@ L18E8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1A60, 0x453, 0
+    if_flag_47             L1A60, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1A60:
-    if_flag_47             L1A88, 0x453, 1
+    if_flag_47             L1A88, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1A88:
@@ -648,11 +648,11 @@ L1BB0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1D28, 0x453, 0
+    if_flag_47             L1D28, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1D28:
-    if_flag_47             L1D50, 0x453, 1
+    if_flag_47             L1D50, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1D50:
@@ -684,11 +684,11 @@ L1DEC:
     control_on_57
 L1E38:
     if_var_21              L1E98, 1, 0
-    if_flag_47             L1E70, 0x453, 0
+    if_flag_47             L1E70, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1E70:
-    if_flag_47             L1E98, 0x453, 1
+    if_flag_47             L1E98, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1E98:

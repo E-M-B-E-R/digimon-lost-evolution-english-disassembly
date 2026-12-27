@@ -383,7 +383,7 @@ Sub_020CE290::
 .loc_020CE530:
 	mov      r0, r6                   ; 020CE530 0600a0e1
 	bl       Sub_020CBF94             ; 020CE534 96f6ffeb
-	bl       Sub_020D6324             ; 020CE538 791f00eb
+	bl       QuestCanAccept           ; 020CE538 791f00eb
 	cmp      r0, #0                   ; 020CE53C 000050e3
 	bne      .loc_020CE560            ; 020CE540 0600001a
 	mov      r0, #0x1a                ; 020CE544 1a00a0e3

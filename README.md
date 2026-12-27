@@ -45,7 +45,8 @@ Not editable yet: music and sound, battle effects, movies.
 | `make patch NAME=my-hack` | build, then write `build/my-hack.bps`, a file to share your hack without the ROM ([patching](docs/patching.md)) |
 | `make graphics` | write all pictures as PNG to `extracted/graphics/` |
 | `make maps` | build, then draw every map with walls, exits and positions to `build/maps/` |
-| `make comments` | refresh the dialogue, names and command names shown in `data/scripts/` after editing `text/` or `data/` |
+| `make flags` | write the [list of event flags](docs/flag_list.md) again |
+| `make comments` | refresh the dialogue, names, flag names and command names shown in `data/scripts/` after editing `text/` or `data/` |
 | `make export` | write fresh copies of all tables, scripts and text to `build/export/` and `build/export_text/`, to compare with yours |
 | `make convert` | update data files of an older fork to the current layout, keeping its edits |
 

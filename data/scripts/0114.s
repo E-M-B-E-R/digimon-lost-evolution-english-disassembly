@@ -13,18 +13,18 @@ L0020:
     call_6                 L0F44
     goto_10                L0CD8
 L008C:
-    if_flag_47             L00DC, 0x67F, 1
-    if_flag_47             L00DC, 0x680, 0
+    if_flag_47             L00DC, 0x67F, 1    ;= "quest 16 started: Set your sights at the Certificate of Courage!"
+    if_flag_47             L00DC, 0x680, 0    ;= "quest 16 step 2 done: Set your sights at the Certificate of Courage!"
     actor_spawn_53         0x190, L0240, 0x12, 0x1D7, 3, 1, 7, 2, 0, 0, 0
 L00DC:
-    if_flag_47             L012C, 0x752, 1
-    if_flag_47             L012C, 0x756, 0
+    if_flag_47             L012C, 0x752, 1    ;= "quest 37 step 2 done: Mega Training Menu?!"
+    if_flag_47             L012C, 0x756, 0    ;= "quest 37 step 6 done: Mega Training Menu?!"
     actor_spawn_53         0x191, L0354, 0x13, 0x1F9, 5, 1, 7, 2, 0, 0, 0
 L012C:
-    if_flag_47             L016C, 0x7FF, 0
+    if_flag_47             L016C, 0x7FF, 0    ;= "got: Shadow Hell Key"
     actor_spawn_53         0x258, L05B4, 0x1B, 0x269, 3, 3, 7, 2, 0, 0, 0
 L016C:
-    if_flag_47             L01AC, 0x92B, 0
+    if_flag_47             L01AC, 0x92B, 0    ;= "way cleared with a field skill"
     actor_spawn_53         0x2BD, L3E44, 0x14, 0x283, 0, 3, 7, 2, 0, 0, 0
 L01AC:
     ret_7
@@ -38,12 +38,12 @@ L01B0:
     area_trigger_52        0x320, L0A48, 1, 0
     ret_7
 L0240:
-    if_flag_47             L026C, 0x67F, 1
-    if_flag_47             L026C, 0x680, 0
+    if_flag_47             L026C, 0x67F, 1    ;= "quest 16 started: Set your sights at the Certificate of Courage!"
+    if_flag_47             L026C, 0x680, 0    ;= "quest 16 step 2 done: Set your sights at the Certificate of Courage!"
     set_handler_55         L028C
     run_handler_56
 L026C:
-    if_flag_47             L0288, 0x680, 1
+    if_flag_47             L0288, 0x680, 1    ;= "quest 16 step 2 done: Set your sights at the Certificate of Courage!"
     set_handler_55         L02F4
     run_handler_56
 L0288:
@@ -54,7 +54,7 @@ L028C:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x1D7, 0x9A3    ;= "Each Digimon in this area currently holds a Courage Piece. Please go and gather up three of the Pieces, ^P...! I'll also do my best to get a piece! I'll fight with all my might! Once we've gathered the pieces, let's meet back up at the DigiBase. It's a promise! Let's both give it our all!"
     textbox_close_92
-    flag_set_45            0x680
+    flag_set_45            0x680    ;= "quest 16 step 2 done: Set your sights at the Certificate of Courage!"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -70,13 +70,13 @@ L02F4:
     set_handler_55         0
     ret_7
 L0354:
-    if_flag_47             L0380, 0x752, 1
-    if_flag_47             L0380, 0x755, 0
+    if_flag_47             L0380, 0x752, 1    ;= "quest 37 step 2 done: Mega Training Menu?!"
+    if_flag_47             L0380, 0x755, 0    ;= "quest 37 step 5 done: Mega Training Menu?!"
     set_handler_55         L03B0
     run_handler_56
 L0380:
-    if_flag_47             L03AC, 0x755, 1
-    if_flag_47             L03AC, 0x756, 0
+    if_flag_47             L03AC, 0x755, 1    ;= "quest 37 step 5 done: Mega Training Menu?!"
+    if_flag_47             L03AC, 0x756, 0    ;= "quest 37 step 6 done: Mega Training Menu?!"
     set_handler_55         L0554
     run_handler_56
 L03AC:
@@ -99,13 +99,13 @@ L03B0:
     battle_option_102      0x40
     field_screen_153       3, 0
     encounter_start_96
-    if_flag_47             L04C8, 0x65, 1
-    flag_set_45            0x68
-    if_flag_47             L04A0, 0x453, 0
+    if_flag_47             L04C8, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L04A0, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L04A0:
-    if_flag_47             L04C8, 0x453, 1
+    if_flag_47             L04C8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L04C8:
@@ -117,7 +117,7 @@ L04C8:
     textbox_open_90        0, 9, 0
     say_93                 0x13, 0x1F9, 0xAAE    ;= "You have won. You have gained strength by your own hand, alone."
     textbox_close_92
-    flag_set_45            0x755
+    flag_set_45            0x755    ;= "quest 37 step 5 done: Mega Training Menu?!"
     actor_set_pose_114     0x13, 1, 5, 0
     control_on_57
     set_handler_55         0
@@ -133,7 +133,7 @@ L0554:
     set_handler_55         0
     ret_7
 L05B4:
-    if_flag_47             L05E4, 0x7FF, 0
+    if_flag_47             L05E4, 0x7FF, 0    ;= "got: Shadow Hell Key"
     if_facing_115          L05E4, 0, 0xC1, 0
     set_handler_55         L05E8
     run_handler_56
@@ -153,11 +153,11 @@ L05E8:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x7FF
+    flag_set_45            0x7FF    ;= "got: Shadow Hell Key"
     control_on_57
     ret_7
 L068C:
-    if_flag_47             L06A8, 0x92B, 0
+    if_flag_47             L06A8, 0x92B, 0    ;= "way cleared with a field skill"
     set_handler_55         L06AC
     run_handler_56
 L06A8:
@@ -180,7 +180,7 @@ L06AC:
     actor_set_pose_114     0, 1, 5, 0
     party_find_field_skill_136 1, 0
     if_var_21              L0900, 0x5000, -1
-    flag_set_45            0x92B
+    flag_set_45            0x92B    ;= "way cleared with a field skill"
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     actor_change_sprite_132 0, 0, v0, 5, 0, 7, 2
@@ -312,8 +312,8 @@ L0CD8:
     control_on_57
 L0CF0:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L0D90, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L0D90, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -325,7 +325,7 @@ L0CF0:
 L0D70:
     digireport_175         0
 L0D78:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L0D90:
@@ -340,7 +340,7 @@ L0DAC:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L0DF0, 0x77, 1
+    if_flag_47             L0DF0, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L0E00
 L0DF0:
     control_on_57
@@ -363,11 +363,11 @@ L0E00:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L0F28
-    if_flag_47             L0F00, 0x453, 0
+    if_flag_47             L0F00, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L0F00:
-    if_flag_47             L0F28, 0x453, 1
+    if_flag_47             L0F28, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L0F28:
@@ -387,9 +387,9 @@ L0F84:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L1514, 0x65, 1
+    if_flag_47             L1514, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -441,13 +441,13 @@ L0F84:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L144C, 0x577, 1
     if_flag_47             L144C, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L144C:
-    if_flag_47             L14EC, 0x453, 0
+    if_flag_47             L14EC, 0x453, 0    ;= "story finished"
     if_flag_47             L1484, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -463,7 +463,7 @@ L14D4:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L14EC:
-    if_flag_47             L1514, 0x453, 1
+    if_flag_47             L1514, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1514:
@@ -564,11 +564,11 @@ L1850:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L19C8, 0x453, 0
+    if_flag_47             L19C8, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L19C8:
-    if_flag_47             L19F0, 0x453, 1
+    if_flag_47             L19F0, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L19F0:
@@ -624,11 +624,11 @@ L1B18:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1C90, 0x453, 0
+    if_flag_47             L1C90, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1C90:
-    if_flag_47             L1CB8, 0x453, 1
+    if_flag_47             L1CB8, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1CB8:
@@ -684,11 +684,11 @@ L1DE0:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1F58, 0x453, 0
+    if_flag_47             L1F58, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1F58:
-    if_flag_47             L1F80, 0x453, 1
+    if_flag_47             L1F80, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1F80:
@@ -744,11 +744,11 @@ L20A8:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L2220, 0x453, 0
+    if_flag_47             L2220, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2220:
-    if_flag_47             L2248, 0x453, 1
+    if_flag_47             L2248, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2248:
@@ -780,11 +780,11 @@ L22E4:
     control_on_57
 L2330:
     if_var_21              L2390, 1, 0
-    if_flag_47             L2368, 0x453, 0
+    if_flag_47             L2368, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2368:
-    if_flag_47             L2390, 0x453, 1
+    if_flag_47             L2390, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2390:

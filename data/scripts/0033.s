@@ -13,11 +13,11 @@ L0020:
     call_6                 L0930
     goto_10                L06C4
 L008C:
-    if_flag_47             L00DC, 0x5FD, 1
-    if_flag_47             L00DC, 0x5FF, 0
+    if_flag_47             L00DC, 0x5FD, 1    ;= "quest 3 started: A mysterious shadow in Loop Swamp?!"
+    if_flag_47             L00DC, 0x5FF, 0    ;= "quest 3 step 3 done: A mysterious shadow in Loop Swamp?!"
     actor_spawn_53         0x190, L0188, 0x12, 0x1B7, 3, 1, 7, 2, 0, 0, 0
 L00DC:
-    if_flag_47             L011C, 0x7D5, 0
+    if_flag_47             L011C, 0x7D5, 0    ;= "got: Bandage"
     actor_spawn_53         0x258, L02AC, 0x1B, 0x269, 3, 3, 7, 2, 0, 0, 0
 L011C:
     ret_7
@@ -29,13 +29,13 @@ L0120:
     area_trigger_52        0x320, L0434, 1, 0
     ret_7
 L0188:
-    if_flag_47             L01B4, 0x5FD, 1
-    if_flag_47             L01B4, 0x5FE, 0
+    if_flag_47             L01B4, 0x5FD, 1    ;= "quest 3 started: A mysterious shadow in Loop Swamp?!"
+    if_flag_47             L01B4, 0x5FE, 0    ;= "quest 3 step 2 done: A mysterious shadow in Loop Swamp?!"
     set_handler_55         L01E4
     run_handler_56
 L01B4:
-    if_flag_47             L01E0, 0x5FE, 1
-    if_flag_47             L01E0, 0x600, 0
+    if_flag_47             L01E0, 0x5FE, 1    ;= "quest 3 step 2 done: A mysterious shadow in Loop Swamp?!"
+    if_flag_47             L01E0, 0x600, 0    ;= "quest 3 finished: A mysterious shadow in Loop Swamp?!"
     set_handler_55         L024C
     run_handler_56
 L01E0:
@@ -46,7 +46,7 @@ L01E4:
     textbox_open_90        0, 7, 0
     say_93                 0x12, 0x1B7, 0x92A    ;= "Diving underwater...? To do that, you just gotta ride a Digimon with the 'Dive' skill. Just like that! Boing! Splosh! And there ya go! Hm? Lunamon asked you to ask me about it...? You could have said that earlier! Ahem...! First you'll need to find a Digimon with the 'Dive' skill... Betamon, for example. Then you just place them in your party. Then just go to any place with a fountain spring and... Dive right in! Give it a try! Of course, you'll need a Digimon with the 'Dive' skill, first, though."
     textbox_close_92
-    flag_set_45            0x5FE
+    flag_set_45            0x5FE    ;= "quest 3 step 2 done: A mysterious shadow in Loop Swamp?!"
     actor_set_pose_114     0x12, 1, 3, 0
     control_on_57
     set_handler_55         0
@@ -62,7 +62,7 @@ L024C:
     set_handler_55         0
     ret_7
 L02AC:
-    if_flag_47             L02DC, 0x7D5, 0
+    if_flag_47             L02DC, 0x7D5, 0    ;= "got: Bandage"
     if_facing_115          L02DC, 0, 0xC1, 0
     set_handler_55         L02E0
     run_handler_56
@@ -82,7 +82,7 @@ L02E0:
     sound_wait_44          0x7F
     textbox_close_92
     music_volume_95        -1
-    flag_set_45            0x7D5
+    flag_set_45            0x7D5    ;= "got: Bandage"
     control_on_57
     ret_7
 L0384:
@@ -173,8 +173,8 @@ L06C4:
     control_on_57
 L06DC:
     run_handler_56
-    wait_flag_192          0x6A, 0
-    if_flag_47             L077C, 0xBE, 1
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L077C, 0xBE, 1    ;= "a DigiReport has arrived"
     control_off_58
     sound_play_43          0x1B
     sound_wait_44          0x1B
@@ -186,7 +186,7 @@ L06DC:
 L075C:
     digireport_175         0
 L0764:
-    flag_clear_46          0xBE
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
     field_screen_153       0, 0
     control_on_57
 L077C:
@@ -201,7 +201,7 @@ L0798:
     field_screen_153       3, 0
     menu_open_146
     field_screen_153       0, 0
-    if_flag_47             L07DC, 0x77, 1
+    if_flag_47             L07DC, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L07EC
 L07DC:
     control_on_57
@@ -224,11 +224,11 @@ L07EC:
     wait_frames_11         0x5A
     slot_stop_26           0
     call_6                 L0914
-    if_flag_47             L08EC, 0x453, 0
+    if_flag_47             L08EC, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L08EC:
-    if_flag_47             L0914, 0x453, 1
+    if_flag_47             L0914, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L0914:
@@ -248,9 +248,9 @@ L0970:
     sound_play_43          0xA
     music_save_97
     field_screen_153       3, 2
-    flag_clear_46          0x74
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    if_flag_47             L0F00, 0x65, 1
+    if_flag_47             L0F00, 0x65, 1    ;= "battle lost"
     image_show_68          1, 0, 0x10, 0
     party_actors_remove_126
     image_show_68          0, 0, 0x12, 0xF
@@ -302,13 +302,13 @@ L0970:
     image_show_68          0, 0, -1, 0
     actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     image_show_68          1, 0, -1, 0
-    flag_set_45            0x68
+    flag_set_45            0x68    ;= "back after a lost battle"
     if_flag_47             L0E38, 0x577, 1
     if_flag_47             L0E38, 0x580, 0
     map_unload_51          0
     warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L0E38:
-    if_flag_47             L0ED8, 0x453, 0
+    if_flag_47             L0ED8, 0x453, 0    ;= "story finished"
     if_flag_47             L0E70, 0x492, 0
     map_unload_51          0
     warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
@@ -324,7 +324,7 @@ L0EC0:
     map_unload_51          0
     warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L0ED8:
-    if_flag_47             L0F00, 0x453, 1
+    if_flag_47             L0F00, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L0F00:
@@ -425,11 +425,11 @@ L123C:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L13B4, 0x453, 0
+    if_flag_47             L13B4, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L13B4:
-    if_flag_47             L13DC, 0x453, 1
+    if_flag_47             L13DC, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L13DC:
@@ -485,11 +485,11 @@ L1504:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L167C, 0x453, 0
+    if_flag_47             L167C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L167C:
-    if_flag_47             L16A4, 0x453, 1
+    if_flag_47             L16A4, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L16A4:
@@ -545,11 +545,11 @@ L17CC:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1944, 0x453, 0
+    if_flag_47             L1944, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1944:
-    if_flag_47             L196C, 0x453, 1
+    if_flag_47             L196C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L196C:
@@ -605,11 +605,11 @@ L1A94:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     obj_remove_100
-    if_flag_47             L1C0C, 0x453, 0
+    if_flag_47             L1C0C, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1C0C:
-    if_flag_47             L1C34, 0x453, 1
+    if_flag_47             L1C34, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1C34:
@@ -641,11 +641,11 @@ L1CD0:
     control_on_57
 L1D1C:
     if_var_21              L1D7C, 1, 0
-    if_flag_47             L1D54, 0x453, 0
+    if_flag_47             L1D54, 0x453, 0    ;= "story finished"
     map_unload_51          0
     warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L1D54:
-    if_flag_47             L1D7C, 0x453, 1
+    if_flag_47             L1D7C, 0x453, 1    ;= "story finished"
     map_unload_51          0
     warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L1D7C:

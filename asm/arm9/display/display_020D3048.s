@@ -1744,13 +1744,13 @@ ItemIsInstantUse::
 FieldSub_020D46D8::
 ; General logic (not yet identified)
 ; arm at 0x020D46D8, 0x2C bytes
-; calls: StageDataOpen, Sub_020ADDBC, StageMapRecordGet, StageDataClose
+; calls: StageDataOpen, SaveGetMap, StageMapRecordGet, StageDataClose
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020D46D8 10402de9
 	mvn      r4, #0                   ; 020D46DC 0040e0e3
 	bl       StageDataOpen            ; 020D46E0 047bffeb
-	bl       Sub_020ADDBC             ; 020D46E4 b465ffeb
+	bl       SaveGetMap               ; 020D46E4 b465ffeb
 	bl       StageMapRecordGet        ; 020D46E8 287bffeb
 	ldr      r0, [r0, #0x20]          ; 020D46EC 200090e5
 	tst      r0, #8                   ; 020D46F0 080010e3
@@ -4046,7 +4046,7 @@ QuestFindActive::
 	pop      {r3, r4, r5, pc}         ; 020D5FB4 3880bde8
 
 
-Sub_020D5FB8::
+QuestAccept::
 ; General logic (not yet identified)
 ; arm at 0x020D5FB8, 0x68 bytes
 ; calls: QuestFindActive, QuestDataOpen, QuestDataGet, EventFlagSet, Sub_020AEA40, SaveDigimonFindSlot, SaveDigimonGet, QuestDataClose
@@ -4081,7 +4081,7 @@ Sub_020D5FB8::
 	pop      {r3, r4, r5, pc}         ; 020D601C 3880bde8
 
 
-Sub_020D6020::
+QuestAbandon::
 ; Contains a loop
 ; arm at 0x020D6020, 0xF8 bytes
 ; calls: QuestFindActive, QuestDataOpen, QuestDataGet, EventFlagClear, InventoryAddItem, Sub_020AEA40, SaveDigimonFindSlot, SaveDigimonGet ...
@@ -4158,7 +4158,7 @@ Sub_020D6020::
 	pop      {r4, r5, r6, pc}         ; 020D6114 7080bde8
 
 
-Sub_020D6118::
+QuestIsFinished::
 ; General logic (not yet identified)
 ; arm at 0x020D6118, 0x34 bytes
 ; calls: QuestDataOpen, QuestDataGet, EventFlagTest, QuestDataClose
@@ -4321,7 +4321,7 @@ QuestGiveRewards::
 	pop      {r3, r4, r5, pc}         ; 020D62D8 3880bde8
 
 
-Sub_020D62DC::
+QuestIsShown::
 ; General logic (not yet identified)
 ; arm at 0x020D62DC, 0x48 bytes
 ; calls: QuestDataOpen, QuestDataGet, EventFlagTest, QuestDataClose
@@ -4349,7 +4349,7 @@ Sub_020D62DC::
 	pop      {r3, r4, r5, pc}         ; 020D6320 3880bde8
 
 
-Sub_020D6324::
+QuestCanAccept::
 ; General logic (not yet identified)
 ; arm at 0x020D6324, 0xB0 bytes
 ; calls: QuestDataOpen, QuestDataGet, Sub_020AEA40, SaveDigimonFindSlot, SaveDigimonGet, EventFlagTest, QuestCountFinished, QuestDataClose
@@ -11024,7 +11024,7 @@ MenuTamerProfileEnd::
 MenuSub_020DBCA8::
 ; General logic (not yet identified)
 ; arm at 0x020DBCA8, 0x168 bytes
-; calls: GetPlayerNamePtr, CanvasDrawText, CanvasUpload, MenuSub_020ADAE0, MenuSub_020DC6D0, UiMsgSlotGetString, ObjFlagsClear, MenuSub_020AD930 ...
+; calls: GetPlayerNamePtr, CanvasDrawText, CanvasUpload, PlayerIsGirl, MenuSub_020DC6D0, UiMsgSlotGetString, ObjFlagsClear, TamerRankGet ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020DBCA8 70402de9
@@ -11044,7 +11044,7 @@ MenuSub_020DBCA8::
 	bl       CanvasDrawText           ; 020DBCE0 65b5feeb
 	mov      r0, r6                   ; 020DBCE4 0600a0e1
 	bl       CanvasUpload             ; 020DBCE8 6db5feeb
-	bl       MenuSub_020ADAE0         ; 020DBCEC 7b47ffeb
+	bl       PlayerIsGirl             ; 020DBCEC 7b47ffeb
 	cmp      r0, #0                   ; 020DBCF0 000050e3
 	moveq    r4, #1                   ; 020DBCF4 0140a003
 	add      r0, r4, #9               ; 020DBCF8 090084e2
@@ -11077,7 +11077,7 @@ MenuSub_020DBCA8::
 	ldr      r0, [r0, #0x30]          ; 020DBD60 300090e5
 .loc_020DBD64:
 	bl       ObjFlagsClear            ; 020DBD64 d0a4feeb
-	bl       MenuSub_020AD930         ; 020DBD68 f046ffeb
+	bl       TamerRankGet             ; 020DBD68 f046ffeb
 	lsl      r0, r0, #0x10            ; 020DBD6C 0008a0e1
 	asr      r0, r0, #0x10            ; 020DBD70 4008a0e1
 	bl       MenuSub_020C8160         ; 020DBD74 f9b0ffeb
