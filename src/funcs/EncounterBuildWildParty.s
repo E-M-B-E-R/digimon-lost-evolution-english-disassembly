@@ -1,5 +1,5 @@
 @module arm9
-@replace EncounterBuildWildParty 0x020A0410 0x11C arm
+@replace EncounterBuildWildParty 0x020A0410 0x11C arm ; unedited 8488082E
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x14
 	mov sb, r0

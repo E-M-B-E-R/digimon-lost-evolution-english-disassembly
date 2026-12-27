@@ -1,5 +1,5 @@
 @module arm9
-@replace StageEncounterGet 0x020B36B8 0x2C arm
+@replace StageEncounterGet 0x020B36B8 0x2C arm ; unedited AEBB2D44
 	cmp r1, #0
 	blt Thunk_020B36CC
 	ldr r2, [r0, #8]

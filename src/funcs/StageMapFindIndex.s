@@ -1,5 +1,5 @@
 @module arm9
-@replace StageMapFindIndex 0x020B35BC 0x40 arm
+@replace StageMapFindIndex 0x020B35BC 0x40 arm ; unedited 9FA1316D
 	push {r3, lr}
 	ldr r1, Pool_020B35F8
 	mvn ip, #0

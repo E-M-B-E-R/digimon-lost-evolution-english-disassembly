@@ -245,6 +245,8 @@ def main(argv):
     text = "@module %s\n@replace %s 0x%08X 0x%X %s%s\n%s\n" % (
         module, name, addr, size, mode, " pinned" if ext else "", "\n".join(body))
     open(out, "w").write(text)
+    import hooks
+    hooks.stamp(out)
     print("wrote %s (%d lines)" % (out, len(body)))
 
 

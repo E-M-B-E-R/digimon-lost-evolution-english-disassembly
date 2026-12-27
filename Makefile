@@ -22,7 +22,10 @@ PAKS     := extracted/pak/.done
 all: build
 
 setup:
-	python3 -m venv .venv && .venv/bin/pip install -q capstone keystone-engine
+	python3 -m venv .venv
+	.venv/bin/python -m pip install -q -r requirements.txt
+	@.venv/bin/python -m pip install -q --only-binary :all: -r requirements-asm.txt || \
+	  echo "NOTE: no assembler for this system. Everything works except editing code (asm/, src/); see README.md."
 
 # First-time check: extract the ROM, rebuild it untouched and compare the SHA-1. Never touches asm/.
 init: extract
@@ -75,7 +78,7 @@ rom: | $(MANIFEST)
 	python3 tools/nds.py build extracted $(OUT)
 
 check: rom
-	@echo "$$(cat rom.sha1)  $(OUT)" | sha1sum -c -
+	@python3 tools/checks.py $(OUT)
 
 # Refresh the ;= "..." comments (dialogue, names) in data/scripts after editing text/ or data/
 comments: | $(FLAT)

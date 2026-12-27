@@ -1,5 +1,5 @@
 @module arm9
-@replace DropRowRoll 0x020B3864 0x50 arm
+@replace DropRowRoll 0x020B3864 0x50 arm ; unedited AF44E387
 	push {r3, r4, r5, lr}
 	mvn r5, #0
 	bl DropRowGet

@@ -3,7 +3,7 @@
 One build and six small edits, each in a different kind of file. All of them show up in the first minutes of a new game, up to the end of the
 first battle. Do step 1 first; the others can be done in any order.
 
-You need Linux or macOS with `git`, `make` and Python 3, a text editor, your own copy of the English-patched ROM, and a DS
+You need `git`, `make` and Python 3 (on Windows, inside WSL; see "What you need" in the README), a text editor, your own copy of the English-patched ROM, and a DS
 emulator such as melonDS. You do not need to know how to program for steps 1 to 5.
 
 ## 1. Build the game

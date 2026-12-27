@@ -1,5 +1,5 @@
 @module arm9
-@replace StageEncountersLoad 0x020B33B4 0x6C thumb
+@replace StageEncountersLoad 0x020B33B4 0x6C thumb ; unedited 0D6F5475
 	eors r0, r6
 	push.w {r4, r6, ip}
 	b .loc_020B2EFC
