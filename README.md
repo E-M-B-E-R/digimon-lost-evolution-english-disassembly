@@ -6,6 +6,9 @@ scripts, maps, tables and pictures as files you can edit, and one command that b
 **New to ROM hacking? Start with [the tutorial](docs/tutorial.md):** six small edits you can see in the first minutes of the game.
 All other pages are listed in the [documentation index](docs/README.md).
 
+**Made a ROM hack with this?** Tell us about it in the [Discussions tab](https://github.com/E-M-B-E-R/digimon-lost-evolution-english-disassembly/discussions)!
+Share it as a patch (`make patch`), never as a ROM.
+
 The ROM is not included. You need your own copy with the English patch: game code `BLEJ`, SHA-1
 `085f670ee12c7c20c06ba7930958f96d4b590690`.
 
